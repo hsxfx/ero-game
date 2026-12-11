@@ -12,7 +12,7 @@ const opt = (name, dflt) => {
   return i >= 0 ? args[i + 1] : dflt;
 };
 const VALUE_FLAGS = new Set(['--trials', '--seed', '--report', '--json']);
-const packDir = resolve(args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.has(args[i - 1])) ?? 'packs/ch01_elven_border_tavern');
+const packDir = resolve(args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.has(args[i - 1])) ?? 'packs/ch01_elven_border_tavern/studio');
 const TRIALS = Number(opt('trials', 5000));
 const SEED = Number(opt('seed', 1));
 const CHECK = args.includes('--check');
@@ -82,7 +82,9 @@ function staminaEffects(stamina) {
   return { attack, exhaustion };
 }
 
-function fromCharacter(c, scenario, who) {
+// Runtime mode mirrors today's Godot combat (runtime/scripts/core/combat.gd): no waves, surrender,
+// multiattack, rage or relentless endurance; monsters pick the best-average attack and a random target.
+function fromCharacter(c, scenario, who, rt = false) {
   const mods = (scenario.modifiers ?? []).filter((m) => m.who === who || m.who === 'party');
   const sum = (applies) => mods.filter((m) => m.applies === applies && (m.mode ?? 'bonus') === 'bonus').reduce((s, m) => s + (m.value ?? 0), 0);
   const stamina = scenario.stamina?.[who] ?? c.resources?.stamina ?? 100;
@@ -104,8 +106,8 @@ function fromCharacter(c, scenario, who) {
     multiattack: 1,
     ranged: prefersRanged,
     secondWind: c.combat?.secondWind ? { dice: c.combat.secondWind, uses: c.combat.secondWindUses ?? 1 } : null,
-    rage: c.combat?.rage ? { ...c.combat.rage, active: false } : null,
-    relentless: !!c.combat?.relentlessEndurance,
+    rage: !rt && c.combat?.rage ? { ...c.combat.rage, active: false } : null,
+    relentless: !rt && !!c.combat?.relentlessEndurance,
     traits: [],
     down: false,
     dead: false,
@@ -114,7 +116,11 @@ function fromCharacter(c, scenario, who) {
   };
 }
 
-function fromMonster(m, label, arrivesRound) {
+const avgDice = (expr) => {
+  const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(expr.replace(/\s+/g, ''));
+  return m ? (Number(m[1]) * (Number(m[2]) + 1)) / 2 + Number(m[3] ?? 0) : 0;
+};
+function fromMonster(m, label, arrivesRound, rt = false) {
   return {
     id: `${m.id}`,
     label,
@@ -124,9 +130,9 @@ function fromMonster(m, label, arrivesRound) {
     hp: m.hp,
     tempHp: 0,
     initMod: mod(m.abilities.dex),
-    attacks: [m.attacks.find((a) => !a.ranged) ?? m.attacks[0]],
+    attacks: [rt ? m.attacks.reduce((a, b) => (avgDice(b.damage) > avgDice(a.damage) ? b : a)) : (m.attacks.find((a) => !a.ranged) ?? m.attacks[0])],
     damageBonus: 0,
-    multiattack: m.multiattack ?? 1,
+    multiattack: rt ? 1 : (m.multiattack ?? 1),
     traits: m.traits ?? [],
     arrivesRound: arrivesRound ?? 1,
     down: false,
@@ -178,6 +184,7 @@ function standing(list) {
 function pickEnemyTarget(party, settings) {
   const up = standing(party);
   if (!up.length) return null;
+  if (settings.runtime) return up[Math.floor(rand() * up.length)];
   const weights = up.map((c) => (c.ranged ? settings.rangedTargetWeight : 1) * (c.defending ? settings.defendTargetWeight : 1));
   let r = rand() * weights.reduce((a, b) => a + b, 0);
   for (let i = 0; i < up.length; i++) {
@@ -194,11 +201,12 @@ function pickPartyTarget(enemies, round) {
 }
 
 function runFight(enc, scenario, settings) {
-  const party = [fromCharacter(Object.values(characters).find((c) => c.kind === 'pc'), scenario, 'pc')];
-  if (scenario.companion) party.push(fromCharacter(characters[scenario.companion], scenario, 'companion'));
+  const rt = !!settings.runtime;
+  const party = [fromCharacter(Object.values(characters).find((c) => c.kind === 'pc'), scenario, 'pc', rt)];
+  if (scenario.companion) party.push(fromCharacter(characters[scenario.companion], scenario, 'companion', rt));
   if (scenario.companionOrder === 'defend' && party[1]) party[1].defending = true;
-  const enemies = enc.enemies.flatMap((e) => Array.from({ length: e.count }, () => fromMonster(monsters[e.monster], e.label, e.arrivesRound)));
-  const surrender = enc.surrender ? { id: enc.surrender.monster, frac: enc.surrender.hpFraction } : null;
+  const enemies = enc.enemies.flatMap((e) => Array.from({ length: e.count }, () => fromMonster(monsters[e.monster], e.label, rt ? 1 : e.arrivesRound, rt)));
+  const surrender = !rt && enc.surrender ? { id: enc.surrender.monster, frac: enc.surrender.hpFraction } : null;
 
   for (const c of [...party, ...enemies]) c.init = d(20) + c.initMod + rand() * 0.01;
   const order = [...party, ...enemies].sort((a, b) => b.init - a.init);
@@ -327,6 +335,10 @@ function conditionHolds(cond, scenario) {
 }
 
 function resolveEncounter(base, scenario) {
+  if (scenario.runtime) {
+    if (!base.runtime) throw new Error(`${base.id}: runtime scenario needs encounter.runtime`);
+    return { ...base, enemies: base.runtime.enemies, surrender: null, balanceTargets: base.runtime.balanceTargets ?? base.balanceTargets, variantId: 'runtime' };
+  }
   let enc = base;
   const variant = (base.variants ?? []).find((v) => v.when.every((c) => conditionHolds(c, scenario)));
   if (variant) enc = { ...enc, ...Object.fromEntries(Object.entries(variant).filter(([k]) => !['id', 'when', 'note'].includes(k))), variantId: variant.id };
@@ -340,7 +352,7 @@ const results = [];
 let failed = 0;
 for (const scenario of scenarioFile.scenarios) {
   const enc = resolveEncounter(encounters[scenario.encounter], scenario);
-  const settings = { ...settingsBase, ...enc.simulation, ...scenario.settings };
+  const settings = { ...settingsBase, ...enc.simulation, ...scenario.settings, ...(scenario.runtime ? { runtime: true } : {}) };
   const stats = simulate(enc, scenario, settings);
   const partySize = scenario.companion ? 2 : 1;
   const budget = xpBudget(enc, partySize);

@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { validate } from './jsonschema-lite.mjs';
 
 const args = process.argv.slice(2);
-const packDir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--schema') ?? 'packs/ch01_elven_border_tavern');
+const packDir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--schema') ?? 'packs/ch01_elven_border_tavern/studio');
 const schemaFlag = args.indexOf('--schema');
 const schemaPath = schemaFlag >= 0 ? resolve(args[schemaFlag + 1]) : join(packDir, '_schema/pack.schema.json');
 
@@ -48,6 +48,7 @@ export function loadPack() {
     artRequests: readJson(f.artRequests),
     artManifest: f.artManifest && existsSync(join(packDir, f.artManifest)) ? readJson(f.artManifest) : null,
     codex: readJson(f.codex),
+    items: f.items ? readJson(f.items) : { items: [] },
   };
   check(f.beats, 'beatsTable', pack.beats);
   check(f.rules, 'rules', pack.rules);
@@ -61,6 +62,7 @@ export function loadPack() {
   check(f.artRequests, 'artRequests', pack.artRequests);
   if (f.artManifest && !pack.artManifest) warnings.push(`${f.artManifest} not present yet (art PR unmerged); resolving art ids against ${f.artRequests} only`);
   check(f.codex, 'codex', pack.codex);
+  if (f.items) check(f.items, 'items', pack.items);
   return pack;
 }
 
@@ -72,6 +74,7 @@ function crossCheck(pack) {
   const encounters = new Map(pack.encounters.filter(([, e]) => e).map(([, e]) => [e.id, e]));
   const scenes = new Map(pack.scenes.filter(([, s]) => s).map(([, s]) => [s.id, s]));
   const codex = new Set((pack.codex?.entries ?? []).map((e) => e.id));
+  const items = new Set((pack.items?.items ?? []).map((i) => i.id));
   const produced = new Set((pack.artManifest?.slots ?? []).map((s) => s.id));
   const requested = new Set((pack.artRequests?.slots ?? []).map((s) => s.id));
   for (const id of requested) if (produced.has(id)) warnings.push(`art request ${id} already produced; drop it from art-requests.json`);
@@ -84,8 +87,6 @@ function crossCheck(pack) {
   const nsfwNodes = new Map();
   const flagsUsed = new Set();
   const reachable = new Set();
-  const numericInbound = new Set();
-  const qualify = (sceneId, target) => (target.includes(':') ? target : `${sceneId}:${target}`);
 
   for (const c of chars.values()) if (c.age < 18) errors.push(`character ${c.id}: must be an adult`);
   const pcs = [...chars.values()].filter((c) => c.kind === 'pc');
@@ -113,6 +114,7 @@ function crossCheck(pack) {
       if (e.op === 'relationship' && !chars.has(e.npc)) errors.push(`${where}: relationship with unknown ${e.npc}`);
       if (e.op === 'codex' && !codex.has(e.entry)) errors.push(`${where}: unknown codex entry ${e.entry}`);
       if (e.op === 'flag') flagsUsed.add(e.id);
+      if (e.op === 'item' && !items.has(e.id)) errors.push(`${where}: unknown item ${e.id}`);
     }
   };
   const condRefs = (where, conds = []) => {
@@ -142,7 +144,9 @@ function crossCheck(pack) {
         else outs.push(target.includes(':') ? target : `${scene.id}:${target}`);
       };
       effectRefs(where, node.onEnter);
-      for (const line of node.lines ?? []) {
+      const lines = node.lines ?? [];
+      if (lines.length && (lines[0].requires?.length || lines.at(-1).requires?.length)) errors.push(`${where}: first and last lines must be unconditional (runtime export routes conditional lines between them)`);
+      for (const line of lines) {
         condRefs(where, line.requires);
         if (line.portrait && !art.has(line.portrait)) errors.push(`${where}: unknown portrait ${line.portrait}`);
       }
@@ -156,7 +160,6 @@ function crossCheck(pack) {
         numericHere ||= numeric(ch.effects);
         if (!ch.goto && !ch.check) errors.push(`${where} ${ctx}: needs goto or check`);
         if (ch.goto) addGoto(ch.goto, ctx);
-        if (ch.goto && numeric(ch.effects)) numericInbound.add(qualify(scene.id, ch.goto));
         if (ch.check) {
           const c = ch.check;
           const kinds = ['skill', 'ability', 'save'].filter((k) => c[k]);
@@ -177,7 +180,7 @@ function crossCheck(pack) {
           for (const [label, o] of outcomes) {
             addGoto(o.goto, `${ctx} check ${c.id}.${label}`);
             effectRefs(where, o.effects);
-            if (numeric(o.effects)) numericInbound.add(qualify(scene.id, o.goto));
+            numericHere ||= numeric(o.effects);
             if (moral && !numeric(o.effects)) errors.push(`${where}: moral branch ${c.id}.${label} has no numeric consequence`);
           }
         }
@@ -267,7 +270,7 @@ function crossCheck(pack) {
     for (const p of b.partners) if (!chars.has(p)) errors.push(`nsfw beat ${id}: unknown partner ${p}`);
     const nodes = nsfwNodes.get(id) ?? [];
     if (nodes.length === 0) errors.push(`nsfw beat ${id}: no scene node tagged with it`);
-    else if (!nodes.some((n) => n.numeric || numericInbound.has(n.key))) errors.push(`nsfw beat ${id}: no stat/modifier effect on its tagged nodes`);
+    for (const n of nodes) if (!n.numeric) errors.push(`nsfw node ${n.key}: intimate nodes need a stat/modifier effect on the node or its choices (runtime rule)`);
     if (!nodes.some((n) => reachable.has(n.key))) warnings.push(`nsfw beat ${id}: unreachable`);
   }
   const tagSet = new Set([...nsfwBeats.values()].flatMap((b) => b.tags));

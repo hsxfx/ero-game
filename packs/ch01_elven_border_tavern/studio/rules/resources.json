@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "note": "Aligned to the runtime house rules (docs/runtime/rules-house.md on the runtime branch). The balancer reads these numbers; change them here, not in code.",
+  "charm": {
+    "label": "魅力值",
+    "min": 0,
+    "socialBonus": {
+      "per": 20,
+      "bonus": 1,
+      "maxBonus": 3,
+      "appliesTo": "all Charisma checks (not attacks or saves)"
+    }
+  },
+  "stamina": {
+    "label": "体力",
+    "max": 10,
+    "thresholds": [
+      {
+        "lte": 0,
+        "id": "spent",
+        "label": "脱力",
+        "attack": 0,
+        "checkDisadvantage": [
+          "str",
+          "dex",
+          "con"
+        ],
+        "note": "runtime: disadvantage on STR/DEX/CON checks; attacks unaffected"
+      }
+    ],
+    "recovery": {
+      "long_rest": 10
+    }
+  },
+  "reputation": {
+    "factions": {
+      "thornveil": "荆幕镇（声望 renown）",
+      "black_cloth": "黑布帮（恶名 infamy）"
+    },
+    "infamyTownPenalty": 0.5,
+    "note": "Studio stats renown/infamy export to reputation effects: renown +x -> thornveil +x; infamy +x -> black_cloth +x and thornveil -round(x/2)."
+  },
+  "morality": {
+    "axis": "good_evil",
+    "note": "Studio stat morality exports to alignment good_evil (same scale, -100..100)."
+  },
+  "modifiers": {
+    "stacking": "same id refreshes duration, different ids stack",
+    "durationUnits": [
+      "encounter",
+      "scene",
+      "short_rest",
+      "long_rest",
+      "permanent"
+    ]
+  }
+}

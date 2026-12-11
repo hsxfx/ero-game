@@ -1,0 +1,170 @@
+{
+ "encounters": [
+  {
+   "id": "enc_cellar_ambush",
+   "name": "地窖伏击（引导战）",
+   "difficulty": "medium",
+   "xp": 175,
+   "monsters": [
+    {
+     "ref": "bandit",
+     "count": 1
+    },
+    {
+     "ref": "gorrick_foe",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 18
+    },
+    {
+     "kind": "item",
+     "item": "smuggler_token",
+     "count": 1
+    }
+   ],
+   "rules_refs": [
+    "initiative",
+    "attack_rolls",
+    "house_companion_modes",
+    "dropping_to_0_hp",
+    "advantage_disadvantage",
+    "ch01_modifiers",
+    "conditions"
+   ],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "bandit",
+      "count": 2
+     },
+     {
+      "ref": "gorrick_foe",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "gorrick_foe",
+     "hp_fraction": 0.5,
+     "next": "s06_cellar_fight__gorrick_surrenders"
+    },
+    "variants": [
+     {
+      "id": "lyria_path",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "lyria"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "bandit",
+        "count": 1
+       },
+       {
+        "ref": "bandit",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "gorrick_foe",
+        "count": 1,
+        "arrives_round": 5
+       }
+      ],
+      "surrender": {
+       "ref": "gorrick_foe",
+       "hp_fraction": 0.75,
+       "next": "s06_cellar_fight__gorrick_surrenders"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_cellar_patrol",
+   "name": "地窖截击（恶徒线引导战）",
+   "difficulty": "medium",
+   "xp": 75,
+   "monsters": [
+    {
+     "ref": "guard",
+     "count": 1
+    },
+    {
+     "ref": "faelan_foe",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 12
+    },
+    {
+     "kind": "item",
+     "item": "guard_badge",
+     "count": 1
+    }
+   ],
+   "rules_refs": [
+    "initiative",
+    "attack_rolls",
+    "house_companion_modes",
+    "dropping_to_0_hp",
+    "ch01_modifiers",
+    "house_moral_die"
+   ],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "guard",
+      "count": 2
+     },
+     {
+      "ref": "faelan_foe",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "faelan_foe",
+     "hp_fraction": 0.5,
+     "next": "s06_cellar_fight__faelan_surrenders"
+    },
+    "variants": [
+     {
+      "id": "lyria_deceived",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "lyria"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "guard",
+        "count": 1
+       },
+       {
+        "ref": "faelan_foe",
+        "count": 1,
+        "arrives_round": 3
+       }
+      ],
+      "surrender": {
+       "ref": "faelan_foe",
+       "hp_fraction": 0.75,
+       "next": "s06_cellar_fight__faelan_surrenders"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "vesna",
+  "kind": "npc",
+  "name": "薇丝娜",
+  "nameEn": "Vesna",
+  "age": 34,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "酒馆后院温泉浴房的按摩师，成年人类女性，丰腴、手臂有力，栗色卷发用布巾包着，袖子永远挽到肩。是镇上少数和人类旅客说话不带腔调的人。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "curvy",
+      "masseuse",
+      "bathhouse",
+      "curly_hair"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 14,
+    "int": 11,
+    "wis": 15,
+    "cha": 13
+  },
+  "ac": 10,
+  "hp": 10,
+  "skills": [
+    "medicine",
+    "insight"
+  ],
+  "personality": "务实、爱照顾人、嘴上不饶人。她在这个精灵镇做了十年生意，知道所有人身上的旧伤——包括走私者头子的。",
+  "voice": {
+    "style": "直爽、市井、带笑骂。",
+    "samples": [
+      "趴下。肩膀硬得跟城门似的，你是扛着城门来的？",
+      "精灵的皮肤我按着都怕碎，你这种我才下得去手。"
+    ]
+  },
+  "desires": [
+    "照顾与被依赖",
+    "感官的放松",
+    "慢节奏"
+  ],
+  "artSlots": [
+    "vesna.portrait",
+    "vesna.bust"
+  ],
+  "tags": [
+    "healer",
+    "nsfw_partner"
+  ],
+  "faction": "thornveil"
+}

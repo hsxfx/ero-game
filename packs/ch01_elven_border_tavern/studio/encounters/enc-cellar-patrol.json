@@ -1,0 +1,146 @@
+{
+  "id": "enc_cellar_patrol",
+  "title": "地窖截击（恶徒线引导战）",
+  "location": "silverbough_cellar",
+  "path": "villain",
+  "tutorial": true,
+  "enemies": [
+    {
+      "monster": "guard",
+      "count": 2,
+      "label": "荆幕卫兵"
+    },
+    {
+      "monster": "faelan",
+      "count": 1,
+      "label": "费兰军士",
+      "arrivesRound": 3
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 2,
+    "target": "medium"
+  },
+  "tutorialSteps": [
+    {
+      "trigger": "combat_start",
+      "text": "先攻：每个参战者掷 d20 + 敏捷调整值，从高到低轮流行动。",
+      "codex": "initiative"
+    },
+    {
+      "trigger": "pc_first_turn",
+      "text": "卫兵穿链衫持盾（AC 16），比走私喽啰难打中。优势、补正和集火很重要。",
+      "codex": "attack_rolls"
+    },
+    {
+      "trigger": "companion_first_turn",
+      "text": "伙伴由 AI 行动。你可以下达指令：跟随 / 进攻 / 防守。",
+      "codex": "house_companion_modes"
+    },
+    {
+      "trigger": "pc_damaged",
+      "text": "生命值降为 0 会倒地昏迷并进行死亡豁免。",
+      "codex": "dropping_to_0_hp"
+    },
+    {
+      "trigger": "modifier_active",
+      "text": "来自剧情的补正（宣示、余温、默契……）会在战斗中生效。",
+      "codex": "ch01_modifiers"
+    },
+    {
+      "trigger": "boss_bloodied",
+      "text": "费兰军士血量过半会跪地求饶。杀与不杀，会掷道德骰。",
+      "codex": "house_moral_die"
+    }
+  ],
+  "terrain": [
+    {
+      "id": "barrels",
+      "text": "酒桶：半身掩护 (+2 AC)",
+      "coverBonus": 2
+    },
+    {
+      "id": "tunnel_mouth",
+      "text": "地道口：走私者在你身后搬运灯芯石，撑过 6 轮也算胜利（剧情）"
+    }
+  ],
+  "surrender": {
+    "monster": "faelan",
+    "hpFraction": 0.5,
+    "goto": "s06_cellar_fight:faelan_surrenders"
+  },
+  "variants": [
+    {
+      "id": "lyria_deceived",
+      "when": [
+        {
+          "companion": "lyria"
+        }
+      ],
+      "note": "被骗来的莉瑞娅不肯对卫兵下死手：另一名卫兵被她「劝」走了（叙事），只剩 1 名卫兵 + 费兰第 3 轮赶到。",
+      "enemies": [
+        {
+          "monster": "guard",
+          "count": 1,
+          "label": "荆幕卫兵"
+        },
+        {
+          "monster": "faelan",
+          "count": 1,
+          "label": "费兰军士",
+          "arrivesRound": 3
+        }
+      ],
+      "surrender": {
+        "monster": "faelan",
+        "hpFraction": 0.75,
+        "goto": "s06_cellar_fight:faelan_surrenders"
+      }
+    }
+  ],
+  "rewards": {
+    "xp": 75,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 12
+      },
+      {
+        "op": "item",
+        "id": "guard_badge",
+        "qty": 1
+      }
+    ]
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 6,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "guard",
+        "count": 1,
+        "label": "门卫"
+      },
+      {
+        "monster": "faelan",
+        "count": 1,
+        "label": "费兰军士"
+      }
+    ],
+    "note": "当前运行时没有分波、投降与伙伴变体：2 卫兵 + 费兰同时出场胜率 64–76%，运行时版本减为 1 卫兵 + 费兰。",
+    "balanceTargets": {
+      "winRateMin": 0.9,
+      "pcDownRateMax": 0.15,
+      "roundsMin": 2.5,
+      "roundsMax": 6,
+      "pcHpLeftMin": 0.35
+    }
+  }
+}

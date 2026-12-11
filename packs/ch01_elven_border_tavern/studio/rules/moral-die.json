@@ -1,0 +1,58 @@
+{
+  "version": "0.2.0",
+  "id": "moral_die",
+  "label": "道德补正骰",
+  "summary": "Locked mechanic, aligned to the runtime (runtime/scripts/core/moral_die.gd). Key checks and key choices roll a moral die next to the d20. The band decides HOW the outcome plays (heroic / grey / evil); the d20 decides whether it lands.",
+  "formula": "total = signed die + trunc(good_evil / 25) + lean + moral modifiers + companion pull",
+  "terms": {
+    "signedDie": "pack moral_die 1d6 mapped to -2,-1,0,0,+1,+2",
+    "alignment": "good_evil / 25 truncated toward 0 (studio stat: morality)",
+    "lean": "studio moralDie {lean, weight} -> integer lean = sign(lean) * weight (good +, evil -, neutral 0)",
+    "modifiers": "modifier keys moral / moral.good_evil",
+    "companionPull": "each party companion with affinity >= 5 whose values has good_evil adds sign(value), capped at +/-2"
+  },
+  "table": [
+    {
+      "max": -3,
+      "branch": "evil"
+    },
+    {
+      "min": -2,
+      "max": 2,
+      "branch": "grey"
+    },
+    {
+      "min": 3,
+      "branch": "heroic"
+    }
+  ],
+  "studioBranch": {
+    "heroic": "good",
+    "grey": "grey",
+    "evil": "evil"
+  },
+  "resolution": {
+    "description": "The studio authors one outcome per band (branches.good/grey/evil). With a d20 check the exporter writes moral_branches into on_success and on_failure as below, so the d20 decides whether the intent lands. Pure moral choices (moralOnly) map bands directly, so every authored variant is reachable and lean only shifts the odds.",
+    "success": {
+      "heroic": "good",
+      "evil": "evil",
+      "grey": "lean side (neutral -> grey)"
+    },
+    "failure": {
+      "heroic": "grey",
+      "evil": "grey",
+      "grey": "opposite of lean (neutral -> grey)"
+    },
+    "moralOnly": {
+      "heroic": "good",
+      "grey": "grey",
+      "evil": "evil"
+    }
+  },
+  "authoring": [
+    "Every beat of kind=branch declares moral_die {check, weight, lean} and its scene implements it with check.moralDie + check.branches.",
+    "All three branches carry a numeric consequence (morality / renown / infamy / charm / stamina / modifier).",
+    "Exclusivity: branches lock later content through flags (path=hero vs path=villain) and reputation thresholds."
+  ],
+  "tool": "node tools/balancer/moral-odds.mjs packs/ch01_elven_border_tavern/studio prints the heroic/grey/evil odds of every moral check at several alignments."
+}

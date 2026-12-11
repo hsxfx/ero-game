@@ -1,0 +1,53 @@
+{
+  "id": "ember_whisper",
+  "kind": "npc",
+  "name": "余烬之声",
+  "nameEn": "The Ember Whisper",
+  "aliases": [
+    "？？？"
+  ],
+  "age": 666,
+  "ancestry": "fiend_dream",
+  "appearance": {
+    "summary": "只在主角梦里出现的血统回声：看不清脸的成年身形，皮肤像将熄的炭，只有一双与主角激动时同色的余烬眼。没有角、没有尾——它借的是主角的样子。",
+    "humanLooking": true,
+    "tags": [
+      "dream",
+      "adult",
+      "faceless",
+      "ember_eyes"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 16,
+    "wis": 14,
+    "cha": 18
+  },
+  "ac": 10,
+  "hp": 10,
+  "personality": "主角体内地狱血统的人格化回声。它引诱、讨价还价，但从不强迫：拒绝它，它就退开，只是不会离开。",
+  "voice": {
+    "style": "懒洋洋、亲昵、带笑。",
+    "samples": [
+      "你点头，我才动手。你摇头，我就走。"
+    ]
+  },
+  "desires": [
+    "被主动接纳",
+    "交易",
+    "慢火"
+  ],
+  "values": {
+    "good_evil": -1
+  },
+  "artSlots": [],
+  "tags": [
+    "dream",
+    "bloodline",
+    "nsfw_partner"
+  ]
+}
