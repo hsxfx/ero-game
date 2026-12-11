@@ -2,7 +2,8 @@ import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
 import { applyChain, inheritedDrafts, resolveChain, type ChainSource } from "../chain/chain";
-import type { Ability, AlignmentTag, BeatKind, Condition, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type { Ability, AlignmentTag, BeatKind, Condition, CombatRole, NsfwFraming, DieSize, Difficulty, IntimateModuleKind, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import { MODULE_KINDS } from "../ir/types";
 import type {
   BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
 } from "./types";
@@ -42,6 +43,7 @@ const TAG_KEYS = new Set([
   "ancestry", "age", "kind", "in", "dc", "label", "enemies",
   "consent", "framing", "path", "leaning", "favours", "title",
   "good", "grey", "gray", "evil", "die", "moral", "requires", "if",
+  "observers", "carries", "carry",
 ]);
 /** Tags whose options look like `heroic: text`; only `title` is a key there. */
 const OPTION_TAGS = new Set(["branch", "choice", "variant"]);
@@ -296,6 +298,42 @@ function parseNsfw(tag: Tag, resolveChar: (name: string) => string | undefined, 
   return req;
 }
 
+const SPICE_ALIASES: Record<string, IntimateModuleKind> = {
+  exhibition: "exhibition", 露出: "exhibition",
+  discreet: "discreet", 隐蔽: "discreet", 隐秘: "discreet",
+  quest_tease: "quest_tease", tease: "quest_tease", 撩拨: "quest_tease",
+  mid_task: "mid_task", 不停手: "mid_task",
+  observed: "observed", 旁观: "observed",
+};
+
+/**
+ * `@spice(discreet+quest_tease; with=葳恩; observers=码头眼线; carries=spotted_lookouts)`:
+ * an optional add-on beside the beat's own way forward (docs/intimate-modules.md).
+ */
+function parseSpice(tag: Tag, resolveChar: (name: string) => string | undefined, warn: (msg: string) => void): NsfwRequest | undefined {
+  const [first = "", ...rest] = tag.positional;
+  const kinds: IntimateModuleKind[] = [];
+  for (const k of first.split(/[+＋&、/]/).map((x) => x.trim().toLowerCase()).filter(Boolean)) {
+    const kind = SPICE_ALIASES[k];
+    if (!kind) warn(`@spice: unknown module "${k}" ignored; use ${MODULE_KINDS.join(", ")}.`);
+    else if (!kinds.includes(kind)) kinds.push(kind);
+  }
+  if (!kinds.length) {
+    warn("@spice dropped: name at least one module kind first, e.g. @spice(discreet+observed; with=…).");
+    return undefined;
+  }
+  const req = parseNsfw({ ...tag, positional: rest }, resolveChar, warn);
+  if (!req) return undefined;
+  if (req.mechanic && req.mechanic !== "check") warn(`@spice uses a single check; mechanic "${req.mechanic}" ignored.`);
+  req.mechanic = "check";
+  req.tags = [...new Set([...kinds, ...req.tags])];
+  const observers = splitList(tag.kv.observers).map(resolveChar).filter((id): id is string => !!id && id !== "pc");
+  const carries = splitList(tag.kv.carries ?? tag.kv.carry).map((f) => slugify(f, "flag"));
+  if (kinds.includes("exhibition") && !observers.length) warn("@spice(exhibition) needs observers=… naming the adults who agree to watch; nobody else ever sees more than a shadow.");
+  req.module = { kinds, observers: [...new Set(observers)], carries: [...new Set(carries)] };
+  return req;
+}
+
 /** Drops tags that describe non-consensual content; every adult beat is consensual. */
 export function screenNsfwTags(tags: string[], onRejected?: (rejected: string[]) => void): string[] {
   const rejected = tags.filter((t) => NON_CONSENT_RE.test(t));
@@ -513,6 +551,13 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
         case "nsfw": case "adult": {
           const n = parseNsfw(tag, resolveChar, (m) => warnings.push(`Beat "${titleClean}": ${m}`));
           if (n) beat.nsfw.push(n);
+          break;
+        }
+        case "spice": case "module": {
+          const n = parseSpice(tag, resolveChar, (m) => warnings.push(`Beat "${titleClean}": ${m}`));
+          if (!n) break;
+          beat.nsfw.push(n);
+          for (const f of n.module!.carries) if (!beat.flags.includes(f)) beat.flags.push(f);
           break;
         }
         case "branch": case "choice": { const br = parseBranch(tag, warnings, titleClean); if (br) beat.branches.push(br); break; }

@@ -56,6 +56,8 @@ const TAG := {
 	"public": "公开", "ritual": "仪式", "overwhelm": "沉溺", "magic": "魔法", "tantric": "秘法", "endurance": "持久",
 	"rivalry": "宿敌", "sparring": "切磋", "outdoors": "野外", "submission": "臣服", "praise": "赞美",
 	"strength_contest": "角力", "strip_game": "脱衣赌局", "dominance": "支配",
+	"mod_side": "附加", "mod_exhibition": "露出", "mod_discreet": "隐蔽", "mod_quest_tease": "办事撩拨",
+	"mod_mid_task": "不停手", "mod_observed": "旁观",
 }
 
 const MODE := {"follow": "跟随", "attack": "进攻", "defend": "守护"}

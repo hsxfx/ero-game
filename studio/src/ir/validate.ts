@@ -1,6 +1,6 @@
 import { adjustedXp, difficultyOf } from "../core/srd";
 import { validateManifest, validateTableFile } from "./schema";
-import { TABLE_NAMES, type Goto, type MoralDie, type Pack, type Scene, type TableName } from "./types";
+import { TABLE_NAMES, type Effect, type Goto, type MoralDie, type Pack, type Scene, type TableName } from "./types";
 import { collectSites } from "./walk";
 import { MORAL_ORDER, sides } from "../core/moral-die";
 
@@ -178,6 +178,21 @@ export function validatePack(pack: Pack): ValidationReport {
     needAll("art_slots", n.art_slot_ids, `${p}.art_slot_ids`);
     const inScene = t.scenes.find((s) => s.id === n.scene_id)?.nodes.some((nd) => nd.nsfw_beat_id === n.id);
     if (!inScene) err("unplayable", p, `scene "${n.scene_id}" has no nsfw node for this beat`);
+    if (n.module) {
+      // docs/intimate-modules.md: an add-on never withholds plot, so every route sets what it carries.
+      for (const o of n.module.observers) if (!isChar(o)) err("missing_ref", `${p}.module.observers`, `unknown character "${o}"`);
+      if (n.module.kinds.includes("exhibition") && !n.module.observers.length) err("module_observers", `${p}.module`, "exhibition needs at least one consenting observer");
+      const routes: [string, Effect[]][] = [
+        ["success", n.outcomes.success.effects], ["failure", n.outcomes.failure.effects], ["refusal", n.refusal.effects],
+        ["alternate.success", n.alternate.success.effects], ["alternate.failure", n.alternate.failure.effects],
+      ];
+      for (const f of n.module.carries) {
+        need("flags", f, `${p}.module.carries`);
+        for (const [route, fx] of routes) {
+          if (!fx.some((e) => e.op === "flag" && e.flag === f)) err("module_carries", `${p}.${route}`, `route must set carried flag "${f}" so skipping the add-on loses no plot`);
+        }
+      }
+    }
   }
 
   // Art (contract: docs/art-slots.md)

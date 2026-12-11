@@ -2027,6 +2027,13 @@
    "type": "dialogue",
    "background": "ashen_ford.scene_bg",
    "text": "你踏上码头。",
+   "next": "s02_ford__arrive_look"
+  },
+  {
+   "id": "s02_ford__arrive_look",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "码头的木板在脚下一晃一晃，缆绳吱呀作响。",
    "choices": [
     {
      "id": "arrive_insight",
@@ -2072,8 +2079,280 @@
      "id": "arrive_walk",
      "text": "让他们看。你径直走向税馆的白石台阶。",
      "next": "s02_ford__hub"
+    },
+    {
+     "id": "arrive_cover",
+     "text": "〔附加·隐蔽〕葳恩踮脚凑到你耳边：「老大，两个人搂在一起，眼线就不看脸了。」让她挽着你，钻进盐包的影子里。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "ford_cover_done"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__cover_offer"
     }
    ]
+  },
+  {
+   "id": "s02_ford__cover_offer",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "两垛盐包摞到人头高，中间留着一条缝。葳恩拽着你挤进去，背贴盐包，把你的手按在她腰上。从外面看，这就是一对等船等烦了的小两口。",
+   "next": "s02_ford__cover_offer__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "ford_cover_done",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__cover_offer__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "左边第三根缆桩，灰帽子。烤鱼摊后面蹲着一个，假装补渔网——网眼比他的脸还大。",
+   "next": "s02_ford__cover_offer__3"
+  },
+  {
+   "id": "s02_ford__cover_offer__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她一边报数，一边把下巴搁在你肩上，呼吸一下一下扫着你的耳根。",
+   "next": "s02_ford__cover_offer__4"
+  },
+  {
+   "id": "s02_ford__cover_offer__4",
+   "type": "intimate",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "老大，他们一时半会儿走不了。你要是想，就别光抱着；不想，就站着陪我数完。这是我自己想要的，跟侍从约没关系。",
+   "choices": [
+    {
+     "id": "cover_yes",
+     "text": "[隐匿] 把她往盐包里压深一点，贴着她耳朵说：「那你数慢点。」",
+     "check": {
+      "id": "chk_cover_stealth",
+      "dc": 12,
+      "skill": "stealth"
+     },
+     "on_success": {
+      "next": "s02_ford__cover_close"
+     },
+     "on_failure": {
+      "next": "s02_ford__cover_near"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "cover_count",
+     "text": "就这么抱着她，一个一个听她报完。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 1
+      }
+     ],
+     "next": "s02_ford__cover_count_node",
+     "role": "alternate"
+    },
+    {
+     "id": "cover_no",
+     "text": "松开手：「我自己看。」从盐包后面走出去。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": -1
+      }
+     ],
+     "next": "s02_ford__arrive_look",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "wren"
+   ],
+   "tags": [
+    "teasing",
+    "public",
+    "mod_side",
+    "mod_discreet",
+    "mod_quest_tease",
+    "mod_observed"
+   ],
+   "beat": "nsfw_mod_ford_cover"
+  },
+  {
+   "id": "s02_ford__cover_close",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "缝里只容得下两个人侧身站着。你的手从她皮甲下摆探进去，她的腰先是一绷，接着软下来，整个人往你身上靠。",
+   "next": "s02_ford__cover_close__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "spotted_lookouts",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "ford_wary",
+      "key": "skill.insight",
+      "label": "看穿眼线",
+      "duration": "scene",
+      "value": 1
+     }
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 2
+    },
+    {
+     "kind": "relationship",
+     "npc": "wren",
+     "delta": 3
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__cover_close__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "……灰帽子在点烟。打火石，打了三下才着。",
+   "next": "s02_ford__cover_close__3"
+  },
+  {
+   "id": "s02_ford__cover_close__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她咬着你的衣领报数，每说几个字就停一下，因为你的手指没停。外头有人推着鱼车过去，木轮在跳板上咯噔咯噔地响，正好盖住她咽回去的那口气。",
+   "next": "s02_ford__cover_close__4"
+  },
+  {
+   "id": "s02_ford__cover_close__4",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "补网的那个走了，往税馆那边去的。老大，你再这样，我要数错了。",
+   "next": "s02_ford__cover_close__5"
+  },
+  {
+   "id": "s02_ford__cover_close__5",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她勾起一条腿缠住你的腰。盐包被你们撞得往里陷了一寸，粗盐粒从麻袋缝里簌簌往下漏，落进她的领口，落了你一手。\n她没数错。一只手攥着你的腰带，另一只手在你背上比划：三个眼线，两个盯船，一个跟着你的影子走。等她比划完，细辫散了，嘴唇也肿了一点。",
+   "next": "s02_ford__cover_close__6"
+  },
+  {
+   "id": "s02_ford__cover_close__6",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "记下了。……这笔账，晚上再算。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__cover_near",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "你的手刚滑到她腰后，盐包那头冒出一张圆脸——卖烤鱼的半身人，手里还举着一串鱼。\n烤鱼小贩：哎哟，打扰了！两位慢慢来，鱼给你们留着！\n他扭头就走，嗓门大得半个码头都听见了。葳恩把脸埋在你胸口，笑得肩膀直抖，抖够了才抬头。",
+   "next": "s02_ford__cover_near__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "spotted_lookouts",
+     "value": true
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 1
+    },
+    {
+     "kind": "relationship",
+     "npc": "wren",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__cover_near__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "灰帽子回头看了一眼，一看是对野鸳鸯，又转回去了。也好，现在全码头都当你是来找乐子的，没人当你是来找麻烦的。",
+   "next": "s02_ford__cover_near__3"
+  },
+  {
+   "id": "s02_ford__cover_near__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "趁着那阵哄笑，她数清了两个。第三个只露了一顶帽子，她没看清脸。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__cover_count_node",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "你就这么抱着她，下巴抵着她的发顶。她报一个，你在心里记一个。",
+   "next": "s02_ford__cover_count_node__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "spotted_lookouts",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "ford_wary",
+      "key": "skill.insight",
+      "label": "看穿眼线",
+      "duration": "scene",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__cover_count_node__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "灰帽子、补网的，还有一个蹲在船头假装钓鱼的——那根竿子上连饵都没挂。\n……老大，你心跳好快。我就当是为了眼线。",
+   "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__hub",

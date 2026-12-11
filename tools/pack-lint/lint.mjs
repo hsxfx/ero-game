@@ -403,6 +403,7 @@ function crossCheck(pack) {
   for (const kind of ['hero', 'villain']) {
     if (!(beats.nsfw_beats ?? []).some((b) => b.path === kind)) errors.push(`no nsfw beat for path ${kind}`);
   }
+  checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared });
 
   return {
     scenes: scenes.size,
@@ -414,6 +415,123 @@ function crossCheck(pack) {
     choices: [...scenes.values()].reduce((n, s) => n + s.nodes.reduce((m, x) => m + (x.choices?.length ?? 0), 0), 0),
     lines: [...scenes.values()].reduce((n, s) => n + s.nodes.reduce((m, x) => m + (x.lines?.length ?? 0), 0), 0),
   };
+}
+
+// Intimate modules (docs/intimate-modules.md): optional side branches that never replace a main beat.
+const WATCHED_KINDS = new Set(['exhibition', 'discreet', 'observed']);
+const OBSERVER_CONSENT = /同意|自愿|看不见|看不清|consent/i;
+const truthy = (v) => v !== false && v !== 0 && v !== '' && v != null;
+const fullKey = (sceneId, target) => (target.includes(':') ? target : `${sceneId}:${target}`);
+
+function flagsSetBy(effects = []) {
+  return effects.filter((e) => e.op === 'flag' && truthy(e.value)).map((e) => e.id);
+}
+
+function nodeEffects(node) {
+  return [
+    ...(node.onEnter ?? []),
+    ...(node.choices ?? []).flatMap((c) => [...(c.effects ?? []), ...(c.check ? checkOutcomes(c.check).flatMap((o) => o.effects ?? []) : [])]),
+  ];
+}
+
+function choiceTargets(sceneId, ch) {
+  return [ch.goto, ...(ch.check ? checkOutcomes(ch.check).map((o) => o.goto) : [])].filter(Boolean).map((t) => fullKey(sceneId, t));
+}
+
+function checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared }) {
+  for (const [id, b] of nsfwBeats) {
+    const m = b.module;
+    if (!m) continue;
+    const where = `nsfw beat ${id} module`;
+    if (new Set(m.kinds).size !== m.kinds.length) errors.push(`${where}: duplicate kinds`);
+    const host = nodeAt(m.host);
+    if (!host) {
+      errors.push(`${where}: host ${m.host} does not resolve`);
+      continue;
+    }
+    if (!nodeAt(m.rejoin)) {
+      errors.push(`${where}: rejoin ${m.rejoin} does not resolve`);
+      continue;
+    }
+    const [entryKey, entryId] = m.entry.split('#');
+    const entry = entryKey === m.host ? (host.choices ?? []).find((c) => c.id === entryId) : undefined;
+    if (!entry) {
+      errors.push(`${where}: entry ${m.entry} is not a choice on host ${m.host}`);
+      continue;
+    }
+    if (!entry.text.startsWith('〔附加')) errors.push(`${where}: entry choice text must start with 〔附加…〕 so players see it is optional`);
+    if (entry.check || !entry.goto) {
+      errors.push(`${where}: entry must go straight to the beat's proposal node (no roll on the way in)`);
+      continue;
+    }
+    const hostScene = m.host.split(':')[0];
+    const startKey = fullKey(hostScene, entry.goto);
+    const start = nodeAt(startKey);
+    if (start?.nsfw?.beat !== id || !proposals.has(startKey)) errors.push(`${where}: entry must lead to a proposal node (accept/refuse/alternate) of ${id}`);
+    const skips = (host.choices ?? []).filter((c) => c !== entry);
+    if (!skips.length) errors.push(`${where}: host ${m.host} needs a choice that skips the module`);
+
+    // Everything reachable from the entry, up to the rejoin node or back at the host.
+    const stops = new Set([m.rejoin, m.host]);
+    const region = new Set();
+    for (const stack = [startKey]; stack.length; ) {
+      const k = stack.pop();
+      if (stops.has(k) || region.has(k)) continue;
+      region.add(k);
+      stack.push(...(edges.get(k) ?? []));
+    }
+    if (region.size > 60) {
+      errors.push(`${where}: ${region.size} nodes reachable before ${m.rejoin}; the module leaks into the main flow`);
+      continue;
+    }
+    for (const k of region) {
+      const node = nodeAt(k);
+      const ctx = `${where}: node ${k}`;
+      if (node.end) errors.push(`${ctx} ends the chapter; modules must return to the main flow`);
+      if (node.encounter) errors.push(`${ctx} starts a fight; modules never replace main beats`);
+      const fx = nodeEffects(node);
+      if (fx.some((e) => e.op === 'flag' && e.id === 'path')) errors.push(`${ctx} commits a path; leave moral pivots to the main beat`);
+      if (fx.some((e) => e.op === 'recruit' || e.op === 'dismiss')) errors.push(`${ctx} recruits or dismisses a companion`);
+      if (node.nsfw && node.nsfw.beat !== id) errors.push(`${ctx} belongs to another nsfw beat (${node.nsfw.beat})`);
+      const seen = new Set();
+      let back = false;
+      for (const stack = [k]; stack.length && !back; ) {
+        const cur = stack.pop();
+        if (stops.has(cur)) back = true;
+        else if (!seen.has(cur) && region.has(cur)) {
+          seen.add(cur);
+          stack.push(...(edges.get(cur) ?? []));
+        }
+      }
+      if (!back) errors.push(`${ctx} never returns to ${m.rejoin}`);
+    }
+
+    // A carried plot flag must also be reachable by a player who skips the module.
+    const shared = new Set([...flagsSetBy(host.onEnter), ...flagsSetBy(nodeAt(m.rejoin).onEnter)]);
+    const inside = new Set([...region].flatMap((k) => flagsSetBy(nodeEffects(nodeAt(k)))));
+    const outside = new Set(skips.flatMap((c) => [...flagsSetBy(c.effects), ...(c.check ? checkOutcomes(c.check).flatMap((o) => flagsSetBy(o.effects)) : [])]));
+    const visited = new Set();
+    for (const stack = skips.flatMap((c) => choiceTargets(hostScene, c)); stack.length && visited.size < 200; ) {
+      const k = stack.pop();
+      if (stops.has(k) || visited.has(k) || region.has(k)) continue;
+      visited.add(k);
+      const node = nodeAt(k);
+      if (!node) continue;
+      for (const f of flagsSetBy(nodeEffects(node))) outside.add(f);
+      stack.push(...(edges.get(k) ?? []));
+    }
+    for (const f of m.carries ?? []) {
+      if (!flagsDeclared.has(f)) errors.push(`${where}: carried flag ${f} is not declared in beats.flags`);
+      if (!inside.has(f) && !shared.has(f)) warnings.push(`${where}: carries ${f} but no module route sets it`);
+      if (!outside.has(f) && !shared.has(f)) errors.push(`${where}: ${f} is only reachable through the module; players who skip it must get it too`);
+    }
+
+    for (const o of m.observers ?? []) if (!chars.has(o)) errors.push(`${where}: unknown observer ${o}`);
+    if (m.kinds.some((k) => WATCHED_KINDS.has(k)) && !OBSERVER_CONSENT.test(m.observer_consent ?? '')) {
+      errors.push(`${where}: ${m.kinds.filter((k) => WATCHED_KINDS.has(k)).join('/')} needs observer_consent stating who agreed to watch or why nobody can see`);
+    }
+    if (m.kinds.includes('exhibition') && !(m.observers ?? []).length) errors.push(`${where}: exhibition needs at least one consenting observer`);
+  }
 }
 
 const pack = loadPack();

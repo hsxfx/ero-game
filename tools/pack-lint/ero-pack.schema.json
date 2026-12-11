@@ -2092,6 +2092,9 @@
               "gate": {
                 "type": "string",
                 "description": "How the beat is gated beyond its path (e.g. a hidden bloodline)."
+              },
+              "module": {
+                "$ref": "#/$defs/intimateModule"
               }
             }
           }
@@ -2288,6 +2291,61 @@
               }
             }
           }
+        }
+      }
+    },
+    "intimateModule": {
+      "type": "object",
+      "description": "Optional add-on that rides on a main-beat node (docs/intimate-modules.md): entered by one optional choice on the host, every route ends at rejoin, plot flags it carries are also reachable without it.",
+      "required": [
+        "kinds",
+        "host",
+        "entry",
+        "rejoin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "exhibition",
+              "discreet",
+              "quest_tease",
+              "mid_task",
+              "observed"
+            ]
+          }
+        },
+        "host": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+:[a-z0-9_]+$"
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+:[a-z0-9_]+#[a-z0-9_]+$"
+        },
+        "rejoin": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+:[a-z0-9_]+$"
+        },
+        "carries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "observers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "observer_consent": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

@@ -565,6 +565,7 @@ class Compiler {
     const branches = nb.moral_die ? this.branchesFrom(sc, nb.moral_die.table, undefined, undefined) : undefined;
     // The moral die colours what happened, so it only rides on a successful proposal.
     const withBranches = (o: RtOutcome): RtOutcome => (branches && Object.keys(branches).length ? { ...o, moral_branches: branches } : o);
+    const tags = nb.module ? [...new Set([...nb.tags, "mod_side", ...nb.module.kinds.map((k) => `mod_${k}`)])] : nb.tags;
     const choices: RtChoice[] = [];
     const make = (id: string, label: string, checkId: string | undefined, extra: Effect[] | undefined, requires?: Condition): RtChoice => {
       const ch = checkId ? this.t.checks.find((x) => x.id === checkId) : undefined;
@@ -577,7 +578,7 @@ class Compiler {
         ...(reqs.length ? { requires: reqs } : {}),
         ...(staminaCost > 0 ? { stamina_cost: staminaCost } : {}),
         ...(effects.length ? { effects } : {}),
-        tags: nb.tags,
+        tags,
       };
       const success = this.outcome(nb.outcomes.success.text, [...(ch?.success.effects ?? []), ...nb.outcomes.success.effects], okNext);
       if (ch) {
@@ -635,7 +636,7 @@ class Compiler {
       ...(slot ? { background: slot } : {}),
       consent: true,
       participants: [PC_ID, ...nb.participants],
-      tags: nb.tags,
+      tags,
       choices,
       rules_refs: ["house_intimacy"],
     };

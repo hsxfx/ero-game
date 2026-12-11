@@ -48,6 +48,12 @@ jobs:
         run: |
           node tools/pack-lint/lint.mjs packs/ch04_sunken_bell/studio
           node tools/pack-export/export.mjs packs/ch04_sunken_bell/studio --check
+      - name: Intimate prose QA (docs/intimate-modules.md)
+        run: |
+          node --test tools/prose-qa/intimate.test.mjs
+          for c in ch01_elven_border_tavern ch02_ashen_ford ch03_saltmist_harbor ch04_sunken_bell; do
+            node tools/prose-qa/intimate.mjs packs/$c/studio
+          done
       - name: Art pipeline tests and art check
         run: |
           node --test tools/art-pipeline/art.test.mjs
