@@ -1,0 +1,179 @@
+class_name RulesChecks
+extends RefCounted
+## SRD 5.1 "Using Ability Scores": ability checks, skill checks, saving throws,
+## contests, group checks and passive checks. Every result carries a breakdown
+## and `rule_refs` so the UI can explain the roll and the wiki can highlight it.
+
+
+static func check_keys(ability: String, skill: String) -> Array:
+	var keys := ["check.all", "check." + ability]
+	if skill != "":
+		keys.append("skill." + skill)
+	return keys
+
+
+static func check_bonus(c: Creature, ability: String, skill: String = "") -> Dictionary:
+	var parts: Array = []
+	var total := c.ability_mod(ability)
+	parts.append({"label": Srd.ABILITY_NAMES.get(ability, ability), "value": total})
+	if skill != "":
+		if skill in c.expertise:
+			parts.append({"label": "Expertise", "value": c.prof_bonus() * 2})
+			total += c.prof_bonus() * 2
+		elif skill in c.skill_profs:
+			parts.append({"label": "Proficiency", "value": c.prof_bonus()})
+			total += c.prof_bonus()
+	if ability == "cha" and c.charm_bonus() > 0:
+		parts.append({"label": "Charm", "value": c.charm_bonus()})
+		total += c.charm_bonus()
+	var keys := check_keys(ability, skill)
+	for b in c.modifier_breakdown(keys):
+		if b.has("value"):
+			parts.append(b)
+	total += c.modifier_total(keys)
+	return {"total": total, "parts": parts}
+
+
+static func _check_adv(c: Creature, ability: String, keys: Array, opts: Dictionary) -> Dictionary:
+	var adv_src: Array = []
+	var dis_src: Array = []
+	if opts.get("advantage", false):
+		adv_src.append(str(opts.get("advantage_source", "Situation")))
+	if opts.get("disadvantage", false):
+		dis_src.append(str(opts.get("disadvantage_source", "Situation")))
+	if c.has_mode(keys, "adv"):
+		adv_src.append("Effect")
+	if c.has_mode(keys, "dis"):
+		dis_src.append("Effect")
+	if c.has_condition("poisoned"):
+		dis_src.append("Poisoned")
+	if c.has_condition("frightened"):
+		dis_src.append("Frightened")
+	if c.is_spent() and ability in ["str", "dex", "con"]:
+		dis_src.append("Spent (0 stamina)")
+	return {
+		"mode": Dice.combine_adv(not adv_src.is_empty(), not dis_src.is_empty()),
+		"advantage_sources": adv_src, "disadvantage_sources": dis_src,
+	}
+
+
+## Ability (or skill) check. Natural 20/1 have no special effect on checks (SRD).
+static func ability_check(c: Creature, ability: String, skill: String, dc, dice: Dice, opts: Dictionary = {}) -> Dictionary:
+	if skill != "" and ability == "":
+		ability = Srd.skill_ability(skill)
+	var keys := check_keys(ability, skill)
+	var bonus := check_bonus(c, ability, skill)
+	var advinfo := _check_adv(c, ability, keys, opts)
+	var r := dice.d20(advinfo.mode)
+	var extra := int(opts.get("bonus", 0))
+	for p in opts.get("bonus_parts", []):
+		bonus.parts.append(p)
+		extra += int(p.value)
+	var total: int = r.natural + bonus.total + extra
+	c.modifier_total(keys, true)
+	var dc_i := Srd.resolve_dc(dc)
+	var refs := ["ability_checks", "advantage_disadvantage"] if advinfo.mode != Dice.Adv.NORMAL else ["ability_checks"]
+	if skill != "":
+		refs.append("skills")
+		refs.append("proficiency_bonus")
+	return {
+		"type": "check", "actor": c.id, "ability": ability, "skill": skill,
+		"natural": r.natural, "rolls": r.rolls, "adv": advinfo.mode,
+		"advantage_sources": advinfo.advantage_sources, "disadvantage_sources": advinfo.disadvantage_sources,
+		"bonus": bonus.total + extra, "parts": bonus.parts, "total": total,
+		"dc": dc_i, "success": total >= dc_i, "margin": total - dc_i, "rule_refs": refs,
+	}
+
+
+static func save_bonus(c: Creature, ability: String) -> Dictionary:
+	var parts: Array = [{"label": Srd.ABILITY_NAMES.get(ability, ability), "value": c.ability_mod(ability)}]
+	var total := c.ability_mod(ability)
+	if ability in c.save_profs:
+		parts.append({"label": "Proficiency", "value": c.prof_bonus()})
+		total += c.prof_bonus()
+	var keys := ["save.all", "save." + ability]
+	for b in c.modifier_breakdown(keys):
+		if b.has("value"):
+			parts.append(b)
+	total += c.modifier_total(keys)
+	return {"total": total, "parts": parts}
+
+
+static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dictionary = {}) -> Dictionary:
+	var keys := ["save.all", "save." + ability]
+	var adv_src: Array = []
+	var dis_src: Array = []
+	if opts.get("advantage", false):
+		adv_src.append("Situation")
+	if opts.get("disadvantage", false):
+		dis_src.append("Situation")
+	if c.has_mode(keys, "adv"):
+		adv_src.append("Effect")
+	if c.has_mode(keys, "dis"):
+		dis_src.append("Effect")
+	if c.has_condition("dodging") and ability == "dex":
+		adv_src.append("Dodge")
+	var mode := Dice.combine_adv(not adv_src.is_empty(), not dis_src.is_empty())
+	var b := save_bonus(c, ability)
+	var r := dice.d20(mode)
+	c.modifier_total(keys, true)
+	var total: int = r.natural + b.total
+	var dc_i := Srd.resolve_dc(dc)
+	# Paralyzed/stunned/unconscious creatures automatically fail STR and DEX saves.
+	var auto_fail := ability in ["str", "dex"] and (c.has_condition("unconscious") or c.has_condition("paralyzed") or c.has_condition("stunned"))
+	return {
+		"type": "save", "actor": c.id, "ability": ability, "natural": r.natural, "rolls": r.rolls,
+		"adv": mode, "bonus": b.total, "parts": b.parts, "total": total, "dc": dc_i,
+		"success": total >= dc_i and not auto_fail, "auto_fail": auto_fail,
+		"rule_refs": ["saving_throws"],
+	}
+
+
+## Contest: higher total wins; ties keep the status quo (defender wins).
+static func contest(a: Creature, a_ability: String, a_skill: String, b: Creature, b_ability: String, b_skill: String, dice: Dice) -> Dictionary:
+	var ra := ability_check(a, a_ability, a_skill, 0, dice)
+	var rb := ability_check(b, b_ability, b_skill, 0, dice)
+	return {"type": "contest", "attacker": ra, "defender": rb, "attacker_wins": ra.total > rb.total, "rule_refs": ["contests"]}
+
+
+## Group check: succeeds if at least half the group succeeds.
+static func group_check(members: Array, ability: String, skill: String, dc, dice: Dice) -> Dictionary:
+	var results: Array = []
+	var ok := 0
+	for m in members:
+		var r := ability_check(m, ability, skill, dc, dice)
+		results.append(r)
+		if r.success:
+			ok += 1
+	return {"type": "group", "results": results, "successes": ok, "success": ok * 2 >= members.size(), "rule_refs": ["group_checks"]}
+
+
+static func passive_score(c: Creature, ability: String, skill: String = "") -> int:
+	var keys := check_keys(ability, skill)
+	var v: int = 10 + check_bonus(c, ability, skill).total
+	var has_adv := c.has_mode(keys, "adv")
+	var has_dis := c.has_mode(keys, "dis") or c.has_condition("poisoned")
+	var mode := Dice.combine_adv(has_adv, has_dis)
+	if mode == Dice.Adv.ADVANTAGE:
+		v += 5
+	elif mode == Dice.Adv.DISADVANTAGE:
+		v -= 5
+	return v
+
+
+static func describe(r: Dictionary) -> String:
+	var what := ""
+	if r.get("type") == "save":
+		what = "%s save" % Srd.ABILITY_NAMES.get(r.ability, r.ability)
+	elif r.get("skill", "") != "":
+		what = "%s (%s)" % [str(r.skill).capitalize().replace("_", " "), Srd.ABILITY_NAMES.get(r.ability, r.ability)]
+	else:
+		what = "%s check" % Srd.ABILITY_NAMES.get(r.get("ability", ""), r.get("ability", ""))
+	var adv := ""
+	if r.adv == Dice.Adv.ADVANTAGE:
+		adv = " adv %s" % str(r.rolls)
+	elif r.adv == Dice.Adv.DISADVANTAGE:
+		adv = " dis %s" % str(r.rolls)
+	return "%s: d20=%d%s %s = %d vs DC %d -> %s" % [
+		what, r.natural, adv, Srd.fmt_mod(r.bonus), r.total, r.dc,
+		"SUCCESS" if r.success else "FAILURE"]

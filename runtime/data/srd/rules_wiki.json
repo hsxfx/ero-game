@@ -1,0 +1,244 @@
+{
+ "attribution": "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Entries below are condensed and adapted; ero-game house rules are marked separately.",
+ "license": "CC-BY-4.0 (SRD entries); house entries MIT with the project",
+ "entries": [
+  {
+   "id": "ability_scores",
+   "title": "Ability Scores",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "Six abilities describe a creature: Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Each score (usually 1-30) gives a modifier equal to (score - 10) / 2, rounded down. A score of 10-11 is +0; 14-15 is +2; 8-9 is -1."
+  },
+  {
+   "id": "ability_checks",
+   "title": "Ability Checks",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "When the outcome of an action is uncertain, roll a d20, add the relevant ability modifier and any applicable bonuses, and compare the total to a Difficulty Class (DC). Meet or beat the DC to succeed. Unlike attacks, a natural 20 or 1 on an ability check has no special effect."
+  },
+  {
+   "id": "difficulty_class",
+   "title": "Difficulty Classes",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "Typical DCs: Very easy 5, Easy 10, Medium 15, Hard 20, Very hard 25, Nearly impossible 30."
+  },
+  {
+   "id": "skills",
+   "title": "Skills",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "Each skill is tied to an ability (e.g. Athletics to Strength, Stealth to Dexterity, Persuasion to Charisma). If you are proficient in a skill, add your proficiency bonus to checks with it. Expertise doubles that bonus."
+  },
+  {
+   "id": "proficiency_bonus",
+   "title": "Proficiency Bonus",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "Your proficiency bonus is +2 at levels 1-4, +3 at 5-8, +4 at 9-12, +5 at 13-16 and +6 at 17-20. It is added to attacks with proficient weapons, proficient skills and saving throws, and spell save DCs. It is never added more than once to the same roll."
+  },
+  {
+   "id": "advantage_disadvantage",
+   "title": "Advantage and Disadvantage",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "With advantage, roll two d20s and use the higher; with disadvantage, use the lower. Multiple sources do not stack. If you have both advantage and disadvantage, they cancel and you roll one d20."
+  },
+  {
+   "id": "saving_throws",
+   "title": "Saving Throws",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "A saving throw resists a spell, trap or other threat: roll a d20, add the ability modifier and your proficiency bonus if proficient in that save. The DC is set by the effect; for spells it is 8 + proficiency bonus + spellcasting ability modifier."
+  },
+  {
+   "id": "contests",
+   "title": "Contests",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "When two creatures oppose each other, both make checks. The higher total wins. On a tie, the situation stays as it was before the contest."
+  },
+  {
+   "id": "group_checks",
+   "title": "Group Checks",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "When a group attempts something together, each member makes the check. If at least half the group succeeds, the whole group succeeds."
+  },
+  {
+   "id": "passive_checks",
+   "title": "Passive Checks",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "A passive check is 10 + all modifiers that normally apply. Advantage adds 5; disadvantage subtracts 5. It is used for checks made without rolling, such as noticing a hidden threat (passive Perception)."
+  },
+  {
+   "id": "initiative",
+   "title": "Initiative",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "At the start of combat, every participant makes a Dexterity check to determine initiative. Creatures act in order from highest to lowest; the order stays the same every round."
+  },
+  {
+   "id": "combat_turns",
+   "title": "Rounds and Turns",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Combat proceeds in rounds of about six seconds. On your turn you can move and take one action. You may also take one bonus action if a feature allows it, and one reaction per round, which can happen on another creature's turn."
+  },
+  {
+   "id": "actions_in_combat",
+   "title": "Actions in Combat",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Common actions include Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search and Use an Object (such as drinking a potion)."
+  },
+  {
+   "id": "dodge",
+   "title": "Dodge",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Until the start of your next turn, attack rolls against you have disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage."
+  },
+  {
+   "id": "reactions",
+   "title": "Reactions",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "A reaction is an instant response to a trigger and can be used once per round. Example: the Protection fighting style lets a creature with a shield impose disadvantage on an attack against an adjacent ally."
+  },
+  {
+   "id": "attack_rolls",
+   "title": "Attack Rolls",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Roll a d20 and add your ability modifier (Strength for melee, Dexterity for ranged or finesse) plus your proficiency bonus if proficient. If the total equals or exceeds the target's Armor Class, the attack hits. A natural 1 always misses; a natural 20 always hits."
+  },
+  {
+   "id": "armor_class",
+   "title": "Armor Class",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Armor Class (AC) represents how hard a creature is to hit, determined by armor, shield, Dexterity and other features."
+  },
+  {
+   "id": "damage_rolls",
+   "title": "Damage Rolls",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "On a hit, roll the weapon or spell's damage dice and add the same ability modifier used for the attack. Damage reduces hit points."
+  },
+  {
+   "id": "critical_hits",
+   "title": "Critical Hits",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "On a natural 20 attack roll, roll all of the attack's damage dice twice and add them together, then add modifiers as normal. Melee hits against an unconscious creature within 5 feet are also critical."
+  },
+  {
+   "id": "dropping_to_0_hp",
+   "title": "Dropping to 0 Hit Points",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Monsters typically die at 0 hit points. A player character at 0 falls unconscious. If the leftover damage equals or exceeds their hit point maximum, they die instantly. Any healing brings them back to consciousness."
+  },
+  {
+   "id": "death_saving_throws",
+   "title": "Death Saving Throws",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "An unconscious character at 0 HP rolls a d20 at the start of each turn: 10 or higher is a success, lower is a failure. Three successes: stable. Three failures: death. A natural 1 counts as two failures; a natural 20 restores 1 HP. Taking damage at 0 HP adds a failure (two on a critical)."
+  },
+  {
+   "id": "resting",
+   "title": "Resting",
+   "category": "Adventuring",
+   "source": "srd5.1",
+   "body": "A short rest (an hour) lets characters recover some features. A long rest (eight hours) restores all lost hit points and most expended resources such as spell slots."
+  },
+  {
+   "id": "conditions",
+   "title": "Conditions",
+   "category": "Adventuring",
+   "source": "srd5.1",
+   "body": "Conditions alter capabilities. Examples: Poisoned (disadvantage on attacks and ability checks); Prone (melee attacks against you have advantage, ranged attacks disadvantage); Unconscious (incapacitated, attacks against you have advantage, you fail Strength and Dexterity saves); Frightened (disadvantage on checks and attacks while the source is in sight)."
+  },
+  {
+   "id": "spellcasting",
+   "title": "Spellcasting",
+   "category": "Magic",
+   "source": "srd5.1",
+   "body": "Casters expend spell slots to cast leveled spells; cantrips cost nothing. Spell save DC = 8 + proficiency bonus + spellcasting ability modifier. Spell attack bonus = proficiency bonus + spellcasting ability modifier."
+  },
+  {
+   "id": "character_advancement",
+   "title": "Character Advancement",
+   "category": "Adventuring",
+   "source": "srd5.1",
+   "body": "Characters gain experience points (XP) and advance at thresholds: 300 XP for level 2, 900 for 3, 2,700 for 4, 6,500 for 5. Each level raises hit points; proficiency bonus increases at levels 5, 9, 13 and 17."
+  },
+  {
+   "id": "house_charm",
+   "title": "Charm (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Charm is an ero-game resource earned in story and intimate scenes. Every 20 Charm grants +1 to all Charisma checks (maximum +3). Charm does not apply to attacks or saving throws."
+  },
+  {
+   "id": "house_stamina",
+   "title": "Stamina (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Stamina (default 10) is spent by intimate scene options and some story actions. At 0 stamina you are Spent: disadvantage on Strength, Dexterity and Constitution checks. A long rest restores stamina."
+  },
+  {
+   "id": "house_intimacy",
+   "title": "Intimate Scenes (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Intimate scenes are part of the main story and always resolve into numbers: options cost stamina, may call for a check, and grant charm, affinity, temporary modifiers (e.g. +1 to Persuasion until the next long rest) or stat changes. If your affinity with a partner is 10 or more, checks in that scene have advantage. All participants are consenting adults."
+  },
+  {
+   "id": "house_companion_modes",
+   "title": "Companion Modes (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "You control only your character. Companions follow one of three modes. Follow: focus your last target and heal allies below 25% HP. Attack: hunt the weakest enemy with the highest-damage option. Defend: guard you with their reaction, heal you below 50% HP and strike whoever hit you."
+  },
+  {
+   "id": "house_defeat",
+   "title": "Defeat (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Losing a story fight is not a game over: the party comes to with 1 HP and the story branches. After a won fight, downed allies are stabilized at 1 HP."
+  },
+  {
+   "id": "alignment",
+   "title": "Alignment",
+   "category": "Core",
+   "source": "srd5.1",
+   "body": "Alignment broadly describes a creature's moral and personal attitudes on two axes: law versus chaos and good versus evil. The nine combinations are Lawful Good, Neutral Good, Chaotic Good, Lawful Neutral, Neutral, Chaotic Neutral, Lawful Evil, Neutral Evil and Chaotic Evil."
+  },
+  {
+   "id": "house_morality",
+   "title": "Morality and Paths (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Your choices move two hidden-to-numbers axes, Good/Evil and Law/Chaos, each from -100 to +100. At +/-25 or beyond, your alignment shifts (e.g. Chaotic Evil). Some choices are mutually exclusive: taking one closes the others for good. Heroic and villainous routes are both fully playable, including their adult scenes; every participant is a consenting adult either way. NPCs who share your values give +1/+2 on Charisma checks; those who oppose them give -1/-2."
+  },
+  {
+   "id": "house_reputation",
+   "title": "Reputation (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Each faction tracks your reputation from -100 to +100: Hated (below -60), Distrusted (below -20), Neutral, Trusted (20+), Revered (60+). Every 20 points gives +1 (or -1 when negative, max +/-3) to Charisma checks with members of that faction. Deeds - including who you are seen leaving a back room with - can raise or sink it."
+  },
+  {
+   "id": "house_moral_die",
+   "title": "Moral Die (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "Some checks and choices roll a moral die alongside the d20. The d20 still decides success or failure; the moral die decides how it plays out. Moral total = signed die (d6 gives -2, -1, 0, 0, +1, +2) + your alignment on the relevant axis / 25 (rounded toward zero, -4 to +4) + the leaning of the choice you picked + moral modifiers from effects + companion pull (each companion with affinity 5+ who cares about that axis nudges +/-1, max +/-2). The pack's table maps the total to a branch: by default -3 or lower is Evil, -2 to +2 is Grey, +3 or higher is Heroic."
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "chapters": [
+  {
+   "id": "ch0_tavern",
+   "title": "Lantern-Leaf Tavern",
+   "entry_node": "intro",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "art_tavern_bg",
+    "background_color": "#3b2a24",
+    "hotspots": [
+     {
+      "id": "bar",
+      "label": "Faelwen (bar)",
+      "rect": [
+       540,
+       80,
+       200,
+       70
+      ],
+      "node": "faelwen_hello",
+      "kind": "npc",
+      "color": "#c98f52",
+      "requires": [
+       {
+        "kind": "not_flag",
+        "flag": "robbed_tavern"
+       }
+      ]
+     },
+     {
+      "id": "bar_cold",
+      "label": "Faelwen (cold stare)",
+      "rect": [
+       540,
+       80,
+       200,
+       70
+      ],
+      "node": "faelwen_cold",
+      "kind": "npc",
+      "color": "#806050",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "robbed_tavern"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "faelwen_cold_done"
+       }
+      ]
+     },
+     {
+      "id": "lyra",
+      "label": "Lyra (corner table)",
+      "rect": [
+       120,
+       200,
+       140,
+       90
+      ],
+      "node": "lyra_intro",
+      "kind": "npc",
+      "color": "#8fd3c7",
+      "requires": [
+       {
+        "kind": "not_in_party",
+        "companion": "lyra"
+       }
+      ]
+     },
+     {
+      "id": "mirelle",
+      "label": "Mirelle (hearth)",
+      "rect": [
+       1020,
+       200,
+       140,
+       90
+      ],
+      "node": "mirelle_intro",
+      "kind": "npc",
+      "color": "#9fb46a",
+      "requires": [
+       {
+        "kind": "not_in_party",
+        "companion": "mirelle"
+       }
+      ]
+     },
+     {
+      "id": "board",
+      "label": "Notice board",
+      "rect": [
+       1100,
+       420,
+       120,
+       80
+      ],
+      "node": "board",
+      "kind": "object",
+      "color": "#a38b6d"
+     },
+     {
+      "id": "backdoor",
+      "label": "Back alley door",
+      "rect": [
+       40,
+       520,
+       90,
+       140
+      ],
+      "node": "brawl_start",
+      "kind": "door",
+      "color": "#704040",
+      "hostile": true,
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "heard_rumor"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "brawl_done"
+       }
+      ]
+     },
+     {
+      "id": "dice",
+      "label": "Faelwen's dice table",
+      "rect": [
+       760,
+       300,
+       140,
+       80
+      ],
+      "node": "dice_game",
+      "kind": "object",
+      "color": "#d07aa0",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "met_faelwen"
+       }
+      ]
+     },
+     {
+      "id": "backroom",
+      "label": "Quiet back room",
+      "rect": [
+       300,
+       560,
+       150,
+       100
+      ],
+      "node": "lyra_backroom",
+      "kind": "door",
+      "color": "#b06090",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "lyra"
+       },
+       {
+        "kind": "flag",
+        "flag": "brawl_done"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "lyra_backroom_done"
+       },
+       {
+        "kind": "relationship",
+        "npc": "lyra",
+        "op": ">=",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "id": "stairs",
+      "label": "Rooms upstairs (rest)",
+      "rect": [
+       860,
+       560,
+       150,
+       100
+      ],
+      "node": "rest_room",
+      "kind": "door",
+      "color": "#6070a0"
+     },
+     {
+      "id": "exit",
+      "label": "Road east (end chapter)",
+      "rect": [
+       1150,
+       600,
+       110,
+       90
+      ],
+      "node": "chapter_end",
+      "kind": "door",
+      "color": "#e0d070",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "brawl_done"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

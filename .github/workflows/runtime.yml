@@ -1,0 +1,62 @@
+name: runtime
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "runtime/**"
+      - "packs/**"
+      - ".github/workflows/runtime.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.3"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate packs against shared schema
+        run: |
+          pip install jsonschema
+          python3 packs/schema/validate_pack.py runtime/packs
+          if [ -d packs/chapter-1 ]; then python3 packs/schema/validate_pack.py packs/chapter-1; fi
+
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot
+
+      - name: Import project
+        working-directory: runtime
+        run: ~/godot/godot --headless --path . --import 2>&1 | tee ../import.log || true
+
+      - name: Unit tests
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee ../tests.log
+          if grep -q "SCRIPT ERROR" ../tests.log; then echo "::error::GDScript errors during tests"; exit 1; fi
+
+      - name: Boot smoke test
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . -- --smoke-test 2>&1 | tee ../smoke.log
+          grep -q "SMOKE OK" ../smoke.log
+          if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot"; exit 1; fi

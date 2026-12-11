@@ -1,0 +1,28 @@
+{
+ "encounters": [
+  {
+   "id": "tavern_brawl",
+   "name": "Back-alley bandits",
+   "difficulty": "easy",
+   "monsters": [
+    {
+     "ref": "bandit",
+     "count": 2
+    }
+   ],
+   "xp": 50,
+   "rewards": [
+    {
+     "kind": "item",
+     "item": "potion_healing",
+     "count": 1
+    }
+   ],
+   "rules_refs": [
+    "initiative",
+    "attack_rolls",
+    "death_saving_throws"
+   ]
+  }
+ ]
+}

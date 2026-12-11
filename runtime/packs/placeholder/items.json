@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "Potion of Healing",
+   "description": "Restores 2d4+2 HP (SRD 5.1).",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  }
+ ]
+}

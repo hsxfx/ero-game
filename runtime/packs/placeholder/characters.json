@@ -1,0 +1,376 @@
+{
+ "characters": [
+  {
+   "id": "pc_rowan",
+   "kind": "pc",
+   "name": "Rowan Vale",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "fighter",
+   "level": 1,
+   "hp_per_level": 6,
+   "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 14
+   },
+   "proficiencies": {
+    "skills": [
+     "athletics",
+     "persuasion",
+     "perception",
+     "insight"
+    ],
+    "saves": [
+     "str",
+     "con"
+    ]
+   },
+   "ac": 16,
+   "hp": 12,
+   "attacks": [
+    {
+     "id": "longsword",
+     "name": "Longsword",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d8",
+     "damage_type": "slashing",
+     "range": 5
+    },
+    {
+     "id": "handaxe",
+     "name": "Handaxe (thrown)",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "slashing",
+     "range": 20
+    }
+   ],
+   "features": [
+    {
+     "id": "second_wind",
+     "name": "Second Wind",
+     "type": "heal",
+     "action": "bonus",
+     "heal": "1d10+level",
+     "uses": 1,
+     "recharge": "short_rest",
+     "target": "self"
+    }
+   ],
+   "resources": {
+    "charm": 10,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "tank",
+   "art": {
+    "portrait": "art_pc_portrait"
+   }
+  },
+  {
+   "id": "lyra",
+   "kind": "companion",
+   "name": "Lyra Thistledown",
+   "age": 27,
+   "ancestry": "elf",
+   "class": "cleric",
+   "level": 1,
+   "abilities": {
+    "str": 10,
+    "dex": 12,
+    "con": 13,
+    "int": 10,
+    "wis": 16,
+    "cha": 14
+   },
+   "proficiencies": {
+    "skills": [
+     "medicine",
+     "insight",
+     "religion",
+     "persuasion"
+    ],
+    "saves": [
+     "wis",
+     "cha"
+    ]
+   },
+   "ac": 16,
+   "hp": 9,
+   "hp_per_level": 5,
+   "attacks": [
+    {
+     "id": "mace",
+     "name": "Mace",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "bludgeoning",
+     "range": 5
+    }
+   ],
+   "spell_slots": {
+    "1": 2
+   },
+   "features": [
+    {
+     "id": "healing_word",
+     "name": "Healing Word",
+     "type": "heal",
+     "action": "bonus",
+     "heal": "1d4+mod",
+     "ability": "wis",
+     "slot_level": 1
+    },
+    {
+     "id": "cure_wounds",
+     "name": "Cure Wounds",
+     "type": "heal",
+     "action": "action",
+     "heal": "1d8+mod",
+     "ability": "wis",
+     "slot_level": 1
+    },
+    {
+     "id": "sacred_flame",
+     "name": "Sacred Flame",
+     "type": "save_attack",
+     "action": "action",
+     "save": "dex",
+     "damage": "1d8",
+     "damage_type": "radiant",
+     "ability": "wis"
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 8,
+    "stamina_max": 8
+   },
+   "faction": "lantern_leaf",
+   "values": {
+    "good_evil": 1
+   },
+   "combat_role": "support",
+   "default_mode": "follow",
+   "art": {
+    "portrait": "art_lyra_portrait"
+   },
+   "bio": "A wandering temple healer with a wicked laugh and no patience for bandits."
+  },
+  {
+   "id": "mirelle",
+   "kind": "companion",
+   "name": "Mirelle Oakhart",
+   "age": 31,
+   "ancestry": "elf",
+   "class": "fighter",
+   "level": 1,
+   "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 15,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   },
+   "proficiencies": {
+    "skills": [
+     "athletics",
+     "intimidation"
+    ],
+    "saves": [
+     "str",
+     "con"
+    ]
+   },
+   "ac": 18,
+   "hp": 12,
+   "hp_per_level": 6,
+   "attacks": [
+    {
+     "id": "spear",
+     "name": "Spear",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "features": [
+    {
+     "id": "protection",
+     "name": "Protection",
+     "type": "guard",
+     "action": "free"
+    },
+    {
+     "id": "second_wind",
+     "name": "Second Wind",
+     "type": "heal",
+     "action": "bonus",
+     "heal": "1d10+level",
+     "uses": 1,
+     "recharge": "short_rest",
+     "target": "self"
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "faction": "wardens",
+   "values": {
+    "good_evil": 1,
+    "law_chaos": 1
+   },
+   "combat_role": "tank",
+   "default_mode": "defend",
+   "art": {
+    "portrait": "art_mirelle_portrait"
+   },
+   "bio": "Border warden, shield first, questions later."
+  },
+  {
+   "id": "faelwen",
+   "kind": "npc",
+   "name": "Faelwen",
+   "age": 140,
+   "ancestry": "elf",
+   "level": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 13,
+    "wis": 14,
+    "cha": 16
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "deception",
+     "performance"
+    ]
+   },
+   "ac": 12,
+   "hp": 11,
+   "faction": "lantern_leaf",
+   "values": {
+    "good_evil": 1
+   },
+   "art": {
+    "portrait": "art_faelwen_portrait"
+   },
+   "bio": "Owner of the Lantern-Leaf. Runs the dice table, and the rumours."
+  },
+  {
+   "id": "vessa",
+   "kind": "npc",
+   "name": "Vessa Thornback",
+   "age": 29,
+   "ancestry": "human",
+   "level": 2,
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 12,
+    "int": 11,
+    "wis": 12,
+    "cha": 15
+   },
+   "proficiencies": {
+    "skills": [
+     "deception",
+     "intimidation",
+     "sleight_of_hand"
+    ]
+   },
+   "ac": 13,
+   "hp": 16,
+   "faction": "thornback",
+   "values": {
+    "good_evil": -1,
+    "law_chaos": -1
+   },
+   "art": {
+    "portrait": "art_vessa_portrait"
+   },
+   "bio": "Lieutenant of the Thornback crew. Sharp knives, sharper appetites."
+  },
+  {
+   "id": "bandit",
+   "kind": "monster",
+   "name": "Bandit",
+   "level": 1,
+   "proficiency_bonus": 2,
+   "xp": 25,
+   "abilities": {
+    "str": 11,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "ac": 12,
+   "hp": 11,
+   "attacks": [
+    {
+     "id": "scimitar",
+     "name": "Scimitar",
+     "to_hit": 3,
+     "damage": "1d6+1",
+     "damage_type": "slashing",
+     "range": 5
+    }
+   ],
+   "srd": "Bandit (SRD 5.1)"
+  },
+  {
+   "id": "wolf",
+   "kind": "monster",
+   "name": "Wolf",
+   "level": 1,
+   "proficiency_bonus": 2,
+   "xp": 50,
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   },
+   "ac": 13,
+   "hp": 11,
+   "attacks": [
+    {
+     "id": "bite",
+     "name": "Bite",
+     "to_hit": 4,
+     "damage": "2d4+2",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "features": [
+    {
+     "id": "pack_tactics",
+     "name": "Pack Tactics",
+     "type": "passive"
+    }
+   ],
+   "srd": "Wolf (SRD 5.1)"
+  }
+ ]
+}

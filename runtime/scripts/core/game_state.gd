@@ -1,0 +1,221 @@
+class_name GameState
+extends RefCounted
+## All mutable run state. Serializable via to_save()/load_save(); the pack itself is never saved.
+
+signal changed
+
+const SAVE_FORMAT := 1
+
+var pack: ContentPack
+var creatures := {}
+var party_ids: Array = []
+var companion_modes := {}
+var flags := {}
+var relationships := {}
+var alignment := {"good_evil": 0, "law_chaos": 0}
+var reputation := {}
+## exclusive group -> chosen choice id (mutually exclusive branches)
+var exclusive := {}
+var inventory := {}
+var gold := 0
+var xp := 0
+var chapter_id := ""
+var node_id := ""
+var map_position := Vector2.ZERO
+var used_rules := {}
+var seen_nodes := {}
+var journal: Array = []
+var playtime_s := 0.0
+var rng_seed := 0
+
+
+func _init(p_pack: ContentPack = null) -> void:
+	pack = p_pack
+
+
+func new_game(pc_id: String = "") -> void:
+	creatures.clear()
+	party_ids.clear()
+	flags = pack.start.get("flags", {}).duplicate(true)
+	relationships.clear()
+	var al: Dictionary = pack.start.get("alignment", {})
+	alignment = {"good_evil": int(al.get("good_evil", 0)), "law_chaos": int(al.get("law_chaos", 0))}
+	reputation.clear()
+	for f in pack.factions:
+		reputation[f] = int(pack.factions[f].get("initial", 0))
+	exclusive.clear()
+	inventory = pack.start.get("inventory", {}).duplicate(true)
+	gold = int(pack.start.get("gold", 0))
+	xp = 0
+	var pid := pc_id if pc_id != "" else pack.default_pc_id()
+	party_ids.append(pid)
+	for cid in pack.start.get("party", []):
+		recruit(cid)
+	chapter_id = pack.entry_chapter_id()
+	node_id = ""
+	map_position = Vector2.ZERO
+	used_rules.clear()
+	seen_nodes.clear()
+	journal.clear()
+	playtime_s = 0.0
+	rng_seed = randi()
+	changed.emit()
+
+
+func creature(cid: String) -> Creature:
+	if cid == "pc":
+		cid = pc_id()
+	if creatures.has(cid):
+		return creatures[cid]
+	var d := pack.character(cid)
+	if d.is_empty():
+		return null
+	var c := Creature.from_dict(d)
+	creatures[cid] = c
+	return c
+
+
+func pc_id() -> String:
+	return party_ids[0] if not party_ids.is_empty() else ""
+
+
+func pc() -> Creature:
+	return creature(pc_id())
+
+
+func party() -> Array:
+	return party_ids.map(func(i): return creature(i))
+
+
+func companions() -> Array:
+	return party_ids.slice(1).map(func(i): return creature(i))
+
+
+func recruit(cid: String) -> void:
+	if cid in party_ids or pack.character(cid).is_empty():
+		return
+	party_ids.append(cid)
+	var c := creature(cid)
+	c.faction = "party"
+	if not companion_modes.has(cid):
+		companion_modes[cid] = str(pack.character(cid).get("default_mode", "follow"))
+	changed.emit()
+
+
+func dismiss(cid: String) -> void:
+	if party_ids.find(cid) > 0:
+		party_ids.erase(cid)
+		changed.emit()
+
+
+func set_mode(cid: String, mode: String) -> void:
+	if mode in Combat.MODES and cid in party_ids:
+		companion_modes[cid] = mode
+		changed.emit()
+
+
+func change_alignment(axis: String, delta: int) -> void:
+	alignment[axis] = Morality.clamp_axis(int(alignment.get(axis, 0)) + delta)
+
+
+func change_reputation(faction: String, delta: int) -> void:
+	reputation[faction] = Morality.clamp_axis(int(reputation.get(faction, 0)) + delta)
+
+
+func alignment_name() -> String:
+	return Morality.alignment_name(int(alignment.good_evil), int(alignment.law_chaos))
+
+
+func mark_rules(ids) -> void:
+	for r in ids:
+		used_rules[str(r)] = true
+
+
+func add_journal(text: String) -> void:
+	journal.append(text)
+	if journal.size() > 200:
+		journal = journal.slice(journal.size() - 200)
+
+
+func long_rest() -> void:
+	for c in party():
+		c.long_rest()
+	mark_rules(["resting"])
+
+
+func short_rest() -> void:
+	for c in party():
+		c.short_rest()
+	mark_rules(["resting"])
+
+
+func gain_xp(amount: int) -> void:
+	xp += amount
+	var lvl := Srd.level_for_xp(xp)
+	for c in party():
+		if lvl > c.level:
+			var gained: int = lvl - c.level
+			var per := int(pack.character(c.id).get("hp_per_level", 6))
+			c.level = lvl
+			c.max_hp += gained * maxi(per + c.ability_mod("con"), 1)
+			c.hp = c.max_hp
+			add_journal("%s reached level %d." % [c.name, lvl])
+
+
+func to_save() -> Dictionary:
+	var cs := {}
+	for cid in creatures:
+		cs[cid] = creatures[cid].to_save()
+	return {
+		"format": SAVE_FORMAT,
+		"pack": {"id": pack.id, "version": pack.version, "schema_version": pack.schema_version},
+		"party_ids": party_ids.duplicate(), "companion_modes": companion_modes.duplicate(),
+		"creatures": cs, "flags": flags.duplicate(true), "relationships": relationships.duplicate(),
+		"alignment": alignment.duplicate(), "reputation": reputation.duplicate(), "exclusive": exclusive.duplicate(),
+		"inventory": inventory.duplicate(), "gold": gold, "xp": xp,
+		"chapter_id": chapter_id, "node_id": node_id,
+		"map_position": [map_position.x, map_position.y],
+		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
+		"journal": journal.duplicate(), "playtime_s": playtime_s, "rng_seed": rng_seed,
+	}
+
+
+func load_save(s: Dictionary) -> void:
+	creatures.clear()
+	party_ids = s.get("party_ids", []).duplicate()
+	companion_modes = s.get("companion_modes", {}).duplicate()
+	var cs: Dictionary = s.get("creatures", {})
+	for cid in cs:
+		var c := creature(cid)
+		if c != null:
+			c.load_save(cs[cid])
+	for cid in party_ids.slice(1):
+		var c := creature(cid)
+		if c != null:
+			c.faction = "party"
+	flags = s.get("flags", {}).duplicate(true)
+	relationships = s.get("relationships", {}).duplicate()
+	var al: Dictionary = s.get("alignment", {})
+	alignment = {"good_evil": int(al.get("good_evil", 0)), "law_chaos": int(al.get("law_chaos", 0))}
+	reputation = {}
+	var rep: Dictionary = s.get("reputation", {})
+	for f in rep:
+		reputation[f] = int(rep[f])
+	exclusive = s.get("exclusive", {}).duplicate()
+	inventory = s.get("inventory", {}).duplicate()
+	gold = int(s.get("gold", 0))
+	xp = int(s.get("xp", 0))
+	chapter_id = str(s.get("chapter_id", pack.entry_chapter_id()))
+	node_id = str(s.get("node_id", ""))
+	var mp: Array = s.get("map_position", [0, 0])
+	map_position = Vector2(float(mp[0]), float(mp[1]))
+	used_rules.clear()
+	for r in s.get("used_rules", []):
+		used_rules[r] = true
+	seen_nodes.clear()
+	for n in s.get("seen_nodes", []):
+		seen_nodes[n] = true
+	journal = s.get("journal", []).duplicate()
+	playtime_s = float(s.get("playtime_s", 0.0))
+	rng_seed = int(s.get("rng_seed", 0))
+	changed.emit()

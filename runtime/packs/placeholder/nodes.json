@@ -1,0 +1,1538 @@
+{
+ "nodes": [
+  {
+   "id": "intro",
+   "type": "dialogue",
+   "text": "Rain drums on the leaf-shingled roof of the Lantern-Leaf, last tavern before the elven border. You shake water from your cloak; heads turn - a human this far out is news. (Placeholder chapter: walk with WASD/arrows or tap, press E/Space near a glowing spot.)",
+   "rules_refs": [
+    "ability_checks"
+   ],
+   "choices": [
+    {
+     "text": "Find a seat and look around."
+    }
+   ]
+  },
+  {
+   "id": "faelwen_hello",
+   "type": "dialogue",
+   "speaker": "faelwen",
+   "text": "\"A human with a sword and a pretty face. Either you're lost or you're trouble, {pc}.\" Faelwen slides a cup across the bar.",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "met_faelwen"
+    }
+   ],
+   "choices": [
+    {
+     "id": "charm",
+     "text": "\"Maybe a little of both.\" (smile)",
+     "check": {
+      "skill": "persuasion",
+      "dc": 12
+     },
+     "on_success": {
+      "text": "She laughs and leans in. \"Bandits have been sniffing at my back door. Deal with them and drinks are on me.\"",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "heard_rumor"
+       },
+       {
+        "kind": "relationship",
+        "npc": "faelwen",
+        "delta": 2
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 2
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "\"Mm. Trouble, then.\" She still mentions the bandits out back - for a price.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "heard_rumor"
+       },
+       {
+        "kind": "gold",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "id": "read",
+     "text": "Study her face - what is she worried about?",
+     "check": {
+      "skill": "insight",
+      "dc": 10
+     },
+     "on_success": {
+      "text": "Her eyes keep flicking to the back alley door. Bandits. She nods when you name it.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "heard_rumor"
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "read_faelwen",
+        "key": "skill.insight",
+        "value": 1,
+        "duration": "long_rest",
+        "label": "Read the room"
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "She smiles like a closed door, then mentions bandits anyway.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "heard_rumor"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Just the drink, thanks.",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -1
+      },
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lyra_intro",
+   "type": "dialogue",
+   "speaker": "lyra",
+   "text": "A healer in road-dusty vestments raises her cup. \"You've got the look of someone about to bleed. Want company for it?\"",
+   "choices": [
+    {
+     "text": "\"I'd like that. Join me.\"",
+     "effects": [
+      {
+       "kind": "recruit",
+       "companion": "lyra"
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyra",
+       "delta": 3
+      }
+     ],
+     "next": "lyra_joined"
+    },
+    {
+     "text": "(Flirt) \"Only if you patch me up personally.\"",
+     "check": {
+      "skill": "persuasion",
+      "dc": 13
+     },
+     "on_success": {
+      "text": "\"Personally. Thoroughly.\" She grins and stands.",
+      "effects": [
+       {
+        "kind": "recruit",
+        "companion": "lyra"
+       },
+       {
+        "kind": "relationship",
+        "npc": "lyra",
+        "delta": 6
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 3
+       }
+      ],
+      "next": "lyra_joined"
+     },
+     "on_failure": {
+      "text": "\"Smooth. Not that smooth.\" She joins anyway, smirking.",
+      "effects": [
+       {
+        "kind": "recruit",
+        "companion": "lyra"
+       },
+       {
+        "kind": "relationship",
+        "npc": "lyra",
+        "delta": 1
+       }
+      ],
+      "next": "lyra_joined"
+     }
+    },
+    {
+     "text": "\"Not now.\""
+    }
+   ]
+  },
+  {
+   "id": "lyra_joined",
+   "type": "dialogue",
+   "speaker": "lyra",
+   "rules_refs": [
+    "house_companion_modes"
+   ],
+   "text": "Lyra joins the party. Set her mode in the party bar: Follow, Attack or Defend. You only ever control {pc}.",
+   "choices": [
+    {
+     "text": "Continue"
+    }
+   ]
+  },
+  {
+   "id": "mirelle_intro",
+   "type": "dialogue",
+   "speaker": "mirelle",
+   "text": "A broad-shouldered warden sizes you up over the hearth. \"Humans break easy. Prove you won't.\"",
+   "choices": [
+    {
+     "text": "Arm-wrestle her.",
+     "check": {
+      "skill": "athletics",
+      "dc": 14
+     },
+     "on_success": {
+      "text": "Her knuckles hit the table. She barks a laugh. \"Fine. I'll keep you alive.\"",
+      "effects": [
+       {
+        "kind": "recruit",
+        "companion": "mirelle"
+       },
+       {
+        "kind": "relationship",
+        "npc": "mirelle",
+        "delta": 4
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "Your knuckles hit the table. \"Hm. You need me more than I thought.\" She joins, insufferably smug.",
+      "effects": [
+       {
+        "kind": "recruit",
+        "companion": "mirelle"
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "text": "\"I've got a healer. Pass.\"",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyra"
+      }
+     ],
+     "hidden_if_locked": true
+    },
+    {
+     "text": "Leave her be."
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "type": "check",
+   "text": "Notices flap on the board: bounties, a lost goat, a crude map of the border road.",
+   "rules_refs": [
+    "group_checks"
+   ],
+   "check": {
+    "skill": "investigation",
+    "dc": 11,
+    "actor": "party_best"
+   },
+   "on_success": {
+    "text": "Tucked behind the goat notice: a bandit tally of the tavern's deliveries. They'll hit tonight.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "heard_rumor"
+     },
+     {
+      "kind": "modifier",
+      "target": "party",
+      "id": "forewarned",
+      "key": "initiative",
+      "value": 2,
+      "duration": "encounter",
+      "label": "Forewarned"
+     }
+    ]
+   },
+   "on_failure": {
+    "text": "Mostly goat."
+   }
+  },
+  {
+   "id": "brawl_start",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "rules_refs": [
+    "house_morality",
+    "alignment"
+   ],
+   "text": "Two bandits pry at Faelwen's storeroom lock while a third - a lean woman with a thorn tattoo - keeps watch. \"Walk away, pretty. Or walk in with us and take a cut.\"",
+   "choices": [
+    {
+     "id": "defend",
+     "exclusive": "storeroom",
+     "text": "(Heroic) Draw steel for the tavern.",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 10
+      },
+      {
+       "kind": "reputation",
+       "faction": "lantern_leaf",
+       "delta": 5
+      }
+     ],
+     "next": "brawl"
+    },
+    {
+     "id": "join",
+     "exclusive": "storeroom",
+     "text": "(Villainous) \"A cut, you said?\" Help them crack the lock.",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -15
+      },
+      {
+       "kind": "alignment",
+       "axis": "law_chaos",
+       "delta": -10
+      }
+     ],
+     "next": "vessa_deal"
+    },
+    {
+     "id": "scare",
+     "exclusive": "storeroom",
+     "text": "\"Walk away and nobody bleeds.\"",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "law_chaos",
+       "delta": 5
+      }
+     ],
+     "check": {
+      "skill": "intimidation",
+      "dc": 15,
+      "moral": {
+       "axis": "good_evil"
+      }
+     },
+     "on_success": {
+      "text": "They hesitate, rattled.",
+      "effects": [
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "cowed",
+        "key": "attack",
+        "value": 1,
+        "duration": "encounter",
+        "label": "Enemy is cowed"
+       }
+      ],
+      "next": "brawl",
+      "moral_branches": {
+       "heroic": {
+        "text": "You lower your blade and give them the door. They run. No blood spilled.",
+        "effects": [
+         {
+          "kind": "remove_modifier",
+          "id": "cowed"
+         },
+         {
+          "kind": "flag",
+          "flag": "brawl_done"
+         },
+         {
+          "kind": "xp",
+          "amount": 50
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 5
+         },
+         {
+          "kind": "reputation",
+          "faction": "lantern_leaf",
+          "delta": 5
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornback",
+          "delta": 5
+         }
+        ],
+        "next": "after_brawl"
+       },
+       "grey": {
+        "text": "Vessa slips away into the rain; the other two are too proud to run. You strike first."
+       },
+       "evil": {
+        "text": "You let them turn to run - then go for their backs.",
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -10
+         },
+         {
+          "kind": "modifier",
+          "target": "party",
+          "id": "backstab",
+          "key": "attack",
+          "mode": "adv",
+          "uses": 1,
+          "duration": "encounter",
+          "label": "Fleeing foes"
+         }
+        ]
+       }
+      }
+     },
+     "on_failure": {
+      "text": "They laugh. Steel comes out.",
+      "next": "brawl"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brawl",
+   "type": "combat",
+   "encounter": "tavern_brawl",
+   "text": "Combat!",
+   "rules_refs": [
+    "initiative",
+    "attack_rolls"
+   ],
+   "on_victory": {
+    "text": "The bandits are down. Faelwen pours the good stuff.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "brawl_done"
+     },
+     {
+      "kind": "relationship",
+      "npc": "faelwen",
+      "delta": 3
+     },
+     {
+      "kind": "gold",
+      "delta": 10
+     }
+    ],
+    "next": "survivor_fate"
+   },
+   "on_defeat": {
+    "text": "You wake in the alley, purse lighter. The bandits are gone - and so is their loot.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "brawl_done"
+     },
+     {
+      "kind": "gold",
+      "delta": -5
+     }
+    ]
+   }
+  },
+  {
+   "id": "vessa_deal",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "rules_refs": [
+    "house_reputation"
+   ],
+   "text": "The lock gives. Vessa counts silver into two piles and eyes you over them. \"Partners, then. How do you want to seal it?\"",
+   "choices": [
+    {
+     "id": "split",
+     "exclusive": "vessa",
+     "text": "Take your cut and walk.",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 20
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": 25
+      },
+      {
+       "kind": "reputation",
+       "faction": "lantern_leaf",
+       "delta": -30
+      },
+      {
+       "kind": "flag",
+       "flag": "robbed_tavern"
+      },
+      {
+       "kind": "flag",
+       "flag": "brawl_done"
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -10
+      },
+      {
+       "kind": "if",
+       "requires": [
+        {
+         "kind": "in_party",
+         "companion": "lyra"
+        }
+       ],
+       "then": [
+        {
+         "kind": "relationship",
+         "npc": "lyra",
+         "delta": -6
+        },
+        {
+         "kind": "journal",
+         "text": "Lyra watched you rob the tavern."
+        }
+       ]
+      },
+      {
+       "kind": "if",
+       "requires": [
+        {
+         "kind": "in_party",
+         "companion": "mirelle"
+        }
+       ],
+       "then": [
+        {
+         "kind": "dismiss",
+         "companion": "mirelle"
+        },
+        {
+         "kind": "relationship",
+         "npc": "mirelle",
+         "delta": -15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tryst",
+     "exclusive": "vessa",
+     "text": "\"Somewhere private. Seal it properly.\"",
+     "next": "vessa_tryst",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 15
+      },
+      {
+       "kind": "flag",
+       "flag": "robbed_tavern"
+      },
+      {
+       "kind": "flag",
+       "flag": "brawl_done"
+      },
+      {
+       "kind": "reputation",
+       "faction": "lantern_leaf",
+       "delta": -20
+      },
+      {
+       "kind": "if",
+       "requires": [
+        {
+         "kind": "in_party",
+         "companion": "mirelle"
+        }
+       ],
+       "then": [
+        {
+         "kind": "dismiss",
+         "companion": "mirelle"
+        },
+        {
+         "kind": "relationship",
+         "npc": "mirelle",
+         "delta": -15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "betray",
+     "exclusive": "vessa",
+     "text": "(Redemption) Whistle for Faelwen - then turn on them.",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 20
+      },
+      {
+       "kind": "alignment",
+       "axis": "law_chaos",
+       "delta": -5
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": -30
+      },
+      {
+       "kind": "modifier",
+       "target": "party",
+       "id": "ambush",
+       "key": "attack",
+       "mode": "adv",
+       "uses": 1,
+       "duration": "encounter",
+       "label": "Ambush"
+      }
+     ],
+     "next": "brawl"
+    }
+   ]
+  },
+  {
+   "id": "vessa_tryst",
+   "type": "intimate",
+   "consent": true,
+   "participants": [
+    "pc",
+    "vessa"
+   ],
+   "tags": [
+    "consensual",
+    "dark",
+    "conspiracy",
+    "power_play",
+    "corruption"
+   ],
+   "speaker": "vessa",
+   "rules_refs": [
+    "house_intimacy",
+    "house_morality",
+    "house_reputation"
+   ],
+   "text": "Vessa drags you into the hayloft above the stables, all teeth and stolen silver. \"Show me you're worth a full share.\" She asks; you answer.",
+   "choices": [
+    {
+     "id": "dominate",
+     "text": "Match her - take control.",
+     "stamina_cost": 3,
+     "check": {
+      "skill": "intimidation",
+      "dc": 13,
+      "target": "vessa"
+     },
+     "on_success": {
+      "text": "She yields with a wolfish grin. The crew will hear of this - approvingly.",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 4
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornback",
+        "delta": 15
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "accomplice_swagger",
+        "key": "skill.intimidation",
+        "value": 2,
+        "duration": "long_rest",
+        "label": "Accomplice's Swagger"
+       },
+       {
+        "kind": "alignment",
+        "axis": "law_chaos",
+        "delta": -5
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "She flips you, laughing, and keeps the upper hand all night.",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornback",
+        "delta": 5
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "outplayed",
+        "key": "check.cha",
+        "mode": "dis",
+        "uses": 1,
+        "duration": "long_rest",
+        "label": "Out-played"
+       }
+      ]
+     }
+    },
+    {
+     "id": "pillow",
+     "text": "Pillow talk - pry loose where their hideout is.",
+     "stamina_cost": 2,
+     "check": {
+      "skill": "insight",
+      "dc": 12,
+      "target": "vessa",
+      "moral": {
+       "axis": "good_evil"
+      }
+     },
+     "on_success": {
+      "text": "Drowsy and pleased, she lets slip the Thornback camp.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "knows_hideout"
+       },
+       {
+        "kind": "xp",
+        "amount": 25
+       }
+      ],
+      "moral_branches": {
+       "heroic": {
+        "text": "Before dawn you leave a note for the Wardens. Some lines you won't cross.",
+        "effects": [
+         {
+          "kind": "reputation",
+          "faction": "wardens",
+          "delta": 15
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornback",
+          "delta": -15
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 10
+         }
+        ]
+       },
+       "grey": {
+        "text": "You keep it to yourself. Leverage, for later.",
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "law_chaos",
+          "delta": 5
+         }
+        ]
+       },
+       "evil": {
+        "text": "You whisper what she told you back to her - and name your price for silence.",
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": 10
+         },
+         {
+          "kind": "modifier",
+          "target": "pc",
+          "id": "blackmailer",
+          "key": "skill.intimidation",
+          "value": 1,
+          "duration": "permanent",
+          "label": "Holds Vessa's secret"
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -10
+         }
+        ]
+       }
+      }
+     },
+     "on_failure": {
+      "text": "Her eyes snap open. \"Fishing?\" The warmth goes out of the room.",
+      "effects": [
+       {
+        "kind": "reputation",
+        "faction": "thornback",
+        "delta": -10
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   ],
+   "afterglow": [
+    {
+     "kind": "reputation",
+     "faction": "lantern_leaf",
+     "delta": -10
+    },
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -5
+    },
+    {
+     "kind": "journal",
+     "text": "Seen climbing down from the hayloft with a Thornback. Tongues wag."
+    }
+   ]
+  },
+  {
+   "id": "faelwen_cold",
+   "type": "dialogue",
+   "speaker": "faelwen",
+   "rules_refs": [
+    "house_reputation"
+   ],
+   "text": "Faelwen sets your cup down hard. \"My storeroom's empty, {pc}. Funny, that.\"",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "faelwen_cold_done"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Lie: \"Bandits. I chased them off.\"",
+     "check": {
+      "skill": "deception",
+      "dc": 14
+     },
+     "on_success": {
+      "text": "She doesn't quite believe you, but she lets it go.",
+      "effects": [
+       {
+        "kind": "reputation",
+        "faction": "lantern_leaf",
+        "delta": 10
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "\"Get out of my sight.\" The regulars turn their backs.",
+      "effects": [
+       {
+        "kind": "reputation",
+        "faction": "lantern_leaf",
+        "delta": -10
+       },
+       {
+        "kind": "alignment",
+        "axis": "law_chaos",
+        "delta": -5
+       }
+      ]
+     }
+    },
+    {
+     "text": "Confess and pay back your share (10 gold).",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 10
+      }
+     ],
+     "locked_text": "Needs 10 gold",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -10
+      },
+      {
+       "kind": "reputation",
+       "faction": "lantern_leaf",
+       "delta": 20
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 10
+      }
+     ]
+    },
+    {
+     "text": "Smirk and drink.",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -5
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "survivor_fate",
+   "type": "dialogue",
+   "rules_refs": [
+    "house_moral_die",
+    "alignment"
+   ],
+   "text": "One bandit is still breathing, clutching her side. \"Please,\" she manages. Your intent sets the lean; your nature and the moral die decide what you actually do.",
+   "choices": [
+    {
+     "id": "spare",
+     "text": "Spare her.",
+     "moral": {
+      "axis": "good_evil",
+      "table": "merciful",
+      "lean": 2,
+      "lean_label": "Intent: mercy"
+     },
+     "moral_branches": {
+      "heroic": {
+       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "effects": [
+        {
+         "kind": "reputation",
+         "faction": "wardens",
+         "delta": 10
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": 5
+        },
+        {
+         "kind": "xp",
+         "amount": 10
+        }
+       ]
+      },
+      "grey": {
+       "text": "You step aside. She limps into the dark without a word.",
+       "effects": [
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": -5
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": 5
+        }
+       ]
+      },
+      "evil": {
+       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "effects": [
+        {
+         "kind": "gold",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": -10
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": -10
+        },
+        {
+         "kind": "stat",
+         "stat": "charm",
+         "delta": -1
+        }
+       ]
+      }
+     },
+     "next": "after_brawl"
+    },
+    {
+     "id": "rob",
+     "text": "Take what she has.",
+     "moral": {
+      "axis": "good_evil",
+      "table": "merciful",
+      "lean": -2,
+      "lean_label": "Intent: greed"
+     },
+     "moral_branches": {
+      "heroic": {
+       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "effects": [
+        {
+         "kind": "reputation",
+         "faction": "wardens",
+         "delta": 10
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": 5
+        },
+        {
+         "kind": "xp",
+         "amount": 10
+        }
+       ]
+      },
+      "grey": {
+       "text": "You step aside. She limps into the dark without a word.",
+       "effects": [
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": -5
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": 5
+        }
+       ]
+      },
+      "evil": {
+       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "effects": [
+        {
+         "kind": "gold",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": -10
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": -10
+        },
+        {
+         "kind": "stat",
+         "stat": "charm",
+         "delta": -1
+        }
+       ]
+      }
+     },
+     "next": "after_brawl"
+    },
+    {
+     "id": "instinct",
+     "text": "Let instinct decide.",
+     "moral": {
+      "axis": "good_evil",
+      "table": "merciful"
+     },
+     "moral_branches": {
+      "heroic": {
+       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "effects": [
+        {
+         "kind": "reputation",
+         "faction": "wardens",
+         "delta": 10
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": 5
+        },
+        {
+         "kind": "xp",
+         "amount": 10
+        }
+       ]
+      },
+      "grey": {
+       "text": "You step aside. She limps into the dark without a word.",
+       "effects": [
+        {
+         "kind": "alignment",
+         "axis": "law_chaos",
+         "delta": -5
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": 5
+        }
+       ]
+      },
+      "evil": {
+       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "effects": [
+        {
+         "kind": "gold",
+         "delta": 5
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": -10
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornback",
+         "delta": -10
+        },
+        {
+         "kind": "stat",
+         "stat": "charm",
+         "delta": -1
+        }
+       ]
+      }
+     },
+     "next": "after_brawl"
+    }
+   ],
+   "next": "after_brawl"
+  },
+  {
+   "id": "after_brawl",
+   "type": "dialogue",
+   "speaker": "faelwen",
+   "text": "\"Not bad, {pc}. The road east is yours when you're ready. And the back room is quiet tonight... if anyone needs it.\"",
+   "choices": [
+    {
+     "text": "Continue"
+    }
+   ]
+  },
+  {
+   "id": "lyra_backroom",
+   "type": "intimate",
+   "consent": true,
+   "participants": [
+    "pc",
+    "lyra"
+   ],
+   "tags": [
+    "consensual",
+    "playful",
+    "teasing",
+    "afterglow_buff"
+   ],
+   "speaker": "lyra",
+   "rules_refs": [
+    "house_intimacy",
+    "house_charm",
+    "house_stamina"
+   ],
+   "text": "Lyra hooks a finger in your belt and tugs you into the back room. \"You fought well. Let me look you over... thoroughly.\" The door clicks shut.",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "lyra_backroom_done"
+    }
+   ],
+   "choices": [
+    {
+     "id": "tease",
+     "text": "Take it slow; tease her until she begs.",
+     "stamina_cost": 3,
+     "check": {
+      "skill": "performance",
+      "ability": "cha",
+      "dc": 12
+     },
+     "on_success": {
+      "text": "She melts, laughing and breathless. You leave the room walking taller.",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 6
+       },
+       {
+        "kind": "relationship",
+        "npc": "lyra",
+        "delta": 4
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "afterglow_confident",
+        "key": "skill.persuasion",
+        "value": 2,
+        "duration": "long_rest",
+        "label": "Afterglow: Confident"
+       },
+       {
+        "kind": "reputation",
+        "faction": "lantern_leaf",
+        "delta": 3
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "She takes over halfway through, grinning. Nobody complains.",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 3
+       },
+       {
+        "kind": "relationship",
+        "npc": "lyra",
+        "delta": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "lead",
+     "text": "Let her lead.",
+     "stamina_cost": 4,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyra",
+       "delta": 5
+      },
+      {
+       "kind": "stat",
+       "target": "lyra",
+       "stat": "charm",
+       "delta": 4
+      },
+      {
+       "kind": "modifier",
+       "target": "lyra",
+       "id": "lyra_glow",
+       "key": "save.wis",
+       "value": 1,
+       "duration": "long_rest",
+       "label": "Lyra: Glowing"
+      }
+     ]
+    },
+    {
+     "id": "cuddle",
+     "text": "Just hold each other and talk.",
+     "stamina_cost": 0,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyra",
+       "delta": 3
+      },
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 3
+      },
+      {
+       "kind": "heal",
+       "target": "party",
+       "dice": "1d6"
+      }
+     ]
+    }
+   ],
+   "afterglow": [
+    {
+     "kind": "relationship",
+     "npc": "lyra",
+     "delta": 1
+    },
+    {
+     "kind": "journal",
+     "text": "A night in the Lantern-Leaf back room with Lyra."
+    }
+   ]
+  },
+  {
+   "id": "dice_game",
+   "type": "intimate",
+   "consent": true,
+   "participants": [
+    "pc",
+    "faelwen"
+   ],
+   "tags": [
+    "consensual",
+    "game",
+    "wager",
+    "competitive",
+    "flirt"
+   ],
+   "speaker": "faelwen",
+   "rules_refs": [
+    "house_intimacy",
+    "contests"
+   ],
+   "text": "\"House game: every lost round, the loser sheds something - coin, a secret, or a piece of clothing. Your call what you stake.\"",
+   "choices": [
+    {
+     "id": "bluff",
+     "text": "Bluff her with a straight face.",
+     "stamina_cost": 1,
+     "check": {
+      "skill": "deception",
+      "dc": 13
+     },
+     "on_success": {
+      "text": "She concedes the pot and a scandalous secret, cheeks flushed.",
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 6
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 3
+       },
+       {
+        "kind": "relationship",
+        "npc": "faelwen",
+        "delta": 2
+       },
+       {
+        "kind": "reputation",
+        "faction": "lantern_leaf",
+        "delta": -5
+       },
+       {
+        "kind": "journal",
+        "text": "The whole tavern saw Faelwen lose to your bluff. Scandal."
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "She reads you like a menu. You lose the round, and your shirt.",
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": -3
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "flustered",
+        "key": "check.cha",
+        "mode": "dis",
+        "uses": 1,
+        "duration": "long_rest",
+        "label": "Flustered"
+       }
+      ]
+     }
+    },
+    {
+     "id": "read",
+     "text": "Watch her hands, not her eyes.",
+     "stamina_cost": 1,
+     "check": {
+      "skill": "insight",
+      "dc": 12
+     },
+     "on_success": {
+      "text": "You catch her loaded die. Instead of coin she pays in a slow, lingering kiss.",
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "faelwen",
+        "delta": 4
+       },
+       {
+        "kind": "modifier",
+        "target": "pc",
+        "id": "sharp_eyed",
+        "key": "skill.perception",
+        "value": 1,
+        "duration": "long_rest",
+        "label": "Sharp-eyed"
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "You lose fair and square. She lets you keep your dignity. Mostly.",
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "text": "Fold and just enjoy her company.",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "faelwen",
+       "delta": 1
+      }
+     ]
+    }
+   ],
+   "afterglow": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    }
+   ]
+  },
+  {
+   "id": "rest_room",
+   "type": "dialogue",
+   "text": "A narrow room upstairs, 2 gold a night.",
+   "choices": [
+    {
+     "text": "Pay and sleep (long rest).",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 2
+      }
+     ],
+     "locked_text": "Needs 2 gold",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -2
+      }
+     ],
+     "next": "rest_do"
+    },
+    {
+     "text": "Short rest by the hearth (free).",
+     "next": "short_rest_do"
+    },
+    {
+     "text": "Not yet."
+    }
+   ]
+  },
+  {
+   "id": "rest_do",
+   "type": "rest",
+   "rest": "long",
+   "text": "You sleep like the dead. HP, stamina and spell slots restored; temporary effects fade.",
+   "rules_refs": [
+    "resting"
+   ],
+   "choices": [
+    {
+     "text": "Continue"
+    }
+   ]
+  },
+  {
+   "id": "short_rest_do",
+   "type": "rest",
+   "rest": "short",
+   "text": "An hour by the fire. Short-rest features recharge.",
+   "rules_refs": [
+    "resting"
+   ],
+   "choices": [
+    {
+     "text": "Continue"
+    }
+   ]
+  },
+  {
+   "id": "chapter_end",
+   "type": "end",
+   "text": "You step onto the road east. (End of placeholder chapter - the Studio chapter-1 pack replaces this.)",
+   "choices": [
+    {
+     "text": "End chapter"
+    }
+   ]
+  }
+ ]
+}

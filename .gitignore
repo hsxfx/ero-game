@@ -1,0 +1,10 @@
+# Godot
+.godot/
+runtime/.godot/
+*.translation
+export/
+build/
+
+# Python
+__pycache__/
+*.pyc

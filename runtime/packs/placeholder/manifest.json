@@ -1,0 +1,90 @@
+{
+ "schema_version": "0.1.0",
+ "id": "placeholder-chapter",
+ "version": "0.1.0",
+ "title": "Lantern-Leaf Tavern (placeholder)",
+ "description": "Bundled placeholder pack. Replaced by the Studio-exported chapter-1 pack when present.",
+ "adult_only": true,
+ "language": "en",
+ "authors": [
+  "ero-game runtime"
+ ],
+ "license": {
+  "content": "MIT",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "ch0_tavern"
+ },
+ "start": {
+  "pc": "pc_rowan",
+  "party": [],
+  "inventory": {
+   "potion_healing": 2
+  },
+  "gold": 15,
+  "flags": {},
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ],
+  "merciful": [
+   {
+    "max": -4,
+    "branch": "evil"
+   },
+   {
+    "min": -3,
+    "max": 1,
+    "branch": "grey"
+   },
+   {
+    "min": 2,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "lantern_leaf",
+   "name": "Lantern-Leaf regulars",
+   "initial": 0
+  },
+  {
+   "id": "thornback",
+   "name": "Thornback bandits",
+   "initial": -10
+  },
+  {
+   "id": "wardens",
+   "name": "Border Wardens",
+   "initial": 0
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json",
+  "art.json"
+ ]
+}
