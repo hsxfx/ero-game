@@ -13,7 +13,7 @@ const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest",
 const CMP_OPS := [">=", ">", "<=", "<", "==", "!="]
 const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condition", "heal", "damage",
 	"flag", "relationship", "item", "gold", "xp", "recruit", "dismiss", "rest", "journal",
-	"alignment", "reputation", "exclusive", "if"]
+	"alignment", "reputation", "exclusive", "if", "injury"]
 const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation"]
 const REQ_KINDS := ["flag", "not_flag", "stat", "relationship", "item", "gold", "in_party", "not_in_party", "seen", "any", "not",
 	"alignment", "reputation", "exclusive_open", "exclusive_is"]
@@ -187,6 +187,10 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					errors.append("%s: encounter %s missing" % [where, n.get("encounter", "")])
 				_outcome(n.get("on_victory", {}), where + ".on_victory", ids, errors)
 				_outcome(n.get("on_defeat", {}), where + ".on_defeat", ids, errors)
+				if n.has("on_yield"):
+					_outcome(n.on_yield, where + ".on_yield", ids, errors)
+				if not n.has("on_defeat"):
+					warnings.append("%s: combat node has no on_defeat; losing only injures the party and returns to the map" % where)
 			"intimate":
 				_intimate(n, where, ids, errors, warnings)
 			"moral":

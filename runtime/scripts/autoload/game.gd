@@ -57,6 +57,8 @@ func new_game(seed_value: int = -1) -> void:
 func save_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 	if state == null:
 		return {"ok": false, "error": "no game"}
+	if state.flags.get("_game_over", false):
+		return {"ok": false, "error": "game over"}
 	var r := SaveManager.save(state, slot)
 	toast.emit("Saved to %s" % slot if r.ok else "Save failed: %s" % r.error)
 	return r

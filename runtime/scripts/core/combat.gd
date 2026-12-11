@@ -202,7 +202,10 @@ func _check_outcome() -> bool:
 			next_round = mini(next_round, int(w.round))
 		_say("The next wave arrives early!")
 		_arrivals(next_round)
-	if living(enemies()).is_empty():
+	var hero := pc()
+	if hero != null and hero.dead:
+		outcome = "death"
+	elif living(enemies()).is_empty():
 		outcome = "victory"
 	elif living(party()).is_empty():
 		outcome = "defeat"
@@ -846,6 +849,18 @@ func act_attack(a: Creature, target_id: String, attack_id: String = "") -> Dicti
 		_check_outcome()
 	changed.emit()
 	return res
+
+
+## The party gives up the fight (house rule). The scene continues through on_yield /
+## on_defeat; only the PC's death ends the game.
+func act_yield() -> bool:
+	if outcome != "":
+		return false
+	_ref(["house_defeat"])
+	outcome = "yield"
+	_say("The party yields.", {"type": "end", "outcome": outcome})
+	_finish()
+	return true
 
 
 func act_dodge(a: Creature) -> bool:

@@ -146,7 +146,7 @@ func _target() -> String:
 func _render_actions() -> void:
 	UiKit.clear(_actions)
 	if cb.outcome != "":
-		var txt: String = {"victory": "Victory! Continue", "surrender": "They yield! Continue"}.get(cb.outcome, "Defeat… Continue")
+		var txt: String = {"victory": "Victory! Continue", "surrender": "They yield! Continue", "yield": "You yield… Continue", "death": "You have died…"}.get(cb.outcome, "Defeat… Continue")
 		var b := UiKit.button(txt, _finish, 220)
 		_actions.add_child(b)
 		UiKit.focus_later(b)
@@ -186,6 +186,7 @@ func _render_actions() -> void:
 			var ib := UiKit.button("%s ×%d" % [def.get("name", item_id), state.inventory[item_id]], func(): cb.act_item(pc, item_id); _refresh())
 			ib.disabled = not cb.can_act(str(def.use.get("action", "action")))
 			_actions.add_child(ib)
+	_add(UiKit.button("Yield", func(): cb.act_yield(); _refresh()), true)
 	var end := UiKit.button("End turn", func(): cb.end_turn(); cb.run_until_player(); _refresh(), 120)
 	_actions.add_child(end)
 	var econ := UiKit.label("Action: %s  Bonus: %s" % ["used" if cb.action_used else "ready", "used" if cb.bonus_used else "ready"], 14, UiKit.MUTED)

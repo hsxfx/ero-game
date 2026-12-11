@@ -123,6 +123,30 @@ func _show_title() -> void:
 	UiKit.focus_later(v.get_child(4) as Button)
 
 
+## PC death is the only game over. The autosave from before the fatal scene is kept.
+func _show_game_over() -> void:
+	for p in [hud, dialogue, combat, sheet]:
+		p.visible = false
+	var bg := PanelContainer.new()
+	bg.name = "GameOver"
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0))
+	var center := CenterContainer.new()
+	bg.add_child(center)
+	var v := UiKit.vbox(14)
+	v.custom_minimum_size.x = 520
+	center.add_child(v)
+	var hero := Game.state.pc()
+	v.add_child(UiKit.label("Game Over", 48, UiKit.ACCENT))
+	v.add_child(UiKit.label("%s has died." % (hero.name if hero else "You"), 20, UiKit.TEXT, true))
+	var cont := UiKit.button("Load autosave", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
+	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
+	v.add_child(cont)
+	v.add_child(UiKit.button("Title screen", func(): bg.queue_free(); _show_title()))
+	root_ui.add_child(bg)
+	UiKit.focus_later(cont if not cont.disabled else v.get_child(3) as Button)
+
+
 func _new_game() -> void:
 	Game.new_game()
 	_enter_chapter()
@@ -161,6 +185,9 @@ func _on_combat_done(outcome: String) -> void:
 func _on_scene_ended(reason: String) -> void:
 	dialogue.show_summary_then_hide()
 	hud.refresh()
+	if reason == "game_over":
+		_show_game_over()
+		return
 	Game.save_game(Game.AUTOSAVE_SLOT)
 	if reason == "chapter_end":
 		_toast("Chapter complete! (next chapter loads from the pack when available)")

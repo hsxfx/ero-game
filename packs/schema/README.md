@@ -39,6 +39,8 @@ Each intimate beat offers at least an `role: "accept"` choice (the proposal; its
 
 `type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost` and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
+Combat nodes take `on_victory`, `on_defeat` (add `injury: false` to skip the default Injured penalty) and optional `on_yield`. Only PC death is game over; see `docs/runtime/rules-house.md`.
+
 Checks: `{skill | ability | save, dc, actor: pc|party_best|<id>, target: <npc for social bonuses>, advantage, group, passive, moral}`. A DC can be a number or an SRD name (`easy`, `medium`, `hard`...). Optional extras:
 
 - `contest: {opponent, skill | ability}`: an SRD contest against a pack character; the actor must beat the opponent's total, a tie goes to the opponent, and `dc` is ignored. Can't be combined with `save`, `group` or `passive`.
@@ -53,7 +55,7 @@ Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset
 
 ## Effects
 
-`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp`, `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`.
+`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp`, `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
 
 Targets: `pc` (default), `party`, `companions`, or a character id.
 

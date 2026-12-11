@@ -452,14 +452,41 @@ func resolve_combat(outcome: String) -> Array[String]:
 		var xp := int(enc.get("xp", 0))
 		if xp > 0:
 			lines.append_array(Effects.apply_all(state, [{"kind": "xp", "amount": xp}], dice))
+	elif outcome == "death":
+		var hero := state.pc()
+		lines.append("%s has died. Game over." % (hero.name if hero else "You"))
+		state.flags["_game_over"] = true
+		state.mark_rules(["house_defeat"])
+		lines_emitted.emit(lines)
+		for l in lines:
+			state.add_journal(l)
+		_finish("game_over")
+		return lines
 	else:
-		o = node.get("on_defeat", {})
-		# Story continuity: a lost fight is never a game over; the party comes to at 1 HP.
+		# Only PC death ends the game. Defeat and yielding are soft outcomes: the party
+		# comes to, the scene takes on_yield / on_defeat, and a flag records the loss so
+		# later content can lock or open branches.
+		var yielded := outcome == "yield"
+		o = node.get("on_yield", node.get("on_defeat", {})) if yielded else node.get("on_defeat", {})
+		var eid := str(node.get("encounter", ""))
+		state.flags[("yielded:" if yielded else "defeated:") + eid] = true
+		var downed: Array = []
 		for c in state.party():
-			if c.hp <= 0:
+			if c.hp <= 0 or c.dead:
 				c.dead = false
+				c.remove_condition("unconscious")
+				c.death_failures = 0
+				c.death_successes = 0
 				c.heal(1)
-		lines.append("The party comes to, battered but alive.")
+				downed.append(c.id)
+		lines.append("You lay down your arms; the fight is over." if yielded else "The party comes to, battered but alive.")
+		state.mark_rules(["house_defeat"])
+		if not yielded and o.get("injury", true):
+			var hurt: Array = downed if not downed.is_empty() else [state.pc_id()]
+			if not state.pc_id() in hurt:
+				hurt.append(state.pc_id())
+			for cid in hurt:
+				lines.append(Effects.apply(state, {"kind": "injury", "target": cid}, dice))
 	if o.has("text"):
 		lines.append(fmt(str(o.text)))
 	lines.append_array(Effects.apply_all(state, o.get("effects", []), dice))

@@ -320,7 +320,8 @@
       "alignment",
       "reputation",
       "exclusive",
-      "if"
+      "if",
+      "injury"
      ]
     }
    },
@@ -808,6 +809,38 @@
        }
       }
      }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "injury"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "target": {
+        "type": "string"
+       },
+       "value": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "label": {
+        "type": "string"
+       },
+       "duration": {
+        "enum": [
+         "permanent",
+         "long_rest",
+         "short_rest",
+         "encounter",
+         "scene"
+        ]
+       }
+      }
+     }
     }
    ]
   },
@@ -1251,6 +1284,10 @@
     },
     "moral_branches": {
      "$ref": "#/$defs/moral_branches"
+    },
+    "injury": {
+     "type": "boolean",
+     "description": "on_defeat only: false skips the default Injured penalty"
     }
    }
   },
@@ -1678,6 +1715,10 @@
        }
       }
      }
+    },
+    "on_yield": {
+     "$ref": "#/$defs/outcome",
+     "description": "Combat nodes: used when the party yields (falls back to on_defeat). No injury by default."
     }
    },
    "allOf": [

@@ -125,7 +125,25 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			for c in targets(state, tgt):
 				var amt: int = c.take_damage(dice.roll(str(e.get("dice", "1d4"))).total)
 				lines4.append("%s takes %d damage" % [c.name, amt])
+				# Story damage is never lethal: only death in combat ends the game.
+				if c.dead or c.hp <= 0:
+					c.dead = false
+					c.remove_condition("unconscious")
+					c.hp = 1
+					c.death_failures = 0
+					c.death_successes = 0
+					lines4.append("%s collapses, then comes to (1 HP)" % c.name)
 			return "; ".join(lines4)
+		"injury":
+			var label := str(e.get("label", "Injured"))
+			var pen := -absi(int(e.get("value", 1)))
+			var who: Array = []
+			for c in targets(state, tgt):
+				for key in ["check.all", "attack"]:
+					c.add_modifier({"id": "injury_" + key, "key": key, "value": pen, "duration": str(e.get("duration", "long_rest")), "label": label, "source": "injury"})
+				who.append(c.name)
+			state.mark_rules(["house_defeat"])
+			return "%s: %s (%s to checks and attacks until %s)" % [", ".join(who), label, Srd.fmt_mod(pen), str(e.get("duration", "long_rest")).replace("_", " ")]
 		"flag":
 			if e.has("add"):
 				state.flags[str(e.flag)] = flag_number(state, str(e.flag)) + int(e.add)
