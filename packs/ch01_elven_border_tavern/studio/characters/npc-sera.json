@@ -2,20 +2,21 @@
   "id": "sera",
   "kind": "npc",
   "name": "瑟拉",
-  "nameEn": "Seliel",
-  "age": 96,
-  "ancestry": "wood_elf",
+  "nameEn": "Sera",
+  "age": 27,
+  "ancestry": "half_elf",
   "appearance": {
-    "summary": "银枝酒馆的驻场舞者，成年精灵男性，外表二十出头，身形柔韧，长睫毛，耳尖缀着细铃。演出时只穿薄纱长裤和缠腕的银链，笑意总像在邀请谁。",
+    "summary": "银枝酒馆的驻场舞者兼女侍，成年半精灵女性，外表二十七岁上下。铜红色波浪短发，蓝眼睛，眼线和红唇，露肩衬衫配青绿色束腰短裙，手腕叠着金镯，脚踝系着细铃。",
     "humanLooking": false,
     "tags": [
-      "elf",
+      "half_elf",
       "adult",
-      "male",
+      "female",
+      "copper_bob",
       "dancer",
-      "androgynous",
+      "bangles",
       "bells",
-      "sheer_silk"
+      "corset"
     ]
   },
   "role": "none",
@@ -35,7 +36,7 @@
     "deception",
     "sleight_of_hand"
   ],
-  "personality": "镇上的情报贩子之一——舞台下的客人什么都会说。他喜欢考验胆大的外乡人，也愿意为看得顺眼的人透露走私者的暗号。",
+  "personality": "镇上的情报贩子之一——舞台下的客人什么都会说。她喜欢考验胆大的外乡人，也愿意为看得顺眼的人透露走私者的暗号。",
   "voice": {
     "style": "轻佻、押韵、爱用舞步打比方。",
     "samples": [
