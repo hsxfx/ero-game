@@ -112,7 +112,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     ? { ...opts.existingArt, slots: mergeArtSlots(opts.existingArt, ready) }
     : { schema: "ero-game.art_slots/1", pack_id: pack.manifest.pack_id, ...(style ? { style } : {}), slots: ready };
   const docs: Record<string, unknown> = { "manifest.json": runtime.manifest };
-  for (const c of RUNTIME_COLLECTIONS) docs[`${c}.json`] = { [c]: runtime[c] };
+  for (const c of RUNTIME_COLLECTIONS) docs[`${c}.json`] = { [c]: runtime[c], ...(c === "items" && runtime.shops?.length ? { shops: runtime.shops } : {}) };
   docs["art/art_slots.json"] = art;
 
   const files: Record<string, string> = {};

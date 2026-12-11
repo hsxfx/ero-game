@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "potion_healing",
+      "name": "治疗药水",
+      "description": "一口饮尽，恢复 2d4+2 点生命值。",
+      "value": 50,
+      "use": {
+        "heal": "2d4+2",
+        "action": "action"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { ITEM_CATALOG } from "../core/items";
 import { parseMinutes } from "../core/playtime";
 import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
@@ -6,7 +7,7 @@ import { applyChain, inheritedDrafts, resolveChain, type ChainSource } from "../
 import type { Ability, AlignmentTag, BeatKind, Condition, CombatRole, NsfwFraming, DieSize, Difficulty, IntimateModuleKind, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 import { MODULE_KINDS } from "../ir/types";
 import type {
-  BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
+  BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, RewardRequest, SheetMeta,
 } from "./types";
 
 export const ANALYZER_ID = "outline-analyzer@0.1.0";
@@ -587,6 +588,29 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
             if (requires) beat.variants.push({ path: path ?? "neutral", summary: f[2]!.trim(), requires });
           }
           break;
+        case "shop": case "store": {
+          const keeper = tag.kv.keeper ? resolveChar(tag.kv.keeper) : beat.npc_ids[0];
+          const stock = splitList(tag.kv.stock ?? tag.kv.items).filter((it) => {
+            if (ITEM_CATALOG[it]) return true;
+            warnings.push(`Beat "${titleClean}": @shop item "${it}" is not in the item catalog (${Object.keys(ITEM_CATALOG).join(", ")}); ignored.`);
+            return false;
+          });
+          const name = first ?? (keeper ? npcs.get(keeper)?.name ?? companions.get(keeper)?.name ?? keeper : titleClean);
+          beat.shop = { id: slugify(tag.kv.id ?? `shop_${keeper ?? id}`, "shop"), name, ...(keeper ? { keeper } : {}), stock: (stock.length ? stock : ["potion_healing"]).map((item) => ({ item })) };
+          break;
+        }
+        case "reward": {
+          const rewards: RewardRequest[] = [];
+          for (const p of tag.positional) {
+            const m = /^([a-z0-9_]+)(?:\s*[x×*]\s*(\d+))?$/i.exec(p.trim());
+            if (m && ITEM_CATALOG[m[1]!]) rewards.push({ item: m[1]!, count: Number(m[2] ?? 1) });
+            else warnings.push(`Beat "${titleClean}": @reward item "${p.trim()}" is not in the item catalog (${Object.keys(ITEM_CATALOG).join(", ")}); ignored.`);
+          }
+          const gold = parseInt(tag.kv.gold ?? "", 10);
+          if (gold > 0) rewards.push({ gold });
+          if (rewards.length) beat.rewards = [...(beat.rewards ?? []), ...rewards];
+          break;
+        }
         case "faction": break;
         case "moral": { const md = parseMoral(tag) ?? { weights: { good: 2, grey: 2, evil: 2 } }; beat.moral = md; break; }
         case "flag": for (const f of tag.positional) beat.flags.push(slugify(f, "flag")); break;
@@ -665,6 +689,8 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     ...(b.requires ? { requires: b.requires } : {}),
     ...(b.key_points?.length ? { key_points: b.key_points } : {}),
     ...(b.art?.length ? { art: b.art } : {}),
+    ...(b.shop ? { shop: b.shop } : {}),
+    ...(b.rewards?.length ? { rewards: b.rewards } : {}),
   })).map((b) => ({
     ...b,
     nsfw: b.nsfw.map((n) => ({

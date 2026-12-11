@@ -22,6 +22,7 @@ export function readRuntimeDir(dir: string): { pack: RuntimePack; docs: Record<s
     const doc = readJson(join(dir, f));
     docs[f] = doc;
     for (const k of RUNTIME_COLLECTIONS) if (Array.isArray(doc[k])) (pack[k] as unknown[]).push(...(doc[k] as unknown[]));
+    if (Array.isArray(doc.shops)) (pack.shops ??= []).push(...(doc.shops as NonNullable<RuntimePack["shops"]>));
   }
   const art = readExistingArt(dir);
   if (art) docs["art/art_slots.json"] = art;

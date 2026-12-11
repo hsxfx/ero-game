@@ -28,6 +28,7 @@ export function chainSourceFromFiles(files: Record<string, string>): ChainSource
   const pack = { manifest, characters: [], chapters: [], nodes: [], encounters: [], items: [] } as RuntimePack;
   const docs = [manifest as unknown as Record<string, unknown>, ...(manifest.content ?? []).map(read).filter((d): d is Record<string, unknown> => !!d)];
   for (const doc of docs) for (const k of RUNTIME_COLLECTIONS) if (Array.isArray(doc[k])) (pack[k] as unknown[]).push(...(doc[k] as unknown[]));
+  for (const doc of docs) if (Array.isArray(doc.shops)) (pack.shops ??= []).push(...(doc.shops as NonNullable<RuntimePack["shops"]>));
   const art = read("art/art_slots.json") as unknown as ArtManifest | undefined;
   return { pack, ...(art ? { art } : {}) };
 }

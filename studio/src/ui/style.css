@@ -113,3 +113,11 @@ pre.preview { max-height: 320px; overflow: auto; background: #0f0c12; border: 1p
 .prose { display: grid; gap: 6px; max-height: 420px; overflow: auto; margin-top: 6px; }
 .prose-row { display: grid; gap: 2px; }
 .prose-row textarea { width: 100%; resize: vertical; font: inherit; }
+
+.layout.campaign { grid-template-columns: minmax(300px, 1fr) minmax(560px, 2.5fr); }
+@media (max-width: 1200px) { .layout.campaign { grid-template-columns: 1fr; } }
+#campaign-outline { min-height: 320px; }
+.campaign-table td, .thread-map td { vertical-align: top; }
+.thread-map .stage { margin-bottom: 4px; }
+.thread-map .dot { color: var(--accent, #c9a2ff); }
+[hidden] { display: none !important; }

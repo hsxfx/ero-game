@@ -510,7 +510,7 @@ export interface Choice {
   alignment?: AlignmentTag[];
 }
 
-export type NodeKind = "line" | "choice" | "check" | "encounter" | "nsfw" | "switch" | "moral" | "end";
+export type NodeKind = "line" | "choice" | "check" | "encounter" | "nsfw" | "switch" | "moral" | "end" | "shop";
 
 export interface SceneNode {
   id: Id;
@@ -531,6 +531,8 @@ export interface SceneNode {
   /** Switch nodes: the label of the fall-through route (`next`). */
   default_label?: Text;
   moral_die?: MoralDie;
+  /** Shop nodes: the shop opened here; the same id in several chapters is the same shop. */
+  shop?: { id: Id; name: Text; keeper?: Id; stock: { item: Id; price?: number }[] };
 }
 
 export interface Scene {

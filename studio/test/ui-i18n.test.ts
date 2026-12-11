@@ -207,7 +207,7 @@ describe("zh-CN UI and CLI text", () => {
   });
 
   it("CLI and UI literals: Chinese only through L(zh, en), and every zh half is fully Chinese", () => {
-    const fronts = [...files(join(SRC, "cli")), join(SRC, "ui", "main.ts"), join(SRC, "ui", "session.ts")];
+    const fronts = [...files(join(SRC, "cli")), ...files(join(SRC, "ui")).filter((f) => f.endsWith(".ts"))];
     const problems: string[] = [];
     for (const f of fronts) {
       const src = readFileSync(f, "utf8");

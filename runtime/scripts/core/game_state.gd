@@ -72,6 +72,61 @@ func new_game(pc_id: String = "") -> void:
 	changed.emit()
 
 
+## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
+## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
+## skills), the created PC (pc_build), plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
+## playtime. Sets `<previous chapter>_imported` so the recap is skipped. Returns
+## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
+func carry_from(prev: GameState) -> Dictionary:
+	var carry: Dictionary = pack.start.get("carry", {})
+	var out := {"dropped_items": [], "dropped_party": []}
+	for f in carry.get("flags", []):
+		if prev.flags.has(f):
+			flags[f] = prev.flags[f]
+	flags[prev.chapter_id + "_imported"] = true
+	var carried: Array = carry.get("characters", [])
+	var pid := prev.pc_id()
+	party_ids.clear()
+	creatures.clear()
+	pack.clear_character_overrides()
+	pc_build = prev.pc_build.duplicate(true)
+	if not pc_build.is_empty():
+		pack.set_character_override(pid, pc_build)
+	for cid in prev.party_ids:
+		if pack.character(cid).is_empty():
+			out.dropped_party.append(cid)
+		elif not cid in party_ids:
+			party_ids.append(cid)
+	if party_ids.is_empty() or party_ids[0] != pid:
+		party_ids.push_front(pack.default_pc_id())
+	for cid in prev.creatures:
+		if (cid in carried or cid == pid) and not pack.character(cid).is_empty():
+			var c := creature(cid)
+			c.load_save(prev.creatures[cid].to_save())
+			ClassSystem.reapply(self, c)
+	for cid in party_ids.slice(1):
+		creature(cid).faction = "party"
+	companion_modes = prev.companion_modes.duplicate()
+	relationships = prev.relationships.duplicate()
+	alignment = prev.alignment.duplicate()
+	for f in prev.reputation:
+		reputation[f] = int(prev.reputation[f])
+	inventory = {}
+	for iid in prev.inventory:
+		if pack.item(iid).is_empty():
+			out.dropped_items.append(iid)
+		else:
+			inventory[iid] = prev.inventory[iid]
+	gold = prev.gold
+	xp = prev.xp
+	used_rules = prev.used_rules.duplicate()
+	journal = prev.journal.duplicate()
+	playtime_s = prev.playtime_s
+	rng_seed = prev.rng_seed
+	changed.emit()
+	return out
+
+
 func creature(cid: String) -> Creature:
 	if cid == "pc":
 		cid = pc_id()

@@ -1,0 +1,229 @@
+{
+  "campaign": "zh_border_night",
+  "total_minutes": 120,
+  "chapters": [
+    {
+      "act": 1,
+      "budget": 30,
+      "beats": [
+        "b01",
+        "b02",
+        "b03"
+      ],
+      "estimate": 34.5,
+      "digest": "02704620"
+    },
+    {
+      "act": 2,
+      "budget": 30,
+      "beats": [
+        "b04",
+        "b05",
+        "b06"
+      ],
+      "estimate": 33,
+      "digest": "4bbe507a"
+    },
+    {
+      "act": 2,
+      "budget": 30,
+      "beats": [
+        "b07",
+        "b08"
+      ],
+      "estimate": 31.5,
+      "digest": "5ae9f5ed"
+    },
+    {
+      "act": 3,
+      "budget": 30,
+      "beats": [
+        "b09",
+        "b10",
+        "b11"
+      ],
+      "estimate": 33,
+      "digest": "265ad9e6"
+    }
+  ],
+  "threads": [
+    {
+      "kind": "pivot",
+      "id": "pivot_1",
+      "stages": [
+        [
+          1,
+          "b03",
+          "bg_b03_0"
+        ],
+        [
+          2,
+          "b04",
+          null
+        ],
+        [
+          2,
+          "b04",
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "pivot",
+      "id": "pivot_3",
+      "stages": [
+        [
+          3,
+          "b08",
+          "bg_b08_0"
+        ],
+        [
+          4,
+          "b09",
+          null
+        ],
+        [
+          4,
+          "b09",
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "rival",
+      "id": "rival_kassel",
+      "stages": [
+        [
+          1,
+          "b03",
+          "rival_kassel_1"
+        ],
+        [
+          2,
+          "b04",
+          "rival_kassel_2"
+        ],
+        [
+          3,
+          "b08",
+          "rival_kassel_3"
+        ],
+        [
+          4,
+          "b10",
+          "rival_kassel_4"
+        ]
+      ]
+    },
+    {
+      "kind": "romance",
+      "id": "romance_lyria",
+      "stages": [
+        [
+          1,
+          "b03",
+          "arc_lyria_1"
+        ],
+        [
+          2,
+          "b06",
+          "arc_lyria_2"
+        ],
+        [
+          4,
+          "b09",
+          "arc_lyria_3"
+        ]
+      ]
+    },
+    {
+      "kind": "shop",
+      "id": "shops",
+      "stages": [
+        [
+          1,
+          "b01",
+          null
+        ],
+        [
+          2,
+          "b04",
+          null
+        ],
+        [
+          3,
+          "b07",
+          null
+        ],
+        [
+          4,
+          "b10",
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "reward",
+      "id": "rewards",
+      "stages": [
+        [
+          1,
+          "b03",
+          null
+        ],
+        [
+          2,
+          "b05",
+          null
+        ],
+        [
+          3,
+          "b08",
+          null
+        ],
+        [
+          4,
+          "b11",
+          null
+        ]
+      ]
+    }
+  ],
+  "regen": {
+    "chapter": 2,
+    "changed": [
+      2
+    ],
+    "digests": [
+      "02704620",
+      "101e7fcc",
+      "5ae9f5ed",
+      "265ad9e6"
+    ]
+  },
+  "invariants": [
+    "ok chapter_count",
+    "ok budgets_sum_to_total",
+    "ok budgets_at_least_min",
+    "ok acts_1_2_3",
+    "ok ch1_reaches_budget",
+    "ok ch1_reports_pass",
+    "ok ch1_continues_previous",
+    "ok ch2_reaches_budget",
+    "ok ch2_reports_pass",
+    "ok ch2_continues_previous",
+    "ok ch3_reaches_budget",
+    "ok ch3_reports_pass",
+    "ok ch3_continues_previous",
+    "ok ch4_reaches_budget",
+    "ok ch4_reports_pass",
+    "ok ch4_continues_previous",
+    "ok chain_ok",
+    "ok all_thread_kinds",
+    "ok shops_in_every_chapter",
+    "ok stub_llm_used",
+    "ok regen_keeps_earlier_chapters",
+    "ok regen_changes_chapter",
+    "ok regen_chain_ok"
+  ]
+}

@@ -16,7 +16,8 @@
     "validate": "tsx src/cli/validate-pack.ts",
     "example": "tsx src/cli/build-pack.ts --outline evals/fixtures/ch1-elven-border-tavern/outline.md --config evals/fixtures/ch1-elven-border-tavern/config.json --out out/studio_sample_moonlit_cup --zip out/studio_sample_moonlit_cup.zip",
     "import": "tsx src/cli/import-sources.ts",
-    "llm": "tsx src/cli/llm.ts"
+    "llm": "tsx src/cli/llm.ts",
+    "campaign": "tsx src/cli/campaign.ts"
   },
   "dependencies": {
     "ajv": "^8.20.0",

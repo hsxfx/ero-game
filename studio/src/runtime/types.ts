@@ -105,7 +105,7 @@ export interface RtChoice {
   tags?: string[];
 }
 
-export type RtNodeType = "dialogue" | "check" | "moral" | "combat" | "intimate" | "rest" | "end";
+export type RtNodeType = "dialogue" | "check" | "moral" | "combat" | "intimate" | "rest" | "end" | "shop";
 
 export interface RtNode {
   id: string;
@@ -132,6 +132,8 @@ export interface RtNode {
   participants?: string[];
   tags?: string[];
   afterglow?: RtEffect[];
+  /** shop nodes: id of a pack shop. */
+  shop?: string;
 }
 
 export interface RtAttack {
@@ -307,6 +309,13 @@ export interface RtManifest {
   };
 }
 
+export interface RtShop {
+  id: string;
+  name: string;
+  keeper?: string;
+  stock: { item: string; price?: number }[];
+}
+
 export interface RuntimePack {
   manifest: RtManifest;
   characters: RtCharacter[];
@@ -314,6 +323,8 @@ export interface RuntimePack {
   nodes: RtNode[];
   encounters: RtEncounter[];
   items: RtItem[];
+  /** Written into items.json next to the items (the runtime loads `shops` from any content doc). */
+  shops?: RtShop[];
 }
 
 export const RUNTIME_COLLECTIONS = ["characters", "chapters", "nodes", "encounters", "items"] as const;
