@@ -93,7 +93,7 @@ func test_dialogue_choice_branches_on_moral_total() -> void:
 	# -2 die -4 alignment +2 lean = -4 -> evil on merciful table
 	eq(res.check.moral.total, -4, "total")
 	eq(res.check.moral.branch, "evil", "nature overrides intent")
-	eq(s.gold, 20, "robbed her anyway")
+	eq(s.gold, 21, "robbed her anyway (evil fighter: +20% loot from 掠夺凶威)")
 
 
 func test_check_with_moral_branch() -> void:

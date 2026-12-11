@@ -162,11 +162,13 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			var iname = state.pack.item(item).get("name", item)
 			return ("获得 %s ×%d" if n >= 0 else "失去 %s ×%d") % [iname, absi(n)]
 		"gold":
-			state.gold = maxi(state.gold + int(e.get("delta", 0)), 0)
-			return "金币 %s" % Srd.fmt_mod(int(e.get("delta", 0)))
+			var g := reward_total(state, int(e.get("delta", 0)), "gold", e.get("bonuses", []))
+			state.gold = maxi(state.gold + int(g.total), 0)
+			return "金币 %s%s" % [Srd.fmt_mod(int(g.total)), g.note]
 		"xp":
-			state.gain_xp(int(e.get("amount", 0)))
-			return "经验值 +%d" % int(e.get("amount", 0))
+			var x := reward_total(state, int(e.get("amount", 0)), "xp", e.get("bonuses", []))
+			state.gain_xp(int(x.total))
+			return "经验值 %s%s" % [Srd.fmt_mod(int(x.total)), x.note]
 		"recruit":
 			state.recruit(str(e.companion))
 			return "%s 加入了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
@@ -227,6 +229,32 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			return "; ".join(sub)
 	push_warning("Unknown effect kind: %s" % kind)
 	return ""
+
+
+## Reward hooks for gold / XP gains (losses are never scaled):
+##   - effect `bonuses: [{requires, delta, label}]`: flat extra when the requirements pass
+##     (class / track / learned_skill gates included);
+##   - PC modifiers `reward.gold` / `reward.xp` (percent; class skills grant them).
+## Returns {total, note} where note explains the bonus, e.g. "（掠夺凶威 +2）".
+static func reward_total(state: GameState, base: int, kind: String, bonuses: Array) -> Dictionary:
+	if base <= 0:
+		return {"total": base, "note": ""}
+	var total := base
+	var parts: Array = []
+	for b in bonuses:
+		if check_all(state, b.get("requires", [])):
+			var d := int(b.get("delta", 0))
+			total += d
+			parts.append("%s %s" % [b.get("label", "加成"), Srd.fmt_mod(d)])
+	var pc := state.pc()
+	if pc != null:
+		for m in pc.modifier_breakdown(["reward." + kind]):
+			if m.has("value"):
+				var d2 := floori(base * int(m.value) / 100.0)
+				if d2 != 0:
+					total += d2
+					parts.append("%s %s" % [m.label, Srd.fmt_mod(d2)])
+	return {"total": maxi(total, 0), "note": ("（%s）" % "，".join(parts)) if not parts.is_empty() else ""}
 
 
 ## Flags double as counters: unset / false read as 0, true as 1.

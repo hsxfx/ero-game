@@ -253,6 +253,38 @@
         "art_slot_ids": {
           "$ref": "common.schema.json#/$defs/artSlotRefList"
         },
+        "module": {
+          "description": "Optional add-on to the scene's main beat (docs/intimate-modules.md): offered beside the main beat's own way forward, returns to the same hub, and every route sets the carried plot flags.",
+          "type": "object",
+          "required": [
+            "kinds",
+            "observers",
+            "carries"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kinds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "exhibition",
+                  "discreet",
+                  "quest_tease",
+                  "mid_task",
+                  "observed"
+                ]
+              }
+            },
+            "observers": {
+              "$ref": "common.schema.json#/$defs/idList"
+            },
+            "carries": {
+              "$ref": "common.schema.json#/$defs/idList"
+            }
+          }
+        },
         "provenance": {
           "$ref": "common.schema.json#/$defs/provenance"
         },

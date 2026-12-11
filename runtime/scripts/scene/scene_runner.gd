@@ -126,6 +126,16 @@ func _choices_raw() -> Array:
 	return list
 
 
+## Purchase price of a choice: `price` minus every `discounts: [{requires, delta}]` entry whose
+## requirements pass (class / track / reputation gates), never below 0.
+func effective_price(ch: Dictionary) -> int:
+	var p := int(ch.get("price", 0))
+	for d in ch.get("discounts", []):
+		if Effects.check_all(state, d.get("requires", [])):
+			p -= int(d.get("delta", 0))
+	return maxi(p, 0)
+
+
 func check_label(c: Dictionary) -> String:
 	var dc := Srd.resolve_dc(c.get("dc", 10))
 	var what := ""
@@ -171,6 +181,10 @@ func view() -> Dictionary:
 		if cost > 0 and state.pc().stamina < cost:
 			enabled = false
 			reason = "需要 %d 点体力" % cost
+		var price := effective_price(ch)
+		if price > 0 and state.gold < price and enabled:
+			enabled = false
+			reason = "需要 %d 金币（现有 %d）" % [price, state.gold]
 		var label := fmt(str(ch.get("text", "...")))
 		if ch.has("check") and ch.get("id", "") != "_roll":
 			label += "  [%s]" % check_label(ch.check)
@@ -178,6 +192,9 @@ func view() -> Dictionary:
 			label += "  [道德骰]"
 		if cost > 0:
 			label += "  [体力 -%d]" % cost
+		if ch.has("price"):
+			var full := int(ch.price)
+			label += ("  [%d 金]" % price) if price == full else ("  [%d 金，原价 %d]" % [price, full])
 		var kind := "check" if ch.has("check") else ("moral" if ch.has("moral") or ch.has("moral_branches") else "")
 		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
 			kind = "check_moral"
@@ -329,6 +346,10 @@ func choose(view_index: int) -> Dictionary:
 		for p in node.get("participants", []) if is_intimate else []:
 			if p != "pc" and p in state.party_ids:
 				Effects.apply(state, {"kind": "stat", "target": p, "stat": "stamina", "delta": -cost}, dice)
+	var price := effective_price(ch)
+	if price > 0:
+		state.gold = maxi(state.gold - price, 0)
+		lines.append("花费 %d 金币（余 %d）" % [price, state.gold])
 	if str(ch.get("exclusive", "")) != "":
 		state.exclusive[str(ch.exclusive)] = str(ch.id)
 	lines.append_array(Effects.apply_all(state, ch.get("effects", []), dice))

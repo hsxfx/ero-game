@@ -324,6 +324,9 @@ export interface Relationship {
 /** warm = affectionate/playful; dark = consensual but morally dark (manipulation, corruption, power play, leverage). */
 export type NsfwFraming = "warm" | "dark";
 export type NsfwMechanicType = "check" | "contest" | "choice" | "resource";
+/** Optional add-on kinds (docs/intimate-modules.md). */
+export type IntimateModuleKind = "exhibition" | "discreet" | "quest_tease" | "mid_task" | "observed";
+export const MODULE_KINDS: readonly IntimateModuleKind[] = ["exhibition", "discreet", "quest_tease", "mid_task", "observed"];
 
 export interface NsfwApproach {
   id: Id;
@@ -371,6 +374,13 @@ export interface NsfwBeat {
   };
   repeatable?: "once" | "per_long_rest" | "always";
   art_slot_ids?: Id[];
+  /** Set when the beat is an optional add-on to its scene's main beat; see docs/intimate-modules.md. */
+  module?: {
+    kinds: IntimateModuleKind[];
+    observers: Id[];
+    /** Plot flags every route of the beat sets (success, failure, refusal, alternate). */
+    carries: Id[];
+  };
   provenance?: Provenance;
 }
 

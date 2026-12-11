@@ -310,8 +310,250 @@
           "id": "ally_back",
           "text": "把那页纸贴身收好：「我会替你看。也会替你把船弄沉。」",
           "goto": "s02_harbor:hub"
+        },
+        {
+          "id": "ally_lamp",
+          "text": "〔附加·露出〕莉瑞娅推开灯室的玻璃门，走上外面的回廊，回头看了你一眼。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ],
+          "hidden": true,
+          "goto": "lamp_offer"
         }
       ]
+    },
+    {
+      "id": "lamp_offer",
+      "nsfw": {
+        "beat": "nsfw_mod_lamp_shadow",
+        "tags": [
+          "exhibition",
+          "outdoors"
+        ]
+      },
+      "lines": [
+        {
+          "text": "回廊很窄，铁栏杆上结着一层盐霜。大灯在你们背后转，每转一圈，光就从你们身上扫过去，把两个人的影子投进雾里，投得比帆还大。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "在荆幕镇，我贴着墙根走了三年，生怕谁多看我一眼。"
+        },
+        {
+          "text": "她背靠栏杆，银色的侧辫被海风吹到你脸上。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "这里没人认识我。我想让整个港口看见一个影子——看不清脸，只看得见我不躲。你愿意陪我站在灯里吗？不愿意就直说，我自己站一会儿也行。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "门是玻璃的，我会看见。我什么都看得见，也不介意。别碰我的灯就行。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lamp_stay",
+          "text": "[表演] 等光扫过来的那一刻，把她拉进怀里，让两个人的影子落在雾上。",
+          "role": "accept",
+          "check": {
+            "id": "chk_lamp_pose",
+            "skill": "performance",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "lamp_shadow"
+            },
+            "failure": {
+              "goto": "lamp_wind"
+            }
+          }
+        },
+        {
+          "id": "lamp_watch",
+          "text": "站到她身边，看两个人的影子在雾里一圈一圈地转。",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            }
+          ],
+          "goto": "lamp_side"
+        },
+        {
+          "id": "lamp_in",
+          "text": "「风太大了。」替她拢紧披肩，一起下塔。",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": -1
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "lamp_shadow",
+      "nsfw": {
+        "beat": "nsfw_mod_lamp_shadow",
+        "tags": [
+          "exhibition",
+          "outdoors",
+          "praise"
+        ]
+      },
+      "lines": [
+        {
+          "text": "光扫过来，你吻她。光扫过去，你们在黑里喘一口气；再扫过来，她的短披肩已经搭在了栏杆上。"
+        },
+        {
+          "text": "十二息一圈。暗下来的那几息，她解你的扣子；亮起来的那几息，她仰起脸，让光照满全身。雾里两个巨大的影子贴在一起，分开，又贴在一起。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……码头上有人停下来了。"
+        },
+        {
+          "text": "她说这句时声音发颤，可那一点也不像害怕。你把她转过去，让她双手扶住栏杆，正对着整片港口。盐霜在她掌心里化开，长耳朵尖红得发亮，每一次光扫过来，她都不肯低头。"
+        },
+        {
+          "text": "灯室里，赛琳的炭笔一直没停。等你们推门进去，她头也不抬，在本子边上添了一行小字。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "黑潮号甲板上有六个人朝灯塔看了好一阵。能打的那九个里，有四个看得最久——他们站在哪儿，我都记下了。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……下次换个地方。不对，还是这儿。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 3
+        },
+        {
+          "op": "relationship",
+          "npc": "lyria",
+          "delta": 4
+        },
+        {
+          "op": "relationship",
+          "npc": "selin",
+          "delta": 1
+        },
+        {
+          "op": "modifier",
+          "id": "lamp_marked",
+          "label": "先看见他们",
+          "applies": "initiative",
+          "value": 2,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          }
+        }
+      ],
+      "next": "s02_harbor:hub"
+    },
+    {
+      "id": "lamp_wind",
+      "nsfw": {
+        "beat": "nsfw_mod_lamp_shadow",
+        "tags": [
+          "exhibition",
+          "playful"
+        ]
+      },
+      "lines": [
+        {
+          "text": "你刚把她拉过来，一阵海风横着撞上回廊，卷起她的披肩，糊了你一脸。"
+        },
+        {
+          "text": "你们俩在栏杆边手忙脚乱地抢披肩，雾里的影子张牙舞爪，像两只打架的海鸟。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……这下全港口都看见了。看见两个笨蛋。"
+        },
+        {
+          "text": "她笑得直不起腰，笑够了又把你拽回去，赶在下一圈光扫过来之前吻了你一下，很短，很用力。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "黑潮号上有人笑了。我数了，七个。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        },
+        {
+          "op": "relationship",
+          "npc": "lyria",
+          "delta": 2
+        },
+        {
+          "op": "relationship",
+          "npc": "selin",
+          "delta": 1
+        }
+      ],
+      "next": "s02_harbor:hub"
+    },
+    {
+      "id": "lamp_side",
+      "lines": [
+        {
+          "text": "你们并肩靠着栏杆。光每扫过来一次，雾里就多出两个并排的影子，一高一矮，谁也没挨着谁。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……原来被人看见是这种感觉。也没什么大不了。"
+        },
+        {
+          "text": "她的小指勾住你的小指，一直勾到光扫过去才松开。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        }
+      ],
+      "next": "s02_harbor:hub"
     },
     {
       "id": "tow_flirted",

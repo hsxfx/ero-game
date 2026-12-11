@@ -39,7 +39,13 @@
 - 效果：`{kind: "learn_skill", skill}`——剧情直接授予任意职业技能（同样永久）。
 - 顶层 `classes` 集合：按 id 覆盖或新增职业（结构同 `runtime/data/classes.json`）。
 
-Studio 源格式（`tools/pack-lint/ero-pack.schema.json`）：`class: {id, level, track?, learned?}`；条件 `{class, gte?}`、`{track}`、`{learnedSkill}`；效果 `{op: "learnSkill", skill}`。导出器映射到上面的运行时字段。
+## 收益钩子与商店门槛
+
+- 金币 / 经验收入：`gold` / `xp` 效果可带 `bonuses: [{requires, delta, label}]`，条件满足时加固定值（可按职业、倾向、技能卡）；主角身上的 `reward.gold` / `reward.xp` 修正再按基础值加百分比。只放大收入，不放大损失。日志会写出来源，如「金币 +30（掠夺凶威 +5）」。
+- 职业技能里的收益：恶途偏金币（掠夺凶威 +20%、割喉 +15%），善途偏经验（庇护誓言 +10%、义贼 +10%）。善恶两条路走到后面，手里的东西不一样。
+- 购买：选项带 `price` 即为购买，金币不够时锁定并显示「需要 n 金币」；`discounts` 按条件打折。商品的职业 / 倾向门槛直接用选项的 `requires`。
+
+Studio 源格式（`tools/pack-lint/ero-pack.schema.json`）：`class: {id, level, track?, learned?}`；条件 `{class, gte?}`、`{track}`、`{learnedSkill}`；效果 `{op: "learnSkill", skill}`；选项 `price` / `discounts`；金币 / 经验 `stat` 效果的 `bonuses`；物品 `use`（`action`、`heal`、`modifiers`）。导出器映射到上面的运行时字段。
 
 ## 第一章接线
 
@@ -48,3 +54,5 @@ Studio 源格式（`tools/pack-lint/ero-pack.schema.json`）：`class: {id, leve
 - 地窖投降场景各加两条倾向选项（另一条显示为锁定，玩家能看到另一条路）：
   - 戈里克（英雄线）：善途「以誓担保」——免骰让他招供，声望 +10；恶途「掠夺凶威」——免骰勒出赃款 25 金，恶名 +6。
   - 费兰（恶徒线）：善途「恻隐」——放他回家、不作证；恶途「凶威」——吓破胆放回去传话，恶名 +8。
+- 梅莉丝的货柜（入夜大厅，每晚一次，逛的时候可以连买）：银枝药酒 8 金（善途 5 金）；善途专供月银护符（战斗中护甲 +1）；恶途专供蝰蛇油（战斗中伤害 +2，恶名 +1）。
+- 戈里克的赃款：恶途勒索 25 金；游荡者「贼眼识货」再 +10，掠夺者的「掠夺凶威」再 +20%。

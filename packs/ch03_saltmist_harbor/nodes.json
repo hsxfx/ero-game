@@ -6043,7 +6043,14 @@
    "id": "s03_vessa__dinner__10",
    "type": "dialogue",
    "background": "blacktide_cabin.scene_bg",
-   "text": "她把一枚贝壳戒指推到你面前。戒指内侧刻着一道浪。",
+   "text": "她把一枚贝壳戒指推到你面前。",
+   "next": "s03_vessa__dinner_table"
+  },
+  {
+   "id": "s03_vessa__dinner_table",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "戒指内侧刻着一道浪，浪尖朝着你。",
    "choices": [
     {
      "id": "din_refuse",
@@ -6375,8 +6382,301 @@
       ],
       "next": "s03_vessa__din_thrown"
      }
+    },
+    {
+     "id": "din_table",
+     "text": "〔附加·不停手〕桌布底下，伊薇特的靴尖勾住了你的脚踝。由着她。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "vessa_table_done"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s03_vessa__table_offer"
     }
    ]
+  },
+  {
+   "id": "s03_vessa__table_offer",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "伊薇特坐在你左手边，一直低着头剔鱼刺，剔得很认真。桌布底下，她的手搁到了你大腿上——粗糙，带着缆绳磨出来的茧，像搁在一根舵柄上。",
+   "next": "s03_vessa__table_offer__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "vessa_table_done",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s03_vessa__table_offer__2",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "你跟她谈你的，我顺便看看这条船：舱壁、舱口、哪块板子是新钉的。嫌我碍事，就踩我一脚。",
+   "next": "s03_vessa__table_offer__3"
+  },
+  {
+   "id": "s03_vessa__table_offer__3",
+   "type": "intimate",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "她说这话时嘴唇几乎没动，眼睛还盯着盘子里的鱼。",
+   "choices": [
+    {
+     "id": "table_let",
+     "text": "[欺瞒] 面不改色地撕下一块鱼肉，膝盖往她那边让了半寸。",
+     "check": {
+      "id": "chk_table_poker",
+      "dc": 13,
+      "skill": "deception",
+      "target": "vessa"
+     },
+     "on_success": {
+      "next": "s03_vessa__table_steady"
+     },
+     "on_failure": {
+      "next": "s03_vessa__table_caught"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "table_hold",
+     "text": "在桌布底下扣住她的手，十指扣紧：「船你看，人我看。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "ivette",
+       "delta": 1
+      }
+     ],
+     "next": "s03_vessa__table_hand",
+     "role": "alternate"
+    },
+    {
+     "id": "table_step",
+     "text": "在桌下轻轻踩了她一脚。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "ivette",
+       "delta": -1
+      }
+     ],
+     "next": "s03_vessa__dinner_table",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "ivette"
+   ],
+   "tags": [
+    "teasing",
+    "game",
+    "mod_side",
+    "mod_mid_task",
+    "mod_observed"
+   ],
+   "beat": "nsfw_mod_vessa_table"
+  },
+  {
+   "id": "s03_vessa__table_steady",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "portrait": "vessa.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "盐税的账很简单，孩子。难的是收账的人得有胃口。",
+   "next": "s03_vessa__table_steady__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_ship_hold",
+     "value": true
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 2
+    },
+    {
+     "kind": "relationship",
+     "npc": "ivette",
+     "delta": 3
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "table_poise",
+      "key": "skill.persuasion",
+      "label": "面不改色",
+      "duration": "scene",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_vessa__table_steady__2",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "伊薇特的手指在桌布底下一寸一寸往上走，走一寸，停一下，像在探水深。你点头，嚼鱼，说「有道理」，声音一点没抖。\n她挑开你腰带上的一颗扣子，没再往下。掌心贴着你的小腹，跟着你说话的节奏一下一下地按；你哪句话说长了，她就按得重一点。",
+   "next": "s03_vessa__table_steady__3"
+  },
+  {
+   "id": "s03_vessa__table_steady__3",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "左舷第二块舱板是新的。底舱口在鲸油桶后面，桶比油多。……你说慢点，我还没摸够。",
+   "next": "s03_vessa__table_steady__4"
+  },
+  {
+   "id": "s03_vessa__table_steady__4",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "portrait": "vessa.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "你倒是坐得稳。",
+   "next": "s03_vessa__table_steady__5"
+  },
+  {
+   "id": "s03_vessa__table_steady__5",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "维萨的目光往桌布上落了一下，嘴角翘起来，没拆穿。卡兰在她身后把视线挪到舱顶的鲸油灯上，再没挪下来。\n伊薇特抽回手，替你扣好那颗扣子，接着剔她的鱼刺。",
+   "next": "s03_vessa__dinner_table"
+  },
+  {
+   "id": "s03_vessa__table_caught",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "伊薇特的手又往上挪了一截，你指间那根鱼骨「啪」地断了。",
+   "next": "s03_vessa__table_caught__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_ship_hold",
+     "value": true
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 1
+    },
+    {
+     "kind": "relationship",
+     "npc": "ivette",
+     "delta": 2
+    },
+    {
+     "kind": "relationship",
+     "npc": "vessa",
+     "delta": 1
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "table_flushed",
+      "key": "skill.persuasion",
+      "label": "脸红未退",
+      "duration": "scene",
+      "value": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03_vessa__table_caught__2",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "portrait": "vessa.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "怎么，鱼刺卡着了？",
+   "next": "s03_vessa__table_caught__3"
+  },
+  {
+   "id": "s03_vessa__table_caught__3",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "她看看你，又看看伊薇特搁在桌沿上的那只空手，笑出了声，笑得辫梢直晃。",
+   "next": "s03_vessa__table_caught__4"
+  },
+  {
+   "id": "s03_vessa__table_caught__4",
+   "type": "dialogue",
+   "speaker": "vessa",
+   "portrait": "vessa.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "年轻真好。别停，伊薇特船长。我年轻时在桌子底下谈成的生意，比在桌面上谈成的多。",
+   "next": "s03_vessa__table_caught__5"
+  },
+  {
+   "id": "s03_vessa__table_caught__5",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "伊薇特既没停，也没脸红，冲维萨举了举杯。桌布底下的手倒是老实了，只在你膝盖上画了个船舵。卡兰咳了一声，转身去添灯油。",
+   "next": "s03_vessa__table_caught__6"
+  },
+  {
+   "id": "s03_vessa__table_caught__6",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "……底舱口在鲸油桶后面。舱壁我数清了，就是没数清你脸有多红。",
+   "next": "s03_vessa__dinner_table"
+  },
+  {
+   "id": "s03_vessa__table_hand",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "你在桌布底下扣住她的手。她挣了一下，没挣开，也就不挣了。",
+   "next": "s03_vessa__table_hand__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_ship_hold",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s03_vessa__table_hand__2",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "……行，你是船长。",
+   "next": "s03_vessa__table_hand__3"
+  },
+  {
+   "id": "s03_vessa__table_hand__3",
+   "type": "dialogue",
+   "background": "blacktide_cabin.scene_bg",
+   "text": "她用另一只手接着剔鱼刺，眼睛却在舱里转。等维萨讲完盐税那一套，她在你掌心里一笔一笔地划：左舷，第二块，新板子；底舱，鲸油桶。",
+   "next": "s03_vessa__dinner_table"
   },
   {
    "id": "s03_vessa__din_refused",
@@ -10493,8 +10793,277 @@
      "id": "ally_back",
      "text": "把那页纸贴身收好：「我会替你看。也会替你把船弄沉。」",
      "next": "s02_harbor__hub"
+    },
+    {
+     "id": "ally_lamp",
+     "text": "〔附加·露出〕莉瑞娅推开灯室的玻璃门，走上外面的回廊，回头看了你一眼。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s05_lighthouse__lamp_offer"
     }
    ]
+  },
+  {
+   "id": "s05_lighthouse__lamp_offer",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "回廊很窄，铁栏杆上结着一层盐霜。大灯在你们背后转，每转一圈，光就从你们身上扫过去，把两个人的影子投进雾里，投得比帆还大。",
+   "next": "s05_lighthouse__lamp_offer__2"
+  },
+  {
+   "id": "s05_lighthouse__lamp_offer__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "在荆幕镇，我贴着墙根走了三年，生怕谁多看我一眼。",
+   "next": "s05_lighthouse__lamp_offer__3"
+  },
+  {
+   "id": "s05_lighthouse__lamp_offer__3",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "她背靠栏杆，银色的侧辫被海风吹到你脸上。",
+   "next": "s05_lighthouse__lamp_offer__4"
+  },
+  {
+   "id": "s05_lighthouse__lamp_offer__4",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "这里没人认识我。我想让整个港口看见一个影子——看不清脸，只看得见我不躲。你愿意陪我站在灯里吗？不愿意就直说，我自己站一会儿也行。",
+   "next": "s05_lighthouse__lamp_offer__5"
+  },
+  {
+   "id": "s05_lighthouse__lamp_offer__5",
+   "type": "intimate",
+   "speaker": "selin",
+   "portrait": "selin.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "门是玻璃的，我会看见。我什么都看得见，也不介意。别碰我的灯就行。",
+   "choices": [
+    {
+     "id": "lamp_stay",
+     "text": "[表演] 等光扫过来的那一刻，把她拉进怀里，让两个人的影子落在雾上。",
+     "check": {
+      "id": "chk_lamp_pose",
+      "dc": 13,
+      "skill": "performance",
+      "target": "lyria"
+     },
+     "on_success": {
+      "next": "s05_lighthouse__lamp_shadow"
+     },
+     "on_failure": {
+      "next": "s05_lighthouse__lamp_wind"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "lamp_watch",
+     "text": "站到她身边，看两个人的影子在雾里一圈一圈地转。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": 1
+      }
+     ],
+     "next": "s05_lighthouse__lamp_side",
+     "role": "alternate"
+    },
+    {
+     "id": "lamp_in",
+     "text": "「风太大了。」替她拢紧披肩，一起下塔。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": -1
+      }
+     ],
+     "next": "s02_harbor__hub",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "lyria"
+   ],
+   "tags": [
+    "exhibition",
+    "outdoors",
+    "mod_side",
+    "mod_exhibition",
+    "mod_observed",
+    "path_hero"
+   ],
+   "beat": "nsfw_mod_lamp_shadow"
+  },
+  {
+   "id": "s05_lighthouse__lamp_shadow",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "光扫过来，你吻她。光扫过去，你们在黑里喘一口气；再扫过来，她的短披肩已经搭在了栏杆上。\n十二息一圈。暗下来的那几息，她解你的扣子；亮起来的那几息，她仰起脸，让光照满全身。雾里两个巨大的影子贴在一起，分开，又贴在一起。",
+   "next": "s05_lighthouse__lamp_shadow__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "relationship",
+     "npc": "lyria",
+     "delta": 4
+    },
+    {
+     "kind": "relationship",
+     "npc": "selin",
+     "delta": 1
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "lamp_marked",
+      "key": "initiative",
+      "label": "先看见他们",
+      "duration": "encounter",
+      "value": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_lighthouse__lamp_shadow__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "……码头上有人停下来了。",
+   "next": "s05_lighthouse__lamp_shadow__3"
+  },
+  {
+   "id": "s05_lighthouse__lamp_shadow__3",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "她说这句时声音发颤，可那一点也不像害怕。你把她转过去，让她双手扶住栏杆，正对着整片港口。盐霜在她掌心里化开，长耳朵尖红得发亮，每一次光扫过来，她都不肯低头。\n灯室里，赛琳的炭笔一直没停。等你们推门进去，她头也不抬，在本子边上添了一行小字。",
+   "next": "s05_lighthouse__lamp_shadow__4"
+  },
+  {
+   "id": "s05_lighthouse__lamp_shadow__4",
+   "type": "dialogue",
+   "speaker": "selin",
+   "portrait": "selin.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "黑潮号甲板上有六个人朝灯塔看了好一阵。能打的那九个里，有四个看得最久——他们站在哪儿，我都记下了。",
+   "next": "s05_lighthouse__lamp_shadow__5"
+  },
+  {
+   "id": "s05_lighthouse__lamp_shadow__5",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "……下次换个地方。不对，还是这儿。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s05_lighthouse__lamp_wind",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "你刚把她拉过来，一阵海风横着撞上回廊，卷起她的披肩，糊了你一脸。\n你们俩在栏杆边手忙脚乱地抢披肩，雾里的影子张牙舞爪，像两只打架的海鸟。",
+   "next": "s05_lighthouse__lamp_wind__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 1
+    },
+    {
+     "kind": "relationship",
+     "npc": "lyria",
+     "delta": 2
+    },
+    {
+     "kind": "relationship",
+     "npc": "selin",
+     "delta": 1
+    }
+   ]
+  },
+  {
+   "id": "s05_lighthouse__lamp_wind__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "……这下全港口都看见了。看见两个笨蛋。",
+   "next": "s05_lighthouse__lamp_wind__3"
+  },
+  {
+   "id": "s05_lighthouse__lamp_wind__3",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "她笑得直不起腰，笑够了又把你拽回去，赶在下一圈光扫过来之前吻了你一下，很短，很用力。",
+   "next": "s05_lighthouse__lamp_wind__4"
+  },
+  {
+   "id": "s05_lighthouse__lamp_wind__4",
+   "type": "dialogue",
+   "speaker": "selin",
+   "portrait": "selin.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "黑潮号上有人笑了。我数了，七个。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s05_lighthouse__lamp_side",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "你们并肩靠着栏杆。光每扫过来一次，雾里就多出两个并排的影子，一高一矮，谁也没挨着谁。",
+   "next": "s05_lighthouse__lamp_side__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 1
+    }
+   ]
+  },
+  {
+   "id": "s05_lighthouse__lamp_side__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "lighthouse.scene_bg",
+   "text": "……原来被人看见是这种感觉。也没什么大不了。",
+   "next": "s05_lighthouse__lamp_side__3"
+  },
+  {
+   "id": "s05_lighthouse__lamp_side__3",
+   "type": "dialogue",
+   "background": "lighthouse.scene_bg",
+   "text": "她的小指勾住你的小指，一直勾到光扫过去才松开。",
+   "next": "s02_harbor__hub"
   },
   {
    "id": "s05_lighthouse__tow_flirted",

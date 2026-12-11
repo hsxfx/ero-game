@@ -112,7 +112,9 @@ const MOD_KEY = (applies) => {
   if (k === 'ability') return `check.${v}`;
   return null;
 };
+const gatedList = (key, list) => (list?.length ? { [key]: list.map((b) => ({ ...(b.requires?.length ? { requires: mapConditions(b.requires) } : {}), delta: b.delta, ...(b.label ? { label: b.label } : {}) })) } : {});
 function mapEffect(e, refs) {
+  if (e.bonuses?.length && !(e.op === 'stat' && ['gold', 'xp'].includes(e.target))) errors.push(`bonuses only apply to gold / xp effects`);
   switch (e.op) {
     case 'stat':
       switch (e.target) {
@@ -122,9 +124,9 @@ function mapEffect(e, refs) {
         case 'temp_hp':
           return [{ kind: 'stat', stat: e.target, delta: e.delta }];
         case 'gold':
-          return [{ kind: 'gold', delta: e.delta }];
+          return [{ kind: 'gold', delta: e.delta, ...gatedList('bonuses', e.bonuses) }];
         case 'xp':
-          return [{ kind: 'xp', amount: e.delta }];
+          return [{ kind: 'xp', amount: e.delta, ...gatedList('bonuses', e.bonuses) }];
         case 'renown':
           return [{ kind: 'reputation', faction: TOWN, delta: e.delta }];
         case 'infamy': {
@@ -221,6 +223,9 @@ function mapChoice(sceneId, ch, refs) {
   const reqs = mapConditions(ch.requires);
   if (reqs.length) out.requires = reqs;
   if (ch.hidden) out.hidden_if_locked = true;
+  if (ch.price !== undefined) out.price = ch.price;
+  if (ch.discounts?.length && ch.price === undefined) errors.push(`${sceneId}: choice ${ch.id ?? ch.text}: discounts need a price`);
+  Object.assign(out, gatedList('discounts', ch.discounts));
   const effects = mapEffects(ch.effects, refs);
   if (effects.length) out.effects = effects;
   const c = ch.check;
@@ -316,7 +321,8 @@ function compileNode(scene, node) {
     last.type = 'intimate';
     last.consent = true;
     last.participants = ['pc', ...beat.partners];
-    last.tags = [...new Set([...(node.nsfw.tags ?? []), beat.path === 'any' ? null : `path_${beat.path}`].filter(Boolean))];
+    const moduleTags = beat.module ? ['mod_side', ...beat.module.kinds.map((k) => `mod_${k}`)] : [];
+    last.tags = [...new Set([...(node.nsfw.tags ?? []), ...moduleTags, beat.path === 'any' ? null : `path_${beat.path}`].filter(Boolean))];
     last.beat = node.nsfw.beat;
     node.choices.forEach((ch, i) => {
       if (ch.role) last.choices[i].role = ch.role;
@@ -501,6 +507,11 @@ const visitNext = (where, o) => {
   if (o?.next && !nodeIds.has(o.next)) errors.push(`${where}: next ${o.next} missing`);
   for (const [k, b] of Object.entries(o?.moral_branches ?? {})) visitNext(`${where}.${k}`, b);
 };
+const itemUse = (i) => ({
+  ...(i.use.action ? { action: i.use.action } : {}),
+  ...(i.use.heal ? { heal: i.use.heal } : {}),
+  ...(i.use.modifiers?.length ? { modifiers: i.use.modifiers.flatMap((m) => mapEffect({ op: 'modifier', ...m }, null)).filter((x) => x.kind === 'modifier').map((x) => x.modifier) } : {}),
+});
 const itemIds = new Set(items.map((i) => i.id));
 const scanEffects = (where, list = []) => {
   for (const e of list) if (e.kind === 'item' && !itemIds.has(e.item)) errors.push(`${where}: item ${e.item} not in items.json`);
@@ -549,7 +560,7 @@ const files = {
   'chapters.json': { chapters: [chapter] },
   'nodes.json': { nodes: nodesOut },
   'encounters.json': { encounters: encountersOut },
-  'items.json': { items: items.map((i) => ({ id: i.id, name: i.name, description: i.description, value: i.value ?? 0 })) },
+  'items.json': { items: items.map((i) => ({ id: i.id, name: i.name, description: i.description, value: i.value ?? 0, ...(i.use ? { use: itemUse(i) } : {}) })) },
   'rules.json': { rules_entries: rulesOut },
 };
 let stale = 0;
