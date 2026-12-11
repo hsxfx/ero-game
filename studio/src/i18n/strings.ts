@@ -167,7 +167,7 @@ const MODULE_ZH: Record<string, { name: string; titles: ((who: string) => string
   observed: {
     name: "旁观",
     titles: [(w) => `当着旁人的面，看${w}怎么接招`],
-    setup: (_w, o) => `${o}看得见，也都说了由你们去`,
+    setup: (_w, o) => `${o}看得见，也点头说了由你们去`,
     approach: (w) => `当着众人的面迎上去，看${w}怎么回应`,
     ok: [(w, o) => `${o}看见了，有人别开脸，有人低声笑。${w}谁也没理，只看着你。`],
     fail: [(w, o) => `${o}的目光扫过来，${w}一下子红了脸，把你的手推开了。`],
