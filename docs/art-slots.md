@@ -1,0 +1,192 @@
+# Art Slot Contract
+
+How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bible.md).
+
+## 1. Slot types
+
+| Type | Purpose | Aspect | Master size (px) | Framing | Background |
+| --- | --- | --- | --- | --- | --- |
+| `portrait` | Dialogue box face, party HUD, save slots | 1:1 | 1024×1024 (min 512) | Head + top of shoulders, face centered, eyes ~40% from top | Flat neutral or transparent |
+| `bust` | Dialogue / VN standing-in-scene | 3:4 | 864×1152 (min 768×1024) | Head to waist, slight three-quarter view | Flat neutral or transparent |
+| `full` | Full-body sprite, character sheet, party screen | 3:4 | 864×1152 (min 768×1024) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
+| `scene_bg` | Location background behind sprites | 16:9 | 1920×1080 target (candidates 1280×720 accepted) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
+
+Reserved (declared by later packs, same contract): `scene_cg` (16:9 event art,
+characters allowed, adults only) and `icon` (1:1 item/skill).
+
+Variants within a slot are **expressions** (`portrait`, `bust`), **outfits**
+(`full`, `bust`) or **time of day** (`scene_bg`). Default expression: `neutral`.
+Default outfit: `default`.
+
+The slot id without a variant suffix (`lyria.full`, `tavern_exterior.scene_bg`)
+is the subject's default for that slot. Its `variant` field only labels what the
+default depicts (`dusk`, `default`). Other variants get suffixed ids
+(`tavern_exterior.scene_bg.night`).
+
+## 2. Naming
+
+Files:
+
+```
+<subject_id>__<slot>[__<variant>]__v<N>.<ext>
+```
+
+- `subject_id`: snake_case character or location id, unique within the pack
+  (`pc_default`, `lyria`, `tavern_interior`).
+- `slot`: one of the slot types above.
+- `variant`: optional expression/outfit (`smile`, `blush`, `default`).
+- `v<N>`: candidate generation round; increases monotonically, never reused.
+- `ext`: `png` for sprites with transparency, `jpg` for opaque art.
+
+Examples: `lyria__portrait__smile__v1.png`, `tavern_exterior__scene_bg__v2.jpg`.
+
+Pack layout:
+
+```
+packs/<pack_id>/art/
+  art_slots.json            # slot manifest (below)
+  char/<subject_id>/...     # portrait / bust / full
+  bg/...                    # scene_bg
+```
+
+Slot ids referenced by game data: `<subject_id>.<slot>[.<variant>]`, e.g.
+`lyria.portrait.smile`. Runtime resolves an id through `art_slots.json`; game
+data never contains file paths.
+
+Fallback order when a slot id is missing: exact variant → slot default
+variant → `full` of the same subject cropped (for `bust`/`portrait`) →
+procedural color-block placeholder. The runtime must never crash on missing art.
+
+## 3. Manifest: `art_slots.json`
+
+```json
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch01_elven_border_tavern",
+  "slots": [
+    {
+      "id": "lyria.full",
+      "subject": "lyria",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/lyria/lyria__full__v2.jpg",
+      "size": [768, 1024],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "..."
+    }
+  ]
+}
+```
+
+Fields:
+
+- `status`: `needed` (no file yet, placeholder used) | `candidate` | `selected`.
+- `file`: relative to `art/`; omitted while `needed`.
+- `adult_verified`: required `true` on every character slot before `selected`.
+- `prompt_template`: key into §4 so candidates can be regenerated.
+
+The Studio's `art_slots[]` key-point table exports into this manifest; the
+Runtime only reads this manifest.
+
+## 4. Prompt templates
+
+Fill `{…}` fields from the character/location sheet. Keep the style block and
+adult block verbatim; they encode the art bible.
+
+**Style block (characters)** — `STYLE_CHAR`:
+
+> Modern anime gacha-game character art. Very clean thin lineart, flat cel
+> shading with two soft shadow tones like clean masks, minimal texture, soft
+> pastel-leaning palette, subtle soft rim light. Cute stylized proportions about
+> 6 heads tall with a slightly larger head, soft rounded shapes.
+
+**Adult block** — `ADULT`:
+
+> Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature
+> adult face.
+
+**Style block (backgrounds)** — `STYLE_BG`:
+
+> Anime visual novel background, clean and simplified. Clean flat-shaded anime
+> background style with simple soft gradients and clean shape blocks, reduced
+> fine texture and clutter, soft pastel palette.
+
+### `character_full`
+
+```
+{STYLE_CHAR} Full body standing sprite. {ADULT}
+{species_traits}. {hair}, {eyes}, {expression}.
+Outfit: {outfit}. {props}.
+Front three-quarter view, full body head to toe, centered,
+plain flat pale grey background, no text, no watermark.
+```
+
+### `character_bust`
+
+```
+{STYLE_CHAR} Bust shot from head to waist, slight three-quarter view. {ADULT}
+{species_traits}. {hair}, {eyes}, expression: {expression}.
+Outfit: {outfit}. Plain flat pale grey background, no text, no watermark.
+```
+
+### `character_portrait`
+
+```
+{STYLE_CHAR} Square face portrait, head and top of shoulders, face centered.
+{ADULT} {species_traits}. {hair}, {eyes}, expression: {expression}.
+Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.
+```
+
+### `scene_bg`
+
+```
+{STYLE_BG} Wide {interior|exterior} shot, no characters.
+{location_description}. Time: {time_of_day}. Lighting: {lighting}.
+Open floor space in the center foreground for character sprites.
+Empty scene, no people, no text, no watermark.
+```
+
+Consistency: when generating `bust`/`portrait`, pass the selected `full` image
+as a reference image so face, hair and outfit match. Don't chain from an
+earlier bust/portrait, because framing artifacts (vignettes, crops) carry over.
+
+### `expression_variant`
+
+Use the selected portrait (or bust) as the reference image:
+
+```
+Same character, same framing, same outfit and same art style as the
+reference image; only the expression changes. Expression: {expression}.
+{ADULT} Plain flat uniform pale grey background filling the whole frame,
+no circle, no vignette. Very clean thin lineart, flat cel shading with soft
+mask-like shadow tones. No text.
+```
+
+### `scene_bg_time_variant`
+
+Use the selected `scene_bg` as the reference image:
+
+```
+Same location, same building, same composition and same clean flat-shaded
+anime background style as the reference image, but at {time_of_day}:
+{lighting}. Open foreground for character sprites. No people, no text.
+```
+
+### Species traits (Chapter 1)
+
+| Species | `species_traits` |
+| --- | --- |
+| Human (PC default) | Round human ears, no horns, no tail, no pointed ears |
+| Tiefling-blooded, human look (PC option) | Same as human; bloodline is lore only and never shown |
+| Elf | Long pointed elf ears |
+
+## 5. Pipeline
+
+1. Studio/key-point table declares slots with `status: needed`.
+2. Generate ≥2 candidates per slot from the template (`v<N>` per round).
+3. Review against the art bible checklist; record verdicts in
+   `art-candidates.md`.
+4. Copy the winner into `packs/<pack_id>/art/...`, set `status: selected`.
+5. Rejected candidates stay outside the repo (Project media archive).

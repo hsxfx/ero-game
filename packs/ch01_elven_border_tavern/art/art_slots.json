@@ -1,0 +1,160 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch01_elven_border_tavern",
+  "style": "docs/art-bible.md",
+  "slots": [
+    {
+      "id": "pc_default.full",
+      "subject": "pc_default",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/pc_default/pc_default__full__v5.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Human, round ears, stubble. ~6.5 heads (bible target)."
+    },
+    {
+      "id": "pc_default.bust",
+      "subject": "pc_default",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/pc_default/pc_default__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true
+    },
+    {
+      "id": "pc_default.portrait.neutral",
+      "subject": "pc_default",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/pc_default/pc_default__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "pc_default.portrait.smile",
+      "subject": "pc_default",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/pc_default/pc_default__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "lyria.full",
+      "subject": "lyria",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/lyria/lyria__full__v2.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Elf bard-ranger companion. Adult figure and face."
+    },
+    {
+      "id": "lyria.bust",
+      "subject": "lyria",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/lyria/lyria__bust__v3.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true
+    },
+    {
+      "id": "lyria.portrait.smile",
+      "subject": "lyria",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/lyria/lyria__portrait__smile__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "lyria.portrait.blush",
+      "subject": "lyria",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/lyria/lyria__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "tavern_exterior.scene_bg",
+      "subject": "tavern_exterior",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/tavern_exterior__scene_bg__v2.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt_template": "scene_bg"
+    },
+    {
+      "id": "tavern_exterior.scene_bg.night",
+      "subject": "tavern_exterior",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_exterior__scene_bg__night__v1.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt_template": "scene_bg"
+    },
+    {
+      "id": "tavern_interior.scene_bg",
+      "subject": "tavern_interior",
+      "type": "scene_bg",
+      "variant": "evening",
+      "status": "selected",
+      "file": "bg/tavern_interior__scene_bg__v2.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt_template": "scene_bg"
+    }
+  ]
+}
