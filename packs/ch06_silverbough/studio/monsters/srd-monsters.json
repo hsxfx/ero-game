@@ -1,0 +1,237 @@
+{
+  "source": "System Reference Document 5.1, CC-BY-4.0 (see ATTRIBUTION.md). Display names are pack-local re-skins; srdName keeps the original stat block reference.",
+  "monsters": [
+    {
+      "id": "cloth_logger",
+      "name": "黑布伐木工",
+      "srdName": "Bandit",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 12,
+      "hp": 11,
+      "hpDice": "2d8+2",
+      "speed": 30,
+      "abilities": {
+        "str": 11,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "attacks": [
+        {
+          "name": "伐木斧",
+          "toHit": 3,
+          "damage": "1d6+1",
+          "damageType": "slashing"
+        },
+        {
+          "name": "手斧（投掷）",
+          "toHit": 3,
+          "damage": "1d6+1",
+          "damageType": "slashing",
+          "range": "20/60",
+          "ranged": true
+        }
+      ]
+    },
+    {
+      "id": "barn_foreman",
+      "name": "「斧头」巴恩",
+      "srdName": "Thug",
+      "cr": "1/2",
+      "xp": 100,
+      "ac": 12,
+      "hp": 22,
+      "hpDice": "5d8+10",
+      "speed": 30,
+      "abilities": {
+        "str": 15,
+        "dex": 11,
+        "con": 14,
+        "int": 10,
+        "wis": 10,
+        "cha": 11
+      },
+      "multiattack": 2,
+      "attacks": [
+        {
+          "name": "缺口双刃斧",
+          "toHit": 4,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "traits": [
+        "surrenders_at_half_hp"
+      ]
+    },
+    {
+      "id": "silver_scout",
+      "name": "银枝巡林人",
+      "srdName": "Bandit",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 13,
+      "hp": 11,
+      "hpDice": "2d8+2",
+      "speed": 30,
+      "abilities": {
+        "str": 11,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "attacks": [
+        {
+          "name": "叶刃",
+          "toHit": 4,
+          "damage": "1d6+2",
+          "damageType": "slashing"
+        },
+        {
+          "name": "短弓",
+          "toHit": 4,
+          "damage": "1d6+2",
+          "damageType": "piercing",
+          "range": "80/320",
+          "ranged": true
+        }
+      ]
+    },
+    {
+      "id": "scout_captain",
+      "name": "巡林队长芙兰",
+      "srdName": "Guard",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 16,
+      "hp": 16,
+      "hpDice": "2d8+2",
+      "speed": 30,
+      "abilities": {
+        "str": 13,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 11,
+        "cha": 10
+      },
+      "attacks": [
+        {
+          "name": "长矛",
+          "toHit": 3,
+          "damage": "1d6+1",
+          "damageType": "piercing"
+        }
+      ],
+      "traits": [
+        "surrenders_at_half_hp"
+      ]
+    },
+    {
+      "id": "orsalan_boss",
+      "name": "「霜弦」奥瑟兰",
+      "srdName": "Thug",
+      "cr": "1/2",
+      "xp": 100,
+      "ac": 13,
+      "hp": 32,
+      "hpDice": "5d8+10",
+      "speed": 30,
+      "abilities": {
+        "str": 15,
+        "dex": 11,
+        "con": 14,
+        "int": 10,
+        "wis": 10,
+        "cha": 11
+      },
+      "multiattack": 2,
+      "attacks": [
+        {
+          "name": "霜弦长弓",
+          "toHit": 4,
+          "damage": "1d8+2",
+          "damageType": "piercing",
+          "range": "150/600",
+          "ranged": true
+        },
+        {
+          "name": "银叶短刀",
+          "toHit": 4,
+          "damage": "1d6+2",
+          "damageType": "slashing"
+        }
+      ],
+      "traits": [
+        "surrenders_at_half_hp"
+      ]
+    },
+    {
+      "id": "root_guard",
+      "name": "心木根卫",
+      "srdName": "Bandit",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 13,
+      "hp": 12,
+      "hpDice": "2d8+2",
+      "speed": 30,
+      "abilities": {
+        "str": 11,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "attacks": [
+        {
+          "name": "根须抽打",
+          "toHit": 3,
+          "damage": "1d6+1",
+          "damageType": "bludgeoning"
+        }
+      ]
+    },
+    {
+      "id": "frost_warden",
+      "name": "霜弦亲卫",
+      "srdName": "Bandit",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 12,
+      "hp": 11,
+      "hpDice": "2d8+2",
+      "speed": 30,
+      "abilities": {
+        "str": 11,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "attacks": [
+        {
+          "name": "叶刃",
+          "toHit": 3,
+          "damage": "1d6+1",
+          "damageType": "slashing"
+        },
+        {
+          "name": "长弓",
+          "toHit": 3,
+          "damage": "1d8+1",
+          "damageType": "piercing",
+          "range": "150/600",
+          "ranged": true
+        }
+      ]
+    }
+  ]
+}

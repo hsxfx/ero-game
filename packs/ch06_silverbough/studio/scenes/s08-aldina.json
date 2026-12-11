@@ -1,0 +1,1623 @@
+{
+  "id": "s08_aldina",
+  "title": "银叶下的营火",
+  "location": "silver_camp",
+  "art": "silver_camp.scene_bg",
+  "nodes": [
+    {
+      "id": "camp",
+      "lines": [
+        {
+          "text": "夜里，你们在离心木半里地的一片空地上生火。头顶的银叶一片一片往下掉，落进火里，烧出一股甜腥的味道。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "（她往火里添了根柴，没看你）老大，阿尔蒂娜这两天数什么都数出声，数路边的树，数锅里的豆子，数着数着自己就笑了。……我没问。就跟你说一声。",
+          "requires": [
+            {
+              "flag": "talk_aldina_watch",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_aldina_watch",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "账房那枚印，巴恩逢人就夸，说是「我兄弟和那狐狸精一块儿刻的」。老大，下回干这种活，叫我在门口望风。巴恩那张嘴，我替你堵上。",
+          "requires": [
+            {
+              "flag": "talk_nyx_seal",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_nyx_seal",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "远处，心木那边亮着火把。奥瑟兰的人在砍——斧子的声音隔一会儿响一下，不紧不慢，像有人在数数。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "camp_dawn",
+          "text": "火堆最远的那一头，阿尔蒂娜捏着一封信，一个人坐着。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": "dawn"
+            }
+          ],
+          "hidden": true,
+          "goto": "dawn_letter"
+        },
+        {
+          "id": "camp_bound",
+          "text": "阿尔蒂娜站在火光外头，手里攥着一枚铜扣，等你过去。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_bound",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "bound_face"
+        },
+        {
+          "id": "camp_fallen",
+          "text": "阿尔蒂娜从溪边回来了。她的手甲上有血，不是她的。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": true
+            },
+            {
+              "flag": "aldina_bound",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "fallen_blood"
+        },
+        {
+          "id": "camp_late",
+          "text": "阿尔蒂娜在火边擦盾，擦了一遍又一遍，擦得盾面都能照人了。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": ""
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": false
+            },
+            {
+              "flag": "aldina_bound",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "late_talk"
+        },
+        {
+          "id": "camp_return_h",
+          "text": "火光边上坐着一个人。一面没有旭日的盾，靠在她膝盖上。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "return_hero"
+        },
+        {
+          "id": "camp_return_v",
+          "text": "火光边上坐着一个人。一面没有旭日的盾，靠在她膝盖上。她的剑没入鞘。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "return_vill"
+        },
+        {
+          "id": "camp_none",
+          "text": "靠着一棵银枝树坐下，听着斧子的声音，等天亮。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_wren"
+        }
+      ]
+    },
+    {
+      "id": "dawn_letter",
+      "lines": [
+        {
+          "text": "她手里的信，火漆是一轮小小的旭日，被她的拇指摩挲得发亮。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "卷耳的篷车捎来的。晨曦堂的信。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "「阿尔蒂娜修女：堂主之位空悬，石台不可无人。请于新月之前归堂。」"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "信末是塞巴德自己的签名。他认了罪，跪了三天，最后求我回去。",
+          "requires": [
+            {
+              "flag": "sebald_fate",
+              "eq": "confessed"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "签名的是三个老修士。他们说，石台需要一个真正守过夜的人。",
+          "requires": [
+            {
+              "flag": "sebald_fate",
+              "eq": "stripped"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "信里一个字都没提塞巴德。好像那个人从来没存在过。",
+          "requires": [
+            {
+              "flag": "sebald_fate",
+              "eq": "dead"
+            }
+          ]
+        },
+        {
+          "text": "她把盾翻过来，让盾沿对着火光。盾沿上一排细细的刻痕，一共十一道。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我每找一年，就刻一道。十一年，十一道。圣盘找回来了，我以为我会把这面盾挂起来。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "第十二道，我不知道该刻什么。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我去捡柴。捡很久。很久很久。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "她抬起头看你。火光照在她脸上，她没哭，可是眼睛很亮。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我不是要你替我选。我是想知道——你想要什么。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dn_go",
+          "text": "「回去。你守了十一年的东西，该你坐在它跟前。每个新月，我都去找你。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_path6",
+              "value": "hall"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "dawn_hall"
+        },
+        {
+          "id": "dn_come",
+          "text": "「跟我走。晨曦堂等了你十一年，再等几年塌不了。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_path6",
+              "value": "road"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "dawn_road"
+        },
+        {
+          "id": "dn_vow",
+          "text": "[说服] 「都不选。让他们把你的名字刻在石台上，然后跟我上路——守夜的人，也可以走着守。」",
+          "check": {
+            "id": "chk_dawn_vow",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "dawn_both",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_path6",
+                  "value": "both"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "dawn_road_hard",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_path6",
+                  "value": "road"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dn_cleric",
+          "text": "[牧师] 以圣职的身份，替她给晨曦堂写那封回信。",
+          "requires": [
+            {
+              "class": "cleric"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_path6",
+              "value": "both"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "dawn_both"
+        },
+        {
+          "id": "dn_quiet",
+          "text": "「这是你的事。我不替你选。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_path6",
+              "value": "alone"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -2
+            }
+          ],
+          "goto": "dawn_alone"
+        }
+      ]
+    },
+    {
+      "id": "dawn_hall",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "aldina_leaves_after",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她看着你，看了很久，嘴角动了一下，像要笑，又没笑出来。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你知道你刚才说的是什么吗？你说你会来。每个新月。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我会数的。我数了十一年圣盘，再数几年你，不难。"
+        },
+        {
+          "text": "她从靴筒里抽出小刀，在盾沿上刻下第十二道。不是一道直线，是一个小小的月牙。"
+        },
+        {
+          "text": "她把信折好，塞进胸甲里贴着心口的地方。这一仗打完，她就要往南走了。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "dawn_road",
+      "lines": [
+        {
+          "text": "她把信折了两折，塞进盾背的皮带里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那我就回信说，「还在路上」。他们等得起——晨曦堂最会的就是等。"
+        },
+        {
+          "text": "她在盾沿上刻下第十二道，刻成了一个箭头，指着北边。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你得负责。以后每一年刻什么，都得是你陪我刻的。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "dawn_road_hard",
+      "lines": [
+        {
+          "text": "她摇了摇头，笑出了声，笑得有点哑。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "别把它说得这么好听。好听的话，塞巴德说了二十年。"
+        },
+        {
+          "text": "可她还是把信折了起来，塞进盾背的皮带里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……我听进去了。我只是还不敢信。"
+        },
+        {
+          "text": "盾沿上的第十二道，她没刻。她说，等她敢信的那天再刻。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "dawn_both",
+      "lines": [
+        {
+          "text": "她愣住了，接着笑起来，笑得弯下腰，额头抵在盾沿上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "走着守夜。……塞巴德要是听见，会气得再跪三天。"
+        },
+        {
+          "text": "她借着火光，在盾沿上刻第十二道。刻了很久，刻出来的是一个小小的太阳，太阳底下两道并排的竖线。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "一道是我，一道是你。刻得不好看，你别笑。"
+        },
+        {
+          "text": "她把盾翻回来，靠在你肩上。斧子的声音还在远处响，她闭上眼睛，像在听一首不怎么好听的歌。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "明天打完，我就写回信。写「新的堂主在路上，守着一个不肯睡觉的人」。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "dawn_alone",
+      "lines": [
+        {
+          "text": "她的手指停在盾沿上，停在第十一道刻痕上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我没让你替我选。我是在问你，想不想要我留下。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……算了。我知道了。"
+        },
+        {
+          "text": "她把信塞回信封，起身走到火光外头。那一夜，她一直坐在你看不见的地方守夜。"
+        },
+        {
+          "text": "盾沿上的第十二道，她刻得很深，深得像一道伤。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "late_talk",
+      "lines": [
+        {
+          "text": "她看见你过来，把盾往旁边挪了挪，给你让出半截树根。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "白隼城那一夜，你让我别做决定。我听你的，一直等着。走了四天路，跨过一道墙，我想清楚了。",
+          "requires": [
+            {
+              "flag": "aldina_waits",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你替我守过一夜。我醒过来的时候，你的斗篷盖在我身上。我一直没还你。",
+          "requires": [
+            {
+              "flag": "aldina_watched",
+              "eq": true
+            },
+            {
+              "flag": "aldina_waits",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "圣盘找到了。我以为找到以后，心里会松下来。结果我只是空了一块。",
+          "requires": [
+            {
+              "flag": "aldina_watched",
+              "eq": false
+            },
+            {
+              "flag": "aldina_waits",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "她把盾放在膝盖上，手指摸着盾沿那一排刻痕，一道一道摸过去。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我想要的，是你。不是誓词第七句里那个「偏」。是我自己，想要。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你可以说不。我是圣武士，被拒绝了也站得住。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lt_yes",
+          "text": "「那就别再等了。」——伸手把她拉过来。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_lover6",
+              "value": "late"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            }
+          ],
+          "goto": "late_yes"
+        },
+        {
+          "id": "lt_read",
+          "text": "[洞悉] 看着她摸刻痕的那只手：她在怕什么？",
+          "check": {
+            "id": "chk_late_read",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "late_fear",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_lover6",
+                  "value": "late"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "late_yes",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_lover6",
+                  "value": "late"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lt_no",
+          "text": "「你是我最信得过的剑。我不想把这个弄丢。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_lover6",
+              "value": "no"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            }
+          ],
+          "goto": "late_no"
+        }
+      ]
+    },
+    {
+      "id": "late_yes",
+      "lines": [
+        {
+          "text": "她没躲。她的嘴唇是凉的，带着林子里夜露的味道。吻完了，她把额头抵在你额头上，很久没动。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……原来是这样的。十一年，我一直以为誓言才是最重的东西。"
+        },
+        {
+          "text": "火堆噼啪响了一声。远处的斧子停了一下，又响起来。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "late_fear",
+      "lines": [
+        {
+          "text": "你按住她的手。她的手指在发抖。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你看出来了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我怕我一开口要什么，就会把它弄丢。圣盘是这样，晨曦堂是这样。十九岁那年，我只是想睡一觉，结果丢了十一年。"
+        },
+        {
+          "text": "你什么都没说，只是把她的手翻过来，掌心朝上，把自己的手放进去。"
+        },
+        {
+          "text": "她攥住了，攥得很紧，然后才吻你。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "这一次，我不睡。我守着。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "late_no",
+      "lines": [
+        {
+          "text": "她点了点头，点得很快，像早就准备好了这个答案。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "好。那我就当你的剑。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……剑不会疼。你放心。"
+        },
+        {
+          "text": "她低下头，接着擦盾。擦了很久，擦到盾面上映出来的那张脸，眼眶是红的。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "fallen_blood",
+      "lines": [
+        {
+          "text": "她在火边坐下，没卸手甲。手甲的指缝里卡着暗红色的东西，已经干了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "溪边有个精灵哨兵。他没看见我。我也没等你说话。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那个短发的巡林队长……她死的时候，一直在看我。",
+          "requires": [
+            {
+              "flag": "fran_fate",
+              "eq": "dead"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我以前每杀一个人，晚上都要把九句誓词念一遍，念到天亮。现在我张开嘴，一句都想不起来。"
+        },
+        {
+          "text": "她把手甲摘下来，翻过手掌看了看，手心是干净的。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我不难过。我难过的是，我不难过。……这是不是很好笑？"
+        },
+        {
+          "text": "她抬头看你，等你说一句话。说什么都行。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fd_read",
+          "text": "[洞悉·道德骰] 看着她空着的那只手，看她到底想听什么。",
+          "check": {
+            "id": "chk_aldina_dark",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "fallen_temper",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "aldina_dark6",
+                    "value": "tempered"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "fallen_numb",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "aldina_dark6",
+                    "value": "numb"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "fallen_black",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "aldina_dark6",
+                    "value": "black"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "fd_claim",
+          "text": "「你不需要誓词。你有我。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_dark6",
+              "value": "black"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            }
+          ],
+          "goto": "fallen_black"
+        },
+        {
+          "id": "fd_release",
+          "text": "「回去吧。往北走，去找你的旭日。我这条路，不该拖着你。」",
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch6",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            }
+          ],
+          "goto": "fallen_release"
+        }
+      ]
+    },
+    {
+      "id": "fallen_temper",
+      "lines": [
+        {
+          "text": "她想了很久，嘴唇动了动。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……「我守弱者。」第一句。我想起来了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我还跟着你。可是手里没剑的人，我不杀。这一句，我留着。你不同意，就现在说。"
+        },
+        {
+          "text": "你没说话。她点点头，把手甲重新戴上，指缝里的血用溪水洗干净了。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "fallen_numb",
+      "lines": [
+        {
+          "text": "她等了一会儿，等不到什么，就低下头去磨剑。"
+        },
+        {
+          "text": "磨刀石在剑刃上一下一下地走，走得很稳。那一夜，她一句话都没再说。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "fallen_black",
+      "onEnter": [
+        {
+          "op": "modifier",
+          "id": "aldina_black",
+          "label": "阿尔蒂娜：你指哪儿，我砍哪儿",
+          "applies": "attack",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest",
+            "count": 1
+          },
+          "target": "aldina"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她笑了，笑得很轻，像卸下了一副很重的甲。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那就让它容易吧。"
+        },
+        {
+          "text": "她抓起你的手，把嘴唇贴在你指节上。你的指节上也有血，干了，她不在乎。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "明天在心木底下，你指哪儿，我砍哪儿。我自己选的——你记着，是我自己选的。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "fallen_release",
+      "lines": [
+        {
+          "text": "她看着你，像没听懂。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你赶我走？"
+        },
+        {
+          "text": "你没回答。她站起来，把那面刮掉旭日的盾背到背上，站了很久。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你知道吗，你说这句话的样子，比你在晨曦堂底下拉我起来的时候，还像个好人。"
+        },
+        {
+          "text": "她往北走了，没带火把。你看着她的背影在银枝树之间越来越小，最后被一片落叶挡住了。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_face",
+      "lines": [
+        {
+          "text": "她手里攥着的，是一枚铜扣。晨曦堂那一夜，从她的旧斗篷上扯下来的那枚。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "今天在议庭外头，我听见你跟人说话。你说，「她听我的，我确保过」。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那一夜你说的话，是钩子。我今天才看见。"
+        },
+        {
+          "text": "她没拔剑。她只是站着，等你开口，像一个等着念判词的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bd_truth",
+          "text": "[说服·道德骰] 「是钩子。我怕你走。现在我把它拔出来——留不留，你自己选。」",
+          "check": {
+            "id": "chk_aldina_hook",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "bound_chose",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "aldina_bound",
+                    "value": false
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_dark6",
+                    "value": "chose"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 3
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "bound_terms",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "aldina_bound",
+                    "value": false
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_dark6",
+                    "value": "terms"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "bound_leave",
+                "effects": [
+                  {
+                    "op": "dismiss",
+                    "companion": "aldina"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_left_ch6",
+                    "value": true
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": -1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "bd_lie",
+          "text": "[欺瞒] 「你听错了。我说的是巴恩那些人。」",
+          "check": {
+            "id": "chk_aldina_lie",
+            "skill": "deception",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "bound_deeper",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_dark6",
+                  "value": "bound"
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "bound_cut",
+              "effects": [
+                {
+                  "op": "dismiss",
+                  "companion": "aldina"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_left_ch6",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": -4
+                },
+                {
+                  "op": "stat",
+                  "target": "hp",
+                  "delta": -3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bd_free",
+          "text": "「你走吧。那个钩子，我不要了。」",
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_bound",
+              "value": false
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch6",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "bound_freed"
+        }
+      ]
+    },
+    {
+      "id": "bound_chose",
+      "lines": [
+        {
+          "text": "她把铜扣在手心里转了一圈，又转了一圈。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你承认了。你知道这有多难得吗？我认识的男人里，一个都没承认过。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我留下。不是因为钩子，是因为我自己想留。这两样，你以后分清楚。"
+        },
+        {
+          "text": "她把铜扣塞进你手里，合上你的手指。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_terms",
+      "lines": [
+        {
+          "text": "她想了很久。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我留下。可是从今晚起，我说「停」，你就停。不管是床上，还是战场上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "再骗我一次，我就走。不会再有第三次让你骗。"
+        },
+        {
+          "text": "她把铜扣挂回自己的腰带上，像挂回一枚勋章。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_leave",
+      "lines": [
+        {
+          "text": "她听完了，点了点头。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "谢谢你说真话。……可我不想留了。不是恨你，是我想看看，没有钩子的我自己，往哪儿走。"
+        },
+        {
+          "text": "她把铜扣扔进火里，背起盾，走进了银枝林。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_deeper",
+      "lines": [
+        {
+          "text": "她看了你很久，终于松开了手里的铜扣。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……是吗。那就好。"
+        },
+        {
+          "text": "她信了。或者说，她选择信了。你分不清，也不打算分清。那枚铜扣，她没再捡起来。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_cut",
+      "lines": [
+        {
+          "text": "她没说话，抬手就是一下。铜扣的边在你脸上划开一道口子，血顺着下巴往下淌。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我十九岁的时候被人在茶里下过药。三十岁，又被人在话里下了钩子。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "不会有第三次了。"
+        },
+        {
+          "text": "她走进了银枝林，没回头。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "bound_freed",
+      "lines": [
+        {
+          "text": "她愣住了，铜扣从手指间滑下去，掉在落叶上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你就这么放我走？"
+        },
+        {
+          "text": "你点头。她站在原地，像一个突然被卸了甲的人，不知道手该往哪儿放。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我会走。可我会记得，是你放的。"
+        },
+        {
+          "text": "她弯腰捡起铜扣，揣进怀里，往北走了。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "return_hero",
+      "lines": [
+        {
+          "text": "是阿尔蒂娜。她瘦了，盾上的旭日刮掉了，可她坐的姿势还是跟从前一样：背挺得笔直，剑横在膝上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我往北走，是因为北边是你唯一不在的方向。结果你也来了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我听说了心木的事。明天我也去。不是为了你，是为了那棵树。"
+        },
+        {
+          "text": "她说「不是为了你」的时候，眼睛一直看着你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rt_rel",
+          "text": "「我没找你。可这一路上，我一直在看北边。」",
+          "requires": [
+            {
+              "relationship": "aldina",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_rejoined6",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            }
+          ],
+          "goto": "return_join"
+        },
+        {
+          "id": "rt_ask",
+          "text": "[说服] 「明天别一个人去。跟我们一起。打完了，你再决定往哪儿走。」",
+          "check": {
+            "id": "chk_return_ask",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "return_join",
+              "effects": [
+                {
+                  "op": "recruit",
+                  "companion": "aldina"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_rejoined6",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "return_apart",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_helps",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rt_let",
+          "text": "「你走你的路。明天，心木底下见。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_helps",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            }
+          ],
+          "goto": "return_apart"
+        }
+      ]
+    },
+    {
+      "id": "return_join",
+      "lines": [
+        {
+          "text": "她低头看着火，看了很久，终于把剑插回了鞘里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……好。打完了，我再决定。"
+        },
+        {
+          "text": "她往火边挪了挪，挪到离你一臂远的地方。比从前远一点，比刚才近很多。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "return_apart",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "心木底下见。"
+        },
+        {
+          "text": "她站起来，背上盾，走进了夜里。可你知道，明天天亮的时候，她会在那里。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "return_vill",
+      "lines": [
+        {
+          "text": "是阿尔蒂娜。她的盾上没有旭日，剑也没入鞘。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我来看看你是不是真的要砍那棵树。"
+        },
+        {
+          "text": "她坐在火光的边上，一半脸亮，一半脸暗。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rv_truth",
+          "text": "「是。树倒了，墙就塌了。我要的东西都在墙那边。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_against6",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -2
+            }
+          ],
+          "goto": "return_against"
+        },
+        {
+          "id": "rv_lie",
+          "text": "[欺瞒] 「我是来救它的。你看错我了。」",
+          "check": {
+            "id": "chk_return_lie",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "return_fooled",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "return_against",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_against6",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": -3
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "return_against",
+      "lines": [
+        {
+          "text": "她站起来，拔出了剑，剑尖指着地面。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那明天，我站在树的这边。你站在哪边，你自己选。"
+        },
+        {
+          "text": "她走进了夜里。火堆里的银叶烧完了，烧出最后一股甜腥的烟。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "return_fooled",
+      "lines": [
+        {
+          "text": "她盯着你看了很久，终于把剑插回了鞘里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……但愿是我看错了。"
+        },
+        {
+          "text": "她走了。你看着她的背影，心里没有一点愧疚——这一点，你自己都有些意外。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "night_wren",
+      "lines": [
+        {
+          "text": "火堆噼啪地响，银叶一片一片落进去。"
+        },
+        {
+          "text": "葳恩挨着你坐下，把一块烤热的干粮塞进你手里。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，你听那斧子声。一下，一下，跟我爹劈柴一个节奏。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "斧子的声音一直响到后半夜。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "night_end",
+      "lines": [
+        {
+          "text": "后半夜，斧子停了。心木那边的火把灭了一半，林子里静得能听见叶子落地的声音。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，睡吧。我守着。……别跟我抢，我是你的人，这是我的活儿。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "天快亮的时候，你醒了。剑就在手边。"
+        }
+      ],
+      "next": "s09_heart:approach"
+    }
+  ]
+}

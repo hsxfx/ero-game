@@ -1,0 +1,64 @@
+{
+  "id": "reed",
+  "kind": "npc",
+  "name": "「苇叶」",
+  "aliases": [
+    "苇叶"
+  ],
+  "age": 160,
+  "ancestry": "elf",
+  "appearance": {
+    "summary": "银枝林的巡林人，成年精灵女性，外表三十岁上下。瘦长，浅金色的头发剪到齐肩，左小腿上缠着一圈旧伤疤——像是被什么铁齿咬过。墨绿短斗篷，腰间挂着一把小小的手斧，斧柄磨得发亮，显然不是精灵的东西。",
+    "humanLooking": false,
+    "tags": [
+      "elf",
+      "adult",
+      "female",
+      "pale_gold_hair",
+      "shoulder_length",
+      "scarred_calf",
+      "green_cloak",
+      "human_hatchet",
+      "ranger"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 15,
+    "cha": 11
+  },
+  "ac": 13,
+  "hp": 16,
+  "skills": [
+    "perception",
+    "survival",
+    "medicine"
+  ],
+  "personality": "十四年前她踩进了走私贩下的捕兽夹，是一个人类樵夫用斧头撬开了夹子。那个樵夫没能走回结界那边。她把他的斧头钉在名木上，又照着样子给自己打了一把小的，挂在腰上，挂了十四年。",
+  "voice": {
+    "style": "轻、慢，人类的话说得很好，只是总把「谢谢」说成「谢你」。",
+    "samples": [
+      "他的斧头上刻着一只狐狸。我照着刻了十四年，还是刻不像。",
+      "谢你。……我总是说不对这个词。"
+    ]
+  },
+  "desires": [
+    "把那把斧头还给该拿着它的人"
+  ],
+  "artSlots": [
+    "reed.portrait"
+  ],
+  "tags": [
+    "elf",
+    "ranger",
+    "wren_arc"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 0
+  }
+}

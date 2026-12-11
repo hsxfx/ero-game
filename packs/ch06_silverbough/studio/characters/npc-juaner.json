@@ -1,0 +1,63 @@
+{
+  "id": "juaner",
+  "kind": "npc",
+  "name": "「篷车」卷耳",
+  "aliases": [
+    "卷耳"
+  ],
+  "age": 34,
+  "ancestry": "half_elf",
+  "appearance": {
+    "summary": "跑结界两边的货郎，成年半精灵女性，三十四岁。圆脸，尖耳朵上一边扎着三个铜环，栗红色的头发用一根木簪随手挽着。系一条缝满口袋的围裙，每个口袋里都插着一片不同颜色的叶子。",
+    "humanLooking": true,
+    "tags": [
+      "half_elf",
+      "adult",
+      "female",
+      "round_face",
+      "copper_earrings",
+      "auburn_hair",
+      "hairpin",
+      "pocket_apron",
+      "merchant"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 13,
+    "wis": 12,
+    "cha": 15
+  },
+  "ac": 11,
+  "hp": 14,
+  "skills": [
+    "persuasion",
+    "insight",
+    "sleight_of_hand"
+  ],
+  "personality": "她爹是精灵，她娘是人类，两边都说她是对面的人。于是她干脆在两边之间来回跑，用叶子记账：绿叶一金，黄叶十金，红叶是「这辈子别想赊」。",
+  "voice": {
+    "style": "说话像唱，爱拿叶子打比方。",
+    "samples": [
+      "客官，这片黄叶归你，你的金子归我，咱俩都不吃亏。",
+      "红叶？红叶是给赖账的人留的，你可别让我掏红叶。"
+    ]
+  },
+  "desires": [
+    "攒够钱，在结界上开一扇谁都能走的门"
+  ],
+  "artSlots": [
+    "juaner.portrait"
+  ],
+  "tags": [
+    "merchant",
+    "half_elf"
+  ],
+  "values": {
+    "good_evil": 0,
+    "law_chaos": -1
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "id": "s02_village",
+  "title": "界下村",
+  "location": "border_village",
+  "art": "border_village.scene_bg",
+  "nodes": [
+    {
+      "id": "arrive",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "village_seen",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "界下村贴着结界长出来，像一窝贴着墙根筑巢的燕子。三十来户人家，一半半精灵，一半是说不清自己算哪边的人。"
+        },
+        {
+          "text": "每家门口都摆着一只竹筐，筐里装满了从墙那边飘过来的银枝叶。往年叶子落下来是银的，能卖钱；今年落下来是灰的，一捏就碎。"
+        },
+        {
+          "text": "村口的老人看了你一眼，又看了一眼你腰间的剑，从嘴里拔出一杆没点着的烟斗。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "后生，你们白隼城的事，比你们先到了三天。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_saved"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "弦断了，可墙还是在烂。后生，烂墙的不是你们那架弩。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_saved"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "跑了个老学士？那就对了。上个月起，伐木营的账房里多了个戴圆眼镜的。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_weaver_fled"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "天上那道缝，你们射的？……别急着认，后生。缝是新的，可墙从里头烂，烂了有一年了。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_city_lost"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "摄政的手？手就该好好待在袖子里。我们这儿，不欢迎替人开弦的。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_hand"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "新主子来巡视？村里没东西给你收，只有烂叶子。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_throne"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "告示上那张脸是你吧，画得比你本人好看。放心，这村子里谁都背着点什么。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_debt"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，这筐叶子……一捏就成灰了。像我娘洗坏的那些床单。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "叶子是从心木上落下来的。叶子灰了，心木就病了。……这不该发生。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "墙脚下那排枯草，枯得太齐了。是有人在从里面放它的血。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这堵墙在发烧，合伙人。发烧的东西，最好讲价。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "半精灵的村子。好，酒肯定掺了水，可掺的是好水。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "车辙都往山脊上去，回来的那一道压得特别深。上去是空车，下来是满的。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "我是老苔，管这个村子三十年了。你要问墙的事，坐下问；要找伐木营，往山脊上走；要买东西，找卷耳。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "hub",
+      "lines": [
+        {
+          "text": "村子正中是一口老井，井沿上压着一层灰叶子。山脊上伐木营的炊烟，一天到晚不断。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub_camp",
+          "text": "顺着压得最深的那道车辙，上山脊去看看伐木营。",
+          "requires": [
+            {
+              "flag": "camp_done",
+              "eq": false
+            }
+          ],
+          "goto": "s03_woodcamp:approach"
+        },
+        {
+          "id": "hub_forest",
+          "text": "伐木营的事了了。穿过结界的裂缝，进银枝林。",
+          "requires": [
+            {
+              "flag": "camp_done",
+              "eq": true
+            }
+          ],
+          "goto": "s05_gate:gate"
+        },
+        {
+          "id": "hub_moss",
+          "text": "坐到老苔的火塘边，听她讲这堵墙是怎么一点点烂掉的。",
+          "requires": [
+            {
+              "flag": "moss_done",
+              "eq": false
+            }
+          ],
+          "goto": "moss_talk"
+        },
+        {
+          "id": "hub_wren",
+          "text": "葳恩站在村口那块界碑跟前，已经站了很久了。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s04_stone:stone"
+        },
+        {
+          "id": "hub_wolf",
+          "text": "井边的告示柱上钉着一张悬赏：「白狼王，一百四十金。活的死的都行，赶走也行。」",
+          "requires": [
+            {
+              "flag": "wolf_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_wolf:board"
+        },
+        {
+          "id": "hub_shop",
+          "text": "去卷耳的篷车。篷布上缝满了叶子，绿的黄的红的都有。",
+          "goto": "juaner_shop"
+        }
+      ]
+    },
+    {
+      "id": "moss_talk",
+      "lines": [
+        {
+          "text": "老苔的屋子一半在墙这边，一半在墙那边。火塘就砌在正中，火苗往墙那头歪，烟往墙这头飘。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "心木在林子正中，九百岁，比林母小一点。墙是从它的根里长出来的。根疼，墙就薄。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "去年开春起，伐木营的人上山不砍树了，背着空桶进裂缝，背着满桶出来。桶里是金色的，闻着像蜂蜜，又像血。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "有人在林子里头给他们开门。是精灵，个子很高。别的我不知道——我知道的，都在这杆烟斗里，三十年没点过。"
+        },
+        {
+          "text": "她把烟斗在火塘沿上磕了磕，磕出来的不是烟灰，是一小撮干透了的银叶末。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "moss_history",
+          "text": "[历史] 「心木流血，林母会怎么样？」",
+          "check": {
+            "id": "chk_moss_history",
+            "skill": "history",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "moss_lore",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "knows_heart_bond",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 40
+                }
+              ]
+            },
+            "failure": {
+              "goto": "moss_shrug",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "moss_insight",
+          "text": "[洞悉] 看她磕烟斗的那只手：她还有半句没说。",
+          "check": {
+            "id": "chk_moss_insight",
+            "skill": "insight",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "moss_secret",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "knows_sap_buyer",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 40
+                }
+              ]
+            },
+            "failure": {
+              "goto": "moss_shrug"
+            }
+          }
+        },
+        {
+          "id": "moss_thanks",
+          "text": "「三十年没点？那等这事完了，我替你点。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "moss_done",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "moss",
+              "delta": 1
+            }
+          ],
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "moss_lore",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "moss_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "你倒是读过书。……林母的血和心木的根是一根线上的两头。心木流一桶血，她就咳一口金痰。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "有人想让她咳死在议庭上，让全林子的精灵都看见：老东西守不住墙了。"
+        },
+        {
+          "text": "你记下了：心木的伤，就是林母的伤。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "moss_secret",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "moss_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她的手停在半空，烟斗嘴对着你，像一根指着人的手指。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "……那个高个子精灵，喉咙上有道疤。四十年前，他妹妹死在墙外头，死在一个砍树的人手里。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "那时候带头砍树的人，现在在山脊上当工头。后生，你说巧不巧。"
+        },
+        {
+          "text": "你记下了：买血的精灵，和卖血的工头，中间隔着一条四十年的人命。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "moss_shrug",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "moss_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "后生，墙的事你问墙去。我老了，记不住了。"
+        },
+        {
+          "text": "她把烟斗塞回嘴里，咬得咯吱响。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "juaner_shop",
+      "lines": [
+        {
+          "text": "卷耳的篷车卸了马，车辕支在一块石头上。篷布里头挂满了瓶瓶罐罐，每只瓶口都系着一片叶子。"
+        },
+        {
+          "speaker": "卷耳",
+          "portrait": "juaner.portrait",
+          "text": "客官，绿叶一金，黄叶十金。红叶嘛——红叶是给赖账的人留的，你可别让我掏红叶。"
+        },
+        {
+          "speaker": "卷耳",
+          "portrait": "juaner.portrait",
+          "text": "这条路上的东西，墙两边的都有。墙那边的贵一点，因为得有人冒着被射成刺猬的险背过来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "juaner_potion",
+          "text": "「银叶药剂，来一瓶。墙两边的伤都治吧？」",
+          "price": 10,
+          "effects": [
+            {
+              "op": "item",
+              "id": "potion_healing",
+              "qty": 1
+            }
+          ],
+          "goto": "juaner_shop",
+          "discounts": [
+            {
+              "requires": [
+                {
+                  "track": "good"
+                }
+              ],
+              "delta": 2,
+              "label": "老苔替你说过好话"
+            }
+          ]
+        },
+        {
+          "id": "juaner_oil",
+          "text": "「霜蒿油。听说抹在斧刃上，砍树皮像砍豆腐。」",
+          "price": 8,
+          "effects": [
+            {
+              "op": "item",
+              "id": "frost_oil",
+              "qty": 1
+            }
+          ],
+          "goto": "juaner_shop"
+        },
+        {
+          "id": "juaner_cloak",
+          "text": "「那件银枝皮的护肩，我要了。」",
+          "price": 32,
+          "requires": [
+            {
+              "flag": "bought_pauldron",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "silver_pauldron",
+              "label": "银枝皮护肩",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_pauldron",
+              "value": true
+            }
+          ],
+          "goto": "juaner_shop",
+          "discounts": [
+            {
+              "requires": [
+                {
+                  "flag": "wren_axe",
+                  "eq": "buried"
+                }
+              ],
+              "delta": 8,
+              "label": "苇叶托人捎了话"
+            }
+          ]
+        },
+        {
+          "id": "juaner_map",
+          "text": "「你跑了这么多年，林子里有没有一条巡林人不走的路？」",
+          "price": 15,
+          "requires": [
+            {
+              "flag": "bought_deer_path",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "knows_deer_path",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "bought_deer_path",
+              "value": true
+            }
+          ],
+          "goto": "juaner_shop"
+        },
+        {
+          "id": "juaner_squeeze",
+          "text": "[威吓] 把一片红叶从她围裙口袋里抽出来，放在她手心：「这片，我先替你收着。打个折。」",
+          "requires": [
+            {
+              "flag": "juaner_squeezed",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_juaner_squeeze",
+            "skill": "intimidation",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "juaner_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "juaner_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "item",
+                  "id": "potion_healing",
+                  "qty": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "juaner_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "juaner_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "juaner",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "juaner_leave",
+          "text": "「先看看。你那片红叶，留给别人吧。」",
+          "goto": "hub"
+        }
+      ]
+    }
+  ]
+}

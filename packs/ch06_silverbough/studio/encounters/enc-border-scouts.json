@@ -1,0 +1,105 @@
+{
+  "id": "enc_border_scouts",
+  "title": "裂缝：巡林人截道（恶徒线）",
+  "location": "forest_gate",
+  "path": "villain",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "silver_scout",
+      "count": 2,
+      "label": "银枝巡林人"
+    },
+    {
+      "monster": "scout_captain",
+      "count": 1,
+      "label": "巡林队长芙兰",
+      "arrivesRound": 3
+    }
+  ],
+  "surrender": {
+    "monster": "scout_captain",
+    "hpFraction": 0.5,
+    "goto": "s05_gate:fran_yields"
+  },
+  "variants": [
+    {
+      "id": "no_seal",
+      "when": [
+        {
+          "flag": "seal_copied",
+          "eq": false
+        }
+      ],
+      "note": "没有霜叶印：巡林人一眼认出货车是偷运的，多一名巡林人从树上跳下来。",
+      "enemies": [
+        {
+          "monster": "silver_scout",
+          "count": 2,
+          "label": "银枝巡林人"
+        },
+        {
+          "monster": "silver_scout",
+          "count": 1,
+          "label": "银枝巡林人（从树上跳下来）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "scout_captain",
+          "count": 1,
+          "label": "巡林队长芙兰",
+          "arrivesRound": 4
+        }
+      ],
+      "surrender": {
+        "monster": "scout_captain",
+        "hpFraction": 0.5,
+        "goto": "s05_gate:fran_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "silver_scout",
+        "count": 2,
+        "label": "银枝巡林人"
+      },
+      {
+        "monster": "scout_captain",
+        "count": 1,
+        "label": "巡林队长芙兰"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 巡林人 + 芙兰同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 20
+      }
+    ]
+  }
+}

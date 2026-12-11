@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "银叶药剂",
+   "description": "卷耳篷车上的小瓶，瓶口系着一片绿叶。喝下去像嚼了一口薄荷叶，伤口边上一阵发凉。战斗中用附赠动作服下。",
+   "value": 10,
+   "use": {
+    "action": "bonus",
+    "heal": "2d4+2"
+   }
+  },
+  {
+   "id": "frost_oil",
+   "name": "霜蒿油",
+   "description": "墙那边的霜蒿熬的油，抹在刃上，砍树皮像砍豆腐，砍人也一样。本场战斗伤害 +2。",
+   "value": 8,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "frost_oil_on",
+      "key": "damage",
+      "label": "霜蒿油（伤害 +2）",
+      "duration": "encounter",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "sap_vial",
+   "name": "心木之泪",
+   "description": "一小桶从伐木营留下来的金色树血，闻着像蜂蜜，又像血。老苔说，冬天发烧的孩子抿一口就退烧。",
+   "value": 30
+  },
+  {
+   "id": "fox_hatchet",
+   "name": "狐狸手斧",
+   "description": "苇叶照着樵夫托马的斧子刻的小手斧，斧柄上一只狐狸，耳朵一只大一只小。她刻了十四年，还是刻不像。",
+   "value": 0
+  }
+ ]
+}

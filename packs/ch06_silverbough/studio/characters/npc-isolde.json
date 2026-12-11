@@ -1,0 +1,67 @@
+{
+  "id": "isolde",
+  "kind": "npc",
+  "name": "「林母」伊瑟妲",
+  "aliases": [
+    "伊瑟妲",
+    "林母"
+  ],
+  "age": 900,
+  "ancestry": "elf",
+  "appearance": {
+    "summary": "银枝林的长老，结界的守护者，成年精灵女性，外表七十岁上下。雪白的长发拖到地上，发间缠着活的常春藤；眼睛蒙着一层乳白色的翳。一身没有任何纹饰的灰袍，手里拄着一根还在抽新芽的白木杖。",
+    "humanLooking": false,
+    "tags": [
+      "elf",
+      "adult",
+      "female",
+      "floor_length_white_hair",
+      "living_ivy",
+      "milky_eyes",
+      "grey_robe",
+      "budding_staff",
+      "elder"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 9,
+    "int": 16,
+    "wis": 19,
+    "cha": 15
+  },
+  "ac": 11,
+  "hp": 22,
+  "skills": [
+    "insight",
+    "history",
+    "religion",
+    "nature"
+  ],
+  "personality": "九百年来，她的血和心木的根连在一起。心木流一滴血，她就咳一口金色的痰。三年前是她点头，让薇洛把莉瑞娅除了名；她不觉得那是错，可她记得那孩子的名字。规矩是她的骨头，骨头最近一天比一天脆。",
+  "voice": {
+    "style": "慢，一句话分三口气说，管所有人叫「孩子」，包括奥瑟兰。",
+    "samples": [
+      "孩子，规矩不是墙，是根。你看不见它，它才撑得住你。",
+      "我老了。可我还没老到听不出谁在撒谎。"
+    ]
+  },
+  "desires": [
+    "结界再撑一百年",
+    "在死之前，把规矩交到一个不恨人的人手里"
+  ],
+  "artSlots": [
+    "isolde.portrait"
+  ],
+  "tags": [
+    "elf",
+    "elder",
+    "barrier"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 1
+  }
+}

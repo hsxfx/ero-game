@@ -1,0 +1,385 @@
+{
+  "id": "s06_wolf",
+  "title": "白狼王",
+  "location": "wolf_ravine",
+  "art": "wolf_ravine.scene_bg",
+  "nodes": [
+    {
+      "id": "board",
+      "lines": [
+        {
+          "text": "告示是老苔口述、卷耳代写的，字一个比一个大：「白狼王，一百四十金。活的死的都行，赶走也行。」"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "叶子灰了以后，它就从裂缝里钻出来了。叼走了两只羊，还有卷耳的那匹老马。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "全村凑了一百四十金。后生，这钱不好拿。去年秋天有个猎户去了，回来的时候少了一条胳膊。"
+        },
+        {
+          "text": "告示柱底下，有人用炭画了一只狼。画得很难看，牙画得特别长。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wolf_track",
+          "text": "[生存] 顺着雪地里的爪印，追进山沟。",
+          "check": {
+            "id": "chk_wolf_track",
+            "skill": "survival",
+            "dc": 15,
+            "success": {
+              "goto": "wolf_found",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 50
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wolf_lost",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "wolf_lyria",
+          "text": "让莉瑞娅带路。林子里出来的东西，她认得。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            }
+          ],
+          "goto": "wolf_found"
+        },
+        {
+          "id": "wolf_later",
+          "text": "「一百四十金，买不了我半条命。改天再说。」",
+          "goto": "s02_village:hub"
+        }
+      ]
+    },
+    {
+      "id": "wolf_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wolf_done",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "xp",
+          "delta": 30
+        }
+      ],
+      "lines": [
+        {
+          "text": "爪印在一片乱石滩上断了。你在石头缝里找了一下午，只找到一撮白毛，和一只被啃得干干净净的羊头。"
+        },
+        {
+          "text": "天黑之前，你空着手回了村。老苔什么都没说，只是把告示柱上那张纸往下扯了扯，扯正了。"
+        }
+      ],
+      "next": "s02_village:hub"
+    },
+    {
+      "id": "wolf_found",
+      "lines": [
+        {
+          "text": "山沟尽头是一片背风的石窝。白狼王就卧在那里，比你想的还要大，蹲着都齐你的胸口。"
+        },
+        {
+          "text": "它白得像一堆新雪，可是肋骨一根一根地顶着皮。毛里粘着一片银枝叶——灰的。"
+        },
+        {
+          "text": "它抬起头看你，没龇牙，也没站起来。它太饿了，饿得连吓唬人的力气都要省着用。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "它是林子里的狼。心木病了，林子里的鹿先跑光了，狼就只能出来。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "石窝里有一股腥味，混着老马的骨头味。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wolf_calm",
+          "text": "[驯兽] 把剑插在地上，把干粮袋整个扔过去，慢慢蹲下来。",
+          "check": {
+            "id": "chk_wolf_calm",
+            "skill": "animal_handling",
+            "dc": 16,
+            "success": {
+              "goto": "wolf_calmed",
+              "effects": [
+                {
+                  "op": "reward",
+                  "gold": 140,
+                  "xp": 300,
+                  "tier": "major",
+                  "label": "白狼王的赏格"
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 0,
+                  "bonuses": [
+                    {
+                      "requires": [
+                        {
+                          "track": "good"
+                        }
+                      ],
+                      "delta": 20,
+                      "label": "老苔多凑的"
+                    }
+                  ]
+                },
+                {
+                  "op": "flag",
+                  "id": "wolf_sick",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wolf_mauled"
+            }
+          }
+        },
+        {
+          "id": "wolf_drive",
+          "text": "[威吓] 拔剑往石头上一砸，吼得比它还响。",
+          "check": {
+            "id": "chk_wolf_drive",
+            "skill": "intimidation",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "wolf_driven",
+              "effects": [
+                {
+                  "op": "reward",
+                  "gold": 140,
+                  "xp": 300,
+                  "tier": "major",
+                  "label": "白狼王的赏格"
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wolf_mauled"
+            }
+          }
+        },
+        {
+          "id": "wolf_wrestle",
+          "text": "[战士] 扔下盾，迎上去，跟它角力。",
+          "requires": [
+            {
+              "class": "fighter"
+            }
+          ],
+          "check": {
+            "id": "chk_wolf_wrestle",
+            "skill": "athletics",
+            "dc": 16,
+            "success": {
+              "goto": "wolf_pinned",
+              "effects": [
+                {
+                  "op": "reward",
+                  "gold": 140,
+                  "xp": 300,
+                  "tier": "major",
+                  "label": "白狼王的赏格"
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 0,
+                  "bonuses": [
+                    {
+                      "requires": [
+                        {
+                          "track": "evil"
+                        }
+                      ],
+                      "delta": 30,
+                      "label": "狼皮卖给了卷耳"
+                    }
+                  ]
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wolf_mauled"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wolf_calmed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wolf_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "干粮袋落在它爪子前面。它盯着你看了很久，低下头，一口一口地吃。"
+        },
+        {
+          "text": "你蹲在原地，一动没动，蹲到腿都麻了。它吃完，舔了舔爪子，站起来，慢慢地走回了山沟深处，走向结界的裂缝。"
+        },
+        {
+          "text": "它没再回头。你知道它不会再来了——只要林子里还有鹿。"
+        },
+        {
+          "text": "回到村里，老苔亲手把一百四十金数到你手上。数完了，又从自己腰包里摸出一把，添上。"
+        }
+      ],
+      "next": "s02_village:hub"
+    },
+    {
+      "id": "wolf_driven",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wolf_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "剑砸在石头上，火星四溅。你吼出来的声音在山沟里撞来撞去，撞成了一整群人的声音。"
+        },
+        {
+          "text": "白狼王站起来，耳朵往后一贴，盯着你看了一眼，转身跑了。它跑得不快，一边跑一边回头，像在记你的脸。"
+        },
+        {
+          "text": "回到村里，老苔把一百四十金数到你手上。她什么都没问，只是看了看你剑刃上那个新砸出来的豁口。"
+        }
+      ],
+      "next": "s02_village:hub"
+    },
+    {
+      "id": "wolf_pinned",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wolf_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "它扑上来，你迎上去。一人一狼在石窝里滚成一团，它的牙离你的喉咙只差一个指节。"
+        },
+        {
+          "text": "你把它的脑袋按进雪里，按到它不再挣扎，只剩鼻子里喷出来的白气。"
+        },
+        {
+          "text": "你松开手。它躺在雪里喘了很久，爬起来，夹着尾巴钻进了山沟深处。"
+        },
+        {
+          "text": "回到村里，老苔看着你脖子上那排牙印，把一百四十金数到你手上，又塞给你一罐药膏。"
+        }
+      ],
+      "next": "s02_village:hub"
+    },
+    {
+      "id": "wolf_mauled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wolf_done",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "hp",
+          "delta": -6
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "gold",
+          "delta": 40
+        },
+        {
+          "op": "stat",
+          "target": "xp",
+          "delta": 100
+        }
+      ],
+      "lines": [
+        {
+          "text": "它比你快。白影一闪，你的肩膀上就多了四道血口子，深得能看见骨头。"
+        },
+        {
+          "text": "你滚下石窝，它没追。它站在石窝边上，冲着你嚎了一声，嚎得整条山沟都在响。"
+        },
+        {
+          "text": "你拖着一条胳膊回了村。老苔给你缝伤口的时候，一边缝一边骂。缝完了，还是从凑来的钱里数了四十金给你。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "它不会再来了。你身上的味道，它记住了。……这四十，是羊钱。"
+        }
+      ],
+      "next": "s02_village:hub"
+    }
+  ]
+}

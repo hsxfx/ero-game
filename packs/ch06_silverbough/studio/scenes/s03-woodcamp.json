@@ -1,0 +1,1976 @@
+{
+  "id": "s03_woodcamp",
+  "title": "伐木营",
+  "location": "woodcamp",
+  "art": "woodcamp.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "山脊上的树早就砍光了，树桩一个挨一个，切口平得能摆一桌酒席。剥下来的银树皮一条一条挂在绳子上晾，风一吹，哗啦哗啦地响，像一院子晒着的床单。"
+        },
+        {
+          "text": "工棚前码着两排木桶，桶缝里渗出一圈金色的东西，招来一群嗡嗡转的苍蝇。"
+        },
+        {
+          "text": "两个戴脚镣的精灵正弯腰往车上搬桶。其中一个年纪大些，两只耳朵的尖都被齐齐削掉了——那是银枝林除名的记号。被除了名的精灵，过得了墙。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，那排树皮……我娘洗坏的床单也是这么挂的。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_knows_barn",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。胡子里编钉子的那个，就是他。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_knows_barn",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "他们把除名的人当骡子使。……我也是被除名的。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "桶里的东西在发光。那是血，不是树汁。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "一桶五十金，我闻得出来。合伙人，这比白隼城的账好看。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "工棚里钻出来一个秃头大汉，胡子编成三股，每一股里都编着一根生了锈的铁钉。他张开胳膊朝你走过来，像见了十年没见的老朋友。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟！白隼城那边传过来的名字，我一听就知道是条好汉。来来来，坐，树桩随便坐，反正多的是。"
+        }
+      ],
+      "next": "pitch"
+    },
+    {
+      "id": "pitch",
+      "lines": [
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "墙要塌，兄弟。不是我说的，是叶子说的。塌之前，能装多少桶就装多少桶——白隼城一桶出五十金，炼金铺抢着要。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "你在白隼城干的事，我听说了。好样的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "你在白隼城砍了弦，我也听说了。没关系，兄弟，砍弦是砍弦，赚钱是赚钱。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "我缺个能拿剑的。林子里那些尖耳朵越来越不讲理，一半的车过不了裂缝。你跟我干，对半分。"
+        },
+        {
+          "text": "工棚墙上钉着一张字条，墨迹工整得像印出来的：「每桶五十。车过裂缝，以霜叶印为凭。」落款处是一个小小的、装订线一样的记号。"
+        },
+        {
+          "text": "墨迹还没干透。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_weaver_fled"
+            }
+          ]
+        },
+        {
+          "text": "巴恩一屁股坐在树桩上，等你开口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pitch_refuse",
+          "text": "「你桶里装的是一片林子的血。这钱，我不跟你分。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "refused"
+        },
+        {
+          "id": "pitch_accept",
+          "text": "「对半？我要六成。林子里那些尖耳朵，我替你看着。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "barn_fate",
+              "value": "partner"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            }
+          ],
+          "goto": "partner"
+        },
+        {
+          "id": "pitch_look",
+          "text": "[欺瞒] 「生意总得先验货。带我转一圈，再谈分成。」",
+          "requires": [
+            {
+              "flag": "camp_looked",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_camp_look",
+            "skill": "deception",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "tour",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "camp_looked",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_sap_buyer",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 40
+                }
+              ]
+            },
+            "failure": {
+              "goto": "tour_short",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "camp_looked",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pitch_pick",
+          "text": "[游荡者] 他拍你肩膀的时候，顺手从他腰带上摘下那串账房钥匙。",
+          "requires": [
+            {
+              "class": "rogue"
+            },
+            {
+              "flag": "camp_key",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "camp_key",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "xp",
+              "delta": 30
+            }
+          ],
+          "goto": "picked"
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "lines": [
+        {
+          "text": "巴恩搂着你的肩膀，从桶堆走到工棚，从工棚走到账房，嘴就没停过。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "这些桶，是林子里头的人从心木上放下来的。我只管接，接了往南运。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "那个人？个子很高，喉咙上一道疤，说话跟冰碴子似的。他要的不是钱，兄弟，是消息——白隼城的弩、结界石，还有，哪天墙塌。"
+        },
+        {
+          "text": "账房的桌上摊着一本收据，每一张都盖着同一个蜡印：一片结了霜的叶子。"
+        },
+        {
+          "text": "你记下了：买血的精灵，要的不是钱。"
+        }
+      ],
+      "next": "pitch"
+    },
+    {
+      "id": "tour_short",
+      "lines": [
+        {
+          "text": "巴恩带你看了桶，看了车，就是没带你进账房。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟，账房里都是些破纸。看什么，看桶！"
+        },
+        {
+          "text": "他拍着桶，拍得金色的东西从缝里溅出来。"
+        }
+      ],
+      "next": "pitch"
+    },
+    {
+      "id": "picked",
+      "lines": [
+        {
+          "text": "钥匙串在你手心里一声都没响。巴恩还在拍你的肩膀，拍得很响。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟，你这身板，扛桶准行。"
+        },
+        {
+          "text": "你笑着点头，把钥匙塞进了袖子。"
+        }
+      ],
+      "next": "pitch"
+    },
+    {
+      "id": "refused",
+      "lines": [
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "哈！好，好。兄弟有骨气。"
+        },
+        {
+          "text": "他还在笑，可是胡子里那几根钉子跟着一抖一抖，像在替他磨牙。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "那今晚别睡太死。山上风大，容易着凉。"
+        },
+        {
+          "text": "你们退到山脊另一头，趴在一棵倒伏的银枝树后面。天黑下来，营地里一支接一支地点起了火把。"
+        }
+      ],
+      "next": "watch"
+    },
+    {
+      "id": "watch",
+      "lines": [
+        {
+          "text": "从这里看下去，营地像一块烧红的炭，火把是炭上的火星。风从结界那边吹过来，带着一股甜腥的味道。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我去东边看看换岗。有事吹口哨——你不会吹？那就扔石头。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "夜还长，离月亮爬过树梢还有一阵。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "watch_aldina",
+          "text": "〔附加·不停手〕阿尔蒂娜在树干另一头趴着数火把。你挪过去，挨着她趴下。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": "dawn"
+            }
+          ],
+          "hidden": true,
+          "goto": "al_watch_offer"
+        },
+        {
+          "id": "watch_count",
+          "text": "[察觉] 自己趴在树干后面，把营地里的火把一支一支数清楚。",
+          "check": {
+            "id": "chk_watch_count",
+            "skill": "perception",
+            "dc": 12,
+            "success": {
+              "goto": "raid",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "counted_torches",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 30
+                }
+              ]
+            },
+            "failure": {
+              "goto": "raid",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "watch_go",
+          "text": "「数什么数。等火把一灭，直接下去。」",
+          "goto": "raid"
+        }
+      ]
+    },
+    {
+      "id": "al_watch_offer",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_watch",
+        "tags": [
+          "teasing",
+          "outdoors",
+          "heroine"
+        ]
+      },
+      "lines": [
+        {
+          "text": "阿尔蒂娜卸了肩甲，只穿着里衬趴在树干上，下巴搁在交叠的手背上。夜里冷，她的耳朵冻得通红。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十一，十二。……别数我，数火把。"
+        },
+        {
+          "text": "她把斗篷掀开一角，把你的胳膊拽进去，压在她身子底下。斗篷里头是热的，有她的汗味，也有晨曦堂那盏油灯的味道。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你要是想，就在我数完之前。我数我的，你别打断我的数。要停，我就说「天亮」。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我不是在下命令。我是在说我想要什么——那一夜你教我的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aw_yes",
+          "text": "[隐匿] 把斗篷拉过两个人的头顶：「你数。我一声都不出。」",
+          "check": {
+            "id": "chk_watch_cover",
+            "skill": "stealth",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "al_watch_close"
+            },
+            "failure": {
+              "goto": "al_watch_near"
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "aw_hand",
+          "text": "就这么在斗篷底下握着她的手，跟她一起数。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            }
+          ],
+          "goto": "al_watch_count",
+          "role": "alternate"
+        },
+        {
+          "id": "aw_no",
+          "text": "「你数，我去盯另一头。今晚得有人醒着。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            }
+          ],
+          "goto": "watch",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "al_watch_close",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_watch",
+        "tags": [
+          "teasing",
+          "outdoors",
+          "heroine",
+          "afterglow"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "counted_torches",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "ridge_count",
+          "label": "山脊上数清了火把",
+          "applies": "initiative",
+          "value": 2,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "pc only"
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        },
+        {
+          "op": "relationship",
+          "npc": "aldina",
+          "delta": 3
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": 1
+        },
+        {
+          "op": "journal",
+          "text": "山脊守夜：阿尔蒂娜在斗篷底下数清了十四支火把、两处岗哨，换岗在月亮过树梢的时候。坡下没人知道那团黑影是谁。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_aldina_watch",
+          "value": 1
+        }
+      ],
+      "lines": [
+        {
+          "text": "斗篷落下来，把月光挡在外头。里头只剩她的呼吸，和远处营地里木桶滚过石头的闷响。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十三。……东边那个岗哨，两个人，一个在打瞌睡。"
+        },
+        {
+          "text": "你的手顺着里衬的下摆探进去，摸到她后腰上一道旧疤。她的背一下子弓起来，又慢慢塌下去，额头抵在树皮上，抵得很用力。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十四。别停。……我没说天亮。"
+        },
+        {
+          "text": "倒伏的树干底下积着一层落叶，被两个人压得沙沙响。她咬住自己的袖口，把那点声音咬碎了咽回去，眼睛却一直睁着，盯着山下的火光。"
+        },
+        {
+          "text": "月亮爬过树梢的时候，营地里换岗了。她数得一个不差，声音哑了，数字却清清楚楚。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十四支火把，两处岗哨，换岗在月亮过树梢的时候。……我以前守夜，从来没守得这么累过。"
+        }
+      ],
+      "next": "raid"
+    },
+    {
+      "id": "al_watch_near",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_watch",
+        "tags": [
+          "teasing",
+          "outdoors",
+          "heroine"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "counted_torches",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        },
+        {
+          "op": "relationship",
+          "npc": "aldina",
+          "delta": 2
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": -1
+        },
+        {
+          "op": "journal",
+          "text": "山脊守夜：巡夜的风灯照上了斗篷，那人嘟囔一声「狐狸」走了。阿尔蒂娜照样数清了火把，心跳比数字还响。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_aldina_watch",
+          "value": 1
+        }
+      ],
+      "lines": [
+        {
+          "text": "斗篷刚拉上去，山下的小路上就晃过来一盏风灯。巡夜的伐木工停在坡底，举着灯往上照。"
+        },
+        {
+          "text": "你们两个一动不敢动。她的手还压在你的手背上，指甲掐进你的肉里。"
+        },
+        {
+          "speaker": "伐木工",
+          "text": "……狐狸吧。这破山上除了狐狸还有啥。"
+        },
+        {
+          "text": "风灯晃走了。阿尔蒂娜把脸埋进你的袖子里，笑得肩膀直抖，抖完了才抬起头，一本正经地接着数。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十三，十四。刚才那个，是东边岗哨换下来的人。……你的心跳吵得我差点数错。"
+        }
+      ],
+      "next": "raid"
+    },
+    {
+      "id": "al_watch_count",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "counted_torches",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "ridge_count",
+          "label": "山脊上数清了火把",
+          "applies": "initiative",
+          "value": 2,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "pc only"
+        }
+      ],
+      "lines": [
+        {
+          "text": "斗篷底下，她的手比你的凉。她数一个，就用拇指在你手背上按一下。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十二，十三，十四。东边岗哨两个人，换岗在月亮过树梢的时候。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……这样也很好。真的。我守了十一年夜，头一回有人陪我数。"
+        }
+      ],
+      "next": "raid"
+    },
+    {
+      "id": "raid",
+      "lines": [
+        {
+          "text": "月亮挂到了树梢上。山下的营地安静下来，只剩几支火把还亮着，桶堆的影子拖得老长。"
+        },
+        {
+          "text": "你知道火把在哪儿，岗哨在哪儿，也知道换岗的那一下空当。",
+          "requires": [
+            {
+              "flag": "counted_torches",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "东边那两个换岗了。老大，现在。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "是时候下去了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "raid_oath",
+          "text": "[庇护誓言] 不躲不藏，举着火把走到营门口：「戴脚镣的，今晚可以走了。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_oath_ward"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            },
+            {
+              "op": "modifier",
+              "id": "oath_front",
+              "label": "庇护誓言：挡在前面",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "camp_fight"
+        },
+        {
+          "id": "raid_key",
+          "text": "用摸来的钥匙打开工棚后门，先把那两个精灵的脚镣解了。",
+          "requires": [
+            {
+              "flag": "camp_key",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "tappers_unchained",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "camp_fight"
+        },
+        {
+          "id": "raid_wizard",
+          "text": "[法师] 在桶堆上画一道火符——不点着，只让他们看见它在发光。",
+          "requires": [
+            {
+              "class": "wizard"
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "rune_glare",
+              "label": "火符的光晃了他们的眼",
+              "applies": "attack",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "camp_fight"
+        },
+        {
+          "id": "raid_charge",
+          "text": "拔剑，从山脊上直接冲下去。",
+          "goto": "camp_fight"
+        }
+      ]
+    },
+    {
+      "id": "camp_fight",
+      "lines": [
+        {
+          "text": "你冲进火光里。巴恩光着膀子从工棚里撞出来，手里拎着那把缺口的双刃斧，一边跑一边笑。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_woodcamp",
+        "victory": {
+          "goto": "camp_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "camp_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "barn_yields",
+      "lines": [
+        {
+          "text": "巴恩单膝跪在桶堆前，斧子脱了手，胡子上沾着金色的血，也沾着他自己的血。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟……兄弟，有话好说。钱，钱都在账房里，你拿，你全拿。"
+        },
+        {
+          "text": "他胡子里那几根钉子在火光里一闪一闪。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "by_bind",
+          "text": "把他捆在他自己的桶堆上，留给老苔和林子里的人发落。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "barn_fate",
+              "value": "bound"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "tappers"
+        },
+        {
+          "id": "by_wren",
+          "text": "把他的斧子捡起来，递给葳恩。这是她的账。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_knows_barn",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "barn_wren"
+        },
+        {
+          "id": "by_kill",
+          "text": "「你胡子里那几根钉子，每一根都是一条命吧。」——斧子落下去。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "barn_fate",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "tappers"
+        },
+        {
+          "id": "by_go",
+          "text": "「滚。滚出这条结界，别让我再看见你那几根钉子。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "barn_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "heart_warned",
+              "value": true
+            }
+          ],
+          "goto": "tappers"
+        }
+      ]
+    },
+    {
+      "id": "barn_wren",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "barn_fate",
+          "value": "bound"
+        },
+        {
+          "op": "flag",
+          "id": "wren_settled",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "wren",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "葳恩接过斧子，掂了掂，没举起来。她蹲下去，伸手揪住巴恩的胡子，一根一根地数。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "十四年前，结界边上，有个樵夫撬开了你们的捕兽夹。斧柄上刻着一只狐狸，耳朵一只大一只小。"
+        },
+        {
+          "text": "巴恩的脸一下子没了血色。"
+        },
+        {
+          "text": "葳恩从他胡子里拔出一根钉子，锈得发黑。她把钉子攥在手心里，攥得指节发白。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我不要你的命。我爹不会要的。……我要你以后每天早上照镜子，都少一根。"
+        },
+        {
+          "text": "她站起来，把斧子扔回你手里，转身就走。走出去十几步，才抬手抹了一把脸。"
+        }
+      ],
+      "next": "tappers"
+    },
+    {
+      "id": "camp_won",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "barn_fate",
+          "value": "dead"
+        }
+      ],
+      "lines": [
+        {
+          "text": "最后一个伐木工扔下斧子，钻进林子里跑了。巴恩倒在桶堆前，再也没起来。"
+        },
+        {
+          "text": "火把一支一支地灭了。"
+        }
+      ],
+      "next": "tappers"
+    },
+    {
+      "id": "tappers",
+      "lines": [
+        {
+          "text": "火把灭了大半，营地里只剩木桶滚动的声音。"
+        },
+        {
+          "text": "工棚后面，两个精灵还锁在一根木桩上。年纪大的那个护着年轻的那个，削平的耳朵在火光里像两道新疤。",
+          "requires": [
+            {
+              "flag": "tappers_unchained",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "工棚后面，那两个精灵已经卸了脚镣，却没跑。年纪大的那个护着年轻的那个，削平的耳朵在火光里像两道新疤。",
+          "requires": [
+            {
+              "flag": "tappers_unchained",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "他们看着你，像看着一个新来的工头。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tp_talk",
+          "text": "[说服·道德骰] 蹲下来，跟他们平视：「回林子去，还是跟我走？你们自己选。」",
+          "check": {
+            "id": "chk_camp_tappers",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "tappers_home",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "tapper_witness",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "tappers_scatter",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 0
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "tappers_blood",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "heart_warned",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "tp_mercy",
+          "text": "[慈光] 先给那个耳朵被削的老精灵治伤，什么都不问。",
+          "requires": [
+            {
+              "learnedSkill": "cleric_mercy"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "tapper_witness",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "tappers_home"
+        },
+        {
+          "id": "tp_leave",
+          "text": "「我不是来救人的，我是来砸桶的。」——转身去看桶堆。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            }
+          ],
+          "goto": "camp_end"
+        }
+      ]
+    },
+    {
+      "id": "tappers_home",
+      "lines": [
+        {
+          "text": "年纪大的精灵盯着你看了很久，久到火把都快灭了。"
+        },
+        {
+          "speaker": "除名的老精灵",
+          "text": "我叫赛尔。被除名之前，我在议庭上替林母捧过杖。……短命的，你要是去议庭，我替你作证。桶是谁放的，印是谁的，我都看见了。"
+        },
+        {
+          "text": "年轻的那个扶着他站起来，第一次直起了腰。"
+        }
+      ],
+      "next": "camp_end"
+    },
+    {
+      "id": "tappers_scatter",
+      "lines": [
+        {
+          "text": "两个精灵对视了一眼，一句话没说，钻进黑暗里，往结界的裂缝跑去。"
+        },
+        {
+          "text": "他们跑得那么快，好像怕你反悔。"
+        }
+      ],
+      "next": "camp_end"
+    },
+    {
+      "id": "tappers_blood",
+      "lines": [
+        {
+          "text": "你刚伸手去解锁，年纪大的那个猛地扑上来，手里攥着一把撬桶的铁片。"
+        },
+        {
+          "text": "你的剑比你的脑子快。等你回过神，他已经倒在桶堆前，削平的耳朵贴着地。"
+        },
+        {
+          "text": "年轻的那个尖叫着跑进了黑暗里。他会把今晚的事，一字不落地讲给林子里的人听。"
+        }
+      ],
+      "next": "camp_end"
+    },
+    {
+      "id": "camp_end",
+      "lines": [
+        {
+          "text": "天快亮了。营地里到处是翻倒的木桶，金色的血顺着车辙往山下淌，淌过的地方，枯草根上冒出了一点点绿。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ce_smash",
+          "text": "把剩下的桶全部砸开，让它们渗回土里去。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "camp_close"
+        },
+        {
+          "id": "ce_village",
+          "text": "留三桶给老苔。冬天长，村里用得着。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "moss",
+              "delta": 2
+            },
+            {
+              "op": "item",
+              "id": "sap_vial",
+              "qty": 1
+            }
+          ],
+          "goto": "camp_close"
+        },
+        {
+          "id": "ce_sell",
+          "text": "挑两桶最满的，装上车。卷耳肯定收。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 40
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            }
+          ],
+          "goto": "camp_close"
+        }
+      ]
+    },
+    {
+      "id": "camp_lost",
+      "lines": [
+        {
+          "text": "你醒过来的时候，躺在一个放血用的土坑里，浑身黏糊糊的，全是金色的东西。"
+        },
+        {
+          "text": "营地空了。桶不见了，车也不见了，只剩车辙一路往结界的裂缝延伸过去。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大！老大你别动……他们把你扔下来就走了，说留着你给狼吃。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "巴恩在坑沿上用炭写了一行字：「兄弟，下回见。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cl_up",
+          "text": "从坑里爬出来，吐掉嘴里的土。这笔账，记下了。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "barn_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "heart_warned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -1
+            }
+          ],
+          "goto": "camp_close"
+        }
+      ]
+    },
+    {
+      "id": "camp_close",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "camp_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "你回到界下村的时候，老苔站在村口，烟斗叼在嘴里，还是没点。"
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "后生，回来了就好。"
+        }
+      ],
+      "next": "s02_village:hub"
+    },
+    {
+      "id": "partner",
+      "lines": [
+        {
+          "text": "巴恩一巴掌拍在你背上，拍得你往前踉跄了一步。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "六成就六成！兄弟，我就喜欢你这种痛快人。"
+        },
+        {
+          "text": "他领着你从桶堆走到工棚后面。那两个戴脚镣的精灵正在往车上抬桶，年轻的那个脚下一滑，一桶金色的血砸在石头上，裂了。"
+        },
+        {
+          "text": "巴恩的笑一下子收住了。他从腰上解下一根浸过油的鞭子，递到你手里。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟，你来。让他们认认新东家。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pt_whip",
+          "text": "[威吓·道德骰] 接过鞭子，掂了掂分量。",
+          "check": {
+            "id": "chk_camp_whip",
+            "skill": "intimidation",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "whip_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "tappers_fed",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "whip_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "whip_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pt_robin",
+          "text": "[劫富济贫] 鞭子接过来，背着巴恩，把账房钥匙塞进那个年轻精灵的手心。",
+          "requires": [
+            {
+              "learnedSkill": "rogue_robin"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "tapper_witness",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "whip_robin"
+        },
+        {
+          "id": "pt_toss",
+          "text": "把鞭子扔回给巴恩：「我是来分钱的，不是来赶牲口的。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "barn",
+              "delta": -2
+            }
+          ],
+          "goto": "whip_toss"
+        }
+      ]
+    },
+    {
+      "id": "whip_good",
+      "lines": [
+        {
+          "text": "鞭子落下去，抽在裂开的桶上，啪的一声，碎木片溅了一地。两个精灵都缩了一下，却没挨着。"
+        },
+        {
+          "text": "你把鞭子挂回巴恩腰上：「饿着肚子的骡子，一天少拉三车。给他们吃饭。」"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "……兄弟，你还真会算账。行，吃饭。"
+        }
+      ],
+      "next": "ledger"
+    },
+    {
+      "id": "whip_grey",
+      "lines": [
+        {
+          "text": "鞭子落下去，只一下。年轻的精灵闷哼了一声，背上多了一道红印。"
+        },
+        {
+          "text": "你把鞭子扔回给巴恩，转身走了。身后没人再说话。"
+        }
+      ],
+      "next": "ledger"
+    },
+    {
+      "id": "whip_evil",
+      "lines": [
+        {
+          "text": "鞭子落下去，一下，又一下。你数到第七下的时候，巴恩伸手拦住了你的胳膊。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟……够了，够了。打坏了谁抬桶？"
+        },
+        {
+          "text": "年轻的精灵趴在地上，没哭出声。年纪大的那个看着你，眼神和看一把斧子没有分别。"
+        }
+      ],
+      "next": "ledger"
+    },
+    {
+      "id": "whip_robin",
+      "lines": [
+        {
+          "text": "钥匙塞进他手心的时候，他的手抖了一下，攥紧了。"
+        },
+        {
+          "text": "巴恩什么都没看见。他只看见你把鞭子甩得震天响，抽在空桶上。"
+        },
+        {
+          "text": "那个年轻精灵低着头，嘴唇动了动：「谢你。」"
+        }
+      ],
+      "next": "ledger"
+    },
+    {
+      "id": "whip_toss",
+      "lines": [
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "嘿，兄弟心软。"
+        },
+        {
+          "text": "他把鞭子缠回腰上，自己走过去，踢了那个年轻精灵一脚。"
+        },
+        {
+          "text": "你没回头。六成的分子，有时候也买不来耳根清净。"
+        }
+      ],
+      "next": "ledger"
+    },
+    {
+      "id": "ledger",
+      "lines": [
+        {
+          "text": "账房里点着一盏油灯。桌上摊着一叠收据，每一张都盖着同一个蜡印：一片结了霜的叶子。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "林子里的巡林人只认这个印。没印的车，见一辆射一辆。印只有一枚，在那个高个子手上。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "今晚半夜，他在裂缝那边等货。你跟车，兄弟。"
+        },
+        {
+          "text": "他出去张罗车了，账房的门半掩着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ledger_nyx",
+          "text": "〔附加·办事撩拨〕妮克丝已经把小刀在灯上烤红了，正对着收据上的霜叶印比划。你凑过去。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ],
+          "hidden": true,
+          "goto": "nyx_seal_offer"
+        },
+        {
+          "id": "ledger_copy",
+          "text": "[巧手] 把一块蜡在灯上烤软，照着收据上的印，自己刻一枚。",
+          "check": {
+            "id": "chk_ledger_copy",
+            "skill": "sleight_of_hand",
+            "dc": 13,
+            "success": {
+              "goto": "cart",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "seal_copied",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 30
+                }
+              ]
+            },
+            "failure": {
+              "goto": "cart",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ledger_skip",
+          "text": "「印？谁拦车，就砍谁。」",
+          "goto": "cart"
+        }
+      ]
+    },
+    {
+      "id": "nyx_seal_offer",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_seal",
+        "tags": [
+          "teasing",
+          "quest_tease",
+          "discreet"
+        ]
+      },
+      "lines": [
+        {
+          "text": "妮克丝盘腿坐在账桌上，尾巴尖在桌沿下一晃一晃。她左手捏着一块软蜡，右手的小刀尖烧得发红，正一点一点地剜出叶脉。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，这活儿手要稳。你要是想让我手抖，就挑巴恩不在门口的时候。"
+        },
+        {
+          "text": "她用刀尖挑了挑你的下巴，烫得你往后一缩。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "我自己乐意的，别多想。要停，我说「封蜡」，你就停——说了不停，我拿这把刀给你也刻一片叶子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ns_yes",
+          "text": "[欺瞒] 从背后贴上去，替她扶着蜡块，另一只手不老实：「巴恩进来，我来糊弄。」",
+          "check": {
+            "id": "chk_seal_tease",
+            "skill": "deception",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "nyx_seal_close"
+            },
+            "failure": {
+              "goto": "nyx_seal_near"
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "ns_candle",
+          "text": "只替她举着灯，举稳了，一下都不晃。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "nyx_seal_candle",
+          "role": "alternate"
+        },
+        {
+          "id": "ns_no",
+          "text": "「专心刻。别的事，回头再说。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            }
+          ],
+          "goto": "ledger",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "nyx_seal_close",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_seal",
+        "tags": [
+          "teasing",
+          "quest_tease",
+          "discreet",
+          "afterglow"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "seal_copied",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "seal_nerve",
+          "label": "霜叶印在手，底气十足",
+          "applies": "skill:deception",
+          "value": 1,
+          "duration": {
+            "unit": "scene",
+            "count": 1
+          }
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 2
+        },
+        {
+          "op": "relationship",
+          "npc": "nyx",
+          "delta": 3
+        },
+        {
+          "op": "journal",
+          "text": "账房：妮克丝倚在你怀里刻完了霜叶印。巴恩在门外问了一声车，你答得很稳。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_nyx_seal",
+          "value": 1
+        }
+      ],
+      "lines": [
+        {
+          "text": "她往后一靠，整个人倚进你怀里，刀尖却稳稳地落在蜡上，剜出第二条叶脉。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "左边那条脉，比右边细一根头发。……合伙人，你的手再往下，这根头发就粗了。"
+        },
+        {
+          "text": "你的手没停。她的尾巴缠上你的手腕，缠得越来越紧，刻刀在蜡上划出极细的沙沙声。"
+        },
+        {
+          "text": "门外响起巴恩的脚步声。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟？车套好了没？"
+        },
+        {
+          "text": "「再等一刻。」你答得很平稳。她咬着下唇，肩膀抖得厉害，刀尖却一丝没偏，剜完了最后一道霜纹。"
+        },
+        {
+          "text": "脚步声走远了。她把刻好的印往桌上一按，吹了口气，转过头来咬了一口你的耳朵。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "比那个高个子的还像。……你欠我一片叶子，今晚还。"
+        }
+      ],
+      "next": "cart"
+    },
+    {
+      "id": "nyx_seal_near",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_seal",
+        "tags": [
+          "teasing",
+          "quest_tease"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "seal_copied",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        },
+        {
+          "op": "relationship",
+          "npc": "nyx",
+          "delta": 2
+        },
+        {
+          "op": "journal",
+          "text": "账房：巴恩一脚踢开门又退了出去，还替你们带上了门。霜叶印多了一道霜，照样能用。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_nyx_seal",
+          "value": 1
+        }
+      ],
+      "lines": [
+        {
+          "text": "你的手刚滑进她的衣摆，账房的门就被一脚踢开了。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "兄弟，车……哟。"
+        },
+        {
+          "text": "巴恩看着桌上的妮克丝，又看看你，咧嘴一笑，退出去，还替你们把门带上了。"
+        },
+        {
+          "speaker": "巴恩",
+          "portrait": "barn.portrait",
+          "text": "慢慢来！车不急！"
+        },
+        {
+          "text": "妮克丝笑得从桌上滑下来，刀尖在蜡上多划了一道。她举起印看了看，耸耸肩。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "多了一道霜。精灵眼神再好，半夜里也看不出来。……合伙人，这一道算你的。"
+        }
+      ],
+      "next": "cart"
+    },
+    {
+      "id": "nyx_seal_candle",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "seal_copied",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "你举着灯，她刻着蜡。灯芯噼啪响了一声，她头也没抬。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "举得真稳。合伙人，你要是哪天不干这行了，可以去庙里当烛台。"
+        },
+        {
+          "text": "最后一道霜纹剜完，她把印往桌上一按，冲你晃了晃：一片结了霜的叶子，跟收据上的一模一样。"
+        }
+      ],
+      "next": "cart"
+    },
+    {
+      "id": "cart",
+      "lines": [
+        {
+          "text": "半夜，货车吱吱呀呀地爬到结界的裂缝前。裂缝像一块被撕开的布，边缘往下滴着金色的光。"
+        },
+        {
+          "text": "一个高个子从光里走出来。灰白的头发剪得极短，喉咙上横着一道发白的疤。他挨个敲了敲桶，敲到最后一只，才抬眼看你。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "短命的。你就是巴恩新找来的剑。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "我叫奥瑟兰，银枝林的守林统领。明天议庭开会，林母要咳着嗽听我说话。我需要一个人类站在门口，让全林子的精灵看见：墙外的人已经站到了议庭里。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "你守门，我说话。事成之后，心木归你放，放多少都行。巴恩那份，你看着办。"
+        },
+        {
+          "text": "他说「心木归你」的时候，眼睛看的是你的剑，不是你的脸。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cart_pact",
+          "text": "「成交。门我守，心木归我。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_pact",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "camp_v_end"
+        },
+        {
+          "id": "cart_read",
+          "text": "[洞悉] 盯着他喉咙上那道疤：「你要的不是钱。你到底要什么？」",
+          "check": {
+            "id": "chk_cart_read",
+            "skill": "insight",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "cart_known",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "orsalan_known",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "orsalan_pact",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 50
+                }
+              ]
+            },
+            "failure": {
+              "goto": "camp_v_end",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "orsalan_pact",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "cart_menace",
+          "text": "[掠夺凶威] 把手按在他胸前的银叶鳞片上：「我的规矩是先分钱，后杀人。你记着。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_reaver_menace"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "orsalan_wary",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "camp_v_end"
+        }
+      ]
+    },
+    {
+      "id": "cart_known",
+      "lines": [
+        {
+          "text": "他沉默了一会儿，摸了摸喉咙上的疤。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "四十年前，我妹妹在墙外头采蘑菇。一个砍树的人类，嫌她挡了道。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "林母说，墙会护着我们。墙护住了谁？短命的，我要墙塌在我手里——塌了以后，第一个冲出去的人是我。"
+        },
+        {
+          "text": "你记下了：他要的是一场仗。而一场仗，从来不跟人分心木。"
+        }
+      ],
+      "next": "camp_v_end"
+    },
+    {
+      "id": "camp_v_end",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "camp_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "奥瑟兰推着车消失在光里。裂缝合拢了一点，又慢慢张开，像一张喘气的嘴。"
+        },
+        {
+          "text": "巴恩搂着你的肩膀，往山下走：「兄弟，明天发财。」"
+        }
+      ],
+      "next": "s02_village:hub"
+    }
+  ]
+}

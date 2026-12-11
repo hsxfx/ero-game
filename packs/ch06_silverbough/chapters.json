@@ -1,0 +1,52 @@
+{
+ "chapters": [
+  {
+   "id": "ch06",
+   "title": "第六章：银枝林",
+   "entry_node": "s01_recap__start",
+   "ending_flag": "chapter6_ending",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "border_village.scene_bg",
+    "background_color": "#dfe3dc",
+    "hotspots": [
+     {
+      "id": "village_hub",
+      "label": "界下村老井",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s02_village__hub",
+      "kind": "object",
+      "color": "#b8c4b0",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s02_village__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter6_ending",
+        "value": ""
+       },
+       {
+        "kind": "not_flag",
+        "flag": "camp_done"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

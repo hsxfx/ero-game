@@ -1,0 +1,714 @@
+{
+  "id": "s07_council",
+  "title": "银枝议庭",
+  "location": "elder_court",
+  "art": "elder_court.scene_bg",
+  "nodes": [
+    {
+      "id": "court",
+      "lines": [
+        {
+          "text": "议庭不是房子。是一圈白树，树干自己弯下来，长成了一排一排的座位。座位上坐满了精灵，几百双眼睛，同时落在你身上。"
+        },
+        {
+          "text": "圈子正中，一个白发拖地的老精灵坐在树根上，发间缠着活的常春藤。她每咳一声，就往手帕里吐一口金色的东西。"
+        },
+        {
+          "text": "她右手边站着奥瑟兰。短短的灰发，喉咙上的疤，弓背在身后，像一根插在地上的矛。"
+        },
+        {
+          "text": "你被捆着手，推到圈子正中。芙兰站在你身后，刀没收。",
+          "requires": [
+            {
+              "flag": "council_prisoner",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……林母老了这么多。三年前，她还能自己走到议庭来。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，几百个尖耳朵盯着你。别慌——慌也别让他们看出来。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "孩子。你身上有心木的味道。"
+        },
+        {
+          "text": "她蒙着白翳的眼睛对准了你，准得像看得见。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "court_hero",
+          "text": "迎着几百双眼睛往前走一步。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "court_hero"
+        },
+        {
+          "id": "court_villain",
+          "text": "站到奥瑟兰身后，手按在剑柄上。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "court_villain"
+        }
+      ]
+    },
+    {
+      "id": "court_hero",
+      "lines": [
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "你说心木在流血。孩子，议庭不听风，只听证据。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "短命的说话跟风一样。今天往北吹，明天往南吹。林母，墙塌了，就是因为我们总在听墙外的风。"
+        },
+        {
+          "text": "他没看你。他看的是满座的精灵，像一个已经数过票的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ev_witness",
+          "text": "让那个耳朵被削掉的老精灵站出来。",
+          "requires": [
+            {
+              "flag": "tapper_witness",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "ev_strong"
+        },
+        {
+          "id": "ev_barn",
+          "text": "把捆着的巴恩推到圈子正中：「你胡子里的钉子，给大家讲讲。」",
+          "requires": [
+            {
+              "flag": "barn_fate",
+              "eq": "bound"
+            }
+          ],
+          "hidden": true,
+          "goto": "ev_strong"
+        },
+        {
+          "id": "ev_mercy",
+          "text": "[慈光] 把手按在林母胸口，替她压住那口金痰，让她自己把话说完。",
+          "requires": [
+            {
+              "learnedSkill": "cleric_mercy"
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "isolde",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "ev_strong"
+        },
+        {
+          "id": "ev_wizard",
+          "text": "[法师] 当众念出奥瑟兰刀鞘上刻的那行字——那是一道放血咒。",
+          "requires": [
+            {
+              "class": "wizard"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "xp",
+              "delta": 50
+            }
+          ],
+          "goto": "ev_strong"
+        },
+        {
+          "id": "ev_oath",
+          "text": "[庇护誓言] 在圈子正中跪下，以誓起头：「我说的每一个字，都押着我的剑。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_oath_ward"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "ev_strong"
+        },
+        {
+          "id": "ev_history",
+          "text": "[历史] 「四十年前，一个伐木工在墙外砍死了一个精灵姑娘。那个人，今天还在卖你们的血。」",
+          "check": {
+            "id": "chk_ev_history",
+            "skill": "history",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "ev_strong",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 40
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ev_weak"
+            }
+          }
+        },
+        {
+          "id": "ev_word",
+          "text": "「我没有证据。我只有一双眼睛，和山脊上那些桶。」",
+          "goto": "ev_weak"
+        }
+      ]
+    },
+    {
+      "id": "ev_strong",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "proof_strong",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "议庭里先是一片死寂，接着嗡地一声，几百个声音同时炸开。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "……奥瑟兰。孩子。是真的吗？"
+        },
+        {
+          "text": "奥瑟兰终于转过头来看你。他的眼神很平静，平静得像早就知道会有这一天。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "是真的。墙是笼子，林母。我只是在笼门上开了个口。"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "ev_weak",
+      "lines": [
+        {
+          "text": "议庭里有人笑了一声，接着笑声连成了片。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "听见了吗？短命的只有一双眼睛。"
+        },
+        {
+          "text": "林母没笑。她咳了一声，金色的痰落在手帕上，像一枚小小的太阳。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "……孩子，接着说。我还没老到听不出谁在撒谎。"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "verdict",
+      "lines": [
+        {
+          "text": "林母拄着白木杖，慢慢站起来。杖头抽出的新芽，在她手边抖。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "议庭要一个说法。孩子，你要我们怎么处置他？"
+        },
+        {
+          "text": "满座的精灵都在等你开口。奥瑟兰也在等，手搭在弓背上。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vd_judge",
+          "text": "[说服·道德骰] 「审他。按你们的规矩审。不是为了我，是为了那棵树。」",
+          "check": {
+            "id": "chk_council_verdict",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "verdict_good",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "orsalan_exposed",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "isolde",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "verdict_grey",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "heart_warned",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "verdict_evil",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "heart_warned",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "vd_skip",
+          "text": "「审不审，是你们的事。我去心木。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "heart_warned",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "isolde",
+              "delta": -1
+            }
+          ],
+          "goto": "verdict_skip"
+        }
+      ]
+    },
+    {
+      "id": "verdict_good",
+      "lines": [
+        {
+          "text": "林母抬起白木杖，指着奥瑟兰。几百个精灵一个接一个地站起来，没人说话，可站起来的人越来越多。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "霜弦。把你的弓放下。"
+        },
+        {
+          "text": "奥瑟兰笑了。他把弓从背上取下来，没放下，而是搭上了一支箭——射向议庭的白树顶，射断了一根挂着铜铃的枝条。"
+        },
+        {
+          "text": "铃声一响，七八个亲卫从树冠上跳下来，护着他往林子深处退。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "林子不肯打仗，那就让林子没得选。心木一倒，墙就塌了。到时候，谁都得出去。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "verdict_grey",
+      "lines": [
+        {
+          "text": "议庭吵成了两半。一半的人站起来指着奥瑟兰，一半的人坐着不动，看着林母咳嗽。"
+        },
+        {
+          "text": "奥瑟兰没等他们吵完。他转身就走，七八个亲卫跟着他，一路走出白树圈子，没人敢拦。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "……他去心木了。孩子，他早就准备好了。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "verdict_evil",
+      "lines": [
+        {
+          "text": "你拔出了剑。「审什么？现在就砍。」"
+        },
+        {
+          "text": "议庭里一下子乱了。精灵们往后退，有人搭起了弓——不是对着奥瑟兰，是对着你。"
+        },
+        {
+          "text": "奥瑟兰趁乱跳上了白树，回头冲你笑了一下。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "谢谢你，短命的。你刚刚替我证明了，墙外的人都是什么东西。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "把剑收起来，孩子。在议庭上拔剑的人，比他还不像话。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "verdict_skip",
+      "lines": [
+        {
+          "text": "你转身就往外走。身后，议庭吵成了一锅粥。"
+        },
+        {
+          "text": "奥瑟兰也走了，比你先走一步。他走的方向，和你一样。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "court_villain",
+      "lines": [
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "林母。墙外的人已经站进议庭了。你看见了吗？哦，我忘了，你看不见。"
+        },
+        {
+          "text": "满座哗然。奥瑟兰往前走了一步，把你推到他身前，像推出一件证物。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "这个短命的，在白隼城替人开过弦。墙在烂，人类在敲门。林母，你守不住了。把统领的座位让出来，让能守的人来守。"
+        },
+        {
+          "text": "你身后，芙兰被捆着手，咬着牙不出声。",
+          "requires": [
+            {
+              "flag": "fran_fate",
+              "eq": "hostage"
+            }
+          ]
+        },
+        {
+          "text": "林母咳了一声，朝你伸出一只手。那只手很瘦，指甲缝里全是金色的痰渍。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "孩子，过来。让我摸摸你的脸。我想知道，他找来的是什么样的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cv_die",
+          "text": "[威吓·道德骰] 走过去，站到她跟前。",
+          "check": {
+            "id": "chk_elder_fate",
+            "skill": "intimidation",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "elder_spared",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "isolde_spoke",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "elder_hostage",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "isolde_hostage",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "elder_slain",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "isolde_dead",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 4
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "cv_warlock",
+          "text": "[邪术师] 不走过去。当着议庭，把一道契约系在她的舌头上，让她亲口让位。",
+          "requires": [
+            {
+              "class": "warlock"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "isolde_hostage",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            }
+          ],
+          "goto": "elder_hostage"
+        },
+        {
+          "id": "cv_stand",
+          "text": "站在原地，什么都不做。这是他的戏，不是你的。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "isolde",
+              "delta": -1
+            }
+          ],
+          "goto": "elder_watch"
+        }
+      ]
+    },
+    {
+      "id": "elder_spared",
+      "lines": [
+        {
+          "text": "她的手指落在你脸上，从眉骨摸到下巴，凉得像树皮。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "……你在犹豫。孩子，他找错人了。"
+        },
+        {
+          "text": "她转向议庭，用尽全身的力气说了一句话，声音大得不像一个咳了三天的老人：「霜弦放心木的血，卖给墙外的人。证人就站在我面前。」"
+        },
+        {
+          "text": "奥瑟兰的脸第一次变了。他看着你，像看一把突然卷了刃的刀。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "短命的。我早该知道，你们连背叛都背叛不干净。"
+        },
+        {
+          "text": "他的亲卫从树冠上跳下来，护着他退出了议庭。他走的方向，是心木。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "elder_hostage",
+      "lines": [
+        {
+          "text": "你的刀抵在她干枯的脖子上。议庭一下子安静了，几百把弓拉开，又不敢放。"
+        },
+        {
+          "speaker": "伊瑟妲",
+          "portrait": "isolde.portrait",
+          "text": "孩子……你的手很稳。"
+        },
+        {
+          "text": "奥瑟兰慢慢地走到统领的座位前，坐了下去。他看着满座的精灵，又看看你，笑了。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "谢谢你，短命的。门你守住了。……现在，我要去心木。心木是我的，不是你的。"
+        },
+        {
+          "text": "他走出议庭的时候，没有回头看你。你忽然明白，他从来就没打算跟你分。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "elder_slain",
+      "lines": [
+        {
+          "text": "刀落下去，很轻。她甚至没有躲。"
+        },
+        {
+          "text": "林母倒在树根上，白发铺了一地。议庭外的结界猛地暗了一下，像一盏灯被人掐了芯，又挣扎着亮起来。"
+        },
+        {
+          "text": "几百个精灵同时发出一声叫喊，那声音你这辈子都忘不掉。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "……好。很好。谢谢你，短命的。"
+        },
+        {
+          "text": "他抬手，亲卫们的弓同时转向了你。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "心木归你？我说的是心木的血归你——等它流干了，你可以来舔树根。"
+        },
+        {
+          "text": "你砍倒两个亲卫，冲出了议庭。身后，奥瑟兰的笑声往心木的方向去了。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    },
+    {
+      "id": "elder_watch",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "heart_warned",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "奥瑟兰说了很久。林母咳了很久。议庭吵成两半，最后谁也没说服谁。"
+        },
+        {
+          "text": "散会的时候，奥瑟兰走过你身边，压低了声音：「明天天亮，在心木。你带剑来，我带斧子来。」"
+        },
+        {
+          "text": "他没提分成的事。一个字都没提。"
+        }
+      ],
+      "next": "s08_aldina:camp"
+    }
+  ]
+}

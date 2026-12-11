@@ -1,0 +1,1335 @@
+{
+  "id": "s01_recap",
+  "title": "前情：往北",
+  "location": "barrier_road",
+  "art": "barrier_road.scene_bg",
+  "nodes": [
+    {
+      "id": "start",
+      "lines": [
+        {
+          "text": "第六章 · 银枝林"
+        },
+        {
+          "text": "出了白隼城往北，运河窄成溪，溪又窄成一条泥路。第四天傍晚，路的尽头立着一堵看不见的墙。"
+        },
+        {
+          "text": "走近了才看出来：墙那边的树、石头、飞过去的鸟，全都在微微地晃，像隔着一层夏天正午的热气。那就是结界。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "start_imported",
+          "text": "白隼城的那个清晨，你记得船开出水门时，谁站在你身边。",
+          "requires": [
+            {
+              "flag": "ch05_imported",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup"
+        },
+        {
+          "id": "start_recap",
+          "text": "回想白隼城的那个清晨……",
+          "requires": [
+            {
+              "flag": "ch05_imported",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "recap"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "lines": [
+        {
+          "text": "你没有读取第五章的存档。离开白隼城的时候，事情是怎么收场的？"
+        },
+        {
+          "text": "（这只决定第六章的起点；选择会写进本章的旗标。）"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_saved",
+          "text": "弩弦断了，结界还在。黑瑟被你按在弩台上，账本散了一地。（英雄·结界无恙）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "hero_barrier_saved"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "hero_saved"
+            },
+            {
+              "op": "flag",
+              "id": "weaver_known",
+              "value": true
+            }
+          ],
+          "goto": "recap_aldina"
+        },
+        {
+          "id": "recap_fled",
+          "text": "弩哑了，可织主顺着绳梯跑了，带走了所有账本。（英雄·弩哑了，人跑了）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "hero_weaver_fled"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "hero_weaver_fled"
+            },
+            {
+              "op": "flag",
+              "id": "weaver_known",
+              "value": true
+            }
+          ],
+          "goto": "recap_aldina"
+        },
+        {
+          "id": "recap_lost",
+          "text": "那一箭射出去了。结界没塌，可北边的天上多了一道缝。（英雄·一道裂缝）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "hero_city_lost"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "hero_city_lost"
+            }
+          ],
+          "goto": "recap_aldina"
+        },
+        {
+          "id": "recap_hand",
+          "text": "你替摄政开了弦。河湾那块地，写上了你的名字。（恶徒·摄政之手）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "villain_regent_hand"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "villain_hand"
+            }
+          ],
+          "goto": "recap_aldina"
+        },
+        {
+          "id": "recap_throne",
+          "text": "摄政印落到了你手里。白隼城换了主人。（恶徒·白隼之座）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "villain_falcon_throne"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "villain_throne"
+            }
+          ],
+          "goto": "recap_aldina"
+        },
+        {
+          "id": "recap_debt",
+          "text": "你被扔出水门，背上烙着「通敌」两个字。（恶徒·通敌之名）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_ending",
+              "value": "villain_city_debt"
+            },
+            {
+              "op": "flag",
+              "id": "chapter5_result",
+              "value": "villain_debt"
+            }
+          ],
+          "goto": "recap_aldina"
+        }
+      ]
+    },
+    {
+      "id": "recap_aldina",
+      "lines": [
+        {
+          "text": "阿尔蒂娜呢？晨曦堂那一夜之后，你们之间是什么样子？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ra_dawn",
+          "text": "她说了她想要什么。天亮时圣盘回到了石台上，她在台阶上睡着了，头枕着你的腿。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_lover5",
+              "value": "dawn"
+            },
+            {
+              "op": "flag",
+              "id": "disc_recovered",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 6
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_watched",
+          "text": "你替她守了一整夜。她醒来的时候，你的斗篷盖在她身上，她没还给你。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_watched",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "disc_recovered",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 5
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_waits",
+          "text": "你请她那一晚别做任何决定。她答应了，说她会等——等她自己想清楚。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_waits",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 4
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_fallen",
+          "text": "她把旭日留在了石台上，跟你走了。石台底下那一夜，是她自己选的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_fallen",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_lover5",
+              "value": "fallen"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 5
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_bound",
+          "text": "她把誓换成了「听你的」。那一夜你话里藏了一只钩子，她没看见。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_fallen",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_bound",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_left",
+          "text": "她往北走了，背着一面没有旭日的盾。走之前，她没有回头。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_truth",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch5",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "ra_none",
+          "text": "你们只在路上见过几面，她的事，你知道得不多。",
+          "goto": "recap_wren"
+        }
+      ]
+    },
+    {
+      "id": "recap_wren",
+      "lines": [
+        {
+          "text": "葳恩呢？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rw_devoted",
+          "text": "她裹着你的斗篷睡在你脚边。白隼城那几夜，她一次都没离开过你三步远。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_bonded",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "wren_devoted",
+              "value": true
+            }
+          ],
+          "goto": "recap_corin"
+        },
+        {
+          "id": "rw_freed",
+          "text": "她以自己的名义跟着你。钱袋现在你自己管，可她每晚都要查账。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_freed",
+              "value": true
+            }
+          ],
+          "goto": "recap_corin"
+        },
+        {
+          "id": "rw_stayed",
+          "text": "她还在。嘴还是那么碎，碎得让人安心。",
+          "goto": "recap_corin"
+        },
+        {
+          "id": "rw_left",
+          "text": "她不在了。她留在了某个你回不去的码头上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_left",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        }
+      ]
+    },
+    {
+      "id": "recap_corin",
+      "lines": [
+        {
+          "text": "混血巷里，葳恩的哥哥柯林后来怎么样了？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rc_cut",
+          "text": "他往南走了，走之前给她洗了一件衣裳，洗得很烂。她穿着。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "cut"
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "rc_paid",
+          "text": "你替他还清了债。葳恩嘴上骂你乱花钱，背地里把那张借据烧了。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "paid"
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "rc_worked",
+          "text": "他在巷子里做工，说要攒钱还你。葳恩说他一辈子都攒不够。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "worked"
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "rc_used",
+          "text": "你拿他当了一回送信的。葳恩跟着你，可这笔账她记着。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "used"
+            }
+          ],
+          "goto": "recap_companion"
+        }
+      ]
+    },
+    {
+      "id": "recap_companion",
+      "lines": [
+        {
+          "text": "还有谁跟着你上了这条往北的泥路？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_lyria",
+          "text": "莉瑞娅。越往北，她走得越快——快到你得小跑才跟得上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "lyria"
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_brom",
+          "text": "布洛姆。他把白隼城最后一坛甜酒背在背上，说要留到见着精灵再开。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "brom"
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_ivette",
+          "text": "伊薇特。她蹲在路边研究车辙，说这条路上走过的不只是商队。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "ivette"
+            },
+            {
+              "op": "flag",
+              "id": "ivette_joined",
+              "value": true
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_alone",
+          "text": "没有别人。路上只有你们的影子。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": ""
+            }
+          ],
+          "goto": "recap_extra"
+        }
+      ]
+    },
+    {
+      "id": "recap_extra",
+      "lines": [
+        {
+          "text": "还有一个人吗？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_nyx",
+          "text": "妮克丝。她说结界的味道像一锅熬了九百年的汤，她想尝一口。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            }
+          ],
+          "goto": "regroup"
+        },
+        {
+          "id": "recap_no_extra",
+          "text": "不，没有了。",
+          "goto": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "regroup",
+      "lines": [
+        {
+          "text": "夜里，你们在结界外的一棵老橡树下生火。火光照到结界上，墙那边的树影跟着一起晃。"
+        },
+        {
+          "text": "你数了数火边的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_lyria",
+          "text": "莉瑞娅背对着火，盯着墙那边的林子，一动不动。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            },
+            {
+              "flag": "lyria_left_ch4",
+              "eq": false
+            },
+            {
+              "flag": "lyria_turned",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 2
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_lyria_turned",
+          "text": "莉瑞娅的位置空着。白隼城那一夜，她站到了精灵那边。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_turned",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_lyria_gone",
+          "text": "莉瑞娅的位置空着。她早就不跟你走了。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_turned",
+              "eq": false
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_lyria_left4",
+          "text": "莉瑞娅的位置空着。沉钟岛那天她就走了。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_turned",
+              "eq": false
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            },
+            {
+              "flag": "lyria_left_ch4",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_brom",
+          "text": "布洛姆在火上烤一只不知道从哪儿抓来的野兔，烤得半生不熟。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "brom"
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "brom"
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_brom_gone",
+          "text": "布洛姆的铺盖卷不见了，只剩一圈酒渍。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "brom"
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_ivette",
+          "text": "伊薇特用树枝在泥地上画结界的走向，画到一半，说这墙在往里缩。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "ivette"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "ivette"
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_none",
+          "text": "火边只有你自己的影子，被结界晃成好几个。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        }
+      ]
+    },
+    {
+      "id": "regroup_brom",
+      "lines": [
+        {
+          "text": "橡树后面有人在翻行李。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rgb_yes",
+          "text": "是布洛姆。盐雾港之后，他就一直跟着你，翻行李是在找酒。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_declined",
+              "eq": false
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "brom"
+            }
+          ],
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_no",
+          "text": "是一只狐狸。它叼走了半块干粮，回头看了你一眼。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_declined",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_took",
+          "text": "是一只狐狸。布洛姆早就拿着别人的钱走了。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_declined",
+              "eq": false
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_none",
+          "text": "是风。树叶在翻自己的行李。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        }
+      ]
+    },
+    {
+      "id": "regroup_wren",
+      "lines": [
+        {
+          "text": "有人往火里添了一根柴，顺手把你烤湿的靴子翻了个面。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rgw_devoted",
+          "text": "是葳恩。她把你的靴子翻好，又把自己的往火边挪了挪——挪到挨着你的那只旁边。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_stays_isle",
+              "eq": false
+            },
+            {
+              "flag": "wren_devoted",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 4
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_bonded",
+          "text": "是葳恩。她一边翻一边念叨：「老大的靴子又破了，这得记账。」",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_stays_isle",
+              "eq": false
+            },
+            {
+              "flag": "wren_devoted",
+              "eq": false
+            },
+            {
+              "flag": "wren_bonded",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_stayed",
+          "text": "是葳恩。翻得歪歪扭扭，可翻了。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_stays_isle",
+              "eq": false
+            },
+            {
+              "flag": "wren_devoted",
+              "eq": false
+            },
+            {
+              "flag": "wren_bonded",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_left",
+          "text": "是你自己。从前这种事都是葳恩干的。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "wren"
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_isle",
+          "text": "是你自己。葳恩留在了沉钟岛的晒网场上。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_stays_isle",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "wren"
+            }
+          ],
+          "goto": "regroup_aldina"
+        }
+      ]
+    },
+    {
+      "id": "regroup_aldina",
+      "lines": [
+        {
+          "text": "火堆那头，有人在擦一面盾。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rga_hero",
+          "text": "阿尔蒂娜。盾面上的旭日被她擦得发亮，盾沿上一排细细的刻痕，她数了一遍又一遍。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch4",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_vill",
+          "text": "阿尔蒂娜。盾面上原来刻旭日的地方，被她用刀刮得只剩一片白印子。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_left5",
+          "text": "是你自己的剑。阿尔蒂娜往北去了——就是这个方向。也许她已经在墙那边了。",
+          "requires": [
+            {
+              "flag": "aldina_left_ch5",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_none",
+          "text": "是你自己的剑。火边没有圣武士。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": false
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_old",
+          "text": "是你自己的剑。阿尔蒂娜的誓约，早就不跟你走了。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_old4",
+          "text": "是你自己的剑。阿尔蒂娜在沉钟岛就走了。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch4",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_vill_sworn",
+          "text": "是你自己的剑。阿尔蒂娜没跟你这样的人上路。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch4",
+              "eq": false
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": false
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rga_hero_fallen",
+          "text": "阿尔蒂娜。她没说为什么还跟着你，你也没问。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "aldina_sworn",
+              "eq": false
+            },
+            {
+              "flag": "aldina_fallen",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch5",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "regroup_nyx"
+        }
+      ]
+    },
+    {
+      "id": "regroup_nyx",
+      "lines": [
+        {
+          "text": "橡树枝上，有什么东西在哼一支跑调的歌。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_nyx",
+          "text": "妮克丝倒挂在树枝上，指尖燃着一小簇紫火，伸手去够结界：「合伙人，它在咬我的指甲。好痒。」",
+          "requires": [
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "road_cut"
+        },
+        {
+          "id": "rg_no_nyx",
+          "text": "是一只夜鸟。它撞上结界，翻了个跟头，飞回了林子里。",
+          "requires": [
+            {
+              "flag": "nyx_coup",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "road_cut"
+        },
+        {
+          "id": "rg_nyx_hero",
+          "text": "是一只夜鸟。它撞上结界，翻了个跟头，飞回了林子里。",
+          "requires": [
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "road_cut"
+        }
+      ]
+    },
+    {
+      "id": "road_cut",
+      "lines": [
+        {
+          "text": "天亮的时候，你们沿着结界往东走。墙脚下的草一路都是枯的，枯得整整齐齐，像有人拿尺子量过。"
+        },
+        {
+          "text": "第一个看见的人家，屋顶一半在墙这边，一半伸进了墙那边，房檐上落满了灰白色的叶子。"
+        }
+      ],
+      "next": "s02_village:arrive"
+    }
+  ]
+}

@@ -1,0 +1,960 @@
+{
+  "id": "s09_heart",
+  "title": "心木",
+  "location": "heart_tree",
+  "art": "heart_tree.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "心木比你见过的任何东西都大。十个人手拉手都抱不过来，树皮是银的，树冠盖住了半边天。"
+        },
+        {
+          "text": "树干上开着一道一人高的口子，口子里插着七八把斧子，金色的血顺着斧柄往下淌，在树根底下积成了一个小小的潭。"
+        },
+        {
+          "text": "林母倒在议庭那天之后，结界一直暗着。心木的叶子落得像下雪。",
+          "requires": [
+            {
+              "flag": "isolde_dead",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "奥瑟兰站在口子前面，弓上搭着箭。他身后站着他的亲卫，脚边的土在动——心木的根须正一点一点地拱出地面。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "短命的。你来得正好，替我看看这棵树倒下来的样子。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "短命的。你守了门，现在门关上了——你在外头。心木的血，一滴都不是你的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "text": "林子边上，阿尔蒂娜拔出了剑，站在你这一边。她什么都没说，只是冲你点了点头。",
+          "requires": [
+            {
+              "flag": "aldina_helps",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "林子边上，阿尔蒂娜举着那面没有旭日的盾，站在树的那一边。她看着你，没有让开。",
+          "requires": [
+            {
+              "flag": "aldina_against6",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，根在动。我数了，三根，不，四根……反正很多。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "心木在喊疼。你听得见吗？我听得见。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "第一根根须从土里抽出来，抽在一块石头上，石头碎了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hr_unbroken",
+          "text": "[战士·善途] 站到心木的口子前：「要砍它，先砍过我。」",
+          "requires": [
+            {
+              "class": "fighter"
+            },
+            {
+              "track": "good"
+            }
+          ],
+          "effects": [
+            {
+              "op": "learnSkill",
+              "skill": "fighter_unbroken"
+            },
+            {
+              "op": "modifier",
+              "id": "unbroken_stand",
+              "label": "仁者无畏：挡在树前",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "heart_fight"
+        },
+        {
+          "id": "hr_terror",
+          "text": "[战士·恶途] 从树干上拔下一把斧子，舔掉斧刃上的金血。",
+          "requires": [
+            {
+              "class": "fighter"
+            },
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "learnSkill",
+              "skill": "fighter_terror"
+            },
+            {
+              "op": "modifier",
+              "id": "terror_name",
+              "label": "恐惧之名",
+              "applies": "attack",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "heart_fight"
+        },
+        {
+          "id": "hr_robin",
+          "text": "[劫富济贫] 先绕到桶堆后面，把他们接好的血全倒回树根上。",
+          "requires": [
+            {
+              "learnedSkill": "rogue_robin"
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "roots_calm",
+              "label": "根须认出了你",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "heart_fight"
+        },
+        {
+          "id": "hr_scorch",
+          "text": "[焚灭] 一把火点着他们的放血架。",
+          "requires": [
+            {
+              "learnedSkill": "wizard_scorch"
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "scorch_rack",
+              "label": "放血架烧起来了",
+              "applies": "damage",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            }
+          ],
+          "goto": "heart_fight"
+        },
+        {
+          "id": "hr_aldina",
+          "text": "冲阿尔蒂娜点头。她举着盾，走在你前面。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "aldina_shield",
+              "label": "阿尔蒂娜的盾",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            }
+          ],
+          "goto": "heart_fight"
+        },
+        {
+          "id": "hr_go",
+          "text": "拔剑，迎着第一支箭往前走。",
+          "goto": "heart_fight"
+        }
+      ]
+    },
+    {
+      "id": "heart_fight",
+      "lines": [
+        {
+          "text": "奥瑟兰的箭到了。你抬剑，箭杆在剑刃上擦出一串火星。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_heart",
+        "victory": {
+          "goto": "heart_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 60
+            },
+            {
+              "op": "stat",
+              "target": "xp",
+              "delta": 150
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "heart_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "orsalan_yields",
+      "lines": [
+        {
+          "text": "奥瑟兰的弓断成了两截。他跪在心木的根潭里，金色的血浸到他的腰，灰白的短发上全是血和树汁。"
+        },
+        {
+          "text": "根须停了下来，一根一根地缩回土里。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "四十年前，她在墙外采蘑菇。她才八十岁，按你们的算法，还不到十二。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "砍她的人，后来胡子里编了一根钉子。林母说，墙会护着我们。墙护住了谁？"
+        },
+        {
+          "text": "他抬起头，喉咙上那道疤在晨光里白得刺眼。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "动手吧，短命的。或者别动手。反正你们的一辈子，够我再剪三次头发。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "oy_read",
+          "text": "[洞悉·道德骰] 看着他喉咙上那道疤，想清楚这一剑该不该落。",
+          "check": {
+            "id": "chk_orsalan_fate",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "orsalan_judged",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "orsalan_fate",
+                    "value": "judged"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "orsalan_exiled",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "orsalan_fate",
+                    "value": "exiled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "orsalan_dead",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "orsalan_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "oy_kill",
+          "text": "「你妹妹那笔账，到此为止。」——剑落下去。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_fate",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "orsalan_dead"
+        },
+        {
+          "id": "oy_go",
+          "text": "「走。往北走，别再回来。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "orsalan_ran",
+              "value": true
+            }
+          ],
+          "goto": "orsalan_fled"
+        }
+      ]
+    },
+    {
+      "id": "orsalan_judged",
+      "lines": [
+        {
+          "text": "你把剑收了回去。"
+        },
+        {
+          "text": "他看着你，像看一个算错了账的人。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "……你要让议庭审我？让那个老人审我？"
+        },
+        {
+          "text": "「让林子审你。」你说。他笑了一声，没再说话，任由巡林人把他的手捆起来。"
+        }
+      ],
+      "next": "heart_after"
+    },
+    {
+      "id": "orsalan_exiled",
+      "lines": [
+        {
+          "text": "你的剑停在半空，又放了下去。"
+        },
+        {
+          "text": "你削掉了他的弓弦，扔进根潭里。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "……不杀，也不审。短命的，你倒是会挑最难受的那个。"
+        },
+        {
+          "text": "他站起来，一瘸一拐地往林子外头走，往墙外头走。"
+        }
+      ],
+      "next": "heart_after"
+    },
+    {
+      "id": "orsalan_dead",
+      "lines": [
+        {
+          "text": "剑落下去。他没躲。"
+        },
+        {
+          "text": "奥瑟兰倒在根潭里，金色的血漫过他的脸。他最后看的，是心木的树冠。"
+        },
+        {
+          "text": "一根根须从土里探出来，缠住了他的手腕，轻轻地，像握住了一只手。"
+        }
+      ],
+      "next": "heart_after"
+    },
+    {
+      "id": "orsalan_fled",
+      "lines": [
+        {
+          "text": "他愣了一下，接着笑了。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "你会后悔的，短命的。"
+        },
+        {
+          "text": "他爬起来，跳进根须之间，转眼就不见了。根潭里只剩下半截断弓。"
+        }
+      ],
+      "next": "heart_after"
+    },
+    {
+      "id": "heart_won",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "orsalan_fate",
+          "value": "dead"
+        }
+      ],
+      "lines": [
+        {
+          "text": "最后一个亲卫倒下的时候，奥瑟兰也倒了。他倒在根潭边上，喉咙上的疤被一支流箭穿过，再也没起来。"
+        },
+        {
+          "text": "根须一根一根地缩回土里。"
+        }
+      ],
+      "next": "heart_after"
+    },
+    {
+      "id": "heart_after",
+      "lines": [
+        {
+          "text": "心木的口子还在流血，只是流得慢了。斧子一把一把插在里面，像一排没拔的钉子。"
+        },
+        {
+          "text": "林子里很静。所有人都在等，等你决定怎么处置这棵树。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ha_fled",
+          "text": "他跑了。可树还得救——先把斧子拔出来。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "orsalan_ran",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "res_hero_fled"
+        },
+        {
+          "id": "ha_mercy",
+          "text": "[慈光] 把手按在心木的口子上。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "learnedSkill": "cleric_mercy"
+            },
+            {
+              "flag": "orsalan_ran",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "res_hero_saved"
+        },
+        {
+          "id": "ha_aldina",
+          "text": "阿尔蒂娜摘下手甲，把手掌贴在树皮上。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "orsalan_ran",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "res_hero_saved"
+        },
+        {
+          "id": "ha_heal",
+          "text": "[医药] 拔出斧子，用老苔教的法子，拿泥和苔藓把口子一层一层糊上。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "orsalan_ran",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_heart_heal",
+            "skill": "medicine",
+            "dc": 13,
+            "success": {
+              "goto": "res_hero_saved",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 50
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_hero_scarred"
+            }
+          }
+        },
+        {
+          "id": "ha_tap",
+          "text": "把放血架重新架起来。一桶一桶，慢慢放——这棵树，以后归你喂。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 150
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            }
+          ],
+          "goto": "res_villain_sap"
+        },
+        {
+          "id": "ha_fell",
+          "text": "捡起巴恩那把缺口的双刃斧，砍。心木整根卖，比一桶一桶放值钱得多。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 250
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            }
+          ],
+          "goto": "res_villain_felled"
+        },
+        {
+          "id": "ha_turn",
+          "text": "把手里的斧子扔进根潭。够了。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "res_turned"
+        }
+      ]
+    },
+    {
+      "id": "heart_lost",
+      "lines": [
+        {
+          "text": "一根根须抽在你胸口，把你抽飞出去，撞在一棵银枝树上。你听见自己的肋骨响了一声。"
+        },
+        {
+          "text": "你躺在落叶里，看着奥瑟兰抡起斧子，一下，两下，三下。"
+        },
+        {
+          "text": "心木没有倒。它太大了，大得连仇恨都砍不倒。可是它的半边树冠，在一声巨响里砸了下来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hl_hero",
+          "text": "爬起来。树还没倒，你也还没死。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "orsalan_ran",
+              "value": true
+            }
+          ],
+          "goto": "res_hero_scarred"
+        },
+        {
+          "id": "hl_vill",
+          "text": "爬起来。身后是几百个精灵的弓，前面是墙。跑。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "orsalan_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "orsalan_ran",
+              "value": true
+            }
+          ],
+          "goto": "res_villain_exile"
+        }
+      ]
+    },
+    {
+      "id": "res_hero_saved",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "hero_saved"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "斧子拔出来了，一把接一把，扔在根潭边上。口子糊上了泥和苔藓，血终于不再往外渗。"
+        },
+        {
+          "text": "头顶的银叶停止了飘落。过了很久，有一片新叶子从枝头冒出来——是银色的。"
+        },
+        {
+          "text": "议庭那边传来消息：林母咳出了最后一口金痰，然后睡着了。睡得很沉。",
+          "requires": [
+            {
+              "flag": "isolde_dead",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "根潭里的金色慢慢沉下去，露出了底下的泥。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "hero_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "斧子拔出来了，口子糊上了。心木保住了，可是根潭里那半截断弓，提醒你那个人还在。"
+        },
+        {
+          "text": "结界外的某个地方，有一个灰头发的精灵，正在数他还剩几次剪头发的机会。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_hero_scarred",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "hero_scarred"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": -2
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木活下来了，可半边树冠没了。口子太深，糊上的泥一次一次被血冲开。"
+        },
+        {
+          "text": "结界从那一天起，一直暗着一块。墙还在，只是薄了，薄得能看见对面的人影。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_villain_sap",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "villain_sap"
+        }
+      ],
+      "lines": [
+        {
+          "text": "放血架重新架起来了。金色的血一滴一滴落进桶里，落得不紧不慢。"
+        },
+        {
+          "text": "精灵们站在远处看着，没人敢上前。结界没塌，只是一天比一天薄。你会在它塌之前，把每一滴都卖掉。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_villain_felled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "villain_felled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "斧子落下去，一下，又一下。心木太大了，你砍了整整一天。"
+        },
+        {
+          "text": "它倒下的时候，整片林子都在叫。结界像一块烧穿的布，从中间裂开，一直裂到天边。"
+        },
+        {
+          "text": "墙塌了。南边，白隼城的石隼还朝着北方。现在，它们终于看见了它们想看的东西。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_villain_exile",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "villain_exile"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你跑出了裂缝，背上插着两支箭。身后，几百个精灵站在墙那边，没有追。"
+        },
+        {
+          "text": "他们不必追。从今往后，墙那边的每一棵树，都记得你的脸。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    },
+    {
+      "id": "res_turned",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_result",
+          "value": "hero_saved"
+        }
+      ],
+      "lines": [
+        {
+          "text": "斧子落进根潭，溅起一片金色的水花。"
+        },
+        {
+          "text": "你自己都说不清为什么。也许是那棵树太大了，大得让你觉得自己很小。"
+        },
+        {
+          "text": "你拔出插在口子里的斧子，一把一把地扔开。精灵们远远地看着，弓没放下，可也没拉开。"
+        }
+      ],
+      "next": "s10_dawn:dawn"
+    }
+  ]
+}

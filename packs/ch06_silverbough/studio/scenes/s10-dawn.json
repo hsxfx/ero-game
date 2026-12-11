@@ -1,0 +1,721 @@
+{
+  "id": "s10_dawn",
+  "title": "落叶",
+  "location": "heart_tree",
+  "art": "heart_tree.scene_bg.dawn",
+  "nodes": [
+    {
+      "id": "dawn",
+      "lines": [
+        {
+          "text": "天亮了。银枝林里的光是绿的，从叶子缝里漏下来，落在每个人的肩膀上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我写好回信了。「新的堂主在路上，守着一个不肯睡觉的人。」……别看，写得很丢人。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_path6",
+              "eq": "both"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "新月之前，我得往南走了。你说过的，每个新月。我会数的。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_path6",
+              "eq": "hall"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "回信我写了，「还在路上」。路很长，你得负责到底。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_path6",
+              "eq": "road"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我守完这一夜了。……你什么都不用说。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_path6",
+              "eq": "alone"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "昨晚你吻我的时候，远处还在砍树。我以后听见斧子声，大概都会脸红。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover6",
+              "eq": "late"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "剑擦好了。你往哪儿走，剑往哪儿走。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover6",
+              "eq": "no"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "手里没剑的人，我一个都没杀。你看见了。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_dark6",
+              "eq": "tempered"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "树根底下的血，有一半是我放的。我睡得很好。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_dark6",
+              "eq": "black"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我说「停」，你停了。我记下了。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_dark6",
+              "eq": "terms"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我还在这儿。不是因为钩子。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_dark6",
+              "eq": "chose"
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜站在你身边，比从前离你远一点，比昨晚近很多。",
+          "requires": [
+            {
+              "flag": "aldina_rejoined6",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜不在了。林子里有一条往北的路，路上的落叶被人踩过。",
+          "requires": [
+            {
+              "flag": "aldina_left_ch6",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。我爹的斧子还在名木上，我的名字在它底下。……以后路过，我们一起来看他，好不好？",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_axe",
+              "eq": "buried"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，斧子我背着呢。昨天砍根须，用它砍的，顺手。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_axe",
+              "eq": "kept"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，那个钉子胡子……我还是没想好要不要恨他。可我不恨你，这个我想好了。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_settled",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我昨晚梦见我爹了。他还是那句话。我还是想拿洗衣棒打他。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_done",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……薇洛把我的弓还给我了。她说，挂在她屋里三年，弦都没换过。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "lyria_named",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，林子烧起来是什么颜色？我们下回试试。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "老苔",
+          "portrait": "moss.portrait",
+          "text": "后生。我把烟斗点上了。……三十年，原来是这个味道。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "hero_saved"
+            }
+          ]
+        },
+        {
+          "text": "一片银叶落在你的剑刃上，又被风吹走了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dawn_talk",
+          "text": "[说服·道德骰] 把伙伴们叫到心木底下：「墙还在，路还长。还跟我走吗？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn6_party",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_talk_dark",
+          "text": "[说服·道德骰] 把伙伴们叫到树桩边：「墙那边的东西，现在都是我们的。谁跟我走？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn6_party_dark",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_go",
+          "text": "什么都不说，把行李背上。愿意的人，自然会跟上来。",
+          "goto": "dawn_grey"
+        }
+      ]
+    },
+    {
+      "id": "dawn_good",
+      "lines": [
+        {
+          "text": "你说的是真心话。林子里很静，他们都听见了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "往哪儿走都行。钱袋我管，斧子我也背。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我守夜。你睡。……好吧，你也可以陪我守。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "光从叶子缝里漏下来，一个人肩膀上一块。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_grey",
+      "lines": [
+        {
+          "text": "没人多说什么。行李一件件背上了肩。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "走吧，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "落叶在脚底下沙沙地响。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_evil",
+      "lines": [
+        {
+          "text": "你说的是地盘和账，不是情义。有人眼睛亮了，有人低下了头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这才是我的合伙人。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……走吧，老大。我是你的人。账，我替你记着。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "身后的林子没有一点声音。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "ending_hub",
+      "lines": [
+        {
+          "text": "你回头看了一眼心木。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "to_hero_saved",
+          "text": "口子上糊着泥，枝头冒出了一片银色的新叶。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "hero_saved"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_saved"
+        },
+        {
+          "id": "to_hero_fled",
+          "text": "根潭里那半截断弓，被落叶盖住了一半。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "hero_fled"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_fled"
+        },
+        {
+          "id": "to_hero_scarred",
+          "text": "半边树冠倒在地上，压断了三棵小树。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "hero_scarred"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_scarred"
+        },
+        {
+          "id": "to_villain_sap",
+          "text": "放血架上的桶，又满了一只。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "villain_sap"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_sap"
+        },
+        {
+          "id": "to_villain_felled",
+          "text": "那里只剩一个树桩，大得能在上面摆一桌酒席。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "villain_felled"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_felled"
+        },
+        {
+          "id": "to_villain_exile",
+          "text": "你看不见它。你在墙外头。",
+          "requires": [
+            {
+              "flag": "chapter6_result",
+              "eq": "villain_exile"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_exile"
+        }
+      ]
+    },
+    {
+      "id": "end_hero_saved",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "hero_heart_healed"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木保住了。结界还在，界下村的竹筐里，落进了今年第一片银叶子。"
+        },
+        {
+          "text": "【第六章 · 完】英雄线：心木长出了新叶。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "hero_warden_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木保住了，可霜弦跑了。墙外的某个地方，一个灰头发的精灵在等他的下一场仗。"
+        },
+        {
+          "text": "【第六章 · 完】英雄线：霜弦未断。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_scarred",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "hero_heart_scarred"
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木活下来了，带着半边树冠的伤。结界薄了，薄得能看见对面的人影。"
+        },
+        {
+          "text": "【第六章 · 完】英雄线：带疤的树。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_sap",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "villain_sap_lord"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木活着，为你流血。白隼城的炼金铺排着队收你的桶，一桶五十金，一滴都不赊。"
+        },
+        {
+          "text": "【第六章 · 完】恶徒线：放血之主。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_felled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "villain_heart_felled"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "心木倒了，墙塌了。银枝林第一次向整个世界敞开，而你站在最前面。"
+        },
+        {
+          "text": "【第六章 · 完】恶徒线：倒下的心木。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_exile",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter6_ending",
+          "value": "villain_forest_exile"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你背着两支箭的伤，被赶出了银枝林。墙那边的每一棵树都记得你的脸。"
+        },
+        {
+          "text": "【第六章 · 完】恶徒线：林外之人。"
+        }
+      ],
+      "end": "chapter_complete"
+    }
+  ]
+}

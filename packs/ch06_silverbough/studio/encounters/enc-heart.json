@@ -1,0 +1,160 @@
+{
+  "id": "enc_heart",
+  "title": "心木：霜弦（首领战）",
+  "location": "heart_tree",
+  "path": "any",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "frost_warden",
+      "count": 1,
+      "label": "霜弦亲卫"
+    },
+    {
+      "monster": "orsalan_boss",
+      "count": 1,
+      "label": "「霜弦」奥瑟兰（站在心木的裂口前放箭）"
+    }
+  ],
+  "surrender": {
+    "monster": "orsalan_boss",
+    "hpFraction": 0.5,
+    "goto": "s09_heart:orsalan_yields"
+  },
+  "variants": [
+    {
+      "id": "heart_warned",
+      "when": [
+        {
+          "flag": "heart_warned",
+          "eq": true
+        }
+      ],
+      "note": "奥瑟兰提前得了风声：第二轮又有一名亲卫从树冠上落下来。",
+      "enemies": [
+        {
+          "monster": "frost_warden",
+          "count": 1,
+          "label": "霜弦亲卫"
+        },
+        {
+          "monster": "orsalan_boss",
+          "count": 1,
+          "label": "「霜弦」奥瑟兰（站在心木的裂口前放箭）"
+        },
+        {
+          "monster": "frost_warden",
+          "count": 1,
+          "label": "霜弦亲卫（从树冠上落下来）",
+          "arrivesRound": 2
+        }
+      ],
+      "surrender": {
+        "monster": "orsalan_boss",
+        "hpFraction": 0.5,
+        "goto": "s09_heart:orsalan_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "hard"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.6,
+    "pcDownRateMax": 0.45,
+    "roundsMin": 3,
+    "roundsMax": 9,
+    "pcHpLeftMin": 0.15
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "frost_warden",
+        "count": 2,
+        "label": "霜弦亲卫"
+      },
+      {
+        "monster": "orsalan_boss",
+        "count": 1,
+        "label": "「霜弦」奥瑟兰"
+      }
+    ],
+    "note": "旧版运行时回退阵容（无首领阶段）：2 亲卫 + 奥瑟兰同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.55,
+      "pcDownRateMax": 0.5,
+      "roundsMin": 2.5,
+      "roundsMax": 9,
+      "pcHpLeftMin": 0.1
+    }
+  },
+  "rewards": {
+    "xp": 250,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 40
+      }
+    ]
+  },
+  "boss": {
+    "monster": "orsalan_boss",
+    "introBark": "奥瑟兰把第三支箭搭上弦，没急着放：「这棵树我守了一百四十年。砍它的人，我早就数不清是第几批了。」",
+    "phases": [
+      {
+        "id": "root_wakes",
+        "name": "根醒",
+        "atHpFraction": 0.75,
+        "bark": "心木的裂口里渗出金色的树血，脚下的土拱了起来——一具根须缠成的人形站起身，挡在奥瑟兰面前。他退到根影里，弓弦一声比一声紧。",
+        "effects": [
+          {
+            "kind": "summon",
+            "monster": "root_guard",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "string_snaps",
+        "name": "断弦",
+        "atHpFraction": 0.6,
+        "bark": "弓弦在他手里崩断，在脸颊上抽出一道血痕。奥瑟兰把弓扔进树根，抽出银叶短刀，整个人压了上来：「也好。近一点，我看得清你的脸。」",
+        "effects": [
+          {
+            "kind": "modifier",
+            "key": "ac",
+            "value": -1,
+            "label": "弃弓近身"
+          },
+          {
+            "kind": "legendary",
+            "perRound": 1
+          }
+        ]
+      }
+    ],
+    "legendary": {
+      "perRound": 0,
+      "actions": [
+        {
+          "id": "leaf_flurry",
+          "name": "银叶连刺",
+          "cost": 1,
+          "attack": "银叶短刀"
+        }
+      ]
+    }
+  },
+  "terrain": [
+    {
+      "id": "fallen_trunk",
+      "kind": "cover",
+      "name": "倒伏的银枝树干",
+      "grade": "half",
+      "side": "party"
+    }
+  ]
+}

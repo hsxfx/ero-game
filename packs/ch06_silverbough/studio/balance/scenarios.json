@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "maxRounds": 20,
+    "packTacticsUptime": 0.6,
+    "rangedTargetWeight": 0.5,
+    "defendTargetWeight": 1.6
+  },
+  "scenarios": [
+    {
+      "id": "camp_aldina",
+      "label": "英雄线夜袭伐木营（主角 + 葳恩 + 阿尔蒂娜，数清了火把）",
+      "encounter": "enc_woodcamp",
+      "companion": "aldina",
+      "flags": {
+        "counted_torches": true
+      },
+      "gate": true
+    },
+    {
+      "id": "camp_lyria_unscouted",
+      "label": "英雄线夜袭伐木营：没数火把（莉瑞娅）",
+      "encounter": "enc_woodcamp",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "camp_brom",
+      "label": "英雄线夜袭伐木营（布洛姆，数清了火把）",
+      "encounter": "enc_woodcamp",
+      "companion": "brom",
+      "flags": {
+        "counted_torches": true
+      },
+      "gate": true
+    },
+    {
+      "id": "scouts_nyx",
+      "label": "恶徒线裂缝截道（主角 + 葳恩 + 妮克丝，有霜叶印）",
+      "encounter": "enc_border_scouts",
+      "companion": "nyx",
+      "flags": {
+        "seal_copied": true
+      },
+      "gate": true
+    },
+    {
+      "id": "scouts_aldina_noseal",
+      "label": "恶徒线裂缝截道：没有霜叶印（阿尔蒂娜）",
+      "encounter": "enc_border_scouts",
+      "companion": "aldina",
+      "gate": true
+    },
+    {
+      "id": "heart_aldina",
+      "label": "心木首领战（主角 + 葳恩 + 阿尔蒂娜）",
+      "encounter": "enc_heart",
+      "companion": "aldina",
+      "gate": true
+    },
+    {
+      "id": "heart_lyria",
+      "label": "心木首领战（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_heart",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "heart_nyx",
+      "label": "心木首领战（主角 + 葳恩 + 妮克丝）",
+      "encounter": "enc_heart",
+      "companion": "nyx",
+      "gate": true
+    },
+    {
+      "id": "heart_warned_brom",
+      "label": "心木首领战：奥瑟兰得了风声（布洛姆）",
+      "encounter": "enc_heart",
+      "companion": "brom",
+      "flags": {
+        "heart_warned": true
+      },
+      "gate": true
+    },
+    {
+      "id": "heart_alone",
+      "label": "葳恩离队、无伙伴的首领战（压力测试）",
+      "encounter": "enc_heart",
+      "retainers": false
+    },
+    {
+      "id": "runtime_camp_brom",
+      "label": "当前运行时规则：伐木营（布洛姆）",
+      "encounter": "enc_woodcamp",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_scouts_nyx",
+      "label": "当前运行时规则：裂缝截道（妮克丝）",
+      "encounter": "enc_border_scouts",
+      "companion": "nyx",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_heart_lyria",
+      "label": "当前运行时规则：心木首领战（莉瑞娅）",
+      "encounter": "enc_heart",
+      "companion": "lyria",
+      "runtime": true,
+      "gate": true
+    }
+  ]
+}

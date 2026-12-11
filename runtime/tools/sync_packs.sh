@@ -13,6 +13,7 @@ for dir in "$src"/*/; do
   [ -f "$dir/manifest.json" ] || { echo "skip $id (no manifest.json)"; continue; }
   rm -rf "${dst:?}/$id"
   cp -r "$dir" "$dst/$id"
+  rm -rf "$dst/$id/studio"  # Studio authoring sources; the runtime only reads the exported pack files.
   # UI art (png: frames, icons, rings) stays lossless so nine-slice borders and thin lines don't
   # pick up artifacts.
   find "$dst/$id" -name '*.png' | while read -r f; do

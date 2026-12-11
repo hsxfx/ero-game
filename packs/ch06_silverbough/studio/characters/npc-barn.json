@@ -1,0 +1,65 @@
+{
+  "id": "barn",
+  "kind": "npc",
+  "name": "「斧头」巴恩",
+  "aliases": [
+    "巴恩",
+    "斧头"
+  ],
+  "age": 47,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "黑布帮伐木营的工头，成年人类男性，四十七岁。秃头，晒得发红，胡子编成三股，每股里都编着一根生锈的铁钉。胳膊比别人大腿还粗，腰间别着一把斧刃上缺了个口的双刃斧。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "bald",
+      "braided_beard",
+      "nails_in_beard",
+      "huge_arms",
+      "double_axe",
+      "foreman",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 17,
+    "dex": 11,
+    "con": 16,
+    "int": 9,
+    "wis": 10,
+    "cha": 12
+  },
+  "ac": 13,
+  "hp": 30,
+  "skills": [
+    "athletics",
+    "intimidation"
+  ],
+  "personality": "十四年前他就在这条结界边上砍树，那时候给走私的砍，现在给黑布帮砍。他嗓门大、出手大方，跟谁都称兄道弟；谁挡他的路，他也会笑着拍拍那人的肩，然后把斧子落下去。胡子里那几根钉子，每一根都是一笔他不打算说的账。",
+  "voice": {
+    "style": "粗嗓门、自来熟，叫谁都是「兄弟」。",
+    "samples": [
+      "兄弟，树又不会喊疼。",
+      "这根钉子？十四年前的事了，我都忘了。"
+    ]
+  },
+  "desires": [
+    "一桶一桶地把林子卖光",
+    "在结界塌之前，攒够一辈子的钱"
+  ],
+  "artSlots": [
+    "barn.portrait"
+  ],
+  "tags": [
+    "antagonist",
+    "black_cloth"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": -1
+  }
+}

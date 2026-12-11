@@ -1,0 +1,634 @@
+{
+  "id": "s04_stone",
+  "title": "界碑与名木",
+  "location": "name_tree",
+  "art": "name_tree.scene_bg",
+  "nodes": [
+    {
+      "id": "stone",
+      "lines": [
+        {
+          "text": "村口那块界碑是块灰石头，半截埋在土里，上面的字早就磨平了。界碑后面就是结界，结界后面站着一棵比别的都粗的银枝树。"
+        },
+        {
+          "text": "树干上钉满了东西：斧子、镰刀、锯子、一把断了的手弩，还有一只小孩穿的草鞋。都锈了，都钉得很牢。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "（她走在你旁边，压低了声音）今早葳恩问我，昨夜山脊上冷不冷。我说冷。……我没撒谎，斗篷外头是冷的。",
+          "requires": [
+            {
+              "flag": "talk_aldina_watch",
+              "eq": 1
+            },
+            {
+              "companion": "aldina"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_aldina_watch",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "text": "葳恩站在界碑前，仰着头，盯着树干高处的一把斧子。斧柄上刻着一只狐狸，耳朵一只大一只小。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。那是我爹的斧子。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我七岁那年，他照着窗台上的狐狸刻的，刻坏了，一只耳朵大，一只耳朵小。我笑他，他说狐狸也有长歪的。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我九岁那年，他跟着走私的人进了林子，说砍一趟银枝木，够我们娘儿仨吃一冬。他没回来。我娘说，是精灵射死的。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……我一直对莉瑞娅姐挺客气的，你发现没？客气，是因为我怕一张嘴就是脏话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "十四年了，我恨了十四年的精灵。现在他的斧子钉在精灵的树上。你说，这算什么？"
+        },
+        {
+          "text": "结界晃了一下。一个披墨绿斗篷的精灵从光里走出来，腰上挂着一把小小的手斧。她看见葳恩的脸，停住了脚。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "……你的眼睛，跟他一样。"
+        }
+      ],
+      "next": "reed"
+    },
+    {
+      "id": "reed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wren_knows_barn",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "我叫苇叶，在这一带巡林。十四年前，我踩进了一个捕兽夹——人类走私贩下的，专门夹精灵。"
+        },
+        {
+          "text": "她撩起斗篷，左小腿上缠着一圈旧疤，一个齿印挨着一个齿印。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "一个樵夫听见我喊，跑过来，用斧子撬开了夹子。他背着我往林子里走，一边走一边骂我重。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "走私贩追上来了。领头的胡子里编着钉子，说他放跑了货。……他把我推进灌木丛，自己转身挡在路上。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "我们射死了那几个走私贩，可是来不及了。他最后说的话，是「告诉我闺女，林子不欠我们的」。"
+        },
+        {
+          "text": "葳恩没哭。她笑了一声，很短，像被什么东西噎住了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "他老这么说。每次空着手回家，他都这么说。我娘每次都拿洗衣棒打他。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "名木上钉的，都是为林子死的外人。九百年，一百一十七把。他的那把，钉得最高。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钉子胡子……老大，伐木营那个工头，胡子里编着钉子。",
+          "requires": [
+            {
+              "flag": "camp_done",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钉子胡子。就是山上那个。……就是他。",
+          "requires": [
+            {
+              "flag": "camp_done",
+              "eq": true
+            },
+            {
+              "flag": "barn_fate",
+              "eq": "partner"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钉子胡子。我已经拔过他一根钉子了。",
+          "requires": [
+            {
+              "flag": "wren_settled",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钉子胡子……死在山上那个。原来我早就看着他死过一回了。",
+          "requires": [
+            {
+              "flag": "barn_fate",
+              "eq": "dead"
+            }
+          ]
+        },
+        {
+          "text": "葳恩把手按在界碑上，按了很久，然后转过头来看你。她的眼圈终于红了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我不知道该干什么。你说一句。说什么我都听——可我想听真话。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rd_wait",
+          "text": "[洞悉·道德骰] 站到她身边，不碰她，等她自己说出想要什么。",
+          "check": {
+            "id": "chk_wren_axe",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "wren",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "wren_bury",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "wren_axe",
+                    "value": "buried"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "reed",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "wren_keep",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "wren_axe",
+                    "value": "kept"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "wren_grudge",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "wren_axe",
+                    "value": "grudge"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "rd_speak",
+          "text": "[说服] 「救他的人就站在你面前。你想跟她说什么，现在说。」",
+          "check": {
+            "id": "chk_wren_reed",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "wren",
+            "success": {
+              "goto": "wren_reed",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "wren_axe",
+                  "value": "buried"
+                },
+                {
+                  "op": "flag",
+                  "id": "reed_friend",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 4
+                },
+                {
+                  "op": "relationship",
+                  "npc": "reed",
+                  "delta": 4
+                },
+                {
+                  "op": "item",
+                  "id": "fox_hatchet",
+                  "qty": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wren_bury",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "wren_axe",
+                  "value": "buried"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "reed",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rd_extort",
+          "text": "[恶途] 「十四年，精灵就拿一棵树还他一条命？让她们赔。」",
+          "requires": [
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_axe",
+              "value": "sold"
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 40
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "op": "relationship",
+              "npc": "reed",
+              "delta": -4
+            }
+          ],
+          "goto": "wren_extort"
+        },
+        {
+          "id": "rd_go",
+          "text": "「走吧。有些账，不是今天能算清的。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_axe",
+              "value": "left"
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            }
+          ],
+          "goto": "wren_left"
+        }
+      ]
+    },
+    {
+      "id": "wren_bury",
+      "lines": [
+        {
+          "text": "葳恩站了很久，久到苇叶都把手从斧柄上拿开了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "让它在这儿吧。这儿有人记得他，比我们那条巷子记得清楚。"
+        },
+        {
+          "text": "她借了苇叶的小手斧，踮起脚，在她爹那把斧子底下的树皮上，一笔一笔刻了两个字。刻得歪歪扭扭，跟那只狐狸一样。"
+        },
+        {
+          "text": "是她自己的名字。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "这样他就知道，我来过了。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "wren_keep",
+      "lines": [
+        {
+          "text": "葳恩踩着界碑，伸手够那把斧子。够不着。你托了她一把。"
+        },
+        {
+          "text": "斧子拔下来的时候，树干上留下一个黑洞洞的钉眼。苇叶看着那个钉眼，什么都没说。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "他在树上挂了十四年，该下来走走了。"
+        },
+        {
+          "text": "她用皮绳把斧子捆在背上，跟她的手弩挨着。一路上，斧柄上那只狐狸都在她肩膀后头探着头。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "wren_grudge",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "林子不欠我们的？"
+        },
+        {
+          "text": "她冷笑了一声，冲着名木啐了一口。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "林子不欠我们，那我欠林子什么？我爹替你们挡刀，你们拿根钉子把他的斧子钉起来，就算还清了？"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "……我没想过还清。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "那就别还。我记着。"
+        },
+        {
+          "text": "她转身走了，走得很快。苇叶站在原地，手按在腰间那把小斧子上，按了很久。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "wren_reed",
+      "lines": [
+        {
+          "text": "葳恩看着苇叶，苇叶看着葳恩。两个人都不说话。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……他背你的时候，骂你什么了？"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "他说，「看着瘦，怎么这么沉，你们精灵吃石头长大的吗」。"
+        },
+        {
+          "text": "葳恩笑出了声，笑着笑着就哭了，哭得像个九岁的孩子。苇叶不知道该怎么办，就把腰上那把小手斧解下来，塞进她手里。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "我照着他那把刻的。刻了十四年，狐狸的耳朵还是刻不像。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "不像就对了。他刻的也不像。……还有，不是「谢你」，是「谢谢」。两个谢。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "谢谢。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "对了。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "wren_extort",
+      "lines": [
+        {
+          "text": "苇叶的脸一点点白下去。她解下腰间的钱袋，倒出四十枚银叶，一枚一枚放在界碑上。"
+        },
+        {
+          "speaker": "苇叶",
+          "portrait": "reed.portrait",
+          "text": "这是我十四年的饷。……拿去。"
+        },
+        {
+          "text": "葳恩看着那堆银叶，又看看你。她把银叶扫进钱袋，系好，放进你的行李里。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钱我收了，老大。账我也记了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……就是这棵树，我以后不想再路过了。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "wren_left",
+      "lines": [
+        {
+          "text": "葳恩点了点头，没说话。"
+        },
+        {
+          "text": "她又看了那把斧子一眼，转身跟上你。走出去很远，你回头，看见苇叶还站在界碑边上，像一根插在那儿的箭。"
+        }
+      ],
+      "next": "stone_end"
+    },
+    {
+      "id": "stone_end",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wren_done",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "wren_steady",
+          "label": "葳恩心里落了地",
+          "applies": "attack",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest",
+            "count": 1
+          },
+          "target": "wren"
+        }
+      ],
+      "lines": [
+        {
+          "text": "回村的路上，葳恩一直走在你半步后头。快到井边的时候，她忽然开口。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。谢谢你陪我站着。我是你的人，这辈子都是——可今天这事，是我自己的。我很高兴，它是我自己的。",
+          "requires": [
+            {
+              "flag": "wren_axe",
+              "eq": "buried"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，斧子挺沉的。我背得动。",
+          "requires": [
+            {
+              "flag": "wren_axe",
+              "eq": "kept"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，别劝我。恨精灵是我的事，跟着你是另一件事。两件事我都干得好。",
+          "requires": [
+            {
+              "flag": "wren_axe",
+              "eq": "grudge"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，四十个银叶，我一个都没花。我也不知道我留着干嘛。",
+          "requires": [
+            {
+              "flag": "wren_axe",
+              "eq": "sold"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，下回路过，我再来看他。",
+          "requires": [
+            {
+              "flag": "wren_axe",
+              "eq": "left"
+            }
+          ]
+        },
+        {
+          "text": "井沿上的灰叶子被风吹走了一片。"
+        }
+      ],
+      "next": "s02_village:hub"
+    }
+  ]
+}

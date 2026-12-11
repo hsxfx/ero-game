@@ -1,0 +1,1004 @@
+{
+  "chapter": "ch06_silverbough",
+  "summary": "承接第五章六种结局，主角往北抵达结界下的界下村。有人在放心木的血往南卖：伐木营工头巴恩，和林子里的守林统领奥瑟兰。葳恩在名木上看见了父亲的斧子；阿尔蒂娜收到晨曦堂的来信，或在堕落之后第一次想不起誓词。英雄线揭穿奥瑟兰、救下心木；恶徒线替他守门，再在心木底下翻脸，放血、砍倒或收手。",
+  "paths": [
+    {
+      "id": "hero",
+      "summary": "拒绝巴恩，夜袭伐木营，在议庭揭穿奥瑟兰，打赢心木一战并救树。",
+      "commit": "s03_woodcamp 拒绝巴恩 → flag path=hero",
+      "locks": [
+        "nsfw_mod_nyx_seal",
+        "enc_border_scouts"
+      ],
+      "unlocks": [
+        "nsfw_mod_aldina_watch",
+        "enc_woodcamp"
+      ]
+    },
+    {
+      "id": "villain",
+      "summary": "和巴恩合伙，替奥瑟兰运血、守门；在议庭处置林母，在心木底下和奥瑟兰翻脸。",
+      "commit": "s03_woodcamp 接受巴恩 → flag path=villain",
+      "locks": [
+        "nsfw_mod_aldina_watch",
+        "enc_woodcamp"
+      ],
+      "unlocks": [
+        "nsfw_mod_nyx_seal",
+        "enc_border_scouts"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "barrier_road",
+      "name": "结界外的泥路",
+      "summary": "白隼城往北四天，路的尽头是一堵看不见的墙。",
+      "art": "barrier_road.scene_bg"
+    },
+    {
+      "id": "border_village",
+      "name": "界下村",
+      "summary": "贴着结界长出来的村子。",
+      "art": "border_village.scene_bg"
+    },
+    {
+      "id": "woodcamp",
+      "name": "伐木营",
+      "summary": "山脊上的树桩、晾着的银树皮和渗着金光的木桶。",
+      "art": "woodcamp.scene_bg"
+    },
+    {
+      "id": "name_tree",
+      "name": "界碑与名木",
+      "summary": "钉满了外人工具的银枝树。",
+      "art": "name_tree.scene_bg"
+    },
+    {
+      "id": "wolf_ravine",
+      "name": "白狼沟",
+      "summary": "背风的石窝。",
+      "art": "wolf_ravine.scene_bg"
+    },
+    {
+      "id": "forest_gate",
+      "name": "结界的裂缝",
+      "summary": "一块被撕开的光。",
+      "art": "forest_gate.scene_bg"
+    },
+    {
+      "id": "elder_court",
+      "name": "银枝议庭",
+      "summary": "一圈弯成座位的白树。",
+      "art": "elder_court.scene_bg"
+    },
+    {
+      "id": "silver_camp",
+      "name": "银叶营火",
+      "summary": "离心木半里地的空地。",
+      "art": "silver_camp.scene_bg"
+    },
+    {
+      "id": "heart_tree",
+      "name": "心木",
+      "summary": "九百岁的心木和它的伤口。",
+      "art": "heart_tree.scene_bg"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_recap",
+      "order": 10,
+      "kind": "debut",
+      "title": "前情：往北",
+      "summary": "读取或回顾第五章六种结局；按旗标重新集结伙伴；阿尔蒂娜在晨曦堂那一夜之后的样子。",
+      "scene": "s01_recap",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b02_village",
+      "order": 20,
+      "kind": "hook",
+      "title": "界下村",
+      "summary": "贴着结界长出来的村子，银枝叶落下来是灰的。中枢：伐木营、老苔的火塘、名木（葳恩）、白狼王悬赏、卷耳的篷车商铺；伐木营了结后进林子。",
+      "scene": "s02_village",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b03_camp",
+      "order": 30,
+      "kind": "branch",
+      "title": "伐木营",
+      "summary": "黑布帮放心木的血往南卖。拒绝巴恩进入英雄线：山脊守夜、夜袭营地、处置巴恩与戴脚镣的除名精灵；接受进入恶徒线：鞭子、霜叶印、裂缝前见奥瑟兰。",
+      "scene": "s03_woodcamp",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_camp_tappers",
+        "branches": {
+          "good": "除名的老精灵赛尔愿意上议庭作证",
+          "grey": "两个精灵趁夜跑了",
+          "evil": "老精灵扑上来，死在你剑下；年轻的那个跑去报信"
+        }
+      }
+    },
+    {
+      "id": "b03n_watch",
+      "order": 33,
+      "kind": "nsfw",
+      "title": "〔附加〕山脊上数火把",
+      "summary": "可选附加模块（不停手 + 隐蔽）：英雄线，晨曦堂之后的阿尔蒂娜在山脊上一边数火把一边和你亲热；接受、另一条路（只牵手一起数）、拒绝都能拿到火把数，跳过模块也能靠察觉检定数清。",
+      "scene": "s03_woodcamp",
+      "required": true,
+      "path": "hero"
+    },
+    {
+      "id": "b03n_seal",
+      "order": 34,
+      "kind": "nsfw",
+      "title": "〔附加〕刻印",
+      "summary": "可选附加模块（办事撩拨 + 不停手）：恶徒线，妮克丝在账房里仿刻霜叶印，你在她身后捣乱，巴恩在门外转悠；跳过模块也能靠巧手检定自己刻。",
+      "scene": "s03_woodcamp",
+      "required": true,
+      "path": "villain"
+    },
+    {
+      "id": "b04_stone",
+      "order": 40,
+      "kind": "branch",
+      "title": "界碑与名木",
+      "summary": "葳恩自己的故事：父亲的斧子钉在精灵的名木上；巡林人苇叶讲出十四年前的真相——救人的樵夫死在钉子胡子手里。",
+      "scene": "s04_stone",
+      "required": false,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_wren_axe",
+        "branches": {
+          "good": "斧子留在名木上，她在底下刻了自己的名字",
+          "grey": "她把斧子取下来背着走",
+          "evil": "她冲名木啐了一口：林子欠她的"
+        }
+      }
+    },
+    {
+      "id": "b05_gate",
+      "order": 50,
+      "kind": "hook",
+      "title": "结界的裂缝",
+      "summary": "英雄线：巡林人截道，薇洛、莉瑞娅的全名、作证的精灵或鹿道放你过去；恶徒线：巡林队长芙兰截下货车，打一场，处置芙兰。输了被捆去议庭。",
+      "scene": "s05_gate",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b06_wolf",
+      "order": 55,
+      "kind": "hook",
+      "title": "白狼王",
+      "summary": "高难悬赏（140 金 + 300 经验）：生存 DC15 追踪，驯兽 / 威吓 / 战士角力 DC16 了结；失手被撕下一块肉，只拿 40 金羊钱。",
+      "scene": "s06_wolf",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b07_council",
+      "order": 60,
+      "kind": "branch",
+      "title": "银枝议庭",
+      "summary": "英雄线：当众揭穿奥瑟兰（证人、巴恩、法师读咒、慈光、庇护誓言或历史检定），议庭如何处置他；恶徒线：替奥瑟兰守门，林母伸出手，你走过去（道德骰：放过 / 挟持 / 杀死）。奥瑟兰都会去心木。",
+      "scene": "s07_council",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_council_verdict",
+        "branches": {
+          "good": "议庭站起来，奥瑟兰被逼走",
+          "grey": "议庭吵成两半，他从容离开",
+          "evil": "你在议庭上拔剑，替他证明了墙外的人是什么东西"
+        }
+      }
+    },
+    {
+      "id": "b08_aldina",
+      "order": 70,
+      "kind": "hook",
+      "title": "银叶下的营火",
+      "summary": "女主线在第五章之后的后果：晨曦堂来信与盾沿第十二道刻痕（回堂 / 同行 / 走着守 / 不回答）；迟来的告白；恶徒线的堕落（留一句誓词 / 麻木 / 你指哪儿她砍哪儿 / 放她走）；钩子被看穿；离队的她回到火边。",
+      "scene": "s08_aldina",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b09_heart",
+      "order": 80,
+      "kind": "branch",
+      "title": "心木",
+      "summary": "首领战：奥瑟兰与亲卫。首领阶段：四分之三血时心木根卫苏醒；六成血时断弦弃弓（护甲 -1），改用传奇动作「银叶连刺」近身追击。战前职业门槛：战士善途习得仁者无畏、恶途习得恐惧之名、劫富济贫、焚灭。奥瑟兰半血投降后定他的下场；英雄线救树，恶徒线放血、砍倒或收手。输了不结束游戏。",
+      "scene": "s09_heart",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_orsalan_fate",
+        "branches": {
+          "good": "交给林子审",
+          "grey": "削断弓弦，赶出墙外",
+          "evil": "死在根潭里"
+        }
+      }
+    },
+    {
+      "id": "b10_dawn",
+      "order": 90,
+      "kind": "climax",
+      "title": "落叶",
+      "summary": "伙伴收尾（道德骰，按道路分两枚）；阿尔蒂娜、葳恩、莉瑞娅、老苔的收尾台词；六种结局。",
+      "scene": "s10_dawn",
+      "required": true,
+      "path": "any"
+    }
+  ],
+  "npcs": [
+    "orsalan",
+    "isolde",
+    "juaner",
+    "moss",
+    "barn",
+    "reed"
+  ],
+  "companions": [
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+  ],
+  "companion_roles": {
+    "aldina": {
+      "role": "女主线：第五章晨曦堂之后的后果——英雄线晨曦堂来信与第十二道刻痕、迟来的告白；恶徒线堕落的代价或钩子被看穿；离队的她回到火边",
+      "look": "见第一章"
+    },
+    "wren": {
+      "role": "自己的故事：父亲托马的斧子钉在名木上，真相与钉子胡子；永远站在主角这边，用自己的嗓音评论，从不拦路",
+      "look": "见第一章"
+    },
+    "lyria": {
+      "role": "回到被除名的林子：在巡林人面前报出全名，薇洛还她的弓",
+      "look": "见第一章"
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_moss_history",
+      "skill": "history",
+      "dc": 12,
+      "scene": "s02_village",
+      "stakes": "[历史] 「心木流血，林母会怎么样？」"
+    },
+    {
+      "id": "chk_moss_insight",
+      "skill": "insight",
+      "dc": 13,
+      "scene": "s02_village",
+      "stakes": "[洞悉] 看她磕烟斗的那只手：她还有半句没说。"
+    },
+    {
+      "id": "chk_juaner_squeeze",
+      "skill": "intimidation",
+      "dc": 13,
+      "scene": "s02_village",
+      "stakes": "[威吓] 把一片红叶从她围裙口袋里抽出来，放在她手心：「这片，我先替你收着。打个折。」"
+    },
+    {
+      "id": "chk_camp_look",
+      "skill": "deception",
+      "dc": 12,
+      "scene": "s03_woodcamp",
+      "stakes": "[欺瞒] 「生意总得先验货。带我转一圈，再谈分成。」"
+    },
+    {
+      "id": "chk_watch_count",
+      "skill": "perception",
+      "dc": 12,
+      "scene": "s03_woodcamp",
+      "stakes": "[察觉] 自己趴在树干后面，把营地里的火把一支一支数清楚。"
+    },
+    {
+      "id": "chk_watch_cover",
+      "skill": "stealth",
+      "dc": 13,
+      "scene": "s03_woodcamp",
+      "stakes": "[隐匿] 把斗篷拉过两个人的头顶：「你数。我一声都不出。」"
+    },
+    {
+      "id": "chk_camp_tappers",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s03_woodcamp",
+      "stakes": "[说服·道德骰] 蹲下来，跟他们平视：「回林子去，还是跟我走？你们自己选。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_camp_whip",
+      "skill": "intimidation",
+      "dc": 12,
+      "scene": "s03_woodcamp",
+      "stakes": "[威吓·道德骰] 接过鞭子，掂了掂分量。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_ledger_copy",
+      "skill": "sleight_of_hand",
+      "dc": 13,
+      "scene": "s03_woodcamp",
+      "stakes": "[巧手] 把一块蜡在灯上烤软，照着收据上的印，自己刻一枚。"
+    },
+    {
+      "id": "chk_seal_tease",
+      "skill": "deception",
+      "dc": 13,
+      "scene": "s03_woodcamp",
+      "stakes": "[欺瞒] 从背后贴上去，替她扶着蜡块，另一只手不老实：「巴恩进来，我来糊弄。」"
+    },
+    {
+      "id": "chk_cart_read",
+      "skill": "insight",
+      "dc": 14,
+      "scene": "s03_woodcamp",
+      "stakes": "[洞悉] 盯着他喉咙上那道疤：「你要的不是钱。你到底要什么？」"
+    },
+    {
+      "id": "chk_wren_axe",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s04_stone",
+      "stakes": "[洞悉·道德骰] 站到她身边，不碰她，等她自己说出想要什么。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_wren_reed",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s04_stone",
+      "stakes": "[说服] 「救他的人就站在你面前。你想跟她说什么，现在说。」"
+    },
+    {
+      "id": "chk_wolf_track",
+      "skill": "survival",
+      "dc": 15,
+      "scene": "s06_wolf",
+      "stakes": "[生存] 顺着雪地里的爪印，追进山沟。"
+    },
+    {
+      "id": "chk_wolf_calm",
+      "skill": "animal_handling",
+      "dc": 16,
+      "scene": "s06_wolf",
+      "stakes": "[驯兽] 把剑插在地上，把干粮袋整个扔过去，慢慢蹲下来。"
+    },
+    {
+      "id": "chk_wolf_drive",
+      "skill": "intimidation",
+      "dc": 16,
+      "scene": "s06_wolf",
+      "stakes": "[威吓] 拔剑往石头上一砸，吼得比它还响。"
+    },
+    {
+      "id": "chk_wolf_wrestle",
+      "skill": "athletics",
+      "dc": 16,
+      "scene": "s06_wolf",
+      "stakes": "[战士] 扔下盾，迎上去，跟它角力。"
+    },
+    {
+      "id": "chk_gate_lyria",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s05_gate",
+      "stakes": "[说服] 让莉瑞娅用精灵语报上她的全名——被除名之前的那一个。"
+    },
+    {
+      "id": "chk_gate_talk",
+      "skill": "persuasion",
+      "dc": 14,
+      "scene": "s05_gate",
+      "stakes": "[说服] 举起两只空着的手：「我来找林母。心木在流血，你们比我清楚。」"
+    },
+    {
+      "id": "chk_vg_seal",
+      "skill": "deception",
+      "dc": 13,
+      "scene": "s05_gate",
+      "stakes": "[欺瞒] 把霜叶印亮给她看：「统领的货。你拦，就是拦奥瑟兰。」"
+    },
+    {
+      "id": "chk_ev_history",
+      "skill": "history",
+      "dc": 14,
+      "scene": "s07_council",
+      "stakes": "[历史] 「四十年前，一个伐木工在墙外砍死了一个精灵姑娘。那个人，今天还在卖你们的血。」"
+    },
+    {
+      "id": "chk_council_verdict",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s07_council",
+      "stakes": "[说服·道德骰] 「审他。按你们的规矩审。不是为了我，是为了那棵树。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_elder_fate",
+      "skill": "intimidation",
+      "dc": 12,
+      "scene": "s07_council",
+      "stakes": "[威吓·道德骰] 走过去，站到她跟前。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_dawn_vow",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s08_aldina",
+      "stakes": "[说服] 「都不选。让他们把你的名字刻在石台上，然后跟我上路——守夜的人，也可以走着守。」"
+    },
+    {
+      "id": "chk_late_read",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s08_aldina",
+      "stakes": "[洞悉] 看着她摸刻痕的那只手：她在怕什么？"
+    },
+    {
+      "id": "chk_aldina_dark",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s08_aldina",
+      "stakes": "[洞悉·道德骰] 看着她空着的那只手，看她到底想听什么。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_aldina_hook",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_aldina",
+      "stakes": "[说服·道德骰] 「是钩子。我怕你走。现在我把它拔出来——留不留，你自己选。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_aldina_lie",
+      "skill": "deception",
+      "dc": 15,
+      "scene": "s08_aldina",
+      "stakes": "[欺瞒] 「你听错了。我说的是巴恩那些人。」"
+    },
+    {
+      "id": "chk_return_ask",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_aldina",
+      "stakes": "[说服] 「明天别一个人去。跟我们一起。打完了，你再决定往哪儿走。」"
+    },
+    {
+      "id": "chk_return_lie",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s08_aldina",
+      "stakes": "[欺瞒] 「我是来救它的。你看错我了。」"
+    },
+    {
+      "id": "chk_orsalan_fate",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s09_heart",
+      "stakes": "[洞悉·道德骰] 看着他喉咙上那道疤，想清楚这一剑该不该落。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_heart_heal",
+      "skill": "medicine",
+      "dc": 13,
+      "scene": "s09_heart",
+      "stakes": "[医药] 拔出斧子，用老苔教的法子，拿泥和苔藓把口子一层一层糊上。"
+    },
+    {
+      "id": "chk_dawn6_party",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s10_dawn",
+      "stakes": "[说服·道德骰] 把伙伴们叫到心木底下：「墙还在，路还长。还跟我走吗？」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_dawn6_party_dark",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s10_dawn",
+      "stakes": "[说服·道德骰] 把伙伴们叫到树桩边：「墙那边的东西，现在都是我们的。谁跟我走？」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_woodcamp",
+      "target": "medium",
+      "summary": "伐木营：夜袭（英雄线）"
+    },
+    {
+      "id": "enc_border_scouts",
+      "target": "medium",
+      "summary": "裂缝：巡林人截道（恶徒线）"
+    },
+    {
+      "id": "enc_heart",
+      "target": "hard",
+      "summary": "心木：霜弦（首领战）"
+    }
+  ],
+  "flags": [
+    {
+      "id": "aldina_against6",
+      "default": false,
+      "meaning": "阿尔蒂娜站在心木那一边，和你对峙"
+    },
+    {
+      "id": "aldina_dark6",
+      "default": "",
+      "meaning": "女主线·第六章（恶徒线）：tempered=留下一句誓词 / numb / black=你指哪儿她砍哪儿 / chose / terms / bound"
+    },
+    {
+      "id": "aldina_helps",
+      "default": false,
+      "meaning": "阿尔蒂娜没归队，但在心木底下和你并肩"
+    },
+    {
+      "id": "aldina_leaves_after",
+      "default": false,
+      "meaning": "阿尔蒂娜答应回晨曦堂，这一仗后南下"
+    },
+    {
+      "id": "aldina_left_ch6",
+      "default": false,
+      "meaning": "阿尔蒂娜在第六章离队"
+    },
+    {
+      "id": "aldina_lover6",
+      "default": "",
+      "meaning": "女主线·第六章：迟来的告白（late=在一起，no=你拒绝了）"
+    },
+    {
+      "id": "aldina_path6",
+      "default": "",
+      "meaning": "女主线·第六章：晨曦堂来信后的去向（hall=回堂，road=同行，both=走着守，alone=你没回答）"
+    },
+    {
+      "id": "aldina_rejoined6",
+      "default": false,
+      "meaning": "阿尔蒂娜在第六章回到队伍"
+    },
+    {
+      "id": "barn_fate",
+      "default": "",
+      "meaning": "巴恩的下场：partner / bound / dead / fled"
+    },
+    {
+      "id": "bought_deer_path",
+      "default": false,
+      "meaning": "第六章剧情旗标（bought_deer_path）"
+    },
+    {
+      "id": "bought_pauldron",
+      "default": false,
+      "meaning": "第六章剧情旗标（bought_pauldron）"
+    },
+    {
+      "id": "camp_done",
+      "default": false,
+      "meaning": "第六章剧情旗标（camp_done）"
+    },
+    {
+      "id": "camp_key",
+      "default": false,
+      "meaning": "第六章剧情旗标（camp_key）"
+    },
+    {
+      "id": "camp_looked",
+      "default": false,
+      "meaning": "第六章剧情旗标（camp_looked）"
+    },
+    {
+      "id": "ch05_imported",
+      "default": false,
+      "meaning": "由运行时读档写入：已承接第五章存档（为假时进入前情回顾）"
+    },
+    {
+      "id": "chapter6_ending",
+      "default": "",
+      "meaning": "第六章结局 id"
+    },
+    {
+      "id": "chapter6_result",
+      "default": "",
+      "meaning": "心木一战的结果：hero_saved / hero_fled / hero_scarred / villain_sap / villain_felled / villain_exile"
+    },
+    {
+      "id": "council_prisoner",
+      "default": false,
+      "meaning": "第六章剧情旗标（council_prisoner）"
+    },
+    {
+      "id": "counted_torches",
+      "default": false,
+      "meaning": "第六章剧情旗标（counted_torches）"
+    },
+    {
+      "id": "fran_fate",
+      "default": "",
+      "meaning": "巡林队长芙兰的下场：spared / hostage / dead / captor"
+    },
+    {
+      "id": "heart_warned",
+      "default": false,
+      "meaning": "第六章剧情旗标（heart_warned）"
+    },
+    {
+      "id": "isolde_dead",
+      "default": false,
+      "meaning": "林母死在议庭上"
+    },
+    {
+      "id": "isolde_hostage",
+      "default": false,
+      "meaning": "第六章剧情旗标（isolde_hostage）"
+    },
+    {
+      "id": "isolde_spoke",
+      "default": false,
+      "meaning": "第六章剧情旗标（isolde_spoke）"
+    },
+    {
+      "id": "juaner_squeezed",
+      "default": false,
+      "meaning": "第六章剧情旗标（juaner_squeezed）"
+    },
+    {
+      "id": "knows_deer_path",
+      "default": false,
+      "meaning": "第六章剧情旗标（knows_deer_path）"
+    },
+    {
+      "id": "knows_heart_bond",
+      "default": false,
+      "meaning": "第六章剧情旗标（knows_heart_bond）"
+    },
+    {
+      "id": "knows_sap_buyer",
+      "default": false,
+      "meaning": "第六章剧情旗标（knows_sap_buyer）"
+    },
+    {
+      "id": "lyria_named",
+      "default": false,
+      "meaning": "第六章剧情旗标（lyria_named）"
+    },
+    {
+      "id": "moss_done",
+      "default": false,
+      "meaning": "第六章剧情旗标（moss_done）"
+    },
+    {
+      "id": "orsalan_exposed",
+      "default": false,
+      "meaning": "第六章剧情旗标（orsalan_exposed）"
+    },
+    {
+      "id": "orsalan_fate",
+      "default": "",
+      "meaning": "奥瑟兰的下场：judged / exiled / dead / fled"
+    },
+    {
+      "id": "orsalan_known",
+      "default": false,
+      "meaning": "第六章剧情旗标（orsalan_known）"
+    },
+    {
+      "id": "orsalan_pact",
+      "default": false,
+      "meaning": "第六章剧情旗标（orsalan_pact）"
+    },
+    {
+      "id": "orsalan_ran",
+      "default": false,
+      "meaning": "奥瑟兰逃出了心木"
+    },
+    {
+      "id": "orsalan_wary",
+      "default": false,
+      "meaning": "第六章剧情旗标（orsalan_wary）"
+    },
+    {
+      "id": "proof_strong",
+      "default": false,
+      "meaning": "第六章剧情旗标（proof_strong）"
+    },
+    {
+      "id": "reed_friend",
+      "default": false,
+      "meaning": "第六章剧情旗标（reed_friend）"
+    },
+    {
+      "id": "seal_copied",
+      "default": false,
+      "meaning": "第六章剧情旗标（seal_copied）"
+    },
+    {
+      "id": "talk_aldina_watch",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等阿尔蒂娜开口，2 等葳恩开口，3 说完了"
+    },
+    {
+      "id": "talk_nyx_seal",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等妮克丝开口，2 等葳恩开口，3 说完了"
+    },
+    {
+      "id": "tapper_witness",
+      "default": false,
+      "meaning": "第六章剧情旗标（tapper_witness）"
+    },
+    {
+      "id": "tappers_fed",
+      "default": false,
+      "meaning": "第六章剧情旗标（tappers_fed）"
+    },
+    {
+      "id": "tappers_unchained",
+      "default": false,
+      "meaning": "第六章剧情旗标（tappers_unchained）"
+    },
+    {
+      "id": "village_seen",
+      "default": false,
+      "meaning": "第六章剧情旗标（village_seen）"
+    },
+    {
+      "id": "wolf_done",
+      "default": false,
+      "meaning": "第六章剧情旗标（wolf_done）"
+    },
+    {
+      "id": "wolf_sick",
+      "default": false,
+      "meaning": "第六章剧情旗标（wolf_sick）"
+    },
+    {
+      "id": "wren_axe",
+      "default": "",
+      "meaning": "葳恩父亲的斧子：buried=留在名木上 / kept=背着走 / grudge / sold / left"
+    },
+    {
+      "id": "wren_done",
+      "default": false,
+      "meaning": "第六章剧情旗标（wren_done）"
+    },
+    {
+      "id": "wren_knows_barn",
+      "default": false,
+      "meaning": "葳恩知道了杀父的是钉子胡子巴恩"
+    },
+    {
+      "id": "wren_settled",
+      "default": false,
+      "meaning": "葳恩亲手拔了巴恩一根钉子，没要他的命"
+    }
+  ],
+  "relationships": [
+    {
+      "npc": "aldina",
+      "start": 4,
+      "thresholds": {
+        "5": "女主线：她回到火边",
+        "8": "女主线：第十二道刻痕"
+      }
+    },
+    {
+      "npc": "wren",
+      "start": 3,
+      "thresholds": {
+        "5": "名木上的名字"
+      }
+    },
+    {
+      "npc": "nyx",
+      "start": 2,
+      "thresholds": {
+        "5": "刻印"
+      }
+    },
+    {
+      "npc": "reed",
+      "start": 0,
+      "thresholds": {
+        "3": "谢谢"
+      }
+    },
+    {
+      "npc": "isolde",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "moss",
+      "start": 0,
+      "thresholds": {
+        "2": "点烟斗"
+      }
+    },
+    {
+      "npc": "juaner",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "barn",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "orsalan",
+      "start": 0,
+      "thresholds": {}
+    }
+  ],
+  "nsfw_beats": [
+    {
+      "id": "nsfw_mod_aldina_watch",
+      "title": "山脊上数火把",
+      "partners": [
+        "aldina"
+      ],
+      "tags": [
+        "teasing",
+        "outdoors",
+        "heroine",
+        "discreet",
+        "mid_task"
+      ],
+      "scene": "s03_woodcamp",
+      "path": "hero",
+      "consent": "阿尔蒂娜自己掀开斗篷，说出想要什么，并约好停止词「天亮」；主角可以只握着她的手一起数，或者去盯另一头。双方都是清醒、自愿的成年人。",
+      "mechanic": "附加模块，挂在山脊守夜旁边。接受后隐匿 DC13：成功在斗篷底下亲热、她数清十四支火把（先攻 +2）；失败差点被巡夜的风灯照见，照样数清。另一条路只牵手一起数。拒绝回到守夜，察觉检定照常可用。",
+      "numericHooks": [
+        "relationship aldina -1~+3",
+        "charm +1",
+        "stamina -1",
+        "initiative +2（本场战斗）"
+      ],
+      "options": {
+        "accept": [
+          "s03_woodcamp:al_watch_offer#aw_yes"
+        ],
+        "refuse": [
+          "s03_woodcamp:al_watch_offer#aw_no"
+        ],
+        "alternate": [
+          "s03_woodcamp:al_watch_offer#aw_hand"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "mid_task",
+          "discreet"
+        ],
+        "host": "s03_woodcamp:watch",
+        "entry": "s03_woodcamp:watch#watch_aldina",
+        "rejoin": "s03_woodcamp:raid",
+        "carries": [
+          "counted_torches"
+        ],
+        "observers": [],
+        "aftertalk": "talk_aldina_watch",
+        "observer_consent": "营地里的伐木工隔着半道山脊，只看得见倒伏的树干后面一团黑影，看不清也听不见；巡夜的风灯照上来时只照到斗篷，那人当是狐狸走了。"
+      }
+    },
+    {
+      "id": "nsfw_mod_nyx_seal",
+      "title": "刻印",
+      "partners": [
+        "nyx"
+      ],
+      "tags": [
+        "teasing",
+        "quest_tease",
+        "discreet",
+        "mid_task"
+      ],
+      "scene": "s03_woodcamp",
+      "path": "villain",
+      "consent": "妮克丝明说「我自己乐意的」，约好停止词「封蜡」；主角可以只替她举灯，或者让她专心干活。双方都是清醒、自愿的成年人。黑暗之处在于两人一边调情一边伪造精灵统领的印信。",
+      "mechanic": "附加模块，挂在账房的霜叶印旁边。接受后欺瞒 DC13：成功在巴恩敲门时稳住他、她刻出一枚完美的印（欺瞒 +1）；失败巴恩撞进来又退出去，印多了一道霜，照样能用。另一条路只举灯。拒绝回到账房，巧手检定照常可用。",
+      "numericHooks": [
+        "relationship nyx -1~+3",
+        "charm +1~2",
+        "stamina -1",
+        "skill:deception +1（本场景）"
+      ],
+      "options": {
+        "accept": [
+          "s03_woodcamp:nyx_seal_offer#ns_yes"
+        ],
+        "refuse": [
+          "s03_woodcamp:nyx_seal_offer#ns_no"
+        ],
+        "alternate": [
+          "s03_woodcamp:nyx_seal_offer#ns_candle"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "quest_tease",
+          "mid_task"
+        ],
+        "host": "s03_woodcamp:ledger",
+        "entry": "s03_woodcamp:ledger#ledger_nyx",
+        "rejoin": "s03_woodcamp:cart",
+        "carries": [
+          "seal_copied"
+        ],
+        "observers": [],
+        "aftertalk": "talk_nyx_seal"
+      }
+    }
+  ],
+  "art_slots": [
+    "barrier_road.scene_bg",
+    "border_village.scene_bg",
+    "woodcamp.scene_bg",
+    "name_tree.scene_bg",
+    "wolf_ravine.scene_bg",
+    "forest_gate.scene_bg",
+    "elder_court.scene_bg",
+    "silver_camp.scene_bg",
+    "heart_tree.scene_bg",
+    "heart_tree.scene_bg.dawn"
+  ]
+}

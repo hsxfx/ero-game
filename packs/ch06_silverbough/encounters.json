@@ -1,0 +1,278 @@
+{
+ "encounters": [
+  {
+   "id": "enc_woodcamp",
+   "name": "伐木营：夜袭（英雄线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "cloth_logger",
+     "count": 2
+    },
+    {
+     "ref": "barn_foreman",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 25
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "cloth_logger",
+      "count": 2
+     },
+     {
+      "ref": "cloth_logger",
+      "count": 1,
+      "arrives_round": 3
+     },
+     {
+      "ref": "barn_foreman",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "barn_foreman",
+     "hp_fraction": 0.5,
+     "next": "s03_woodcamp__barn_yields"
+    },
+    "variants": [
+     {
+      "id": "camp_scouted",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "counted_torches"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "cloth_logger",
+        "count": 2
+       },
+       {
+        "ref": "barn_foreman",
+        "count": 1,
+        "arrives_round": 4
+       }
+      ],
+      "surrender": {
+       "ref": "barn_foreman",
+       "hp_fraction": 0.5,
+       "next": "s03_woodcamp__barn_yields"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_border_scouts",
+   "name": "裂缝：巡林人截道（恶徒线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "silver_scout",
+     "count": 2
+    },
+    {
+     "ref": "scout_captain",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 20
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "silver_scout",
+      "count": 2
+     },
+     {
+      "ref": "scout_captain",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "scout_captain",
+     "hp_fraction": 0.5,
+     "next": "s05_gate__fran_yields"
+    },
+    "variants": [
+     {
+      "id": "no_seal",
+      "requires": [
+       {
+        "kind": "not_flag",
+        "flag": "seal_copied"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "silver_scout",
+        "count": 2
+       },
+       {
+        "ref": "silver_scout",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "scout_captain",
+        "count": 1,
+        "arrives_round": 4
+       }
+      ],
+      "surrender": {
+       "ref": "scout_captain",
+       "hp_fraction": 0.5,
+       "next": "s05_gate__fran_yields"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_heart",
+   "name": "心木：霜弦（首领战）",
+   "difficulty": "hard",
+   "xp": 250,
+   "monsters": [
+    {
+     "ref": "frost_warden",
+     "count": 2
+    },
+    {
+     "ref": "orsalan_boss",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 40
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "frost_warden",
+      "count": 1
+     },
+     {
+      "ref": "orsalan_boss",
+      "count": 1
+     }
+    ],
+    "surrender": {
+     "ref": "orsalan_boss",
+     "hp_fraction": 0.5,
+     "next": "s09_heart__orsalan_yields"
+    },
+    "variants": [
+     {
+      "id": "heart_warned",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "heart_warned"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "frost_warden",
+        "count": 1
+       },
+       {
+        "ref": "orsalan_boss",
+        "count": 1
+       },
+       {
+        "ref": "frost_warden",
+        "count": 1,
+        "arrives_round": 2
+       }
+      ],
+      "surrender": {
+       "ref": "orsalan_boss",
+       "hp_fraction": 0.5,
+       "next": "s09_heart__orsalan_yields"
+      }
+     }
+    ]
+   },
+   "boss": {
+    "ref": "orsalan_boss",
+    "intro_bark": "奥瑟兰把第三支箭搭上弦，没急着放：「这棵树我守了一百四十年。砍它的人，我早就数不清是第几批了。」",
+    "phases": [
+     {
+      "id": "root_wakes",
+      "name": "根醒",
+      "at_hp_fraction": 0.75,
+      "bark": "心木的裂口里渗出金色的树血，脚下的土拱了起来——一具根须缠成的人形站起身，挡在奥瑟兰面前。他退到根影里，弓弦一声比一声紧。",
+      "effects": [
+       {
+        "kind": "summon",
+        "ref": "root_guard",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "id": "string_snaps",
+      "name": "断弦",
+      "at_hp_fraction": 0.6,
+      "bark": "弓弦在他手里崩断，在脸颊上抽出一道血痕。奥瑟兰把弓扔进树根，抽出银叶短刀，整个人压了上来：「也好。近一点，我看得清你的脸。」",
+      "effects": [
+       {
+        "kind": "modifier",
+        "key": "ac",
+        "value": -1,
+        "label": "弃弓近身"
+       },
+       {
+        "kind": "legendary",
+        "per_round": 1
+       }
+      ]
+     }
+    ],
+    "legendary": {
+     "per_round": 0,
+     "actions": [
+      {
+       "id": "leaf_flurry",
+       "name": "银叶连刺",
+       "cost": 1,
+       "attack": "orsalan_boss_melee_2"
+      }
+     ]
+    }
+   },
+   "terrain": [
+    {
+     "id": "fallen_trunk",
+     "kind": "cover",
+     "name": "倒伏的银枝树干",
+     "grade": "half",
+     "side": "party"
+    }
+   ]
+  }
+ ]
+}

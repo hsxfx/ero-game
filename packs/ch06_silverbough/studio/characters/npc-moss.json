@@ -1,0 +1,64 @@
+{
+  "id": "moss",
+  "kind": "npc",
+  "name": "「老苔」",
+  "aliases": [
+    "老苔"
+  ],
+  "age": 61,
+  "ancestry": "half_elf",
+  "appearance": {
+    "summary": "界下村的村长，成年半精灵女性，六十一岁。背驼得厉害，满头灰发剪得跟男人一样短，嘴里永远叼着一杆没点着的烟斗。一身洗得发白的粗布衣，脖子上挂着一串用银叶穿成的项链。",
+    "humanLooking": true,
+    "tags": [
+      "half_elf",
+      "adult",
+      "female",
+      "hunched",
+      "short_grey_hair",
+      "unlit_pipe",
+      "faded_homespun",
+      "silver_leaf_necklace",
+      "village_elder"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 8,
+    "dex": 9,
+    "con": 11,
+    "int": 13,
+    "wis": 16,
+    "cha": 12
+  },
+  "ac": 10,
+  "hp": 10,
+  "skills": [
+    "history",
+    "insight",
+    "medicine"
+  ],
+  "personality": "界下村的人都是两边不要的：混血的、被除名的、欠了人类债的。老苔管了这个村子三十年，见过结界亮，也见过结界暗。今年秋天落下来的银叶是灰的，她把烟斗叼得更紧了。",
+  "voice": {
+    "style": "慢吞吞、不客气，管谁都叫「后生」。",
+    "samples": [
+      "后生，叶子灰了，是树病了。树病了，墙就要塌。",
+      "我这烟斗三十年没点过。等结界塌的那天，我再点。"
+    ]
+  },
+  "desires": [
+    "村子还在",
+    "死之前能点一回烟斗"
+  ],
+  "artSlots": [
+    "moss.portrait"
+  ],
+  "tags": [
+    "village",
+    "half_elf"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 0
+  }
+}

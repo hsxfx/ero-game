@@ -1,0 +1,157 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch06_silverbough",
+  "note": "第六章引用、但 art/art_slots.json 尚未提供的美术槽。前几章角色的美术从前几章继承（见 manifest.continues）。",
+  "slots": [
+    {
+      "id": "orsalan.portrait",
+      "subject": "orsalan",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "银枝林的守林统领，成年精灵男性，外表五十岁上下。很高，灰白的头发剪得极短——精灵里没人这么剪；喉咙上横着一道发白的旧疤。树皮色皮甲上缀着一排银叶鳞片，背一张弦色发白的长弓。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "orsalan.full",
+      "subject": "orsalan",
+      "type": "full",
+      "status": "needed",
+      "prompt_template": "character_full",
+      "description": "银枝林的守林统领，成年精灵男性，外表五十岁上下。很高，灰白的头发剪得极短——精灵里没人这么剪；喉咙上横着一道发白的旧疤。树皮色皮甲上缀着一排银叶鳞片，背一张弦色发白的长弓。 全身立绘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "isolde.portrait",
+      "subject": "isolde",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "银枝林的长老，结界的守护者，成年精灵女性，外表七十岁上下。雪白的长发拖到地上，发间缠着活的常春藤；眼睛蒙着一层乳白色的翳。一身没有任何纹饰的灰袍，手里拄着一根还在抽新芽的白木杖。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "juaner.portrait",
+      "subject": "juaner",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "跑结界两边的货郎，成年半精灵女性，三十四岁。圆脸，尖耳朵上一边扎着三个铜环，栗红色的头发用一根木簪随手挽着。系一条缝满口袋的围裙，每个口袋里都插着一片不同颜色的叶子。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "moss.portrait",
+      "subject": "moss",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "界下村的村长，成年半精灵女性，六十一岁。背驼得厉害，满头灰发剪得跟男人一样短，嘴里永远叼着一杆没点着的烟斗。一身洗得发白的粗布衣，脖子上挂着一串用银叶穿成的项链。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "barn.portrait",
+      "subject": "barn",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "黑布帮伐木营的工头，成年人类男性，四十七岁。秃头，晒得发红，胡子编成三股，每股里都编着一根生锈的铁钉。胳膊比别人大腿还粗，腰间别着一把斧刃上缺了个口的双刃斧。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "reed.portrait",
+      "subject": "reed",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "银枝林的巡林人，成年精灵女性，外表三十岁上下。瘦长，浅金色的头发剪到齐肩，左小腿上缠着一圈旧伤疤——像是被什么铁齿咬过。墨绿短斗篷，腰间挂着一把小小的手斧，斧柄磨得发亮，显然不是精灵的东西。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "barrier_road.scene_bg",
+      "subject": "barrier_road",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "泥路尽头，空气像热浪一样晃动的透明屏障，屏障后面是银色的树林，傍晚，一棵老橡树。"
+    },
+    {
+      "id": "border_village.scene_bg",
+      "subject": "border_village",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "贴着一道微微发光的透明屏障建起来的小村，茅草屋顶一半伸进屏障里，门口摆着装满灰色树叶的竹筐，一口老井，远处山脊上冒着炊烟。"
+    },
+    {
+      "id": "woodcamp.scene_bg",
+      "subject": "woodcamp",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "山脊上一片平整的树桩，绳子上晾着一条条银色树皮，工棚前码着两排渗出金色液体的木桶，夜晚火把。"
+    },
+    {
+      "id": "name_tree.scene_bg",
+      "subject": "name_tree",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "一块半埋在土里的灰色界碑，后面透明屏障里一棵粗大的银色树，树干上钉满了生锈的斧子、镰刀、锯子和一只小草鞋。"
+    },
+    {
+      "id": "wolf_ravine.scene_bg",
+      "subject": "wolf_ravine",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "积雪的山沟尽头一片背风的石窝，散落的羊骨，一片灰色的树叶落在雪上。"
+    },
+    {
+      "id": "forest_gate.scene_bg",
+      "subject": "forest_gate",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "干沟里一道被撕开的发光裂缝，边缘卷曲滴落金色光点，裂缝那头是银色树干和满地灰叶的森林。"
+    },
+    {
+      "id": "elder_court.scene_bg",
+      "subject": "elder_court",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "一圈白色树干弯曲生长成层层座位的露天议庭，中央树根上坐着白发拖地的老精灵，晨光从树冠漏下。"
+    },
+    {
+      "id": "silver_camp.scene_bg",
+      "subject": "silver_camp",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "银色树林里的一小片空地，一堆营火，银叶纷纷落进火里，远处树影间亮着一排火把，夜晚。"
+    },
+    {
+      "id": "heart_tree.scene_bg",
+      "subject": "heart_tree",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "一棵巨大的银色古树，十人合抱，树干上一道一人高的裂口插着七八把斧子，金色液体在树根下积成小潭，根须拱出地面，清晨。"
+    },
+    {
+      "id": "heart_tree.scene_bg.dawn",
+      "subject": "heart_tree",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同心木，清晨绿光从叶缝漏下，树干的裂口糊着泥和苔藓，满地落叶。"
+    }
+  ]
+}

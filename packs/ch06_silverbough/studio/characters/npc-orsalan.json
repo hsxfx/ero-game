@@ -1,0 +1,69 @@
+{
+  "id": "orsalan",
+  "kind": "npc",
+  "name": "「霜弦」奥瑟兰",
+  "aliases": [
+    "奥瑟兰",
+    "霜弦"
+  ],
+  "age": 310,
+  "ancestry": "elf",
+  "appearance": {
+    "summary": "银枝林的守林统领，成年精灵男性，外表五十岁上下。很高，灰白的头发剪得极短——精灵里没人这么剪；喉咙上横着一道发白的旧疤。树皮色皮甲上缀着一排银叶鳞片，背一张弦色发白的长弓。",
+    "humanLooking": false,
+    "tags": [
+      "elf",
+      "adult",
+      "male",
+      "cropped_grey_hair",
+      "throat_scar",
+      "bark_leather",
+      "silver_leaf_scales",
+      "white_string_longbow",
+      "warden",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 14,
+    "dex": 18,
+    "con": 14,
+    "int": 13,
+    "wis": 15,
+    "cha": 12
+  },
+  "ac": 15,
+  "hp": 40,
+  "skills": [
+    "perception",
+    "survival",
+    "intimidation",
+    "stealth"
+  ],
+  "personality": "四十年前，他妹妹在结界外被一伙人类伐木工砍死。他在葬礼上剪了头发，从此再没留长。他认为结界不是盾，是笼子：林母用它把精灵关在里头，让外面的人一斧一斧砍到门口。他偷偷放心木的血，卖给黑布帮换情报和人手，等结界塌了，带头冲出去的会是他，而不是那个只会咳嗽的老人。",
+  "voice": {
+    "style": "干、短，从不提高声音，管人类叫「短命的」。",
+    "samples": [
+      "短命的，你们的一辈子，够我剪三次头发。",
+      "笼子是用来关人的。我只是在笼门上开了个口。"
+    ]
+  },
+  "desires": [
+    "结界塌在他手里，而不是别人手里",
+    "替妹妹讨一笔四十年的账"
+  ],
+  "artSlots": [
+    "orsalan.portrait",
+    "orsalan.full"
+  ],
+  "tags": [
+    "antagonist",
+    "elf",
+    "boss"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

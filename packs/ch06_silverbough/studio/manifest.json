@@ -1,0 +1,186 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch06_silverbough",
+  "version": "0.1.0",
+  "title": "第六章：银枝林",
+  "description": "承接第五章六种结局。往北四天，结界下的界下村落着灰色的银枝叶——有人在放心木的血。葳恩在名木上找到父亲的斧子；阿尔蒂娜在银叶下的营火边，等你回答她这一路最难的问题。揭穿霜弦、替他守门还是在心木底下翻脸，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_recap",
+    "node": "start"
+  },
+  "authors": [
+    "ero-game chapter 6 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch06",
+    "endingFlag": "chapter6_ending",
+    "requiredBeatKinds": [
+      "debut",
+      "hook",
+      "branch",
+      "nsfw",
+      "climax"
+    ],
+    "factions": [
+      {
+        "id": "silverbough",
+        "role": "town",
+        "name": "银枝林",
+        "initial": 0,
+        "description": "结界两边：界下村与银枝议庭。英雄线的「声望」。"
+      },
+      {
+        "id": "black_cloth",
+        "role": "underworld",
+        "name": "黑布帮",
+        "initial": 0,
+        "description": "伐木营和一桶五十金的心木之血。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "border_village.scene_bg",
+      "background_color": "#dfe3dc",
+      "hotspots": [
+        {
+          "id": "village_hub",
+          "label": "界下村老井",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s02_village:hub",
+          "kind": "object",
+          "color": "#b8c4b0",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter6_ending",
+              "eq": ""
+            },
+            {
+              "flag": "camp_done",
+              "eq": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "continues": {
+    "pack": "ch05_falcon_city",
+    "studio": "../../ch05_falcon_city/studio",
+    "characters": [
+      "pc_default",
+      "wren",
+      "lyria",
+      "brom",
+      "aldina",
+      "nyx",
+      "ivette"
+    ],
+    "flags": [
+      "path",
+      "chapter1_ending",
+      "chapter2_ending",
+      "chapter3_ending",
+      "companion_chosen",
+      "lyria_betrayed",
+      "aldina_sworn",
+      "nyx_pact",
+      "brom_lover",
+      "ivette_joined",
+      "wren_bonded",
+      "wren_left",
+      "owes_mordrey",
+      "brom_found",
+      "brom_declined",
+      "brom_took_money",
+      "karan_fate",
+      "selin_lover",
+      "vessa_lover",
+      "owes_vessa",
+      "vessa_deposed",
+      "aldina_left_ch3",
+      "aldina_lover",
+      "aldina_beat2",
+      "aldina_beat3",
+      "aldina_met_road",
+      "aldina_beat4",
+      "aldina_left_ch4",
+      "chapter4_ending",
+      "lyria_left_ch4",
+      "nyx_coup",
+      "wren_devoted",
+      "wren_freed",
+      "wren_stays_isle",
+      "nyx_arc_done",
+      "standing_discretion",
+      "standing_notoriety",
+      "aldina_bound",
+      "aldina_fallen",
+      "aldina_left_ch5",
+      "aldina_lover5",
+      "aldina_truth",
+      "aldina_waits",
+      "aldina_watched",
+      "chapter5_ending",
+      "chapter5_result",
+      "disc_recovered",
+      "lyria_turned",
+      "sebald_fate",
+      "weaver_known",
+      "willow_ally",
+      "wren_corin"
+    ]
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "../../ch01_elven_border_tavern/studio/rules/resources.json",
+    "characters": [
+      "characters/npc-orsalan.json",
+      "characters/npc-isolde.json",
+      "characters/npc-juaner.json",
+      "characters/npc-moss.json",
+      "characters/npc-barn.json",
+      "characters/npc-reed.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-woodcamp.json",
+      "encounters/enc-border-scouts.json",
+      "encounters/enc-heart.json"
+    ],
+    "scenes": [
+      "scenes/s01-recap.json",
+      "scenes/s02-village.json",
+      "scenes/s03-woodcamp.json",
+      "scenes/s04-stone.json",
+      "scenes/s06-wolf.json",
+      "scenes/s05-gate.json",
+      "scenes/s07-council.json",
+      "scenes/s08-aldina.json",
+      "scenes/s09-heart.json",
+      "scenes/s10-dawn.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "../art/art_slots.json",
+    "moralDie": "../../ch01_elven_border_tavern/studio/rules/moral-die.json",
+    "items": "items.json"
+  },
+  "attribution": "../ATTRIBUTION.md"
+}

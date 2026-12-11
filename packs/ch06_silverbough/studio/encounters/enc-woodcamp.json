@@ -1,0 +1,105 @@
+{
+  "id": "enc_woodcamp",
+  "title": "伐木营：夜袭（英雄线）",
+  "location": "woodcamp",
+  "path": "hero",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "cloth_logger",
+      "count": 2,
+      "label": "黑布伐木工"
+    },
+    {
+      "monster": "cloth_logger",
+      "count": 1,
+      "label": "黑布伐木工（从工棚里冲出来）",
+      "arrivesRound": 3
+    },
+    {
+      "monster": "barn_foreman",
+      "count": 1,
+      "label": "「斧头」巴恩",
+      "arrivesRound": 4
+    }
+  ],
+  "surrender": {
+    "monster": "barn_foreman",
+    "hpFraction": 0.5,
+    "goto": "s03_woodcamp:barn_yields"
+  },
+  "variants": [
+    {
+      "id": "camp_scouted",
+      "when": [
+        {
+          "flag": "counted_torches",
+          "eq": true
+        }
+      ],
+      "note": "火把数清了：你趁换岗摸过工棚，里头那个伐木工直到打完都没醒。",
+      "enemies": [
+        {
+          "monster": "cloth_logger",
+          "count": 2,
+          "label": "黑布伐木工"
+        },
+        {
+          "monster": "barn_foreman",
+          "count": 1,
+          "label": "「斧头」巴恩",
+          "arrivesRound": 4
+        }
+      ],
+      "surrender": {
+        "monster": "barn_foreman",
+        "hpFraction": 0.5,
+        "goto": "s03_woodcamp:barn_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "cloth_logger",
+        "count": 2,
+        "label": "黑布伐木工"
+      },
+      {
+        "monster": "barn_foreman",
+        "count": 1,
+        "label": "「斧头」巴恩"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 伐木工 + 巴恩同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 25
+      }
+    ]
+  }
+}

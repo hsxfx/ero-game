@@ -1,0 +1,595 @@
+{
+  "id": "s05_gate",
+  "title": "结界的裂缝",
+  "location": "forest_gate",
+  "art": "forest_gate.scene_bg",
+  "nodes": [
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "text": "裂缝在山脊北面的一条干沟里。走近了，结界不再是看不见的墙，而是一块被撕开的布，边缘卷着，往下滴着金色的光。"
+        },
+        {
+          "text": "从裂缝看进去，银枝林就在那头：树干是银的，树冠是银的，只是落了满地的叶子，全是灰的。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……我三年没回来了。连味道都变了。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，你走前面。我替你看着后头。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "墙在发抖。它疼。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，巴恩一路上冲我挤了三回眼。他到底听见了多少，你别告诉我——我怕我忍不住拿那枚印给他眼皮上也盖一个。",
+          "requires": [
+            {
+              "flag": "talk_nyx_seal",
+              "eq": 1
+            },
+            {
+              "companion": "nyx"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_nyx_seal",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "text": "你跨过裂缝。光从你身上流过去，凉得像一盆井水。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gate_hero",
+          "text": "往林子深处走，去找林母。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_gate"
+        },
+        {
+          "id": "gate_villain",
+          "text": "跟着巴恩的货车，往奥瑟兰说的地方走。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "vill_gate"
+        }
+      ]
+    },
+    {
+      "id": "hero_gate",
+      "lines": [
+        {
+          "text": "走了不到一里地，树上就落下来五个人。五张弓，五支箭，全都对着你的喉咙。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "放下。……短命的，你在白隼城砍了弦。我欠你一次。",
+          "requires": [
+            {
+              "flag": "willow_ally",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "领头的巡林人，是个短发的精灵女人。她的箭尖稳得像钉在空气里。",
+          "requires": [
+            {
+              "flag": "willow_ally",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "芙兰",
+          "text": "人类进林子，要么是来砍树的，要么是来送死的。你是哪一种？"
+        },
+        {
+          "text": "其中一个巡林人的弓弦，比别人的白一些。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hg_willow",
+          "text": "薇洛冲巡林人抬了抬手。弓一张一张地放下了。",
+          "requires": [
+            {
+              "flag": "willow_ally",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "hg_in"
+        },
+        {
+          "id": "hg_witness",
+          "text": "让那两个卸了脚镣的精灵走到最前面。",
+          "requires": [
+            {
+              "flag": "tapper_witness",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "hg_in"
+        },
+        {
+          "id": "hg_lyria",
+          "text": "[说服] 让莉瑞娅用精灵语报上她的全名——被除名之前的那一个。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_gate_lyria",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hg_lyria_ok",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "lyria_named",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hg_in",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hg_deer",
+          "text": "不跟她们废话。顺着卷耳卖给你的图，从鹿道绕过去。",
+          "requires": [
+            {
+              "flag": "knows_deer_path",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "hg_deer_node"
+        },
+        {
+          "id": "hg_talk",
+          "text": "[说服] 举起两只空着的手：「我来找林母。心木在流血，你们比我清楚。」",
+          "check": {
+            "id": "chk_gate_talk",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "hg_in",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hg_guarded",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "heart_warned",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hg_lyria_ok",
+      "lines": [
+        {
+          "text": "莉瑞娅往前走了一步，用精灵语说了一长串话。说到最后一个词，她的声音劈了。"
+        },
+        {
+          "text": "领头的巡林人放下了弓。另外几个人互相看了看，也放下了。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "……莉瑞娅·银枝。薇洛队长屋里挂着的那张弓，是你的。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "是我的。我回来，不是要它。"
+        },
+        {
+          "text": "她说完，转过头去，不让你看见她的脸。"
+        }
+      ],
+      "next": "hg_in"
+    },
+    {
+      "id": "hg_deer_node",
+      "lines": [
+        {
+          "text": "鹿道窄得只容一个人侧身走，两边的灌木刮得脸生疼。"
+        },
+        {
+          "text": "巡林人的声音在你身后越来越远。等你从灌木里钻出来，眼前已经是议庭外的那圈白树。"
+        }
+      ],
+      "next": "s07_council:court"
+    },
+    {
+      "id": "hg_guarded",
+      "lines": [
+        {
+          "text": "她没放下弓，只是偏了偏头：「走前面。手别放下来。」"
+        },
+        {
+          "text": "一路上，那个弓弦发白的巡林人一直走在最后面。快到议庭的时候，他不见了。"
+        }
+      ],
+      "next": "s07_council:court"
+    },
+    {
+      "id": "hg_in",
+      "lines": [
+        {
+          "text": "巡林人让开了路。领头的那个收起弓，走在你前面带路。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "林母在议庭。她咳了三天了。……跟上。"
+        }
+      ],
+      "next": "s07_council:court"
+    },
+    {
+      "id": "vill_gate",
+      "lines": [
+        {
+          "text": "林子里没有路，只有落叶。"
+        },
+        {
+          "text": "货车压着满地的灰叶子，吱吱呀呀地往林子里走。巴恩的人在前面开路，你走在车边。",
+          "requires": [
+            {
+              "flag": "barn_fate",
+              "eq": "partner"
+            }
+          ]
+        },
+        {
+          "text": "奥瑟兰说的地方，是林子里一块空地。可空地上等着的不是他。"
+        },
+        {
+          "text": "树上落下来一个短发的精灵女人，身后跟着四五个巡林人，弓都拉满了。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "我是巡林队长芙兰，替林母守这条路。车上是什么，我闻得出来。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "放下车，放下剑。不然，我替心木收账。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vg_seal",
+          "text": "[欺瞒] 把霜叶印亮给她看：「统领的货。你拦，就是拦奥瑟兰。」",
+          "requires": [
+            {
+              "flag": "seal_copied",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_vg_seal",
+            "skill": "deception",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "scout_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "scouts_doubt",
+                  "label": "巡林人认出了霜叶印，手软了",
+                  "applies": "attack",
+                  "value": 1,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  },
+                  "note": "pc only"
+                }
+              ]
+            },
+            "failure": {
+              "goto": "scout_fight"
+            }
+          }
+        },
+        {
+          "id": "vg_terror",
+          "text": "[战士·恶途] 先开口：「我数到三。」",
+          "requires": [
+            {
+              "class": "fighter"
+            },
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "count_three",
+              "label": "数到三",
+              "applies": "attack",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              },
+              "note": "pc only"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "scout_fight"
+        },
+        {
+          "id": "vg_fight",
+          "text": "把货车横过来当墙，拔剑。",
+          "goto": "scout_fight"
+        }
+      ]
+    },
+    {
+      "id": "scout_fight",
+      "lines": [
+        {
+          "text": "第一支箭钉在车板上，离你的手只有两指宽。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_border_scouts",
+        "victory": {
+          "goto": "scouts_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "scouts_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fran_yields",
+      "lines": [
+        {
+          "text": "芙兰的弓断了，她单膝跪在灰叶子里，捂着肋下的伤口。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "统领……奥瑟兰卖林子？你们一起卖？"
+        },
+        {
+          "text": "她的眼睛看着你，不是怕，是不信。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fy_spare",
+          "text": "「回议庭去。告诉林母，有人在放她的血。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "fran_fate",
+              "value": "spared"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            }
+          ],
+          "goto": "v_council_go"
+        },
+        {
+          "id": "fy_hostage",
+          "text": "把她的手捆在车辕上：「明天议庭，你跟我一起去。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "fran_fate",
+              "value": "hostage"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "v_council_go"
+        },
+        {
+          "id": "fy_kill",
+          "text": "「替心木收账？我替你收。」——剑落下去。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "fran_fate",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "v_council_go"
+        }
+      ]
+    },
+    {
+      "id": "scouts_won",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "fran_fate",
+          "value": "dead"
+        }
+      ],
+      "lines": [
+        {
+          "text": "最后一个巡林人倒在灰叶子里。芙兰也在里面，眼睛还睁着。"
+        },
+        {
+          "text": "林子里很静，静得能听见金色的血从车缝里滴下来的声音。"
+        }
+      ],
+      "next": "v_council_go"
+    },
+    {
+      "id": "scouts_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "council_prisoner",
+          "value": true
+        },
+        {
+          "op": "flag",
+          "id": "fran_fate",
+          "value": "captor"
+        }
+      ],
+      "lines": [
+        {
+          "text": "一支箭钉穿了你的大腿。你跪下去，芙兰的刀抵在你的后颈上。"
+        },
+        {
+          "speaker": "芙兰",
+          "text": "捆起来。带去议庭，让林母看看，替统领拉车的是什么东西。"
+        },
+        {
+          "text": "你被拖着走了一整夜。天亮的时候，你看见了议庭的白树。"
+        }
+      ],
+      "next": "s07_council:court"
+    },
+    {
+      "id": "v_council_go",
+      "lines": [
+        {
+          "text": "天快亮的时候，奥瑟兰从树影里走出来，看了一眼满地的灰叶子，什么都没问。"
+        },
+        {
+          "speaker": "奥瑟兰",
+          "portrait": "orsalan.portrait",
+          "text": "议庭在等。短命的，跟紧。"
+        }
+      ],
+      "next": "s07_council:court"
+    }
+  ]
+}
