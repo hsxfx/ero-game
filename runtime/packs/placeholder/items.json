@@ -9,6 +9,38 @@
     "heal": "2d4+2",
     "action": "action"
    }
+  },
+  {
+   "id": "silk_rope",
+   "name": "精灵丝绳",
+   "description": "五十尺长，细得能塞进腰包，结实得能吊起一匹马。",
+   "value": 10
+  },
+  {
+   "id": "antitoxin",
+   "name": "抗毒剂",
+   "description": "一小瓶苦涩的药剂。饮下后一小时内，对抗毒素的豁免具有优势（SRD 5.1）。",
+   "value": 50
+  },
+  {
+   "id": "leafweave_cloak",
+   "name": "叶织斗篷",
+   "description": "精灵巡林人的斗篷，在雨里也不沾湿。菲尔温只卖给信得过的熟客。",
+   "value": 120,
+   "requires": [
+    {
+     "kind": "reputation",
+     "faction": "lantern_leaf",
+     "value": 20
+    }
+   ],
+   "locked_text": "需要灯叶酒馆常客的信任（声望 ≥ 20）"
+  },
+  {
+   "id": "hexer_charm",
+   "name": "咒术师的护符",
+   "description": "黯淡的荆棘护符，还带着一丝咒力。识货的人愿意出高价。",
+   "value": 80
   }
  ]
 }

@@ -13,6 +13,7 @@ var dialogue: DialoguePanel
 var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
+var shop_panel: ShopPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
 var save_panel: SavePanel
@@ -51,6 +52,9 @@ func _ready() -> void:
 	combat.combat_done.connect(_on_combat_done)
 	sheet = SheetPanel.new()
 	root_ui.add_child(sheet)
+	shop_panel = ShopPanel.new()
+	root_ui.add_child(shop_panel)
+	shop_panel.closed.connect(func(): dialogue.visible = Game.runner != null and Game.runner.active; hud.refresh())
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
@@ -69,7 +73,7 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel, creation]:
+	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel, creation, shop_panel]:
 		p.visible = false
 	for p in _panels() + [audio_panel]:
 		p.set_meta("min_top", p.offset_top)
@@ -116,7 +120,7 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -131,7 +135,7 @@ func _apply_orientation() -> void:
 
 
 func _panels() -> Array:
-	return [combat, sheet, wiki_panel, sync_panel, save_panel]
+	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel]
 
 
 func is_compact() -> bool:
@@ -146,6 +150,7 @@ func _layout_for_size() -> void:
 		p.offset_bottom = -8.0 if compact else float(p.get_meta("bottom"))
 	combat.set_compact(compact)
 	wiki_panel.set_compact(compact)
+	shop_panel.set_compact(compact)
 	_fit_world()
 	if title != null and title.visible and title.get_meta("compact", false) != compact:
 		_show_title()
@@ -216,7 +221,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet]:
+	for p in [hud, dialogue, combat, sheet, shop_panel]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -342,6 +347,7 @@ func _enter_chapter() -> void:
 	Game.runner.combat_requested.connect(_on_combat_requested)
 	Game.runner.node_changed.connect(func(_v): _prefetch_nodes(next_node_ids(Game.runner.node)))
 	_prefetch_chapter()
+	Game.runner.shop_requested.connect(_on_shop_requested)
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
 	AudioBus.on_map(Game.state.chapter_id)
@@ -395,6 +401,11 @@ func _on_combat_requested(eid: String, _node: Dictionary) -> void:
 	dialogue.visible = false
 	AudioBus.on_combat(eid)
 	combat.start(Game.runner.make_combat(), Game.state)
+
+
+func _on_shop_requested(shop_id: String) -> void:
+	dialogue.visible = false
+	shop_panel.open(Game.state, shop_id)
 
 
 func _on_combat_done(outcome: String) -> void:
@@ -608,6 +619,8 @@ func _smoke_walk() -> void:
 	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
 	var visited := {}
 	var fights := 0
+	var trades := 0
+	var traded_at := {}
 	var steps := 0
 	var map_visits := 0
 	while steps < 2000:
@@ -628,12 +641,18 @@ func _smoke_walk() -> void:
 			combat.autoplay()
 			combat._finish()
 			continue
+		if shop_panel.visible:
+			trades += _smoke_trade()
+			shop_panel.close()
 		var choices: Array = Game.runner.view().choices
+		var traded: bool = traded_at.has(str(Game.runner.node.get("id", "")))
 		var pick := -1
 		for i in choices.size():
-			if choices[i].enabled:
+			if choices[i].enabled and not (traded and choices[i].kind == "shop"):
 				pick = i
 				break
+		if pick >= 0 and choices[pick].kind == "shop":
+			traded_at[str(Game.runner.node.get("id", ""))] = true
 		if pick < 0:
 			print("SMOKE FAILED: no enabled choice at node %s" % Game.runner.node.get("id", "?"))
 			get_tree().quit(1)
@@ -653,10 +672,22 @@ func _smoke_walk() -> void:
 		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	print("smoke walk: nodes:%d/%d fights:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	print("smoke walk: nodes:%d/%d fights:%d trades:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, trades, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
 	var ok: bool = audio_ok and sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
+
+
+## Buys and sells one of whatever the open shop allows; returns the number of trades made.
+func _smoke_trade() -> int:
+	var n := 0
+	for rows_buy in [[Shop.buy_rows(Game.state, shop_panel.shop_id), true], [Shop.sell_rows(Game.state, shop_panel.shop_id), false]]:
+		for r in rows_buy[0]:
+			if r.enabled:
+				shop_panel._trade(str(r.item), rows_buy[1])
+				n += 1
+				break
+	return n
 
 
 func _smoke_hotspot() -> Dictionary:

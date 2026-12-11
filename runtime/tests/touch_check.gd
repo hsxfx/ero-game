@@ -85,6 +85,12 @@ func _check_size(sz: Vector2i) -> void:
 		main.save_panel.visible = false
 
 	var game := _game()
+	if not game.pack.shops.is_empty():
+		main.shop_panel.open(game.state, str(game.pack.shops.keys()[0]))
+		await _frames(3)
+		_check_screen(tag + " shop", main.shop_panel, sz)
+		main.shop_panel.visible = false
+
 	var enc_ids: Array = game.pack.encounters.keys()
 	if not enc_ids.is_empty():
 		game.runner.node = {"encounter": enc_ids[0]}

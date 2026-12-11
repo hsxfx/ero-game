@@ -167,8 +167,9 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			return "金币 %s%s" % [Srd.fmt_mod(int(g.total)), g.note]
 		"xp":
 			var x := reward_total(state, int(e.get("amount", 0)), "xp", e.get("bonuses", []))
-			state.gain_xp(int(x.total))
-			return "经验值 %s%s" % [Srd.fmt_mod(int(x.total)), x.note]
+			return "；".join(["经验值 %s%s" % [Srd.fmt_mod(int(x.total)), x.note]] + grant_xp(state, int(x.total)))
+		"reward":
+			return reward(state, e)
 		"recruit":
 			state.recruit(str(e.companion))
 			return "%s 加入了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
@@ -255,6 +256,52 @@ static func reward_total(state: GameState, base: int, kind: String, bonuses: Arr
 					total += d2
 					parts.append("%s %s" % [m.label, Srd.fmt_mod(d2)])
 	return {"total": maxi(total, 0), "note": ("（%s）" % "，".join(parts)) if not parts.is_empty() else ""}
+
+
+## Gives party XP and returns one line per member who levelled up.
+static func grant_xp(state: GameState, amount: int) -> Array:
+	var before := {}
+	for c in state.party():
+		before[c.id] = [c.level, c.max_hp, c.learned_skills.duplicate()]
+	state.gain_xp(amount)
+	var out: Array = []
+	for c in state.party():
+		var b: Array = before.get(c.id, [c.level, c.max_hp, c.learned_skills])
+		if c.level > int(b[0]):
+			out.append("%s 升到 %d 级！（生命上限 %d → %d）" % [c.name, c.level, b[1], c.max_hp])
+		for sid in c.learned_skills:
+			if not b[2].has(sid):
+				out.append("%s 习得「%s」" % [c.name, str(state.pack.class_skill(sid).get("name", sid))])
+	return out
+
+
+## Reward bundle {gold, xp, items: {id: count}, tier: normal|major, label}: one log line;
+## major rewards are headlined 【重赏】 so the payout of a hard beat stands out.
+static func reward(state: GameState, e: Dictionary) -> String:
+	var parts: Array = []
+	var gt := reward_total(state, maxi(int(e.get("gold", 0)), 0), "gold", [])
+	if int(gt.total) > 0:
+		state.gold += int(gt.total)
+		parts.append("金币 +%d%s" % [int(gt.total), gt.note])
+	var items: Dictionary = e.get("items", {})
+	for iid in items:
+		var n := maxi(int(items[iid]), 0)
+		if n > 0:
+			state.inventory[iid] = int(state.inventory.get(iid, 0)) + n
+			parts.append("获得 %s ×%d" % [state.pack.item(iid).get("name", iid), n])
+	var xt := reward_total(state, maxi(int(e.get("xp", 0)), 0), "xp", [])
+	var ups: Array = []
+	if int(xt.total) > 0:
+		parts.append("经验值 +%d%s" % [int(xt.total), xt.note])
+		ups = grant_xp(state, int(xt.total))
+	if parts.is_empty():
+		return ""
+	var major := str(e.get("tier", "normal")) == "major"
+	var head := "【重赏】" if major else "【奖励】"
+	var label := str(e.get("label", ""))
+	if major:
+		state.flags["_major_rewards"] = flag_number(state, "_major_rewards") + 1
+	return head + (label + "：" if label != "" else "") + "，".join(parts) + ("；" + "；".join(ups) if not ups.is_empty() else "")
 
 
 ## Flags double as counters: unset / false read as 0, true as 1.

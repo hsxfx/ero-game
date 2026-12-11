@@ -558,13 +558,19 @@
       "flag": "hexer_done"
      },
      {
-      "kind": "gold",
-      "delta": 15
-     },
-     {
       "kind": "reputation",
       "faction": "wardens",
       "delta": 5
+     },
+     {
+      "kind": "reward",
+      "tier": "major",
+      "label": "荆棘咒术师的悬赏",
+      "gold": 120,
+      "xp": 300,
+      "items": {
+       "hexer_charm": 1
+      }
      }
     ]
    },
@@ -1699,6 +1705,14 @@
      "text": "结束本章"
     }
    ]
+  },
+  {
+   "id": "faelwen_shop",
+   "type": "shop",
+   "shop": "faelwen_counter",
+   "speaker": "faelwen",
+   "text": "菲尔温把一串钥匙拍在柜台上：“要什么自己挑。熟客有熟客的价，生面孔……按规矩来。”",
+   "next": ""
   }
  ]
 }

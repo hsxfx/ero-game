@@ -372,6 +372,45 @@
             "skill"
           ],
           "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "reward"
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "xp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "tier": {
+              "enum": [
+                "normal",
+                "major"
+              ],
+              "description": "major = payout of a hard, high-stakes beat (quality lock: at least one per chapter)"
+            },
+            "label": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -810,6 +849,10 @@
         },
         "art": {
           "$ref": "#/$defs/artId"
+        },
+        "shop": {
+          "$ref": "#/$defs/id",
+          "description": "shop id from the items file's shops; the runtime offers 交易 plus this node's choices (or 离开 → next)"
         }
       }
     },
@@ -2490,6 +2533,99 @@
                         "duration"
                       ],
                       "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "sellable": {
+                "type": "boolean",
+                "description": "default: value > 0; quest items should set false"
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/condition"
+                },
+                "description": "must pass to buy the item"
+              },
+              "lockedText": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "shops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "stock"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "keeper": {
+                "$ref": "#/$defs/id"
+              },
+              "faction": {
+                "type": "string",
+                "description": "town | underworld | a faction id; its reputation moves prices ±20% at ±60"
+              },
+              "prefers": {
+                "enum": [
+                  "good",
+                  "evil"
+                ]
+              },
+              "markup": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "sellRate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "buys": {
+                "type": "boolean"
+              },
+              "stock": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "item"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "item": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "price": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "requires": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/condition"
+                      }
+                    },
+                    "lockedText": {
+                      "type": "string"
+                    },
+                    "hidden": {
+                      "type": "boolean"
                     }
                   }
                 }

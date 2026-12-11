@@ -177,6 +177,12 @@
    "items": {
     "$ref": "#/$defs/class"
    }
+  },
+  "shops": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/shop"
+   }
   }
  },
  "additionalProperties": false,
@@ -328,7 +334,8 @@
       "exclusive",
       "if",
       "injury",
-      "learn_skill"
+      "learn_skill",
+      "reward"
      ]
     }
    },
@@ -915,6 +922,46 @@
        },
        "target": {
         "type": "string"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "reward"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "gold": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "xp": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "items": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "description": "item id -> count"
+       },
+       "tier": {
+        "enum": [
+         "normal",
+         "major"
+        ],
+        "description": "major = the payout of a hard, high-stakes beat; shown as 【重赏】. Every chapter needs at least one"
+       },
+       "label": {
+        "type": "string",
+        "description": "zh-CN name of the reward, e.g. 荆棘咒术师的悬赏"
        }
       }
      }
@@ -1779,7 +1826,8 @@
       "intimate",
       "rest",
       "end",
-      "switch"
+      "switch",
+      "shop"
      ]
     },
     "speaker": {
@@ -1902,6 +1950,10 @@
     "on_yield": {
      "$ref": "#/$defs/outcome",
      "description": "Combat nodes: used when the party yields (falls back to on_defeat). No injury by default."
+    },
+    "shop": {
+     "type": "string",
+     "description": "shop nodes: id of a pack shop. The node offers 交易 (opens the shop) plus its own choices, or 离开 → next when it has none"
     }
    },
    "allOf": [
@@ -3054,6 +3106,21 @@
        }
       }
      }
+    },
+    "sellable": {
+     "type": "boolean",
+     "description": "default: value > 0. Quest items should set false"
+    },
+    "requires": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "must pass to buy the item in any shop (class gates, reputation...)"
+    },
+    "locked_text": {
+     "type": "string",
+     "description": "zh-CN reason shown while requires fail"
     }
    }
   },
@@ -3381,6 +3448,91 @@
          "wis",
          "cha"
         ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "shop": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "stock"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_\\-#]+$"
+    },
+    "name": {
+     "type": "string"
+    },
+    "keeper": {
+     "type": "string",
+     "description": "character id of the shopkeeper"
+    },
+    "faction": {
+     "type": "string",
+     "description": "faction whose reputation moves prices: ±20% at ±60"
+    },
+    "prefers": {
+     "enum": [
+      "good",
+      "evil"
+     ],
+     "description": "keeper's leaning: same-side PCs (good_evil beyond ±25) get -10%, the other side pays +25%"
+    },
+    "markup": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "default": 1.0,
+     "description": "multiplies buy prices"
+    },
+    "sell_rate": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0.5,
+     "description": "share of item value paid when the player sells"
+    },
+    "buys": {
+     "type": "boolean",
+     "default": true,
+     "description": "false = the shop does not buy from the player"
+    },
+    "stock": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "item"
+      ],
+      "properties": {
+       "item": {
+        "type": "string"
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "omit for unlimited"
+       },
+       "price": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "base price instead of the item's value"
+       },
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "locked_text": {
+        "type": "string"
+       },
+       "hidden_if_locked": {
+        "type": "boolean"
        }
       }
      }

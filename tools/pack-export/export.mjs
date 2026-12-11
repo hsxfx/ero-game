@@ -25,7 +25,8 @@ const monsters = read(F.monsters).monsters;
 const encounters = asList(F.encounters).map(read);
 const scenes = asList(F.scenes).map(read);
 const codex = read(F.codex);
-const items = F.items ? read(F.items).items : [];
+const itemsDoc = F.items ? read(F.items) : { items: [] };
+const items = itemsDoc.items;
 
 const errors = [];
 const warnings = [];
@@ -171,6 +172,11 @@ function mapEffect(e, refs) {
       return [];
     case 'learnSkill':
       return [{ kind: 'learn_skill', skill: e.skill }];
+    case 'reward': {
+      const out = { kind: 'reward' };
+      for (const k of ['tier', 'label', 'gold', 'xp', 'items']) if (e[k] !== undefined) out[k] = e[k];
+      return [out];
+    }
     default:
       errors.push(`unsupported effect op ${e.op}`);
       return [];
@@ -309,6 +315,10 @@ function compileNode(scene, node) {
     last.on_defeat = mapOutcome(scene.id, node.encounter.defeat, refs);
     const enc = encounters.find((e) => e.id === node.encounter.id);
     for (const step of enc?.tutorialSteps ?? []) if (step.codex) refs.add(step.codex);
+  }
+  if (node.shop) {
+    last.type = 'shop';
+    last.shop = node.shop;
   }
   if (node.end) {
     last.type = 'end';
@@ -481,7 +491,38 @@ const itemUse = (i) => ({
 const itemIds = new Set(items.map((i) => i.id));
 const scanEffects = (where, list = []) => {
   for (const e of list) if (e.kind === 'item' && !itemIds.has(e.item)) errors.push(`${where}: item ${e.item} not in items.json`);
+  for (const e of list) for (const id of Object.keys(e.kind === 'reward' ? e.items ?? {} : {})) if (!itemIds.has(id)) errors.push(`${where}: reward item ${id} not in items.json`);
 };
+const SHOP_FACTION = { town: TOWN, underworld: UNDERWORLD };
+const itemsOut = items.map((i) => {
+  const out = { id: i.id, name: i.name, description: i.description, value: i.value ?? 0, ...(i.use ? { use: itemUse(i) } : {}) };
+  if (i.sellable !== undefined) out.sellable = i.sellable;
+  if (i.requires?.length) out.requires = mapConditions(i.requires);
+  if (i.lockedText) out.locked_text = i.lockedText;
+  return out;
+});
+const shopsOut = (itemsDoc.shops ?? []).map((s) => {
+  const out = { id: s.id, name: s.name };
+  if (s.keeper) out.keeper = s.keeper;
+  if (s.faction) out.faction = SHOP_FACTION[s.faction] ?? s.faction;
+  if (s.prefers) out.prefers = s.prefers;
+  if (s.markup !== undefined) out.markup = s.markup;
+  if (s.sellRate !== undefined) out.sell_rate = s.sellRate;
+  if (s.buys !== undefined) out.buys = s.buys;
+  out.stock = s.stock.map((st) => {
+    const e = { item: st.item };
+    if (st.count !== undefined) e.count = st.count;
+    if (st.price !== undefined) e.price = st.price;
+    if (st.requires?.length) e.requires = mapConditions(st.requires);
+    if (st.lockedText) e.locked_text = st.lockedText;
+    if (st.hidden) e.hidden_if_locked = true;
+    if (!itemIds.has(st.item)) errors.push(`shop ${s.id}: stock item ${st.item} not in items.json`);
+    return e;
+  });
+  return out;
+});
+const shopIds = new Set(shopsOut.map((s) => s.id));
+for (const n of nodesOut) if (n.type === 'shop' && !shopIds.has(n.shop)) errors.push(`${n.id}: shop ${n.shop} not in items.json shops`);
 for (const n of nodesOut) {
   visitNext(n.id, n);
   scanEffects(n.id, n.effects);
@@ -500,7 +541,7 @@ for (const e of encountersOut) scanEffects(e.id, e.rewards);
 if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
 
 // Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
-const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label']);
+const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text']);
 const latin = (s) => (s.match(/[A-Za-z0-9]+/g) ?? []).filter((w) => /[A-Za-z]/.test(w) && !/^\d*d\d+$/i.test(w));
 const scanVisible = (where, o) => {
   if (Array.isArray(o)) return o.forEach((v, i) => scanVisible(`${where}[${i}]`, v));
@@ -512,7 +553,7 @@ const scanVisible = (where, o) => {
     } else scanVisible(`${where}.${k}`, v);
   }
 };
-for (const [where, data] of Object.entries({ nodes: nodesOut, characters: [...charsOut, ...monstersOut], encounters: encountersOut, items, rules: rulesOut, chapter, factions: manifest.factions, manifest: { title: manifest.title, description: manifest.description } })) scanVisible(where, data);
+for (const [where, data] of Object.entries({ nodes: nodesOut, characters: [...charsOut, ...monstersOut], encounters: encountersOut, items: itemsOut, shops: shopsOut, rules: rulesOut, chapter, factions: manifest.factions, manifest: { title: manifest.title, description: manifest.description } })) scanVisible(where, data);
 
 if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`);
@@ -525,7 +566,7 @@ const files = {
   'chapters.json': { chapters: [chapter] },
   'nodes.json': { nodes: nodesOut },
   'encounters.json': { encounters: encountersOut },
-  'items.json': { items: items.map((i) => ({ id: i.id, name: i.name, description: i.description, value: i.value ?? 0, ...(i.use ? { use: itemUse(i) } : {}) })) },
+  'items.json': { items: itemsOut, ...(shopsOut.length ? { shops: shopsOut } : {}) },
   'rules.json': { rules_entries: rulesOut },
 };
 let stale = 0;

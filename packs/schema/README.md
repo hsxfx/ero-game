@@ -22,7 +22,7 @@ packs/<pack_id>/
 
 `manifest.build` (optional) records provenance for generated packs: `{tool, tool_version, seed, generators, source_sha256}`.
 
-Collections, merged in order (manifest inline first): `characters`, `chapters`, `nodes`, `encounters`, `items`, `rules_entries`, `factions`, `classes`. A pack can also be a single JSON file or a zip with `manifest.json` at its root.
+Collections, merged in order (manifest inline first): `characters`, `chapters`, `nodes`, `encounters`, `items`, `rules_entries`, `factions`, `classes`, `shops`. A pack can also be a single JSON file or a zip with `manifest.json` at its root.
 
 ## Hard constraints (runtime rejects the pack)
 
@@ -38,7 +38,7 @@ Each intimate beat offers at least an `role: "accept"` choice (the proposal; its
 
 ## Nodes
 
-`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
+`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch` | `shop`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
 Combat nodes take `on_victory`, `on_defeat` (add `injury: false` to skip the default Injured penalty) and optional `on_yield`. Only PC death is game over; see `docs/runtime/rules-house.md`.
 
@@ -54,9 +54,37 @@ Moral die config also takes `alignment_bias: false` (skip alignment/25) and `shi
 Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset/false = 0, true = 1; string flags never match). Effect `{kind: "flag", flag, add: n}` uses the flag as a counter.
 
 
+## Shops and rewards
+
+A `shop` node names a pack shop: `{"type": "shop", "shop": "<shop id>", "speaker", "text", "next"}`. It offers 交易 (opens the shop screen; the runner stays on the node) followed by the node's own `choices`, or 离开 → `next` when it has none.
+
+```json
+"shops": [{
+  "id": "faelwen_counter", "name": "菲尔温的柜台", "keeper": "faelwen",
+  "faction": "lantern_leaf", "prefers": "good", "markup": 1.0, "sell_rate": 0.5, "buys": true,
+  "stock": [
+    {"item": "potion_healing", "count": 4},
+    {"item": "silk_rope"},
+    {"item": "leafweave_cloak", "count": 1, "price": 150,
+     "requires": [{"kind": "reputation", "faction": "lantern_leaf", "value": 20}], "locked_text": "需要常客的信任（声望 ≥ 20）"}
+  ]
+}]
+```
+
+- Buy price = (`price` or the item's `value`) × `markup` × price factor, at least 1. Sell price = `value` × `sell_rate` ÷ price factor, rounded down.
+- Price factor: reputation with `faction` moves it ±20% at ±60. `prefers: good|evil`: a PC on the same side (good_evil ≥ 25 / ≤ −25) gets −10%, the other side pays +25%. Clamped to 0.5–2.0. The shop screen lists every part in zh-CN.
+- Stock `count` omitted = unlimited. Remaining stock is saved with the run (`flags._shop_stock`); items the player sells go on the shelf and can be bought back.
+- Gates: stock entries and items take `requires` (any requirement kind, including class gates) and `locked_text`; locked goods stay listed with the reason unless `hidden_if_locked`. Items with `sellable: false` (or value 0) are never offered for sale.
+
+Big payouts use the `reward` effect (anywhere effects go: node `effects`, choice outcomes, `on_victory`, encounter `rewards`): `{"kind": "reward", "tier": "major", "label": "荆棘咒术师的悬赏", "gold": 120, "xp": 300, "items": {"hexer_charm": 1}}`. It logs one line headed 【重赏】 (`tier: major`) or 【奖励】, plus a line per party member who levels up. **Every chapter needs at least one `tier: major` reward behind a hard check or fight**; the runtime validator warns when a pack has none.
+
+XP from `xp` effects, rewards and encounter `xp` levels the party on SRD thresholds; level-ups are announced in the log and the top bar shows level and progress.
+
+Studio packs (`packs/<id>/studio`) author the same things in camelCase and the exporter converts them: `shops` sits next to `items` in the Studio `items.json` (`sellRate`, stock `lockedText`, stock `hidden` → `hidden_if_locked`; `faction: "town" | "underworld"` maps to the chapter's faction ids); items take `sellable`, `requires` (Studio conditions) and `lockedText`; a node gets `"shop": "<shop id>"`; rewards are `{"op": "reward", "tier": "major", "label", "gold", "xp", "items"}`. `pack-lint` warns when a chapter has no major reward.
+
 ## Effects
 
-`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp` (both take optional `bonuses`, see Rewards), `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `learn_skill` (`{skill, target}`: learn a class skill permanently, ignoring class and tendency), `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
+`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `reward` (see above), `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp` (both take optional `bonuses`, see Rewards), `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `learn_skill` (`{skill, target}`: learn a class skill permanently, ignoring class and tendency), `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
 
 Targets: `pc` (default), `party`, `companions`, or a character id.
 

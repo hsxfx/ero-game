@@ -24,6 +24,7 @@ var classes := {}
 var class_skills := {}
 ## The current run's character-creation result, merged over the pack PC (GameState owns it).
 var _overridden := {}
+var shops := {}
 
 
 func character(cid: String) -> Dictionary:
@@ -75,6 +76,10 @@ func class_skill(sid: String) -> Dictionary:
 func set_classes(pack_classes: Array) -> void:
 	classes = ClassSystem.merge_catalog(pack_classes)
 	class_skills = ClassSystem.skill_index(classes)
+
+
+func shop(sid: String) -> Dictionary:
+	return shops.get(sid, {})
 
 
 ## Resolves an art slot id (see ArtResolver); always returns a dict, placeholder when missing.

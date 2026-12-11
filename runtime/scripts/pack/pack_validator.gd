@@ -9,12 +9,12 @@ extends RefCounted
 const SUPPORTED_SCHEMA_MAJOR_MINOR := "0.1"
 const KINDS := ["pc", "companion", "npc", "monster"]
 const PC_ANCESTRIES := ["human", "tiefling_bloodline"]
-const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest", "end", "switch"]
+const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest", "end", "switch", "shop"]
 const CMP_OPS := [">=", ">", "<=", "<", "==", "!="]
 const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condition", "heal", "damage",
 	"flag", "relationship", "item", "gold", "xp", "recruit", "dismiss", "rest", "journal",
-	"alignment", "reputation", "exclusive", "if", "injury", "learn_skill"]
-const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation"]
+	"alignment", "reputation", "exclusive", "if", "injury", "learn_skill", "reward"]
+const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation", "reward"]
 const REQ_KINDS := ["flag", "not_flag", "stat", "relationship", "item", "gold", "in_party", "not_in_party", "seen", "any", "not",
 	"alignment", "reputation", "exclusive_open", "exclusive_is", "class", "track", "learned_skill"]
 const DURATIONS := ["permanent", "long_rest", "short_rest", "encounter", "scene"]
@@ -203,6 +203,9 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			"rest":
 				if not str(n.get("rest", "long")) in ["short", "long"]:
 					errors.append("%s: rest must be short or long" % where)
+			"shop":
+				if not ids.shops.has(n.get("shop", "")):
+					errors.append("%s: shop %s missing" % [where, n.get("shop", "")])
 		if not t in ["end", "combat", "check", "moral", "switch"] and not n.has("next") and n.get("choices", []).is_empty():
 			warnings.append("%s: dead end (no next/choices) — returns to map" % where)
 
@@ -223,7 +226,44 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				_reqs(v.get("requires", []), vw + ".requires", ids, errors)
 				_roster(v.get("monsters", st.get("monsters", [])), v.get("surrender", st.get("surrender", {})), vw, chars, nodes, errors)
 
+	_shops(ids, errors)
+	if not ids.nodes.is_empty() and not _has_major_reward(m):
+		warnings.append("pack: no major reward (effect kind reward, tier major); each chapter needs at least one hard, high-payout node")
 	return {"errors": errors, "warnings": warnings}
+
+
+static func _shops(ids: Dictionary, errors: Array[String]) -> void:
+	for sid in ids.shops:
+		var s: Dictionary = ids.shops[sid]
+		var where := "shops.%s" % sid
+		if str(s.get("name", "")) == "":
+			errors.append("%s: needs a name" % where)
+		if s.has("keeper") and not ids.characters.has(s.keeper):
+			errors.append("%s: keeper %s is not a pack character" % [where, s.keeper])
+		if s.has("faction") and not ids.factions.has(s.faction):
+			errors.append("%s: unknown faction %s" % [where, s.faction])
+		if not str(s.get("prefers", "")) in ["", "good", "evil"]:
+			errors.append("%s: prefers must be good or evil" % where)
+		if float(s.get("markup", 1.0)) <= 0 or float(s.get("sell_rate", Shop.DEFAULT_SELL_RATE)) < 0:
+			errors.append("%s: markup must be > 0 and sell_rate >= 0" % where)
+		var seen := {}
+		for e in s.get("stock", []):
+			var iid := str(e.get("item", ""))
+			if not ids.items.has(iid):
+				errors.append("%s: stock item %s missing" % [where, iid])
+			if seen.has(iid):
+				errors.append("%s: stock lists %s twice" % [where, iid])
+			seen[iid] = true
+			if int(e.get("count", -1)) < -1 or int(e.get("count", -1)) == 0:
+				errors.append("%s: stock %s count must be >= 1 (omit for unlimited)" % [where, iid])
+			_reqs(e.get("requires", []), "%s.stock.%s" % [where, iid], ids, errors)
+	for iid in ids.items:
+		_reqs(ids.items[iid].get("requires", []), "items.%s" % iid, ids, errors)
+
+
+## True when any effect anywhere in the pack is a reward with tier "major".
+static func _has_major_reward(m: Dictionary) -> bool:
+	return JSON.stringify(m.get("nodes", [])).contains("\"tier\":\"major\"") or JSON.stringify(m.get("encounters", [])).contains("\"tier\":\"major\"")
 
 
 ## Art references that no declared slot (or subject/type default) can satisfy. Warnings only:
@@ -459,6 +499,14 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 			"item":
 				if not ids.items.has(e.get("item", "")):
 					errors.append("%s: unknown item %s" % [where, e.get("item", "")])
+			"reward":
+				for iid in e.get("items", {}):
+					if not ids.items.has(iid):
+						errors.append("%s: reward item %s unknown" % [where, iid])
+				if int(e.get("gold", 0)) < 0 or int(e.get("xp", 0)) < 0:
+					errors.append("%s: reward gold and xp must be >= 0" % where)
+				if not str(e.get("tier", "normal")) in ["normal", "major"]:
+					errors.append("%s: reward tier must be normal or major" % where)
 			"recruit", "dismiss":
 				var cc: Dictionary = ids.characters.get(e.get("companion", ""), {})
 				if cc.get("kind", "") != "companion":

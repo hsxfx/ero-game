@@ -105,6 +105,8 @@ func _fmt_line(l: String) -> String:
 		elif l.ends_with("→ " + Zh.branch("evil")):
 			col = UiKit.EVIL
 		return "[color=#%s]%s[/color]" % [col.to_html(false), l]
+	if l.begins_with("【重赏】") or l.begins_with("【奖励】") or l.contains(" 级！"):
+		return "[color=#%s]%s[/color]" % [UiKit.HEROIC.to_html(false), l]
 	if l.ends_with("→ 成功") or l.begins_with("大成功"):
 		return "[color=#9be39b]%s[/color]" % l
 	if l.ends_with("→ 失败") or l.begins_with("大失败"):
