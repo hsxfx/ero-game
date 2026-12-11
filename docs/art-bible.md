@@ -1,12 +1,12 @@
 # Art Bible
 
-Style authority for every character and scene asset in ero-game content packs.
+Style authority for every character and scene asset in the content packs.
 Slot sizes, file naming and prompt templates live in [`art-slots.md`](art-slots.md).
 Candidate history and selection notes live in [`art-candidates.md`](art-candidates.md).
 
 ## 中文摘要
 
-本文是 ero-game 所有角色与场景美术的风格依据。下面的英文正文为准，本节只做摘要。出图提示词保持英文（生成器对英文最稳定）；玩家看得到的名字一律用中文别名（见 [`art-slots.md`](art-slots.md) 的 `label` 字段）。
+本文是内容包所有角色与场景美术的风格依据。下面的英文正文为准，本节只做摘要。出图提示词保持英文（生成器对英文最稳定）；玩家看得到的名字一律用中文别名（见 [`art-slots.md`](art-slots.md) 的 `label` 字段）。
 
 **硬性规则（违反即淘汰）**
 
@@ -34,7 +34,7 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
 
 **审核清单（每张候选图都要过）**：成年观感、风格、比例、解剖（手、握持、眼睛）、槽位规格、设定（主角是人类外观，精灵有尖耳）、无文字无水印。
 
-**NSFW 与事件 CG**
+**事件 CG 分级**
 
 - 所有在画面中的角色都是成年人，任何分级都一样。
 - **只画双方自愿的内容。** 黑暗、操控、诱惑、权力游戏等主题可以有，但不画非自愿的性内容，也不暗示。
