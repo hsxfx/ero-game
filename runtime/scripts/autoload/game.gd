@@ -56,11 +56,11 @@ func new_game(seed_value: int = -1) -> void:
 
 func save_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 	if state == null:
-		return {"ok": false, "error": "no game"}
+		return {"ok": false, "error": "尚未开始游戏"}
 	if state.flags.get("_game_over", false):
-		return {"ok": false, "error": "game over"}
+		return {"ok": false, "error": "游戏已结束，无法存档"}
 	var r := SaveManager.save(state, slot)
-	toast.emit("Saved to %s" % slot if r.ok else "Save failed: %s" % r.error)
+	toast.emit("已保存到%s" % Zh.slot(slot) if r.ok else "保存失败：%s" % r.error)
 	return r
 
 
@@ -68,20 +68,20 @@ func load_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 	var s := GameState.new(pack)
 	var r := SaveManager.load_into(s, slot)
 	if not r.ok:
-		toast.emit("Load failed: %s" % r.error)
+		toast.emit("读取失败：%s" % r.error)
 		return r
 	state = s
 	dice = Dice.new(-1)
 	runner = SceneRunner.new(state, dice)
 	game_started.emit()
-	toast.emit("Loaded %s%s" % [slot, (" (%s)" % r.warning) if r.has("warning") else ""])
+	toast.emit("已读取%s%s" % [Zh.slot(slot), ("（%s）" % r.warning) if r.has("warning") else ""])
 	return r
 
 
 func push_save(slot: String = AUTOSAVE_SLOT) -> void:
 	var env := SaveManager.read_envelope(slot)
 	if not env.ok:
-		toast.emit("Nothing to sync in %s" % slot)
+		toast.emit("%s中没有可同步的存档" % Zh.slot(slot))
 		return
 	if sync.push(slot, env) == ERR_UNCONFIGURED:
-		toast.emit("Sync server not configured (see docs/runtime/save-sync-api.md)")
+		toast.emit("尚未配置同步服务器")

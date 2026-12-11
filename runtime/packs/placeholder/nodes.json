@@ -3,13 +3,13 @@
   {
    "id": "intro",
    "type": "dialogue",
-   "text": "Rain drums on the leaf-shingled roof of the Lantern-Leaf, last tavern before the elven border. You shake water from your cloak; heads turn - a human this far out is news. (Placeholder chapter: walk with WASD/arrows or tap, press E/Space near a glowing spot.)",
+   "text": "雨点敲打着灯叶酒馆的叶瓦屋顶，这是精灵边境前的最后一家酒馆。你抖落斗篷上的雨水；众人纷纷侧目——在这么远的地方见到人类可是新鲜事。（占位章节：用方向键或点击移动，靠近发光处按互动键或空格。）",
    "rules_refs": [
     "ability_checks"
    ],
    "choices": [
     {
-     "text": "Find a seat and look around."
+     "text": "找个座位，四下看看。"
     }
    ]
   },
@@ -17,7 +17,7 @@
    "id": "faelwen_hello",
    "type": "dialogue",
    "speaker": "faelwen",
-   "text": "\"A human with a sword and a pretty face. Either you're lost or you're trouble, {pc}.\" Faelwen slides a cup across the bar.",
+   "text": "“带着剑、长着张俊脸的人类。{pc}，你要么是迷了路，要么就是来惹麻烦的。”菲尔温把一杯酒推过吧台。",
    "effects": [
     {
      "kind": "flag",
@@ -27,13 +27,13 @@
    "choices": [
     {
      "id": "charm",
-     "text": "\"Maybe a little of both.\" (smile)",
+     "text": "“也许两样都有一点。”（微笑）",
      "check": {
       "skill": "persuasion",
       "dc": 12
      },
      "on_success": {
-      "text": "She laughs and leans in. \"Bandits have been sniffing at my back door. Deal with them and drinks are on me.\"",
+      "text": "她笑着凑近：“强盗一直在我后门转悠。替我收拾了他们，酒水我请。”",
       "effects": [
        {
         "kind": "flag",
@@ -52,7 +52,7 @@
       ]
      },
      "on_failure": {
-      "text": "\"Mm. Trouble, then.\" She still mentions the bandits out back - for a price.",
+      "text": "“嗯，那就是来惹麻烦的。”她还是提起了后门的强盗——不过得付钱。",
       "effects": [
        {
         "kind": "flag",
@@ -67,13 +67,13 @@
     },
     {
      "id": "read",
-     "text": "Study her face - what is she worried about?",
+     "text": "观察她的神情——她在担心什么？",
      "check": {
       "skill": "insight",
       "dc": 10
      },
      "on_success": {
-      "text": "Her eyes keep flicking to the back alley door. Bandits. She nods when you name it.",
+      "text": "她的目光总往后巷的门瞟。是强盗。你一说破，她便点了点头。",
       "effects": [
        {
         "kind": "flag",
@@ -86,12 +86,12 @@
         "key": "skill.insight",
         "value": 1,
         "duration": "long_rest",
-        "label": "Read the room"
+        "label": "察言观色"
        }
       ]
      },
      "on_failure": {
-      "text": "She smiles like a closed door, then mentions bandits anyway.",
+      "text": "她的笑容像一扇关紧的门，但还是提起了强盗的事。",
       "effects": [
        {
         "kind": "flag",
@@ -101,7 +101,7 @@
      }
     },
     {
-     "text": "Just the drink, thanks.",
+     "text": "“只要一杯酒，谢谢。”",
      "effects": [
       {
        "kind": "gold",
@@ -120,10 +120,10 @@
    "id": "lyra_intro",
    "type": "dialogue",
    "speaker": "lyra",
-   "text": "A healer in road-dusty vestments raises her cup. \"You've got the look of someone about to bleed. Want company for it?\"",
+   "text": "一位穿着满是路尘法衣的医者举起酒杯：“你一脸要见血的样子。要不要人陪？”",
    "choices": [
     {
-     "text": "\"I'd like that. Join me.\"",
+     "text": "“好啊，跟我一起吧。”",
      "effects": [
       {
        "kind": "recruit",
@@ -138,13 +138,13 @@
      "next": "lyra_joined"
     },
     {
-     "text": "(Flirt) \"Only if you patch me up personally.\"",
+     "text": "（调情）“除非你亲自给我包扎。”",
      "check": {
       "skill": "persuasion",
       "dc": 13
      },
      "on_success": {
-      "text": "\"Personally. Thoroughly.\" She grins and stands.",
+      "text": "“亲自，而且仔仔细细。”她咧嘴一笑，站了起来。",
       "effects": [
        {
         "kind": "recruit",
@@ -164,7 +164,7 @@
       "next": "lyra_joined"
      },
      "on_failure": {
-      "text": "\"Smooth. Not that smooth.\" She joins anyway, smirking.",
+      "text": "“挺会说。可还不够会说。”她嘴角一撇，还是跟了上来。",
       "effects": [
        {
         "kind": "recruit",
@@ -180,7 +180,7 @@
      }
     },
     {
-     "text": "\"Not now.\""
+     "text": "“现在不行。”"
     }
    ]
   },
@@ -191,10 +191,10 @@
    "rules_refs": [
     "house_companion_modes"
    ],
-   "text": "Lyra joins the party. Set her mode in the party bar: Follow, Attack or Defend. You only ever control {pc}.",
+   "text": "莱拉加入了队伍。在队伍栏设置她的模式：跟随、进攻或守护。你始终只操控 {pc}。",
    "choices": [
     {
-     "text": "Continue"
+     "text": "继续"
     }
    ]
   },
@@ -202,16 +202,16 @@
    "id": "mirelle_intro",
    "type": "dialogue",
    "speaker": "mirelle",
-   "text": "A broad-shouldered warden sizes you up over the hearth. \"Humans break easy. Prove you won't.\"",
+   "text": "一位肩膀宽阔的守卫隔着壁炉打量你：“人类不经打。证明你不是。”",
    "choices": [
     {
-     "text": "Arm-wrestle her.",
+     "text": "跟她掰手腕。",
      "check": {
       "skill": "athletics",
       "dc": 14
      },
      "on_success": {
-      "text": "Her knuckles hit the table. She barks a laugh. \"Fine. I'll keep you alive.\"",
+      "text": "她的指节砸在桌上。她爽朗大笑：“行。我会保你活着。”",
       "effects": [
        {
         "kind": "recruit",
@@ -225,7 +225,7 @@
       ]
      },
      "on_failure": {
-      "text": "Your knuckles hit the table. \"Hm. You need me more than I thought.\" She joins, insufferably smug.",
+      "text": "你的指节砸在桌上。“哼，看来你比我想的更需要我。”她加入了，得意得叫人受不了。",
       "effects": [
        {
         "kind": "recruit",
@@ -240,7 +240,7 @@
      }
     },
     {
-     "text": "\"I've got a healer. Pass.\"",
+     "text": "“我已经有医者了。算了。”",
      "requires": [
       {
        "kind": "in_party",
@@ -250,14 +250,14 @@
      "hidden_if_locked": true
     },
     {
-     "text": "Leave her be."
+     "text": "不去打扰她。"
     }
    ]
   },
   {
    "id": "board",
    "type": "check",
-   "text": "Notices flap on the board: bounties, a lost goat, a crude map of the border road.",
+   "text": "告示板上的纸张哗哗作响：悬赏、走失的山羊、一张潦草的边境大路地图。",
    "rules_refs": [
     "group_checks"
    ],
@@ -267,7 +267,7 @@
     "actor": "party_best"
    },
    "on_success": {
-    "text": "Tucked behind the goat notice: a bandit tally of the tavern's deliveries. They'll hit tonight.",
+    "text": "在寻羊启事后面藏着一张强盗记下的酒馆进货清单。他们今晚就要动手。",
     "effects": [
      {
       "kind": "flag",
@@ -280,12 +280,12 @@
       "key": "initiative",
       "value": 2,
       "duration": "encounter",
-      "label": "Forewarned"
+      "label": "有备而来"
      }
     ]
    },
    "on_failure": {
-    "text": "Mostly goat."
+    "text": "大多是寻羊启事。"
    }
   },
   {
@@ -296,12 +296,12 @@
     "house_morality",
     "alignment"
    ],
-   "text": "Two bandits pry at Faelwen's storeroom lock while a third - a lean woman with a thorn tattoo - keeps watch. \"Walk away, pretty. Or walk in with us and take a cut.\"",
+   "text": "两个强盗正在撬菲尔温储藏室的锁，第三个——一个纹着荆棘的精瘦女人——在望风。“走开，美人儿。要不就跟我们进去，分你一份。”",
    "choices": [
     {
      "id": "defend",
      "exclusive": "storeroom",
-     "text": "(Heroic) Draw steel for the tavern.",
+     "text": "（英雄）为酒馆拔剑。",
      "effects": [
       {
        "kind": "alignment",
@@ -319,7 +319,7 @@
     {
      "id": "join",
      "exclusive": "storeroom",
-     "text": "(Villainous) \"A cut, you said?\" Help them crack the lock.",
+     "text": "（恶徒）“你说分一份？”帮他们撬开锁。",
      "effects": [
       {
        "kind": "alignment",
@@ -337,7 +337,7 @@
     {
      "id": "scare",
      "exclusive": "storeroom",
-     "text": "\"Walk away and nobody bleeds.\"",
+     "text": "“走开，谁都不用流血。”",
      "effects": [
       {
        "kind": "alignment",
@@ -353,7 +353,7 @@
       }
      },
      "on_success": {
-      "text": "They hesitate, rattled.",
+      "text": "他们迟疑了，心里发慌。",
       "effects": [
        {
         "kind": "modifier",
@@ -362,13 +362,13 @@
         "key": "attack",
         "value": 1,
         "duration": "encounter",
-        "label": "Enemy is cowed"
+        "label": "敌人胆怯"
        }
       ],
       "next": "brawl",
       "moral_branches": {
        "heroic": {
-        "text": "You lower your blade and give them the door. They run. No blood spilled.",
+        "text": "你放下剑，给他们让出门路。他们跑了，没有流一滴血。",
         "effects": [
          {
           "kind": "remove_modifier",
@@ -401,10 +401,10 @@
         "next": "after_brawl"
        },
        "grey": {
-        "text": "Vessa slips away into the rain; the other two are too proud to run. You strike first."
+        "text": "薇莎溜进雨幕；另外两个太要面子，不肯逃。你先出手。"
        },
        "evil": {
-        "text": "You let them turn to run - then go for their backs.",
+        "text": "你让他们转身逃跑——然后朝他们背后下手。",
         "effects": [
          {
           "kind": "alignment",
@@ -419,14 +419,14 @@
           "mode": "adv",
           "uses": 1,
           "duration": "encounter",
-          "label": "Fleeing foes"
+          "label": "逃窜的敌人"
          }
         ]
        }
       }
      },
      "on_failure": {
-      "text": "They laugh. Steel comes out.",
+      "text": "他们大笑起来。刀子亮了出来。",
       "next": "brawl"
      }
     }
@@ -436,13 +436,13 @@
    "id": "brawl",
    "type": "combat",
    "encounter": "tavern_brawl",
-   "text": "Combat!",
+   "text": "战斗！",
    "rules_refs": [
     "initiative",
     "attack_rolls"
    ],
    "on_victory": {
-    "text": "The bandits are down. Faelwen pours the good stuff.",
+    "text": "强盗都倒下了。菲尔温倒上了好酒。",
     "effects": [
      {
       "kind": "flag",
@@ -461,7 +461,7 @@
     "next": "survivor_fate"
    },
    "on_defeat": {
-    "text": "You wake in the alley, purse lighter. The bandits are gone - and so is their loot.",
+    "text": "你在巷子里醒来，钱袋轻了。强盗不见了——赃物也不见了。",
     "effects": [
      {
       "kind": "flag",
@@ -482,22 +482,22 @@
     "concentration",
     "opportunity_attacks"
    ],
-   "text": "A woman in a thorn-stitched cloak waits where the bandits fell, a wolf at her heel. \"You cost me two blades. I'll take it out of your hide - or your purse.\"",
+   "text": "一个披着荆棘绣纹斗篷的女人等在强盗倒下的地方，脚边跟着一头狼。“你害我折了两把刀。我要从你的皮上讨回来——或者从你的钱袋。”",
    "choices": [
     {
-     "text": "Draw steel.",
+     "text": "拔剑。",
      "next": "hexer_fight"
     },
     {
      "id": "hexer_pay",
-     "text": "Pay 10 gold to settle it.",
+     "text": "付 10 金币了事。",
      "requires": [
       {
        "kind": "gold",
        "value": 10
       }
      ],
-     "locked_text": "Needs 10 gold",
+     "locked_text": "需要 10 金币",
      "effects": [
       {
        "kind": "gold",
@@ -516,13 +516,13 @@
     },
     {
      "id": "hexer_bluff",
-     "text": "\"The Wardens are a shout away.\" (Intimidation)",
+     "text": "“守卫队就在一嗓子远的地方。”（威吓）",
      "check": {
       "skill": "intimidation",
       "dc": 14
      },
      "on_success": {
-      "text": "She weighs it, spits, and melts into the rain.",
+      "text": "她掂量了一下，啐了一口，消失在雨中。",
       "effects": [
        {
         "kind": "flag",
@@ -535,7 +535,7 @@
       ]
      },
      "on_failure": {
-      "text": "\"Liar.\" Her fingers curl around a hex.",
+      "text": "“骗子。”她的手指勾起了一道咒印。",
       "next": "hexer_fight"
      }
     }
@@ -545,13 +545,13 @@
    "id": "hexer_fight",
    "type": "combat",
    "encounter": "alley_hexer",
-   "text": "Combat!",
+   "text": "战斗！",
    "rules_refs": [
     "spellcasting",
     "conditions"
    ],
    "on_victory": {
-    "text": "The hexer's charms go dark. Her purse is heavy.",
+    "text": "咒术师的护符黯淡下来。她的钱袋沉甸甸的。",
     "effects": [
      {
       "kind": "flag",
@@ -569,7 +569,7 @@
     ]
    },
    "on_defeat": {
-    "text": "You come to with a hex-ache and an empty purse.",
+    "text": "你醒过来，头被咒得发疼，钱袋也空了。",
     "effects": [
      {
       "kind": "flag",
@@ -589,12 +589,12 @@
    "rules_refs": [
     "house_reputation"
    ],
-   "text": "The lock gives. Vessa counts silver into two piles and eyes you over them. \"Partners, then. How do you want to seal it?\"",
+   "text": "锁开了。薇莎把银币数成两堆，隔着银币打量你：“那就是搭档了。你想怎么把这事定下来？”",
    "choices": [
     {
      "id": "split",
      "exclusive": "vessa",
-     "text": "Take your cut and walk.",
+     "text": "拿上你那份走人。",
      "effects": [
       {
        "kind": "gold",
@@ -639,7 +639,7 @@
         },
         {
          "kind": "journal",
-         "text": "Lyra watched you rob the tavern."
+         "text": "莱拉看见你抢劫了酒馆。"
         }
        ]
       },
@@ -668,7 +668,7 @@
     {
      "id": "tryst",
      "exclusive": "vessa",
-     "text": "\"Somewhere private. Seal it properly.\"",
+     "text": "“找个没人的地方。好好定下来。”",
      "next": "vessa_tryst",
      "effects": [
       {
@@ -713,7 +713,7 @@
     {
      "id": "betray",
      "exclusive": "vessa",
-     "text": "(Redemption) Whistle for Faelwen - then turn on them.",
+     "text": "（回头）吹哨叫菲尔温——然后反咬他们一口。",
      "effects": [
       {
        "kind": "alignment",
@@ -738,7 +738,7 @@
        "mode": "adv",
        "uses": 1,
        "duration": "encounter",
-       "label": "Ambush"
+       "label": "伏击"
       }
      ],
      "next": "brawl"
@@ -766,12 +766,12 @@
     "house_morality",
     "house_reputation"
    ],
-   "text": "Vessa drags you into the hayloft above the stables, all teeth and stolen silver. \"Show me you're worth a full share.\" She asks; you answer.",
+   "text": "薇莎把你拖上马厩上方的草料棚，满口獠牙，满手赃银。“让我看看你值不值一整份。”她开口相邀，你给出回应。",
    "choices": [
     {
      "id": "dominate",
      "role": "accept",
-     "text": "Match her - take control.",
+     "text": "针锋相对——夺过主导。",
      "stamina_cost": 3,
      "check": {
       "skill": "intimidation",
@@ -779,7 +779,7 @@
       "target": "vessa"
      },
      "on_success": {
-      "text": "She yields with a wolfish grin. The crew will hear of this - approvingly.",
+      "text": "她带着狼一般的笑容认输。帮里的人会听说这件事——而且会叫好。",
       "effects": [
        {
         "kind": "stat",
@@ -798,7 +798,7 @@
         "key": "skill.intimidation",
         "value": 2,
         "duration": "long_rest",
-        "label": "Accomplice's Swagger"
+        "label": "同谋的派头"
        },
        {
         "kind": "alignment",
@@ -808,7 +808,7 @@
       ]
      },
      "on_failure": {
-      "text": "She flips you, laughing, and keeps the upper hand all night.",
+      "text": "她一个翻身把你压住，笑着整夜占了上风。",
       "effects": [
        {
         "kind": "stat",
@@ -828,7 +828,7 @@
         "mode": "dis",
         "uses": 1,
         "duration": "long_rest",
-        "label": "Out-played"
+        "label": "棋差一着"
        }
       ]
      }
@@ -836,7 +836,7 @@
     {
      "id": "pillow",
      "role": "accept",
-     "text": "Pillow talk - pry loose where their hideout is.",
+     "text": "枕边细语——套出他们的藏身处。",
      "stamina_cost": 2,
      "check": {
       "skill": "insight",
@@ -847,7 +847,7 @@
       }
      },
      "on_success": {
-      "text": "Drowsy and pleased, she lets slip the Thornback camp.",
+      "text": "她慵懒又满足，说漏了棘背帮的营地。",
       "effects": [
        {
         "kind": "flag",
@@ -860,7 +860,7 @@
       ],
       "moral_branches": {
        "heroic": {
-        "text": "Before dawn you leave a note for the Wardens. Some lines you won't cross.",
+        "text": "天亮前，你给守卫队留了张字条。有些线你不会越过。",
         "effects": [
          {
           "kind": "reputation",
@@ -880,7 +880,7 @@
         ]
        },
        "grey": {
-        "text": "You keep it to yourself. Leverage, for later.",
+        "text": "你把这事藏在心里。留作日后的筹码。",
         "effects": [
          {
           "kind": "alignment",
@@ -890,7 +890,7 @@
         ]
        },
        "evil": {
-        "text": "You whisper what she told you back to her - and name your price for silence.",
+        "text": "你把她说的话低声复述给她——再开出封口的价钱。",
         "effects": [
          {
           "kind": "gold",
@@ -903,7 +903,7 @@
           "key": "skill.intimidation",
           "value": 1,
           "duration": "permanent",
-          "label": "Holds Vessa's secret"
+          "label": "握有薇莎的秘密"
          },
          {
           "kind": "alignment",
@@ -915,7 +915,7 @@
       }
      },
      "on_failure": {
-      "text": "Her eyes snap open. \"Fishing?\" The warmth goes out of the room.",
+      "text": "她猛地睁开眼：“套话？”屋里的暖意一下子散了。",
       "effects": [
        {
         "kind": "reputation",
@@ -933,7 +933,7 @@
     {
      "id": "business",
      "role": "alternate",
-     "text": "Keep it business - split a bottle and plan the next job.",
+     "text": "只谈生意——分一瓶酒，计划下一票。",
      "effects": [
       {
        "kind": "reputation",
@@ -949,11 +949,11 @@
     {
      "id": "decline",
      "role": "refuse",
-     "text": "\"Not tonight.\" Climb back down.",
+     "text": "“今晚不了。”爬回下面去。",
      "effects": [
       {
        "kind": "journal",
-       "text": "You turned Vessa down. She shrugged it off."
+       "text": "你拒绝了薇莎。她耸耸肩，不以为意。"
       }
      ]
     }
@@ -971,7 +971,7 @@
     },
     {
      "kind": "journal",
-     "text": "Seen climbing down from the hayloft with a Thornback. Tongues wag."
+     "text": "有人看见你和一个棘背帮的人从草料棚上爬下来。闲话传开了。"
     }
    ]
   },
@@ -982,7 +982,7 @@
    "rules_refs": [
     "house_reputation"
    ],
-   "text": "Faelwen sets your cup down hard. \"My storeroom's empty, {pc}. Funny, that.\"",
+   "text": "菲尔温重重地放下你的杯子：“我的储藏室空了，{pc}。真有意思。”",
    "effects": [
     {
      "kind": "flag",
@@ -991,13 +991,13 @@
    ],
    "choices": [
     {
-     "text": "Lie: \"Bandits. I chased them off.\"",
+     "text": "撒谎：“是强盗干的。我把他们赶跑了。”",
      "check": {
       "skill": "deception",
       "dc": 14
      },
      "on_success": {
-      "text": "She doesn't quite believe you, but she lets it go.",
+      "text": "她不太相信你，但没有追究。",
       "effects": [
        {
         "kind": "reputation",
@@ -1007,7 +1007,7 @@
       ]
      },
      "on_failure": {
-      "text": "\"Get out of my sight.\" The regulars turn their backs.",
+      "text": "“滚出我的视线。”常客们纷纷背过身去。",
       "effects": [
        {
         "kind": "reputation",
@@ -1023,14 +1023,14 @@
      }
     },
     {
-     "text": "Confess and pay back your share (10 gold).",
+     "text": "坦白，并归还你那份（10 金币）。",
      "requires": [
       {
        "kind": "gold",
        "value": 10
       }
      ],
-     "locked_text": "Needs 10 gold",
+     "locked_text": "需要 10 金币",
      "effects": [
       {
        "kind": "gold",
@@ -1049,7 +1049,7 @@
      ]
     },
     {
-     "text": "Smirk and drink.",
+     "text": "冷笑着喝酒。",
      "effects": [
       {
        "kind": "alignment",
@@ -1072,20 +1072,20 @@
     "house_moral_die",
     "alignment"
    ],
-   "text": "One bandit is still breathing, clutching her side. \"Please,\" she manages. Your intent sets the lean; your nature and the moral die decide what you actually do.",
+   "text": "一个强盗还在喘气，捂着腰侧。“求你了。”她挤出一句。你的意图决定倾向；你的本性和道德骰决定你实际会怎么做。",
    "choices": [
     {
      "id": "spare",
-     "text": "Spare her.",
+     "text": "饶了她。",
      "moral": {
       "axis": "good_evil",
       "table": "merciful",
       "lean": 2,
-      "lean_label": "Intent: mercy"
+      "lean_label": "意图：仁慈"
      },
      "moral_branches": {
       "heroic": {
-       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "text": "你包扎了她的伤口，把她送到守卫队的岗哨。今晚她不会害任何人上绞架。",
        "effects": [
         {
          "kind": "reputation",
@@ -1109,7 +1109,7 @@
        ]
       },
       "grey": {
-       "text": "You step aside. She limps into the dark without a word.",
+       "text": "你让到一旁。她一言不发，一瘸一拐地走进黑暗。",
        "effects": [
         {
          "kind": "alignment",
@@ -1124,7 +1124,7 @@
        ]
       },
       "evil": {
-       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "text": "你扒走她的钱袋，一脚把她踹进泥里。给她长个记性。",
        "effects": [
         {
          "kind": "gold",
@@ -1152,16 +1152,16 @@
     },
     {
      "id": "rob",
-     "text": "Take what she has.",
+     "text": "拿走她身上的东西。",
      "moral": {
       "axis": "good_evil",
       "table": "merciful",
       "lean": -2,
-      "lean_label": "Intent: greed"
+      "lean_label": "意图：贪婪"
      },
      "moral_branches": {
       "heroic": {
-       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "text": "你包扎了她的伤口，把她送到守卫队的岗哨。今晚她不会害任何人上绞架。",
        "effects": [
         {
          "kind": "reputation",
@@ -1185,7 +1185,7 @@
        ]
       },
       "grey": {
-       "text": "You step aside. She limps into the dark without a word.",
+       "text": "你让到一旁。她一言不发，一瘸一拐地走进黑暗。",
        "effects": [
         {
          "kind": "alignment",
@@ -1200,7 +1200,7 @@
        ]
       },
       "evil": {
-       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "text": "你扒走她的钱袋，一脚把她踹进泥里。给她长个记性。",
        "effects": [
         {
          "kind": "gold",
@@ -1228,14 +1228,14 @@
     },
     {
      "id": "instinct",
-     "text": "Let instinct decide.",
+     "text": "让本能来决定。",
      "moral": {
       "axis": "good_evil",
       "table": "merciful"
      },
      "moral_branches": {
       "heroic": {
-       "text": "You bind her wound and walk her to the Wardens' post. She'll hang no one tonight.",
+       "text": "你包扎了她的伤口，把她送到守卫队的岗哨。今晚她不会害任何人上绞架。",
        "effects": [
         {
          "kind": "reputation",
@@ -1259,7 +1259,7 @@
        ]
       },
       "grey": {
-       "text": "You step aside. She limps into the dark without a word.",
+       "text": "你让到一旁。她一言不发，一瘸一拐地走进黑暗。",
        "effects": [
         {
          "kind": "alignment",
@@ -1274,7 +1274,7 @@
        ]
       },
       "evil": {
-       "text": "You strip her purse and boot her into the mud. Lesson taught.",
+       "text": "你扒走她的钱袋，一脚把她踹进泥里。给她长个记性。",
        "effects": [
         {
          "kind": "gold",
@@ -1307,10 +1307,10 @@
    "id": "after_brawl",
    "type": "dialogue",
    "speaker": "faelwen",
-   "text": "\"Not bad, {pc}. The road east is yours when you're ready. And the back room is quiet tonight... if anyone needs it.\"",
+   "text": "“干得不错，{pc}。东去的路随时为你敞开。还有，后屋今晚很安静……要是有人需要的话。”",
    "choices": [
     {
-     "text": "Continue"
+     "text": "继续"
     }
    ]
   },
@@ -1334,7 +1334,7 @@
     "house_charm",
     "house_stamina"
    ],
-   "text": "Lyra hooks a finger in your belt and tugs you into the back room. \"You fought well. Let me look you over... thoroughly.\" The door clicks shut.",
+   "text": "莱拉勾住你的腰带，把你拽进后屋。“你打得很好。让我好好检查检查你……仔仔细细地。”门咔嗒一声关上了。",
    "effects": [
     {
      "kind": "flag",
@@ -1345,7 +1345,7 @@
     {
      "id": "tease",
      "role": "accept",
-     "text": "Take it slow; tease her until she begs.",
+     "text": "慢慢来；撩拨她，直到她开口求你。",
      "stamina_cost": 3,
      "check": {
       "skill": "performance",
@@ -1353,7 +1353,7 @@
       "dc": 12
      },
      "on_success": {
-      "text": "She melts, laughing and breathless. You leave the room walking taller.",
+      "text": "她融化了，笑得上气不接下气。你走出房间时腰杆挺得更直。",
       "effects": [
        {
         "kind": "stat",
@@ -1372,7 +1372,7 @@
         "key": "skill.persuasion",
         "value": 2,
         "duration": "long_rest",
-        "label": "Afterglow: Confident"
+        "label": "余韵：自信"
        },
        {
         "kind": "reputation",
@@ -1382,7 +1382,7 @@
       ]
      },
      "on_failure": {
-      "text": "She takes over halfway through, grinning. Nobody complains.",
+      "text": "进行到一半她就接过了主导，笑得眉眼弯弯。没人有意见。",
       "effects": [
        {
         "kind": "stat",
@@ -1400,7 +1400,7 @@
     {
      "id": "lead",
      "role": "accept",
-     "text": "Let her lead.",
+     "text": "让她主导。",
      "stamina_cost": 4,
      "effects": [
       {
@@ -1421,14 +1421,14 @@
        "key": "save.wis",
        "value": 1,
        "duration": "long_rest",
-       "label": "Lyra: Glowing"
+       "label": "莱拉：容光焕发"
       }
      ]
     },
     {
      "id": "cuddle",
      "role": "alternate",
-     "text": "Just hold each other and talk.",
+     "text": "只是相拥着聊聊天。",
      "stamina_cost": 0,
      "effects": [
       {
@@ -1451,11 +1451,11 @@
     {
      "id": "decline",
      "role": "refuse",
-     "text": "\"Not tonight - rain check?\"",
+     "text": "“今晚不了——改天？”",
      "effects": [
       {
        "kind": "journal",
-       "text": "You asked Lyra for a rain check. She winked: \"Offer stands.\""
+       "text": "你请莱拉改天再说。她眨了眨眼：“邀请一直有效。”"
       }
      ]
     }
@@ -1468,7 +1468,7 @@
     },
     {
      "kind": "journal",
-     "text": "A night in the Lantern-Leaf back room with Lyra."
+     "text": "在灯叶酒馆后屋与莱拉共度的一夜。"
     }
    ]
   },
@@ -1492,19 +1492,19 @@
     "house_intimacy",
     "contests"
    ],
-   "text": "\"House game: every lost round, the loser sheds something - coin, a secret, or a piece of clothing. Your call what you stake.\"",
+   "text": "“酒馆规矩：每输一局，输家就得交出点什么——钱、秘密，或者一件衣服。押什么由你定。”",
    "choices": [
     {
      "id": "bluff",
      "role": "accept",
-     "text": "Bluff her with a straight face.",
+     "text": "面不改色地唬她。",
      "stamina_cost": 1,
      "check": {
       "skill": "deception",
       "dc": 13
      },
      "on_success": {
-      "text": "She concedes the pot and a scandalous secret, cheeks flushed.",
+      "text": "她认输交出了彩池，还有一个惊人的秘密，脸颊泛红。",
       "effects": [
        {
         "kind": "gold",
@@ -1527,12 +1527,12 @@
        },
        {
         "kind": "journal",
-        "text": "The whole tavern saw Faelwen lose to your bluff. Scandal."
+        "text": "整个酒馆都看见菲尔温被你唬住了。闹出了绯闻。"
        }
       ]
      },
      "on_failure": {
-      "text": "She reads you like a menu. You lose the round, and your shirt.",
+      "text": "她把你看得一清二楚。你输了这一局，还有你的上衣。",
       "effects": [
        {
         "kind": "gold",
@@ -1551,7 +1551,7 @@
         "mode": "dis",
         "uses": 1,
         "duration": "long_rest",
-        "label": "Flustered"
+        "label": "慌乱"
        }
       ]
      }
@@ -1559,14 +1559,14 @@
     {
      "id": "read",
      "role": "accept",
-     "text": "Watch her hands, not her eyes.",
+     "text": "盯着她的手，而不是她的眼睛。",
      "stamina_cost": 1,
      "check": {
       "skill": "insight",
       "dc": 12
      },
      "on_success": {
-      "text": "You catch her loaded die. Instead of coin she pays in a slow, lingering kiss.",
+      "text": "你抓住了她灌了铅的骰子。她没有付钱，而是给了你一个缓慢而绵长的吻。",
       "effects": [
        {
         "kind": "relationship",
@@ -1580,12 +1580,12 @@
         "key": "skill.perception",
         "value": 1,
         "duration": "long_rest",
-        "label": "Sharp-eyed"
+        "label": "眼尖"
        }
       ]
      },
      "on_failure": {
-      "text": "You lose fair and square. She lets you keep your dignity. Mostly.",
+      "text": "你输得光明正大。她给你留了面子。大体上。",
       "effects": [
        {
         "kind": "gold",
@@ -1597,18 +1597,18 @@
     {
      "id": "decline",
      "role": "refuse",
-     "text": "Decline the house game.",
+     "text": "谢绝酒馆的赌局。",
      "effects": [
       {
        "kind": "journal",
-       "text": "You passed on Faelwen's house game."
+       "text": "你没有参加菲尔温的酒馆赌局。"
       }
      ]
     },
     {
      "id": "fold",
      "role": "alternate",
-     "text": "Play for coin only and just enjoy her company.",
+     "text": "只赌钱，单纯享受她的陪伴。",
      "effects": [
       {
        "kind": "stat",
@@ -1634,17 +1634,17 @@
   {
    "id": "rest_room",
    "type": "dialogue",
-   "text": "A narrow room upstairs, 2 gold a night.",
+   "text": "楼上一间窄小的客房，一晚 2 金币。",
    "choices": [
     {
-     "text": "Pay and sleep (long rest).",
+     "text": "付钱睡觉（长休）。",
      "requires": [
       {
        "kind": "gold",
        "value": 2
       }
      ],
-     "locked_text": "Needs 2 gold",
+     "locked_text": "需要 2 金币",
      "effects": [
       {
        "kind": "gold",
@@ -1654,11 +1654,11 @@
      "next": "rest_do"
     },
     {
-     "text": "Short rest by the hearth (free).",
+     "text": "在壁炉边短休（免费）。",
      "next": "short_rest_do"
     },
     {
-     "text": "Not yet."
+     "text": "还不用。"
     }
    ]
   },
@@ -1666,13 +1666,13 @@
    "id": "rest_do",
    "type": "rest",
    "rest": "long",
-   "text": "You sleep like the dead. HP, stamina and spell slots restored; temporary effects fade.",
+   "text": "你睡得像死了一样。生命值、体力和法术位都已恢复；临时效果消退。",
    "rules_refs": [
     "resting"
    ],
    "choices": [
     {
-     "text": "Continue"
+     "text": "继续"
     }
    ]
   },
@@ -1680,23 +1680,23 @@
    "id": "short_rest_do",
    "type": "rest",
    "rest": "short",
-   "text": "An hour by the fire. Short-rest features recharge.",
+   "text": "在火边坐了一个小时。短休特性已充能。",
    "rules_refs": [
     "resting"
    ],
    "choices": [
     {
-     "text": "Continue"
+     "text": "继续"
     }
    ]
   },
   {
    "id": "chapter_end",
    "type": "end",
-   "text": "You step onto the road east. (End of placeholder chapter - the Studio chapter-1 pack replaces this.)",
+   "text": "你踏上了东去的大路。（占位章节结束——工作室的第一章内容包会取代这里。）",
    "choices": [
     {
-     "text": "End chapter"
+     "text": "结束本章"
     }
    ]
   }

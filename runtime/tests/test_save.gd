@@ -50,7 +50,7 @@ func test_tamper_detected() -> void:
 		env.data.gold = 99999
 		SaveManager.write_envelope("t", env)
 		var r := SaveManager.load_into(GameState.new(s.pack), "t")
-		ok(not r.ok and r.error == "checksum mismatch", "tamper detected"))
+		ok(not r.ok and r.error == "存档校验失败（文件被改动）", "tamper detected"))
 
 
 func test_wrong_pack_rejected() -> void:

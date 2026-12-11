@@ -2,8 +2,8 @@
  "items": [
   {
    "id": "potion_healing",
-   "name": "Potion of Healing",
-   "description": "Restores 2d4+2 HP (SRD 5.1).",
+   "name": "治疗药水",
+   "description": "恢复 2d4+2 点生命值（SRD 5.1）。",
    "value": 50,
    "use": {
     "heal": "2d4+2",

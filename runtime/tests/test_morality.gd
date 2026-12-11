@@ -11,13 +11,13 @@ func _pick(runner: SceneRunner, contains: String) -> int:
 
 
 func test_alignment_names_and_tiers() -> void:
-	eq(Morality.alignment_name(0, 0), "True Neutral", "neutral")
-	eq(Morality.alignment_name(30, 30), "Lawful Good", "LG")
-	eq(Morality.alignment_name(-60, -40), "Chaotic Evil", "CE")
-	eq(Morality.alignment_name(-30, 0), "Neutral Evil", "NE")
-	eq(Morality.rep_tier(-70), "Hated", "hated")
-	eq(Morality.rep_tier(0), "Neutral", "neutral rep")
-	eq(Morality.rep_tier(65), "Revered", "revered")
+	eq(Morality.alignment_name(0, 0), "绝对中立", "neutral")
+	eq(Morality.alignment_name(30, 30), "守序善良", "LG")
+	eq(Morality.alignment_name(-60, -40), "混乱邪恶", "CE")
+	eq(Morality.alignment_name(-30, 0), "中立邪恶", "NE")
+	eq(Morality.rep_tier(-70), "仇视", "hated")
+	eq(Morality.rep_tier(0), "中立", "neutral rep")
+	eq(Morality.rep_tier(65), "崇敬", "revered")
 	eq(Morality.rep_bonus(45), 2, "rep bonus")
 	eq(Morality.rep_bonus(-100), -3, "rep cap")
 	eq(Morality.values_bonus({"good_evil": -60}, {"good_evil": 1}), -1, "good npc dislikes evil pc")
@@ -27,7 +27,7 @@ func test_alignment_names_and_tiers() -> void:
 func test_initial_reputation_from_pack() -> void:
 	var s: GameState = new_state()[0]
 	eq(s.reputation.get("thornback", 0), -10, "initial faction rep")
-	eq(s.alignment_name(), "True Neutral", "start neutral")
+	eq(s.alignment_name(), "绝对中立", "start neutral")
 
 
 func test_mutually_exclusive_branch() -> void:
@@ -36,13 +36,13 @@ func test_mutually_exclusive_branch() -> void:
 	var r: SceneRunner = ctx[2]
 	r.start("brawl_start")
 	eq(r.view().choices.size(), 3, "three paths open")
-	r.choose(_pick(r, "Villainous"))
+	r.choose(_pick(r, "（恶徒）"))
 	eq(s.exclusive.storeroom, "join", "path recorded")
 	eq(r.node.id, "vessa_deal", "villain branch")
 	r.start("brawl_start")
 	var v := r.view()
 	eq(v.choices.size(), 1, "other paths closed")
-	ok(str(v.choices[0].text).contains("Villainous"), "only chosen path remains")
+	ok(str(v.choices[0].text).contains("（恶徒）"), "only chosen path remains")
 	ok(Effects.check(s, {"kind": "exclusive_is", "group": "storeroom", "choice": "join"}), "exclusive_is")
 	ok(not Effects.check(s, {"kind": "exclusive_open", "group": "storeroom"}), "exclusive closed")
 
@@ -55,10 +55,10 @@ func test_villain_path_consequences() -> void:
 	s.recruit("mirelle")
 	s.relationships["lyra"] = 3
 	r.start("brawl_start")
-	r.choose(_pick(r, "Villainous"))
-	r.choose(_pick(r, "Take your cut"))
+	r.choose(_pick(r, "（恶徒）"))
+	r.choose(_pick(r, "拿上你那份"))
 	eq(s.alignment.good_evil, -25, "evil shift")
-	eq(s.alignment_name(), "Neutral Evil", "alignment label")
+	eq(s.alignment_name(), "中立邪恶", "alignment label")
 	eq(s.reputation.lantern_leaf, -30, "tavern hates you")
 	eq(s.reputation.thornback, 15, "bandits like you")
 	eq(s.gold, 35, "loot")
@@ -78,10 +78,10 @@ func test_reputation_and_values_affect_social_checks() -> void:
 	s.flags["robbed_tavern"] = true
 	r.start("faelwen_cold")
 	d.forced_d20 = [10]
-	var res := r.choose(_pick(r, "Lie"))
+	var res := r.choose(_pick(r, "撒谎"))
 	var labels: Array = res.check.parts.map(func(p): return p.label)
-	ok(labels.has("Reputation (Lantern-Leaf regulars)"), "rep part present: %s" % str(labels))
-	ok(labels.has("Faelwen's view of you"), "values part present")
+	ok(labels.has("声望（%s）" % s.pack.faction("lantern_leaf").get("name", "")), "rep part present: %s" % str(labels))
+	ok(labels.has("%s对你的看法" % s.pack.character("faelwen").get("name", "")), "values part present")
 	# CHA 14 (+2) + charm 0 + rep -1 + values -1 ; deception not proficient
 	eq(res.check.bonus, 0, "net social bonus")
 
@@ -92,17 +92,17 @@ func test_evil_intimate_scene_social_and_numeric() -> void:
 	var d: Dice = ctx[1]
 	var r: SceneRunner = ctx[2]
 	r.start("brawl_start")
-	r.choose(_pick(r, "Villainous"))
-	r.choose(_pick(r, "Somewhere private"))
+	r.choose(_pick(r, "（恶徒）"))
+	r.choose(_pick(r, "没人的地方"))
 	eq(r.node.id, "vessa_tryst", "tryst node")
 	s.alignment.good_evil = -60
 	eq(r.view().type, "intimate", "intimate")
 	var charm := s.pc().charm
 	d.forced_d20 = [17]
-	var res := r.choose(_pick(r, "take control"))
+	var res := r.choose(_pick(r, "夺过主导"))
 	ok(res.check.success, "dominate success")
 	var labels: Array = res.check.parts.map(func(p): return p.label)
-	ok(labels.has("Vessa Thornback's view of you"), "evil NPC likes evil PC: %s" % str(labels))
+	ok(labels.has("%s对你的看法" % s.pack.character("vessa").get("name", "")), "evil NPC likes evil PC: %s" % str(labels))
 	eq(s.pc().charm, charm + 4, "charm")
 	eq(s.pc().stamina, 7, "stamina")
 	eq(s.reputation.thornback, -10 + 15, "bandit rep up")
@@ -116,7 +116,7 @@ func test_heroic_path_and_redemption() -> void:
 	var s: GameState = ctx[0]
 	var r: SceneRunner = ctx[2]
 	r.start("brawl_start")
-	r.choose(_pick(r, "Heroic"))
+	r.choose(_pick(r, "（英雄）"))
 	eq(s.alignment.good_evil, 10, "good shift")
 	eq(s.reputation.lantern_leaf, 5, "tavern likes you")
 	eq(r.node.id, "brawl", "fight")
@@ -124,8 +124,8 @@ func test_heroic_path_and_redemption() -> void:
 	var s2: GameState = ctx2[0]
 	var r2: SceneRunner = ctx2[2]
 	r2.start("brawl_start")
-	r2.choose(_pick(r2, "Villainous"))
-	r2.choose(_pick(r2, "Redemption"))
+	r2.choose(_pick(r2, "（恶徒）"))
+	r2.choose(_pick(r2, "（回头）"))
 	eq(s2.alignment.good_evil, 5, "redeemed back above zero")
 	ok(s2.pc().has_mode(["attack"], "adv"), "ambush advantage")
 	eq(r2.node.id, "brawl", "fight after betrayal")

@@ -30,9 +30,9 @@ func is_configured() -> bool:
 
 
 func headers() -> PackedStringArray:
-	var h := PackedStringArray(["Content-Type: application/json", "Accept: application/json", "X-Device-Id: " + device_id])
+	var h := PackedStringArray(["Content-Type: application/json", "Accept: application/json", "X-Device-Id: " + device_id])  # zh-ok: HTTP headers
 	if token != "":
-		h.append("Authorization: Bearer " + token)
+		h.append("Authorization: Bearer " + token)  # zh-ok: HTTP header
 	return h
 
 
@@ -42,7 +42,7 @@ func url(path: String) -> String:
 
 func _request(op: String, method: int, path: String, body: Variant = null) -> Error:
 	if not is_configured():
-		completed.emit(op, false, 0, "sync not configured")
+		completed.emit(op, false, 0, "尚未配置同步服务器")
 		return ERR_UNCONFIGURED
 	var req := HTTPRequest.new()
 	req.timeout = 15.0

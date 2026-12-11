@@ -15,7 +15,7 @@ const PARTY_RING := Color("#5ac08a")
 const FOE_RING := Color("#e05a6a")
 
 ## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
-const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "g", "reputation": "★", "hp": "✚"}
+const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚"}
 
 static var _token_cache := {}
 
@@ -177,10 +177,11 @@ static func icon(pack: ContentPack, name: String, size: int = 22) -> Control:
 		tr.custom_minimum_size = Vector2(size, size)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.tooltip_text = pack.art.label("icon_%s.ui" % name)
+		tr.tooltip_text = pack.art.label("icon_%s.ui" % name) if pack.art.label("icon_%s.ui" % name) != "" else (Zh.stat(name) if Zh.STAT.has(name) else "")
 		tr.mouse_filter = Control.MOUSE_FILTER_PASS
 		return tr
 	var l := label(str(ICON_GLYPHS.get(name, "•")), int(size * 0.8), ACCENT)
+	l.tooltip_text = Zh.stat(name) if Zh.STAT.has(name) else ""
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
 	return l
 

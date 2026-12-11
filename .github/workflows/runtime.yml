@@ -7,6 +7,7 @@ on:
     paths:
       - "runtime/**"
       - "packs/**"
+      - "tools/runtime-check/**"
       - ".github/workflows/runtime.yml"
 
 jobs:
@@ -40,6 +41,11 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
           python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
 
+      # Locked rule: player-visible text is Simplified Chinese; dice notation is the only Latin allowed
+      # (same rule as the pack exporter's zh-CN guard).
+      - name: zh-CN player-visible text
+        run: python3 tools/runtime-check/zh_visible.py
+
       - name: Cache Godot
         id: godot-cache
         uses: actions/cache@v4
@@ -66,13 +72,17 @@ jobs:
           ~/godot/godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee ../tests.log
           if grep -q "SCRIPT ERROR" ../tests.log; then echo "::error::GDScript errors during tests"; exit 1; fi
 
-      # Default boot picks the best available pack (chapter 1 once valid); the placeholder run
-      # keeps its scripted route covered. Both must print SMOKE OK, exit 0 and log no script errors.
-      - name: Boot smoke test (default pack + placeholder)
+      # Every pack with a manifest, plus the default boot. The smoke runs the real UI; the walk
+      # checks static reachability and random playthroughs including map hotspot returns.
+      - name: List packs
+        run: |
+          { echo "PACKS<<EOF"; for m in runtime/packs/*/manifest.json packs/*/manifest.json; do [ -f "$m" ] && echo "../$(dirname "$m")"; done; echo EOF; } >> "$GITHUB_ENV"
+
+      - name: Boot smoke test (default + every pack)
         working-directory: runtime
         run: |
           set -o pipefail
-          for args in "" "--pack=res://packs/placeholder"; do
+          for args in "" $(for p in $PACKS; do echo "--pack=$p"; done); do
             echo "::group::smoke-test $args"
             ~/godot/godot --headless --path . -- --smoke-test $args 2>&1 | tee ../smoke.log
             echo "::endgroup::"
@@ -80,23 +90,29 @@ jobs:
             if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot ($args)"; exit 1; fi
           done
 
-      - name: Chapter 1 pack playthroughs
-        if: hashFiles('packs/ch01_elven_border_tavern/manifest.json') != ''
+      - name: Story graph walk (every pack)
         working-directory: runtime
         run: |
           set -o pipefail
-          cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
-          ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch01_elven_border_tavern --walks=300 2>&1 | grep -v "^  warn " | tee ../ch01_walk.log
-          grep -q "RESULT OK" ../ch01_walk.log
+          for p in $PACKS; do
+            echo "::group::pack walk $p"
+            ~/godot/godot --headless --path . -s res://tests/pack_walk.gd -- --pack=$p --walks=200 2>&1 | grep -v "^  warn " | tee ../walk.log
+            echo "::endgroup::"
+            grep -q "RESULT OK" ../walk.log || { echo "::error::pack walk failed ($p)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../walk.log; then echo "::error::GDScript errors during walk ($p)"; exit 1; fi
+          done
 
-      - name: Chapter 2 pack playthroughs
-        if: hashFiles('packs/ch02_ashen_ford/manifest.json') != ''
+      # Each chapter must reach its own ending flag (ch02 also walks chained from ch01's endings).
+      - name: Chapter ending coverage
         working-directory: runtime
         run: |
           set -o pipefail
-          cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
-          ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch02_ashen_ford --walks=300 --ending-flag=chapter2_ending 2>&1 | grep -v "^  warn " | tee ../ch02_walk.log
-          grep -q "RESULT OK" ../ch02_walk.log
+          for pair in ch01_elven_border_tavern:chapter1_ending ch02_ashen_ford:chapter2_ending; do
+            p=../packs/${pair%%:*}
+            [ -f "$p/manifest.json" ] || continue
+            ~/godot/godot --headless --path . -s res://tests/pack_walk.gd -- --pack=$p --walks=300 --ending-flag=${pair##*:} 2>&1 | grep -v "^  warn " | tee ../ending.log
+            grep -q "RESULT OK" ../ending.log || { echo "::error::ending coverage failed ($p)"; exit 1; }
+          done
 
   export:
     runs-on: ubuntu-latest

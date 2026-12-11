@@ -15,7 +15,7 @@ func test_recruit_via_dialogue() -> void:
 	var s: GameState = ctx[0]
 	var r: SceneRunner = ctx[2]
 	r.start("lyra_intro")
-	r.choose(_pick(r, "Join me"))
+	r.choose(_pick(r, "跟我一起"))
 	ok("lyra" in s.party_ids, "lyra recruited")
 	eq(s.relationships.get("lyra", 0), 3, "affinity")
 	eq(s.companion_modes.lyra, "follow", "default mode")
@@ -29,7 +29,7 @@ func test_check_choice_branches() -> void:
 	var r: SceneRunner = ctx[2]
 	r.start("faelwen_hello")
 	d.forced_d20 = [19]
-	var res := r.choose(_pick(r, "little of both"))
+	var res := r.choose(_pick(r, "两样都有"))
 	ok(res.check.success, "persuasion success")
 	ok(s.flags.get("heard_rumor", false), "flag set")
 	eq(s.pc().charm, 12, "charm +2")
@@ -62,7 +62,7 @@ func test_intimate_scene_applies_numbers() -> void:
 	ok(s.used_rules.has("house_intimacy"), "house rule marked")
 	var charm_before := s.pc().charm
 	d.forced_d20 = [2, 15]
-	var res := r.choose(_pick(r, "tease"))
+	var res := r.choose(_pick(r, "撩拨"))
 	eq(res.check.adv, Dice.Adv.ADVANTAGE, "affinity >= 10 grants advantage")
 	ok(res.check.success, "advantage used high die")
 	eq(s.pc().stamina, 7, "stamina cost 3")
@@ -83,9 +83,9 @@ func test_stamina_gates_options() -> void:
 	s.pc().stamina = 2
 	r.start("lyra_backroom")
 	var v := r.view()
-	var lead = v.choices.filter(func(c): return str(c.text).contains("lead"))[0]
-	ok(not lead.enabled and lead.reason.contains("stamina"), "insufficient stamina disables option")
-	var cuddle = v.choices.filter(func(c): return str(c.text).contains("hold"))[0]
+	var lead = v.choices.filter(func(c): return str(c.text).contains("让她主导"))[0]
+	ok(not lead.enabled and lead.reason.contains("体力"), "insufficient stamina disables option")
+	var cuddle = v.choices.filter(func(c): return str(c.text).contains("相拥"))[0]
 	ok(cuddle.enabled, "free option still available")
 
 
@@ -123,7 +123,7 @@ func test_rest_and_end() -> void:
 	s.pc().hp = 3
 	s.pc().stamina = 1
 	r.start("rest_room")
-	r.choose(_pick(r, "Pay and sleep"))
+	r.choose(_pick(r, "付钱睡觉"))
 	eq(s.pc().hp, s.pc().max_hp, "long rest heals")
 	eq(s.pc().stamina, s.pc().stamina_max, "long rest restores stamina")
 	eq(s.gold, 13, "paid 2 gold")
@@ -142,7 +142,7 @@ func test_locked_choice_reason() -> void:
 	s.gold = 0
 	r.start("rest_room")
 	var v := r.view()
-	ok(not v.choices[0].enabled and v.choices[0].reason == "Needs 2 gold", "locked text shown")
+	ok(not v.choices[0].enabled and v.choices[0].reason == "需要 2 金币", "locked text shown")
 	r.start("mirelle_intro")
 	eq(r.view().choices.size(), 2, "hidden_if_locked hides choice")
 

@@ -27,7 +27,7 @@ func _init() -> void:
 	_party = UiKit.hbox(4)
 	_party.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(_party)
-	for pair in [["Sheet", open_sheet], ["Rules", open_wiki], ["Save", save_pressed], ["Load", load_pressed], ["Sync", sync_pressed], ["Menu", menu_pressed]]:
+	for pair in [["角色", open_sheet], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["菜单", menu_pressed]]:
 		var sig: Signal = pair[1]
 		h.add_child(UiKit.button(pair[0], func(): sig.emit(), 64))
 
@@ -47,22 +47,22 @@ func refresh() -> void:
 	var pk := state.pack
 	UiKit.clear(_status)
 	_status.add_child(UiKit.label(pc.name, 15, UiKit.ACCENT_2))
-	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "Hit points"))
-	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "Charm (+%d to Charisma checks)" % pc.charm_bonus()))
-	_status.add_child(UiKit.stat_chip(pk, "stamina", "%d/%d" % [pc.stamina, pc.stamina_max], UiKit.TEXT, "Stamina"))
-	_status.add_child(UiKit.stat_chip(pk, "moral_die", state.alignment_name(), UiKit.MUTED, "Alignment (shifts the moral die)"))
+	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "生命值"))
+	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "魅惑（魅力检定 +%d）" % pc.charm_bonus()))
+	_status.add_child(UiKit.stat_chip(pk, "stamina", "%d/%d" % [pc.stamina, pc.stamina_max], UiKit.TEXT, "体力"))
+	_status.add_child(UiKit.stat_chip(pk, "moral_die", state.alignment_name(), UiKit.MUTED, "阵营（影响道德骰）"))
 	var reps: Array = []
 	for f in state.reputation:
 		reps.append("%s %+d" % [str(pk.factions.get(f, {}).get("name", f)), int(state.reputation[f])])
 	if not reps.is_empty():
-		_status.add_child(UiKit.stat_chip(pk, "reputation", str(reps.size()), UiKit.TEXT, "Reputation: " + ", ".join(reps)))
-	_status.add_child(UiKit.stat_chip(pk, "gold", str(state.gold), UiKit.HEROIC, "Gold"))
+		_status.add_child(UiKit.stat_chip(pk, "reputation", str(reps.size()), UiKit.TEXT, "声望：" + "，".join(reps)))
+	_status.add_child(UiKit.stat_chip(pk, "gold", str(state.gold), UiKit.HEROIC, "金币"))
 	UiKit.clear(_party)
 	for c in state.companions():
 		_party.add_child(UiKit.label(" %s:" % c.name.split(" ")[0], 14, UiKit.ACCENT_2))
 		for m in Combat.MODES:
-			var b := UiKit.button(m.substr(0, 1).to_upper(), func(): state.set_mode(c.id, m))
-			b.tooltip_text = m.capitalize()
+			var b := UiKit.button(Zh.mode(m).substr(0, 1), func(): state.set_mode(c.id, m))
+			b.tooltip_text = Zh.mode(m)
 			b.toggle_mode = true
 			b.button_pressed = state.companion_modes.get(c.id, "follow") == m
 			b.custom_minimum_size = Vector2(34, 32)

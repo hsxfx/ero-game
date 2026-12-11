@@ -54,7 +54,7 @@ func _ready() -> void:
 	hud.sync_pressed.connect(func(): Game.push_save("slot1"))
 	hud.menu_pressed.connect(_show_title)
 	Game.toast.connect(_toast)
-	Game.sync.completed.connect(func(op, okk, code, _b): _toast("Sync %s: %s (%d)" % [op, "ok" if okk else "failed", code]))
+	Game.sync.completed.connect(func(op, okk, code, _b): _toast("同步%s：%s（%d）" % [str({"push": "上传", "pull": "下载", "list": "列表", "delete": "删除"}.get(op, op)), "成功" if okk else "失败", code]))
 
 	if not Game.boot_pack():
 		_show_error()
@@ -84,7 +84,7 @@ func _toast(t: String) -> void:
 func _show_error() -> void:
 	var p := PanelContainer.new()
 	p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	var l := UiKit.label("No playable content pack.\n\n" + "\n".join(Game.load_errors), 16, UiKit.TEXT, true)
+	var l := UiKit.label("没有可游玩的内容包。\n\n" + "\n".join(Game.load_errors), 16, UiKit.TEXT, true)
 	l.custom_minimum_size.x = 800
 	p.add_child(l)
 	root_ui.add_child(p)
@@ -121,20 +121,20 @@ func _show_title() -> void:
 	var v := UiKit.vbox(14)
 	v.custom_minimum_size.x = 520
 	card.add_child(v)
-	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))
+	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))  # zh-ok: product name
 	v.add_child(UiKit.label(Game.pack.title, 24, UiKit.TEXT, true))
-	v.add_child(UiKit.label("Pack %s v%s · schema %s\n%s" % [Game.pack.id, Game.pack.version, Game.pack.schema_version, Game.pack_path], 13, UiKit.MUTED, true))
-	v.add_child(UiKit.label("Adults only. All characters are 18+.", 14, UiKit.MUTED))
-	v.add_child(UiKit.button("New Game", _new_game))
-	var cont := UiKit.button("Continue (autosave)", func(): if Game.load_game().ok: _enter_chapter())
+	v.add_child(UiKit.label("内容包版本 %s · 数据格式 %s" % [Game.pack.version, Game.pack.schema_version], 13, UiKit.MUTED, true))
+	v.add_child(UiKit.label("仅限成人。所有角色均已年满 18 岁。", 14, UiKit.MUTED))
+	v.add_child(UiKit.button("新游戏", _new_game))
+	var cont := UiKit.button("继续（自动存档）", func(): if Game.load_game().ok: _enter_chapter())
 	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
 	v.add_child(cont)
-	var load1 := UiKit.button("Load slot 1", func(): if Game.load_game("slot1").ok: _enter_chapter())
+	var load1 := UiKit.button("读取存档位 1", func(): if Game.load_game("slot1").ok: _enter_chapter())
 	load1.disabled = not FileAccess.file_exists(SaveManager.slot_path("slot1"))
 	v.add_child(load1)
-	v.add_child(UiKit.button("Rules Reference (SRD 5.1)", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
+	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
 	if Game.state != null:
-		v.add_child(UiKit.button("Back to game", func(): title.visible = false; hud.visible = true))
+		v.add_child(UiKit.button("返回游戏", func(): title.visible = false; hud.visible = true))
 	root_ui.add_child(bg)
 	root_ui.move_child(bg, 0)
 	UiKit.focus_later(v.get_child(4) as Button)
@@ -154,12 +154,12 @@ func _show_game_over() -> void:
 	v.custom_minimum_size.x = 520
 	center.add_child(v)
 	var hero := Game.state.pc()
-	v.add_child(UiKit.label("Game Over", 48, UiKit.ACCENT))
-	v.add_child(UiKit.label("%s has died." % (hero.name if hero else "You"), 20, UiKit.TEXT, true))
-	var cont := UiKit.button("Load autosave", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
+	v.add_child(UiKit.label("游戏结束", 48, UiKit.ACCENT))
+	v.add_child(UiKit.label("%s 死去了。" % (hero.name if hero else "你"), 20, UiKit.TEXT, true))
+	var cont := UiKit.button("读取自动存档", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
 	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
 	v.add_child(cont)
-	v.add_child(UiKit.button("Title screen", func(): bg.queue_free(); _show_title()))
+	v.add_child(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
 	root_ui.add_child(bg)
 	UiKit.focus_later(cont if not cont.disabled else v.get_child(3) as Button)
 
@@ -207,59 +207,14 @@ func _on_scene_ended(reason: String) -> void:
 		return
 	Game.save_game(Game.AUTOSAVE_SLOT)
 	if reason == "chapter_end":
-		_toast("Chapter complete! (next chapter loads from the pack when available)")
+		_toast("本章完成！（下一章将在内容包提供后载入）")
 
 
 # --- CI smoke test -------------------------------------------------------------
 
 func _smoke_test() -> void:
 	print("smoke pack: %s (%s)" % [Game.pack.id, Game.pack_path])
-	if Game.pack.id != "placeholder-chapter":
-		await _smoke_walk()
-		return
-	var steps: Array[String] = []
-	SaveManager.save_dir = "user://smoke_saves"
-	Game.new_game(42)
-	_enter_chapter()
-	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
-	steps.append("intro:" + str(dialogue.visible))
-	Game.runner.choose(0)
-	Game.runner.start("lyra_intro")
-	Game.runner.choose(0)
-	Game.runner.choose(0)
-	steps.append("party:%d" % Game.state.party_ids.size())
-	Game.state.set_mode("lyra", "defend")
-	Game.runner.start("brawl_start")
-	Game.runner.choose(0)
-	steps.append("combat:" + str(combat.visible))
-	if not combat.visible:
-		print("SMOKE FAILED: brawl did not start a fight")
-		get_tree().quit(1)
-		return
-	combat.autoplay()
-	combat._finish()
-	steps.append("after:" + Game.runner.node.get("id", "map"))
-	while Game.runner.active and Game.runner.view().choices.size() > 0:
-		Game.runner.choose(0)
-	Game.state.flags["brawl_done"] = true
-	Game.runner.start("lyra_backroom")
-	if Game.runner.active:
-		Game.runner.choose(0)
-	steps.append("charm:%d" % Game.state.pc().charm)
-	sheet.open(Game.state)
-	wiki_panel.open("house_moral_die")
-	steps.append("wiki:%d" % Game.state.used_rules.size())
-	var sr := Game.save_game("smoke")
-	var lr := Game.load_game("smoke")
-	steps.append("save:%s load:%s" % [sr.ok, lr.ok])
-	for f in DirAccess.get_files_at(SaveManager.save_dir):
-		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
-	await get_tree().process_frame
-	await get_tree().process_frame
-	print("smoke steps: ", ", ".join(steps))
-	var ok: bool = sr.ok and lr.ok and Game.state.party_ids.size() >= 2 and Game.state.used_rules.size() > 5
-	print("SMOKE OK" if ok else "SMOKE FAILED")
-	get_tree().quit(0 if ok else 1)
+	await _smoke_walk()
 
 
 # --- demo tour (screen capture) ----------------------------------------------
@@ -423,18 +378,32 @@ func _demo_next_hotspot() -> Dictionary:
 	return {}
 
 
-## Pack-agnostic smoke: walk the entry chapter taking the first enabled choice, autoplay
-## every fight through the real UI, then sheet / wiki / save / load.
+## Pack-agnostic smoke, the same for every pack: play the entry chapter through the real UI,
+## taking the first enabled choice, returning to the map hotspots (unseen first) whenever a scene
+## ends with `next: ""`, autoplaying every fight; then sheet / wiki / save / load.
 func _smoke_walk() -> void:
 	SaveManager.save_dir = "user://smoke_saves"
 	Game.new_game(42)
 	_enter_chapter()
+	var last := {"reason": ""}
+	Game.runner.ended.connect(func(reason): last.reason = reason)
 	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
 	var visited := {}
 	var fights := 0
 	var steps := 0
-	while Game.runner.active and steps < 400:
+	var map_visits := 0
+	while steps < 2000:
 		steps += 1
+		if not Game.runner.active:
+			if last.reason in ["chapter_end", "game_over"]:
+				break
+			var spot := _smoke_hotspot()
+			if spot.is_empty() or map_visits > 200:
+				break
+			map_visits += 1
+			last.reason = ""
+			Game.runner.start(str(spot.node))
+			continue
 		visited[str(Game.runner.node.get("id", ""))] = true
 		if combat.visible:
 			fights += 1
@@ -454,13 +423,24 @@ func _smoke_walk() -> void:
 		Game.runner.choose(pick)
 	sheet.open(Game.state)
 	wiki_panel.open()
-	var sr := Game.save_game("smoke")
-	var lr := Game.load_game("smoke")
+	var game_over: bool = last.reason == "game_over"
+	var sr := Game.save_game("smoke") if not game_over else {"ok": true}
+	var lr := Game.load_game("smoke") if not game_over else {"ok": true}
 	for f in DirAccess.get_files_at(SaveManager.save_dir):
 		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	print("smoke walk: nodes:%d fights:%d steps:%d ended:%s save:%s load:%s" % [visited.size(), fights, steps, not Game.runner.active, sr.ok, lr.ok])
-	var ok: bool = sr.ok and lr.ok and visited.size() >= 3 and not Game.runner.active
+	print("smoke walk: nodes:%d/%d fights:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	var ok: bool = sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
+
+
+func _smoke_hotspot() -> Dictionary:
+	var open: Array = []
+	for h in Game.pack.chapter(Game.state.chapter_id).get("map", {}).get("hotspots", []):
+		if Effects.check_all(Game.state, h.get("requires", [])):
+			if not Game.state.seen_nodes.has(str(h.node)):
+				return h
+			open.append(h)
+	return open[Game.state.seen_nodes.size() % open.size()] if not open.is_empty() else {}

@@ -2,8 +2,8 @@
  "schema_version": "0.1.0",
  "id": "placeholder-chapter",
  "version": "0.1.0",
- "title": "Lantern-Leaf Tavern (placeholder)",
- "description": "Bundled placeholder pack. Replaced by the Studio-exported chapter-1 pack when present.",
+ "title": "灯叶酒馆（占位章节）",
+ "description": "内置的占位内容包。存在工作室导出的第一章内容包时会被替换。",
  "adult_only": true,
  "language": "en",
  "authors": [
@@ -65,17 +65,17 @@
  "factions": [
   {
    "id": "lantern_leaf",
-   "name": "Lantern-Leaf regulars",
+   "name": "灯叶酒馆的常客",
    "initial": 0
   },
   {
    "id": "thornback",
-   "name": "Thornback bandits",
+   "name": "棘背强盗",
    "initial": -10
   },
   {
    "id": "wardens",
-   "name": "Border Wardens",
+   "name": "边境守卫队",
    "initial": 0
   }
  ],

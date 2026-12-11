@@ -60,16 +60,16 @@ static func roll(state: GameState, cfg: Dictionary, dice: Dice, actor: Creature 
 	var sides := die_sides(expr)
 	var raw := dice.die(sides)
 	var dv := signed(raw, sides)
-	var parts: Array = [{"label": "Moral die (d%d=%d)" % [sides, raw], "value": dv}]
+	var parts: Array = [{"label": "道德骰（d%d=%d）" % [sides, raw], "value": dv}]
 	var al := int(int(state.alignment.get(axis, 0)) / float(ALIGN_DIVISOR)) if cfg.get("alignment_bias", true) else 0
 	if al != 0:
-		parts.append({"label": "Alignment (%s)" % state.alignment_name(), "value": al})
+		parts.append({"label": "阵营（%s）" % state.alignment_name(), "value": al})
 	var lean := int(cfg.get("lean", 0))
 	if lean != 0:
-		parts.append({"label": str(cfg.get("lean_label", "Choice leaning")), "value": lean})
+		parts.append({"label": str(cfg.get("lean_label", "选择倾向")), "value": lean})
 	for s in cfg.get("shifts", []):
 		if int(s.get("shift", 0)) != 0 and Effects.check_all(state, s.get("requires", [])):
-			parts.append({"label": str(s.get("label", "Circumstance")), "value": int(s.shift)})
+			parts.append({"label": str(s.get("label", "情境")), "value": int(s.shift)})
 	var who := actor if actor != null else state.pc()
 	var mkeys := ["moral", "moral." + axis]
 	var mods := who.modifier_total(mkeys)
@@ -91,7 +91,7 @@ static func roll(state: GameState, cfg: Dictionary, dice: Dice, actor: Creature 
 				names.append(c.name)
 		pull = clampi(pull, -COMPANION_CAP, COMPANION_CAP)
 		if pull != 0:
-			parts.append({"label": "Companions (%s)" % ", ".join(names), "value": pull})
+			parts.append({"label": "同伴（%s）" % "、".join(names), "value": pull})
 	var total := 0
 	for p in parts:
 		total += int(p.value)
@@ -105,4 +105,4 @@ static func describe(m: Dictionary) -> String:
 	var bits: Array = []
 	for p in m.parts:
 		bits.append("%s %s" % [p.label, Srd.fmt_mod(int(p.value))])
-	return "Moral: %s = %s -> %s" % [", ".join(bits), Srd.fmt_mod(int(m.total)), str(m.branch).to_upper()]
+	return "道德骰：%s = %s → %s" % ["，".join(bits), Srd.fmt_mod(int(m.total)), Zh.branch(str(m.branch))]

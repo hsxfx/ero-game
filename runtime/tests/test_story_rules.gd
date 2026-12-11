@@ -54,7 +54,7 @@ func test_contest_check_against_npc() -> void:
 	var d: Dice = ctx[1]
 	var r: SceneRunner = ctx[2]
 	_check_node(r, {"skill": "deception", "dc": 10, "contest": {"opponent": "vessa", "skill": "insight"}})
-	ok(r.view().choices[0].text.contains("vs Vessa") and r.view().choices[0].text.contains("Insight"), "label names the opponent: %s" % r.view().choices[0].text)
+	ok(r.view().choices[0].text.contains("对抗 " + r.state.pack.character("vessa").get("name", "")) and r.view().choices[0].text.contains("洞悉"), "label names the opponent: %s" % r.view().choices[0].text)
 	d.forced_d20 = [15, 2]
 	var res := r.choose(0)
 	eq(res.check.type, "contest", "contest result")
@@ -125,10 +125,10 @@ func test_moral_die_shifts_and_alignment_bias() -> void:
 	var m := MoralDie.roll(s, cfg, d)
 	ok(m.parts.any(func(p): return p.label == "Betrayal" and p.value == -3), "matching shift applied")
 	ok(not m.parts.any(func(p): return p.value == 5), "non-matching shift skipped")
-	ok(m.parts.any(func(p): return str(p.label).begins_with("Alignment")), "alignment applied by default")
+	ok(m.parts.any(func(p): return str(p.label).begins_with("阵营")), "alignment applied by default")
 	cfg.alignment_bias = false
 	m = MoralDie.roll(s, cfg, d)
-	ok(not m.parts.any(func(p): return str(p.label).begins_with("Alignment")), "alignment_bias false skips alignment")
+	ok(not m.parts.any(func(p): return str(p.label).begins_with("阵营")), "alignment_bias false skips alignment")
 
 
 func test_validator_new_constructs() -> void:

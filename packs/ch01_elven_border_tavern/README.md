@@ -19,7 +19,7 @@ node tools/pack-lint/lint.mjs packs/ch01_elven_border_tavern/studio          # s
 node tools/pack-export/export.mjs packs/ch01_elven_border_tavern/studio      # regenerate the runtime pack
 node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check   # tutorial-fight balance gates
 python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern         # runtime schema (needs runtime PR #3)
-# Runtime smoke: from runtime/, godot --headless --path . -s <repo>/tools/runtime-check/ch01_walk.gd -- --pack=<repo>/packs/ch01_elven_border_tavern
+# Runtime walk: from runtime/, godot --headless --path . -s res://tests/pack_walk.gd -- --pack=../packs/ch01_elven_border_tavern
 ```
 
 CI (`.github/workflows/chapter01-pack.yml`) runs the lint, checks the export is up to date, runs the balancer gates, and validates against the runtime schema once it is on main.

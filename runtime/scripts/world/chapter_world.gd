@@ -172,7 +172,7 @@ func _draw() -> void:
 			tx = 36.0
 		draw_string(font, r.position + Vector2(tx, 24), str(h.get("label", h.id)), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - tx - 4, 15, Color.WHITE)
 		if is_near:
-			draw_string(font, r.position + Vector2(8, r.size.y - 10), "[E] / tap", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe0f0"))
+			draw_string(font, r.position + Vector2(8, r.size.y - 10), "[E] / 点击", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe0f0"))  # zh-ok: keyboard key
 	for c in state.companions():
 		var p: Vector2 = comp_pos.get(c.id, pc_pos)
 		var slot := state.pack.art_slot(state.pack.character_art_id(c.id, "portrait"))
@@ -180,7 +180,7 @@ func _draw() -> void:
 		draw_circle(p, 12, col)
 		draw_arc(p, 14, 0, TAU, 24, Color.WHITE, 1.5)
 		var mode: String = state.companion_modes.get(c.id, "follow")
-		draw_string(font, p + Vector2(-30, -18), "%s·%s" % [c.name.split(" ")[0], mode], HORIZONTAL_ALIGNMENT_CENTER, 60, 12, Color("#e0f0ee"))
+		draw_string(font, p + Vector2(-30, -18), "%s·%s" % [c.name.split(" ")[0], Zh.mode(mode)], HORIZONTAL_ALIGNMENT_CENTER, 60, 12, Color("#e0f0ee"))
 	draw_circle(pc_pos, PC_RADIUS, UiKit.ACCENT)
 	draw_arc(pc_pos, PC_RADIUS + 3, 0, TAU, 32, Color.WHITE, 2.0)
 	draw_string(font, pc_pos + Vector2(-40, -24), state.pc().name, HORIZONTAL_ALIGNMENT_CENTER, 80, 14, Color.WHITE)

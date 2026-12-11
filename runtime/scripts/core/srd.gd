@@ -5,8 +5,8 @@ extends RefCounted
 const ABILITIES: Array[String] = ["str", "dex", "con", "int", "wis", "cha"]
 
 const ABILITY_NAMES := {
-	"str": "Strength", "dex": "Dexterity", "con": "Constitution",
-	"int": "Intelligence", "wis": "Wisdom", "cha": "Charisma",
+	"str": "力量", "dex": "敏捷", "con": "体质",
+	"int": "智力", "wis": "感知", "cha": "魅力",
 }
 
 const SKILLS := {

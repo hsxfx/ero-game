@@ -21,7 +21,7 @@ static func load_default(pack: ContentPack = null) -> RulesWiki:
 		for id in pack.rules_entries:
 			w.entries[id] = pack.rules_entries[id]
 	for e in w.entries.values():
-		var c := str(e.get("category", "General"))
+		var c := str(e.get("category", "通用"))
 		if not c in w.categories:
 			w.categories.append(c)
 	return w
@@ -46,7 +46,7 @@ func search(query: String, only_ids: Dictionary = {}) -> Array:
 func source_line(e: Dictionary) -> String:
 	match str(e.get("source", "")):
 		"srd5.1":
-			return "Source: SRD 5.1, CC-BY-4.0"
+			return "来源：《系统参考文档 5.1》（SRD 5.1），依 CC-BY-4.0 授权使用"
 		"house":
-			return "Source: ero-game house rule (not SRD)"
-	return "Source: %s" % e.get("source", "content pack")
+			return "来源：本作自定规则（非 SRD 内容）"
+	return "来源：%s" % e.get("source", "内容包")

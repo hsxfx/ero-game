@@ -18,13 +18,13 @@ static func check_bonus(c: Creature, ability: String, skill: String = "") -> Dic
 	parts.append({"label": Srd.ABILITY_NAMES.get(ability, ability), "value": total})
 	if skill != "":
 		if skill in c.expertise:
-			parts.append({"label": "Expertise", "value": c.prof_bonus() * 2})
+			parts.append({"label": "专精", "value": c.prof_bonus() * 2})
 			total += c.prof_bonus() * 2
 		elif skill in c.skill_profs:
-			parts.append({"label": "Proficiency", "value": c.prof_bonus()})
+			parts.append({"label": "熟练", "value": c.prof_bonus()})
 			total += c.prof_bonus()
 	if ability == "cha" and c.charm_bonus() > 0:
-		parts.append({"label": "Charm", "value": c.charm_bonus()})
+		parts.append({"label": "魅惑", "value": c.charm_bonus()})
 		total += c.charm_bonus()
 	var keys := check_keys(ability, skill)
 	for b in c.modifier_breakdown(keys):
@@ -38,19 +38,19 @@ static func _check_adv(c: Creature, ability: String, keys: Array, opts: Dictiona
 	var adv_src: Array = []
 	var dis_src: Array = []
 	if opts.get("advantage", false):
-		adv_src.append(str(opts.get("advantage_source", "Situation")))
+		adv_src.append(str(opts.get("advantage_source", "情境")))
 	if opts.get("disadvantage", false):
-		dis_src.append(str(opts.get("disadvantage_source", "Situation")))
+		dis_src.append(str(opts.get("disadvantage_source", "情境")))
 	if c.has_mode(keys, "adv"):
-		adv_src.append("Effect")
+		adv_src.append("效果")
 	if c.has_mode(keys, "dis"):
-		dis_src.append("Effect")
+		dis_src.append("效果")
 	if c.has_condition("poisoned"):
-		dis_src.append("Poisoned")
+		dis_src.append("中毒")
 	if c.has_condition("frightened"):
-		dis_src.append("Frightened")
+		dis_src.append("恐慌")
 	if c.is_spent() and ability in ["str", "dex", "con"]:
-		dis_src.append("Spent (0 stamina)")
+		dis_src.append("精疲力竭（体力为 0）")
 	return {
 		"mode": Dice.combine_adv(not adv_src.is_empty(), not dis_src.is_empty()),
 		"advantage_sources": adv_src, "disadvantage_sources": dis_src,
@@ -89,7 +89,7 @@ static func save_bonus(c: Creature, ability: String) -> Dictionary:
 	var parts: Array = [{"label": Srd.ABILITY_NAMES.get(ability, ability), "value": c.ability_mod(ability)}]
 	var total := c.ability_mod(ability)
 	if ability in c.save_profs:
-		parts.append({"label": "Proficiency", "value": c.prof_bonus()})
+		parts.append({"label": "熟练", "value": c.prof_bonus()})
 		total += c.prof_bonus()
 	var keys := ["save.all", "save." + ability]
 	for b in c.modifier_breakdown(keys):
@@ -104,17 +104,17 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 	var adv_src: Array = []
 	var dis_src: Array = []
 	if opts.get("advantage", false):
-		adv_src.append(str(opts.get("advantage_source", "Situation")))
+		adv_src.append(str(opts.get("advantage_source", "情境")))
 	if opts.get("disadvantage", false):
-		dis_src.append(str(opts.get("disadvantage_source", "Situation")))
+		dis_src.append(str(opts.get("disadvantage_source", "情境")))
 	if c.has_mode(keys, "adv"):
-		adv_src.append("Effect")
+		adv_src.append("效果")
 	if c.has_mode(keys, "dis"):
-		dis_src.append("Effect")
+		dis_src.append("效果")
 	if c.has_condition("dodging") and ability == "dex":
-		adv_src.append("Dodge")
+		adv_src.append("闪避")
 	if c.has_condition("restrained") and ability == "dex":
-		dis_src.append("Restrained")
+		dis_src.append("束缚")
 	var mode := Dice.combine_adv(not adv_src.is_empty(), not dis_src.is_empty())
 	var b := save_bonus(c, ability)
 	var r := dice.d20(mode)
@@ -178,18 +178,11 @@ static func passive_score(c: Creature, ability: String, skill: String = "") -> i
 
 
 static func describe(r: Dictionary) -> String:
-	var what := ""
-	if r.get("type") == "save":
-		what = "%s save" % Srd.ABILITY_NAMES.get(r.ability, r.ability)
-	elif r.get("skill", "") != "":
-		what = "%s (%s)" % [str(r.skill).capitalize().replace("_", " "), Srd.ABILITY_NAMES.get(r.ability, r.ability)]
-	else:
-		what = "%s check" % Srd.ABILITY_NAMES.get(r.get("ability", ""), r.get("ability", ""))
+	var what := Zh.check_name(str(r.get("ability", "")), str(r.get("skill", "")), r.get("type") == "save")
 	var adv := ""
 	if r.adv == Dice.Adv.ADVANTAGE:
-		adv = " adv %s" % str(r.rolls)
+		adv = " 优势%s" % str(r.rolls)
 	elif r.adv == Dice.Adv.DISADVANTAGE:
-		adv = " dis %s" % str(r.rolls)
-	return "%s: d20=%d%s %s = %d vs DC %d -> %s" % [
-		what, r.natural, adv, Srd.fmt_mod(r.bonus), r.total, r.dc,
-		"SUCCESS" if r.success else "FAILURE"]
+		adv = " 劣势%s" % str(r.rolls)
+	return "%s：d20=%d%s %s = %d 对难度 %d → %s" % [
+		what, r.natural, adv, Srd.fmt_mod(r.bonus), r.total, r.dc, Zh.ok(r.success)]

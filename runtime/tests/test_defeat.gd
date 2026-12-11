@@ -47,7 +47,7 @@ func test_defeat_is_soft_and_injures() -> void:
 	ok(not reasons.has("game_over"), "no game over")
 	eq(s.pc().modifier_total(["check.all"]), -1, "injured: -1 to checks")
 	eq(s.pc().modifier_total(["attack"]), -1, "injured: -1 to attacks")
-	ok(" ".join(lines).contains("Injured"), "injury reported")
+	ok(" ".join(lines).contains("负伤"), "injury reported")
 	Effects.apply(s, {"kind": "rest", "type": "long"}, ctx[1])
 	eq(s.pc().modifier_total(["check.all"]), 0, "injury heals on a long rest")
 
@@ -85,7 +85,7 @@ func test_story_damage_is_never_lethal() -> void:
 	var s: GameState = ctx[0]
 	var line := Effects.apply(s, {"kind": "damage", "target": "pc", "dice": "100d6"}, ctx[1])
 	ok(not s.pc().dead and s.pc().hp == 1, "PC survives a trap at 1 HP")
-	ok(line.contains("comes to"), "reported")
+	ok(line.contains("醒转"), "reported")
 
 
 func test_game_over_blocks_saves() -> void:

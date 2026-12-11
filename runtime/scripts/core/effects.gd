@@ -79,15 +79,15 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 						delta += dice.roll(str(e.dice)).total * (-1 if e.get("negative", false) else 1)
 					_set_stat(c, stat, before + delta)
 				var after := get_stat(c, stat)
-				lines.append("%s %s %s (%d → %d)" % [c.name, stat.replace("_", " "), Srd.fmt_mod(after - before), before, after])
-			return "; ".join(lines)
+				lines.append("%s %s %s（%d → %d）" % [c.name, Zh.stat(stat), Srd.fmt_mod(after - before), before, after])
+			return "；".join(lines)
 		"ability":
 			var lines2: Array = []
 			for c in targets(state, tgt):
 				var ab := str(e.ability)
 				c.abilities[ab] = clampi(int(c.abilities[ab]) + int(e.get("delta", 0)), 1, 30)
-				lines2.append("%s %s %s" % [c.name, ab.to_upper(), Srd.fmt_mod(int(e.get("delta", 0)))])
-			return "; ".join(lines2)
+				lines2.append("%s %s %s" % [c.name, Zh.ability(ab), Srd.fmt_mod(int(e.get("delta", 0)))])
+			return "；".join(lines2)
 		"modifier":
 			var m: Dictionary = e.get("modifier", {}).duplicate(true)
 			if m.is_empty():
@@ -100,8 +100,8 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			for c in targets(state, tgt):
 				c.add_modifier(m)
 				names.append(c.name)
-			var amount := str(m.get("mode", Srd.fmt_mod(int(m.get("value", 0)))))
-			return "%s gains %s (%s %s, until %s)" % [", ".join(names), m.get("label", m.get("key", "")), amount, m.get("key", ""), str(m.duration).replace("_", " ")]
+			var amount := Zh.mod_amount(m)
+			return "%s 获得「%s」（%s%s，持续至%s）" % ["、".join(names), m.get("label", Zh.mod_key(str(m.get("key", "")))), Zh.mod_key(str(m.get("key", ""))), amount, Zh.duration(str(m.duration))]
 		"remove_modifier":
 			for c in targets(state, tgt):
 				c.remove_modifier(str(e.id))
@@ -113,18 +113,18 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 				else:
 					c.add_condition(str(e.condition))
 			state.mark_rules(["conditions"])
-			return "%s: %s %s" % [tgt, "removes" if e.get("remove", false) else "gains", e.condition]
+			return "%s%s状态：%s" % ["、".join(targets(state, tgt).map(func(c): return c.name)), "解除" if e.get("remove", false) else "陷入", Zh.condition(str(e.condition))]
 		"heal":
 			var lines3: Array = []
 			for c in targets(state, tgt):
 				var amt: int = c.heal(dice.roll(str(e.get("dice", "1d4"))).total)
-				lines3.append("%s heals %d" % [c.name, amt])
-			return "; ".join(lines3)
+				lines3.append("%s 恢复 %d 点生命值" % [c.name, amt])
+			return "；".join(lines3)
 		"damage":
 			var lines4: Array = []
 			for c in targets(state, tgt):
 				var amt: int = c.take_damage(dice.roll(str(e.get("dice", "1d4"))).total)
-				lines4.append("%s takes %d damage" % [c.name, amt])
+				lines4.append("%s 受到 %d 点伤害" % [c.name, amt])
 				# Story damage is never lethal: only death in combat ends the game.
 				if c.dead or c.hp <= 0:
 					c.dead = false
@@ -132,10 +132,10 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 					c.hp = 1
 					c.death_failures = 0
 					c.death_successes = 0
-					lines4.append("%s collapses, then comes to (1 HP)" % c.name)
-			return "; ".join(lines4)
+					lines4.append("%s 倒下了，随后醒转（生命值 1）" % c.name)
+			return "；".join(lines4)
 		"injury":
-			var label := str(e.get("label", "Injured"))
+			var label := str(e.get("label", "负伤"))
 			var pen := -absi(int(e.get("value", 1)))
 			var who: Array = []
 			for c in targets(state, tgt):
@@ -143,7 +143,7 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 					c.add_modifier({"id": "injury_" + key, "key": key, "value": pen, "duration": str(e.get("duration", "long_rest")), "label": label, "source": "injury"})
 				who.append(c.name)
 			state.mark_rules(["house_defeat"])
-			return "%s: %s (%s to checks and attacks until %s)" % [", ".join(who), label, Srd.fmt_mod(pen), str(e.get("duration", "long_rest")).replace("_", " ")]
+			return "%s：%s（检定与攻击 %s，持续至%s）" % ["、".join(who), label, Srd.fmt_mod(pen), Zh.duration(str(e.get("duration", "long_rest")))]
 		"flag":
 			if e.has("add"):
 				state.flags[str(e.flag)] = flag_number(state, str(e.flag)) + int(e.add)
@@ -154,39 +154,39 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			var npc := str(e.npc)
 			state.relationships[npc] = int(state.relationships.get(npc, 0)) + int(e.get("delta", 0))
 			var nm = state.pack.character(npc).get("name", npc)
-			return "%s affinity %s (now %d)" % [nm, Srd.fmt_mod(int(e.get("delta", 0))), state.relationships[npc]]
+			return "%s 好感 %s（当前 %d）" % [nm, Srd.fmt_mod(int(e.get("delta", 0))), state.relationships[npc]]
 		"item":
 			var item := str(e.item)
 			var n := int(e.get("count", 1))
 			state.inventory[item] = maxi(int(state.inventory.get(item, 0)) + n, 0)
 			var iname = state.pack.item(item).get("name", item)
-			return ("Received %s ×%d" if n >= 0 else "Lost %s ×%d") % [iname, absi(n)]
+			return ("获得 %s ×%d" if n >= 0 else "失去 %s ×%d") % [iname, absi(n)]
 		"gold":
 			state.gold = maxi(state.gold + int(e.get("delta", 0)), 0)
-			return "Gold %s" % Srd.fmt_mod(int(e.get("delta", 0)))
+			return "金币 %s" % Srd.fmt_mod(int(e.get("delta", 0)))
 		"xp":
 			state.gain_xp(int(e.get("amount", 0)))
-			return "+%d XP" % int(e.get("amount", 0))
+			return "经验值 +%d" % int(e.get("amount", 0))
 		"recruit":
 			state.recruit(str(e.companion))
-			return "%s joins the party." % state.pack.character(str(e.companion)).get("name", e.companion)
+			return "%s 加入了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
 		"dismiss":
 			state.dismiss(str(e.companion))
-			return "%s leaves the party." % state.pack.character(str(e.companion)).get("name", e.companion)
+			return "%s 离开了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
 		"rest":
 			if str(e.get("type", "long")) == "short":
 				state.short_rest()
-				return "Short rest taken."
+				return "进行了短休。"
 			state.long_rest()
-			return "Long rest taken: HP and stamina restored."
+			return "进行了长休：生命值与体力已恢复。"
 		"alignment":
 			var axis := str(e.get("axis", "good_evil"))
 			var before_name := state.alignment_name()
 			state.change_alignment(axis, int(e.get("delta", 0)))
 			state.mark_rules(["house_morality"])
-			var label := str({"good_evil": "Good/Evil", "law_chaos": "Law/Chaos"}.get(axis, axis))
+			var label := Zh.axis(axis)
 			var after_name := state.alignment_name()
-			return "%s %s (%s%s)" % [label, Srd.fmt_mod(int(e.get("delta", 0))), after_name, "" if before_name == after_name else ", was " + before_name]
+			return "%s %s（%s%s）" % [label, Srd.fmt_mod(int(e.get("delta", 0))), after_name, "" if before_name == after_name else "，原为" + before_name]
 		"reputation":
 			var fac := str(e.faction)
 			var tier_before := Morality.rep_tier(int(state.reputation.get(fac, 0)))
@@ -195,7 +195,7 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			var rep := int(state.reputation[fac])
 			var fname = state.pack.faction(fac).get("name", fac)
 			var tier := Morality.rep_tier(rep)
-			return "%s reputation %s (%d, %s%s)" % [fname, Srd.fmt_mod(int(e.get("delta", 0))), rep, tier, "" if tier == tier_before else ", was " + tier_before]
+			return "%s 声望 %s（%d，%s%s）" % [fname, Srd.fmt_mod(int(e.get("delta", 0))), rep, tier, "" if tier == tier_before else "，原为" + tier_before]
 		"exclusive":
 			state.exclusive[str(e.group)] = str(e.get("choice", "locked"))
 			return ""

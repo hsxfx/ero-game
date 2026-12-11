@@ -37,10 +37,10 @@ func test_roll_sums_all_moral_terms() -> void:
 	d.rng.seed = 1
 	var m := MoralDie.roll(s, {"axis": "good_evil", "lean": 1}, d)
 	var labels: Array = m.parts.map(func(p): return p.label)
-	ok(labels.has("Alignment (Neutral Good)"), "alignment part %s" % str(labels))
-	ok(labels.has("Choice leaning"), "lean part")
+	ok(labels.has("阵营（中立善良）"), "alignment part %s" % str(labels))
+	ok(labels.has("选择倾向"), "lean part")
 	ok(labels.has("Corrupted"), "modifier part")
-	ok(labels.has("Companions (Lyra Thistledown)"), "companion pull")
+	ok(labels.has("同伴（%s）" % s.pack.character("lyra").get("name", "")), "companion pull")
 	eq(m.total, m.die_value + 2 + 1 - 1 + 1, "sum")
 	ok(s.used_rules.has("house_moral_die"), "wiki ref")
 
@@ -77,7 +77,7 @@ func test_dialogue_choice_branches_on_moral_total() -> void:
 	var r: SceneRunner = ctx[2]
 	r.start("survivor_fate")
 	_force_moral(d, 6, 0)
-	var res := r.choose(_pick(r, "Spare her"))
+	var res := r.choose(_pick(r, "饶了她"))
 	eq(res.check.moral.branch, "heroic", "lean 2 + die 0 on merciful -> heroic")
 	eq(s.reputation.wardens, 10, "heroic effects applied")
 	eq(r.node.id, "after_brawl", "next")
@@ -89,7 +89,7 @@ func test_dialogue_choice_branches_on_moral_total() -> void:
 	s.alignment.good_evil = -100
 	r.start("survivor_fate")
 	_force_moral(d, 6, -2)
-	res = r.choose(_pick(r, "Spare her"))
+	res = r.choose(_pick(r, "饶了她"))
 	# -2 die -4 alignment +2 lean = -4 -> evil on merciful table
 	eq(res.check.moral.total, -4, "total")
 	eq(res.check.moral.branch, "evil", "nature overrides intent")
@@ -105,13 +105,13 @@ func test_check_with_moral_branch() -> void:
 	r.start("brawl_start")
 	d.forced_d20 = [20]
 	_force_moral(d, 6, 0)
-	var res := r.choose(_pick(r, "nobody bleeds"))
+	var res := r.choose(_pick(r, "谁都不用流血"))
 	ok(res.check.success, "d20 success")
 	eq(res.check.moral.branch, "heroic", "align 100 -> +4 -> heroic")
 	ok(s.flags.get("brawl_done", false), "heroic branch resolves without a fight")
 	eq(r.node.id, "after_brawl", "branch next overrides base next")
 	ok(not s.pc().modifiers.any(func(m): return m.id == "cowed"), "branch can undo base effects")
-	ok(res.lines.any(func(l): return str(l).begins_with("Moral:")), "moral line logged")
+	ok(res.lines.any(func(l): return str(l).begins_with("道德骰：")), "moral line logged")
 
 
 func test_grey_falls_back_to_base_outcome() -> void:
@@ -122,7 +122,7 @@ func test_grey_falls_back_to_base_outcome() -> void:
 	r.start("brawl_start")
 	d.forced_d20 = [20]
 	_force_moral(d, 6, 0)
-	var res := r.choose(_pick(r, "nobody bleeds"))
+	var res := r.choose(_pick(r, "谁都不用流血"))
 	eq(res.check.moral.branch, "grey", "neutral -> grey")
 	eq(r.node.id, "brawl", "base next kept")
 	ok(s.pc().modifiers.any(func(m): return m.id == "cowed"), "base effects kept")

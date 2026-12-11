@@ -45,7 +45,7 @@ static func save(state: GameState, slot: String) -> Dictionary:
 	var rev := int(prev.get("header", {}).get("revision", 0)) + 1 if prev.get("ok", false) else 1
 	var env := make_envelope(state, slot, rev)
 	if not write_envelope(slot, env):
-		return {"ok": false, "error": "cannot write %s" % slot_path(slot)}
+		return {"ok": false, "error": "无法写入%s" % Zh.slot(slot)}
 	return {"ok": true, "envelope": env}
 
 
@@ -63,10 +63,10 @@ static func write_envelope(slot: String, env: Dictionary) -> bool:
 static func read_envelope(slot: String) -> Dictionary:
 	var p := slot_path(slot)
 	if not FileAccess.file_exists(p):
-		return {"ok": false, "error": "no save in slot %s" % slot}
+		return {"ok": false, "error": "%s中没有存档" % Zh.slot(slot)}
 	var j := JSON.new()
 	if j.parse(FileAccess.get_file_as_string(p)) != OK or typeof(j.data) != TYPE_DICTIONARY:
-		return {"ok": false, "error": "corrupt save %s" % slot}
+		return {"ok": false, "error": "%s已损坏" % Zh.slot(slot)}
 	var env: Dictionary = j.data
 	env.ok = true
 	return env
@@ -74,9 +74,9 @@ static func read_envelope(slot: String) -> Dictionary:
 
 static func verify(env: Dictionary) -> String:
 	if not env.has("data") or not env.has("checksum"):
-		return "malformed save"
+		return "存档格式错误"
 	if checksum(env.data) != str(env.checksum):
-		return "checksum mismatch"
+		return "存档校验失败（文件被改动）"
 	return ""
 
 
@@ -94,11 +94,11 @@ static func apply_envelope(state: GameState, env: Dictionary) -> Dictionary:
 		return {"ok": false, "error": err}
 	var h: Dictionary = env.get("header", {})
 	if str(h.get("pack_id", "")) != state.pack.id:
-		return {"ok": false, "error": "save is for pack %s, loaded pack is %s" % [h.get("pack_id", "?"), state.pack.id]}
+		return {"ok": false, "error": "该存档属于其他内容包，当前内容包为《%s》" % state.pack.title}
 	state.load_save(env.data)
 	var out := {"ok": true}
 	if str(h.get("pack_version", "")) != state.pack.version:
-		out.warning = "save made with pack v%s, running v%s" % [h.get("pack_version", "?"), state.pack.version]
+		out.warning = "存档来自内容包版本 %s，当前版本 %s" % [h.get("pack_version", "?"), state.pack.version]
 	return out
 
 

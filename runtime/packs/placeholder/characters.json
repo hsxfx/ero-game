@@ -3,7 +3,7 @@
   {
    "id": "pc_rowan",
    "kind": "pc",
-   "name": "Rowan Vale",
+   "name": "罗文·韦尔",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -35,7 +35,7 @@
    "attacks": [
     {
      "id": "longsword",
-     "name": "Longsword",
+     "name": "长剑",
      "ability": "str",
      "proficient": true,
      "damage": "1d8",
@@ -44,7 +44,7 @@
     },
     {
      "id": "handaxe",
-     "name": "Handaxe (thrown)",
+     "name": "手斧（投掷）",
      "ability": "str",
      "proficient": true,
      "damage": "1d6",
@@ -55,7 +55,7 @@
    "features": [
     {
      "id": "second_wind",
-     "name": "Second Wind",
+     "name": "回气",
      "type": "heal",
      "action": "bonus",
      "heal": "1d10+level",
@@ -74,7 +74,7 @@
   {
    "id": "lyra",
    "kind": "companion",
-   "name": "Lyra Thistledown",
+   "name": "莱拉·蓟丝",
    "age": 27,
    "ancestry": "elf",
    "class": "cleric",
@@ -105,7 +105,7 @@
    "attacks": [
     {
      "id": "mace",
-     "name": "Mace",
+     "name": "硬头锤",
      "ability": "str",
      "proficient": true,
      "damage": "1d6",
@@ -135,12 +135,12 @@
    },
    "combat_role": "support",
    "default_mode": "follow",
-   "bio": "A wandering temple healer with a wicked laugh and no patience for bandits."
+   "bio": "四处游方的神殿医者，笑声促狭，对强盗毫无耐心。"
   },
   {
    "id": "mirelle",
    "kind": "companion",
-   "name": "Mirelle Oakhart",
+   "name": "米蕾尔·橡心",
    "age": 31,
    "ancestry": "elf",
    "class": "fighter",
@@ -169,7 +169,7 @@
    "attacks": [
     {
      "id": "spear",
-     "name": "Spear",
+     "name": "长矛",
      "ability": "str",
      "proficient": true,
      "damage": "1d6",
@@ -180,13 +180,13 @@
    "features": [
     {
      "id": "protection",
-     "name": "Protection",
+     "name": "护卫",
      "type": "guard",
      "action": "free"
     },
     {
      "id": "second_wind",
-     "name": "Second Wind",
+     "name": "回气",
      "type": "heal",
      "action": "bonus",
      "heal": "1d10+level",
@@ -207,12 +207,12 @@
    },
    "combat_role": "tank",
    "default_mode": "defend",
-   "bio": "Border warden, shield first, questions later."
+   "bio": "边境守卫，先举盾，再问话。"
   },
   {
    "id": "faelwen",
    "kind": "npc",
-   "name": "Faelwen",
+   "name": "菲尔温",
    "age": 140,
    "ancestry": "elf",
    "level": 2,
@@ -237,12 +237,12 @@
    "values": {
     "good_evil": 1
    },
-   "bio": "Owner of the Lantern-Leaf. Runs the dice table, and the rumours."
+   "bio": "灯叶酒馆的老板娘。骰子桌归她管，流言也归她管。"
   },
   {
    "id": "vessa",
    "kind": "npc",
-   "name": "Vessa Thornback",
+   "name": "薇莎·棘背",
    "age": 29,
    "ancestry": "human",
    "level": 2,
@@ -268,12 +268,12 @@
     "good_evil": -1,
     "law_chaos": -1
    },
-   "bio": "Lieutenant of the Thornback crew. Sharp knives, sharper appetites."
+   "bio": "棘背帮的副手。刀子快，胃口更大。"
   },
   {
    "id": "bandit",
    "kind": "monster",
-   "name": "Bandit",
+   "name": "强盗",
    "level": 1,
    "proficiency_bonus": 2,
    "xp": 25,
@@ -291,7 +291,7 @@
    "attacks": [
     {
      "id": "scimitar",
-     "name": "Scimitar",
+     "name": "弯刀",
      "to_hit": 3,
      "damage": "1d6+1",
      "damage_type": "slashing",
@@ -303,7 +303,7 @@
   {
    "id": "wolf",
    "kind": "monster",
-   "name": "Wolf",
+   "name": "狼",
    "level": 1,
    "proficiency_bonus": 2,
    "xp": 50,
@@ -321,7 +321,7 @@
    "attacks": [
     {
      "id": "bite",
-     "name": "Bite",
+     "name": "啮咬",
      "to_hit": 4,
      "damage": "2d4+2",
      "damage_type": "piercing",
@@ -336,7 +336,7 @@
    "features": [
     {
      "id": "pack_tactics",
-     "name": "Pack Tactics",
+     "name": "群体战术",
      "type": "passive"
     }
    ],
@@ -345,7 +345,7 @@
   {
    "id": "thornback_hexer",
    "kind": "monster",
-   "name": "Thornback Hexer",
+   "name": "棘背咒术师",
    "level": 4,
    "proficiency_bonus": 2,
    "xp": 200,
@@ -368,7 +368,7 @@
    "attacks": [
     {
      "id": "dagger",
-     "name": "Dagger",
+     "name": "匕首",
      "to_hit": 4,
      "damage": "1d4+2",
      "damage_type": "piercing",
@@ -378,7 +378,7 @@
    "features": [
     {
      "id": "multiattack",
-     "name": "Multiattack",
+     "name": "多重攻击",
      "type": "multiattack",
      "attacks": [
       "dagger",

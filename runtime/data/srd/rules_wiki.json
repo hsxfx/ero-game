@@ -1,384 +1,384 @@
 {
- "attribution": "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Entries below are condensed and adapted; ero-game house rules are marked separately.",
+ "attribution": "本作包含取自 Wizards of the Coast LLC（威世智）《系统参考文档 5.1》（“SRD 5.1”）的内容，原文见 https://dnd.wizards.com/resources/systems-reference-document。SRD 5.1 依据知识共享署名 4.0 国际许可协议（Creative Commons Attribution 4.0 International License）授权，协议全文见 https://creativecommons.org/licenses/by/4.0/legalcode。以下条目为节选改写的中文译文；本作自定规则另行标注。",
  "license": "CC-BY-4.0 (SRD entries); house entries MIT with the project",
  "entries": [
   {
    "id": "ability_scores",
-   "title": "Ability Scores",
-   "category": "Core",
+   "title": "属性值",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "Six abilities describe a creature: Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Each score (usually 1-30) gives a modifier equal to (score - 10) / 2, rounded down. A score of 10-11 is +0; 14-15 is +2; 8-9 is -1."
+   "body": "描述生物的六项属性：力量、敏捷、体质、智力、感知、魅力。每项属性值（通常为 1–30）提供一个调整值，等于（属性值 − 10）÷ 2，向下取整。10–11 为 +0，14–15 为 +2，8–9 为 −1。"
   },
   {
    "id": "ability_checks",
-   "title": "Ability Checks",
-   "category": "Core",
+   "title": "属性检定",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "When the outcome of an action is uncertain, roll a d20, add the relevant ability modifier and any applicable bonuses, and compare the total to a Difficulty Class (DC). Meet or beat the DC to succeed. Unlike attacks, a natural 20 or 1 on an ability check has no special effect."
+   "body": "当行动的结果不确定时，掷一枚 d20，加上相应的属性调整值及适用的加值，与难度等级比较。总值达到或超过难度即为成功。与攻击不同，属性检定掷出天然 20 或天然 1 没有特殊效果。"
   },
   {
    "id": "difficulty_class",
-   "title": "Difficulty Classes",
-   "category": "Core",
+   "title": "难度等级",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "Typical DCs: Very easy 5, Easy 10, Medium 15, Hard 20, Very hard 25, Nearly impossible 30."
+   "body": "常见难度：非常简单 5，简单 10，中等 15，困难 20，非常困难 25，几乎不可能 30。"
   },
   {
    "id": "skills",
-   "title": "Skills",
-   "category": "Core",
+   "title": "技能",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "Each skill is tied to an ability (e.g. Athletics to Strength, Stealth to Dexterity, Persuasion to Charisma). If you are proficient in a skill, add your proficiency bonus to checks with it. Expertise doubles that bonus."
+   "body": "每项技能都与一项属性关联（例如运动对应力量，隐匿对应敏捷，游说对应魅力）。熟练某项技能时，用它进行检定可加上熟练加值。专精使该加值翻倍。"
   },
   {
    "id": "proficiency_bonus",
-   "title": "Proficiency Bonus",
-   "category": "Core",
+   "title": "熟练加值",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "Your proficiency bonus is +2 at levels 1-4, +3 at 5-8, +4 at 9-12, +5 at 13-16 and +6 at 17-20. It is added to attacks with proficient weapons, proficient skills and saving throws, and spell save DCs. It is never added more than once to the same roll."
+   "body": "熟练加值在 1–4 级为 +2，5–8 级为 +3，9–12 级为 +4，13–16 级为 +5，17–20 级为 +6。它加在熟练武器的攻击、熟练技能、熟练豁免以及法术豁免难度上。同一次掷骰中最多只加一次。"
   },
   {
    "id": "advantage_disadvantage",
-   "title": "Advantage and Disadvantage",
-   "category": "Core",
+   "title": "优势与劣势",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "With advantage, roll two d20s and use the higher; with disadvantage, use the lower. Multiple sources do not stack. If you have both advantage and disadvantage, they cancel and you roll one d20."
+   "body": "具有优势时，掷两枚 d20 取较高者；具有劣势时取较低者。多个来源不叠加。同时具有优势和劣势时两者抵消，只掷一枚 d20。"
   },
   {
    "id": "saving_throws",
-   "title": "Saving Throws",
-   "category": "Core",
+   "title": "豁免检定",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "A saving throw resists a spell, trap or other threat: roll a d20, add the ability modifier and your proficiency bonus if proficient in that save. The DC is set by the effect; for spells it is 8 + proficiency bonus + spellcasting ability modifier."
+   "body": "豁免检定用于抵抗法术、陷阱或其他威胁：掷一枚 d20，加上属性调整值；若熟练该豁免，再加熟练加值。难度由效果决定；法术的难度为 8 + 熟练加值 + 施法属性调整值。"
   },
   {
    "id": "contests",
-   "title": "Contests",
-   "category": "Core",
+   "title": "对抗检定",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "When two creatures oppose each other, both make checks. The higher total wins. On a tie, the situation stays as it was before the contest."
+   "body": "两个生物相互较量时，双方各自进行检定，总值高者获胜。平手时，局面保持对抗前的状态。"
   },
   {
    "id": "group_checks",
-   "title": "Group Checks",
-   "category": "Core",
+   "title": "群体检定",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "When a group attempts something together, each member makes the check. If at least half the group succeeds, the whole group succeeds."
+   "body": "一群人共同尝试某事时，每名成员各自检定。至少半数成功，则整个群体成功。"
   },
   {
    "id": "passive_checks",
-   "title": "Passive Checks",
-   "category": "Core",
+   "title": "被动检定",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "A passive check is 10 + all modifiers that normally apply. Advantage adds 5; disadvantage subtracts 5. It is used for checks made without rolling, such as noticing a hidden threat (passive Perception)."
+   "body": "被动检定值 = 10 + 通常适用的全部调整值。具有优势 +5，具有劣势 −5。用于无需掷骰的检定，例如察觉隐藏的威胁（被动察觉）。"
   },
   {
    "id": "initiative",
-   "title": "Initiative",
-   "category": "Combat",
+   "title": "先攻",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "At the start of combat, every participant makes a Dexterity check to determine initiative. Creatures act in order from highest to lowest; the order stays the same every round."
+   "body": "战斗开始时，每名参与者进行一次敏捷检定决定先攻。生物按先攻从高到低依次行动，每轮顺序不变。"
   },
   {
    "id": "combat_turns",
-   "title": "Rounds and Turns",
-   "category": "Combat",
+   "title": "轮与回合",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Combat proceeds in rounds of about six seconds. On your turn you can move and take one action. You may also take one bonus action if a feature allows it, and one reaction per round, which can happen on another creature's turn."
+   "body": "战斗以约六秒为一轮推进。在你的回合中，你可以移动并执行一个动作。若某项特性允许，你还可以执行一个附赠动作；每轮另有一次反应，可以在其他生物的回合中使用。"
   },
   {
    "id": "actions_in_combat",
-   "title": "Actions in Combat",
-   "category": "Combat",
+   "title": "战斗中的动作",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Common actions include Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search and Use an Object (such as drinking a potion)."
+   "body": "常见动作包括：攻击、施法、疾走、撤离、闪避、协助、躲藏、预备、搜索以及使用物品（例如喝下药水）。"
   },
   {
    "id": "dodge",
-   "title": "Dodge",
-   "category": "Combat",
+   "title": "闪避",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Until the start of your next turn, attack rolls against you have disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage."
+   "body": "直到你的下个回合开始前，只要你能看见攻击者，针对你的攻击检定具有劣势，并且你的敏捷豁免具有优势。"
   },
   {
    "id": "reactions",
-   "title": "Reactions",
-   "category": "Combat",
+   "title": "反应",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "A reaction is an instant response to a trigger and can be used once per round. Example: the Protection fighting style lets a creature with a shield impose disadvantage on an attack against an adjacent ally."
+   "body": "反应是对触发条件的即时回应，每轮可用一次。例如“护卫”战斗风格让持盾的生物对一名相邻盟友所受的攻击施加劣势。"
   },
   {
    "id": "attack_rolls",
-   "title": "Attack Rolls",
-   "category": "Combat",
+   "title": "攻击检定",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Roll a d20 and add your ability modifier (Strength for melee, Dexterity for ranged or finesse) plus your proficiency bonus if proficient. If the total equals or exceeds the target's Armor Class, the attack hits. A natural 1 always misses; a natural 20 always hits."
+   "body": "掷一枚 d20，加上属性调整值（近战用力量，远程或灵巧武器用敏捷）；若熟练，再加熟练加值。总值达到或超过目标的护甲等级即命中。天然 1 必定未命中，天然 20 必定命中。"
   },
   {
    "id": "armor_class",
-   "title": "Armor Class",
-   "category": "Combat",
+   "title": "护甲等级",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Armor Class (AC) represents how hard a creature is to hit, determined by armor, shield, Dexterity and other features."
+   "body": "护甲等级表示生物有多难被击中，由护甲、盾牌、敏捷及其他特性决定。"
   },
   {
    "id": "damage_rolls",
-   "title": "Damage Rolls",
-   "category": "Combat",
+   "title": "伤害掷骰",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "On a hit, roll the weapon or spell's damage dice and add the same ability modifier used for the attack. Damage reduces hit points."
+   "body": "命中后，掷武器或法术的伤害骰，并加上攻击时使用的同一属性调整值。伤害会减少生命值。"
   },
   {
    "id": "critical_hits",
-   "title": "Critical Hits",
-   "category": "Combat",
+   "title": "重击",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "On a natural 20 attack roll, roll all of the attack's damage dice twice and add them together, then add modifiers as normal. Melee hits against an unconscious creature within 5 feet are also critical."
+   "body": "攻击检定掷出天然 20 时，将该攻击的所有伤害骰掷两次相加，再照常加上调整值。对 5 尺内昏迷生物的近战命中同样视为重击。"
   },
   {
    "id": "dropping_to_0_hp",
-   "title": "Dropping to 0 Hit Points",
-   "category": "Combat",
+   "title": "生命值降至 0",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Monsters typically die at 0 hit points. A player character at 0 falls unconscious. If the leftover damage equals or exceeds their hit point maximum, they die instantly. Any healing brings them back to consciousness."
+   "body": "怪物在生命值为 0 时通常死亡。玩家角色降至 0 时陷入昏迷；若溢出的伤害达到或超过其生命值上限，则当场死亡。任何治疗都能让其恢复意识。"
   },
   {
    "id": "death_saving_throws",
-   "title": "Death Saving Throws",
-   "category": "Combat",
+   "title": "死亡豁免",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "An unconscious character at 0 HP rolls a d20 at the start of each turn: 10 or higher is a success, lower is a failure. Three successes: stable. Three failures: death. A natural 1 counts as two failures; a natural 20 restores 1 HP. Taking damage at 0 HP adds a failure (two on a critical)."
+   "body": "生命值为 0 的昏迷角色在每回合开始时掷一枚 d20：10 或以上为成功，否则为失败。累计三次成功：伤势稳定。累计三次失败：死亡。天然 1 计为两次失败，天然 20 恢复 1 点生命值。生命值为 0 时受到伤害计一次失败（重击计两次）。"
   },
   {
    "id": "resting",
-   "title": "Resting",
-   "category": "Adventuring",
+   "title": "休息",
+   "category": "冒险",
    "source": "srd5.1",
-   "body": "A short rest (an hour) lets characters recover some features. A long rest (eight hours) restores all lost hit points and most expended resources such as spell slots."
+   "body": "短休（一小时）让角色恢复部分特性。长休（八小时）恢复所有失去的生命值以及大多数已消耗的资源，例如法术位。"
   },
   {
    "id": "conditions",
-   "title": "Conditions",
-   "category": "Adventuring",
+   "title": "状态",
+   "category": "冒险",
    "source": "srd5.1",
-   "body": "Conditions alter capabilities. Blinded: attacks against you have advantage, your attacks have disadvantage. Frightened: disadvantage on checks and attacks while the source is in sight. Grappled: speed 0. Incapacitated: no actions or reactions. Invisible: attacks against you have disadvantage, yours have advantage. Paralyzed / Stunned: incapacitated, automatically fail Strength and Dexterity saves, attacks against you have advantage; a melee hit on a paralyzed creature is a critical hit. Petrified: incapacitated, auto-fail Strength and Dexterity saves. Poisoned: disadvantage on attacks and ability checks. Prone: your attacks have disadvantage; melee attacks against you have advantage, ranged attacks disadvantage; standing up costs half your movement. Restrained: speed 0, your attacks and Dexterity saves have disadvantage, attacks against you have advantage. Unconscious: incapacitated, drops prone, auto-fails Strength and Dexterity saves, attacks against you have advantage and melee hits are critical."
+   "body": "状态会改变生物的能力。目盲：针对你的攻击具有优势，你的攻击具有劣势。恐慌：恐惧来源在视线内时，你的检定和攻击具有劣势。受擒：速度为 0。失能：无法执行动作或反应。隐形：针对你的攻击具有劣势，你的攻击具有优势。麻痹／震慑：失能，力量和敏捷豁免自动失败，针对你的攻击具有优势；对麻痹生物的近战命中为重击。石化：失能，力量和敏捷豁免自动失败。中毒：攻击和属性检定具有劣势。倒地：你的攻击具有劣势；针对你的近战攻击具有优势，远程攻击具有劣势；起身消耗一半移动力。束缚：速度为 0，你的攻击和敏捷豁免具有劣势，针对你的攻击具有优势。昏迷：失能并倒地，力量和敏捷豁免自动失败，针对你的攻击具有优势，近战命中为重击。"
   },
   {
    "id": "spellcasting",
-   "title": "Spellcasting",
-   "category": "Magic",
+   "title": "施法",
+   "category": "魔法",
    "source": "srd5.1",
-   "body": "Casters expend spell slots to cast leveled spells; cantrips cost nothing. Spell save DC = 8 + proficiency bonus + spellcasting ability modifier. Spell attack bonus = proficiency bonus + spellcasting ability modifier."
+   "body": "施法者消耗法术位来施放一环及以上的法术；戏法不消耗法术位。法术豁免难度 = 8 + 熟练加值 + 施法属性调整值。法术攻击加值 = 熟练加值 + 施法属性调整值。"
   },
   {
    "id": "character_advancement",
-   "title": "Character Advancement",
-   "category": "Adventuring",
+   "title": "角色成长",
+   "category": "冒险",
    "source": "srd5.1",
-   "body": "Characters gain experience points (XP) and advance at thresholds: 300 XP for level 2, 900 for 3, 2,700 for 4, 6,500 for 5. Each level raises hit points; proficiency bonus increases at levels 5, 9, 13 and 17."
+   "body": "角色获得经验值，达到门槛即升级：2 级 300，3 级 900，4 级 2,700，5 级 6,500。每次升级提高生命值；熟练加值在 5、9、13、17 级提升。"
   },
   {
    "id": "house_charm",
-   "title": "Charm (house rule)",
-   "category": "ero-game",
+   "title": "魅惑（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Charm is an ero-game resource earned in story and intimate scenes. Every 20 Charm grants +1 to all Charisma checks (maximum +3). Charm does not apply to attacks or saving throws."
+   "body": "魅惑是在剧情和亲密场景中获得的本作资源。每 20 点魅惑使所有魅力检定 +1（最多 +3）。魅惑不作用于攻击或豁免。"
   },
   {
    "id": "house_stamina",
-   "title": "Stamina (house rule)",
-   "category": "ero-game",
+   "title": "体力（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Stamina (default 10) is spent by intimate scene options and some story actions. At 0 stamina you are Spent: disadvantage on Strength, Dexterity and Constitution checks. A long rest restores stamina."
+   "body": "体力（默认 10 点）会被亲密场景选项和部分剧情行动消耗。体力为 0 时你会精疲力竭：力量、敏捷、体质检定具有劣势。长休恢复体力。"
   },
   {
    "id": "house_intimacy",
-   "title": "Intimate Scenes (house rule)",
-   "category": "ero-game",
+   "title": "亲密场景（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Intimate scenes are part of the main story and always resolve into numbers: options cost stamina, may call for a check, and grant charm, affinity, temporary modifiers (e.g. +1 to Persuasion until the next long rest) or stat changes. If your affinity with a partner is 10 or more, checks in that scene have advantage. All participants are consenting adults."
+   "body": "亲密场景是主线剧情的一部分，结果总会落实为数值：选项消耗体力，可能需要检定，并带来魅惑、好感、临时调整（例如下次长休前游说 +1）或属性变化。与对方的好感达到 10 或以上时，该场景中的检定具有优势。所有参与者都是自愿的成年人。"
   },
   {
    "id": "house_companion_modes",
-   "title": "Companion Modes (house rule)",
-   "category": "ero-game",
+   "title": "同伴模式（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "You control only your character. Companions follow one of three modes. Follow: focus your last target and heal allies below 25% HP. Attack: hunt the weakest enemy with the highest-damage option. Defend: guard you with their reaction, heal you below 50% HP and strike whoever hit you."
+   "body": "你只操控自己的角色。同伴遵循三种模式之一。跟随：集火你上一个目标，并治疗生命值低于 25% 的盟友。进攻：用伤害最高的手段猎杀最弱的敌人。守护：用反应保护你，在你生命值低于 50% 时治疗你，并反击打伤你的敌人。"
   },
   {
    "id": "house_defeat",
-   "title": "Defeat, yielding and death (house rule)",
-   "category": "ero-game",
+   "title": "战败、认输与死亡（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Only your character's death ends the game: three failed death saving throws, or damage that leaves you at 0 HP with at least your hit point maximum left over. Anything else is a setback, and the story continues. If the whole party is knocked out, everyone comes to at 1 HP and is Injured (-1 to checks and attacks until a long rest). The scene then follows its defeat branch, which may mean capture, lost reputation, a companion leaving or a door that stays closed. You can also Yield during a fight to give up without being injured. After a won fight, downed allies are stabilized at 1 HP. Failed checks never end the game, and damage outside combat leaves you at 1 HP at worst."
+   "body": "只有你的角色死亡才会结束游戏：三次死亡豁免失败，或使你降至 0 生命值后溢出的伤害不低于你的生命值上限。其他一切都只是挫折，故事会继续。若全队被击倒，所有人以 1 点生命值苏醒并负伤（检定与攻击 −1，直到长休）。随后场景进入战败分支，可能意味着被俘、声望下降、同伴离去或一扇再也打不开的门。战斗中你也可以认输，放弃战斗而不负伤。打赢之后，倒地的盟友以 1 点生命值稳定下来。检定失败永远不会结束游戏，战斗外的伤害最多让你剩下 1 点生命值。"
   },
   {
    "id": "alignment",
-   "title": "Alignment",
-   "category": "Core",
+   "title": "阵营",
+   "category": "核心规则",
    "source": "srd5.1",
-   "body": "Alignment broadly describes a creature's moral and personal attitudes on two axes: law versus chaos and good versus evil. The nine combinations are Lawful Good, Neutral Good, Chaotic Good, Lawful Neutral, Neutral, Chaotic Neutral, Lawful Evil, Neutral Evil and Chaotic Evil."
+   "body": "阵营概括了生物在两条轴上的道德与处世态度：守序与混乱、善良与邪恶。九种组合为守序善良、中立善良、混乱善良、守序中立、绝对中立、混乱中立、守序邪恶、中立邪恶、混乱邪恶。"
   },
   {
    "id": "house_morality",
-   "title": "Morality and Paths (house rule)",
-   "category": "ero-game",
+   "title": "道德与道路（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Your choices move two hidden-to-numbers axes, Good/Evil and Law/Chaos, each from -100 to +100. At +/-25 or beyond, your alignment shifts (e.g. Chaotic Evil). Some choices are mutually exclusive: taking one closes the others for good. Heroic and villainous routes are both fully playable, including their adult scenes; every participant is a consenting adult either way. NPCs who share your values give +1/+2 on Charisma checks; those who oppose them give -1/-2."
+   "body": "你的选择会推动两条以数值记录的轴：善恶与秩序，范围均为 −100 到 +100。达到 ±25 或以上时，你的阵营随之改变（例如混乱邪恶）。有些选择互相排斥：选了一个，其余的就永久关闭。英雄路线与恶徒路线都可以完整游玩，包括其中的成人场景；无论哪条路线，所有参与者都是自愿的成年人。与你价值观相同的人物在魅力检定上给你 +1／+2，价值观相悖的给 −1／−2。"
   },
   {
    "id": "house_reputation",
-   "title": "Reputation (house rule)",
-   "category": "ero-game",
+   "title": "声望（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Each faction tracks your reputation from -100 to +100: Hated (below -60), Distrusted (below -20), Neutral, Trusted (20+), Revered (60+). Every 20 points gives +1 (or -1 when negative, max +/-3) to Charisma checks with members of that faction. Deeds - including who you are seen leaving a back room with - can raise or sink it."
+   "body": "每个势力都记录你的声望，范围 −100 到 +100：仇视（低于 −60）、猜忌（低于 −20）、中立、信任（20 以上）、崇敬（60 以上）。每 20 点使你对该势力成员的魅力检定 +1（为负时 −1，最多 ±3）。你的所作所为——包括被人看见和谁一起走出后屋——都会让声望升降。"
   },
   {
    "id": "house_moral_die",
-   "title": "Moral Die (house rule)",
-   "category": "ero-game",
+   "title": "道德骰（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "Some checks and choices roll a moral die alongside the d20. The d20 still decides success or failure; the moral die decides how it plays out. Moral total = signed die (d6 gives -2, -1, 0, 0, +1, +2) + your alignment on the relevant axis / 25 (rounded toward zero, -4 to +4) + the leaning of the choice you picked + moral modifiers from effects + companion pull (each companion with affinity 5+ who cares about that axis nudges +/-1, max +/-2). The pack's table maps the total to a branch: by default -3 or lower is Evil, -2 to +2 is Grey, +3 or higher is Heroic."
+   "body": "部分检定和选择会在 d20 之外额外掷一枚道德骰。d20 仍决定成败，道德骰决定事情如何展开。道德总值 = 带符号的骰值（d6 对应 −2、−1、0、0、+1、+2）+ 你在相应轴上的阵营值 ÷ 25（向零取整，−4 到 +4）+ 所选选项的倾向 + 效果带来的道德调整 + 同伴的影响（每名好感 5 以上且在意该轴的同伴推动 ±1，最多 ±2）。内容包的对照表把总值映射到分支：默认 −3 及以下为邪恶，−2 到 +2 为灰色，+3 及以上为英雄。"
   },
   {
    "id": "opportunity_attacks",
-   "title": "Opportunity Attacks",
-   "category": "Combat",
+   "title": "借机攻击",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "You can make an opportunity attack when a hostile creature you can see moves out of your reach: use your reaction to make one melee attack against it. A creature that takes the Disengage action doesn't provoke. In ero-game's gridless combat, moving out of reach means withdrawing from melee or switching to a melee target you aren't engaged with."
+   "body": "当你能看见的敌对生物离开你的触及范围时，你可以用反应对它进行一次近战攻击，即借机攻击。执行了撤离动作的生物不会引发借机攻击。在本作无格子的战斗中，离开触及范围指的是脱离近战，或转而攻击一个并未与你交战的近战目标。"
   },
   {
    "id": "disengage",
-   "title": "Disengage",
-   "category": "Combat",
+   "title": "撤离",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "If you take the Disengage action, your movement doesn't provoke opportunity attacks for the rest of the turn."
+   "body": "执行撤离动作后，你在本回合余下时间的移动不会引发借机攻击。"
   },
   {
    "id": "help",
-   "title": "Help",
-   "category": "Combat",
+   "title": "协助",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "You lend aid to another creature. When you take the Help action in combat, the next attack roll your ally makes before your next turn has advantage."
+   "body": "你为另一个生物提供帮助。在战斗中执行协助动作后，你的盟友在你下个回合前进行的下一次攻击检定具有优势。"
   },
   {
    "id": "multiattack",
-   "title": "Multiattack & Extra Attack",
-   "category": "Combat",
+   "title": "多重攻击与额外攻击",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Some creatures can make several attacks with one Attack action (Multiattack lists which). Characters with the Extra Attack feature attack twice instead of once when they take the Attack action."
+   "body": "有些生物执行一次攻击动作即可进行多次攻击（多重攻击会列出具体内容）。拥有“额外攻击”特性的角色执行攻击动作时攻击两次而非一次。"
   },
   {
    "id": "damage_resistance",
-   "title": "Damage Resistance and Vulnerability",
-   "category": "Combat",
+   "title": "伤害抗性与易伤",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Resistance to a damage type halves that damage (rounded down); vulnerability doubles it; immunity means the damage is ignored. Resistance and vulnerability are applied after all other modifiers to damage."
+   "body": "对某种伤害类型具有抗性时，该伤害减半（向下取整）；易伤时伤害翻倍；免疫则无视该伤害。抗性与易伤在其他所有伤害调整之后结算。"
   },
   {
    "id": "spell_slots",
-   "title": "Spell Slots",
-   "category": "Spellcasting",
+   "title": "法术位",
+   "category": "施法",
    "source": "srd5.1",
-   "body": "Casting a spell of 1st level or higher expends a slot of that level or higher. Cast with a higher-level slot, many spells grow stronger (more dice, darts or targets). Cantrips cost no slot and their damage grows at character levels 5, 11 and 17. Slots return after a long rest."
+   "body": "施放一环或更高的法术会消耗一个该环级或更高的法术位。用更高环的法术位施放时，许多法术会变强（更多伤害骰、飞弹或目标）。戏法不消耗法术位，其伤害在角色 5、11、17 级时提升。长休后法术位恢复。"
   },
   {
    "id": "concentration",
-   "title": "Concentration",
-   "category": "Spellcasting",
+   "title": "专注",
+   "category": "施法",
    "source": "srd5.1",
-   "body": "Some spells require concentration to stay active. You lose concentration if you cast another concentration spell, are incapacitated or killed, or fail a Constitution saving throw after taking damage (DC 10 or half the damage taken, whichever is higher; one save per source of damage)."
+   "body": "有些法术需要专注才能维持。以下情况会使你失去专注：施放另一个需要专注的法术、陷入失能或死亡、受到伤害后体质豁免失败（难度为 10 或所受伤害的一半，取较高者；每个伤害来源各豁免一次）。"
   },
   {
    "id": "shove",
-   "title": "Shoving a Creature",
-   "category": "Combat",
+   "title": "推撞",
+   "category": "战斗",
    "source": "srd5.1",
-   "body": "Using the Attack action, you can shove a creature: make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics). If you win, you knock the target prone."
+   "body": "你可以用攻击动作推撞一个生物：进行力量（运动）检定，与目标的力量（运动）或敏捷（杂技）对抗。若你获胜，目标倒地。"
   },
   {
    "id": "spell_sacred_flame",
-   "title": "Sacred Flame (Cantrip evocation)",
-   "category": "Spells",
+   "title": "圣焰（戏法·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Flame-like radiance descends on a creature you can see. DEX save or take 1d8 radiant damage (no benefit from cover). Damage increases by 1d8 at 5th, 11th and 17th level."
+   "body": "火焰般的光辉降落在一个你能看见的生物身上。目标须进行敏捷豁免，失败则受到 1d8 光耀伤害（掩护无效）。伤害在 5、11、17 级时各增加 1d8。"
   },
   {
    "id": "spell_fire_bolt",
-   "title": "Fire Bolt (Cantrip evocation)",
-   "category": "Spells",
+   "title": "火焰箭（戏法·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Ranged spell attack; on a hit the target takes 1d10 fire damage. Damage increases by 1d10 at 5th, 11th and 17th level."
+   "body": "远程法术攻击；命中时目标受到 1d10 火焰伤害。伤害在 5、11、17 级时各增加 1d10。"
   },
   {
    "id": "spell_ray_of_frost",
-   "title": "Ray of Frost (Cantrip evocation)",
-   "category": "Spells",
+   "title": "冷冻射线（戏法·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Ranged spell attack; on a hit the target takes 1d8 cold damage and its speed drops by 10 feet until the start of your next turn."
+   "body": "远程法术攻击；命中时目标受到 1d8 冷冻伤害，且速度降低 10 尺，直到你的下个回合开始。"
   },
   {
    "id": "spell_magic_missile",
-   "title": "Magic Missile (Level 1 evocation)",
-   "category": "Spells",
+   "title": "魔法飞弹（一环·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Three glowing darts automatically hit; each deals 1d4+1 force damage. One extra dart per slot level above 1st."
+   "body": "三枚发光的飞弹自动命中，每枚造成 1d4+1 力场伤害。每高于一环的法术位多一枚飞弹。"
   },
   {
    "id": "spell_guiding_bolt",
-   "title": "Guiding Bolt (Level 1 evocation)",
-   "category": "Spells",
+   "title": "光导箭（一环·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Ranged spell attack; on a hit 4d6 radiant damage, and the next attack roll against the target before the end of your next turn has advantage. +1d6 per slot level above 1st."
+   "body": "远程法术攻击；命中时造成 4d6 光耀伤害，且在你的下个回合结束前，针对该目标的下一次攻击检定具有优势。每高于一环的法术位 +1d6。"
   },
   {
    "id": "spell_burning_hands",
-   "title": "Burning Hands (Level 1 evocation)",
-   "category": "Spells",
+   "title": "燃烧之手（一环·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "A 15-foot cone of flame. Each creature in it makes a DEX save, taking 3d6 fire damage on a failure or half on a success. +1d6 per slot level above 1st."
+   "body": "15 尺锥形火焰。范围内每个生物进行敏捷豁免，失败受到 3d6 火焰伤害，成功则减半。每高于一环的法术位 +1d6。"
   },
   {
    "id": "spell_cure_wounds",
-   "title": "Cure Wounds (Level 1 evocation)",
-   "category": "Spells",
+   "title": "疗伤术（一环·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "A creature you touch regains 1d8 + your spellcasting modifier hit points. +1d8 per slot level above 1st."
+   "body": "你触碰的一个生物恢复 1d8 + 你的施法调整值点生命值。每高于一环的法术位 +1d8。"
   },
   {
    "id": "spell_healing_word",
-   "title": "Healing Word (Level 1 evocation)",
-   "category": "Spells",
+   "title": "治愈真言（一环·塑能）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Bonus action: a creature you can see regains 1d4 + your spellcasting modifier hit points. +1d4 per slot level above 1st."
+   "body": "附赠动作：一个你能看见的生物恢复 1d4 + 你的施法调整值点生命值。每高于一环的法术位 +1d4。"
   },
   {
    "id": "spell_bless",
-   "title": "Bless (Level 1 enchantment)",
-   "category": "Spells",
+   "title": "祝福术（一环·附魔）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Up to three creatures add 1d4 to attack rolls and saving throws for the duration (concentration, up to 1 minute). One extra target per slot level above 1st. Concentration."
+   "body": "至多三个生物在持续时间内的攻击检定和豁免检定加 1d4（专注，至多 1 分钟）。每高于一环的法术位多一个目标。需要专注。"
   },
   {
    "id": "spell_shield_of_faith",
-   "title": "Shield of Faith (Level 1 abjuration)",
-   "category": "Spells",
+   "title": "信仰护盾（一环·防护）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "Bonus action: a creature gains +2 AC for the duration (concentration, up to 10 minutes). Concentration."
+   "body": "附赠动作：一个生物在持续时间内护甲等级 +2（专注，至多 10 分钟）。需要专注。"
   },
   {
    "id": "spell_hold_person",
-   "title": "Hold Person (Level 2 enchantment)",
-   "category": "Spells",
+   "title": "人类定身术（二环·附魔）",
+   "category": "法术",
    "source": "srd5.1",
-   "body": "A humanoid must succeed on a WIS save or be paralyzed for the duration (concentration, up to 1 minute). It repeats the save at the end of each of its turns. One extra target per slot level above 2nd. Concentration."
+   "body": "一个类人生物必须通过感知豁免，否则在持续时间内陷入麻痹（专注，至多 1 分钟）。它在自己每个回合结束时重复豁免。每高于二环的法术位多一个目标。需要专注。"
   },
   {
    "id": "house_check_crits",
-   "title": "Critical checks (house rule)",
-   "category": "ero-game",
+   "title": "检定大成功／大失败（本作规则）",
+   "category": "本作规则",
    "source": "house",
-   "body": "SRD 5.1 gives natural 20s and 1s no special effect on ability checks. Some scenes opt in: a natural 20 that also beats the DC gives an exceptional result, and a natural 1 that also fails gives a bad one. A natural 20 never turns a failure into a success."
+   "body": "SRD 5.1 中，属性检定掷出天然 20 或天然 1 没有特殊效果。部分场景会启用此规则：天然 20 且达到难度时获得超常结果，天然 1 且失败时则是糟糕的结果。天然 20 永远不会把失败变成成功。"
   }
  ]
 }

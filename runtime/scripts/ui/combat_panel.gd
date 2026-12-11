@@ -24,7 +24,7 @@ func _init() -> void:
 	offset_bottom = -16
 	var v := UiKit.vbox(8)
 	add_child(v)
-	_title = UiKit.label("Combat", 24, UiKit.ACCENT)
+	_title = UiKit.label("战斗", 24, UiKit.ACCENT)
 	v.add_child(_title)
 	var h := UiKit.hbox(16)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -39,7 +39,7 @@ func _init() -> void:
 	_log = UiKit.rich(200)
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	h.add_child(_log)
-	v.add_child(UiKit.label("Companion modes (you control only your character):", 14, UiKit.MUTED))
+	v.add_child(UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED))
 	_modes = HFlowContainer.new()
 	v.add_child(_modes)
 	_actions = HFlowContainer.new()
@@ -65,15 +65,15 @@ func _refresh() -> void:
 	for i in range(_log_shown, cb.combat_log.size()):
 		var l: String = cb.combat_log[i]
 		var col := "#d8cce0"
-		if l.begins_with("--"):
+		if l.begins_with("——"):
 			col = "#e86a92"
-		elif l.contains("CRITS") or l.contains("dies") or l.contains("unconscious"):
+		elif l.contains("重击") or l.contains("死") or l.contains("倒下"):
 			col = "#ffb070"
-		elif l.contains("misses"):
+		elif l.contains("未命中"):
 			col = "#9a90a8"
 		_log.append_text("[color=%s]%s[/color]\n" % [col, l])
 	_log_shown = cb.combat_log.size()
-	_title.text = "Combat — %s — Round %d" % [cb.encounter.get("name", ""), cb.round_num]
+	_title.text = "战斗 —— %s —— 第 %d 轮" % [cb.encounter.get("name", ""), cb.round_num]
 	_render_roster()
 	_render_modes()
 	_render_actions()
@@ -103,25 +103,25 @@ func _render_roster() -> void:
 		if c.dead:
 			status = " ✝"
 		elif c.hp <= 0:
-			status = " (down %d/%d)" % [c.death_successes, c.death_failures]
+			status = "（倒地 %d/%d）" % [c.death_successes, c.death_failures]
 		for cond in c.conditions:
 			if cond != "unconscious":
-				status += " [%s]" % cond
+				status += " [%s]" % Zh.condition(cond)
 		if cb.guardian_of.has(c.id):
-			status += " [guarded]"
+			status += " [受守护]"
 		if not c.concentration.is_empty():
 			status += " {%s}" % c.concentration.name
 		var foes := cb.engaged_with(c)
 		if c.is_conscious() and not foes.is_empty():
-			status += " ⚔ " + ", ".join(foes.map(func(o): return o.name.split(" ")[0]))
+			status += " ⚔ " + "、".join(foes.map(func(o): return o.name.split(" ")[0]))
 		var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
-		var nm := UiKit.label("%s%s  (%d)  AC %d  %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
+		var nm := UiKit.label("%s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nm)
 		row.add_child(_bar(c))
 		if not c.is_party() and c.is_conscious() and cb.is_player_turn():
 			var sel := "◉" if _selected_target == c.id else "○"
-			row.add_child(UiKit.button(sel + " Target", func(): _selected_target = c.id; _refresh(), 100))
+			row.add_child(UiKit.button(sel + " 目标", func(): _selected_target = c.id; _refresh(), 100))
 		_roster.add_child(row)
 
 
@@ -131,10 +131,14 @@ func _render_modes() -> void:
 		var lbl := UiKit.label(c.name.split(" ")[0] + ":", 15, UiKit.ACCENT_2)
 		_modes.add_child(lbl)
 		for m in Combat.MODES:
-			var b := UiKit.button(m.capitalize(), func(): state.set_mode(c.id, m); _refresh(), 84)
+			var b := UiKit.button(Zh.mode(m), func(): state.set_mode(c.id, m); _refresh(), 84)
 			b.toggle_mode = true
 			b.button_pressed = state.companion_modes.get(c.id, "follow") == m
 			_modes.add_child(b)
+
+
+func _econ(kind: String) -> String:
+	return str({"action": "动作", "bonus": "附赠动作", "reaction": "反应"}.get(kind, kind))
 
 
 func _target() -> String:
@@ -148,7 +152,7 @@ func _target() -> String:
 func _render_actions() -> void:
 	UiKit.clear(_actions)
 	if cb.outcome != "":
-		var txt: String = {"victory": "Victory! Continue", "surrender": "They yield! Continue", "yield": "You yield… Continue", "death": "You have died…"}.get(cb.outcome, "Defeat… Continue")
+		var txt: String = {"victory": "胜利！继续", "surrender": "敌人投降了！继续", "yield": "你认输了……继续", "death": "你死了……"}.get(cb.outcome, "战败……继续")
 		var b := UiKit.button(txt, _finish, 220)
 		_actions.add_child(b)
 		UiKit.focus_later(b)
@@ -162,13 +166,13 @@ func _render_actions() -> void:
 		var b := UiKit.button("%s (%s, %s)" % [atk.get("name", atk.id), Srd.fmt_mod(to_hit), atk.damage], func(): cb.act_attack(pc, _target(), atk.id); _refresh())
 		b.disabled = not cb.can_act("action")
 		_actions.add_child(b)
-	_add(UiKit.button("Dodge", func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))
-	_add(UiKit.button("Disengage", func(): cb.act_disengage(pc); _refresh()), cb.can_act("action") and cb.is_engaged(pc))
-	_add(UiKit.button("Withdraw", func(): cb.act_withdraw(pc); _refresh()), not cb.moved and cb.is_engaged(pc) and not pc.has_condition("grappled"))
-	_add(UiKit.button("Shove", func(): cb.act_shove(pc, _target()); _refresh()), cb.can_act("action") and _target() != "")
+	_add(UiKit.button("闪避", func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))
+	_add(UiKit.button("撤离", func(): cb.act_disengage(pc); _refresh()), cb.can_act("action") and cb.is_engaged(pc))
+	_add(UiKit.button("后撤", func(): cb.act_withdraw(pc); _refresh()), not cb.moved and cb.is_engaged(pc) and not pc.has_condition("grappled"))
+	_add(UiKit.button("推撞", func(): cb.act_shove(pc, _target()); _refresh()), cb.can_act("action") and _target() != "")
 	for ally in cb.living(cb.allies_of(pc)):
 		if ally != pc:
-			_add(UiKit.button("Help " + ally.name.split(" ")[0], func(): cb.act_help(pc, ally.id); _refresh()), cb.can_act("action"))
+			_add(UiKit.button("协助 " + ally.name.split(" ")[0], func(): cb.act_help(pc, ally.id); _refresh()), cb.can_act("action"))
 	for f in pc.features:
 		var ftype := str(f.get("type", ""))
 		if not ftype in ["heal", "save_attack", "guard", "spell_attack", "auto_damage", "buff", "save_condition"]:
@@ -179,7 +183,7 @@ func _render_actions() -> void:
 		if levels.is_empty():
 			levels = [int(f.slot_level)]
 		for lvl in levels:
-			var tag := kind if lvl == 0 else "%s, L%d slot ×%d" % [kind, lvl, int(pc.spell_slots.get(str(lvl), 0))]
+			var tag := _econ(kind) if lvl == 0 else "%s，%d 环法术位 ×%d" % [_econ(kind), lvl, int(pc.spell_slots.get(str(lvl), 0))]
 			var fb := UiKit.button("%s (%s)" % [f.get("name", f.id), tag], func(): cb.act_feature(pc, f.id, pc.id if on_ally else _target(), lvl); _refresh())
 			_add(fb, pc.can_use_feature(f.id) and cb.can_act(kind))
 	for item_id in state.inventory:
@@ -193,10 +197,10 @@ func _render_actions() -> void:
 				ib.add_theme_constant_override("icon_max_width", 24)
 			ib.disabled = not cb.can_act(str(def.use.get("action", "action")))
 			_actions.add_child(ib)
-	_add(UiKit.button("Yield", func(): cb.act_yield(); _refresh()), true)
-	var end := UiKit.button("End turn", func(): cb.end_turn(); cb.run_until_player(); _refresh(), 120)
+	_add(UiKit.button("认输", func(): cb.act_yield(); _refresh()), true)
+	var end := UiKit.button("结束回合", func(): cb.end_turn(); cb.run_until_player(); _refresh(), 120)
 	_actions.add_child(end)
-	var econ := UiKit.label("Action: %s  Bonus: %s" % ["used" if cb.action_used else "ready", "used" if cb.bonus_used else "ready"], 14, UiKit.MUTED)
+	var econ := UiKit.label("动作：%s  附赠动作：%s" % ["已用" if cb.action_used else "可用", "已用" if cb.bonus_used else "可用"], 14, UiKit.MUTED)
 	_actions.add_child(econ)
 
 

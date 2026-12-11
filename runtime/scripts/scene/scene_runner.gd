@@ -106,18 +106,18 @@ func _choices_raw() -> Array:
 	var t := str(node.get("type", "dialogue"))
 	if t == "check":
 		var c: Dictionary = node.check
-		var roll := {"id": "_roll", "text": "Roll %s" % check_label(c), "check": c,
+		var roll := {"id": "_roll", "text": "掷骰：%s" % check_label(c), "check": c,
 			"on_success": node.get("on_success", {}), "on_failure": node.get("on_failure", {})}
 		for k in ["on_crit_success", "on_crit_failure"]:
 			if node.has(k):
 				roll[k] = node[k]
 		return [roll]
 	if t == "moral":
-		return [{"id": "_moral", "text": str(node.get("roll_text", "Follow your conscience")) + "  [moral die]",
+		return [{"id": "_moral", "text": str(node.get("roll_text", "听从良心")) + "  [道德骰]",
 			"moral": node.get("moral", {}), "moral_branches": node.get("moral_branches", {})}]
 	var list: Array = node.get("choices", [])
 	if list.is_empty() and t != "combat":
-		return [{"id": "_continue", "text": "End" if t == "end" else "Continue", "next": node.get("next", "")}]
+		return [{"id": "_continue", "text": "结束" if t == "end" else "继续", "next": node.get("next", "")}]
 	return list
 
 
@@ -125,21 +125,21 @@ func check_label(c: Dictionary) -> String:
 	var dc := Srd.resolve_dc(c.get("dc", 10))
 	var what := ""
 	if c.has("save"):
-		what = "%s save" % Srd.ABILITY_NAMES[str(c.save)]
+		what = Zh.check_name(str(c.save), "", true)
 	elif str(c.get("skill", "")) != "":
-		what = str(c.skill).replace("_", " ").capitalize()
+		what = Zh.skill(str(c.skill))
 	else:
-		what = Srd.ABILITY_NAMES.get(str(c.get("ability", "")), "Ability") + " check"
+		what = Zh.check_name(str(c.get("ability", "")), "")
 	if c.get("passive", false):
-		what = "Passive " + what
+		what = "被动" + what
 	if c.has("contest"):
 		var ct: Dictionary = c.contest
 		var opp := str(state.pack.character(str(ct.get("opponent", ""))).get("name", ct.get("opponent", "")))
-		var their: String = str(ct.get("skill", "")).replace("_", " ").capitalize() if str(ct.get("skill", "")) != "" else Srd.ABILITY_NAMES.get(str(ct.get("ability", "")), "check")
-		return "%s vs %s's %s" % [what, opp, their] + (" + moral die" if c.has("moral") else "")
+		var their: String = Zh.skill(str(ct.skill)) if str(ct.get("skill", "")) != "" else Zh.ability(str(ct.get("ability", "")))
+		return "%s 对抗 %s的%s" % [what, opp, their] + ("＋道德骰" if c.has("moral") else "")
 	if c.has("moral"):
-		return "%s DC %d + moral die" % [what, dc]
-	return "%s DC %d" % [what, dc]
+		return "%s 难度 %d＋道德骰" % [what, dc]
+	return "%s 难度 %d" % [what, dc]
 
 
 func view() -> Dictionary:
@@ -153,25 +153,25 @@ func view() -> Dictionary:
 				i += 1
 				continue
 			enabled = false
-			reason = str(ch.get("locked_text", "Requirements not met"))
+			reason = str(ch.get("locked_text", "条件未满足"))
 		var group := str(ch.get("exclusive", ""))
 		if group != "" and state.exclusive.has(group) and str(state.exclusive[group]) != str(ch.get("id", "")):
 			if ch.get("hidden_if_locked", true):
 				i += 1
 				continue
 			enabled = false
-			reason = "Path closed by an earlier choice"
+			reason = "先前的选择已关闭此路"
 		var cost := int(ch.get("stamina_cost", 0))
 		if cost > 0 and state.pc().stamina < cost:
 			enabled = false
-			reason = "Needs %d stamina" % cost
+			reason = "需要 %d 点体力" % cost
 		var label := fmt(str(ch.get("text", "...")))
 		if ch.has("check") and ch.get("id", "") != "_roll":
 			label += "  [%s]" % check_label(ch.check)
 		elif ch.has("moral") and ch.get("id", "") != "_moral":
-			label += "  [moral die]"
+			label += "  [道德骰]"
 		if cost > 0:
-			label += "  [-%d stamina]" % cost
+			label += "  [体力 -%d]" % cost
 		var kind := "check" if ch.has("check") else ("moral" if ch.has("moral") or ch.has("moral_branches") else "")
 		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
 			kind = "check_moral"
@@ -216,15 +216,15 @@ func roll_check(c: Dictionary) -> Dictionary:
 	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false)}
 	if not c.get("advantage_if", []).is_empty() and Effects.check_all(state, c.advantage_if):
 		opts.advantage = true
-		opts.advantage_source = str(c.get("advantage_label", "Circumstance"))
+		opts.advantage_source = str(c.get("advantage_label", "情境"))
 	if not c.get("disadvantage_if", []).is_empty() and Effects.check_all(state, c.disadvantage_if):
 		opts.disadvantage = true
-		opts.disadvantage_source = str(c.get("disadvantage_label", "Circumstance"))
+		opts.disadvantage_source = str(c.get("disadvantage_label", "情境"))
 	if str(node.get("type", "")) == "intimate":
 		for p in node.get("participants", []):
 			if p != "pc" and p != state.pc_id() and int(state.relationships.get(p, 0)) >= INTIMACY_AFFINITY_ADV:
 				opts.advantage = true
-				opts.advantage_source = "Affinity"
+				opts.advantage_source = "好感"
 	if ability == "cha":
 		var target := str(c.get("target", node.get("speaker", "")))
 		if target != "" and target != state.pc_id():
@@ -295,24 +295,24 @@ func _contest_opponent(id: String) -> Creature:
 func describe_check(r: Dictionary) -> String:
 	match str(r.get("type", "")):
 		"group":
-			return "Group check: %d/%d succeeded -> %s" % [r.successes, r.results.size(), "SUCCESS" if r.success else "FAILURE"]
+			return "群体检定：%d/%d 人成功 → %s" % [r.successes, r.results.size(), Zh.ok(r.success)]
 		"contest":
 			var who_c := state.creature(str(r.actor))
 			var o: Dictionary = r.opponent
-			var o_what: String = str(o.skill).replace("_", " ").capitalize() if str(o.skill) != "" else Srd.ABILITY_NAMES.get(str(o.ability), str(o.ability))
-			var mine := RulesChecks.describe(r).split(" vs DC")[0]
-			return "%s — %s vs %s %s: d20=%d = %d -> %s" % [who_c.name if who_c else "", mine, o.name, o_what, o.natural, o.total, "SUCCESS" if r.success else "FAILURE"]
+			var o_what: String = Zh.skill(str(o.skill)) if str(o.skill) != "" else Zh.ability(str(o.ability))
+			var mine := RulesChecks.describe(r).split(" 对难度")[0]
+			return "%s —— %s 对抗 %s的%s：d20=%d = %d → %s" % [who_c.name if who_c else "", mine, o.name, o_what, o.natural, o.total, Zh.ok(r.success)]
 		"passive":
-			return "Passive %s: %d vs DC %d -> %s" % [str(r.skill if r.skill != "" else r.ability).capitalize(), r.total, r.dc, "SUCCESS" if r.success else "FAILURE"]
+			return "被动%s：%d 对难度 %d → %s" % [Zh.skill(str(r.skill)) if str(r.skill) != "" else Zh.ability(str(r.ability)), r.total, r.dc, Zh.ok(r.success)]
 	var who := state.creature(str(r.actor))
-	return "%s — %s" % [who.name if who else "", RulesChecks.describe(r)]
+	return "%s —— %s" % [who.name if who else "", RulesChecks.describe(r)]
 
 
 ## Resolves the choice at view index. Returns {"lines": [...], "check": {...}}.
 func choose(view_index: int) -> Dictionary:
 	var v := view()
 	if view_index < 0 or view_index >= v.choices.size() or not v.choices[view_index].enabled:
-		return {"lines": [], "error": "invalid choice"}
+		return {"lines": [], "error": "invalid choice"}  # zh-ok: caller bug, never shown
 	var ch: Dictionary = _choices_raw()[v.choices[view_index].index]
 	var lines: Array[String] = []
 	var is_intimate := str(node.get("type", "")) == "intimate"
@@ -335,7 +335,7 @@ func choose(view_index: int) -> Dictionary:
 		if ch.has(crit_key) and result.success == (result.crit == "success"):
 			o = ch[crit_key]
 			state.mark_rules(["house_check_crits"])
-			lines.append("Critical %s!" % result.crit)
+			lines.append("大成功！" if result.crit == "success" else "大失败！")
 		if ch.check.has("moral") or o.has("moral_branches"):
 			result.moral = MoralDie.roll(state, ch.check.get("moral", {}), dice, _check_actor(ch.check))
 			lines.append(MoralDie.describe(result.moral))
@@ -458,7 +458,7 @@ func resolve_combat(outcome: String) -> Array[String]:
 			lines.append_array(Effects.apply_all(state, [{"kind": "xp", "amount": xp}], dice))
 	elif outcome == "death":
 		var hero := state.pc()
-		lines.append("%s has died. Game over." % (hero.name if hero else "You"))
+		lines.append("%s 死去了。游戏结束。" % (hero.name if hero else "你"))
 		state.flags["_game_over"] = true
 		state.mark_rules(["house_defeat"])
 		lines_emitted.emit(lines)
@@ -483,7 +483,7 @@ func resolve_combat(outcome: String) -> Array[String]:
 				c.death_successes = 0
 				c.heal(1)
 				downed.append(c.id)
-		lines.append("You lay down your arms; the fight is over." if yielded else "The party comes to, battered but alive.")
+		lines.append("你放下了武器，战斗结束。" if yielded else "队伍苏醒过来，伤痕累累，但还活着。")
 		state.mark_rules(["house_defeat"])
 		if not yielded and o.get("injury", true):
 			var hurt: Array = downed if not downed.is_empty() else [state.pc_id()]

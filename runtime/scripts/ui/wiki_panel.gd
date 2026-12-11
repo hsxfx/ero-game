@@ -21,17 +21,17 @@ func _init() -> void:
 	var v := UiKit.vbox(8)
 	add_child(v)
 	var top := UiKit.hbox()
-	var t := UiKit.label("Rules Reference", 24, UiKit.ACCENT)
+	var t := UiKit.label("规则百科", 24, UiKit.ACCENT)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(t)
 	_only_used = CheckButton.new()
-	_only_used.text = "Used so far"
+	_only_used.text = "仅看已用到的"
 	_only_used.toggled.connect(func(_on): _refresh())
 	top.add_child(_only_used)
-	top.add_child(UiKit.button("Close", func(): visible = false, 90))
+	top.add_child(UiKit.button("关闭", func(): visible = false, 90))
 	v.add_child(top)
 	_search = LineEdit.new()
-	_search.placeholder_text = "Search rules…"
+	_search.placeholder_text = "搜索规则……"
 	_search.text_changed.connect(func(_t): _refresh())
 	v.add_child(_search)
 	var h := UiKit.hbox(12)
@@ -75,7 +75,7 @@ func _refresh() -> void:
 		_list.select(0)
 		_show(0)
 	else:
-		_body.text = "[i]No entries.[/i]\n\n" + _attribution()
+		_body.text = "[i]没有条目。[/i]\n\n" + _attribution()
 
 
 func _show(i: int) -> void:

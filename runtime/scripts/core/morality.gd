@@ -16,7 +16,7 @@ const REP_BONUS_CAP := 3
 const VALUES_BONUS_CAP := 2
 
 const REP_TIERS := [
-	[-60, "Hated"], [-20, "Distrusted"], [20, "Neutral"], [60, "Trusted"], [101, "Revered"],
+	[-60, "仇视"], [-20, "猜忌"], [20, "中立"], [60, "信任"], [101, "崇敬"],
 ]
 
 
@@ -25,11 +25,11 @@ static func clamp_axis(v: int) -> int:
 
 
 static func alignment_name(ge: int, lc: int) -> String:
-	var law := "Lawful" if lc >= ALIGN_THRESHOLD else ("Chaotic" if lc <= -ALIGN_THRESHOLD else "Neutral")
-	var good := "Good" if ge >= ALIGN_THRESHOLD else ("Evil" if ge <= -ALIGN_THRESHOLD else "Neutral")
-	if law == "Neutral" and good == "Neutral":
-		return "True Neutral"
-	return "%s %s" % [law, good]
+	var law := "守序" if lc >= ALIGN_THRESHOLD else ("混乱" if lc <= -ALIGN_THRESHOLD else "中立")
+	var good := "善良" if ge >= ALIGN_THRESHOLD else ("邪恶" if ge <= -ALIGN_THRESHOLD else "中立")
+	if law == "中立" and good == "中立":
+		return "绝对中立"
+	return law + good
 
 
 static func path_name(ge: int) -> String:
@@ -48,7 +48,7 @@ static func rep_tier(rep: int) -> String:
 	for t in REP_TIERS:
 		if rep < int(t[0]):
 			return str(t[1])
-	return "Revered"
+	return "崇敬"
 
 
 static func rep_bonus(rep: int) -> int:
@@ -73,10 +73,10 @@ static func social_parts(state: GameState, npc: Dictionary) -> Array:
 		var b := rep_bonus(int(state.reputation.get(fac, 0)))
 		if b != 0:
 			var fname := str(state.pack.faction(fac).get("name", fac))
-			out.append({"label": "Reputation (%s)" % fname, "value": b})
+			out.append({"label": "声望（%s）" % fname, "value": b})
 	var vals: Dictionary = npc.get("values", {})
 	if not vals.is_empty():
 		var vb := values_bonus(state.alignment, vals)
 		if vb != 0:
-			out.append({"label": "%s's view of you" % npc.get("name", npc.id), "value": vb})
+			out.append({"label": "%s对你的看法" % npc.get("name", npc.id), "value": vb})
 	return out

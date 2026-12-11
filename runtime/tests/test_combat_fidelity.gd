@@ -52,7 +52,7 @@ func test_opportunity_attack_on_switching_melee_target() -> void:
 	ok(cb.is_engaged(a), "melee attack engages")
 	d.forced_d20 = [10, 10]
 	cb.act_attack(a, "m2", "sw")
-	ok(_logged(cb, "%s makes an opportunity attack against T" % m1.name), "leaving m1 provokes")
+	ok(_logged(cb, "%s 对 T 发动借机攻击" % m1.name), "leaving m1 provokes")
 	ok(not cb.reaction_ready.get("m1", true), "reaction spent")
 	ok(cb.engaged_with(a).has(m2) and not cb.engaged_with(a).has(m1), "now engaged with m2 only")
 
@@ -85,7 +85,7 @@ func test_withdraw_provokes_and_grapple_blocks() -> void:
 	a.remove_condition("grappled")
 	d.forced_d20 = [15]
 	ok(cb.act_withdraw(a), "withdraw")
-	ok(_logged(cb, "opportunity attack"), "withdraw without Disengage provokes")
+	ok(_logged(cb, "借机攻击"), "withdraw without Disengage provokes")
 
 
 func test_ranged_attack_while_engaged_has_disadvantage() -> void:
@@ -99,7 +99,7 @@ func test_ranged_attack_while_engaged_has_disadvantage() -> void:
 	d.forced_d20 = [18, 4]
 	var r := cb.resolve_attack(a, m1, a.attacks[0])
 	eq(r.natural, 4, "disadvantage from hostile within 5 ft")
-	ok("Hostile within 5 ft" in r.adv.dis, "reason shown")
+	ok("5 尺内有敌人" in r.adv.dis, "reason shown")
 
 
 func test_multiattack_and_extra_attack() -> void:
@@ -155,7 +155,7 @@ func test_spells_become_features_with_slots() -> void:
 	ok(cb.act_feature(c, "magic_missile", "m", 2), "cast at 2nd level")
 	eq(int(c.spell_slots["2"]), 1, "2nd-level slot spent")
 	eq(int(c.spell_slots["1"]), 4, "1st-level slots untouched")
-	ok(_logged(cb, "4 darts"), "upcast adds a dart")
+	ok(_logged(cb, "4 枚飞弹"), "upcast adds a dart")
 	ok(m.hp <= 60 - 8 and m.hp >= 60 - 20, "4 darts of 1d4+1")
 	ok(cb.rule_refs.has("spell_slots"), "spell slot ref")
 
@@ -175,7 +175,7 @@ func test_bless_dice_and_concentration_break() -> void:
 	cb.deal_damage(m, c, 12, "slashing")
 	ok(c.concentration.is_empty(), "failed CON save ends concentration")
 	eq(ally.modifier_dice(["attack"]).size(), 0, "bless removed from ally")
-	ok(_logged(cb, "loses concentration on Bless"), "logged")
+	ok(_logged(cb, "失去对「祝福术」的专注"), "logged")
 
 
 func test_hold_person_paralysis_flow() -> void:
@@ -201,7 +201,7 @@ func test_hold_person_paralysis_flow() -> void:
 	cb.round_num = 1
 	d.forced_d20 = [20]
 	cb._next_turn()
-	ok(_logged(cb, "Thug is paralyzed and loses the turn"), "turn lost")
+	ok(_logged(cb, "%s 处于麻痹状态，失去本回合" % thug.name), "turn lost")
 	ok(not thug.has_condition("paralyzed"), "repeat save at end of turn ends it")
 	ok(c.concentration.is_empty(), "concentration released when the last target frees itself")
 
@@ -267,11 +267,13 @@ func test_conditions_affect_attacks_and_saves() -> void:
 func test_placeholder_hexer_fight_simulates_cleanly() -> void:
 	var cast_hold := 0
 	var lyra_bless := 0
+	var lyra_name := ""
 	var outcomes := {}
 	for seed_value in range(1, 31):
 		var ctx := new_state(seed_value)
 		var s: GameState = ctx[0]
 		s.recruit("lyra")
+		lyra_name = s.creature("lyra").name
 		s.recruit("mirelle")
 		var cb := Combat.new(ctx[1])
 		cb.setup(s.party(), SceneRunner.build_enemies(s.pack, s.pack.encounter("alley_hexer")))
@@ -289,9 +291,9 @@ func test_placeholder_hexer_fight_simulates_cleanly() -> void:
 		ok(cb.outcome != "", "seed %d: fight ends" % seed_value)
 		outcomes[cb.outcome] = int(outcomes.get(cb.outcome, 0)) + 1
 		for l in cb.combat_log:
-			if l.contains("casts Hold Person"):
+			if l.contains("施放「人类定身术」"):
 				cast_hold += 1
-			if l.contains("Lyra Thistledown casts Bless"):
+			if l.begins_with(lyra_name + " 对") and l.contains("施放「祝福术」"):
 				lyra_bless += 1
 	ok(cast_hold > 0, "hexer uses Hold Person")
 	ok(lyra_bless > 0, "Lyra opens with Bless")

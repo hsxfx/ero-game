@@ -159,7 +159,7 @@ func gain_xp(amount: int) -> void:
 			c.level = lvl
 			c.max_hp += gained * maxi(per + c.ability_mod("con"), 1)
 			c.hp = c.max_hp
-			add_journal("%s reached level %d." % [c.name, lvl])
+			add_journal("%s 升到了 %d 级。" % [c.name, lvl])
 
 
 func to_save() -> Dictionary:

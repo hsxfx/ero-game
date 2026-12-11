@@ -69,18 +69,18 @@ func _on_node(v: Dictionary) -> void:
 
 
 func _fmt_line(l: String) -> String:
-	if l.begins_with("Moral:"):
+	if l.begins_with("道德骰："):
 		var col := UiKit.GREY
-		if l.ends_with("HEROIC"):
+		if l.ends_with("→ " + Zh.branch("heroic")):
 			col = UiKit.HEROIC
-		elif l.ends_with("EVIL"):
+		elif l.ends_with("→ " + Zh.branch("evil")):
 			col = UiKit.EVIL
 		return "[color=#%s]%s[/color]" % [col.to_html(false), l]
-	if l.contains("SUCCESS"):
+	if l.ends_with("→ 成功") or l.begins_with("大成功"):
 		return "[color=#9be39b]%s[/color]" % l
-	if l.contains("FAILURE"):
+	if l.ends_with("→ 失败") or l.begins_with("大失败"):
 		return "[color=#f09090]%s[/color]" % l
-	if l.contains("→") or l.contains("reputation") or l.contains("gains") or l.contains("affinity") or l.contains("Good/Evil") or l.contains("Law/Chaos"):
+	if l.contains("→") or l.contains("声望") or l.contains("获得") or l.contains("好感") or l.contains(Zh.axis("good_evil")) or l.contains(Zh.axis("law_chaos")):
 		return "[color=#e8c8ff]%s[/color]" % l
 	return "[color=#b9a7c4]%s[/color]" % l
 
@@ -92,7 +92,8 @@ func _render(v: Dictionary) -> void:
 		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(150, 150), str(v.get("portrait", ""))))
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
-	_tags.text = ("  ♥ " + " · ".join(v.tags)) if intimate else ""
+	var shown := Zh.tags(v.tags)
+	_tags.text = ("  ♥ " + " · ".join(shown)) if intimate and not shown.is_empty() else ""
 	var sb := UiKit.dialogue_style(pack, intimate)
 	add_theme_stylebox_override("panel", sb)
 	# With the framed kit, lift the speaker row onto the frame's name plate.
@@ -106,7 +107,7 @@ func _render(v: Dictionary) -> void:
 	var mdie := UiKit.icon_texture(pack, "moral_die")
 	for i in _pending_lines.size():
 		var l := str(_pending_lines[i])
-		var ic: Texture2D = mdie if l.begins_with("Moral:") else (d20 if l.contains(" -> SUCCESS") or l.contains(" -> FAILURE") else null)
+		var ic: Texture2D = mdie if l.begins_with("道德骰：") else (d20 if l.ends_with("→ 成功") or l.ends_with("→ 失败") else null)
 		if ic != null:
 			_results.add_image(ic, 20, 20)
 			_results.append_text(" ")
@@ -147,6 +148,6 @@ func show_summary_then_hide() -> void:
 		return
 	var v := {"type": "dialogue", "speaker": "", "speaker_name": "", "text": "", "tags": [], "choices": []}
 	_render(v)
-	var b := UiKit.button("Continue", func(): visible = false)
+	var b := UiKit.button("继续", func(): visible = false)
 	_choices.add_child(b)
 	UiKit.focus_later(b)
