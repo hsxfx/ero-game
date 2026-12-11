@@ -245,7 +245,7 @@
     },
     {
       "id": "ward_rite",
-      "art": "tavern_private_room.scene_bg.night",
+      "art": "ward_chamber.scene_bg",
       "lines": [
         {
           "text": "梅莉丝带你走进树心深处的一间圆室。墙上爬满发光的根须，正中一池温水，水底沉着细碎的结界石屑。"
@@ -555,7 +555,8 @@
             "count": 1
           }
         }
-      ]
+      ],
+      "art": "ward_chamber.scene_bg"
     },
     {
       "id": "hero_pyrrhic",
@@ -1055,7 +1056,8 @@
           "id": "rhaedric_lover",
           "value": true
         }
-      ]
+      ],
+      "art": "tavern_private_room.scene_bg.night"
     },
     {
       "id": "villain_pact_tease",

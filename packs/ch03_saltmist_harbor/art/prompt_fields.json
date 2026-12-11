@@ -146,6 +146,42 @@
    "location_description": "Harbor office dungeon cell: damp stone walls crusted with white salt frost, iron-barred door, a narrow high window with sea mist, straw on the floor, an iron shackle ring on the wall, a dim lantern in the corridor beyond the bars",
    "time_of_day": "night",
    "lighting": "dim cold blue light from the high window, warm lantern glow from the corridor"
+  },
+  "lighthouse_gallery": {
+   "setting": "exterior",
+   "time_of_day": "night",
+   "lighting": "the great lighthouse beam sweeping through thick sea fog",
+   "location_description": "The narrow outer gallery around the top of a stone lighthouse: iron railing crusted with salt, the huge glowing lamp behind the glass, fog below, the beam casting long shadows"
+  },
+  "breakwater": {
+   "setting": "exterior",
+   "time_of_day": "night",
+   "lighting": "dense fog, a distant lighthouse glow",
+   "location_description": "The far end of a stone breakwater at night in thick fog, black water, a small rowing boat at the end, lapping waves"
+  },
+  "lighthouse_rocks": {
+   "setting": "exterior",
+   "time_of_day": "day",
+   "lighting": "windy grey morning light",
+   "location_description": "Wet black rocks at the foot of a tall stone lighthouse, waves breaking white over them, seaweed, gulls"
+  },
+  "harbor_lodging": {
+   "setting": "exterior",
+   "time_of_day": "dusk",
+   "lighting": "orange-violet dusk light, mist rising from the harbor",
+   "location_description": "The doorway of a salt-stained timber and stone lodging house in a harbor town, a wooden threshold step, a lantern by the door, masts and the misty harbor behind"
+  },
+  "anchor_chandlery": {
+   "setting": "interior",
+   "time_of_day": "day",
+   "lighting": "light from a dusty shop window",
+   "location_description": "A cramped ship chandlery: a real half-rusted anchor hung as the sign, coils of rope, lanterns, hooks, harpoons and tar buckets, a wooden counter"
+  },
+  "sunken_wreck": {
+   "setting": "exterior",
+   "time_of_day": "day",
+   "lighting": "blue-green underwater light rays from the surface",
+   "location_description": "Underwater: a small sailing ship lying on its side between reef rocks, its cabin door clogged with seaweed, fish swimming, bubbles"
   }
  }
 }

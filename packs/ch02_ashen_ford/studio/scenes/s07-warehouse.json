@@ -401,7 +401,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "river_rapids.scene_bg.night"
     },
     {
       "id": "hero_caught_mordrey",
@@ -430,7 +431,8 @@
           "text": "关税站的人把他押走时，他一直在笑。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "river_rapids.scene_bg.night"
     },
     {
       "id": "hero_mordrey_escapes",
@@ -449,7 +451,8 @@
           "text": "至少，仓库里的结界石保住了。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "river_rapids.scene_bg.night"
     },
     {
       "id": "hero_lost",
@@ -522,7 +525,8 @@
           "text": "盯着船舱顶的裂缝：「……让我躺一会儿。就一会儿。」",
           "goto": "hero_lost_stones"
         }
-      ]
+      ],
+      "art": "barge_cabin.scene_bg"
     },
     {
       "id": "hero_lost_stones",
@@ -809,7 +813,8 @@
           "text": "河风很冷。你口袋里的金币很暖。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "ford_docks.scene_bg.night"
     },
     {
       "id": "villain_lost",
@@ -913,7 +918,8 @@
           "text": "她没说怎么打开的牢门。你也没问。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "toll_jail.scene_bg"
     },
     {
       "id": "villain_escaped",
@@ -929,7 +935,8 @@
           "text": "看守犹豫了一下，去找队长了。你用藏在靴子里的铁丝，在他回来之前打开了镣铐。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "toll_jail.scene_bg"
     },
     {
       "id": "villain_bailed_mordrey",
@@ -955,7 +962,8 @@
           "text": "我们的账，越来越长了。"
         }
       ],
-      "next": "s08_dawn:dawn"
+      "next": "s08_dawn:dawn",
+      "art": "toll_jail.scene_bg"
     }
   ]
 }

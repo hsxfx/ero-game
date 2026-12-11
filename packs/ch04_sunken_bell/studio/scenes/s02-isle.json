@@ -759,7 +759,8 @@
           "text": "「先这样。你的海带，留着自己嚼吧。」",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "net_shed.scene_bg"
     },
     {
       "id": "m4_job",
@@ -813,7 +814,8 @@
           "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "net_village.scene_bg"
     },
     {
       "id": "m4_job2",
@@ -886,7 +888,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "tide_cave.scene_bg"
     },
     {
       "id": "m4_win",
@@ -898,7 +901,8 @@
           "text": "老渔夫拿了他的一成，剩下的一百二十金，他看都没多看一眼：「你拿走吧。那些东西，本来就不该给钟。」"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "tide_cave.scene_bg"
     },
     {
       "id": "m4_part",
@@ -910,7 +914,8 @@
           "text": "攥在手里的是三十金和一只小小的铜铃。老渔夫看着那只铃，什么都没说。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "tide_cave.scene_bg"
     },
     {
       "id": "m4_lose",
@@ -922,7 +927,8 @@
           "text": "老渔夫远远地看着你，摇摇头，走了。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "tide_cave.scene_bg"
     },
     {
       "id": "al4_camp",
@@ -1037,7 +1043,8 @@
           ],
           "goto": "al4_release_n"
         }
-      ]
+      ],
+      "art": "cliff_edge.scene_bg.dusk"
     },
     {
       "id": "al4_half",
@@ -1067,7 +1074,8 @@
           "text": "你说等得了。她笑了，笑得像是终于卸下了一面很重的盾。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "cliff_edge.scene_bg.dusk"
     },
     {
       "id": "al4_finish_n",
@@ -1087,7 +1095,8 @@
           "text": "她没说谢什么。你们都知道。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "cliff_edge.scene_bg.dusk"
     },
     {
       "id": "al4_kiss_n",
@@ -1132,7 +1141,8 @@
           "text": "好。我不偏。……我试试。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "cliff_edge.scene_bg.dusk"
     },
     {
       "id": "al4_cross",

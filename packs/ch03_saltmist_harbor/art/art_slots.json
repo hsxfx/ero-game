@@ -824,7 +824,97 @@
       ],
       "consent": true,
       "adult_verified": true,
-      "label": "亚麻衬衣"
+      "label": "晾布场黄昏"
+    },
+    {
+      "id": "lighthouse_gallery.scene_bg.night",
+      "subject": "lighthouse_gallery",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/lighthouse_gallery__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "灯塔回廊（夜）"
+    },
+    {
+      "id": "breakwater.scene_bg.night",
+      "subject": "breakwater",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/breakwater__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "防波堤（夜）"
+    },
+    {
+      "id": "lighthouse_rocks.scene_bg",
+      "subject": "lighthouse_rocks",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/lighthouse_rocks__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "灯塔下的礁石"
+    },
+    {
+      "id": "harbor_lodging.scene_bg.dusk",
+      "subject": "harbor_lodging",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/harbor_lodging__scene_bg__dusk__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "港口住处（黄昏）"
+    },
+    {
+      "id": "anchor_chandlery.scene_bg",
+      "subject": "anchor_chandlery",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/anchor_chandlery__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "老锚头船具铺"
+    },
+    {
+      "id": "sunken_wreck.scene_bg",
+      "subject": "sunken_wreck",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/sunken_wreck__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "沉船灰鸥号"
     }
   ]
 }

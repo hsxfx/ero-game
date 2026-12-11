@@ -110,6 +110,42 @@
     },
     "river_barge": {
       "setting": "exterior"
+    },
+    "fish_market_den": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "dim light through plank gaps, one oil lamp",
+      "location_description": "A ramshackle gambling shed behind a riverside fish market: an upturned crate used as a dice table, scattered dice and copper coins, fishing baskets and drying fish, plank walls with gaps"
+    },
+    "river_rapids": {
+      "setting": "exterior",
+      "time_of_day": "night",
+      "lighting": "moonlight on white water, river mist",
+      "location_description": "A wide river rapids at night: churning white water between dark rocks, reeds on the banks, mist drifting downstream"
+    },
+    "toll_jail": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "grey light from a barred window",
+      "location_description": "A small dungeon cell under an elven toll station: white stone walls, iron bars, straw on the floor, shackles on the wall, a guard's stool and key ring outside"
+    },
+    "toll_steps": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "overcast daylight",
+      "location_description": "The white stone steps of an elven toll station going down to the river, a black barge moored at the bottom with its hold pried open and wood splinters scattered on the deck, grey rag flags on mooring posts"
+    },
+    "pip_stall": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "warm daylight",
+      "location_description": "A tiny halfling riverside stall made from an old upturned rowing boat used as a counter, crowded with bottles, jars and little pots, a striped awning, river docks behind"
+    },
+    "reed_marsh": {
+      "setting": "exterior",
+      "time_of_day": "night",
+      "lighting": "moonlight and one lantern on a boat",
+      "location_description": "A reed marsh channel at night with three narrow black-painted fast boats tied up among the reeds, dark water"
     }
   }
 }

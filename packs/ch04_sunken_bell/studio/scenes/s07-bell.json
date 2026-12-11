@@ -662,7 +662,8 @@
           "text": "躺回礁石上，听着潮水涨上来：「……今年，让它响吧。」",
           "goto": "res_hero_lost"
         }
-      ]
+      ],
+      "art": "cliff_reef.scene_bg"
     },
     {
       "id": "coup_prep",
@@ -1850,7 +1851,8 @@
           "text": "潮水涨回来了，把你的脚印一个一个抹平。"
         }
       ],
-      "next": "s08_lowtide:dawn"
+      "next": "s08_lowtide:dawn",
+      "art": "cliff_reef.scene_bg"
     }
   ]
 }

@@ -2860,6 +2860,81 @@
       "adult_verified": true,
       "notes": "Round 26: Aldina oathbroken determined",
       "label": "阿尔蒂娜（背誓）（坚定）"
+    },
+    {
+      "id": "tavern_kitchen.scene_bg.night",
+      "subject": "tavern_kitchen",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_kitchen__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "后厨（夜）"
+    },
+    {
+      "id": "ward_chamber.scene_bg",
+      "subject": "ward_chamber",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/ward_chamber__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "树心圆室"
+    },
+    {
+      "id": "sera_dressing_room.scene_bg.night",
+      "subject": "sera_dressing_room",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/sera_dressing_room__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "瑟拉的化妆间（夜）"
+    },
+    {
+      "id": "thornveil_alley.scene_bg.night",
+      "subject": "thornveil_alley",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/thornveil_alley__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "荆幕镇后巷（夜）"
+    },
+    {
+      "id": "forest_edge.scene_bg.night",
+      "subject": "forest_edge",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/forest_edge__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 25: scene coverage pass",
+      "label": "林缘（夜）"
     }
   ]
 }

@@ -2314,6 +2314,83 @@
       "note": "round 26",
       "at": "2026-12-11T14:03:45.995Z",
       "status": "picked"
+    },
+    {
+      "id": "tavern_kitchen.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_tavern_kitchen_c1.jpg",
+      "sha256": "d14087748cc8b72cf050a947be70975ed9f48c81aafe9f58168dabb36577b631",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide {interior|exterior} shot, no characters. {location_description}. Time: night. Lighting: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:52:31.790Z",
+      "status": "picked"
+    },
+    {
+      "id": "ward_chamber.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_ward_chamber_c1.jpg",
+      "sha256": "61d00b1c10b4570cd2bdf450847e52b74ffea9afe1f6b7270f37a9cc704ba9ed",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide {interior|exterior} shot, no characters. {location_description}. Time: late afternoon. Lighting: soft warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:53:02.103Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera_dressing_room.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_sera_dressing_room_c1.jpg",
+      "sha256": "0b478ca87024d8e2a9e7bb5c210a530dde557ab456e7a293f8fe9370b139abd1",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide {interior|exterior} shot, no characters. {location_description}. Time: night. Lighting: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:53:33.397Z",
+      "status": "picked"
+    },
+    {
+      "id": "thornveil_alley.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_thornveil_alley_c1.jpg",
+      "sha256": "b9069bf68788505c35c4d4a9fbf269ecfb9fba11351b61c648b470e99f7e5386",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. A narrow back alley of an elven border town between tree-root houses, crates and barrels, a damp cobbled path, ivy, a single pale cyan ward lantern. Time: night. Lighting: cold moonlight and one hanging ward-lamp. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:54:04.261Z",
+      "status": "picked"
+    },
+    {
+      "id": "forest_edge.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_forest_edge_night_c1.jpg",
+      "sha256": "b1fa605cbd8600f565f3452b406066cef3ee16a63ea432adca5609d39029371a",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same polished painted anime background style as the reference image, but at night: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Keep every prop; add atmosphere for that time (light shafts, lantern glow, haze or mist). Open foreground for character sprites. No people, no text.",
+      "references": [
+        "bg/forest_edge__scene_bg__v1.jpg"
+      ],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:54:35.747Z",
+      "status": "picked"
     }
   ]
 }
