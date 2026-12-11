@@ -1065,6 +1065,10 @@
         },
         "variantOf": {
           "type": "string"
+        },
+        "character": {
+          "type": "string",
+          "description": "Character id whose portrait and token this monster shows in combat (for a named character fought under a separate stat block)."
         }
       }
     },

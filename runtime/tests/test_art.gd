@@ -135,6 +135,21 @@ func test_continued_pack_inherits_art() -> void:
 	eq(r.warnings.filter(func(w): return w.contains("not declared")), [], "inherited refs count as declared")
 
 
+func test_art_inherits_through_the_whole_chain() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/ch03_saltmist_harbor"))
+	ok(r.pack != null, "ch03 loads: %s" % str(r.errors))
+	if r.pack == null:
+		return
+	var a: ArtResolver = r.pack.art
+	ok(a.parent != null and a.parent.parent != null, "ch02 and ch01 attached")
+	ok(a.resolve("selin.portrait").path.contains("ch03_saltmist_harbor"), "own slot from ch03")
+	ok(a.resolve("ivette.portrait").path.contains("ch02_ashen_ford"), "ch02 character")
+	ok(a.resolve("brom.portrait").path.contains("ch01_elven_border_tavern"), "ch01 character two levels up")
+	eq(r.pack.character_art_id("karan_boss", "token"), "karan.token", "monster uses its character's token")
+	eq(a.resolve("karan.token").fallback, "exact", "token selected")
+	eq(r.warnings.filter(func(w): return w.contains("not declared")), [], "chain refs count as declared")
+
+
 func test_bad_art_refs_warn() -> void:
 	var a := ArtResolver.new()
 	a.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [{"id": "p.portrait", "subject": "p", "type": "portrait", "status": "needed"}]})

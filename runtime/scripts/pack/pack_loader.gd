@@ -42,6 +42,17 @@ static func load_pack(path: String) -> Dictionary:
 	return from_documents(manifest, docs, path)
 
 
+## Art for a pack plus every pack it continues (`start.carry.from_pack`), nearest first.
+static func _load_art(pack_dir: String, manifest: Dictionary, depth: int = 0) -> ArtResolver:
+	var art := ArtResolver.load_dir(pack_dir)
+	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
+	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
+	if from_pack != "" and depth < 8 and FileAccess.file_exists(parent_dir.path_join("art/art_slots.json")):
+		var parent_manifest = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join("manifest.json")))
+		art.parent = _load_art(parent_dir, parent_manifest if parent_manifest is Dictionary else {}, depth + 1)
+	return art
+
+
 static func from_documents(manifest: Dictionary, docs: Array, source_path: String = "") -> Dictionary:
 	var merged := {}
 	for k in COLLECTIONS:
@@ -53,11 +64,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	var art := ArtResolver.new()
 	if source_path != "":
 		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
-		art = ArtResolver.load_dir(pack_dir)
-		var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
-		var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
-		if from_pack != "" and FileAccess.file_exists(parent_dir.path_join("art/art_slots.json")):
-			art.parent = ArtResolver.load_dir(parent_dir)
+		art = _load_art(pack_dir, manifest)
 	var v := PackValidator.validate(manifest, merged)
 	v.errors.append_array(art.errors)
 	v.warnings.append_array(PackValidator.art_warnings(merged, art))

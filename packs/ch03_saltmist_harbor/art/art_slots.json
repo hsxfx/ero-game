@@ -1,0 +1,736 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch03_saltmist_harbor",
+  "style": "docs/art-bible.md",
+  "slots": [
+    {
+      "id": "vessa.full",
+      "subject": "vessa",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/vessa/vessa__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Grey-white braid over the chest, navy captain's coat, tin cup; shell ring on the right little finger.",
+      "label": "「潮主」维萨"
+    },
+    {
+      "id": "vessa.bust",
+      "subject": "vessa",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/vessa/vessa__bust__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "From the selected full; tin cup and shell ring.",
+      "label": "「潮主」维萨"
+    },
+    {
+      "id": "vessa.portrait",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "c1 rejected: read younger than 47. c2 keeps the sea-wind lines.",
+      "label": "「潮主」维萨"
+    },
+    {
+      "id": "vessa.portrait.smile",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "「潮主」维萨（微笑）"
+    },
+    {
+      "id": "vessa.portrait.blush",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "「潮主」维萨（害羞）"
+    },
+    {
+      "id": "vessa.portrait.annoyed",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "「潮主」维萨（不满）"
+    },
+    {
+      "id": "vessa.portrait.sad",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "「潮主」维萨（难过）"
+    },
+    {
+      "id": "vessa.portrait.surprised",
+      "subject": "vessa",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/vessa/vessa__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "「潮主」维萨（惊讶）"
+    },
+    {
+      "id": "selin.full",
+      "subject": "selin",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/selin/selin__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "c1 rejected: softer painterly rendering. c2 tall, adult face, lantern badge, crossbow and logbook.",
+      "label": "赛琳"
+    },
+    {
+      "id": "selin.bust",
+      "subject": "selin",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/selin/selin__bust__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "From the selected full.",
+      "label": "赛琳"
+    },
+    {
+      "id": "selin.portrait",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "From the selected full.",
+      "label": "赛琳"
+    },
+    {
+      "id": "selin.portrait.smile",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "赛琳（微笑）"
+    },
+    {
+      "id": "selin.portrait.blush",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "赛琳（害羞）"
+    },
+    {
+      "id": "selin.portrait.annoyed",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "赛琳（不满）"
+    },
+    {
+      "id": "selin.portrait.sad",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "赛琳（难过）"
+    },
+    {
+      "id": "selin.portrait.surprised",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "赛琳（惊讶）"
+    },
+    {
+      "id": "karan.full",
+      "subject": "karan",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/karan/karan__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "c2 mirrored so the scar sits on his left cheek; sheathed longsword, wolf-fang pin. c1 rejected: scar on the right, drawn sword.",
+      "label": "「灰獠」卡兰"
+    },
+    {
+      "id": "karan.portrait",
+      "subject": "karan",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/karan/karan__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Mirrored like the full so the scar sits on his left cheek.",
+      "label": "「灰獠」卡兰"
+    },
+    {
+      "id": "anchor_hand.portrait",
+      "subject": "anchor_hand",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/anchor_hand/anchor_hand__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Gro the anchor-hand: bald, black beard, anchor emblem.",
+      "label": "「锚手」葛罗"
+    },
+    {
+      "id": "blacktide_sailor.portrait",
+      "subject": "blacktide_sailor",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/blacktide_sailor/blacktide_sailor__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Black headwrap, striped shirt.",
+      "label": "黑潮号水手"
+    },
+    {
+      "id": "harbor_watch.portrait",
+      "subject": "harbor_watch",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/harbor_watch/harbor_watch__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round watch helmet, lantern badge, grey-blue gambeson.",
+      "label": "港口巡夜人"
+    },
+    {
+      "id": "selin.token",
+      "subject": "selin",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/selin/selin__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/selin/selin__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "赛琳",
+      "ring": "enemy"
+    },
+    {
+      "id": "karan.token",
+      "subject": "karan",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/karan/karan__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/karan/karan__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "「灰獠」卡兰",
+      "ring": "enemy"
+    },
+    {
+      "id": "anchor_hand.token",
+      "subject": "anchor_hand",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/anchor_hand/anchor_hand__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/anchor_hand/anchor_hand__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "「锚手」葛罗",
+      "ring": "enemy"
+    },
+    {
+      "id": "blacktide_sailor.token",
+      "subject": "blacktide_sailor",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/blacktide_sailor/blacktide_sailor__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/blacktide_sailor/blacktide_sailor__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "黑潮号水手",
+      "ring": "enemy"
+    },
+    {
+      "id": "harbor_watch.token",
+      "subject": "harbor_watch",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/harbor_watch/harbor_watch__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/harbor_watch/harbor_watch__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "港口巡夜人",
+      "ring": "enemy"
+    },
+    {
+      "id": "river_mouth.scene_bg",
+      "subject": "river_mouth",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/river_mouth__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "入海口"
+    },
+    {
+      "id": "saltmist_harbor.scene_bg",
+      "subject": "saltmist_harbor",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/saltmist_harbor__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "盐雾港"
+    },
+    {
+      "id": "blacktide_cabin.scene_bg",
+      "subject": "blacktide_cabin",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/blacktide_cabin__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "黑潮号船长室"
+    },
+    {
+      "id": "blacktide_deck.scene_bg",
+      "subject": "blacktide_deck",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/blacktide_deck__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "黑潮号甲板"
+    },
+    {
+      "id": "broken_mast.scene_bg",
+      "subject": "broken_mast",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/broken_mast__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "断桅酒馆"
+    },
+    {
+      "id": "lighthouse.scene_bg",
+      "subject": "lighthouse",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/lighthouse__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "盐雾港灯塔"
+    },
+    {
+      "id": "broken_mast_pit.scene_bg",
+      "subject": "broken_mast_pit",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/broken_mast_pit__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "断桅酒馆后院沙坑"
+    },
+    {
+      "id": "broken_mast_roof.scene_bg",
+      "subject": "broken_mast_roof",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/broken_mast_roof__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "断桅酒馆屋顶"
+    },
+    {
+      "id": "old_pier.scene_bg",
+      "subject": "old_pier",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/old_pier__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "旧码头"
+    },
+    {
+      "id": "harbor_dungeon.scene_bg",
+      "subject": "harbor_dungeon",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/harbor_dungeon__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 14 atmospheric style, Real-ESRGAN.",
+      "label": "港务厅地牢"
+    },
+    {
+      "id": "saltmist_harbor.scene_bg.night",
+      "subject": "saltmist_harbor",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/saltmist_harbor__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Time variant of the selected base.",
+      "label": "盐雾港（夜）"
+    },
+    {
+      "id": "saltmist_harbor.scene_bg.dawn",
+      "subject": "saltmist_harbor",
+      "type": "scene_bg",
+      "variant": "dawn",
+      "status": "selected",
+      "file": "bg/saltmist_harbor__scene_bg__dawn__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Time variant of the selected base.",
+      "label": "盐雾港（清晨）"
+    },
+    {
+      "id": "lighthouse.scene_bg.night",
+      "subject": "lighthouse",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/lighthouse__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Time variant of the selected base.",
+      "label": "盐雾港灯塔（夜）"
+    },
+    {
+      "id": "brom_rooftop_night.cg",
+      "subject": "brom_rooftop_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/brom_rooftop_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "brom"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
+      "label": "屋顶上的两坛酒"
+    },
+    {
+      "id": "brom_rooftop_night.cg.explicit",
+      "subject": "brom_rooftop_night",
+      "type": "cg",
+      "variant": "explicit",
+      "status": "needed",
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "explicit",
+      "cast": [
+        "pc_default",
+        "brom"
+      ],
+      "consent": true,
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "adult_verified": false,
+      "label": "屋顶上的两坛酒（完整版）"
+    },
+    {
+      "id": "selin_lighthouse_night.cg",
+      "subject": "selin_lighthouse_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/selin_lighthouse_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "selin"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
+      "label": "灯室十二息"
+    },
+    {
+      "id": "selin_lighthouse_night.cg.explicit",
+      "subject": "selin_lighthouse_night",
+      "type": "cg",
+      "variant": "explicit",
+      "status": "needed",
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "explicit",
+      "cast": [
+        "pc_default",
+        "selin"
+      ],
+      "consent": true,
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "adult_verified": false,
+      "label": "灯室十二息（完整版）"
+    },
+    {
+      "id": "vessa_cabin_night.cg",
+      "subject": "vessa_cabin_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/vessa_cabin_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "vessa"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
+      "label": "潮主的船长室"
+    },
+    {
+      "id": "vessa_cabin_night.cg.explicit",
+      "subject": "vessa_cabin_night",
+      "type": "cg",
+      "variant": "explicit",
+      "status": "needed",
+      "prompt_template": "cg",
+      "path": "evil",
+      "rating": "explicit",
+      "cast": [
+        "pc_default",
+        "vessa"
+      ],
+      "consent": true,
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "adult_verified": false,
+      "label": "潮主的船长室（完整版）"
+    }
+  ]
+}

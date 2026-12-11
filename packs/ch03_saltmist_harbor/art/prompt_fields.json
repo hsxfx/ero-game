@@ -1,0 +1,148 @@
+{
+ "schema": "ero-game.art_prompt_fields/1",
+ "note": "Fields that fill the docs/art-slots.md §4 templates, read by tools/art-pipeline. Look anchors follow docs/art-bible.md §5 (Chapter 3) and studio/characters. Every subject is an adult.",
+ "defaults": {
+  "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+ },
+ "expressions": {
+  "neutral": "calm neutral, relaxed mouth",
+  "smile": "warm smile, eyes slightly crinkled",
+  "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
+  "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
+  "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
+  "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth"
+ },
+ "times": {
+  "default": {
+   "time_of_day": "overcast late morning",
+   "lighting": "soft silver sea light through drifting salt mist, pale sun haze"
+  },
+  "night": {
+   "time_of_day": "night",
+   "lighting": "deep blue foggy night, warm dock lanterns, a sweeping lighthouse beam cutting through the mist"
+  },
+  "dawn": {
+   "time_of_day": "early dawn at low tide",
+   "lighting": "pale gold sunrise behind thin sea mist, cool blue shadows, wet sand gleaming"
+  }
+ },
+ "subjects": {
+  "vessa": {
+   "gender": "woman",
+   "age": 47,
+   "adult_cues": "mature middle-aged face with fine sea-wind lines at the eyes, short but broad-shouldered sturdy build",
+   "hair": "Long grey-white hair in one thick braid hanging over her chest",
+   "eyes": "sharp sea-grey eyes, a wide confident grin",
+   "outfit": "long deep navy wool captain's coat with brass buttons and frayed gold braid trim over a loose cream shirt and dark red sash, wide belt with a cutlass, tall weathered sea boots, a small shell ring on her right little finger",
+   "outfit_collar": "deep navy wool captain's coat collar with brass buttons over a loose cream shirt, thick grey-white braid over the chest",
+   "props": "holding a dented tin cup"
+  },
+  "karan": {
+   "gender": "man",
+   "age": 52,
+   "adult_cues": "gaunt weathered face, an old scar running from his left brow bone down to the jaw, short grey-white beard, tall and lean",
+   "hair": "Short grey-white hair swept back",
+   "eyes": "tired pale grey eyes",
+   "outfit": "long charcoal coat with a silver wolf-fang pin on the collar over a dark leather jerkin, black trousers, worn riding boots, a polished gleaming longsword at his hip",
+   "outfit_collar": "charcoal coat collar with a silver wolf-fang pin over a dark leather jerkin",
+   "props": "one hand resting on the pommel of the longsword"
+  },
+  "selin": {
+   "gender": "woman",
+   "age": 29,
+   "adult_cues": "mature adult face, tall lean build, light freckles across the nose and cheeks",
+   "hair": "Short flaxen hair tousled and sticking up from the sea wind",
+   "eyes": "grey-green eyes",
+   "outfit": "thick cream cable-knit wool turtleneck sweater under a worn brown leather night-watch armour vest with a lantern badge, belt with a small logbook in a leather pouch and a short crossbow, dark trousers, sturdy boots",
+   "outfit_collar": "thick cream wool turtleneck under a worn leather watch armour vest",
+   "props": "holding a short crossbow lowered at her side"
+  },
+  "anchor_hand": {
+   "gender": "man",
+   "age": 35,
+   "adult_cues": "huge bald bearded adult man, thick neck, scarred forearms",
+   "hair": "Bald head, bushy black beard",
+   "eyes": "small dark eyes",
+   "outfit": "sleeveless tarred sailor vest, black cloth armband, rope belt",
+   "outfit_collar": "sleeveless tarred sailor vest, black cloth armband",
+   "props": "a small iron anchor over his shoulder with seaweed hanging off it",
+   "expression": "grinning menacing sneer"
+  },
+  "blacktide_sailor": {
+   "gender": "man",
+   "age": 30,
+   "adult_cues": "weathered adult man, stubble",
+   "hair": "Black cloth headwrap over shaggy hair",
+   "eyes": "narrow eyes",
+   "outfit": "striped sailor shirt under a patched oilskin vest, black cloth armband",
+   "outfit_collar": "striped sailor shirt, black cloth armband",
+   "props": "a boarding cutlass",
+   "expression": "hostile wary glare"
+  },
+  "harbor_watch": {
+   "gender": "man",
+   "age": 32,
+   "adult_cues": "stern adult man, short beard",
+   "hair": "Short brown hair under a dented round watch helmet",
+   "eyes": "brown eyes",
+   "outfit": "padded grey-blue gambeson with a lantern badge, oilskin cape",
+   "outfit_collar": "padded grey-blue gambeson with a lantern badge, oilskin cape",
+   "props": "a long spear and a hooded lantern",
+   "expression": "stern challenging frown"
+  },
+  "river_mouth": {
+   "setting": "exterior",
+   "location_description": "The Silverbough river mouth: a dozen channels fanning out into grey-white sea mist between reed banks and sandbars, a single wooden cargo sailboat drifting downstream, seagulls perched on its mast, driftwood and wooden channel markers",
+   "time_of_day": "early morning",
+   "lighting": "pale gold sunrise behind thin sea mist, cool blue shadows, wet sand gleaming"
+  },
+  "saltmist_harbor": {
+   "setting": "exterior",
+   "location_description": "Saltmist Harbor docks panorama: weathered wooden crane arms, fish-gutting jetties with barrels and nets, rows of small fishing boats, stacked crates and lobster pots, gulls; far out in the harbor a jet-black three-masted ship flying a black flag with a single white wave; a tall stone lighthouse on the headland in the distance"
+  },
+  "blacktide_cabin": {
+   "setting": "interior",
+   "location_description": "Captain's cabin of the black ship Blacktide: a long dark wood table with a whole salt-baked sea bass on a platter, a brass whale-oil lamp, an unrolled sea chart pinned at its four corners by a dagger and rum bottles, two tin cups, stern gallery windows of leaded glass onto dark water, a bunk with a navy blanket, maps and a brass telescope on the wall",
+   "time_of_day": "evening",
+   "lighting": "warm golden whale-oil lamplight, dark blue water beyond the stern windows"
+  },
+  "blacktide_deck": {
+   "setting": "exterior",
+   "location_description": "Deck of the black three-masted ship Blacktide at night: three black sails, rows of whale-oil barrels lashed down, an open cargo hatch glowing faintly, coiled ropes, wet slick planks, ship's wheel at the stern, harbor lights and fog beyond the rail",
+   "time_of_day": "night",
+   "lighting": "deep blue foggy night, warm dock lanterns, a sweeping lighthouse beam cutting through the mist"
+  },
+  "broken_mast": {
+   "setting": "interior",
+   "location_description": "The Broken Mast tavern: a low smoky room with heavy wooden ceiling beams, a snapped ship's mast used as the central pillar, ropes and fishing nets hung from the beams, rough plank tables with tankards, a bar of barrels, porthole-shaped windows, a back door open onto a yard with a sand fighting pit",
+   "time_of_day": "evening",
+   "lighting": "warm smoky lamplight, ship lanterns on the beams, cool blue window light"
+  },
+  "broken_mast_pit": {
+   "setting": "exterior",
+   "location_description": "Back yard of a harbor tavern: a sunken sand fighting pit with rust-stained sand, ringed by a low plank wall, wooden betting barrel at the edge, empty benches and crates around it, the tavern's back wall with a snapped mast pillar visible through the open door, harbor rooftops and mist beyond"
+  },
+  "broken_mast_roof": {
+   "setting": "exterior",
+   "location_description": "Sloped tiled tavern rooftop at night with a ridge beam, two clay wine jugs on the tiles, chimney pot, the whole harbor spread below with warm dock lights, fishing boats and a distant black ship in the fog, a lighthouse beam sweeping the sky",
+   "time_of_day": "night",
+   "lighting": "deep blue foggy night, warm dock lanterns, a sweeping lighthouse beam cutting through the mist"
+  },
+  "lighthouse": {
+   "setting": "interior",
+   "location_description": "Lamp room at the top of a stone lighthouse: a huge faceted glass lens around a great lamp wick, brass fittings, oil cans, a small desk with an open logbook full of ship sketches and a short crossbow beside it, a kettle and a wool blanket on a stool, tall windows looking out over the misty harbor"
+  },
+  "old_pier": {
+   "setting": "exterior",
+   "location_description": "An abandoned old pier: rotten broken wooden pilings like bad teeth, missing planks, a lone lantern post, thick sea fog, waves slapping the wood, the harbor's lights blurred far behind",
+   "time_of_day": "night",
+   "lighting": "thick cold sea fog at night, one dim lantern on a post, faint harbor lights far behind"
+  },
+  "harbor_dungeon": {
+   "setting": "interior",
+   "location_description": "Harbor office dungeon cell: damp stone walls crusted with white salt frost, iron-barred door, a narrow high window with sea mist, straw on the floor, an iron shackle ring on the wall, a dim lantern in the corridor beyond the bars",
+   "time_of_day": "night",
+   "lighting": "dim cold blue light from the high window, warm lantern glow from the corridor"
+  }
+ }
+}

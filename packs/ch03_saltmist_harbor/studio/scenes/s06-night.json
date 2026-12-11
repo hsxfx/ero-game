@@ -6,6 +6,7 @@
   "nodes": [
     {
       "id": "brom_roof",
+      "art": "broken_mast_roof.scene_bg",
       "nsfw": {
         "beat": "nsfw_brom_rooftop",
         "tags": [
@@ -201,6 +202,7 @@
     },
     {
       "id": "brom_yes",
+      "art": "broken_mast_roof.scene_bg",
       "onEnter": [
         {
           "op": "stat",
@@ -290,6 +292,7 @@
     },
     {
       "id": "brom_not_tonight",
+      "art": "broken_mast_roof.scene_bg",
       "lines": [
         {
           "speaker": "布洛姆",
@@ -322,6 +325,7 @@
     },
     {
       "id": "roof_drink_node",
+      "art": "broken_mast_roof.scene_bg",
       "lines": [
         {
           "text": "你们一人一口，把那坛酒喝到了底。他讲「灰獠」的老兵怎么偷精灵的蜂蜜酒，讲着讲着就不讲了。"
@@ -347,6 +351,7 @@
     },
     {
       "id": "roof_no_node",
+      "art": "broken_mast_roof.scene_bg",
       "lines": [
         {
           "speaker": "布洛姆",
@@ -377,6 +382,7 @@
     },
     {
       "id": "selin_lamp",
+      "art": "lighthouse.scene_bg.night",
       "nsfw": {
         "beat": "nsfw_selin_lamp",
         "tags": [
@@ -539,6 +545,7 @@
     },
     {
       "id": "selin_yes",
+      "art": "lighthouse.scene_bg.night",
       "onEnter": [
         {
           "op": "stat",
@@ -624,6 +631,7 @@
     },
     {
       "id": "selin_no",
+      "art": "lighthouse.scene_bg.night",
       "lines": [
         {
           "speaker": "赛琳",
@@ -656,6 +664,7 @@
     },
     {
       "id": "lamp_oil_node",
+      "art": "lighthouse.scene_bg.night",
       "lines": [
         {
           "speaker": "赛琳",
@@ -686,6 +695,7 @@
     },
     {
       "id": "lamp_leave_node",
+      "art": "lighthouse.scene_bg.night",
       "lines": [
         {
           "speaker": "赛琳",
@@ -718,6 +728,7 @@
     },
     {
       "id": "vessa_cabin",
+      "art": "blacktide_cabin.scene_bg",
       "nsfw": {
         "beat": "nsfw_vessa_tide",
         "tags": [
@@ -885,6 +896,7 @@
     },
     {
       "id": "vessa_counter",
+      "art": "blacktide_cabin.scene_bg",
       "nsfw": {
         "beat": "nsfw_vessa_tide",
         "tags": [
@@ -1083,6 +1095,7 @@
     },
     {
       "id": "vessa_business",
+      "art": "blacktide_cabin.scene_bg",
       "lines": [
         {
           "speaker": "维萨",
@@ -1110,6 +1123,7 @@
     },
     {
       "id": "vessa_refused",
+      "art": "blacktide_cabin.scene_bg",
       "lines": [
         {
           "speaker": "维萨",

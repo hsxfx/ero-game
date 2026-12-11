@@ -8859,7 +8859,7 @@
   {
    "id": "s04_brom__pit",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "断桅酒馆后院挖了个坑，坑底的沙子被血染成了铁锈色。四周挤满了下注的水手，铜子像雨一样往坑边的木桶里扔。\n坑底站着一个光膀子的大胡子，脚下躺着第八个挑战者。他仰头吼了一声：「下一个！」——然后看见了你。",
    "next": "s04_brom__pit__2"
   },
@@ -8868,14 +8868,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "哟——是你！荆幕镇那晚你没挑我。没关系，我记仇，但我不挑食。\n我顺着河一路漂下来，钱花光了，就在这儿打架换酒。坑主说我欠他二十金「场地费」，不还清，不让走。",
    "next": "s04_brom__pit__3"
   },
   {
    "id": "s04_brom__pit__3",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "坑主是个独眼的半身人，正掂着一袋铜子，冲你咧嘴笑。",
    "choices": [
     {
@@ -9004,7 +9004,7 @@
   {
    "id": "s04_brom__pit_joined",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "布洛姆从坑里爬上来，一身沙子，一把搂住你的脖子。",
    "next": "s04_brom__pit_joined__2"
   },
@@ -9013,7 +9013,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "这才像话！走，先喝一杯——你请。",
    "choices": [
     {
@@ -9050,14 +9050,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "……还有件事。我在坑边听那帮水手说，黑潮号上有个带狼牙扣的保镖。我得亲眼看看。",
    "next": "s04_brom__pit_joined__4"
   },
   {
    "id": "s04_brom__pit_joined__4",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "他身上的沙子蹭了你一身，他也不在乎。",
    "choices": [
     {
@@ -9070,7 +9070,7 @@
   {
    "id": "s04_brom__pit_lost",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "你仰面躺在沙子里，眼前全是星星。坑边的人在哄笑，有人在收你那份赌注。",
    "next": "s04_brom__pit_lost__2"
   },
@@ -9079,14 +9079,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "你打得像头小鹿。……起来，丢人丢够了。",
    "next": "s04_brom__pit_lost__3"
   },
   {
    "id": "s04_brom__pit_lost__3",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "他一只手把你拎了起来。",
    "next": "s04_brom__pit_lost__4"
   },
@@ -9095,7 +9095,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "broken_mast_pit.scene_bg",
    "text": "债我自己还。人，跟你走。冲你敢跳下来。",
    "choices": [
     {
@@ -9491,7 +9491,7 @@
   {
    "id": "s04_brom__karan_bought",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "卡兰在旧码头等你们。他听完你的价码，沉默了很久，从怀里摸出第二个钱袋。",
    "next": "s04_brom__karan_bought__2"
   },
@@ -9500,7 +9500,7 @@
    "type": "dialogue",
    "speaker": "karan",
    "portrait": "karan.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "四百。……你比小熊会做生意。",
    "next": "s04_brom__karan_bought__3"
   },
@@ -9509,14 +9509,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "钱我收了。这不代表我原谅你。",
    "next": "s04_brom__karan_bought__4"
   },
   {
    "id": "s04_brom__karan_bought__4",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "布洛姆把钱袋扔给你一半。他笑着，可那笑一直没进眼睛。",
    "choices": [
     {
@@ -9529,7 +9529,7 @@
   {
    "id": "s04_brom__karan_pier",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "旧码头早就废了，木桩烂得像牙。雾里只听得见浪拍木头的声音。卡兰一个人站在码头尽头，剑没拔。",
    "next": "s04_brom__karan_pier__2"
   },
@@ -9538,7 +9538,7 @@
    "type": "dialogue",
    "speaker": "karan",
    "portrait": "karan.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "小熊。你长胖了。",
    "next": "s04_brom__karan_pier__3"
   },
@@ -9547,7 +9547,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "你长出了银扣子。",
    "next": "s04_brom__karan_pier__4"
   },
@@ -9556,14 +9556,14 @@
    "type": "dialogue",
    "speaker": "karan",
    "portrait": "karan.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "精灵给的钱，够二十七个人的抚恤。我一个铜子都没送出去。……我知道你要什么。我不跑了。",
    "next": "s04_brom__karan_pier__5"
   },
   {
    "id": "s04_brom__karan_pier__5",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "布洛姆的斧刃垂在地上，在烂木板上划出一道细细的痕。",
    "choices": [
     {
@@ -9854,7 +9854,7 @@
   {
    "id": "s04_brom__karan_testify",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "你没让斧头落下来。你让卡兰说——当着布洛姆的面，从那天早上说起。\n他说了。说到第十九个名字的时候，他的声音断了。",
    "next": "s04_brom__karan_testify__2"
   },
@@ -9863,7 +9863,7 @@
    "type": "dialogue",
    "speaker": "karan",
    "portrait": "karan.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "明天一早，我去港务厅。维萨的账，我知道一半。……够她上绞架。",
    "next": "s04_brom__karan_testify__3"
   },
@@ -9872,14 +9872,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "二十七个人。……你得一个一个地还。",
    "next": "s04_brom__karan_testify__4"
   },
   {
    "id": "s04_brom__karan_testify__4",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "布洛姆转身走开，背影在雾里晃了一下。他没有哭，只是走得很慢。",
    "choices": [
     {
@@ -9892,7 +9892,7 @@
   {
    "id": "s04_brom__karan_duel",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "布洛姆抬起斧头。卡兰拔剑。两个人在烂码头上转了三圈，谁也没先动。\n然后一切只用了两下：剑砍进了斧柄，斧背砸碎了卡兰握剑的手。",
    "next": "s04_brom__karan_duel__2"
   },
@@ -9901,14 +9901,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "二十七个人。……够了。滚。",
    "next": "s04_brom__karan_duel__3"
   },
   {
    "id": "s04_brom__karan_duel__3",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "卡兰捂着手跪在地上，看着布洛姆走远，没有起来。",
    "choices": [
     {
@@ -9921,7 +9921,7 @@
   {
    "id": "s04_brom__karan_killed",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "卡兰没有躲。斧头落下来的声音很闷，像有人关上了一扇很重的门。\n布洛姆站在那里，看着雾慢慢把血盖住。",
    "next": "s04_brom__karan_killed__2"
   },
@@ -9930,14 +9930,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "……我以为会好受一点。",
    "next": "s04_brom__karan_killed__3"
   },
   {
    "id": "s04_brom__karan_killed__3",
    "type": "dialogue",
-   "background": "broken_mast.scene_bg",
+   "background": "old_pier.scene_bg",
    "text": "码头上的消息天亮前就会传开：黑潮号的保镖死了，死在一个大胡子和他的同伴手里。",
    "choices": [
     {
@@ -10648,7 +10648,7 @@
   {
    "id": "s06_night__brom_roof",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "断桅酒馆的屋顶是斜的，瓦片被海风吹得冰凉。布洛姆坐在屋脊上，两坛酒，一坛已经空了。整座港口的灯火都在你们脚下。",
    "choices": [
     {
@@ -10914,7 +10914,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "卡兰要去港务厅作证了。……我这辈子第一次觉得，有人在替那二十七个人说话。",
    "choices": [
     {
@@ -11119,7 +11119,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他那只手，以后连勺子都握不稳了。我以为我会高兴。",
    "choices": [
     {
@@ -11271,7 +11271,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "我闭上眼睛，就看见那扇门关上。……陪我坐一会儿。",
    "choices": [
     {
@@ -11378,7 +11378,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "四百金。我数了三遍。哈。",
    "choices": [
     {
@@ -11448,7 +11448,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他跑了。我还坐在这儿喝酒。你说我是不是个怂包。",
    "choices": [
     {
@@ -11489,14 +11489,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "我这辈子打赌，都押输赢。今晚不想赌了。……我想要你，就这么简单。你要是不想，就陪我把酒喝完；要是想，就别让我一个人在屋顶上犯傻。",
    "next": "s06_night__brom_roof__8"
   },
   {
    "id": "s06_night__brom_roof__8",
    "type": "intimate",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他把第二坛酒的泥封拍开，酒香被风一吹，散了满屋顶。",
    "choices": [
     {
@@ -11626,7 +11626,7 @@
   {
    "id": "s06_night__brom_yes",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他愣了好一会儿，然后大笑起来，笑得屋顶的瓦片都在抖。",
    "next": "s06_night__brom_yes__2",
    "effects": [
@@ -11652,14 +11652,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "你问的？好。好！\n……你说停，我就停。我这人粗，可这句话我听得见。",
    "next": "s06_night__brom_yes__3"
   },
   {
    "id": "s06_night__brom_yes__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他把酒坛放下了。",
    "next": "s06_night__brom_night"
   },
@@ -11708,14 +11708,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "……今晚不行。我脑子里全是那二十七张脸。\n改天你再问。我保证，不让你问第三次。",
    "next": "s06_night__brom_not_tonight__2"
   },
   {
    "id": "s06_night__brom_not_tonight__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他把酒坛塞进你怀里，算是赔罪。",
    "choices": [
     {
@@ -11735,7 +11735,7 @@
   {
    "id": "s06_night__roof_drink_node",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "你们一人一口，把那坛酒喝到了底。他讲「灰獠」的老兵怎么偷精灵的蜂蜜酒，讲着讲着就不讲了。\n天快亮时，他靠着你睡着了，脑袋沉得像一块礁石。",
    "choices": [
     {
@@ -11757,14 +11757,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "嗯。我知道。",
    "next": "s06_night__roof_no_node__2"
   },
   {
    "id": "s06_night__roof_no_node__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "broken_mast_roof.scene_bg",
    "text": "他没再说话，只是把酒坛举起来，冲着海的方向敬了一下。\n你下屋顶的时候，听见他在上面一个人哼一支走调的军歌。",
    "choices": [
     {
@@ -11784,7 +11784,7 @@
   {
    "id": "s06_night__selin_lamp",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "一百三十七级台阶，你一级一级数着上去。灯室里很暖，大灯在头顶慢慢地转，把她的影子投在墙上，一圈，又一圈。",
    "choices": [
     {
@@ -11880,7 +11880,7 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "你数了。我听见了。",
    "choices": [
     {
@@ -11943,7 +11943,7 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "灯每转一圈是十二息。我数了十一年。今晚……我想数点别的。你要是愿意，就留下；不愿意，帮我把灯油添满，也算陪过我了。",
    "choices": [
     {
@@ -11980,14 +11980,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "你又来了。灯油在角落，自己添。",
    "next": "s06_night__selin_lamp__5"
   },
   {
    "id": "s06_night__selin_lamp__5",
    "type": "intimate",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "窗外，黑潮号的桅灯在雾里一明一灭。",
    "choices": [
     {
@@ -12114,7 +12114,7 @@
   {
    "id": "s06_night__selin_yes",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "她看着你，嘴唇动了动，像是在数什么。",
    "next": "s06_night__selin_yes__2",
    "effects": [
@@ -12140,14 +12140,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "……数到十二。你要是还没走，就是想好了。",
    "next": "s06_night__selin_yes__3"
   },
   {
    "id": "s06_night__selin_yes__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "你没走。",
    "next": "s06_night__selin_night"
   },
@@ -12196,14 +12196,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "不。今晚不行。\n你明天要上那条船。我不想今晚记住一个人，明天又在本子上给他画叉。",
    "next": "s06_night__selin_no__2"
   },
   {
    "id": "s06_night__selin_no__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "她把一杯热姜茶推到你面前，算是道歉。",
    "choices": [
     {
@@ -12225,14 +12225,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "他说，北边那颗最亮的不是星星，是灯塔。天上的灯塔。",
    "next": "s06_night__lamp_oil_node__2"
   },
   {
    "id": "s06_night__lamp_oil_node__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "她说这话的时候，没有看你，看的是窗外那条黑船。\n你添完了三桶灯油，手上全是油味。她递给你一块帕子，指尖碰了一下你的手背。",
    "choices": [
     {
@@ -12254,14 +12254,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "清醒。好。",
    "next": "s06_night__lamp_leave_node__2"
   },
   {
    "id": "s06_night__lamp_leave_node__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "她背过身去擦那面巨大的透镜，擦得很用力。",
    "next": "s06_night__lamp_leave_node__3"
   },
@@ -12270,7 +12270,7 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "lighthouse.scene_bg.night",
    "text": "一百三十七级。下去的时候别数错了。",
    "choices": [
     {
@@ -12290,7 +12290,7 @@
   {
    "id": "s06_night__vessa_cabin",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "船长室里只点了一盏灯，海图摊了满桌，用匕首和酒瓶压着四个角。维萨解开了船长外套，正往两只锡杯里倒朗姆。",
    "next": "s06_night__vessa_cabin__2"
   },
@@ -12299,14 +12299,14 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "我喜欢替我做事的人。也喜欢在床上让我做事的人。\n今晚谁说了算，你可以挑。想停，就说「退潮」，我听得见。不想上我的床，我们就把海图摊开，谈第五成——生意照做，戒指照戴。",
    "next": "s06_night__vessa_cabin__3"
   },
   {
    "id": "s06_night__vessa_cabin__3",
    "type": "intimate",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "她把一只锡杯推到你面前，杯沿上有她的唇印。",
    "choices": [
     {
@@ -12466,14 +12466,14 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "哈！在我的船上，孩子，你还说不了算。\n我来掌舵，你要是愿意，就留下。不愿意，海图还在这儿，我们照样谈生意。",
    "next": "s06_night__vessa_counter__2"
   },
   {
    "id": "s06_night__vessa_counter__2",
    "type": "intimate",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "她的手指在海图上画了一道浪。",
    "choices": [
     {
@@ -12649,14 +12649,14 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "聪明。床上的账最难算。",
    "next": "s06_night__vessa_business__2"
   },
   {
    "id": "s06_night__vessa_business__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "你们对着海图谈到后半夜。她分给你的那一份，比你想的多一点，比她嘴上说的少一点。",
    "choices": [
     {
@@ -12678,14 +12678,14 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "哦？",
    "next": "s06_night__vessa_refused__2"
   },
   {
    "id": "s06_night__vessa_refused__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "她没生气，只是慢慢把锡杯里的酒倒回瓶子里。",
    "next": "s06_night__vessa_refused__3"
   },
@@ -12694,14 +12694,14 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "那今晚你守左舷。巡夜队要是上船，第一个碰见的就是你。",
    "next": "s06_night__vessa_refused__4"
   },
   {
    "id": "s06_night__vessa_refused__4",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg.night",
+   "background": "blacktide_cabin.scene_bg",
    "text": "你出门的时候，她在海图上你的位置画了一个小小的圈。",
    "choices": [
     {
@@ -14830,7 +14830,7 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "blacktide_deck.scene_bg",
+   "background": "harbor_dungeon.scene_bg",
    "text": "孩子，你在牢里的样子，比在甲板上可爱。",
    "next": "s07_blacktide__villain_bailed__2",
    "effects": [
@@ -14844,14 +14844,14 @@
   {
    "id": "s07_blacktide__villain_bailed__2",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "harbor_dungeon.scene_bg",
    "text": "她替你付了保释金，又在你的账上记了一笔。莫德雷的账，加上她的，你这辈子大概都还不清了。",
    "next": "s08_tide__dawn"
   },
   {
    "id": "s07_blacktide__villain_escaped",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "harbor_dungeon.scene_bg",
    "text": "看守犹豫了一下，去找港务长了。你用藏在靴底的鱼骨，在他回来之前撬开了镣铐。\n可黑布帮知道你被抓过。这笔账，他们也记着。",
    "next": "s08_tide__dawn",
    "effects": [
@@ -16695,7 +16695,7 @@
   {
    "id": "s08_tide__end_villain_debt",
    "type": "end",
-   "background": "saltmist_harbor.scene_bg.dawn",
+   "background": "harbor_dungeon.scene_bg",
    "text": "你从盐雾港的地牢里出来，身上背着两个人的账：莫德雷的，和维萨的。\n【第三章 · 完】恶徒线：一身盐霜，一身债。",
    "tags": [
     "chapter_complete"

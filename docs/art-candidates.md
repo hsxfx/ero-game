@@ -199,3 +199,22 @@ backgrounds and CGs at 2560×1440.
 | `{wren_cabin_night,ivette_river_night,natalia_ledger_night}.cg` | **Selected** (suggestive, consensual, clothed) | Their `.cg.explicit` slots stay `needed`: this lane does not generate explicit images |
 | ch01 `inn_room.scene_bg.night`, `tavern_exterior.scene_bg.dawn`, `old_tunnel.scene_bg`, `thornveil_jail.scene_bg`, `thornveil_square.scene_bg` | **Selected** | Fill chapter 1 locations that had no background; wired into the room, dawn-oath, tunnel-chase, jail and ending nodes |
 | ch01 `aldina.token`, `nyx.token` | **Built** | Party ring |
+
+## Round 14 — Chapter 3 (Saltmist Harbor)
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `vessa_full_c1` | **Selected** | Grey-white braid, navy captain's coat, tin cup, shell ring |
+| `selin_full_c1` | Rejected | Softer painterly rendering, off the crisp cel finish |
+| `selin_full_c2` | **Selected** | Tall, adult face, brass lantern badge, crossbow and logbook |
+| `karan_full_c1` | Rejected | Scar on the right cheek, sword drawn |
+| `karan_full_c2` | **Selected, mirrored** | The generator kept the scar on his right cheek; the mirrored sprite puts it on the left as the brief asks. Sheathed sword, wolf-fang pin |
+| `karan_portrait_c1` | **Selected, mirrored** | Same mirror as the full |
+| `vessa_portrait_c1` | Rejected | Read younger than 47 |
+| `vessa_portrait_c2`, `{vessa,selin}_bust_c1`, `selin_portrait_c1` | **Selected** | From the selected fulls |
+| `{vessa,selin}_portrait_{smile,blush,annoyed,sad,surprised}_c1` | **Selected** | Full six-expression sets |
+| `{anchor_hand,blacktide_sailor,harbor_watch}_portrait_c1` | **Selected** | Foe portraits used as token sources |
+| `{selin,karan,anchor_hand,blacktide_sailor,harbor_watch}.token` | **Built** | Enemy ring inherited from chapter 1 through the pack chain |
+| 10 base scene backgrounds `c1` | **Selected** (2560×1440) | The eight requested locations plus sub-locations the scenes visit: the fighting pit, the old pier, the tavern roof and the harbor-office dungeon |
+| `saltmist_harbor` night/dawn, `lighthouse` night | **Selected** | Same layout as the base; the dawn variant adds the low-tide flats and the wreck's mast from the request |
+| `{brom_rooftop_night,selin_lighthouse_night,vessa_cabin_night}_cg_c1` | **Selected** (suggestive, consensual, clothed) | Brom checked against his chapter 1 portrait. Their `.cg.explicit` slots stay `needed` |

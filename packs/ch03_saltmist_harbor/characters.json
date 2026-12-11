@@ -693,7 +693,11 @@
     }
    ],
    "multiattack": 2,
-   "srd": "Thug (SRD 5.1)"
+   "srd": "Thug (SRD 5.1)",
+   "art": {
+    "portrait": "karan.portrait",
+    "token": "karan.token"
+   }
   },
   {
    "id": "harbor_watch",
@@ -758,7 +762,11 @@
      "type": "passive"
     }
    ],
-   "srd": "Guard (SRD 5.1)"
+   "srd": "Guard (SRD 5.1)",
+   "art": {
+    "portrait": "selin.portrait",
+    "token": "selin.token"
+   }
   }
  ]
 }

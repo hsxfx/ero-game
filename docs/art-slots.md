@@ -323,14 +323,20 @@ builds `<subject>.token` from the selected `<subject>.portrait` (square crop
 from the top, 72% of the width, as a disc of radius 111 px) under the
 `token_ring_<ring>.ui` frame, as a 256×256 transparent PNG. Re-run it after a
 portrait changes. The runtime falls back to the portrait when a token is
-missing. If the pack has no selected ring frame, the command uses the ring from
-the pack it continues (`studio/manifest.json` `continues.pack`).
+missing. If the pack has no selected ring frame, the command uses the nearest
+ring up the chain of packs it continues (`studio/manifest.json` `continues.pack`).
+
+A named character fought under a separate stat block (chapter 3's `karan_boss`
+for `karan`) sets `"character": "karan"` on the studio monster; the exporter
+then points the monster's `art.portrait`/`art.token` at that character's slots.
+Monsters whose id equals a character id get the same mapping automatically.
 
 ### Continued packs (art inheritance)
 
 A chapter that continues an earlier one (`start.carry.from_pack` in the runtime
 manifest) only declares new cast, locations and CGs. The runtime resolver
-checks the pack's own slots first, then the parent pack's: in chapter 2,
+checks the pack's own slots first, then each pack up the chain, nearest first
+(chapter 3 → chapter 2 → chapter 1). In chapter 2,
 `ivette.portrait` comes from `packs/ch02_ashen_ford/art/` and `wren.portrait.smile`
 from `packs/ch01_elven_border_tavern/art/`. Slots declared by the parent do not
 count as "not declared" art warnings. Re-declare a slot in the child pack only

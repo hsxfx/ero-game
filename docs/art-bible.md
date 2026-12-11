@@ -171,6 +171,26 @@ cast and locations live in
 | `toll_house`, `toll_warehouse` | Scenes | Stone toll office with ledgers and a weighing scale; crate-stacked bonded warehouse |
 | `ford_docks` (+ `.night`) | Scene | Plank docks with red lanterns and moored barges; the night variant is moonlit with mist |
 
+### Chapter 3 cast and locations (Saltmist Harbor)
+
+Chapter 3 inherits chapters 1 and 2 (Brom, Wren, Ivette and the rest come from
+their own chapters); new slots live in
+[`packs/ch03_saltmist_harbor/art/art_slots.json`](../packs/ch03_saltmist_harbor/art/art_slots.json).
+
+| Id | Role | Look anchors |
+| --- | --- | --- |
+| `vessa` | "Tide Master", Black Cloth boss and Blacktide captain (human), romanceable | Adult woman 47, short and broad-shouldered, fine sea-wind lines, long grey-white braid over the chest, deep navy captain's coat with gold trim, shell ring on the right little finger, tin cup |
+| `karan` | Brom's old company captain, Vessa's bodyguard (human, enemy `karan_boss`) | Adult man 52, tall and lean, scar down the **left** cheek from brow to jaw, short grey-white beard, charcoal coat with a silver wolf-fang pin, sheathed longsword |
+| `selin` | Lighthouse keeper and night-watch captain (human), romanceable (enemy `selin_watch` on the evil path) | Adult woman 29, tall, tousled short flaxen hair, freckles, grey-green eyes, cream cable-knit turtleneck, leather watch vest with a brass lantern badge, short crossbow, logbook |
+| `anchor_hand` | "Anchor-hand" Gro (enemy) | Huge bald adult man, black beard, tarred sleeveless vest, small anchor on the shoulder |
+| `blacktide_sailor`, `harbor_watch` | Rank-and-file foes | Black headwrap and striped shirt; round watch helmet, grey-blue gambeson, lantern badge |
+| `river_mouth` | Scene (morning) | River channels fanning into sea mist, a cargo sailboat with gulls on the mast |
+| `saltmist_harbor` (+ `.night`, `.dawn`) | Scene | Crane arms, fish jetties, fishing boats, the black three-master offshore, a headland lighthouse; dawn is low tide with a wreck's mast |
+| `blacktide_cabin`, `blacktide_deck` | Scenes | Lamp-lit captain's cabin with the pinned sea chart; night deck with black sails and whale-oil barrels |
+| `broken_mast`, `broken_mast_pit`, `broken_mast_roof` | Scenes | Low-beamed tavern around a snapped mast; the rust-sand fighting pit out back; the tiled roof at night over the harbor |
+| `lighthouse` (+ `.night`) | Scene | Lamp room with the great lens, logbook and crossbow, harbor through tall windows |
+| `old_pier`, `harbor_dungeon` | Scenes | Rotten abandoned pier in fog; salt-frosted harbor-office cell |
+
 ## 6. NSFW and event CGs
 
 `cg` art (see `art-slots.md`) follows the same style pillars, the same adult

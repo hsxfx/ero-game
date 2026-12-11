@@ -134,9 +134,11 @@ switch (cmd) {
     const portrait = byId.get(`${subject}.portrait`);
     let frame = byId.get(`token_ring_${ring}.ui`);
     let frameDir = packDir;
-    if (frame?.status !== 'selected' && state.parentDir) {
-      frameDir = state.parentDir;
-      frame = slotsById(loadPack(frameDir, flags.docs ? resolve(flags.docs) : DOCS)).get(`token_ring_${ring}.ui`);
+    for (let up = state.parentDir; frame?.status !== 'selected' && up; ) {
+      const parentState = loadPack(up, flags.docs ? resolve(flags.docs) : DOCS);
+      frameDir = up;
+      frame = slotsById(parentState).get(`token_ring_${ring}.ui`);
+      up = parentState.parentDir;
     }
     if (portrait?.status !== 'selected') die(`${subject}.portrait is not selected`);
     if (frame?.status !== 'selected') die(`token_ring_${ring}.ui is not selected`);
