@@ -53,6 +53,15 @@
           "text": "海带在赫达嘴里嚼得咯吱咯吱响。"
         }
       ],
+      "next": "square_look"
+    },
+    {
+      "id": "square_look",
+      "lines": [
+        {
+          "text": "风把渔网吹得鼓起来，又瘪下去，网影在地上来回扫。"
+        }
+      ],
       "choices": [
         {
           "id": "sq_wren",
@@ -533,6 +542,25 @@
               }
             }
           }
+        },
+        {
+          "id": "sq_nets",
+          "text": "〔附加·隐蔽〕妮克丝的尾巴尖勾了勾你的手指，朝晒网场后头挂得最密的那排渔网偏了偏头：「钱箱的事，我知道一点。过来听。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "nyx_nets_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "nets_offer"
         },
         {
           "id": "sq_leave",
@@ -1071,6 +1099,244 @@
           "goto": "s02_isle:hub"
         }
       ]
+    },
+    {
+      "id": "nets_offer",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_nets",
+        "tags": [
+          "teasing",
+          "public"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "nyx_nets_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "渔网一层叠一层地挂着，后面留着一条窄道，只够两个人侧身挤着站。补网女人的梭子声就在网那边，隔着一层网眼，近得能数清。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "赫达的钱箱，我七岁就知道藏在哪儿。我还知道她一件事，比钱箱值钱。"
+        },
+        {
+          "text": "她背靠着晒鱼架，尾巴绕上你的手腕，一圈，两圈，松松的，一抽就开。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "想听，就拿点什么来换。手放哪儿，你自己定；不想换，我也照样告诉你，只是讲得没那么好听。「灰烬」还算数。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nets_yes",
+          "text": "[隐匿] 把她按进网影里，贴着她的角低声说：「讲吧，讲慢点。」",
+          "role": "accept",
+          "check": {
+            "id": "chk_nets_stealth",
+            "skill": "stealth",
+            "dc": 13,
+            "success": {
+              "goto": "nets_hidden"
+            },
+            "failure": {
+              "goto": "nets_peek"
+            }
+          }
+        },
+        {
+          "id": "nets_talk",
+          "text": "靠到晒鱼架另一头：「直接讲，晚上请你喝酒。」",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "nets_talk_node"
+        },
+        {
+          "id": "nets_no",
+          "text": "抽回手腕：「回头再说。」从网后面走出去。",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            }
+          ],
+          "goto": "nets_alone"
+        }
+      ]
+    },
+    {
+      "id": "nets_hidden",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_nets",
+        "tags": [
+          "teasing",
+          "public",
+          "dominance"
+        ]
+      },
+      "lines": [
+        {
+          "text": "网影是灰的，她的皮肤在里面泛着一层暗紫。你的手从她裙摆底下摸上去，缠在腕子上的尾巴猛地收紧了一圈。"
+        },
+        {
+          "text": "她偏过头，金色的眼睛在网影里亮了一下，等你点头，才开口。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "第一年……钟母刚上岛，要一个名字。"
+        },
+        {
+          "text": "网那边有个女人咳嗽了一声，梭子停了停，又接着响。妮克丝咬住下唇，等梭子声重新连起来，才往下讲。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "赫达自己爬上了三百级台阶，报的是她男人的名字，换她儿子不被选上。全村都以为是钟挑的。"
+        },
+        {
+          "text": "讲到「儿子」两个字，她的声音断了一下，膝盖抵着晒鱼架往下滑。你托住她，她把脸埋进你颈窝，掌心的紫火烧得发烫，又被她自己攥灭了。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……成交。拿去用，合伙人。钱箱在晒鱼架底下，箱盖上二十道杠。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_hedda_secret",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 2
+        },
+        {
+          "op": "relationship",
+          "npc": "nyx",
+          "delta": 3
+        }
+      ],
+      "next": "square_look"
+    },
+    {
+      "id": "nets_peek",
+      "nsfw": {
+        "beat": "nsfw_mod_nyx_nets",
+        "tags": [
+          "teasing",
+          "public"
+        ]
+      },
+      "lines": [
+        {
+          "text": "刚把她按进网影里，网角就被人掀开了一条缝。一个补网的女人探头看了一眼——只看见两双脚，和一截从网底下露出来的尾巴尖。"
+        },
+        {
+          "text": "她把网角放下，梭子声都没断。妮克丝笑得尾巴乱甩，打翻了半筐鱼鳞。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "她什么都不会说。网角村的人二十年只学会了一件事：看见了，就当没看见。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "听好：第一年，是赫达自己报了她男人的名字，换她儿子。全村都以为是钟挑的。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_hedda_secret",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 1
+        },
+        {
+          "op": "relationship",
+          "npc": "nyx",
+          "delta": 2
+        }
+      ],
+      "next": "square_look"
+    },
+    {
+      "id": "nets_talk_node",
+      "lines": [
+        {
+          "text": "你靠在晒鱼架那头，她靠在这头，中间隔着一筐鱼鳞。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "没劲。……看在酒的分上。第一年，赫达自己爬上三百级台阶，报了她男人的名字，换她儿子不被选上。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钱箱在晒鱼架底下。酒要岛上那种，喝了舌头发麻的。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_hedda_secret",
+          "value": true
+        }
+      ],
+      "next": "square_look"
+    },
+    {
+      "id": "nets_alone",
+      "lines": [
+        {
+          "text": "从网后面出来没多久，她也出来了，尾巴垂着，经过你身边时往你手里塞了一张烫出来的纸条。"
+        },
+        {
+          "text": "纸条上只有一行紫字：赫达，第一年，报的是她男人。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_hedda_secret",
+          "value": true
+        }
+      ],
+      "next": "square_look"
     }
   ]
 }

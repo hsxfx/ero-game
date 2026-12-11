@@ -345,6 +345,33 @@
           "goto": "al4_cross"
         },
         {
+          "id": "hub_straps",
+          "text": "〔附加·不停手〕天还没亮，阿尔蒂娜敲开你的门，怀里抱着盾和半副锁甲：「大潮之前，帮我把盾带重新系一遍。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "relationship": "aldina",
+              "gte": 5
+            },
+            {
+              "flag": "aldina_straps_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "straps_offer"
+        },
+        {
           "id": "hub_tide",
           "text": "后天到了。大潮正在退，水底那座庙的门露出了海面。系紧靴子。",
           "requires": [
@@ -1160,6 +1187,229 @@
         },
         {
           "text": "你告诉了她你的名字。她念了一遍，像念一句新的誓词。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "straps_offer",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_straps",
+        "tags": [
+          "tender",
+          "teasing"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "aldina_straps_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "屋里只点着一盏鱼油灯。她背对着你坐在床沿，锁甲搭在膝上，把后颈的头发拢到一边，露出两道被甲带磨红的印子。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "左肩第二个扣，右腰的皮带，盾带三道。每次上阵前我都自己系，今天手不稳。"
+        },
+        {
+          "text": "她把铜扣放进你掌心。扣舌上那个「赛」字，被她的拇指摸得更浅了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "还有。系的时候，你的手要是不想只碰扣子——可以。到扣子为止，到皮带为止。别的，等我把欠晨曦堂的那一夜还上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你要是只想系扣子，也好。我不会多想。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "straps_yes",
+          "text": "[洞察] 一个扣一个扣地系，指腹顺着甲带的红印走，看她念到哪一句会停。",
+          "role": "accept",
+          "check": {
+            "id": "chk_straps_insight",
+            "skill": "insight",
+            "dc": 12,
+            "success": {
+              "goto": "straps_slow"
+            },
+            "failure": {
+              "goto": "straps_stop"
+            }
+          }
+        },
+        {
+          "id": "straps_quick",
+          "text": "利落地系好每一道扣，顺便听她讲崖顶那座庙。",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            }
+          ],
+          "goto": "straps_quick_node"
+        },
+        {
+          "id": "straps_no",
+          "text": "「叫葳恩来吧，她系得比我好。」",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            }
+          ],
+          "goto": "straps_alone"
+        }
+      ]
+    },
+    {
+      "id": "straps_slow",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_straps",
+        "tags": [
+          "tender",
+          "teasing",
+          "slow_burn"
+        ]
+      },
+      "lines": [
+        {
+          "text": "你先系左肩。指腹压着那道红印往下按了按，她的肩胛骨在亚麻衬衣底下动了一下，没躲。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……第二个扣。对。崖顶那座庙里，钟母跪着的那口模子，你看见了吗？"
+        },
+        {
+          "text": "你的手顺着甲带绕到她身前，去找右腰那根皮带。扣还没扣上，她的呼吸先乱了半拍，手指勾住膝上锁甲的一个环，攥紧了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "模子内侧刻着七个名字的底稿。第七个底下，铸口歪了，有一块灌不满的空——那口钟上，同一个地方会有砂眼。"
+        },
+        {
+          "text": "她说得很慢，说一个字，停一下。说到「砂眼」，你的拇指刚好扣上皮带的铜舌，她仰起脸，后脑勺抵在你肩上，耳朵红透了。"
+        },
+        {
+          "text": "你停下来，等她点头。她过了好一会儿才点头，把你的手从皮带上拿起来，贴在脸颊上贴了一下，又放回扣子上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "三道盾带，系完。……到皮带为止。我说话算话，你也是。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_bell_crack",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 2
+        },
+        {
+          "op": "relationship",
+          "npc": "aldina",
+          "delta": 3
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "straps_stop",
+      "nsfw": {
+        "beat": "nsfw_mod_aldina_straps",
+        "tags": [
+          "tender"
+        ]
+      },
+      "lines": [
+        {
+          "text": "系到右腰的时候，你的手没在皮带上停，顺着衬衣下摆往里探了半寸。"
+        },
+        {
+          "text": "她一把扣住你的手腕。不重，可是很稳，像她握剑。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "到皮带为止。……我说过的。"
+        },
+        {
+          "text": "她没松手，也没生气，只是把你的手按回铜扣上，等你扣好。屋里静得能听见灯芯响。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "钟母那口模子，第七个名字底下铸口歪了。真钟上，同一个地方是砂眼。……剩下的盾带，我自己系。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_bell_crack",
+          "value": true
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "straps_quick_node",
+      "lines": [
+        {
+          "text": "你系得很快。左肩，右腰，三道盾带，每个扣都拽了一下，拽得结结实实。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……比我自己系得还紧。崖顶钟母跪着的那口模子，第七个名字底下铸口歪了。真钟上，同一个地方会有砂眼。"
+        },
+        {
+          "text": "她站起来晃了晃肩膀，盾背上的旭日在灯底下亮了一下。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_bell_crack",
+          "value": true
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "straps_alone",
+      "lines": [
+        {
+          "text": "她愣了一下，点点头，抱着盾出去了。"
+        },
+        {
+          "text": "天亮的时候，门缝底下塞进来一张纸条，字写得方方正正：「钟母那口模子，第七个名字底下铸口歪了。真钟上，同一处是砂眼。——阿」"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_bell_crack",
+          "value": true
         }
       ],
       "next": "hub"
