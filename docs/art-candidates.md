@@ -83,8 +83,35 @@ risks a youthful read (round 3), which the adults-only rule forbids.
 Manifest change: `pc_default.portrait.neutral` → `pc_default.portrait`, to
 follow the default-variant id rule in `art-slots.md`.
 
+## Round 8 — Chapter 1 cast, expressions, event CGs
+
+The cast is proposed by the art lane (no chapter beat table on `main` yet); ids
+are in the bible §5 and can be renamed when the chapter pack lands.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `maelis_full_v1`, `brom_full_v1`, `oswin_full_v1`, `aldina_full_v1`, `nyx_full_v1` | **Selected** | All clearly adult; Oswin ~8 heads (minor NPC, accepted) |
+| `rhaedric_full_v1` | **Selected (provisional)** | ~8 heads and denser detail; re-roll pending |
+| `sera_full_v1` | Rejected (superseded) | Face too soft/young; it caused CG age drift |
+| `sera_full_v2` | **Selected** | Re-drawn from the adult portrait; mature face |
+| `maelis/sera/aldina/nyx/oswin_portrait_v1` | Rejected | Circular vignette (4); Sera's face too young |
+| `*_portrait_v2` (same five) | **Selected** | Lyria's flat portrait used as a second, framing reference fixes the vignette |
+| `brom_portrait_v1`, `rhaedric_portrait_v1` | **Selected** | Flat background |
+| `{maelis,sera,aldina,nyx}_portrait_{smile,blush}_v1` | **Selected** | Expression-only edits; adult faces kept |
+| `cg_arrival_v1`, `cg_first_fight_v1`, `cg_heroic_oath_v1`, `cg_nyx_pact_v1` | **Selected** | Faces/outfits match sprites |
+| `cg_evil_bargain_v1` | Rejected | Off-model domino mask on the PC |
+| `cg_evil_bargain_v2` | **Selected** | Non-sexual villainy (bribe), PC bust as reference |
+| `cg_sera_dance_v1` | Rejected | Face drifted young |
+| `cg_sera_dance_v2` | Rejected | Pillarboxed, face still soft |
+| `cg_sera_dance_v3` | **Selected** | From `sera_full_v2` + portrait + interior BG; adult, full frame |
+
+Explicit CG slots are declared as `needed` (rating `explicit`, `consent: true`):
+`lyria_campfire`, `sera_backroom`, `maelis_after_hours`, `aldina_vigil_night`,
+`nyx_pact_sealed`.
+
 ## Open items
 
-- `sad` and `seductive` expressions; bust expression variants.
-- Native (non-upscaled) 1080p backgrounds if the generator gains a larger size.
-- Chapter 1 NPC slots (tavern keeper, guard) once the chapter key-point table lands.
+- Rhaedric re-roll at ~7 heads with cleaner shading.
+- Explicit CGs (`needed`) from a pipeline that supports them, with the same review.
+- Expressions: `annoyed`/`sad` for the new romanceables; `angry` for Rhaedric.
+- Bust slots for the new cast.

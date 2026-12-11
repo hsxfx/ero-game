@@ -37,7 +37,7 @@
    "properties": {
     "id": {
      "type": "string",
-     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|cg|icon)(\\.[a-z0-9_]+)?$"
     },
     "subject": {
      "type": "string",
@@ -49,7 +49,7 @@
       "bust",
       "full",
       "scene_bg",
-      "scene_cg",
+      "cg",
       "icon"
      ]
     },
@@ -86,6 +86,34 @@
     "placeholder_color": {
      "type": "string",
      "description": "Runtime-only: color block used while the slot has no file"
+    },
+    "path": {
+     "enum": [
+      "neutral",
+      "heroic",
+      "evil"
+     ],
+     "description": "cg only: story path that unlocks it"
+    },
+    "rating": {
+     "enum": [
+      "sfw",
+      "suggestive",
+      "explicit"
+     ],
+     "description": "cg only"
+    },
+    "cast": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "description": "cg only: subject ids in frame"
+    },
+    "consent": {
+     "type": "boolean",
+     "description": "cg only: must be true when rating is suggestive or explicit (docs/art-bible.md section 6)"
     }
    },
    "allOf": [
@@ -114,7 +142,7 @@
          "portrait",
          "bust",
          "full",
-         "scene_cg"
+         "cg"
         ]
        }
       },
@@ -129,6 +157,35 @@
       ],
       "properties": {
        "adult_verified": {
+        "const": true
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "cg"
+       },
+       "rating": {
+        "enum": [
+         "suggestive",
+         "explicit"
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "rating"
+      ]
+     },
+     "then": {
+      "required": [
+       "consent"
+      ],
+      "properties": {
+       "consent": {
         "const": true
        }
       }

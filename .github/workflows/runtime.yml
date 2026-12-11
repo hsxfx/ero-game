@@ -37,6 +37,7 @@ jobs:
           pip install jsonschema
           python3 packs/schema/validate_pack.py runtime/packs
           if [ -d packs/chapter-1 ]; then python3 packs/schema/validate_pack.py packs/chapter-1; fi
+          python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
 
       - name: Cache Godot
         id: godot-cache

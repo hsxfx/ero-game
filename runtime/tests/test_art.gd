@@ -74,6 +74,24 @@ func test_adult_verified_enforced() -> void:
 	ok(joined.contains("y.wing type wing"), "type checked")
 
 
+func test_cg_slots() -> void:
+	var a := _ch01()
+	var r := a.resolve("heroic_oath.cg")
+	eq(r.fallback, "exact", "selected cg resolves")
+	eq(str(r.slot.path), "heroic", "cg path field")
+	r = a.resolve("nyx_pact_sealed.cg")
+	eq(r.fallback, "placeholder", "needed explicit cg -> placeholder")
+	var b := ArtResolver.new()
+	b.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [
+		{"id": "a.cg", "subject": "a", "type": "cg", "status": "selected", "file": "a.jpg", "rating": "sfw"},
+		{"id": "b.cg", "subject": "b", "type": "cg", "status": "needed", "rating": "explicit"},
+		{"id": "c.cg", "subject": "c", "type": "cg", "status": "needed", "rating": "lewd"}]})
+	var joined := " ".join(b.errors)
+	ok(joined.contains("a.cg is selected but not adult_verified"), "cg must be adult_verified")
+	ok(joined.contains("b.cg is explicit but not consent: true"), "consent required")
+	ok(joined.contains("c.cg bad rating lewd"), "rating checked")
+
+
 func test_placeholder_pack_uses_contract() -> void:
 	var r := PackLoader.load_pack(PLACEHOLDER)
 	ok(r.pack != null, "loads")

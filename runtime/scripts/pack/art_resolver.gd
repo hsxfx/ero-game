@@ -3,16 +3,18 @@ extends RefCounted
 ## Resolves art slot ids through a pack's `art/art_slots.json` (contract: docs/art-slots.md,
 ## schema "ero-game.art_slots/1"). Game data references slot ids, never file paths.
 ##
-## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg.
+## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg | cg.
 ## A bare id (no variant) means the subject's default for that slot.
 ## Fallback order: exact variant -> slot default variant -> `full` of the same subject cropped
 ## (bust/portrait only) -> procedural color-block placeholder. Never fails hard.
 
 const SCHEMA := "ero-game.art_slots/1"
-const TYPES := ["portrait", "bust", "full", "scene_bg"]
-const CHARACTER_TYPES := ["portrait", "bust", "full"]
+const TYPES := ["portrait", "bust", "full", "scene_bg", "cg"]
+## Types that depict characters and so must be adult_verified before selection.
+const CHARACTER_TYPES := ["portrait", "bust", "full", "cg"]
+const CG_RATINGS := ["sfw", "suggestive", "explicit"]
 ## Which variant name counts as "default" per slot type when no bare-id slot exists.
-const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"]}
+const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"]}
 ## Normalized crop rects inside a 3:4 `full` image used as a stand-in.
 const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6)}
 
@@ -59,6 +61,12 @@ func load_manifest(m: Dictionary) -> void:
 			errors.append("art_slots.json: %s is selected but not adult_verified" % sid)
 		if st == "selected" and str(s.get("file", "")) == "":
 			errors.append("art_slots.json: %s selected without file" % sid)
+		if t == "cg":
+			var rating := str(s.get("rating", "sfw"))
+			if not rating in CG_RATINGS:
+				errors.append("art_slots.json: %s bad rating %s" % [sid, rating])
+			elif rating != "sfw" and s.get("consent", false) != true:
+				errors.append("art_slots.json: %s is %s but not consent: true" % [sid, rating])
 		slots[sid] = s
 
 

@@ -200,6 +200,520 @@
       ],
       "prompt_template": "scene_bg",
       "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "maelis.full",
+      "subject": "maelis",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/maelis/maelis__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait.smile",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait.blush",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.full",
+      "subject": "sera",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/sera/sera__full__v2.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait.smile",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait.blush",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.full",
+      "subject": "aldina",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/aldina/aldina__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait.smile",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait.blush",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.full",
+      "subject": "nyx",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/nyx/nyx__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait.smile",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait.blush",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.full",
+      "subject": "brom",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/brom/brom__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "oswin.full",
+      "subject": "oswin",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/oswin/oswin__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true
+    },
+    {
+      "id": "oswin.portrait",
+      "subject": "oswin",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/oswin/oswin__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "rhaedric.full",
+      "subject": "rhaedric",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/rhaedric/rhaedric__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Provisional: ~8 heads and denser detail than the bible; re-roll pending."
+    },
+    {
+      "id": "rhaedric.portrait",
+      "subject": "rhaedric",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/rhaedric/rhaedric__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true
+    },
+    {
+      "id": "arrival.cg",
+      "subject": "arrival",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/arrival__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "maelis"
+      ]
+    },
+    {
+      "id": "first_fight.cg",
+      "subject": "first_fight",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/first_fight__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "lyria"
+      ]
+    },
+    {
+      "id": "heroic_oath.cg",
+      "subject": "heroic_oath",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/heroic_oath__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "heroic",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "aldina"
+      ]
+    },
+    {
+      "id": "evil_bargain.cg",
+      "subject": "evil_bargain",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/evil_bargain__cg__v2.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "evil",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "rhaedric"
+      ]
+    },
+    {
+      "id": "sera_dance.cg",
+      "subject": "sera_dance",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/sera_dance__cg__v3.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "sera"
+      ],
+      "consent": true
+    },
+    {
+      "id": "nyx_pact.cg",
+      "subject": "nyx_pact",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/nyx_pact__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "nyx"
+      ],
+      "consent": true
+    },
+    {
+      "id": "lyria_campfire.cg",
+      "subject": "lyria_campfire",
+      "type": "cg",
+      "variant": "default",
+      "status": "needed",
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "path": "neutral",
+      "rating": "explicit",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "lyria"
+      ],
+      "notes": "Romance payoff at the campfire after the first fight. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+    },
+    {
+      "id": "sera_backroom.cg",
+      "subject": "sera_backroom",
+      "type": "cg",
+      "variant": "default",
+      "status": "needed",
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "path": "neutral",
+      "rating": "explicit",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "sera"
+      ],
+      "notes": "Follows sera_dance; playful tease. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+    },
+    {
+      "id": "maelis_after_hours.cg",
+      "subject": "maelis_after_hours",
+      "type": "cg",
+      "variant": "default",
+      "status": "needed",
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "path": "neutral",
+      "rating": "explicit",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "maelis"
+      ],
+      "notes": "Slow, warm, older-partner romance after closing. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+    },
+    {
+      "id": "aldina_vigil_night.cg",
+      "subject": "aldina_vigil_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "needed",
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "path": "heroic",
+      "rating": "explicit",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "notes": "Follows heroic_oath; tender, devoted. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+    },
+    {
+      "id": "nyx_pact_sealed.cg",
+      "subject": "nyx_pact_sealed",
+      "type": "cg",
+      "variant": "default",
+      "status": "needed",
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "path": "evil",
+      "rating": "explicit",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "nyx"
+      ],
+      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
     }
   ]
 }

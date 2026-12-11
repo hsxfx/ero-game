@@ -10,9 +10,21 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `bust` | Dialogue / VN standing-in-scene | 3:4 | 864×1152 (min 768×1024) | Head to waist, slight three-quarter view | Flat neutral or transparent |
 | `full` | Full-body sprite, character sheet, party screen | 3:4 | 864×1152 (min 768×1024) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
 | `scene_bg` | Location background behind sprites | 16:9 | 1920×1080 target (candidates 1280×720 accepted) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
+| `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 1920×1080 (candidates 1280×720 upscaled) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
 
-Reserved (declared by later packs, same contract): `scene_cg` (16:9 event art,
-characters allowed, adults only) and `icon` (1:1 item/skill).
+Reserved: `icon` (1:1 item/skill).
+
+### `cg` extra fields
+
+| Field | Values | Rule |
+| --- | --- | --- |
+| `path` | `neutral` \| `heroic` \| `evil` | Which story path unlocks the CG |
+| `rating` | `sfw` \| `suggestive` \| `explicit` | `suggestive` = clothed, flirtatious; `explicit` = sexual content |
+| `cast` | list of subject ids | Every member must have an `adult_verified` sprite in the pack |
+| `consent` | `true` | **Required** on every `suggestive`/`explicit` CG. See art-bible §6 |
+
+CG subject ids are beat ids (`heroic_oath`), so slot ids read `heroic_oath.cg`.
+Files go under `art/cg/`. The Studio's beat table should reference CGs by this id.
 
 Variants within a slot are **expressions** (`portrait`, `bust`), **outfits**
 (`full`, `bust`) or **time of day** (`scene_bg`). Default expression: `neutral`.
@@ -47,6 +59,7 @@ packs/<pack_id>/art/
   art_slots.json            # slot manifest (below)
   char/<subject_id>/...     # portrait / bust / full
   bg/...                    # scene_bg
+  cg/...                    # cg
 ```
 
 Slot ids referenced by game data: `<subject_id>.<slot>[.<variant>]`, e.g.
@@ -173,6 +186,25 @@ Same location, same building, same composition and same clean flat-shaded
 anime background style as the reference image, but at {time_of_day}:
 {lighting}. Open foreground for character sprites. No people, no text.
 ```
+
+### `cg`
+
+Pass each cast member's selected `full` sprite and portrait, plus the location's
+`scene_bg`, as reference images (the portrait keeps faces from drifting younger):
+
+```
+Anime visual novel event CG filling the entire 16:9 frame edge to edge,
+no black bars. {rating_clause} {location} from the references.
+{cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}.
+Every character is clearly a grown adult: {adult_cues_per_character},
+mature faces matching the portrait references.
+{mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading
+with mask-like soft shadows. No text, no watermark.
+```
+
+`rating_clause`: `sfw` → "" · `suggestive` → "Suggestive but non-explicit,
+fully clothed, mutual and consensual." · `explicit` → produced outside this
+generator, with the same adult and consent rules (art-bible §6).
 
 ### Species traits (Chapter 1)
 

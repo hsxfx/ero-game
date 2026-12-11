@@ -77,14 +77,37 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 | --- | --- | --- |
 | `pc_default` | Default protagonist (human) | Adult man ~27, short tousled dark brown hair, amber eyes, light stubble, green hooded travel cloak, brown leather vest, cream shirt, short sword |
 | `lyria` | Companion (elf bard-ranger) | Adult elven woman ~28, long silver-blonde side braid, green eyes, pointed ears, green/cream tunic dress, leather corset vest, capelet, thigh boots, lute + longbow |
+| `maelis` | Tavern keeper (elf), romanceable | Adult elven woman who looks ~40, auburn low bun, amber eyes, burgundy bodice, leaf-embroidered apron, keys |
+| `sera` | Patron/barmaid-dancer (half-elf), romanceable | Adult half-elf woman ~27, copper-red wavy bob, blue eyes, eyeliner + red lipstick, off-shoulder blouse, teal corset/skirt, gold bangles |
+| `brom` | Patron, mercenary veteran (human), recruitable tank | Adult man ~38, muscular, grey-streaked beard, brow scar, steel pauldron, red sash, two-handed axe |
+| `oswin` | Patron, informant (human) | Adult man ~45, thin mustache + goatee, plum hooded coat, rings, ledger |
+| `rhaedric` | Antagonist, corrupt border captain (elf) | Adult elven man who looks ~45, black hair with silver temples, violet eyes, dark teal thorned armor, fur-collared cape, curved saber |
+| `aldina` | Heroic-path paladin (human), recruitable + romanceable | Adult woman ~30, golden ponytail, blue eyes, silver plate, sun tabard (no text), blue cape, sunburst shield |
+| `nyx` | Evil-path cultist sorceress (tiefling), recruitable + romanceable | Adult woman ~30, lavender skin, curved black horns, spaded tail, dark purple waves, gold eyes, black/crimson robe, violet flame |
 | `tavern_exterior` | Scene | Timber + pale stone elven inn, curved roof with leaf carvings, crescent-moon-and-cup sign (no text), ivy with lilac flowers, palisade and watchtower, pine forest, dusk |
 | `tavern_interior` | Scene | Living-wood pillars, curved bar with bottles, round tables, stone hearth, lute on small stage, curved stairs, round night windows |
 
 Current selected references: see the manifest
 [`packs/ch01_elven_border_tavern/art/art_slots.json`](../packs/ch01_elven_border_tavern/art/art_slots.json).
 
-## 6. NSFW scenes
+## 6. NSFW and event CGs
 
-Adult-content `scene_cg` art follows the same style pillars and the same adult
-checklist with no exceptions. Explicit CG slots are declared in the pack like any
-other slot, and the same "adults only" rule applies to every character in frame.
+`cg` art (see `art-slots.md`) follows the same style pillars, the same adult
+checklist and the same 6-head floor, with no exceptions. Extra hard rules:
+
+1. **Adults only**, for every character in frame, at every rating.
+2. **Consensual only.** Sexual or suggestive CGs depict consenting adults.
+   Dark, manipulative, seductive or power-play *themes* are fine (for example
+   the evil-path pact with Nyx). Non-consensual sexual imagery is never allowed,
+   and no CG may imply it.
+3. **Evil-path villainy is non-sexual.** Cruelty, bribery, burning villages and
+   threats are depicted without sexual content.
+4. Every `suggestive`/`explicit` slot sets `consent: true`, and its review
+   checks both rules 1 and 2.
+5. Explicit CGs are declared with `status: needed` until produced. The current
+   image generator only makes `sfw`/`suggestive` art; explicit art comes from
+   another pipeline and passes the same checklist before `selected`.
+
+Review add-on for CGs: faces match the selected portraits (no age drift, which
+was seen in `sera_dance` v1/v2), the frame is full 16:9 with no bars, and the
+outfits match the sprites.
