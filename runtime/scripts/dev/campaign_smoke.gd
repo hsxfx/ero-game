@@ -47,6 +47,9 @@ func run() -> void:
 			if not cr[k].is_empty():
 				problems.append("%s -> %s: %s %s" % [pid, Game.pack.id, k, cr[k]])
 		main._enter_chapter()
+		var settings: Node = main.get_node_or_null("/root/Settings")
+		if settings != null and not is_same(Game.runner.read_log, settings.read_set(Game.pack.id)):
+			problems.append("%s: runner not bound to the read log" % Game.pack.id)
 		problems.append_array(carry_problems(prev, Game.state))
 		round_trip(Game.pack.id + " start", problems)
 		var entry := Game.pack.node(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))

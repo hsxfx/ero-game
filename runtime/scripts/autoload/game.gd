@@ -137,8 +137,7 @@ func continue_campaign(path: String = "") -> Dictionary:
 	var r := state.carry_from(prev)
 	r.ok = true
 	dice = Dice.new(-1)
-	runner = SceneRunner.new(state, dice)
-	_watch_risk(runner)
+	_make_runner()
 	game_started.emit()
 	toast.emit("进入%s" % pack.title)
 	return r
