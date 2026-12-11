@@ -169,6 +169,8 @@ func test_cover_raises_ranged_ac_and_dex_saves_out_of_melee() -> void:
 	var sv := cb.save_throw(pc, "dex", 10)
 	eq(sv.total, 10 + plain + 5, "cover adds to DEX saves")
 	ok(pc.modifiers.all(func(m): return m.id != "_cover_save"), "temporary save modifier removed")
+	d.forced_d20 = [10]
+	eq(cb.save_throw(pc, "dex", 10, true).total, 10 + plain, "sacred flame ignores cover")
 	cb._engage(pc, enemies[0])
 	eq(cb.cover_bonus(pc), 0, "no cover while engaged in melee")
 

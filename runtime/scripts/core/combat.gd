@@ -741,7 +741,7 @@ func resolve_save_feature(a: Creature, t: Creature, f: Dictionary, slot_level: i
 	_ref(["saving_throws", "spellcasting"])
 	var ab := str(f.get("ability", "wis"))
 	var dc := a.spell_save_dc(ab)
-	var sv := save_throw(t, str(f.save), dc)
+	var sv := save_throw(t, str(f.save), dc, f.get("ignores_cover", false))
 	var expr := SpellBook.dice_for(f, "damage", a.level, slot_level)
 	var dmg := 0
 	if not sv.success:
@@ -830,7 +830,7 @@ func _cast(a: Creature, f: Dictionary, t: Creature, slot_level: int) -> void:
 				if f.has("creature_type") and tt.creature_type != str(f.creature_type):
 					_say("%s 对 %s 施放「%s」—— 无效（对方不是%s）。" % [a.name, tt.name, f.get("name", f.id), Zh.creature_type(str(f.creature_type))])
 					continue
-				var sv := save_throw(tt, str(f.save), dc)
+				var sv := save_throw(tt, str(f.save), dc, f.get("ignores_cover", false))
 				_ref(["saving_throws", "conditions"])
 				if sv.success:
 					_say("%s 对 %s 施放「%s」：%s豁免 %d 对难度 %d —— 被抵抗。" % [a.name, tt.name, f.get("name", f.id), Zh.ability(str(f.save)), sv.total, dc])
@@ -1138,8 +1138,8 @@ func effective_ac(t: Creature, atk: Dictionary) -> int:
 
 
 ## Saving throw with terrain applied (cover adds to DEX saves).
-func save_throw(t: Creature, ability: String, dc: int) -> Dictionary:
-	var cov := cover_bonus(t) if ability == "dex" else 0
+func save_throw(t: Creature, ability: String, dc: int, ignores_cover: bool = false) -> Dictionary:
+	var cov := cover_bonus(t) if ability == "dex" and not ignores_cover else 0
 	if cov > 0:
 		_ref(["cover"])
 		t.add_modifier({"id": "_cover_save", "key": "save.dex", "value": cov, "label": "掩护"})
