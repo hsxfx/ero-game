@@ -124,4 +124,4 @@ func resolve_asset(rel: String) -> String:
 		return ""
 	var base := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
 	var p := base.path_join(rel)
-	return p if FileAccess.file_exists(p) else ""
+	return p if ArtResolver.media_exists(p) else ""

@@ -67,6 +67,12 @@ jobs:
       - name: Publish the main-latest release
         run: |
           sha="${{ steps.run.outputs.sha }}"
+          # Runs finish out of order; an older commit's run must not replace a newer main-latest.
+          tip="$(gh api "repos/$GH_REPO/commits/main" -q .sha)"
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$tip" != "$sha" ]; then
+            echo "main is at ${tip:0:10}, not ${sha:0:10}: leaving main-latest to that commit's run" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           notes="Built from main at ${sha} by runtime run ${{ github.server_url }}/${GH_REPO}/actions/runs/${{ steps.run.outputs.id }}.
 
           - ero-game-web.zip: unzip and serve the folder over HTTP (or let the sync server in server/ host it)

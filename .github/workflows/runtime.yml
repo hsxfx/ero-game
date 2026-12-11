@@ -319,6 +319,23 @@ jobs:
           ./build/linux/ero-game.x86_64 --headless -- --campaign-smoke 2>&1 | tee campaign-export.log
           grep -q "CAMPAIGN OK" campaign-export.log
 
+      # Exports carry only imported textures (.import + .ctex), never the source images.
+      - name: Exported builds load pack art (linux / windows / android / web)
+        run: |
+          set -e
+          rm -rf "$RUNNER_TEMP/apk" && mkdir -p "$RUNNER_TEMP/apk"
+          unzip -q build/android/ero-game-debug.apk 'assets/*' -d "$RUNNER_TEMP/apk"
+          check="$GITHUB_WORKSPACE/tools/runtime-check/export_art.gd"
+          for target in "--main-pack build/linux/ero-game.x86_64" "--main-pack build/windows/ero-game.exe" \
+                        "--path $RUNNER_TEMP/apk/assets"; do
+            echo "== $target"
+            ~/godot/godot --headless $target -s "$check" 2>&1 | tee art-export.log
+            grep -q "EXPORT ART OK" art-export.log
+          done
+          echo "== web"
+          ~/godot/godot --headless --main-pack build/web/index.pck -s "$check" -- --respacks=build/web 2>&1 | tee art-export.log
+          grep -q "EXPORT ART OK" art-export.log
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
