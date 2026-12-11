@@ -76,6 +76,17 @@ export interface Strings {
   nsfwFailure(who: string, i: number): string;
   /** Refuse / non-sexual alternate exits that fit the kind of moment, each a coherent label + outcome set. */
   intimateExits(kind: IntimateKind, who: string, loc: string): { alternates: AltExit[]; refusals: RefuseExit[] };
+  /** Optional add-on modules (docs/intimate-modules.md); the first kind drives the wording. */
+  module: {
+    badge(kinds: string[]): string;
+    titles(kinds: string[], who: string): string[];
+    summary(kinds: string[], who: string, observers: string): string;
+    approach(kinds: string[], who: string): string;
+    success(kinds: string[], who: string, observers: string, i: number): string;
+    failure(kinds: string[], who: string, observers: string, i: number): string;
+    alt: { label(kinds: string[], who: string): string; ok(who: string, i: number): string; fail(i: number): string };
+    refuse: { label(kinds: string[], who: string): string; text(who: string, i: number): string };
+  };
   /** Intimate approach choice: an action with a stance toward the partner. `i` keeps two approaches distinct. */
   approach(tag: string, who: string, i: number): string;
   tag(tag: string): string;
@@ -110,6 +121,60 @@ export interface Strings {
   item: Record<string, { name: string; description: string }>;
   feature: Record<string, string>;
 }
+
+type ModuleLine = (who: string, obs: string) => string;
+const MODULE_ZH: Record<string, { name: string; titles: ((who: string) => string)[]; setup: ModuleLine; approach: (who: string) => string; ok: ModuleLine[]; fail: ModuleLine[]; alt: (who: string) => string; no: (who: string) => string }> = {
+  exhibition: {
+    name: "露出",
+    titles: [(w) => `和${w}站进灯光里`, (w) => `让人看见，${w}也不躲`],
+    setup: (_w, o) => `${o}点过头，说不介意；隔得远的人只看得见两道影子`,
+    approach: (w) => `迎着灯光把${w}拉进怀里，不躲`,
+    ok: [(w, o) => `光扫过来的时候，${w}没有低头。${o}看了一会儿才转开眼，嘴角压着笑；远处只有两道贴在一起的影子。`, (w) => `${w}背靠着栏杆，故意把下巴抬高了些，风把衣角吹得猎猎作响。`],
+    fail: [(w, o) => `风把灯吹得一晃，你们手忙脚乱地站稳，影子在墙上张牙舞爪。${o}笑出了声，${w}的耳根红透了。`],
+    alt: (w) => `陪${w}在灯下站一会儿，衣裳穿得好好的`,
+    no: () => "「回屋里去，外头风大。」",
+  },
+  discreet: {
+    name: "隐蔽",
+    titles: [(w) => `和${w}躲进一墙之隔的暗处`, (w) => `趁没人注意，把${w}拉到货堆后面`],
+    setup: () => "外头人来人往，隔着一层帘子、一垛货，谁也看不见",
+    approach: (w) => `压低呼吸，把${w}拉进暗处`,
+    ok: [(w) => `一墙之隔就是人声。${w}咬着你的肩膀不出声，等外头的脚步过去，才松开牙，喘着气笑。`, (w) => `货堆后只容得下两个人。${w}捂住你的嘴，麻袋被撞得一下一下往里陷，外头的吆喝声一句没断。`],
+    fail: [(w) => `脚步声停在帘子外。${w}一把按住你，等那人走远，两个人才敢喘气——今天只能到这儿了。`],
+    alt: (w) => `和${w}并肩躲着，只盯紧外头的动静`,
+    no: (w) => `按住${w}的手：「先盯梢。」`,
+  },
+  quest_tease: {
+    name: "撩拨",
+    titles: [(w) => `${w}办正事时，在耳边捣乱`, (w) => `一边办事，一边撩${w}`],
+    setup: (w) => `${w}照样把事情办完，只是每说一句，你都可以捣一次乱`,
+    approach: (w) => `贴着${w}的耳朵捣乱，看还能不能把话说完`,
+    ok: [(w) => `${w}被你撩得声音发颤，事情却一件没落下，说完最后一句才回头瞪你。`, (w) => `${w}的指甲掐进你的手背，脸上却还挂着笑，跟人把价钱谈到了最低。`],
+    fail: [(w) => `你闹过了头，${w}说岔了一句话，回头狠狠踩了你一脚。`],
+    alt: (w) => `替${w}看着周围，一句话也不插`,
+    no: () => "退开半步：「你先把事办完。」",
+  },
+  mid_task: {
+    name: "不停手",
+    titles: [(w) => `正事照谈，桌下归${w}`, (w) => `手上的活不停，${w}也不停`],
+    setup: (w) => `桌面上的话你照说，桌面下的事交给${w}`,
+    approach: (w) => `面不改色地接着谈，由着${w}`,
+    ok: [(w) => `你一句话没说错。桌面下${w}一直没停，停下来的时候，正事也谈完了。`, (w) => `对面的人只当你喝多了，脸才这么红；${w}收回手，替你把最后一句说完。`],
+    fail: [(w) => `你手里的杯子一晃，酒洒了一桌。对面的人看看你，又看看${w}，笑而不语。`],
+    alt: (w) => "把手放回桌面上，专心跟人周旋",
+    no: (w) => `在桌下拍开${w}的手`,
+  },
+  observed: {
+    name: "旁观",
+    titles: [(w) => `当着旁人的面，看${w}怎么接招`],
+    setup: (_w, o) => `${o}看得见，也都说了由你们去`,
+    approach: (w) => `当着众人的面迎上去，看${w}怎么回应`,
+    ok: [(w, o) => `${o}看见了，有人别开脸，有人低声笑。${w}谁也没理，只看着你。`],
+    fail: [(w, o) => `${o}的目光扫过来，${w}一下子红了脸，把你的手推开了。`],
+    alt: (w) => `拉开一点距离，只跟${w}碰一下杯`,
+    no: () => "「这么多人看着，算了。」",
+  },
+};
 
 const SKILL_ZH: Record<string, string> = {
   acrobatics: "杂技", animal_handling: "驯兽", arcana: "奥秘", athletics: "运动", deception: "欺瞒", history: "历史",
@@ -334,6 +399,25 @@ export const ZH: Strings = {
   nsfwSuccess: (who, i) => rot(NSFW_SUCCESS_ZH, i)(who),
   nsfwFailure: (who, i) => rot(NSFW_FAILURE_ZH, i)(who),
   intimateExits: intimateExitsZh,
+  module: {
+    badge: (kinds) => `〔附加·${kinds.map((k) => MODULE_ZH[k]?.name ?? k).join("·")}〕`,
+    titles: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).titles.map((t) => t(who)),
+    summary: (kinds, who, obs) => {
+      const first = MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!;
+      const watched = ["exhibition", "observed"].find((k) => k !== kinds[0] && kinds.includes(k));
+      const extra = watched ? `；${MODULE_ZH[watched]!.setup(who, obs || "在场的人")}` : "";
+      return `${who}凑过来压低声音：正事照办，只是换个办法——${first.setup(who, obs || "在场的人")}${extra}。不想就直说，${who}不会勉强。`;
+    },
+    approach: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).approach(who),
+    success: (kinds, who, obs, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).ok, i)(who, obs || "在场的人"),
+    failure: (kinds, who, obs, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).fail, i)(who, obs || "在场的人"),
+    alt: {
+      label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).alt(who),
+      ok: (who, i) => rot([`${who}把正事办得利利落落，临走前拿肩膀撞了你一下。`, `${who}办完事，回头冲你眨了眨眼，像是说下回再算。`], i),
+      fail: (i) => rot(["两个人都有点心不在焉，正事办得磕磕绊绊。", "你们各自憋着一口气，事情办完了，谁也没先开口。"], i),
+    },
+    refuse: { label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).no(who), text: (who, i) => rot([`${who}耸耸肩，把那点心思收了回去，正事照办。`, `${who}「啧」了一声，坐直了身子，接着办事。`], i) },
+  },
   approach: (tag, who, i) => TAG_ACTION_ZH[tag]?.(who) ?? rot([`放慢节奏，先陪${who}说说心里话。`, `不再绕弯子，直接向${who}表明心意。`], i),
   tag: (tag) => TAG_ZH[tag]?.[0] ?? "亲密",
   flavour: (tag) => TAG_ZH[tag]?.[1] ?? "两人之间有什么正悄悄改变",
@@ -504,6 +588,16 @@ export const EN: Strings = {
         { label: `Step back and leave ${who}'s offer unanswered.`, text: `${who} doesn't press, but talks less from then on.` },
       ],
     }),
+  module: {
+    badge: (kinds) => `[Optional: ${kinds.map((k) => k.replace("_", " ")).join(", ")}] `,
+    titles: (kinds, who) => [`Keep the job going while ${who} keeps you busy`, `Slip somewhere close with ${who}`],
+    summary: (kinds, who, obs) => `${who} leans in: the job still gets done, just differently${kinds.includes("exhibition") || kinds.includes("observed") ? ` — ${obs || "the people here"} can see, and say they don't mind` : " — nobody can see from where they stand"}. Say no and ${who} lets it go.`,
+    approach: (_kinds, who) => `Keep a straight face and let ${who} carry on.`,
+    success: (_kinds, who, _obs, i) => rot([`${who} never drops the thread of the job, and never stops either.`, `Not a word out of place, and ${who}'s hand never leaves you.`], i),
+    failure: (_kinds, who, _obs, i) => rot([`Your cup tips over; everyone looks at you, then at ${who}.`, `Footsteps stop right outside; ${who} goes still until they pass.`], i),
+    alt: { label: (kinds, who) => (kinds[0] === "mid_task" ? `Put your hands back on the table and keep ${who} out of it.` : kinds[0] === "exhibition" ? `Stand in the light with ${who}, fully dressed.` : `Hands off ${who}; just finish the job together.`), ok: (who, i) => rot([`${who} wraps up the job neatly and bumps your shoulder on the way out.`, `${who} finishes the job and winks at you: later.`], i), fail: (i) => rot(["Neither of you can focus; the job drags.", "You both hold your breath through it; neither speaks first."], i) },
+    refuse: { label: (kinds, who) => (kinds[0] === "mid_task" ? `Brush ${who}'s hand away under the table.` : kinds[0] === "exhibition" ? "\"Back inside; it's cold.\"" : "Shake your head: \"Work first.\""), text: (who, i) => rot([`${who} shrugs and gets back to work.`, `${who} clicks their tongue, sits up straight and carries on.`], i) },
+  },
   approach: (tag, who, i) => rot([`Slow down and let ${who} set the pace (${SKILL_EN(tag)}).`, `Stop circling and tell ${who} what you want (${SKILL_EN(tag)}).`], i),
   tag: (tag) => SKILL_EN(tag),
   flavour: (tag) => EN_FLAVOUR[tag] ?? SKILL_EN(tag),

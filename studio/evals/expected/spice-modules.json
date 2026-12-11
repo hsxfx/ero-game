@@ -1,0 +1,248 @@
+{
+  "fixture": "spice-modules",
+  "seed": "spice-1",
+  "digest": "243f2edcb8a43e30",
+  "shape": {
+    "slot_keys": [
+      "location:ashen_ford",
+      "location:captain_cabin",
+      "location:ship_hold",
+      "npc:cen",
+      "npc:vessa",
+      "companion:wren",
+      "branch:br_b02_0_heroic",
+      "branch:br_b02_0_evil",
+      "creature:cr_thug",
+      "check:chk_b01_0",
+      "check:chk_b02_0",
+      "encounter:enc_b03_0",
+      "nsfw_beat:nsfw_b01_0",
+      "nsfw_beat:nsfw_b02_0",
+      "scene:sc_b01",
+      "scene:sc_b02",
+      "scene:sc_b03",
+      "art_slot:pc_default.portrait",
+      "art_slot:pc_default.bust",
+      "art_slot:pc_default.full",
+      "art_slot:cen.portrait",
+      "art_slot:cen.bust",
+      "art_slot:vessa.portrait",
+      "art_slot:vessa.bust",
+      "art_slot:wren.portrait",
+      "art_slot:wren.bust",
+      "art_slot:wren.full",
+      "art_slot:ashen_ford.scene_bg",
+      "art_slot:captain_cabin.scene_bg",
+      "art_slot:ship_hold.scene_bg",
+      "art_slot:nsfw_b01_0.cg",
+      "art_slot:nsfw_b02_0.cg"
+    ],
+    "ids": {
+      "beats": [
+        "b01",
+        "b02",
+        "b03"
+      ],
+      "locations": [
+        "ashen_ford",
+        "captain_cabin",
+        "ship_hold"
+      ],
+      "npcs": [
+        "cen",
+        "vessa"
+      ],
+      "companions": [
+        "wren"
+      ],
+      "encounters": [
+        "enc_b03_0"
+      ],
+      "nsfw_beats": [
+        "nsfw_b01_0",
+        "nsfw_b02_0"
+      ],
+      "scenes": [
+        "sc_b01",
+        "sc_b02",
+        "sc_b03"
+      ],
+      "bestiary": [
+        "cr_thug"
+      ],
+      "branches": [
+        "br_b02_0_evil",
+        "br_b02_0_heroic"
+      ],
+      "relationships": [
+        "rel_pc_wren"
+      ]
+    },
+    "branch_groups": [
+      "bg_b02_0"
+    ]
+  },
+  "stats": {
+    "counts": {
+      "art_slots": 15,
+      "beats": 3,
+      "bestiary": 1,
+      "branches": 2,
+      "checks": 6,
+      "companions": 1,
+      "encounters": 1,
+      "flags": 11,
+      "locations": 3,
+      "npcs": 2,
+      "nsfw_beats": 2,
+      "relationships": 1,
+      "scenes": 3
+    },
+    "nsfw": {
+      "tags": [
+        "discreet",
+        "mid_task",
+        "observed",
+        "quest_tease"
+      ],
+      "mechanics": [
+        "check",
+        "check"
+      ],
+      "framing": [
+        "warm",
+        "warm"
+      ]
+    },
+    "encounters": [
+      {
+        "id": "enc_b03_0",
+        "difficulty": "deadly",
+        "adjusted_xp": 400
+      }
+    ],
+    "moral_dice": 3,
+    "runtime": {
+      "nodes": {
+        "dialogue": 23,
+        "intimate": 2,
+        "combat": 1,
+        "end": 1
+      },
+      "characters": 5,
+      "hotspots": 2,
+      "moral_tables": [
+        "w2_2_2_d6"
+      ],
+      "compile_notes": 1
+    },
+    "mean_score": {
+      "art_slot": 0.91,
+      "branch": 0.974,
+      "check": 0.995,
+      "companion": 1,
+      "creature": 1,
+      "encounter": 0.75,
+      "location": 0.99,
+      "npc": 1,
+      "nsfw_beat": 0.956,
+      "scene": 0.964
+    },
+    "fallbacks": 0
+  },
+  "invariants": [
+    {
+      "name": "runtime_pack_valid",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_runtime_warnings",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_consensual",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_full_choice",
+      "ok": true
+    },
+    {
+      "name": "nsfw_proposals_visible",
+      "ok": true
+    },
+    {
+      "name": "runtime_pc_human",
+      "ok": true
+    },
+    {
+      "name": "runtime_exclusive_groups",
+      "ok": true
+    },
+    {
+      "name": "validator_ok",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_warnings",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_analyzer_warnings",
+      "ok": true
+    },
+    {
+      "name": "all_characters_adult",
+      "ok": true
+    },
+    {
+      "name": "protagonist_human_appearance",
+      "ok": true
+    },
+    {
+      "name": "nsfw_numeric_outcomes",
+      "ok": true
+    },
+    {
+      "name": "nsfw_all_consensual",
+      "ok": true
+    },
+    {
+      "name": "dark_nsfw_gated_with_consequences",
+      "ok": true
+    },
+    {
+      "name": "nsfw_reachable_from_scene",
+      "ok": true
+    },
+    {
+      "name": "scenes_reachable",
+      "ok": true
+    },
+    {
+      "name": "branch_groups_have_alternatives",
+      "ok": true
+    },
+    {
+      "name": "branches_committable",
+      "ok": true
+    },
+    {
+      "name": "encounters_in_band",
+      "ok": true
+    },
+    {
+      "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "style_clean",
+      "ok": true
+    }
+  ],
+  "determinism": {
+    "same_seed_identical": true,
+    "alt_seed_same_shape": true,
+    "alt_seed_differs": true
+  }
+}

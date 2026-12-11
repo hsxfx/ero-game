@@ -1,4 +1,4 @@
-import type { Ability, AlignmentTag, Condition, ArtKind, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type { Ability, AlignmentTag, Condition, ArtKind, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, IntimateModuleKind, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 
 /** Moral-die request: weights and die; generators write the branch table. */
 export interface MoralRequest {
@@ -112,6 +112,16 @@ export interface NsfwRequest {
   moral?: MoralRequest;
   /** Flag gate, on top of the path gate. */
   requires?: Condition;
+  /** `@spice(…)`: an optional add-on riding on the beat (docs/intimate-modules.md). */
+  module?: SpiceRequest;
+}
+
+export interface SpiceRequest {
+  kinds: IntimateModuleKind[];
+  /** Cast who see it happen; each must be a declared adult. */
+  observers: string[];
+  /** Beat flags the module delivers early; the beat's outro sets them for players who skip it. */
+  carries: string[];
 }
 
 /** Extra art the author wants for a beat (variant expression, time-of-day background...). */

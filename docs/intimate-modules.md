@@ -69,12 +69,15 @@
 ### 4.2 创作台大纲（Studio outline）
 
 ```
-@spice(discreet+quest_tease; with=葳恩; observers=码头眼线; carries=spotted_lookouts; intensity=2)
+@spice(隐蔽+撩拨; with=葳恩; carries=spotted_lookouts; intensity=2)
+@spice(不停手+旁观; with=葳恩; observers=维萨; carries=knows_ship_hold)
 ```
 
 - 第一个位置参数是模块 id，用 `+` 连接；也接受中文别名：露出、隐蔽、撩拨、不停手、旁观。
-- `with=` 同 `@nsfw`；`observers=` 只能写已声明的角色；`carries=` 写本节拍会设置的旗标。
-- 生成器把它变成一条带 `module` 的成人节拍，放进节拍场景的枢纽里作为可选项，与「继续」并列；入口文字带「〔附加·…〕」前缀；`carries` 里的旗标在接受、失败、拒绝、另一条路四个结局里都会被设置，所以跳不跳模块，剧情一样。
+- `with=` 同 `@nsfw`；`observers=` 只能写已声明、同意旁观的成年角色（码头眼线这类不知情的人不算观众，他们只看得见影子）；`carries=` 写本节拍会设置的旗标，也会加进节拍尾声，跳过模块的玩家一样拿到。
+- `@module(...)` 是同一个标签的别名。露出没写 `observers=` 时分析器报警告，`ir/validate` 报错。
+- 模块固定用一次检定，技能按第一个模块选：露出→表演，隐蔽→隐匿，撩拨、不停手→欺瞒，旁观→洞悉。旁观者在成功时好感 +1。
+- 生成器把它变成一条带 `module` 的成人节拍，放进节拍场景的枢纽里作为可选项，与「继续」并列；入口文字带「〔附加·…〕」前缀；`carries` 里的旗标在接受、失败、拒绝、另一条路四个结局里都会被设置，所以跳不跳模块，剧情一样（`ir/validate` 的 `module_carries` 会拦下漏设的路线）。编译后的节点带 `mod_side` 和 `mod_<kind>` 标签。样例大纲见 `studio/evals/fixtures/spice-modules/outline.md`。
 
 ## 5. 现有章节里的示例
 

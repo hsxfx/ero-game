@@ -1,6 +1,6 @@
 import { textOf } from "../../core/ids";
 import { adjustedXp, difficultyOf, partyThreshold, SKILL_ABILITY } from "../../core/srd";
-import type { Branch, Check, Condition, Difficulty, Effect, Encounter, NsfwBeat, NsfwMechanicType, Skill } from "../../ir/types";
+import type { Branch, Check, Condition, Difficulty, Effect, Encounter, IntimateModuleKind, NsfwBeat, NsfwMechanicType, Skill } from "../../ir/types";
 import { ids } from "../../pipeline/plan";
 import type { InjectedContext, SlotGenerator } from "../contracts";
 import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
@@ -349,9 +349,45 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       moral_die: moralDie(req.moral, nsfwMoralTable(ctx, framing, victims?.reputation_stat, slot.id)),
       art_slot_ids: [ids.art(slot.id, "cg")],
     };
+    if (req.module) applyModule(ctx, record, checks, req.module, who, taken, mask);
     return { record, extras: { checks } };
   },
 };
+
+const MODULE_SKILL: Record<IntimateModuleKind, Skill> = {
+  exhibition: "performance", discreet: "stealth", quest_tease: "deception", mid_task: "deception", observed: "insight",
+};
+
+/**
+ * Turns an adult beat into an optional add-on (docs/intimate-modules.md): one check whose skill fits the
+ * module, module wording, every route sets the carried plot flags, and consenting observers react.
+ */
+function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: NonNullable<NsfwBeat["module"]>, who: string, taken: Set<string>, mask: (t: string, n: string) => string): void {
+  const S = strings(ctx.constraints.language);
+  const observers = mod.observers.filter((o) => o !== nb.participants[0]);
+  const obsNames = observers.map((o) => nameOf(ctx, o)).join(S.and);
+  const salt = hashOf(nb.id);
+  const titles = S.module.titles(mod.kinds, who);
+  nb.title = titles.find((t) => !taken.has(mask(t, who))) ?? titles[0]!;
+  nb.summary = S.module.summary(mod.kinds, who, obsNames);
+  nb.module = { kinds: [...mod.kinds], observers, carries: [...mod.carries] };
+  const main = checks.find((c) => c.id === nb.mechanic.check_id);
+  if (main) {
+    const skill = MODULE_SKILL[mod.kinds[0]!];
+    Object.assign(main, { skill, ability: SKILL_ABILITY[skill], srd_rule: `skill_${skill}`, label: S.module.approach(mod.kinds, who) });
+  }
+  const carry: Effect[] = mod.carries.map((flag) => ({ op: "flag", flag, value: true }));
+  const watched = (d: number): Effect[] => observers.flatMap((o) => relEffect(ctx, o, d));
+  nb.outcomes.success = { text: S.module.success(mod.kinds, who, obsNames, salt), effects: [...nb.outcomes.success.effects, ...carry, ...watched(1)] };
+  nb.outcomes.failure = { text: S.module.failure(mod.kinds, who, obsNames, salt), effects: [...nb.outcomes.failure.effects, ...carry] };
+  nb.refusal = { label: S.module.refuse.label(mod.kinds, who), text: S.module.refuse.text(who, salt), effects: [...nb.refusal.effects, ...carry] };
+  nb.alternate = {
+    ...nb.alternate,
+    label: S.module.alt.label(mod.kinds, who),
+    success: { text: S.module.alt.ok(who, salt), effects: [...nb.alternate.success.effects, ...carry] },
+    failure: { text: S.module.alt.fail(salt), effects: [...nb.alternate.failure.effects, ...carry] },
+  };
+}
 
 /** Branch commit effects: alignment shift, faction reputation, companion approval. */
 export const stubBranch: SlotGenerator<"branch"> = {
