@@ -71,5 +71,44 @@
         "delta": 12
       }
     ]
+  },
+  "terrain": [
+    {
+      "id": "crates",
+      "kind": "cover",
+      "name": "成堆的货箱",
+      "grade": "half",
+      "side": "hostile",
+      "text": "货箱后的打手放冷箭时享有半身掩护。"
+    },
+    {
+      "id": "lamp_oil",
+      "kind": "fire",
+      "name": "泼洒的灯油",
+      "active": false,
+      "damage": "1d4",
+      "damageType": "fire",
+      "save": "dex",
+      "dc": 10,
+      "text": "杜恩恼羞成怒时会踢翻油灯。"
+    }
+  ],
+  "boss": {
+    "monster": "hook_dorn",
+    "introBark": "杜恩把铁钩往柱子上一砸：「谁放你们进来的？」",
+    "phases": [
+      {
+        "id": "dorn_rage",
+        "name": "恼羞成怒",
+        "atHpFraction": 0.75,
+        "bark": "杜恩一脚踹翻油灯：「烧！连货带人一起烧！」",
+        "effects": [
+          {
+            "kind": "hazard",
+            "hazard": "lamp_oil"
+          }
+        ]
+      }
+    ]
   }
 }

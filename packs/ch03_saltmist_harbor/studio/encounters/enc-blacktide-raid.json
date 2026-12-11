@@ -61,6 +61,38 @@
         "monster": "karan_boss",
         "hpFraction": 0.5,
         "goto": "s07_blacktide:karan_yields"
+      },
+      "boss": {
+        "monster": "karan_boss",
+        "introBark": "卡兰拔出钉头锤，咧嘴一笑：「我早说过，盐雾港容不下两条船。」",
+        "phases": [
+          {
+            "id": "chain_sweep",
+            "name": "锚链横扫",
+            "atHpFraction": 0.75,
+            "bark": "卡兰抡起锚链横扫甲板：「都给我滚下船！」",
+            "effects": [
+              {
+                "kind": "legendary",
+                "perRound": 1
+              }
+            ]
+          }
+        ],
+        "legendary": {
+          "perRound": 0,
+          "actions": [
+            {
+              "id": "chain_lash",
+              "name": "锚链抽击",
+              "cost": 1,
+              "save": "str",
+              "dc": 11,
+              "condition": "in_water",
+              "targets": 1
+            }
+          ]
+        }
       }
     }
   ],
@@ -107,5 +139,54 @@
         "delta": 15
       }
     ]
+  },
+  "terrain": [
+    {
+      "id": "black_sea",
+      "kind": "deep_water",
+      "name": "船舷外的黑水",
+      "dc": 11,
+      "text": "被推下船舷的人得抓着缆绳爬回来。"
+    },
+    {
+      "id": "rigging",
+      "kind": "cover",
+      "name": "桅杆与缆桶",
+      "grade": "half",
+      "side": "both",
+      "text": "甲板上的桅杆和缆桶挡得住弩箭。"
+    }
+  ],
+  "boss": {
+    "monster": "anchor_hand",
+    "introBark": "葛罗把锚链缠上手臂：「下海喂鱼去吧！」",
+    "phases": [
+      {
+        "id": "chain_sweep",
+        "name": "锚链横扫",
+        "atHpFraction": 0.75,
+        "bark": "葛罗抡起锚链横扫甲板：「都给我滚下船！」",
+        "effects": [
+          {
+            "kind": "legendary",
+            "perRound": 1
+          }
+        ]
+      }
+    ],
+    "legendary": {
+      "perRound": 0,
+      "actions": [
+        {
+          "id": "chain_lash",
+          "name": "锚链抽击",
+          "cost": 1,
+          "save": "str",
+          "dc": 11,
+          "condition": "in_water",
+          "targets": 1
+        }
+      ]
+    }
   }
 }

@@ -101,5 +101,51 @@
         "delta": 20
       }
     ]
+  },
+  "terrain": [
+    {
+      "id": "ford_current",
+      "kind": "deep_water",
+      "name": "泄闸的渡口急流",
+      "dc": 10,
+      "text": "队长拉开水闸后，渡口边涨起急流，被推下去的人得爬回岸上。",
+      "active": false
+    }
+  ],
+  "boss": {
+    "monster": "warden_sergeant",
+    "introBark": "关税站队长举起长矛：「奉领主之命，查货！」",
+    "phases": [
+      {
+        "id": "whistle",
+        "name": "开闸",
+        "atHpFraction": 0.75,
+        "bark": "队长一把拉开水闸：「让河水替我收货！」",
+        "effects": [
+          {
+            "kind": "hazard",
+            "hazard": "ford_current"
+          },
+          {
+            "kind": "legendary",
+            "perRound": 1
+          }
+        ]
+      }
+    ],
+    "legendary": {
+      "perRound": 0,
+      "actions": [
+        {
+          "id": "shield_shove",
+          "name": "盾牌顶撞",
+          "cost": 1,
+          "save": "str",
+          "dc": 10,
+          "condition": "in_water",
+          "targets": 1
+        }
+      ]
+    }
   }
 }
