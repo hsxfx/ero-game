@@ -79,7 +79,7 @@ function main() {
     }
   }
 
-  // Module aftermath (§7–§8): reaction lines gated on an aftertalk flag and the journal lines a module
+  // Module aftermath (packs/ch02_ashen_ford/module-notes.md): reaction lines gated on an aftertalk flag and the journal lines a module
   // writes are held to the same bar as module prose.
   const aftertalk = new Set((beats.nsfw_beats ?? []).map((b) => b.module?.aftertalk).filter(Boolean));
   for (const scene of scenes) {

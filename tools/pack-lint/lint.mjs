@@ -564,7 +564,7 @@ function checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclare
   return regions;
 }
 
-// Module consequences (docs/intimate-modules.md §7–§9): small, temporary numbers per kind, reaction
+// Module consequences (packs/ch02_ashen_ford/module-notes.md): small, temporary numbers per kind, reaction
 // lines afterwards, and nothing a module changes may ever be what a main-plot choice waits on.
 const MODULE_STATS = { charm: 3, stamina: 3, hp: 3, temp_hp: 3 };
 const MODULE_REL_CAP = 4;

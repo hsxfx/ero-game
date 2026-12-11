@@ -1,5 +1,5 @@
 // node --test tools/pack-lint/module-consequences.test.mjs
-// Module consequence rules (docs/intimate-modules.md §7–§9): break a copy of ch04 one way at a time
+// Module consequence rules (packs/ch02_ashen_ford/module-notes.md): break a copy of ch04 one way at a time
 // and check lint names the problem.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

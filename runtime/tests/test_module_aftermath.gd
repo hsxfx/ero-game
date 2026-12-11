@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## Intimate-module aftermath on a real pack (docs/intimate-modules.md §7–§8): the outcome's numbers
+## Intimate-module aftermath on a real pack (packs/ch02_ashen_ford/module-notes.md): the outcome's numbers
 ## reach the log and journal, the witness speaks on the first hub visit after the module, the
 ## companions who heard speak on the next one, and neither repeats after that.
 

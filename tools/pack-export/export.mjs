@@ -105,7 +105,7 @@ const mapConditions = (list = []) => list.flatMap(mapCondition);
 const negate = (reqs) => (reqs.length === 1 ? { kind: 'not', of: reqs[0] } : { kind: 'any', of: reqs.map((r) => ({ kind: 'not', of: r })) });
 
 // ---------- effects ----------
-// Standing tracks from intimate modules (docs/intimate-modules.md §7): labeled flag counters, so the
+// Standing tracks from intimate modules (packs/ch02_ashen_ford/module-notes.md): labeled flag counters, so the
 // runtime prints them in the outcome log and journal like any other numeric change.
 const STANDING = {
   discretion: { flag: 'standing_discretion', label: '口风' },
