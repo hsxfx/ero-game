@@ -33,7 +33,7 @@ Collections, merged in order (manifest inline first): `characters`, `chapters`, 
 
 ## Intimate beats keep full player choice
 
-Each intimate beat offers at least an `role: "accept"` choice (the proposal; its check and the NPC's reaction decide the outcome), an `role: "refuse"` choice with consequence `effects`, and an `role: "alternate"` non-sexual path. Never hide the proposal because a check might fail; show it locked instead. Refuse is always available (no `requires`, check or moral roll) and never routes into an intimate node. Aftermath nodes that only continue the scene are `dialogue`, not `intimate`.
+Each intimate beat offers at least an `role: "accept"` choice (the proposal; its check and the NPC's reaction decide the outcome), an `role: "refuse"` choice with consequence `effects`, and an `role: "alternate"` non-sexual path. Never hide the proposal because a check might fail; show it locked instead. Refuse is always available (no `requires`, check or moral roll) and never routes into an intimate node. Aftermath nodes that only continue the scene are `dialogue`, not `intimate`. `content-pack.schema.json` enforces it: intimate nodes need at least 3 choices containing an accept, a refuse with non-empty `effects`, and an alternate.
 
 ## Nodes
 

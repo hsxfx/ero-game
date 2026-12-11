@@ -41,5 +41,6 @@ describe("runtime compile", () => {
     const node = broken.nodes.find((n) => n.type === "intimate")!;
     node.choices = node.choices!.filter((c) => c.role !== "refuse");
     expect(validateRuntimePack(broken).errors.some((e) => e.includes("refuse"))).toBe(true);
+    expect(validateRuntimeFiles({ "nodes.json": { nodes: broken.nodes } }).length).toBeGreaterThan(0);
   });
 });
