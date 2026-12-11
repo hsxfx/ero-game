@@ -407,7 +407,7 @@ const encountersOut = encounters.map((e) => {
 // ---------- rules entries ----------
 const rulesOut = codex.entries
   .filter((e) => !e.runtime)
-  .map((e) => ({ id: e.id, title: e.title, category: e.source === 'srd-5.1' ? 'srd' : 'house', source: e.source === 'srd-5.1' ? 'SRD 5.1' : studio.id, body: e.text, license: e.source === 'srd-5.1' ? 'CC-BY-4.0' : 'pack' }));
+  .map((e) => ({ id: e.id, title: e.title, category: e.source === 'srd-5.1' ? 'srd' : 'house', source: e.source === 'srd-5.1' ? 'srd5.1' : studio.title, body: e.text, license: e.source === 'srd-5.1' ? 'CC-BY-4.0' : 'pack' }));
 
 // ---------- chapter + manifest ----------
 const entry = nid(studio.entry.scene, studio.entry.node);
@@ -477,6 +477,21 @@ for (const n of nodesOut) {
 }
 for (const e of encountersOut) scanEffects(e.id, e.rewards);
 if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
+
+// Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
+const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label']);
+const latin = (s) => (s.match(/[A-Za-z]+/g) ?? []).filter((w) => !/^\d*d\d+$/.test(w));
+const scanVisible = (where, o) => {
+  if (Array.isArray(o)) return o.forEach((v, i) => scanVisible(`${where}[${i}]`, v));
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) {
+    if (VISIBLE.has(k) && typeof v === 'string') {
+      const words = latin(v);
+      if (words.length) errors.push(`${where}.${k}: player-visible English "${words.slice(0, 4).join(' ')}" (text must be zh-CN)`);
+    } else scanVisible(`${where}.${k}`, v);
+  }
+};
+for (const [where, data] of Object.entries({ nodes: nodesOut, characters: [...charsOut, ...monstersOut], encounters: encountersOut, items, rules: rulesOut, chapter, factions: manifest.factions, manifest: { title: manifest.title, description: manifest.description } })) scanVisible(where, data);
 
 if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`);

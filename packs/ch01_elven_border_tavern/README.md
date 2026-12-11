@@ -33,6 +33,7 @@ CI (`.github/workflows/chapter01-pack.yml`) runs the lint, checks the export is 
 - Refusals on a proposal always carry a consequence (relationship, flag or reputation). Lint also requires every intimate beat's `options` to resolve and include a refusal, a gate on dark-tagged beats on path `any`, a choice between a lost fight and any ending, and no `end` other than `chapter_complete` or `death`.
 - Characters with `startsInParty` (Wren) export to `manifest.start.party`. A check's `target` NPC exports as-is.
 - Encounters: the full design (waves via `arrives_round`, surrender, companion variants) exports as `encounters[].staged`, which runtimes with staged support use. `monsters` keeps a smaller roster for runtimes without it.
+- Every player-visible string (node text, choices, journal lines, names, bios, attacks, traits, items, rules entries, map labels, factions) must be Simplified Chinese; the exporter fails on any Latin word except dice notation such as `1d6`.
 - Lust from the provisional schema is gone; stamina uses the runtime 10-point scale and charm the runtime +1 per 20.
 
 ## Balance
