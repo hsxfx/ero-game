@@ -1,0 +1,94 @@
+{
+  "quests": [
+    {
+      "id": "q_saltmist",
+      "title": "盐雾港",
+      "summary": "结界石被装上了黑潮号。船主维萨请你上船吃一顿晚饭。",
+      "doneIf": [{ "flag": "chapter3_ending", "ne": "" }],
+      "steps": [
+        { "text": "抵达盐雾港", "doneIf": [{ "seen": "s02_harbor:arrive" }] },
+        { "text": "赴黑潮号的晚宴", "doneIf": [{ "flag": "met_vessa" }] },
+        { "text": "去断桅酒馆的斗坑找布洛姆", "doneIf": [{ "seen": "s04_brom:pit" }] },
+        { "text": "三更起锚之前登上黑潮号", "doneIf": [{ "seen": "s07_blacktide:approach" }] },
+        { "text": "等到退潮", "doneIf": [{ "flag": "chapter3_ending", "ne": "" }] }
+      ]
+    },
+    {
+      "id": "q_brom_debt",
+      "title": "灰獠的账",
+      "summary": "布洛姆在斗坑里替卡兰打黑拳，他欠的那笔旧账终于找上门了。",
+      "showIf": [{ "seen": "s04_brom:pit" }],
+      "doneIf": [{ "flag": "brom_arc_done" }],
+      "failedIf": [{ "anyOf": [{ "flag": "brom_declined" }, { "flag": "brom_took_money" }] }],
+      "steps": [
+        { "text": "在斗坑找到布洛姆", "doneIf": [{ "flag": "brom_found" }] },
+        { "text": "了结他和卡兰的事", "doneIf": [{ "flag": "brom_arc_done" }] }
+      ]
+    },
+    {
+      "id": "q_lighthouse",
+      "title": "一百三十七级台阶",
+      "summary": "港口灯塔的守塔人知道黑潮号几点起锚。",
+      "showIf": [{ "seen": "s05_lighthouse:tower" }],
+      "doneIf": [{ "seen": "s07_blacktide:approach" }],
+      "steps": [
+        { "text": "爬上灯塔", "doneIf": [{ "seen": "s05_lighthouse:tower" }] }
+      ]
+    },
+    {
+      "id": "q_shell_ring",
+      "title": "贝壳戒指",
+      "summary": "戴上维萨的戒指，就替她收第四成。黑潮号上的人都在看你能爬多高。",
+      "showIf": [{ "flag": "vessa_job" }],
+      "doneIf": [{ "anyOf": [{ "flag": "chapter3_ending", "eq": "villain_tide_heir" }, { "flag": "chapter3_ending", "eq": "villain_tide_usurper" }] }],
+      "failedIf": [{ "flag": "chapter3_ending", "eq": "villain_harbor_debt" }],
+      "steps": [
+        { "text": "赢下第五成", "doneIf": [{ "flag": "vessa_fifth" }] }
+      ]
+    }
+  ],
+  "bonds": {
+    "wren": [
+      {
+        "kind": "bond",
+        "title": "侍从约",
+        "line": "盐雾把账本都泡软了，老大。不要紧，该记的我都记在脑子里。",
+        "requires": [{ "flag": "wren_left", "eq": false }]
+      },
+      {
+        "kind": "romance",
+        "title": "从渡口带来的",
+        "line": "海风这么冷，你的手倒还是暖的。……我说的是手。别笑，老大。",
+        "requires": [{ "flag": "wren_bonded" }, { "flag": "wren_left", "eq": false }]
+      },
+      {
+        "kind": "rift",
+        "title": "解约",
+        "line": "（她不在这里。行李里还压着一张没写完的字条：「老大，别找我。」）",
+        "requires": [{ "flag": "wren_left" }]
+      }
+    ],
+    "aldina": [
+      {
+        "kind": "oath",
+        "title": "晨曦誓约",
+        "line": "海上没有晨光，人类。那就由我替你记着它的样子。",
+        "requires": [{ "flag": "aldina_sworn" }, { "flag": "aldina_left_ch3", "eq": false }]
+      },
+      {
+        "kind": "rift",
+        "title": "贝壳戒指",
+        "line": "那枚贝壳戒指戴在你手上，像一道锁。誓约不跟锁链同行——我走了。",
+        "requires": [{ "flag": "aldina_left_ch3" }]
+      }
+    ]
+  },
+  "endings": [
+    { "value": "hero_harbor_freed", "path": "hero", "title": "潮主入狱", "line": "潮主进了地牢，十一年来「失踪」的人终于有了名字。" },
+    { "value": "hero_vessa_fled", "path": "hero", "title": "维萨逃进雾里", "line": "黑潮号是你的战利品，也是你的麻烦。" },
+    { "value": "hero_ship_lost", "path": "hero", "title": "退潮之后", "line": "你在礁石上醒来，看着那条黑船消失在海平线上。" },
+    { "value": "villain_tide_heir", "path": "villain", "title": "潮主的继承人", "line": "维萨把贝壳戒指换到了你的食指上。那个位置，总有一天是你的。" },
+    { "value": "villain_tide_usurper", "path": "villain", "title": "夺船", "line": "维萨被绑在她自己的舵轮上，笑着看你接过她的船。" },
+    { "value": "villain_harbor_debt", "path": "villain", "title": "一身盐霜，一身债", "line": "你从地牢里出来，背着莫德雷和维萨两个人的账。" }
+  ]
+}

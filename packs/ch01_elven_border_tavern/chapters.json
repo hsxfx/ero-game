@@ -4,6 +4,446 @@
    "id": "ch01",
    "title": "第一章：银枝酒馆",
    "entry_node": "s01_border_gate__start",
+   "ending_flag": "chapter1_ending",
+   "journal": {
+    "quests": [
+     {
+      "id": "q_border_gate",
+      "title": "荆幕镇的边门",
+      "summary": "精灵的门卫不爱放人类进镇。先想办法过了这道门。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s02_common_room__arrive"
+       }
+      ],
+      "steps": [
+       {
+        "text": "穿过边门，进到镇里",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s02_common_room__arrive"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_lantern",
+      "title": "母灯的灯芯石",
+      "summary": "银枝酒馆的母灯一夜比一夜暗，灯芯石被人偷走了。守灯人和统领都想找你谈。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_common_room__arrive"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter1_ending",
+         "value": ""
+        }
+       }
+      ],
+      "steps": [
+       {
+        "text": "弄清灯芯石去了哪里",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "knows_lantern_theft"
+         }
+        ]
+       },
+       {
+        "text": "在梅莉丝和雷德里克之间选一边",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "path",
+           "value": "undecided"
+          }
+         }
+        ]
+       },
+       {
+        "text": "挑一个同行的伙伴",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "companion_chosen",
+           "value": ""
+          }
+         }
+        ]
+       },
+       {
+        "text": "下到地窖，把这件事做个了断",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s06_cellar_fight__descend"
+         }
+        ]
+       },
+       {
+        "text": "天亮之前收拾残局",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "chapter1_ending",
+           "value": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_keeper",
+      "title": "守灯人的委托",
+      "summary": "梅莉丝把母灯托付给你。把石头带回来，让结界重新亮起。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "lantern_restored"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "chapter1_ending",
+        "value": "hero_pyrrhic"
+       }
+      ],
+      "steps": [
+       {
+        "text": "找到偷石头的人",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s06_cellar_fight__descend"
+         }
+        ]
+       },
+       {
+        "text": "让母灯重新亮起来",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "lantern_restored"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_captain",
+      "title": "统领的生意",
+      "summary": "雷德里克要把灯芯石卖进林子，分你一份。别让守灯人先找到它。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "lantern_sold"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "chapter1_ending",
+        "value": "villain_caught"
+       }
+      ],
+      "steps": [
+       {
+        "text": "替走私的人拖住地窖里的卫兵",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s06_cellar_fight__descend"
+         }
+        ]
+       },
+       {
+        "text": "把石头送到买家手里",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "lantern_sold"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_dawn_oath",
+      "title": "晨曦誓约",
+      "summary": "阿尔蒂娜一路追着圣物贩子来到边境。她在看你配不配得上并肩。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_aldina"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "aldina_sworn"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "aldina_left"
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_doubts"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "text": "天亮时再去见她一面",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "aldina_met_dawn"
+         }
+        ]
+       },
+       {
+        "text": "与她立下晨曦誓约",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "aldina_sworn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_nyx_pact",
+      "title": "林中的买家",
+      "summary": "灯芯石真正的买家是教团术士妮克丝。和她做生意，得先看清合同。",
+      "show_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "knows_nyx"
+         },
+         {
+          "kind": "flag",
+          "flag": "met_nyx"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_pact"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_spurned"
+       }
+      ],
+      "steps": [
+       {
+        "text": "当面见一见妮克丝",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "met_nyx"
+         }
+        ]
+       },
+       {
+        "text": "替她跑一趟腿",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "nyx_job"
+         }
+        ]
+       },
+       {
+        "text": "签下她的契约",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "nyx_pact"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "wren": [
+      {
+       "kind": "bond",
+       "title": "侍从约",
+       "line": "（掰着手指）行李我管，钱袋我管，您的背后我也管。谁对您不客气，我替您记着——一笔都不会漏。"
+      },
+      {
+       "kind": "romance",
+       "title": "越过侍从约的那一夜",
+       "line": "（把半张脸埋进枕头）侍从约里可没写这一条……那就算我自己添上去的。主人不许划掉。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_lover"
+        }
+       ]
+      }
+     ],
+     "aldina": [
+      {
+       "kind": "bond",
+       "title": "初见",
+       "line": "在酒馆里发誓的人，我见得多了。想让我信你，就在天亮之前做给我看，人类。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "met_aldina"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_sworn"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_doubts"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left"
+        }
+       ]
+      },
+      {
+       "kind": "oath",
+       "title": "晨曦誓约",
+       "line": "誓言已立。从今往后，你的剑指向哪里，我的盾就挡在哪里——只要那里还照得到光。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_sworn"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "慢一点",
+       "line": "誓约刚立，我想先把它守稳。……可我记得是你先开的口。等我准备好，我会自己来找你。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_slow_burn"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "守夜之后",
+       "line": "那一夜我没守地窖外的巷子，守的是你。旭日在上，我不后悔——只是盔甲重新扣上的时候，手指有点不听使唤。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_lover"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "疑心",
+       "line": "我不信你，人类。可我会一直盯着你，直到你给我一个改主意的理由。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_doubts"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "独自上路",
+       "line": "誓约不会落在只为钱挥剑的人身上。愿晨光照清你的路——我不会再替你照了。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_left"
+        }
+       ]
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "hero_lantern_restored",
+      "path": "hero",
+      "title": "结界灯重燃",
+      "line": "荆幕镇的结界灯重新亮起，一个人类的名字第一次被精灵们记进了歌里。"
+     },
+     {
+      "value": "hero_pyrrhic",
+      "path": "hero",
+      "title": "惨胜",
+      "line": "你输了一场仗，但还没输掉这片林子。"
+     },
+     {
+      "value": "villain_stone_sold",
+      "path": "villain",
+      "title": "灯芯石卖进林子",
+      "line": "一盏结界灯熄了，而你的钱袋从来没有这么沉过。"
+     },
+     {
+      "value": "villain_caught",
+      "path": "villain",
+      "title": "欠了毒蛇一个人情",
+      "line": "精灵的人情比金子保值，毒蛇的人情比命贵。"
+     }
+    ]
+   },
    "map": {
     "size": [
      1280,

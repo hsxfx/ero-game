@@ -2760,6 +2760,150 @@
        }
       }
      }
+    },
+    "ending_flag": {
+     "type": "string",
+     "description": "Flag that holds this chapter's ending id once an ending is reached (journal endings gallery)."
+    },
+    "journal": {
+     "type": "object",
+     "description": "Optional journal/codex content: quest log, companion bond lines, ending titles. All text player-visible (zh-CN).",
+     "additionalProperties": false,
+     "properties": {
+      "quests": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_\\-#]+$"
+         },
+         "title": {
+          "type": "string"
+         },
+         "summary": {
+          "type": "string"
+         },
+         "show_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "done_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "failed_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "steps": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "text"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "show_if": {
+             "type": "array",
+             "items": {
+              "$ref": "#/$defs/requirement"
+             }
+            },
+            "done_if": {
+             "type": "array",
+             "items": {
+              "$ref": "#/$defs/requirement"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "bonds": {
+       "type": "object",
+       "description": "Character id -> lines in that character's own voice, shown while their requirements hold.",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "line"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "romance",
+            "bond",
+            "oath",
+            "rift"
+           ]
+          },
+          "title": {
+           "type": "string"
+          },
+          "line": {
+           "type": "string"
+          },
+          "requires": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/requirement"
+           }
+          }
+         }
+        }
+       }
+      },
+      "endings": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "value",
+         "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "value": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "path": {
+          "enum": [
+           "hero",
+           "villain",
+           "any"
+          ]
+         },
+         "line": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
     }
    }
   },

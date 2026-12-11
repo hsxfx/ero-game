@@ -13,6 +13,7 @@ var dialogue: DialoguePanel
 var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
+var journal: JournalPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
 var title: Control
@@ -40,6 +41,8 @@ func _ready() -> void:
 	combat.combat_done.connect(_on_combat_done)
 	sheet = SheetPanel.new()
 	root_ui.add_child(sheet)
+	journal = JournalPanel.new()
+	root_ui.add_child(journal)
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
@@ -51,12 +54,13 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, audio_panel]:
 		p.visible = false
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in [combat, sheet, journal, wiki_panel, sync_panel]:
 		p.set_meta("min_top", p.offset_top)
 	hud.resized.connect(_clear_hud)
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
+	hud.open_journal.connect(func(): journal.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): Game.save_game("slot1"))
 	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
@@ -85,13 +89,13 @@ func _process(delta: float) -> void:
 		if _toast_t <= 0:
 			toast.text = ""
 	if world != null:
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
 
 
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in [combat, sheet, journal, wiki_panel, sync_panel]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 
 
@@ -112,7 +116,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet]:
+	for p in [hud, dialogue, combat, sheet, journal]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -172,7 +176,7 @@ func _resume_game() -> void:
 
 ## PC death is the only game over. The autosave from before the fatal scene is kept.
 func _show_game_over() -> void:
-	for p in [hud, dialogue, combat, sheet]:
+	for p in [hud, dialogue, combat, sheet, journal]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.name = "GameOver"
@@ -394,6 +398,10 @@ func _demo_tour() -> void:
 	sheet.open(Game.state)
 	await _wait(3.5)
 	sheet.visible = false
+	for t in JournalPanel.TABS:
+		journal.open(Game.state, t[0])
+		await _wait(2.0)
+	journal.visible = false
 	wiki_panel.open("ability_checks")
 	await _wait(3.5)
 	wiki_panel.visible = false
@@ -461,6 +469,10 @@ func _smoke_walk() -> void:
 	sheet.open(Game.state)
 	sheet.open(Game.state, "class")
 	sheet.show_tab("stats")
+	for t in JournalPanel.TABS:
+		journal.open(Game.state, t[0])
+	await get_tree().process_frame
+	journal.visible = false
 	wiki_panel.open()
 	audio_panel.open()
 	audio_panel.close()
