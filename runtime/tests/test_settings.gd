@@ -79,6 +79,11 @@ func test_gold_rewards_scale() -> void:
 	s.difficulty = "hard"
 	Effects.apply_all(s, [{"kind": "gold", "delta": 10}], d)
 	eq(s.gold, 19, "hard gold gain")
+	s.difficulty = "story"
+	s.gold = 0
+	var line := Effects.reward(s, {"gold": 10})
+	eq(s.gold, 15, "reward bundle gold scales too")
+	ok(line.contains("剧情难度"), "reward line names the difficulty bonus")
 
 
 func test_difficulty_saved_with_run() -> void:
