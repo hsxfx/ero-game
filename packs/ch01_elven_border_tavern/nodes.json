@@ -7520,6 +7520,91 @@
        "next": "s06_cellar_fight__gorrick_executed"
       }
      }
+    },
+    {
+     "id": "gorrick_oath",
+     "text": "[善途·以誓担保] 收剑入鞘，按住他的肩：「说实话。我以誓言担保你活着走上审判台。」",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "good"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 10
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 3
+      },
+      {
+       "kind": "flag",
+       "flag": "gorrick_fate",
+       "value": "jailed"
+      },
+      {
+       "kind": "flag",
+       "flag": "knows_rhaedric_buyer",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": 5
+      }
+     ],
+     "next": "s06_cellar_fight__gorrick_oath_sworn"
+    },
+    {
+     "id": "gorrick_shakedown",
+     "text": "[恶途·掠夺凶威] 一脚踩住他撑地的手，慢慢加力：「赃款藏在哪？你的，还有你主子的。」",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "evil"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 25
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 6
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -3
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -6
+      },
+      {
+       "kind": "flag",
+       "flag": "gorrick_fate",
+       "value": "jailed"
+      },
+      {
+       "kind": "flag",
+       "flag": "knows_rhaedric_buyer",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": -5
+      }
+     ],
+     "next": "s06_cellar_fight__gorrick_shaken_down"
     }
    ]
   },
@@ -7749,6 +7834,205 @@
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
    "text": "剑停在半空。你的手在抖。戈里克抓住这一瞬间，连滚带爬钻进了地道，消失在黑暗里。\n【道德骰·灰】你下不去手，他跑了——他会记住你的。",
+   "next": "s07_aftermath__hero_return"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_oath_sworn",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "你的剑回了鞘。戈里克盯着你看了很久，像是第一次见到一个说话算数的短命种。",
+   "next": "s06_cellar_fight__gorrick_oath_sworn__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "faelan_witness",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_oath_sworn__2",
+   "type": "dialogue",
+   "speaker": "gorrick",
+   "portrait": "gorrick.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "……好。我说。地道通巡林队旧哨所，雷德里克统领收钱放行，法伦队长在林子里接货。还有——账本在统领书房的暗格里。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_oath_sworn__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_oath_sworn__4"
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_oath_sworn__3",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "（小声）您每次立誓，我都想把它刻在家徽底下。",
+   "next": "s06_cellar_fight__gorrick_oath_sworn__4"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_oath_sworn__4",
+   "type": "dialogue",
+   "speaker": "faelan",
+   "portrait": "faelan.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "我听见了，人类。你替他担保，我替你作证。",
+   "next": "s06_cellar_fight__gorrick_oath_sworn__5"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_oath_sworn__5",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "【善途·守誓】不用骰子：你的誓言就是筹码。戈里克入狱，费兰成为证人，荆幕镇记住了你的名字。",
+   "next": "s07_aftermath__hero_return"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_shaken_down",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "指骨在你靴底咯吱作响。戈里克的惨叫在地窖里撞来撞去，楼梯上的走私犯一个个缩回了黑暗里。",
+   "next": "s06_cellar_fight__gorrick_shaken_down__2"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_shaken_down__2",
+   "type": "dialogue",
+   "speaker": "gorrick",
+   "portrait": "gorrick.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "啤酒桶！第三个桶有夹层！统领的分成也在里面——是雷德里克，买家是雷德里克！",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_shaken_down__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_shaken_down__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "lyria"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_shaken_down__5"
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_shaken_down__3",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "（数着钱袋，眼睛发亮）这份我替您记账。谁敢问，我就说是他自己摔的。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_shaken_down__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "lyria"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__gorrick_shaken_down__5"
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_shaken_down__4",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.smile",
+   "background": "tavern_cellar.scene_bg",
+   "text": "……你管这叫审问？",
+   "next": "s06_cellar_fight__gorrick_shaken_down__5"
+  },
+  {
+   "id": "s06_cellar_fight__gorrick_shaken_down__5",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "【恶途·掠夺】不用骰子：恐惧替你开了口。你揣走一袋赃款，把半残的戈里克扔给卫兵。",
    "next": "s07_aftermath__hero_return"
   },
   {
@@ -8258,6 +8542,72 @@
        }
       }
      }
+    },
+    {
+     "id": "faelan_mercy",
+     "text": "[善途·恻隐] 蹲下来，替他把歪掉的头盔扶正：「你儿子在等你。今晚你没见过我，我也没见过你。」",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "good"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 4
+      },
+      {
+       "kind": "flag",
+       "flag": "faelan_fate",
+       "value": "knocked_out"
+      },
+      {
+       "kind": "relationship",
+       "npc": "faelan",
+       "delta": 10
+      }
+     ],
+     "next": "s06_cellar_fight__faelan_spared_kind"
+    },
+    {
+     "id": "faelan_terror",
+     "text": "[恶途·掠夺凶威] 用矛尖挑起他的下巴：「回去告诉你的兵——黑布帮的夜路，谁挡谁死。」",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "evil"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 8
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -4
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -5
+      },
+      {
+       "kind": "flag",
+       "flag": "faelan_fate",
+       "value": "knocked_out"
+      },
+      {
+       "kind": "relationship",
+       "npc": "rhaedric",
+       "delta": 5
+      }
+     ],
+     "next": "s06_cellar_fight__faelan_broken"
     }
    ]
   },
@@ -8406,6 +8756,126 @@
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
    "text": "你把黑布塞进他的胸甲，又把一枚走私者的银币按进他手心，然后打晕了他。等卫队赶来，他们会看到一个和走私者「勾结」的军士。",
+   "next": "s07_aftermath__villain_deliver"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_spared_kind",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "费兰愣住了。他按在胸甲内侧的手慢慢松开。",
+   "next": "s06_cellar_fight__faelan_spared_kind__2"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_spared_kind__2",
+   "type": "dialogue",
+   "speaker": "faelan",
+   "portrait": "faelan.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "……走私犯里也有你这样的人。我会说我在楼梯上摔晕了。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__faelan_spared_kind__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__faelan_spared_kind__4"
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__faelan_spared_kind__3",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "（替你望风）快走快走，趁我们主人还没改主意。",
+   "next": "s06_cellar_fight__faelan_spared_kind__4"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_spared_kind__4",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "【善途·恻隐】即便走在恶徒的路上，你也给自己留了一条底线。费兰不会作证。",
+   "next": "s07_aftermath__villain_deliver"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_broken",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "矛尖在他喉结上停了一息。费兰的嘴唇发白，一个字也说不出来。",
+   "next": "s06_cellar_fight__faelan_broken__2"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_broken__2",
+   "type": "dialogue",
+   "speaker": "faelan",
+   "portrait": "faelan.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "……我、我会转告。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__faelan_broken__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s06_cellar_fight__faelan_broken__4"
+    }
+   ]
+  },
+  {
+   "id": "s06_cellar_fight__faelan_broken__3",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_cellar.scene_bg",
+   "text": "（吹了声口哨）明天整个门卫队都会绕着酒馆走。",
+   "next": "s06_cellar_fight__faelan_broken__4"
+  },
+  {
+   "id": "s06_cellar_fight__faelan_broken__4",
+   "type": "dialogue",
+   "background": "tavern_cellar.scene_bg",
+   "text": "【恶途·凶威】吓破胆的证人比死人更有用。费兰连滚带爬地逃出地窖，黑布帮的恶名随他一起传了出去。",
    "next": "s07_aftermath__villain_deliver"
   },
   {

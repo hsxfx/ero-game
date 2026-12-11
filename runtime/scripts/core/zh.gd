@@ -39,6 +39,9 @@ const ANCESTRY := {
 	"half_orc": "半兽人", "dragonborn": "龙裔",
 }
 
+## Class-building tendency (ClassSystem): which skill track a character learns from.
+const TRACK := {"good": "善途", "evil": "恶途", "neutral": "中立", "common": "通用"}
+
 const CLASS := {
 	"fighter": "战士", "ranger": "游侠", "barbarian": "野蛮人", "rogue": "游荡者", "cleric": "牧师", "bard": "吟游诗人",
 	"wizard": "法师", "paladin": "圣武士", "sorcerer": "术士", "warlock": "邪术师", "druid": "德鲁伊", "monk": "武僧",
@@ -114,6 +117,10 @@ static func ancestry(a: String) -> String:
 
 static func klass(c: String) -> String:
 	return str(CLASS.get(c, c))
+
+
+static func track(t: String) -> String:
+	return str(TRACK.get(t, t))
 
 
 static func mode(m: String) -> String:

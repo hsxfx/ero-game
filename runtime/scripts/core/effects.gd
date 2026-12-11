@@ -182,11 +182,18 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 		"alignment":
 			var axis := str(e.get("axis", "good_evil"))
 			var before_name := state.alignment_name()
-			state.change_alignment(axis, int(e.get("delta", 0)))
+			var before_track := state.tendency()
+			var learned := state.change_alignment(axis, int(e.get("delta", 0)))
 			state.mark_rules(["house_morality"])
 			var label := Zh.axis(axis)
 			var after_name := state.alignment_name()
-			return "%s %s（%s%s）" % [label, Srd.fmt_mod(int(e.get("delta", 0))), after_name, "" if before_name == after_name else "，原为" + before_name]
+			var line := "%s %s（%s%s）" % [label, Srd.fmt_mod(int(e.get("delta", 0))), after_name, "" if before_name == after_name else "，原为" + before_name]
+			if state.tendency() != before_track:
+				line += "；倾向转为%s" % Zh.track(state.tendency())
+				state.mark_rules(["house_classes"])
+			for x in learned:
+				line += "；%s 习得「%s」" % [x.who, x.skill.get("name", x.skill.id)]
+			return line
 		"reputation":
 			var fac := str(e.faction)
 			var tier_before := Morality.rep_tier(int(state.reputation.get(fac, 0)))
@@ -202,6 +209,14 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 		"journal":
 			state.add_journal(str(e.text))
 			return ""
+		"learn_skill":
+			var sk := state.pack.class_skill(str(e.get("skill", "")))
+			var who: Array = []
+			for c in targets(state, tgt):
+				if ClassSystem.learn(state, c, str(e.skill), true):
+					who.append(c.name)
+			state.mark_rules(["house_classes"])
+			return "%s 习得「%s」（永久保留）" % ["、".join(who), sk.get("name", e.skill)] if not who.is_empty() else ""
 		"if":
 			var branch: Array = e.get("then", []) if check_all(state, e.get("requires", [])) else e.get("else", [])
 			var sub: Array = []
@@ -282,5 +297,34 @@ static func check(state: GameState, r: Dictionary) -> bool:
 			return false
 		"not":
 			return not check(state, r.get("of", {}))
+		"class":
+			var cc := targets(state, str(r.get("target", "pc")))
+			if cc.is_empty():
+				return false
+			if r.get("current", false) and cc[0].current_class != str(r["class"]):
+				return false
+			return int(cc[0].class_levels.get(str(r["class"]), 0)) >= int(r.get("level", 1))
+		"track":
+			var ct := targets(state, str(r.get("target", "pc")))
+			return not ct.is_empty() and ClassSystem.tendency(state, ct[0]) == str(r.track)
+		"learned_skill":
+			var cl := targets(state, str(r.get("target", "pc")))
+			return not cl.is_empty() and str(r.skill) in cl[0].learned_skills
 	push_warning("Unknown requirement kind: %s" % r.get("kind", ""))
 	return false
+
+
+## Player-facing reason for the first unmet class / tendency / learned-skill requirement ("" if none).
+static func class_lock_reason(state: GameState, reqs: Array) -> String:
+	for r in reqs:
+		if check(state, r):
+			continue
+		match str(r.get("kind", "")):
+			"class":
+				var lv := int(r.get("level", 1))
+				return "需要职业：%s%s" % [ClassSystem.class_label(state, str(r["class"])), (" %d 级" % lv) if lv > 1 else ""]
+			"track":
+				return "需要%s倾向（善恶%s）" % [Zh.track(str(r.track)), {"good": " ≥ %d" % ClassSystem.TRACK_THRESHOLD, "evil": " ≤ -%d" % ClassSystem.TRACK_THRESHOLD}.get(str(r.track), "居中")]
+			"learned_skill":
+				return "需要技能：%s" % state.pack.class_skill(str(r.skill)).get("name", r.skill)
+	return ""

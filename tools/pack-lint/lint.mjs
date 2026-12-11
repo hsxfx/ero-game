@@ -28,6 +28,10 @@ const readJson = (rel) => {
 };
 
 const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+// Class skills come from the runtime's default catalog (packs may extend it at runtime via `classes`).
+const classCatalog = JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/classes.json'), 'utf8')).classes;
+const classIds = new Set(classCatalog.map((c) => c.id));
+const classSkillIds = new Set(classCatalog.flatMap((c) => c.skills.map((s) => s.id)));
 const check = (rel, def, value) => {
   if (value == null) return;
   for (const e of validate(schema, { $ref: `#/$defs/${def}` }, value)) errors.push(`${rel} ${e}`);
@@ -102,6 +106,7 @@ function crossCheck(pack) {
   }
   for (const c of chars.values()) {
     for (const slot of c.artSlots ?? []) if (!art.has(slot)) errors.push(`character ${c.id}: unknown art slot ${slot}`);
+    for (const sid of c.class?.learned ?? []) if (!classSkillIds.has(sid)) errors.push(`character ${c.id}: unknown class skill ${sid}`);
   }
 
   const resolveGoto = (sceneId, target) => {
@@ -119,6 +124,7 @@ function crossCheck(pack) {
       if (e.op === 'codex' && !codex.has(e.entry)) errors.push(`${where}: unknown codex entry ${e.entry}`);
       if (e.op === 'flag') flagsUsed.add(e.id);
       if (e.op === 'item' && !items.has(e.id)) errors.push(`${where}: unknown item ${e.id}`);
+      if (e.op === 'learnSkill' && !classSkillIds.has(e.skill)) errors.push(`${where}: unknown class skill ${e.skill}`);
     }
   };
   const condRefs = (where, conds = []) => {
@@ -126,6 +132,8 @@ function crossCheck(pack) {
       if ('flag' in c) flagsUsed.add(c.flag);
       if ('companion' in c && chars.get(c.companion)?.kind !== 'companion') errors.push(`${where}: unknown companion ${c.companion}`);
       if ('relationship' in c && !chars.has(c.relationship)) errors.push(`${where}: unknown relationship ${c.relationship}`);
+      if ('class' in c && !classIds.has(c.class)) errors.push(`${where}: unknown class ${c.class}`);
+      if ('learnedSkill' in c && !classSkillIds.has(c.learnedSkill)) errors.push(`${where}: unknown class skill ${c.learnedSkill}`);
     }
   };
   const numeric = (effects = []) => effects.some((e) => e.op === 'stat' || e.op === 'modifier');

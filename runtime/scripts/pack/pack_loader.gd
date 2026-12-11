@@ -7,7 +7,7 @@ extends RefCounted
 ## Content collections are merged in order: manifest inline arrays first, then each file.
 
 const PLACEHOLDER_PATH := "res://packs/placeholder"
-const COLLECTIONS := ["characters", "chapters", "nodes", "encounters", "items", "rules_entries", "factions"]
+const COLLECTIONS := ["characters", "chapters", "nodes", "encounters", "items", "rules_entries", "factions", "classes"]
 
 
 static func load_pack(path: String) -> Dictionary:
@@ -94,6 +94,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	p.art = art
 	for f in merged.factions:
 		p.factions[f.id] = f
+	p.set_classes(merged.classes)
 	return {"pack": p, "errors": [], "warnings": v.warnings}
 
 

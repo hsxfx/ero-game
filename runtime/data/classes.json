@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "note": "Default class catalog (ero-game house rules, simplified class building). Packs may add or override classes by id through a top-level `classes` collection.",
+ "classes": [
+  {
+   "id": "fighter",
+   "name": "战士",
+   "description": "披甲持刃的前线。善途成为守护同伴的守誓者，恶途成为以恐惧开路的掠夺者。",
+   "hp_per_level": 6,
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {
+    "good": {"name": "守誓者", "description": "以誓言护人：更硬的防线、更诚恳的言辞。"},
+    "evil": {"name": "掠夺者", "description": "以凶威夺物：更狠的刀、更吓人的嘴。"}
+   },
+   "skills": [
+    {"id": "fighter_second_wind", "name": "复苏之风", "level": 1, "track": "common",
+     "description": "附赠动作恢复 1d10＋等级 点生命值，短休后恢复。",
+     "grants": {"features": [{"id": "second_wind", "name": "复苏之风", "type": "heal", "action": "bonus", "heal": "1d10+level", "uses": 1, "recharge": "short_rest", "target": "self"}]}},
+    {"id": "fighter_style_defense", "name": "战斗风格·防御", "level": 1, "track": "common",
+     "description": "护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}},
+    {"id": "fighter_oath_ward", "name": "庇护誓言", "level": 1, "track": "good",
+     "description": "可以替同伴挡刀（护卫反应）；守誓者的坦诚让说服检定 ＋2。",
+     "grants": {"features": [{"id": "oath_ward", "name": "庇护誓言", "type": "guard", "action": "free"}], "modifiers": [{"key": "skill.persuasion", "value": 2}]}},
+    {"id": "fighter_reaver_menace", "name": "掠夺凶威", "level": 1, "track": "evil",
+     "description": "获得威吓熟练，威吓检定 ＋2；出手更狠，伤害 ＋1。",
+     "grants": {"skill_profs": ["intimidation"], "modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "damage", "value": 1}]}},
+    {"id": "fighter_iron_will", "name": "钢铁意志", "level": 2, "track": "common",
+     "description": "感知豁免 ＋2。",
+     "grants": {"modifiers": [{"key": "save.wis", "value": 2}]}},
+    {"id": "fighter_shield_wall", "name": "坚守阵线", "level": 2, "track": "good",
+     "description": "护甲等级再 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}},
+    {"id": "fighter_bloodlust", "name": "嗜血狂攻", "level": 2, "track": "evil",
+     "description": "攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}},
+    {"id": "fighter_unbroken", "name": "仁者无畏", "level": 3, "track": "good",
+     "description": "所有豁免 ＋1。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}]}},
+    {"id": "fighter_terror", "name": "恐惧之名", "level": 3, "track": "evil",
+     "description": "威吓检定再 ＋2，先攻 ＋2。",
+     "grants": {"modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "initiative", "value": 2}]}}
+   ]
+  },
+  {
+   "id": "rogue",
+   "name": "游荡者",
+   "description": "身手灵巧的潜行者。善途是劫富济贫的义贼，恶途是一刀封喉的割喉者。",
+   "hp_per_level": 5,
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {
+    "good": {"name": "义贼", "description": "看穿人心、为弱者开口。"},
+    "evil": {"name": "割喉者", "description": "暗处出刀、谎话连篇。"}
+   },
+   "skills": [
+    {"id": "rogue_expertise", "name": "专精", "level": 1, "track": "common",
+     "description": "隐匿与巧手获得熟练和专精（熟练加值翻倍）。",
+     "grants": {"skill_profs": ["stealth", "sleight_of_hand"], "expertise": ["stealth", "sleight_of_hand"]}},
+    {"id": "rogue_cunning", "name": "灵巧身手", "level": 1, "track": "common",
+     "description": "先攻 ＋2。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}]}},
+    {"id": "rogue_robin", "name": "劫富济贫", "level": 1, "track": "good",
+     "description": "获得洞悉熟练；替穷人说话时理直气壮，说服检定 ＋2。",
+     "grants": {"skill_profs": ["insight"], "modifiers": [{"key": "skill.persuasion", "value": 2}]}},
+    {"id": "rogue_cutthroat", "name": "割喉", "level": 1, "track": "evil",
+     "description": "专挑要害下手，伤害 ＋2。",
+     "grants": {"modifiers": [{"key": "damage", "value": 2}]}},
+    {"id": "rogue_evasion", "name": "闪避", "level": 2, "track": "good",
+     "description": "敏捷豁免 ＋2。",
+     "grants": {"modifiers": [{"key": "save.dex", "value": 2}]}},
+    {"id": "rogue_poison", "name": "淬毒与谎言", "level": 2, "track": "evil",
+     "description": "攻击检定 ＋1，欺瞒检定 ＋2。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "skill.deception", "value": 2}]}}
+   ]
+  },
+  {
+   "id": "wizard",
+   "name": "法师",
+   "description": "钻研秘法的施法者。善途修守护秘法，恶途修支配秘法。",
+   "hp_per_level": 4,
+   "spellcasting_ability": "int",
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {
+    "good": {"name": "守护秘法", "description": "结界与制敌而不杀的法术。"},
+    "evil": {"name": "支配秘法", "description": "焚灭与操控他人的法术。"}
+   },
+   "skills": [
+    {"id": "wizard_cantrips", "name": "秘法入门", "level": 1, "track": "common",
+     "description": "习得火焰箭、魔法飞弹，获得两个一环法术位与奥秘熟练。",
+     "grants": {"spells": ["fire_bolt", "magic_missile"], "spell_slots": {"1": 2}, "skill_profs": ["arcana"]}},
+    {"id": "wizard_ward", "name": "秘法护盾", "level": 1, "track": "good",
+     "description": "护甲等级 ＋1；习得冷冻射线（减速而不致命）。",
+     "grants": {"spells": ["ray_of_frost"], "modifiers": [{"key": "ac", "value": 1}]}},
+    {"id": "wizard_scorch", "name": "焚灭", "level": 1, "track": "evil",
+     "description": "习得燃烧之手；威吓检定 ＋1。",
+     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "skill.intimidation", "value": 1}]}},
+    {"id": "wizard_sanctum", "name": "庇护法阵", "level": 3, "track": "good",
+     "description": "所有豁免 ＋1，获得一个额外一环法术位。",
+     "grants": {"spell_slots": {"1": 3}, "modifiers": [{"key": "save.all", "value": 1}]}},
+    {"id": "wizard_dominate", "name": "支配人心", "level": 3, "track": "evil",
+     "description": "习得人类定身术，获得两个二环法术位。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 2}}}
+   ]
+  },
+  {
+   "id": "cleric",
+   "name": "牧师",
+   "description": "侍奉光明之神的祭司。神恩只眷顾善良或中立者：倾向转恶时无法再获得新的牧师技能，已学会的仍然保留。",
+   "hp_per_level": 5,
+   "spellcasting_ability": "wis",
+   "allowed_tracks": ["good", "neutral"],
+   "tracks": {
+    "good": {"name": "慈光", "description": "治愈与祝福。"}
+   },
+   "skills": [
+    {"id": "cleric_rites", "name": "圣职入门", "level": 1, "track": "common",
+     "description": "习得圣焰、疗伤术，获得两个一环法术位与宗教熟练。",
+     "grants": {"spells": ["sacred_flame", "cure_wounds"], "spell_slots": {"1": 2}, "skill_profs": ["religion"]}},
+    {"id": "cleric_mercy", "name": "慈光", "level": 1, "track": "good",
+     "description": "习得治愈真言与祝福术。",
+     "grants": {"spells": ["healing_word", "bless"]}},
+    {"id": "cleric_guiding", "name": "光导", "level": 2, "track": "good",
+     "description": "习得光导箭与信仰护盾。",
+     "grants": {"spells": ["guiding_bolt", "shield_of_faith"]}}
+   ]
+  },
+  {
+   "id": "warlock",
+   "name": "邪术师",
+   "description": "与深渊存在立约的施法者。契约只接纳邪恶或中立者：倾向转善时无法再获得新的邪术师技能，已学会的仍然保留。",
+   "hp_per_level": 5,
+   "spellcasting_ability": "cha",
+   "allowed_tracks": ["evil", "neutral"],
+   "tracks": {
+    "evil": {"name": "深渊契约", "description": "焚烧、定身与契约魅惑。"}
+   },
+   "skills": [
+    {"id": "warlock_pact", "name": "立约", "level": 1, "track": "common",
+     "description": "习得火焰箭，获得一个一环法术位与欺瞒熟练。",
+     "grants": {"spells": ["fire_bolt"], "spell_slots": {"1": 1}, "skill_profs": ["deception"]}},
+    {"id": "warlock_allure", "name": "契约魅惑", "level": 1, "track": "evil",
+     "description": "习得燃烧之手；所有魅力检定 ＋1。",
+     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "check.cha", "value": 1}]}},
+    {"id": "warlock_bind", "name": "深渊束缚", "level": 2, "track": "evil",
+     "description": "习得人类定身术，获得一个二环法术位。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}}}
+   ]
+  }
+ ]
+}

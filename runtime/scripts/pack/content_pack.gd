@@ -18,6 +18,9 @@ var items := {}
 var rules_entries := {}
 var art := ArtResolver.new()
 var factions := {}
+## Class catalog: runtime defaults (res://data/classes.json) with the pack's `classes` merged over them.
+var classes := {}
+var class_skills := {}
 
 
 func character(cid: String) -> Dictionary:
@@ -42,6 +45,20 @@ func item(iid: String) -> Dictionary:
 
 func faction(fid: String) -> Dictionary:
 	return factions.get(fid, {})
+
+
+func class_def(cid: String) -> Dictionary:
+	return classes.get(cid, {})
+
+
+## Skill dict with its owning class id under "class"; {} when unknown.
+func class_skill(sid: String) -> Dictionary:
+	return class_skills.get(sid, {})
+
+
+func set_classes(pack_classes: Array) -> void:
+	classes = ClassSystem.merge_catalog(pack_classes)
+	class_skills = ClassSystem.skill_index(classes)
 
 
 ## Resolves an art slot id (see ArtResolver); always returns a dict, placeholder when missing.

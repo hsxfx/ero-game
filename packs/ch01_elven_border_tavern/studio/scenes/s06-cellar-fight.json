@@ -396,6 +396,85 @@
               }
             }
           }
+        },
+        {
+          "id": "gorrick_oath",
+          "text": "[善途·以誓担保] 收剑入鞘，按住他的肩：「说实话。我以誓言担保你活着走上审判台。」",
+          "requires": [
+            {
+              "track": "good"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 10
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "gorrick_fate",
+              "value": "jailed"
+            },
+            {
+              "op": "flag",
+              "id": "knows_rhaedric_buyer",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 5
+            }
+          ],
+          "goto": "gorrick_oath_sworn"
+        },
+        {
+          "id": "gorrick_shakedown",
+          "text": "[恶途·掠夺凶威] 一脚踩住他撑地的手，慢慢加力：「赃款藏在哪？你的，还有你主子的。」",
+          "requires": [
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 25
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "flag",
+              "id": "gorrick_fate",
+              "value": "jailed"
+            },
+            {
+              "op": "flag",
+              "id": "knows_rhaedric_buyer",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": -5
+            }
+          ],
+          "goto": "gorrick_shaken_down"
         }
       ]
     },
@@ -516,6 +595,82 @@
         },
         {
           "text": "【道德骰·灰】你下不去手，他跑了——他会记住你的。"
+        }
+      ],
+      "next": "s07_aftermath:hero_return"
+    },
+    {
+      "id": "gorrick_oath_sworn",
+      "lines": [
+        {
+          "text": "你的剑回了鞘。戈里克盯着你看了很久，像是第一次见到一个说话算数的短命种。"
+        },
+        {
+          "speaker": "「铁颚」戈里克",
+          "portrait": "gorrick.portrait",
+          "text": "……好。我说。地道通巡林队旧哨所，雷德里克统领收钱放行，法伦队长在林子里接货。还有——账本在统领书房的暗格里。"
+        },
+        {
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "（小声）您每次立誓，我都想把它刻在家徽底下。"
+        },
+        {
+          "speaker": "费兰军士",
+          "portrait": "faelan.portrait",
+          "text": "我听见了，人类。你替他担保，我替你作证。"
+        },
+        {
+          "text": "【善途·守誓】不用骰子：你的誓言就是筹码。戈里克入狱，费兰成为证人，荆幕镇记住了你的名字。"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "faelan_witness",
+          "value": true
+        }
+      ],
+      "next": "s07_aftermath:hero_return"
+    },
+    {
+      "id": "gorrick_shaken_down",
+      "lines": [
+        {
+          "text": "指骨在你靴底咯吱作响。戈里克的惨叫在地窖里撞来撞去，楼梯上的走私犯一个个缩回了黑暗里。"
+        },
+        {
+          "speaker": "「铁颚」戈里克",
+          "portrait": "gorrick.portrait",
+          "text": "啤酒桶！第三个桶有夹层！统领的分成也在里面——是雷德里克，买家是雷德里克！"
+        },
+        {
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "（数着钱袋，眼睛发亮）这份我替您记账。谁敢问，我就说是他自己摔的。"
+        },
+        {
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ],
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "……你管这叫审问？"
+        },
+        {
+          "text": "【恶途·掠夺】不用骰子：恐惧替你开了口。你揣走一袋赃款，把半残的戈里克扔给卫兵。"
         }
       ],
       "next": "s07_aftermath:hero_return"
@@ -884,6 +1039,65 @@
               }
             }
           }
+        },
+        {
+          "id": "faelan_mercy",
+          "text": "[善途·恻隐] 蹲下来，替他把歪掉的头盔扶正：「你儿子在等你。今晚你没见过我，我也没见过你。」",
+          "requires": [
+            {
+              "track": "good"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "faelan_fate",
+              "value": "knocked_out"
+            },
+            {
+              "op": "relationship",
+              "npc": "faelan",
+              "delta": 10
+            }
+          ],
+          "goto": "faelan_spared_kind"
+        },
+        {
+          "id": "faelan_terror",
+          "text": "[恶途·掠夺凶威] 用矛尖挑起他的下巴：「回去告诉你的兵——黑布帮的夜路，谁挡谁死。」",
+          "requires": [
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 8
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "flag",
+              "id": "faelan_fate",
+              "value": "knocked_out"
+            },
+            {
+              "op": "relationship",
+              "npc": "rhaedric",
+              "delta": 5
+            }
+          ],
+          "goto": "faelan_broken"
         }
       ]
     },
@@ -957,6 +1171,60 @@
       "lines": [
         {
           "text": "你把黑布塞进他的胸甲，又把一枚走私者的银币按进他手心，然后打晕了他。等卫队赶来，他们会看到一个和走私者「勾结」的军士。"
+        }
+      ],
+      "next": "s07_aftermath:villain_deliver"
+    },
+    {
+      "id": "faelan_spared_kind",
+      "lines": [
+        {
+          "text": "费兰愣住了。他按在胸甲内侧的手慢慢松开。"
+        },
+        {
+          "speaker": "费兰军士",
+          "portrait": "faelan.portrait",
+          "text": "……走私犯里也有你这样的人。我会说我在楼梯上摔晕了。"
+        },
+        {
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "（替你望风）快走快走，趁我们主人还没改主意。"
+        },
+        {
+          "text": "【善途·恻隐】即便走在恶徒的路上，你也给自己留了一条底线。费兰不会作证。"
+        }
+      ],
+      "next": "s07_aftermath:villain_deliver"
+    },
+    {
+      "id": "faelan_broken",
+      "lines": [
+        {
+          "text": "矛尖在他喉结上停了一息。费兰的嘴唇发白，一个字也说不出来。"
+        },
+        {
+          "speaker": "费兰军士",
+          "portrait": "faelan.portrait",
+          "text": "……我、我会转告。"
+        },
+        {
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "（吹了声口哨）明天整个门卫队都会绕着酒馆走。"
+        },
+        {
+          "text": "【恶途·凶威】吓破胆的证人比死人更有用。费兰连滚带爬地逃出地窖，黑布帮的恶名随他一起传了出去。"
         }
       ],
       "next": "s07_aftermath:villain_deliver"

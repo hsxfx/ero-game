@@ -27,6 +27,8 @@ var seen_nodes := {}
 var journal: Array = []
 var playtime_s := 0.0
 var rng_seed := 0
+## Change class / multiclass is allowed once per long rest (ClassSystem).
+var class_change_used := false
 
 
 func _init(p_pack: ContentPack = null) -> void:
@@ -59,6 +61,7 @@ func new_game(pc_id: String = "") -> void:
 	journal.clear()
 	playtime_s = 0.0
 	rng_seed = randi()
+	class_change_used = false
 	changed.emit()
 
 
@@ -72,6 +75,9 @@ func creature(cid: String) -> Creature:
 		return null
 	var c := Creature.from_dict(d)
 	creatures[cid] = c
+	for sid in c.learned_skills.duplicate():
+		ClassSystem.learn(self, c, str(sid), true)
+	ClassSystem.sync(self, c)
 	return c
 
 
@@ -114,8 +120,24 @@ func set_mode(cid: String, mode: String) -> void:
 		changed.emit()
 
 
-func change_alignment(axis: String, delta: int) -> void:
+## Returns the class skills party members learned because their tendency changed.
+func change_alignment(axis: String, delta: int) -> Array:
 	alignment[axis] = Morality.clamp_axis(int(alignment.get(axis, 0)) + delta)
+	return sync_classes()
+
+
+## Learns newly unlocked class skills across the party; journals and returns [{who, skill}].
+func sync_classes() -> Array:
+	var out: Array = []
+	for c in party():
+		for s in ClassSystem.sync(self, c):
+			out.append({"who": c.name, "skill": s})
+			add_journal("%s 习得「%s」。" % [c.name, s.get("name", s.id)])
+	return out
+
+
+func tendency() -> String:
+	return ClassSystem.tendency(self, pc())
 
 
 func change_reputation(faction: String, delta: int) -> void:
@@ -138,6 +160,7 @@ func add_journal(text: String) -> void:
 
 
 func long_rest() -> void:
+	class_change_used = false
 	for c in party():
 		c.long_rest()
 	mark_rules(["resting"])
@@ -160,6 +183,8 @@ func gain_xp(amount: int) -> void:
 			c.max_hp += gained * maxi(per + c.ability_mod("con"), 1)
 			c.hp = c.max_hp
 			add_journal("%s 升到了 %d 级。" % [c.name, lvl])
+			for sk in ClassSystem.on_level_up(self, c, gained):
+				add_journal("%s 习得「%s」。" % [c.name, sk.get("name", sk.id)])
 
 
 func to_save() -> Dictionary:
@@ -177,11 +202,14 @@ func to_save() -> Dictionary:
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
 		"journal": journal.duplicate(), "playtime_s": playtime_s, "rng_seed": rng_seed,
+		"class_change_used": class_change_used,
 	}
 
 
 func load_save(s: Dictionary) -> void:
 	creatures.clear()
+	var al0: Dictionary = s.get("alignment", {})
+	alignment = {"good_evil": int(al0.get("good_evil", 0)), "law_chaos": int(al0.get("law_chaos", 0))}
 	party_ids = s.get("party_ids", []).duplicate()
 	companion_modes = s.get("companion_modes", {}).duplicate()
 	var cs: Dictionary = s.get("creatures", {})
@@ -189,6 +217,7 @@ func load_save(s: Dictionary) -> void:
 		var c := creature(cid)
 		if c != null:
 			c.load_save(cs[cid])
+			ClassSystem.reapply(self, c)
 	for cid in party_ids.slice(1):
 		var c := creature(cid)
 		if c != null:
@@ -218,4 +247,5 @@ func load_save(s: Dictionary) -> void:
 	journal = s.get("journal", []).duplicate()
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))
+	class_change_used = bool(s.get("class_change_used", false))
 	changed.emit()

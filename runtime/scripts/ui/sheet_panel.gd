@@ -1,10 +1,19 @@
 class_name SheetPanel
 extends PanelContainer
-## Character sheet: abilities, saves, skills with live bonuses (charm/modifiers included),
-## house resources, morality (alignment, reputation, closed paths), affinity, journal.
+## Character sheet with two tabs:
+##   属性: abilities, saves, skills with live bonuses (charm/modifiers included), house resources,
+##         morality (alignment, reputation, closed paths), affinity, journal.
+##   职业: class levels, tendency and track, permanently learned class skills, locked skills with
+##         reasons, and the change-class / multiclass flow (never removes learned skills).
 
 var state: GameState
 var _body: RichTextLabel
+var _class_box: ScrollContainer
+var _class_v: VBoxContainer
+var _tab_buttons := {}
+var _tab := "stats"
+var _pending := {}
+var _message := ""
 
 
 func _init() -> void:
@@ -19,23 +28,190 @@ func _init() -> void:
 	var t := UiKit.label("角色", 24, UiKit.ACCENT)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(t)
+	for pair in [["stats", "属性"], ["class", "职业"]]:
+		var key: String = pair[0]
+		var b := UiKit.button(pair[1], func(): show_tab(key), 96)
+		b.toggle_mode = true
+		_tab_buttons[key] = b
+		top.add_child(b)
 	top.add_child(UiKit.button("关闭", func(): visible = false, 90))
 	v.add_child(top)
 	_body = UiKit.rich(400)
+	_body.scroll_following = false
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_body)
+	_class_box = ScrollContainer.new()
+	_class_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_class_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_class_v = UiKit.vbox(10)
+	_class_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_class_box.add_child(_class_v)
+	v.add_child(_class_box)
 
 
-func open(p_state: GameState) -> void:
+func open(p_state: GameState, tab: String = "") -> void:
 	state = p_state
 	visible = true
-	_body.text = build_text(state)
+	_pending = {}
+	_message = ""
+	if tab != "":
+		_tab = tab
+	refresh()
 
+
+func show_tab(key: String) -> void:
+	_tab = key
+	_pending = {}
+	refresh()
+
+
+func refresh() -> void:
+	if state == null:
+		return
+	for k in _tab_buttons:
+		_tab_buttons[k].button_pressed = k == _tab
+	_body.visible = _tab == "stats"
+	_class_box.visible = _tab == "class"
+	_body.text = build_text(state)
+	_build_class_tab()
+
+
+# --- class tab -------------------------------------------------------------
+
+func _build_class_tab() -> void:
+	UiKit.clear(_class_v)
+	if _message != "":
+		_class_v.add_child(UiKit.label(_message, 18, UiKit.ACCENT_2, true))
+	var summary := UiKit.rich()
+	summary.text = build_class_text(state)
+	_class_v.add_child(summary)
+	_class_v.add_child(UiKit.label("转职 / 兼修", 22, UiKit.ACCENT))
+	_class_v.add_child(UiKit.label("转职：全部职业等级移入新职业。兼修：保留现有等级，之后的升级投入新职业。已习得的技能永不遗忘。每次长休只能转换一次。", 17, UiKit.MUTED, true))
+	var pc := state.pc()
+	for cid in state.pack.classes:
+		_class_v.add_child(_class_row(pc, cid))
+
+
+func _class_row(pc: Creature, cid: String) -> Control:
+	var cdef: Dictionary = state.pack.class_def(cid)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiKit.style(Color("#22182e"), 10, Color("#4a3560"), 10))
+	var v := UiKit.vbox(6)
+	panel.add_child(v)
+	var lv := int(pc.class_levels.get(cid, 0))
+	var head := "%s%s%s" % [cdef.get("name", cid), ("  %d 级" % lv) if lv > 0 else "", "  · 升级投入中" if pc.current_class == cid else ""]
+	v.add_child(UiKit.label(head, 20, UiKit.HEROIC if lv > 0 else UiKit.TEXT))
+	v.add_child(UiKit.label(str(cdef.get("description", "")), 17, UiKit.MUTED, true))
+	var tracks: Array = cdef.get("allowed_tracks", ClassSystem.TRACKS)
+	v.add_child(UiKit.label("接纳倾向：%s" % "、".join(tracks.map(func(t): return Zh.track(str(t)))), 16, UiKit.MUTED, true))
+	if not _pending.is_empty() and _pending.cls == cid:
+		var mode: String = _pending.mode
+		var ask := "确认转职为%s？全部 %d 级将移入%s，已习得的技能全部保留。" % [cdef.get("name", cid), maxi(ClassSystem.total_levels(pc), pc.level), cdef.get("name", cid)] if mode == "change" else "确认兼修%s？现有等级不变，之后的升级投入%s。" % [cdef.get("name", cid), cdef.get("name", cid)]
+		v.add_child(UiKit.label(ask, 18, UiKit.ACCENT_2, true))
+		var row := UiKit.hbox(10)
+		row.add_child(UiKit.button("确认", func(): _confirm(cid, mode), 120))
+		row.add_child(UiKit.button("取消", _cancel, 120))
+		v.add_child(row)
+		return panel
+	var row2 := UiKit.hbox(10)
+	var why_change := ClassSystem.change_block_reason(state, pc, cid, "change")
+	var why_multi := ClassSystem.change_block_reason(state, pc, cid, "multiclass")
+	var bc := UiKit.button("转职", func(): _ask(cid, "change"), 120)
+	bc.disabled = why_change != ""
+	row2.add_child(bc)
+	var bm := UiKit.button("兼修", func(): _ask(cid, "multiclass"), 120)
+	bm.disabled = why_multi != ""
+	row2.add_child(bm)
+	v.add_child(row2)
+	var reasons: Array = []
+	if why_change != "":
+		reasons.append("转职：" + why_change)
+	if why_multi != "" and why_multi != why_change:
+		reasons.append("兼修：" + why_multi)
+	if not reasons.is_empty():
+		v.add_child(UiKit.label("；".join(reasons), 16, UiKit.GREY, true))
+	return panel
+
+
+func _ask(cid: String, mode: String) -> void:
+	_pending = {"cls": cid, "mode": mode}
+	_message = ""
+	refresh()
+
+
+func _cancel() -> void:
+	_pending = {}
+	refresh()
+
+
+func _confirm(cid: String, mode: String) -> void:
+	var r := ClassSystem.change_class(state, state.pc(), cid, mode)
+	_pending = {}
+	if r.ok:
+		var names: Array = r.learned.map(func(s): return str(s.get("name", s.id)))
+		_message = ("完成。新习得：%s" % "、".join(names)) if not names.is_empty() else "完成。"
+	else:
+		_message = str(r.reason)
+	refresh()
+	_class_box.scroll_vertical = 0
+
+
+static func build_class_text(s: GameState) -> String:
+	var pc := s.pc()
+	var ge := int(s.alignment.good_evil)
+	var track := ClassSystem.tendency(s, pc)
+	var out := "[b][font_size=22]%s[/font_size][/b]  %s\n" % [pc.name, ClassSystem.levels_text(s, pc)]
+	if pc.current_class != "":
+		out += "之后的升级投入：%s\n" % ClassSystem.class_label(s, pc.current_class)
+	var track_col := "#f0d070" if track == "good" else ("#c04050" if track == "evil" else "#b9a7c4")
+	out += "倾向：[color=%s]%s[/color]" % [track_col, Zh.track(track)]
+	if track != "neutral" and pc.current_class != "":
+		out += " · %s" % ClassSystem.track_name(s, pc.current_class, track)
+	out += "（善恶 %s；≥ +%d 善途，≤ −%d 恶途）\n" % [Srd.fmt_mod(ge), ClassSystem.TRACK_THRESHOLD, ClassSystem.TRACK_THRESHOLD]
+	var cdef := s.pack.class_def(pc.current_class)
+	if not cdef.is_empty() and not ClassSystem.class_allows(cdef, track):
+		out += "[color=#c04050]%s不接纳%s倾向：暂时无法获得新的%s技能（已学会的照常使用）。[/color]\n" % [cdef.get("name", ""), Zh.track(track), cdef.get("name", "")]
+	out += "\n[b]已习得技能（永久保留）[/b]\n"
+	if pc.learned_skills.is_empty():
+		out += "  ——\n"
+	for sid in pc.learned_skills:
+		var sk := s.pack.class_skill(str(sid))
+		if sk.is_empty():
+			continue
+		out += "  [color=%s]●[/color] [b]%s[/b]  [color=#b9a7c4]%s[/color]\n      %s\n" % [_track_color(str(sk.get("track", "common"))), sk.get("name", sid), ClassSystem.skill_source(s, sk), sk.get("description", "")]
+	var locked: Array = []
+	var shown := {}
+	for cid in pc.class_levels.keys() + [pc.current_class]:
+		if shown.has(cid) or s.pack.class_def(cid).is_empty():
+			continue
+		shown[cid] = true
+		for sk in s.pack.class_def(cid).get("skills", []):
+			if str(sk.id) in pc.learned_skills:
+				continue
+			var full := s.pack.class_skill(str(sk.id))
+			locked.append("  [color=#6f6078]○[/color] %s  [color=#b9a7c4]%s[/color]  [color=#9a9aa8]%s[/color]\n" % [sk.get("name", sk.id), ClassSystem.skill_source(s, full), ClassSystem.skill_lock_reason(s, pc, full)])
+	if not locked.is_empty():
+		out += "\n[b]尚未习得[/b]\n" + "".join(locked)
+	var comps := s.companions().filter(func(c): return not c.class_levels.is_empty())
+	if not comps.is_empty():
+		out += "\n[b]同伴[/b]\n"
+		for c in comps:
+			var names: Array = c.learned_skills.map(func(x): return str(s.pack.class_skill(str(x)).get("name", x)))
+			out += "  %s —— %s · %s倾向%s\n" % [c.name, ClassSystem.levels_text(s, c), Zh.track(ClassSystem.tendency(s, c)), ("：" + "、".join(names)) if not names.is_empty() else ""]
+	return out
+
+
+static func _track_color(t: String) -> String:
+	return {"good": "#f0d070", "evil": "#c04050"}.get(t, "#8fd3c7")
+
+
+# --- stats tab -------------------------------------------------------------
 
 static func build_text(s: GameState) -> String:
 	var pc := s.pc()
 	var d := s.pack.character(pc.id)
-	var out := "[b][font_size=22]%s[/font_size][/b]  %d 级 %s%s · %s\n" % [pc.name, pc.level, Zh.ancestry(str(d.get("ancestry", ""))), Zh.klass(str(d.get("class", ""))), s.alignment_name()]
+	var klass := ClassSystem.levels_text(s, pc) if not pc.class_levels.is_empty() else Zh.klass(str(d.get("class", "")))
+	var out := "[b][font_size=22]%s[/font_size][/b]  %d 级 %s %s · %s · %s倾向\n" % [pc.name, pc.level, Zh.ancestry(str(d.get("ancestry", ""))), klass, s.alignment_name(), Zh.track(ClassSystem.tendency(s, pc))]
 	out += "生命值 %d/%d · 护甲等级 %d · 熟练加值 %s · 经验值 %d · 金币 %d\n" % [pc.hp, pc.max_hp, pc.ac(), Srd.fmt_mod(pc.prof_bonus()), s.xp, s.gold]
 	out += "[color=#e86a92]魅惑 %d（魅力 %s）[/color] · [color=#8fd3c7]体力 %d/%d%s[/color]\n\n" % [pc.charm, Srd.fmt_mod(pc.charm_bonus()), pc.stamina, pc.stamina_max, " —— 精疲力竭" if pc.is_spent() else ""]
 	out += "[b]属性[/b]\n"

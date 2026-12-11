@@ -171,6 +171,12 @@
      "pattern": "^[0-9a-f]{64}$"
     }
    }
+  },
+  "classes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/class"
+   }
   }
  },
  "additionalProperties": false,
@@ -321,7 +327,8 @@
       "reputation",
       "exclusive",
       "if",
-      "injury"
+      "injury",
+      "learn_skill"
      ]
     }
    },
@@ -841,6 +848,28 @@
        }
       }
      }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "learn_skill"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "skill"
+      ],
+      "properties": {
+       "skill": {
+        "type": "string"
+       },
+       "target": {
+        "type": "string"
+       }
+      }
+     }
     }
    ]
   },
@@ -866,7 +895,10 @@
       "alignment",
       "reputation",
       "exclusive_open",
-      "exclusive_is"
+      "exclusive_is",
+      "class",
+      "track",
+      "learned_skill"
      ]
     }
    },
@@ -1176,6 +1208,80 @@
        "group",
        "choice"
       ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "class"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "class"
+      ],
+      "properties": {
+       "level": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "current": {
+        "type": "boolean"
+       },
+       "target": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "track"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "track"
+      ],
+      "properties": {
+       "track": {
+        "enum": [
+         "good",
+         "neutral",
+         "evil"
+        ]
+       },
+       "target": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "learned_skill"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "skill"
+      ],
+      "properties": {
+       "skill": {
+        "type": "string"
+       },
+       "target": {
+        "type": "string"
+       }
+      }
      }
     }
    ]
@@ -2481,6 +2587,36 @@
       }
      ],
      "description": "Attacks per Attack action: a count (repeats the chosen attack) or a list of attack ids."
+    },
+    "class_levels": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "description": "Levels per class id. Defaults to {class: level}."
+    },
+    "current_class": {
+     "type": "string",
+     "description": "Class that receives future level-ups. Defaults to class."
+    },
+    "learned_skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Class skill ids the character starts with. Learned skills are permanent."
+    },
+    "alignment_track": {
+     "enum": [
+      "auto",
+      "pc",
+      "good",
+      "neutral",
+      "evil"
+     ],
+     "description": "Tendency source for class tracks. auto: PC follows the good/evil axis, others the sign of values.good_evil; pc: mirror the PC."
     }
    },
    "allOf": [
@@ -2894,6 +3030,179 @@
     },
     "license": {
      "type": "string"
+    }
+   }
+  },
+  "class_skill": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "level": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "track": {
+     "enum": [
+      "common",
+      "good",
+      "evil"
+     ],
+     "description": "common: any allowed tendency; good / evil: only learned while the character has that tendency"
+    },
+    "grants": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "modifiers": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "key"
+        ],
+        "properties": {
+         "key": {
+          "type": "string"
+         },
+         "value": {
+          "type": "integer"
+         },
+         "mode": {
+          "enum": [
+           "adv",
+           "dis"
+          ]
+         },
+         "label": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "features": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/feature"
+       }
+      },
+      "spells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+       }
+      },
+      "spell_slots": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "skill_profs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "expertise": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "class": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "description": "Class definition (simplified class building). Merged by id over the runtime default catalog runtime/data/classes.json.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "hp_per_level": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "spellcasting_ability": {
+     "enum": [
+      "str",
+      "dex",
+      "con",
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    "allowed_tracks": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "good",
+       "neutral",
+       "evil"
+      ]
+     },
+     "description": "Tendencies the class accepts; on a refused tendency the class grants no new skills (learned ones stay)."
+    },
+    "tracks": {
+     "type": "object",
+     "properties": {
+      "good": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        }
+       }
+      },
+      "evil": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "skills": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/class_skill"
+     }
     }
    }
   }

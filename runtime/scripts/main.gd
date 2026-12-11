@@ -437,6 +437,8 @@ func _smoke_walk() -> void:
 			return
 		Game.runner.choose(pick)
 	sheet.open(Game.state)
+	sheet.open(Game.state, "class")
+	sheet.show_tab("stats")
 	wiki_panel.open()
 	var game_over: bool = last.reason == "game_over"
 	var sr := Game.save_game("smoke") if not game_over else {"ok": true}

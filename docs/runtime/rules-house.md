@@ -31,6 +31,10 @@ Options may cost `stamina_cost` (the PC pays it, and so does any participating c
 
 Heroic, grey and villainous routes are all fully playable, including their adult content. Every participant is a consenting adult on every route.
 
+## Classes and tendency
+
+Class and tendency are coupled: each class has common skills plus distinct good-track and evil-track skills; tendency is good at good_evil >= +10, evil at <= -10, neutral between. Clerics refuse evil, warlocks refuse good. Learned skills are permanent across class changes, multiclassing and alignment swings. Details: [`class-system.md`](class-system.md).
+
 ## Moral die (locked mechanic)
 
 Rolled alongside the d20 of a check (`check.moral`), or alone on a choice (`choice.moral` / `moral_branches`) or a `type: "moral"` node.

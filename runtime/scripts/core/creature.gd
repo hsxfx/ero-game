@@ -38,6 +38,13 @@ var condition_immunities: Array = []
 var spells: Array = []
 var spellcasting_ability: String = ""
 
+## Class building (see ClassSystem): levels per class, the class that receives future level-ups,
+## permanently learned class skills, and how the creature's tendency is decided.
+var class_levels := {}
+var current_class: String = ""
+var learned_skills: Array = []
+var track_mode: String = "auto"
+
 var charm: int = 0
 var stamina: int = 10
 var stamina_max: int = 10
@@ -102,6 +109,15 @@ static func from_dict(d: Dictionary) -> Creature:
 	c.charm = int(res.get("charm", 0))
 	c.stamina_max = int(res.get("stamina_max", 10))
 	c.stamina = int(res.get("stamina", c.stamina_max))
+	var cls := str(d.get("class", ""))
+	var lv: Dictionary = d.get("class_levels", {})
+	for k in lv:
+		c.class_levels[str(k)] = int(lv[k])
+	if c.class_levels.is_empty() and cls != "":
+		c.class_levels[cls] = c.level
+	c.current_class = str(d.get("current_class", cls if cls != "" else (c.class_levels.keys()[0] if not c.class_levels.is_empty() else "")))
+	c.learned_skills = d.get("learned_skills", []).duplicate()
+	c.track_mode = str(d.get("alignment_track", "auto"))
 	return c
 
 
@@ -403,6 +419,7 @@ func to_save() -> Dictionary:
 		"modifiers": modifiers.duplicate(true), "conditions": conditions.duplicate(),
 		"feature_uses": feature_uses.duplicate(), "spell_slots": spell_slots.duplicate(),
 		"dead": dead, "abilities": abilities.duplicate(), "max_hp": max_hp,
+		"class_levels": class_levels.duplicate(), "current_class": current_class, "learned_skills": learned_skills.duplicate(),
 	}
 
 
@@ -424,3 +441,11 @@ func load_save(s: Dictionary) -> void:
 	var ab: Dictionary = s.get("abilities", {})
 	for a in ab:
 		abilities[a] = int(ab[a])
+	if s.has("class_levels"):
+		class_levels = {}
+		for k in s.class_levels:
+			class_levels[str(k)] = int(s.class_levels[k])
+		current_class = str(s.get("current_class", current_class))
+	for sid in s.get("learned_skills", []):
+		if not (str(sid) in learned_skills):
+			learned_skills.append(str(sid))

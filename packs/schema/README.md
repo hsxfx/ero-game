@@ -21,7 +21,7 @@ packs/<pack_id>/
 
 `manifest.build` (optional) records provenance for generated packs: `{tool, tool_version, seed, generators, source_sha256}`.
 
-Collections, merged in order (manifest inline first): `characters`, `chapters`, `nodes`, `encounters`, `items`, `rules_entries`, `factions`. A pack can also be a single JSON file or a zip with `manifest.json` at its root.
+Collections, merged in order (manifest inline first): `characters`, `chapters`, `nodes`, `encounters`, `items`, `rules_entries`, `factions`, `classes`. A pack can also be a single JSON file or a zip with `manifest.json` at its root.
 
 ## Hard constraints (runtime rejects the pack)
 
@@ -55,13 +55,17 @@ Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset
 
 ## Effects
 
-`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp`, `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
+`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp`, `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `learn_skill` (`{skill, target}`: learn a class skill permanently, ignoring class and tendency), `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
 
 Targets: `pc` (default), `party`, `companions`, or a character id.
 
 ## Requirements
 
-`flag`, `not_flag`, `stat`, `relationship`, `item`, `gold`, `in_party`, `not_in_party`, `seen`, `any`, `not`, `alignment`, `reputation`, `exclusive_open`, `exclusive_is`. Comparisons use `op` (`>=` default).
+`flag`, `not_flag`, `stat`, `relationship`, `item`, `gold`, `in_party`, `not_in_party`, `seen`, `any`, `not`, `alignment`, `reputation`, `exclusive_open`, `exclusive_is`, `class` (`{class, level?, current?}`), `track` (`{track: good|neutral|evil}`, the character's current tendency), `learned_skill` (`{skill}`). Comparisons use `op` (`>=` default). Unmet class / track / skill requirements show the choice locked with a generated reason.
+
+## Classes
+
+Simplified class building: [`docs/runtime/class-system.md`](../../docs/runtime/class-system.md). Characters take `class` + `level` and optionally `class_levels`, `current_class`, `learned_skills` and `alignment_track` (`auto` | `pc` | `good` | `neutral` | `evil`). The default class catalog is `runtime/data/classes.json`; a pack's top-level `classes` collection adds or overrides classes by id. Learned skills are permanent.
 
 ## Art references
 

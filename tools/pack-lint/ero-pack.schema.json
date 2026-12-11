@@ -332,6 +332,21 @@
             "companion"
           ],
           "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "learnSkill"
+            },
+            "skill": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "op",
+            "skill"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -434,6 +449,47 @@
           },
           "required": [
             "bloodline"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "class": {
+              "$ref": "#/$defs/id"
+            },
+            "gte": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "class"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "track": {
+              "enum": [
+                "good",
+                "neutral",
+                "evil"
+              ]
+            }
+          },
+          "required": [
+            "track"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "learnedSkill": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "learnedSkill"
           ],
           "additionalProperties": false
         }
@@ -839,6 +895,23 @@
               "items": {
                 "type": "string"
               }
+            },
+            "track": {
+              "enum": [
+                "auto",
+                "pc",
+                "good",
+                "neutral",
+                "evil"
+              ],
+              "description": "Class-track tendency source (runtime alignment_track). auto: PC follows morality, others the sign of values.good_evil; pc: mirror the PC."
+            },
+            "learned": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "description": "Class skill ids (runtime/data/classes.json or pack classes) learned from the start; permanent."
             }
           }
         },

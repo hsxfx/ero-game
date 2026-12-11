@@ -13,10 +13,10 @@ const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest",
 const CMP_OPS := [">=", ">", "<=", "<", "==", "!="]
 const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condition", "heal", "damage",
 	"flag", "relationship", "item", "gold", "xp", "recruit", "dismiss", "rest", "journal",
-	"alignment", "reputation", "exclusive", "if", "injury"]
+	"alignment", "reputation", "exclusive", "if", "injury", "learn_skill"]
 const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation"]
 const REQ_KINDS := ["flag", "not_flag", "stat", "relationship", "item", "gold", "in_party", "not_in_party", "seen", "any", "not",
-	"alignment", "reputation", "exclusive_open", "exclusive_is"]
+	"alignment", "reputation", "exclusive_open", "exclusive_is", "class", "track", "learned_skill"]
 const DURATIONS := ["permanent", "long_rest", "short_rest", "encounter", "scene"]
 const ROLES := ["", "tank", "damage", "control", "support"]
 
@@ -50,6 +50,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		_moral_table(ids._moral_tables[tname], "manifest.moral_tables.%s" % tname, errors)
 	if manifest.has("moral_die") and Dice.parse(str(manifest.moral_die)).sides < 2:
 		errors.append("manifest.moral_die: invalid die %s" % manifest.moral_die)
+	_classes(m.get("classes", []), ids, errors)
 	var chars: Dictionary = ids.characters
 	var has_pc := false
 	for cid in chars:
@@ -114,6 +115,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				needs_slots = true
 		if needs_slots and c.get("spell_slots", {}).is_empty():
 			warnings.append("%s: knows leveled spells but has no spell_slots" % where)
+		_character_classes(c, where, ids, errors, warnings)
 		for cond in c.get("condition_immunities", []):
 			if not str(cond) in Srd.CONDITIONS:
 				errors.append("%s: condition immunity %s unknown" % [where, cond])
@@ -427,6 +429,9 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 			"reputation":
 				if not ids.factions.has(e.get("faction", "")):
 					errors.append("%s: unknown faction %s" % [where, e.get("faction", "")])
+			"learn_skill":
+				if not ids._skills.has(str(e.get("skill", ""))):
+					errors.append("%s: unknown class skill %s" % [where, e.get("skill", "")])
 			"if":
 				_reqs(e.get("requires", []), where + ".if", ids, errors)
 				_effects(e.get("then", []), where + ".then", ids, errors)
@@ -462,10 +467,70 @@ static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[Str
 				errors.append("%s: numeric flag compare needs a number value" % where)
 		if k in ["exclusive_open", "exclusive_is"] and str(r.get("group", "")) == "":
 			errors.append("%s: %s needs group" % [where, k])
+		if k == "class" and not ids._classes.has(str(r.get("class", ""))) and not Zh.CLASS.has(str(r.get("class", ""))):
+			errors.append("%s: unknown class %s" % [where, r.get("class", "")])
+		if k == "track" and not str(r.get("track", "")) in ClassSystem.TRACKS:
+			errors.append("%s: track must be one of %s" % [where, ClassSystem.TRACKS])
+		if k == "learned_skill" and not ids._skills.has(str(r.get("skill", ""))):
+			errors.append("%s: unknown class skill %s" % [where, r.get("skill", "")])
 		if k == "any":
 			_reqs(r.get("of", []), where, ids, errors)
 		elif k == "not":
 			_reqs([r.get("of", {})], where, ids, errors)
+
+
+static func _classes(list: Array, ids: Dictionary, errors: Array[String]) -> void:
+	for c in list:
+		if typeof(c) != TYPE_DICTIONARY:
+			continue
+		var where := "classes.%s" % c.get("id", "?")
+		if str(c.get("name", "")) == "":
+			errors.append("%s: missing name" % where)
+		for t in c.get("allowed_tracks", []):
+			if not str(t) in ClassSystem.TRACKS:
+				errors.append("%s: allowed track %s must be one of %s" % [where, t, ClassSystem.TRACKS])
+		for s in c.get("skills", []):
+			var sw := "%s.skills.%s" % [where, s.get("id", "?")]
+			if str(s.get("id", "")) == "" or str(s.get("name", "")) == "":
+				errors.append("%s: skill needs id and name" % sw)
+			if not str(s.get("track", "common")) in ClassSystem.SKILL_TRACKS:
+				errors.append("%s: track must be one of %s" % [sw, ClassSystem.SKILL_TRACKS])
+			if int(s.get("level", 1)) < 1 or int(s.get("level", 1)) > 20:
+				errors.append("%s: level must be 1..20" % sw)
+			var g: Dictionary = s.get("grants", {})
+			for sp in g.get("spells", []):
+				if SpellBook.get_spell(str(sp)).is_empty():
+					errors.append("%s: unknown spell %s" % [sw, sp])
+			for sk in g.get("skill_profs", []) + g.get("expertise", []):
+				if not Srd.SKILLS.has(str(sk)):
+					errors.append("%s: unknown skill %s" % [sw, sk])
+			for md in g.get("modifiers", []):
+				if not md.has("key"):
+					errors.append("%s: modifier needs key" % sw)
+	var catalog := ClassSystem.merge_catalog(list)
+	ids["_classes"] = catalog
+	ids["_skills"] = ClassSystem.skill_index(catalog)
+
+
+static func _character_classes(c: Dictionary, where: String, ids: Dictionary, errors: Array[String], warnings: Array[String]) -> void:
+	var total := 0
+	for k in c.get("class_levels", {}):
+		var lv := int(c.class_levels[k])
+		total += lv
+		if lv < 0:
+			errors.append("%s: class level for %s must be >= 0" % [where, k])
+		if not ids._classes.has(str(k)):
+			warnings.append("%s: class %s has no skill tree in the catalog" % [where, k])
+	if total > 20:
+		errors.append("%s: class levels add up to more than 20" % where)
+	for sid in c.get("learned_skills", []):
+		if not ids._skills.has(str(sid)):
+			errors.append("%s: unknown learned skill %s" % [where, sid])
+	if c.has("alignment_track") and not str(c.alignment_track) in ClassSystem.TRACK_MODES:
+		errors.append("%s: alignment_track must be one of %s" % [where, ClassSystem.TRACK_MODES])
+	var cur := str(c.get("current_class", ""))
+	if cur != "" and not ids._classes.has(cur):
+		errors.append("%s: current_class %s is not in the class catalog" % [where, cur])
 
 
 static func _outcome_numeric(o: Dictionary) -> bool:

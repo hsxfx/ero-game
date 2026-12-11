@@ -93,6 +93,9 @@ function mapCondition(c) {
   if ('relationship' in c) return cmp(c).map((o) => ({ kind: 'relationship', npc: c.relationship, ...o }));
   if ('item' in c) return [{ kind: 'item', item: c.item, count: c.gte ?? 1 }];
   if ('bloodline' in c) return [{ kind: 'flag', flag: `bloodline_${c.bloodline}` }];
+  if ('class' in c) return [{ kind: 'class', class: c.class, ...(c.gte ? { level: c.gte } : {}) }];
+  if ('track' in c) return [{ kind: 'track', track: c.track }];
+  if ('learnedSkill' in c) return [{ kind: 'learned_skill', skill: c.learnedSkill }];
   errors.push(`unsupported condition ${JSON.stringify(c)}`);
   return [];
 }
@@ -164,6 +167,8 @@ function mapEffect(e, refs) {
     case 'codex':
       refs.add(e.entry);
       return [];
+    case 'learnSkill':
+      return [{ kind: 'learn_skill', skill: e.skill }];
     default:
       errors.push(`unsupported effect op ${e.op}`);
       return [];
@@ -357,6 +362,8 @@ const charsOut = characters.map((c) => {
     appearance: pc || c.appearance.humanLooking ? 'human' : c.ancestry,
   };
   if (c.class) Object.assign(out, { class: c.class.id, level: c.class.level, hp_per_level: HP_PER_LEVEL[c.class.id] ?? 5 });
+  if (c.class?.track && c.class.track !== 'auto') out.alignment_track = c.class.track;
+  if (c.class?.learned?.length) out.learned_skills = c.class.learned;
   if (c.proficiencyBonus) out.proficiency_bonus = c.proficiencyBonus;
   out.abilities = c.abilities;
   if (c.skills || c.saves) out.proficiencies = { skills: c.skills ?? [], saves: c.saves ?? [] };

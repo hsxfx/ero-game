@@ -153,7 +153,8 @@ func view() -> Dictionary:
 				i += 1
 				continue
 			enabled = false
-			reason = str(ch.get("locked_text", "条件未满足"))
+			var class_reason := Effects.class_lock_reason(state, ch.get("requires", []))
+			reason = str(ch.get("locked_text", class_reason if class_reason != "" else "条件未满足"))
 		var group := str(ch.get("exclusive", ""))
 		if group != "" and state.exclusive.has(group) and str(state.exclusive[group]) != str(ch.get("id", "")):
 			if ch.get("hidden_if_locked", true):
