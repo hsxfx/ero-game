@@ -514,6 +514,41 @@
           "goto": "s06_night:natalia_office"
         },
         {
+          "id": "hub_aldina",
+          "text": "夜深了。码头最外头的缆桩上，阿尔蒂娜还在擦她的盾。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_beat2",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al2_camp"
+        },
+        {
+          "id": "hub_aldina_road",
+          "text": "关税站的台阶底下，有人在撬一条黑布帮的驳船。撬得很有章法。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "aldina_beat2",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al2_cross"
+        },
+        {
           "id": "hub_warehouse",
           "text": "午夜的钟敲响了。紧了紧护腕，去仓库。",
           "requires": [
@@ -527,8 +562,1038 @@
             }
           ],
           "goto": "s07_warehouse:approach"
+        },
+        {
+          "id": "hub_shop",
+          "text": "去皮普那条倒扣的舢板。他卖的东西比他的烤鱼还杂。",
+          "goto": "m2_shop"
+        },
+        {
+          "id": "hub_bounty",
+          "text": "关税站的白石柱上贴着新告示：急流下游有水贼，赏金八十。",
+          "requires": [
+            {
+              "flag": "m2_job_done",
+              "eq": false
+            }
+          ],
+          "goto": "m2_job"
         }
       ]
+    },
+    {
+      "id": "m2_shop",
+      "lines": [
+        {
+          "text": "半身人皮普的「铺子」是一条倒扣过来的旧舢板，船底朝天当柜台，摆满了瓶瓶罐罐。每个罐子上都贴着他亲手画的标签——画得比写得好。"
+        },
+        {
+          "speaker": "皮普",
+          "text": "渡口的规矩：先吃饱，再惹事，惹完事回来找我买药。"
+        },
+        {
+          "text": "一只黑猫蹲在舢板顶上，盯着你的钱袋。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m2_tonic",
+          "text": "「鳗油补剂，来一瓶。腥就腥吧。」（7 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 7
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -7
+            },
+            {
+              "op": "item",
+              "id": "potion_healing",
+              "qty": 1
+            }
+          ],
+          "goto": "m2_shop"
+        },
+        {
+          "id": "m2_oil",
+          "text": "「灰烬油。今晚要砍的东西，最好砍一刀就记住。」（5 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -5
+            },
+            {
+              "op": "item",
+              "id": "ash_oil",
+              "qty": 1
+            }
+          ],
+          "goto": "m2_shop"
+        },
+        {
+          "id": "m2_vest",
+          "text": "「那件软木填芯的护甲。落水了还能漂着，挨刀也能挡一下。」（22 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 22
+            },
+            {
+              "flag": "bought_cork_vest",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -22
+            },
+            {
+              "op": "modifier",
+              "id": "cork_vest",
+              "label": "软木护甲",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_cork_vest",
+              "value": true
+            }
+          ],
+          "goto": "m2_shop"
+        },
+        {
+          "id": "m2_tip",
+          "text": "「仓库守夜的几点换班？你天天在码头烤鱼，你知道。」（12 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 12
+            },
+            {
+              "flag": "bought_shift_tip",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -12
+            },
+            {
+              "op": "modifier",
+              "id": "shift_tip",
+              "label": "知道仓库换班",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "long_rest",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_shift_tip",
+              "value": true
+            }
+          ],
+          "goto": "m2_shop"
+        },
+        {
+          "id": "m2_squeeze",
+          "text": "[威吓] 用指节敲了敲舢板：「黑布帮的人，在渡口买东西不掏钱。」",
+          "requires": [
+            {
+              "flag": "m2_squeezed",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_m2_squeeze",
+            "skill": "intimidation",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "m2_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "m2_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "item",
+                  "id": "potion_healing",
+                  "qty": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m2_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "m2_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m2_leave",
+          "text": "「先不买了。鱼留着，我惹完事回来吃。」",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m2_job",
+      "lines": [
+        {
+          "text": "关税站的白石柱上贴着一张告示，盖着精灵的银叶印：「急流下游有水贼割渡船缆绳，劫货沉船。剿灭者，赏八十金。」"
+        },
+        {
+          "text": "告示底下坐着一个缠着绷带的船夫，冲你摇头：「他们的快船藏在芦苇荡里。去的人都是游着回来的——游得回来的。」"
+        },
+        {
+          "text": "天黑以后，急流的声音比白天响一倍。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m2_go",
+          "text": "[运动·高难] 趁夜潜进急流下游，摸到他们拴在芦苇里的快船。",
+          "check": {
+            "id": "chk_m2_swim",
+            "skill": "athletics",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "m2_job2"
+            },
+            "failure": {
+              "goto": "m2_lose",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "m2_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m2_skip",
+          "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m2_job2",
+      "lines": [
+        {
+          "text": "芦苇荡里拴着三条快船，船头都刷着黑漆。一条船上有人在打呼噜，另一条船上有人在数钱，数到一半骂了一声。"
+        },
+        {
+          "text": "赃物箱用麻绳吊在船底下，泡在水里——只有贴着船底摸过去，才够得着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m2_go2",
+          "text": "[隐匿·高难] 贴着船底，把他们藏赃的箱子一个个割下来，沉到你记得住的地方。",
+          "check": {
+            "id": "chk_m2_cut",
+            "skill": "stealth",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "m2_win",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 80
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 250
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "m2_job_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m2_part",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 20
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 83
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "m2_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_win",
+      "lines": [
+        {
+          "text": "第三只箱子割下来的时候，数钱的那个水贼探出头来往水里看了一眼。你憋着气，贴着船底一动不动。他看了一会儿，缩回去了。"
+        },
+        {
+          "text": "天亮时，关税站的精灵从河底捞起了五只箱子。赏金是一个银叶纹的钱袋，八十金，钱袋口系得一丝不苟。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m2_part",
+      "lines": [
+        {
+          "text": "第二只箱子刚割下来，船上的人就醒了。你抱着一只箱子顺着急流漂了半里地，才敢爬上岸。"
+        },
+        {
+          "text": "箱子里是二十金和一堆泡烂的货单。关税站把赏金折成了「协助费」，又塞给你一条干毯子。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m2_lose",
+      "lines": [
+        {
+          "text": "急流把你卷进了芦苇根里。你挣出来的时候，快船已经不见了，你的一只靴子也是。"
+        },
+        {
+          "text": "缠绷带的船夫看见你一瘸一拐地回来，什么都没说，递给你一条烤鱼。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_camp",
+      "art": "aldina_dock_night.cg",
+      "lines": [
+        {
+          "text": "夜里的渡口只剩下河水声。阿尔蒂娜坐在码头最外头的缆桩上，膝盖上横着那面旭日盾，一块软布来回地擦。盾面早就亮得能照出星星了，她还在擦。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，圣武士姐姐那块盾擦第三遍了。你再不过去，她要把旭日擦成月亮了。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "你在她旁边坐下。她没抬头，可擦盾的手慢了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "盾带松了。帮我拉一下——左边那根。铜扣是我母亲的，别太使劲。"
+        },
+        {
+          "text": "铜扣磨得发亮，扣舌上刻着一个很小的「赛」字，被拇指摸得快看不清了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我十九岁在白隼城的晨曦堂受封。受封那一夜要守一整晚，守着堂里的晨曦圣盘。……我睡着了。就一刻钟。醒来的时候，圣盘不见了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我追了它十一年。从白隼城追到精灵边境，又追到这条河。今天在莫德雷的货单上，我看见了一个签收人：白隼城。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "所以我守夜从来不睡。你问过我为什么。现在你知道了。"
+        },
+        {
+          "text": "她把盾翻过来。背面用小刀刻着九行誓词，第七行刻得特别深：「誓者不偏私。」"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……如果有一天，我得在誓言和你之间选一个，你希望我选哪个？"
+        },
+        {
+          "text": "河面上漂过一盏放生灯，烧到一半，灭了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al2_oath",
+          "text": "「选誓言。你十一年没睡过一个整觉，别让我变成你又一个醒不过来的一刻钟。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "oath"
+            }
+          ],
+          "goto": "al2_oath_n"
+        },
+        {
+          "id": "al2_promise",
+          "text": "「那就别让我站到你誓言的对面。我答应你——不会有那一天。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "promise"
+            }
+          ],
+          "goto": "al2_promise_n"
+        },
+        {
+          "id": "al2_insight",
+          "text": "[洞察] 看着她擦盾的手：「你问的不是誓言。」",
+          "check": {
+            "id": "chk_al2_insight",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "al2_seen",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 2
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "seen"
+                }
+              ]
+            },
+            "failure": {
+              "goto": "al2_guarded",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "guarded"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "al2_tease",
+          "text": "「阿尔蒂娜。你是不是看见我跟伊薇特喝酒了？」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "teased"
+            }
+          ],
+          "goto": "al2_tease_n"
+        }
+      ]
+    },
+    {
+      "id": "al2_oath_n",
+      "lines": [
+        {
+          "text": "她的手停了一下。然后她点点头，好像这正是她想听的答案——又好像不是。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……好。我记住了。"
+        },
+        {
+          "text": "她把软布叠成一个整整齐齐的方块，放在你手心里，起身回了船舱。走到舱门口，又回头看了你一眼。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_promise_n",
+      "lines": [
+        {
+          "text": "她转过头看你。月光底下，她的眼睛是很浅的灰，像受封那天早上还没亮透的天。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "别随便答应圣武士。我们会当真的。"
+        },
+        {
+          "text": "可她把盾带上那枚铜扣解下来，扣在了你的手腕上。扣了好一会儿，才又解下来，扣回盾上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……当真了。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_seen",
+      "art": "aldina_dock_night.cg",
+      "lines": [
+        {
+          "text": "你没回答她的问题，只是伸手按住了她擦盾的手。软布底下，她的指节在抖。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……我问的是，你会不会也被人从我守着的地方偷走。"
+        },
+        {
+          "text": "她说完就后悔了，把脸转向河面。耳根红得在夜里都看得见。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "当我没说。……你别动，就这么按着。一会儿就好。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_guarded",
+      "lines": [
+        {
+          "text": "她看了你一眼，那一眼像盾一样把你挡在外面。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你想多了。我问的就是誓言。"
+        },
+        {
+          "text": "她把盾背到背上，回了船舱。码头上只剩下那块软布，被风吹进了河里。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_tease_n",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我没——"
+        },
+        {
+          "text": "软布砸在你脸上，一股擦盾油的味道。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我看见了。她倒酒的样子很好看。我只是在想，誓词里也没写圣武士不能……算了。"
+        },
+        {
+          "text": "她抱着盾走了，走得很快，铠甲叮叮当当响了一路。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2_cross",
+      "lines": [
+        {
+          "text": "关税站的白石台阶底下停着一条黑布帮的驳船。船舱被人撬开了，木屑撒了一地。"
+        },
+        {
+          "text": "撬船的人回过头。蓝披风，旭日盾，金发在脑后扎成一束——一个人类圣武士，手里拎着一根撬棍，拎得像一把剑。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你也来找东西？……不对。你是跟着这条船来的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你是荆幕镇那个旅人。你也在查黑布帮？",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我在找一只银盘子，巴掌大，刻着旭日。十一年前它从白隼城的晨曦堂被人偷走。那一夜是我守夜。我睡着了。"
+        },
+        {
+          "text": "她说最后半句的时候，下巴抬得很高，像是在等你笑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al2c_help",
+          "text": "[调查] 蹲下去敲了敲船底：「有夹层。我帮你撬。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_al2c_help",
+            "skill": "investigation",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "al2c_found",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 2
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 50
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "helped"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_met_road",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "al2c_nothing",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "met"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_met_road",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "al2c_leave",
+          "text": "没有笑。「十一年。祝你找到它。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "met"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al2c_met"
+        },
+        {
+          "id": "al2c_lie",
+          "text": "[欺瞒] 「我是渡口的税吏，来清点赃物。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_al2c_lie",
+            "skill": "deception",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "al2c_lied",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "lied"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_met_road",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "al2c_caught",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": -1
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat2",
+                  "value": "enemy"
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_met_road",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "al2c_truth",
+          "text": "「我替莫德雷押货。你撬的，是我的船。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "enemy_honest"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al2c_honest"
+        },
+        {
+          "id": "al2c_spark",
+          "text": "「十一年追一只盘子。守夜那么长，总得有人陪你说说话。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat2",
+              "value": "dark_spark"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al2c_spark_n"
+        }
+      ]
+    },
+    {
+      "id": "al2c_found",
+      "lines": [
+        {
+          "text": "夹层里没有圣盘，只有一摞货单。她一张一张翻，翻到最后一张，手停住了：签收人一栏写着「白隼城」。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "十一年。终于有个地名了。"
+        },
+        {
+          "text": "她把那张货单折好塞进护手里，冲你行了一个很旧的礼：右拳贴心口，低头。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我叫阿尔蒂娜。欠你一次。圣武士欠的东西，会还。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_nothing",
+      "lines": [
+        {
+          "text": "夹层里只有老鼠屎。她叹了口气，却还是冲你点点头。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "阿尔蒂娜。……谢谢你没笑。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_met",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我会找到的。"
+        },
+        {
+          "text": "她转身去撬下一块船板。撬棍的声音一下一下，像在数年头。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_lied",
+      "lines": [
+        {
+          "text": "她盯着你看了很久。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "税吏不会站得离赃物这么近。……可你说话的时候，没有躲我的眼睛。"
+        },
+        {
+          "text": "她把撬棍扔进河里，走了。走出十步，又回过头：「下次，我会查清楚你是谁。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_caught",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "撒谎。"
+        },
+        {
+          "text": "撬棍的一头抵在你胸口，不重，刚好让你知道她随时可以加力。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "黑布帮的人。我记住你的脸了。"
+        },
+        {
+          "text": "她走了以后，关税站的精灵守卫看你的眼神也变了。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_honest",
+      "lines": [
+        {
+          "text": "她愣了一下，像是没想到你会说实话。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……至少你不撒谎。"
+        },
+        {
+          "text": "她把撬棍横过来，挡在你和船中间：「今晚这条船我搜定了。你要拦，就动手。你不拦，我欠你一次没打起来的人情。」"
+        },
+        {
+          "text": "你没有拦。她搜完船，冲你点了一下头。那一下点得很不情愿。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al2c_spark_n",
+      "lines": [
+        {
+          "text": "她的脸一下子红了，红到脖子根。撬棍差点脱手。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你——黑布帮的人，都这么跟圣武士说话？"
+        },
+        {
+          "text": "她瞪着你，可没有走。过了一会儿，她低声说：「……守夜确实很长。」"
+        },
+        {
+          "text": "然后她像是被自己吓到了，抓起盾，快步走进了雾里。"
+        }
+      ],
+      "next": "hub"
     }
   ]
 }

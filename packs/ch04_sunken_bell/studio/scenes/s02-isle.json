@@ -302,6 +302,49 @@
           "goto": "s06_night:nyx_tempt"
         },
         {
+          "id": "hub_aldina",
+          "text": "黄昏时，崖顶灰石庙对面的空地上，有人在做晚祷。是阿尔蒂娜。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "flag": "aldina_beat4",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al4_camp"
+        },
+        {
+          "id": "hub_aldina_road",
+          "text": "码头上来了一条外地的小船，船头那面盾上画着旭日。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "flag": "aldina_beat4",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al4_cross"
+        },
+        {
           "id": "hub_tide",
           "text": "后天到了。大潮正在退，水底那座庙的门露出了海面。系紧靴子。",
           "requires": [
@@ -315,8 +358,811 @@
             }
           ],
           "goto": "s07_bell:approach"
+        },
+        {
+          "id": "hub_shop",
+          "text": "去赫达的晒网棚。岛上不兴用钱，可她收外乡人的钱。",
+          "goto": "m4_shop"
+        },
+        {
+          "id": "hub_bounty",
+          "text": "晒网场边上，一个缺门牙的老渔夫一直冲你使眼色。",
+          "requires": [
+            {
+              "flag": "m4_job_done",
+              "eq": false
+            }
+          ],
+          "goto": "m4_job"
         }
       ]
+    },
+    {
+      "id": "m4_shop",
+      "lines": [
+        {
+          "text": "赫达的晒网棚里挂满了补了又补的渔网，网眼里卡着干透的海星。棚子一角堆着几个陶罐，罐口用油布扎着。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "岛上不兴用钱。不过外乡人的钱，我收。"
+        },
+        {
+          "text": "她嚼着海带，眼睛一直盯着你的钱袋，嘴角往下撇。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m4_balm",
+          "text": "「鱼油膏，来一罐。」（6 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 6
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -6
+            },
+            {
+              "op": "item",
+              "id": "potion_healing",
+              "qty": 1
+            }
+          ],
+          "goto": "m4_shop"
+        },
+        {
+          "id": "m4_wax",
+          "text": "「蜂蜡耳塞。钟响的时候，我想听见自己的心跳。」（4 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 4
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -4
+            },
+            {
+              "op": "item",
+              "id": "wax_plugs",
+              "qty": 1
+            }
+          ],
+          "goto": "m4_shop"
+        },
+        {
+          "id": "m4_buckler",
+          "text": "「墙上那面鲸骨小圆盾，卖吗？」（26 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 26
+            },
+            {
+              "flag": "bought_buckler",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -26
+            },
+            {
+              "op": "modifier",
+              "id": "whalebone_buckler",
+              "label": "鲸骨小圆盾",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_buckler",
+              "value": true
+            }
+          ],
+          "goto": "m4_shop"
+        },
+        {
+          "id": "m4_tip",
+          "text": "「崖下那座沉庙，退潮时从哪儿进去最近？你在岛上活了六十年。」（12 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 12
+            },
+            {
+              "flag": "bought_nave_tip",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -12
+            },
+            {
+              "op": "modifier",
+              "id": "nave_tip",
+              "label": "知道沉庙的侧门",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "long_rest",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_nave_tip",
+              "value": true
+            }
+          ],
+          "goto": "m4_shop"
+        },
+        {
+          "id": "m4_leave",
+          "text": "「先这样。你的海带，留着自己嚼吧。」",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m4_job",
+      "lines": [
+        {
+          "text": "晒网场边上，一个缺了门牙的老渔夫拉住你，压着嗓子：「崖下的潮洞里，钟母藏着三十年的供奉箱。大潮前那一退，洞口会露出来半个时辰。」"
+        },
+        {
+          "text": "「我老了，游不动了。你捞上来，分我一成就行。……别让钟母知道是我说的。」"
+        },
+        {
+          "text": "洞口那一圈礁石上，挂着几截被浪泡白的绳子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m4_go",
+          "text": "[求生·高难] 数准退潮的时辰，趁洞口露出来的那一刻钻进去。",
+          "check": {
+            "id": "chk_m4_tide",
+            "skill": "survival",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "m4_job2"
+            },
+            "failure": {
+              "goto": "m4_lose",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "m4_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m4_skip",
+          "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m4_job2",
+      "lines": [
+        {
+          "text": "洞里比你想的深。海水退到你的腰，脚底下全是滑溜溜的贝壳。尽头的石台上摆着一排木箱，每只箱子上都刻着一个名字——三十年里被钟领走的人。"
+        },
+        {
+          "text": "海水已经开始往回涨了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m4_go2",
+          "text": "[调查·高难] 在漆黑的洞里摸到供奉箱，认出哪只箱子底下压着机关。",
+          "check": {
+            "id": "chk_m4_chest",
+            "skill": "investigation",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "m4_win",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 120
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 300
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "m4_job_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m4_part",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 30
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 100
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "m4_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m4_win",
+      "lines": [
+        {
+          "text": "你挑中了第三只箱子：它底下没有绊绳。箱子里是银鱼钩、铜戒指、一枚枚磨得发亮的金币——三十年的供奉，沉得你差点浮不上来。"
+        },
+        {
+          "text": "老渔夫拿了他的一成，剩下的一百二十金，他看都没多看一眼：「你拿走吧。那些东西，本来就不该给钟。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m4_part",
+      "lines": [
+        {
+          "text": "你拖错了箱子。绊绳一拉，洞顶落下一阵碎石，你抓起手边的一把东西就往外游。"
+        },
+        {
+          "text": "攥在手里的是三十金和一只小小的铜铃。老渔夫看着那只铃，什么都没说。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m4_lose",
+      "lines": [
+        {
+          "text": "你算错了潮水。洞口在你眼前合上，你被浪推回礁石上，后背刮出一道血口子。"
+        },
+        {
+          "text": "老渔夫远远地看着你，摇摇头，走了。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4_camp",
+      "lines": [
+        {
+          "text": "崖顶风很大。阿尔蒂娜跪在灰石庙对面的空地上，面朝大海，在做晚祷。旭日盾立在她身前，替她挡着风。"
+        },
+        {
+          "text": "下崖的石阶半路上，葳恩提着灯在等你。她冲你比了个「去吧」的手势，自己坐在石阶上数起了星星。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "你在她身后站了很久，她才开口，没有回头。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "晨曦誓约一共九句。我每天晚上念一遍，念了十一年，从来没有念错过。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "今天念到第七句，我卡住了。"
+        },
+        {
+          "text": "你知道第七句是什么。她刻在盾背面，刻得最深的那一句。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "「誓者不偏私。」……我偏了。"
+        },
+        {
+          "text": "水底的钟响了一下。她的肩膀动了动，没有转过来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al4_same",
+          "text": "在她身边跪下，肩膀挨着她的肩膀：「我也偏了。从你让我替你拉盾带那天起。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "confessed_half"
+            }
+          ],
+          "goto": "al4_half"
+        },
+        {
+          "id": "al4_finish",
+          "text": "「把誓词念完。我在这儿听着。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "oath_first"
+            }
+          ],
+          "goto": "al4_finish_n"
+        },
+        {
+          "id": "al4_kiss",
+          "text": "扳过她的肩膀，吻她。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "kissed"
+            }
+          ],
+          "goto": "al4_kiss_n"
+        },
+        {
+          "id": "al4_release",
+          "text": "「别为我偏。你的誓，比我重要。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "released"
+            }
+          ],
+          "goto": "al4_release_n"
+        }
+      ]
+    },
+    {
+      "id": "al4_half",
+      "lines": [
+        {
+          "text": "她终于转过头。风把她的金发吹得乱七八糟，有几缕粘在嘴角上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……盾带。你还记得。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我还没找到圣盘。我欠晨曦堂一个夜，欠了十一年。等我把它还上，等我能站直了跟你说——我再把这句话说完。"
+        },
+        {
+          "text": "她伸出手，又缩回去，最后只是把你衣领上的一粒沙子弹掉了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你等得了吗？"
+        },
+        {
+          "text": "你说等得了。她笑了，笑得像是终于卸下了一面很重的盾。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4_finish_n",
+      "lines": [
+        {
+          "text": "她深吸一口气，从第七句重新念起。「誓者不偏私。」念得很稳。第八句，第九句。"
+        },
+        {
+          "text": "念完了，她把额头抵在盾沿上，抵了很久。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……谢谢。你让我念完了。"
+        },
+        {
+          "text": "她没说谢什么。你们都知道。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4_kiss_n",
+      "art": "aldina_cliff_kiss.cg",
+      "lines": [
+        {
+          "text": "她僵了一瞬，然后吻了回来——又急又重，像一个守了太久的夜终于熬到了天亮。"
+        },
+        {
+          "text": "她的护手掉在石头上，当的一声。水底的钟又响了。她猛地退开，喘着气，眼睛却还看着你。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "不是在这儿。不是在这口钟底下。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……但不是不。你听清楚：不是不。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4_release_n",
+      "lines": [
+        {
+          "text": "她沉默了很久。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你总是这样。把最难的那一半自己背走。"
+        },
+        {
+          "text": "她站起来，把盾背好。从你身边走过的时候，肩膀轻轻碰了你一下。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "好。我不偏。……我试试。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4_cross",
+      "lines": [
+        {
+          "text": "网角村的码头上来了一条外地的小船。船头站着一个披蓝披风的人，盾上的旭日被海风吹得发亮。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我听说岛上来了一个替钟母做事的外乡人。我猜是你。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "灰烬渡口，盐雾港，现在是这里。每一次我追到黑布帮的货，你都在旁边。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我不想再猜了。跟我走。离开这座岛，我在晨曦堂替你说话——就说你是被逼的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "旅人。又是你。钟母的庙里有结界石，也许还有圣盘的线索。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "text": "水底的钟响了一下。她握紧了剑柄。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al4c_refuse",
+          "text": "「我不是被逼的。从来都不是。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "refused_rescue"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al4c_refuse_n"
+        },
+        {
+          "id": "al4c_tempt",
+          "text": "「你追了我三个港口。承认吧——你追的不是圣盘。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "dark_spark"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al4c_tempt_n"
+        },
+        {
+          "id": "al4c_cruel",
+          "text": "「你的誓救不回一只丢了的盘子，也救不了我。回你的晨曦堂哭去吧。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "cruel"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al4c_cruel_n"
+        },
+        {
+          "id": "al4c_join",
+          "text": "「钟母的庙，一起去看看？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat4",
+              "value": "allied"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al4c_join_n"
+        }
+      ]
+    },
+    {
+      "id": "al4c_refuse_n",
+      "lines": [
+        {
+          "text": "她闭了一下眼睛。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……我知道。我只是想听你亲口说一次。"
+        },
+        {
+          "text": "她转身上了船。船离岸三丈，她回头喊了一句什么，被风吹散了。你只听见最后两个字：「白隼。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4c_tempt_n",
+      "lines": [
+        {
+          "text": "她的手从剑柄上滑了下来。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……我追的是圣盘。"
+        },
+        {
+          "text": "你没说话，只是看着她。她的耳根一点点红了，红得比盾上的旭日还亮。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "圣盘在白隼城。我要回白隼城了。……你要是敢跟来，就别让我在晨曦堂的台阶上看见你。"
+        },
+        {
+          "text": "这句话怎么听，都像一张请帖。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4c_cruel_n",
+      "lines": [
+        {
+          "text": "她没有哭。她只是点了点头，好像终于把一笔账算清了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "好。下次见面，我不会再劝你。"
+        },
+        {
+          "text": "她的船开走的时候，船尾那面小小的旭日旗，被她亲手降了下来。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al4c_join_n",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "一起。"
+        },
+        {
+          "text": "她跳下船，盾在背上撞出一声闷响。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "这是第三次了，旅人。一次是巧合，两次是缘分，三次……晨曦誓约里说，三次是该问名字的时候。"
+        },
+        {
+          "text": "你告诉了她你的名字。她念了一遍，像念一句新的誓词。"
+        }
+      ],
+      "next": "hub"
     }
   ]
 }

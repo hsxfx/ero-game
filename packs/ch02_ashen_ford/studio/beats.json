@@ -350,6 +350,48 @@
         "weight": 1,
         "lean": "neutral"
       }
+    },
+    {
+      "id": "chk_m2_squeeze",
+      "skill": "intimidation",
+      "dc": 12,
+      "scene": "s02_ford",
+      "stakes": "[威吓] 白拿皮普的药"
+    },
+    {
+      "id": "chk_m2_swim",
+      "skill": "athletics",
+      "dc": 15,
+      "scene": "s02_ford",
+      "stakes": "[运动] 夜潜急流（高难悬赏）"
+    },
+    {
+      "id": "chk_m2_cut",
+      "skill": "stealth",
+      "dc": 16,
+      "scene": "s02_ford",
+      "stakes": "[隐匿] 割下水贼的赃物箱（高难悬赏：80 金 + 250 经验）"
+    },
+    {
+      "id": "chk_al2_insight",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s02_ford",
+      "stakes": "[洞察] 听懂阿尔蒂娜真正在问什么"
+    },
+    {
+      "id": "chk_al2c_help",
+      "skill": "investigation",
+      "dc": 12,
+      "scene": "s02_ford",
+      "stakes": "[调查] 帮阿尔蒂娜撬驳船夹层"
+    },
+    {
+      "id": "chk_al2c_lie",
+      "skill": "deception",
+      "dc": 13,
+      "scene": "s02_ford",
+      "stakes": "[欺瞒] 对阿尔蒂娜冒充税吏"
     }
   ],
   "encounters": [
@@ -569,6 +611,36 @@
       "id": "ford_cover_done",
       "default": false,
       "meaning": "附加模块：盐包后的掩护已经发生（接受、改为只数人或拒绝都算）"
+    },
+    {
+      "id": "bought_cork_vest",
+      "default": false,
+      "meaning": "买下皮普的软木护甲（永久 AC+1）"
+    },
+    {
+      "id": "bought_shift_tip",
+      "default": false,
+      "meaning": "向皮普买了仓库换班的消息"
+    },
+    {
+      "id": "m2_squeezed",
+      "default": false,
+      "meaning": "在皮普的摊子上耍过横"
+    },
+    {
+      "id": "m2_job_done",
+      "default": false,
+      "meaning": "接过急流水贼的悬赏（无论成败）"
+    },
+    {
+      "id": "aldina_beat2",
+      "default": "",
+      "meaning": "女主线·第二章（张力）：oath / promise / seen / guarded / teased（同行）；helped / met / lied / enemy / enemy_honest / dark_spark（路遇）"
+    },
+    {
+      "id": "aldina_met_road",
+      "default": false,
+      "meaning": "阿尔蒂娜不在队伍里时，在路上和她打过照面"
     }
   ],
   "relationships": [
@@ -601,6 +673,14 @@
       "start": 0,
       "thresholds": {
         "3": "改过"
+      }
+    },
+    {
+      "npc": "aldina",
+      "start": 3,
+      "thresholds": {
+        "5": "女主线：她开始等你",
+        "8": "女主线：她不再等了"
       }
     }
   ],

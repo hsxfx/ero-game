@@ -392,6 +392,34 @@
         "weight": 1,
         "lean": "neutral"
       }
+    },
+    {
+      "id": "chk_m3_haggle",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s02_harbor",
+      "stakes": "[说服] 和老锚头讲价"
+    },
+    {
+      "id": "chk_m3_dive",
+      "skill": "athletics",
+      "dc": 15,
+      "scene": "s02_harbor",
+      "stakes": "[运动] 潜到灰鸥号（高难打捞）"
+    },
+    {
+      "id": "chk_m3_lock",
+      "skill": "investigation",
+      "dc": 16,
+      "scene": "s02_harbor",
+      "stakes": "[调查] 解开税银箱的机关锁（高难打捞：100 金 + 300 经验）"
+    },
+    {
+      "id": "chk_al3_persuade",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s02_harbor",
+      "stakes": "[说服] 让阿尔蒂娜信你"
     }
   ],
   "encounters": [
@@ -626,6 +654,31 @@
       "id": "vessa_table_done",
       "default": false,
       "meaning": "附加模块：晚宴桌布底下的事已经发生（接受、只牵手或拒绝都算）"
+    },
+    {
+      "id": "bought_sharkskin",
+      "default": false,
+      "meaning": "买下鲨皮短甲（永久 AC+1）"
+    },
+    {
+      "id": "bought_hull_tip",
+      "default": false,
+      "meaning": "向老锚头买了黑潮号船舷的消息"
+    },
+    {
+      "id": "m3_haggled",
+      "default": false,
+      "meaning": "和老锚头讲过价"
+    },
+    {
+      "id": "m3_job_done",
+      "default": false,
+      "meaning": "下过灰鸥号沉船（无论成败）"
+    },
+    {
+      "id": "aldina_beat3",
+      "default": "",
+      "meaning": "女主线·第三章（误会）：cleared / cleared_close / unresolved / stung（同行）；thinks_savable / knows_dark / dark_spark / shared（路遇）"
     }
   ],
   "relationships": [
@@ -657,6 +710,14 @@
       "npc": "karan",
       "start": 0,
       "thresholds": {}
+    },
+    {
+      "npc": "aldina",
+      "start": 3,
+      "thresholds": {
+        "5": "女主线：她开始等你",
+        "8": "女主线：她不再等了"
+      }
     }
   ],
   "nsfw_beats": [

@@ -431,6 +431,20 @@
         "weight": 1,
         "lean": "evil"
       }
+    },
+    {
+      "id": "chk_m4_tide",
+      "skill": "survival",
+      "dc": 15,
+      "scene": "s02_isle",
+      "stakes": "[求生] 数准潮洞露出的时辰（高难）"
+    },
+    {
+      "id": "chk_m4_chest",
+      "skill": "investigation",
+      "dc": 16,
+      "scene": "s02_isle",
+      "stakes": "[调查] 认出没有机关的供奉箱（高难：120 金 + 300 经验）"
     }
   ],
   "encounters": [
@@ -705,6 +719,26 @@
       "id": "bell_cracked",
       "default": false,
       "meaning": "落败后游回去敲裂了钟"
+    },
+    {
+      "id": "bought_buckler",
+      "default": false,
+      "meaning": "买下鲸骨小圆盾（永久 AC+1）"
+    },
+    {
+      "id": "bought_nave_tip",
+      "default": false,
+      "meaning": "向赫达买了沉庙侧门的消息"
+    },
+    {
+      "id": "m4_job_done",
+      "default": false,
+      "meaning": "下过潮洞（无论成败）"
+    },
+    {
+      "id": "aldina_beat4",
+      "default": "",
+      "meaning": "女主线·第四章（半句告白）：confessed_half / oath_first / kissed / released（同行）；refused_rescue / dark_spark / cruel / allied（路遇）"
     }
   ],
   "relationships": [
@@ -739,6 +773,14 @@
       "npc": "ilsa",
       "start": 0,
       "thresholds": {}
+    },
+    {
+      "npc": "aldina",
+      "start": 3,
+      "thresholds": {
+        "5": "女主线：她开始等你",
+        "8": "女主线：她不再等了"
+      }
     }
   ],
   "nsfw_beats": [

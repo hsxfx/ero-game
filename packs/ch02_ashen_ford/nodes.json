@@ -263,7 +263,7 @@
     },
     {
      "id": "rg_none",
-     "text": "只是风。",
+     "text": "只是风。你把斗篷裹紧了些。",
      "requires": [
       {
        "kind": "flag",
@@ -2480,6 +2480,45 @@
      "next": "s06_night__natalia_office"
     },
     {
+     "id": "hub_aldina",
+     "text": "夜深了。码头最外头的缆桩上，阿尔蒂娜还在擦她的盾。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_camp"
+    },
+    {
+     "id": "hub_aldina_road",
+     "text": "关税站的台阶底下，有人在撬一条黑布帮的驳船。撬得很有章法。",
+     "requires": [
+      {
+       "kind": "not_in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross"
+    },
+    {
      "id": "hub_warehouse",
      "text": "午夜的钟敲响了。紧了紧护腕，去仓库。",
      "requires": [
@@ -2493,8 +2532,1208 @@
       }
      ],
      "next": "s07_warehouse__approach"
+    },
+    {
+     "id": "hub_shop",
+     "text": "去皮普那条倒扣的舢板。他卖的东西比他的烤鱼还杂。",
+     "next": "s02_ford__m2_shop"
+    },
+    {
+     "id": "hub_bounty",
+     "text": "关税站的白石柱上贴着新告示：急流下游有水贼，赏金八十。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m2_job_done"
+      }
+     ],
+     "next": "s02_ford__m2_job"
     }
    ]
+  },
+  {
+   "id": "s02_ford__m2_shop",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "半身人皮普的「铺子」是一条倒扣过来的旧舢板，船底朝天当柜台，摆满了瓶瓶罐罐。每个罐子上都贴着他亲手画的标签——画得比写得好。\n皮普：渡口的规矩：先吃饱，再惹事，惹完事回来找我买药。\n一只黑猫蹲在舢板顶上，盯着你的钱袋。",
+   "choices": [
+    {
+     "id": "m2_tonic",
+     "text": "「鳗油补剂，来一瓶。腥就腥吧。」（7 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 7
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -7
+      },
+      {
+       "kind": "item",
+       "item": "potion_healing",
+       "count": 1
+      }
+     ],
+     "next": "s02_ford__m2_shop"
+    },
+    {
+     "id": "m2_oil",
+     "text": "「灰烬油。今晚要砍的东西，最好砍一刀就记住。」（5 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 5
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -5
+      },
+      {
+       "kind": "item",
+       "item": "ash_oil",
+       "count": 1
+      }
+     ],
+     "next": "s02_ford__m2_shop"
+    },
+    {
+     "id": "m2_vest",
+     "text": "「那件软木填芯的护甲。落水了还能漂着，挨刀也能挡一下。」（22 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 22
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_cork_vest"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -22
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "cork_vest",
+        "key": "ac",
+        "label": "软木护甲",
+        "duration": "permanent",
+        "value": 1
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_cork_vest",
+       "value": true
+      }
+     ],
+     "next": "s02_ford__m2_shop"
+    },
+    {
+     "id": "m2_tip",
+     "text": "「仓库守夜的几点换班？你天天在码头烤鱼，你知道。」（12 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 12
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_shift_tip"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -12
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "shift_tip",
+        "key": "initiative",
+        "label": "知道仓库换班",
+        "duration": "long_rest",
+        "value": 3
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_shift_tip",
+       "value": true
+      }
+     ],
+     "next": "s02_ford__m2_shop"
+    },
+    {
+     "id": "m2_squeeze",
+     "text": "[威吓] 用指节敲了敲舢板：「黑布帮的人，在渡口买东西不掏钱。」",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m2_squeezed"
+      }
+     ],
+     "check": {
+      "id": "chk_m2_squeeze",
+      "dc": 12,
+      "skill": "intimidation"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "m2_squeezed",
+        "value": true
+       },
+       {
+        "kind": "item",
+        "item": "potion_healing",
+        "count": 1
+       },
+       {
+        "kind": "reputation",
+        "faction": "black_cloth",
+        "delta": 1
+       },
+       {
+        "kind": "reputation",
+        "faction": "river_wardens",
+        "delta": -1
+       },
+       {
+        "kind": "alignment",
+        "axis": "good_evil",
+        "delta": -1
+       }
+      ],
+      "next": "s02_ford__m2_shop"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "m2_squeezed",
+        "value": true
+       },
+       {
+        "kind": "reputation",
+        "faction": "river_wardens",
+        "delta": -1
+       }
+      ],
+      "next": "s02_ford__m2_shop"
+     }
+    },
+    {
+     "id": "m2_leave",
+     "text": "「先不买了。鱼留着，我惹完事回来吃。」",
+     "next": "s02_ford__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__m2_job",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "关税站的白石柱上贴着一张告示，盖着精灵的银叶印：「急流下游有水贼割渡船缆绳，劫货沉船。剿灭者，赏八十金。」\n告示底下坐着一个缠着绷带的船夫，冲你摇头：「他们的快船藏在芦苇荡里。去的人都是游着回来的——游得回来的。」\n天黑以后，急流的声音比白天响一倍。",
+   "choices": [
+    {
+     "id": "m2_go",
+     "text": "[运动·高难] 趁夜潜进急流下游，摸到他们拴在芦苇里的快船。",
+     "check": {
+      "id": "chk_m2_swim",
+      "dc": 15,
+      "skill": "athletics"
+     },
+     "on_success": {
+      "next": "s02_ford__m2_job2"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "reputation",
+        "faction": "river_wardens",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "m2_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__m2_lose"
+     }
+    },
+    {
+     "id": "m2_skip",
+     "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+     "next": "s02_ford__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__m2_job2",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "芦苇荡里拴着三条快船，船头都刷着黑漆。一条船上有人在打呼噜，另一条船上有人在数钱，数到一半骂了一声。\n赃物箱用麻绳吊在船底下，泡在水里——只有贴着船底摸过去，才够得着。",
+   "choices": [
+    {
+     "id": "m2_go2",
+     "text": "[隐匿·高难] 贴着船底，把他们藏赃的箱子一个个割下来，沉到你记得住的地方。",
+     "check": {
+      "id": "chk_m2_cut",
+      "dc": 16,
+      "skill": "stealth"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 80
+       },
+       {
+        "kind": "xp",
+        "amount": 250
+       },
+       {
+        "kind": "reputation",
+        "faction": "river_wardens",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "m2_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__m2_win"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 20
+       },
+       {
+        "kind": "xp",
+        "amount": 83
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "flag",
+        "flag": "m2_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__m2_part"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__m2_win",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "第三只箱子割下来的时候，数钱的那个水贼探出头来往水里看了一眼。你憋着气，贴着船底一动不动。他看了一会儿，缩回去了。\n天亮时，关税站的精灵从河底捞起了五只箱子。赏金是一个银叶纹的钱袋，八十金，钱袋口系得一丝不苟。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__m2_part",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "第二只箱子刚割下来，船上的人就醒了。你抱着一只箱子顺着急流漂了半里地，才敢爬上岸。\n箱子里是二十金和一堆泡烂的货单。关税站把赏金折成了「协助费」，又塞给你一条干毯子。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__m2_lose",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "急流把你卷进了芦苇根里。你挣出来的时候，快船已经不见了，你的一只靴子也是。\n缠绷带的船夫看见你一瘸一拐地回来，什么都没说，递给你一条烤鱼。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_camp",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "夜里的渡口只剩下河水声。阿尔蒂娜坐在码头最外头的缆桩上，膝盖上横着那面旭日盾，一块软布来回地擦。盾面早就亮得能照出星星了，她还在擦。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_camp__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_camp__3"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__al2_camp__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "老大，圣武士姐姐那块盾擦第三遍了。你再不过去，她要把旭日擦成月亮了。",
+   "next": "s02_ford__al2_camp__3"
+  },
+  {
+   "id": "s02_ford__al2_camp__3",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "你在她旁边坐下。她没抬头，可擦盾的手慢了。",
+   "next": "s02_ford__al2_camp__4"
+  },
+  {
+   "id": "s02_ford__al2_camp__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "盾带松了。帮我拉一下——左边那根。铜扣是我母亲的，别太使劲。",
+   "next": "s02_ford__al2_camp__5"
+  },
+  {
+   "id": "s02_ford__al2_camp__5",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "铜扣磨得发亮，扣舌上刻着一个很小的「赛」字，被拇指摸得快看不清了。",
+   "next": "s02_ford__al2_camp__6"
+  },
+  {
+   "id": "s02_ford__al2_camp__6",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "我十九岁在白隼城的晨曦堂受封。受封那一夜要守一整晚，守着堂里的晨曦圣盘。……我睡着了。就一刻钟。醒来的时候，圣盘不见了。\n我追了它十一年。从白隼城追到精灵边境，又追到这条河。今天在莫德雷的货单上，我看见了一个签收人：白隼城。\n所以我守夜从来不睡。你问过我为什么。现在你知道了。",
+   "next": "s02_ford__al2_camp__7"
+  },
+  {
+   "id": "s02_ford__al2_camp__7",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "她把盾翻过来。背面用小刀刻着九行誓词，第七行刻得特别深：「誓者不偏私。」",
+   "next": "s02_ford__al2_camp__8"
+  },
+  {
+   "id": "s02_ford__al2_camp__8",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "……如果有一天，我得在誓言和你之间选一个，你希望我选哪个？",
+   "next": "s02_ford__al2_camp__9"
+  },
+  {
+   "id": "s02_ford__al2_camp__9",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "河面上漂过一盏放生灯，烧到一半，灭了。",
+   "choices": [
+    {
+     "id": "al2_oath",
+     "text": "「选誓言。你十一年没睡过一个整觉，别让我变成你又一个醒不过来的一刻钟。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "oath"
+      }
+     ],
+     "next": "s02_ford__al2_oath_n"
+    },
+    {
+     "id": "al2_promise",
+     "text": "「那就别让我站到你誓言的对面。我答应你——不会有那一天。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 3
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "promise"
+      }
+     ],
+     "next": "s02_ford__al2_promise_n"
+    },
+    {
+     "id": "al2_insight",
+     "text": "[洞察] 看着她擦盾的手：「你问的不是誓言。」",
+     "check": {
+      "id": "chk_al2_insight",
+      "dc": 12,
+      "skill": "insight",
+      "target": "aldina"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 2
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "seen"
+       }
+      ],
+      "next": "s02_ford__al2_seen"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "guarded"
+       }
+      ],
+      "next": "s02_ford__al2_guarded"
+     }
+    },
+    {
+     "id": "al2_tease",
+     "text": "「阿尔蒂娜。你是不是看见我跟伊薇特喝酒了？」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "teased"
+      }
+     ],
+     "next": "s02_ford__al2_tease_n"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__al2_oath_n",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她的手停了一下。然后她点点头，好像这正是她想听的答案——又好像不是。",
+   "next": "s02_ford__al2_oath_n__2"
+  },
+  {
+   "id": "s02_ford__al2_oath_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "……好。我记住了。",
+   "next": "s02_ford__al2_oath_n__3"
+  },
+  {
+   "id": "s02_ford__al2_oath_n__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她把软布叠成一个整整齐齐的方块，放在你手心里，起身回了船舱。走到舱门口，又回头看了你一眼。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_promise_n",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她转过头看你。月光底下，她的眼睛是很浅的灰，像受封那天早上还没亮透的天。",
+   "next": "s02_ford__al2_promise_n__2"
+  },
+  {
+   "id": "s02_ford__al2_promise_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "别随便答应圣武士。我们会当真的。",
+   "next": "s02_ford__al2_promise_n__3"
+  },
+  {
+   "id": "s02_ford__al2_promise_n__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "可她把盾带上那枚铜扣解下来，扣在了你的手腕上。扣了好一会儿，才又解下来，扣回盾上。",
+   "next": "s02_ford__al2_promise_n__4"
+  },
+  {
+   "id": "s02_ford__al2_promise_n__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "……当真了。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_seen",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "你没回答她的问题，只是伸手按住了她擦盾的手。软布底下，她的指节在抖。",
+   "next": "s02_ford__al2_seen__2"
+  },
+  {
+   "id": "s02_ford__al2_seen__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "……我问的是，你会不会也被人从我守着的地方偷走。",
+   "next": "s02_ford__al2_seen__3"
+  },
+  {
+   "id": "s02_ford__al2_seen__3",
+   "type": "dialogue",
+   "background": "aldina_dock_night.cg",
+   "text": "她说完就后悔了，把脸转向河面。耳根红得在夜里都看得见。",
+   "next": "s02_ford__al2_seen__4"
+  },
+  {
+   "id": "s02_ford__al2_seen__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_dock_night.cg",
+   "text": "当我没说。……你别动，就这么按着。一会儿就好。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_guarded",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她看了你一眼，那一眼像盾一样把你挡在外面。",
+   "next": "s02_ford__al2_guarded__2"
+  },
+  {
+   "id": "s02_ford__al2_guarded__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "你想多了。我问的就是誓言。",
+   "next": "s02_ford__al2_guarded__3"
+  },
+  {
+   "id": "s02_ford__al2_guarded__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她把盾背到背上，回了船舱。码头上只剩下那块软布，被风吹进了河里。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_tease_n",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "我没——",
+   "next": "s02_ford__al2_tease_n__2"
+  },
+  {
+   "id": "s02_ford__al2_tease_n__2",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "软布砸在你脸上，一股擦盾油的味道。",
+   "next": "s02_ford__al2_tease_n__3"
+  },
+  {
+   "id": "s02_ford__al2_tease_n__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "我看见了。她倒酒的样子很好看。我只是在想，誓词里也没写圣武士不能……算了。",
+   "next": "s02_ford__al2_tease_n__4"
+  },
+  {
+   "id": "s02_ford__al2_tease_n__4",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她抱着盾走了，走得很快，铠甲叮叮当当响了一路。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2_cross",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "关税站的白石台阶底下停着一条黑布帮的驳船。船舱被人撬开了，木屑撒了一地。\n撬船的人回过头。蓝披风，旭日盾，金发在脑后扎成一束——一个人类圣武士，手里拎着一根撬棍，拎得像一把剑。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross__3"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross__4"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__al2_cross__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "你也来找东西？……不对。你是跟着这条船来的。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__al2_cross__4"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__al2_cross__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "你是荆幕镇那个旅人。你也在查黑布帮？",
+   "next": "s02_ford__al2_cross__4"
+  },
+  {
+   "id": "s02_ford__al2_cross__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "我在找一只银盘子，巴掌大，刻着旭日。十一年前它从白隼城的晨曦堂被人偷走。那一夜是我守夜。我睡着了。",
+   "next": "s02_ford__al2_cross__5"
+  },
+  {
+   "id": "s02_ford__al2_cross__5",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她说最后半句的时候，下巴抬得很高，像是在等你笑。",
+   "choices": [
+    {
+     "id": "al2c_help",
+     "text": "[调查] 蹲下去敲了敲船底：「有夹层。我帮你撬。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_al2c_help",
+      "dc": 12,
+      "skill": "investigation",
+      "target": "aldina"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 2
+       },
+       {
+        "kind": "xp",
+        "amount": 50
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "helped"
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_met_road",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__al2c_found"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 1
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "met"
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_met_road",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__al2c_nothing"
+     }
+    },
+    {
+     "id": "al2c_leave",
+     "text": "没有笑。「十一年。祝你找到它。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "met"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_ford__al2c_met"
+    },
+    {
+     "id": "al2c_lie",
+     "text": "[欺瞒] 「我是渡口的税吏，来清点赃物。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_al2c_lie",
+      "dc": 13,
+      "skill": "deception",
+      "target": "aldina"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 1
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "lied"
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_met_road",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__al2c_lied"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": -1
+       },
+       {
+        "kind": "reputation",
+        "faction": "river_wardens",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat2",
+        "value": "enemy"
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_met_road",
+        "value": true
+       }
+      ],
+      "next": "s02_ford__al2c_caught"
+     }
+    },
+    {
+     "id": "al2c_truth",
+     "text": "「我替莫德雷押货。你撬的，是我的船。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 1
+      },
+      {
+       "kind": "reputation",
+       "faction": "river_wardens",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "enemy_honest"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_ford__al2c_honest"
+    },
+    {
+     "id": "al2c_spark",
+     "text": "「十一年追一只盘子。守夜那么长，总得有人陪你说说话。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -1
+      },
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat2",
+       "value": "dark_spark"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_ford__al2c_spark_n"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__al2c_found",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "夹层里没有圣盘，只有一摞货单。她一张一张翻，翻到最后一张，手停住了：签收人一栏写着「白隼城」。",
+   "next": "s02_ford__al2c_found__2"
+  },
+  {
+   "id": "s02_ford__al2c_found__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "十一年。终于有个地名了。",
+   "next": "s02_ford__al2c_found__3"
+  },
+  {
+   "id": "s02_ford__al2c_found__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她把那张货单折好塞进护手里，冲你行了一个很旧的礼：右拳贴心口，低头。",
+   "next": "s02_ford__al2c_found__4"
+  },
+  {
+   "id": "s02_ford__al2c_found__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "我叫阿尔蒂娜。欠你一次。圣武士欠的东西，会还。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_nothing",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "夹层里只有老鼠屎。她叹了口气，却还是冲你点点头。",
+   "next": "s02_ford__al2c_nothing__2"
+  },
+  {
+   "id": "s02_ford__al2c_nothing__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "阿尔蒂娜。……谢谢你没笑。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_met",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "我会找到的。",
+   "next": "s02_ford__al2c_met__2"
+  },
+  {
+   "id": "s02_ford__al2c_met__2",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她转身去撬下一块船板。撬棍的声音一下一下，像在数年头。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_lied",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她盯着你看了很久。",
+   "next": "s02_ford__al2c_lied__2"
+  },
+  {
+   "id": "s02_ford__al2c_lied__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "税吏不会站得离赃物这么近。……可你说话的时候，没有躲我的眼睛。",
+   "next": "s02_ford__al2c_lied__3"
+  },
+  {
+   "id": "s02_ford__al2c_lied__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她把撬棍扔进河里，走了。走出十步，又回过头：「下次，我会查清楚你是谁。」",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_caught",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "撒谎。",
+   "next": "s02_ford__al2c_caught__2"
+  },
+  {
+   "id": "s02_ford__al2c_caught__2",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "撬棍的一头抵在你胸口，不重，刚好让你知道她随时可以加力。",
+   "next": "s02_ford__al2c_caught__3"
+  },
+  {
+   "id": "s02_ford__al2c_caught__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "黑布帮的人。我记住你的脸了。",
+   "next": "s02_ford__al2c_caught__4"
+  },
+  {
+   "id": "s02_ford__al2c_caught__4",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她走了以后，关税站的精灵守卫看你的眼神也变了。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_honest",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她愣了一下，像是没想到你会说实话。",
+   "next": "s02_ford__al2c_honest__2"
+  },
+  {
+   "id": "s02_ford__al2c_honest__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "……至少你不撒谎。",
+   "next": "s02_ford__al2c_honest__3"
+  },
+  {
+   "id": "s02_ford__al2c_honest__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她把撬棍横过来，挡在你和船中间：「今晚这条船我搜定了。你要拦，就动手。你不拦，我欠你一次没打起来的人情。」\n你没有拦。她搜完船，冲你点了一下头。那一下点得很不情愿。",
+   "next": "s02_ford__hub"
+  },
+  {
+   "id": "s02_ford__al2c_spark_n",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她的脸一下子红了，红到脖子根。撬棍差点脱手。",
+   "next": "s02_ford__al2c_spark_n__2"
+  },
+  {
+   "id": "s02_ford__al2c_spark_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "你——黑布帮的人，都这么跟圣武士说话？",
+   "next": "s02_ford__al2c_spark_n__3"
+  },
+  {
+   "id": "s02_ford__al2c_spark_n__3",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "她瞪着你，可没有走。过了一会儿，她低声说：「……守夜确实很长。」\n然后她像是被自己吓到了，抓起盾，快步走进了雾里。",
+   "next": "s02_ford__hub"
   },
   {
    "id": "s03_mordrey__tea",
@@ -10262,7 +11501,7 @@
    "choices": [
     {
      "id": "after_wren_night",
-     "text": "「留下吧。」",
+     "text": "「留下吧。钱袋还归你管。」",
      "requires": [
       {
        "kind": "relationship",
@@ -10444,7 +11683,7 @@
    "id": "s05_wren__wren_night",
    "type": "dialogue",
    "background": "wren_cabin_night.cg",
-   "text": "她笑了，眼睛亮得像油灯。她解开你的衣扣时手在抖，你吻她的时候，抖的就是你了。\n后来，你们挤在那张窄床上，听着河水拍船。她把脸埋在你肩上，小声说了一句什么。你没听清，但你知道是什么意思。",
+   "text": "她笑了，眼睛亮得像那盏被她拨亮的油灯。解你衣扣的时候她手在抖，第二颗扣子怎么也解不开，她低声骂了句「什么破扣子」，自己先笑场了。\n你接过她的手，一颗一颗替她解。她不笑了，盯着你的手指看——她数了三年你的钱，从没见你数什么数得这么仔细。\n舱房太窄，你的手肘撞上了舱壁，她的脚踢翻了床边的水碗。水顺着木板缝滴进底下的河里，谁都没去管。\n后来你们挤在那张窄床上，听着河水一下一下拍船帮。她把脸埋在你肩窝里，小声说了一句什么。你问她，她不肯说第二遍，只用指甲在你手心里划了三个字。",
    "choices": [
     {
      "id": "night_back",
@@ -10616,7 +11855,7 @@
    "choices": [
     {
      "id": "boat_stay",
-     "text": "「我留下。」",
+     "text": "「我留下。酒还没喝完呢。」",
      "requires": [
       {
        "kind": "flag",
@@ -10801,7 +12040,23 @@
    "id": "s06_night__ivette_night",
    "type": "dialogue",
    "background": "ivette_river_night.cg",
-   "text": "她吹灭了红灯。船在水上轻轻地晃，她的手比河水暖，吻比米酒烈。\n她在你耳边说：「慢一点。我们有一整夜。」后来，你们就那样躺在船舱里，听着急流在船底唱歌。",
+   "text": "她吹灭了红灯。黑下来的那一刻，你先听见她解开发带的声音，然后是她的手，比河水暖，带着撑篙磨出的硬茧，按在你后颈上。\n她的吻有米酒的甜，也有一点烟叶的苦。船在急流边上轻轻地晃，每晃一下，她就笑一声。",
+   "next": "s06_night__ivette_night__2"
+  },
+  {
+   "id": "s06_night__ivette_night__2",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "ivette_river_night.cg",
+   "text": "慢一点。过急流要慢，人也一样。我们有一整夜。",
+   "next": "s06_night__ivette_night__3"
+  },
+  {
+   "id": "s06_night__ivette_night__3",
+   "type": "dialogue",
+   "background": "ivette_river_night.cg",
+   "text": "后来你们躺在船舱的帆布上，她的头发散在你胸口，带着河水的腥味。船底下急流在唱，她跟着哼，哼错了调，也不改。",
    "choices": [
     {
      "id": "ivette_night_back",
@@ -11156,7 +12411,7 @@
    "id": "s06_night__natalia_night",
    "type": "dialogue",
    "background": "natalia_ledger_night.cg",
-   "text": "她把账本推到桌角，摘下发髻上的铅笔。",
+   "text": "她把账本推到桌角，抽出插在发髻上的铅笔。黑发一下子散下来，落在那件扣得严严实实的灰呢外套上。",
    "next": "s06_night__natalia_night__2"
   },
   {
@@ -11172,7 +12427,7 @@
    "id": "s06_night__natalia_night__3",
    "type": "dialogue",
    "background": "natalia_ledger_night.cg",
-   "text": "她像算账一样精确，也像算账一样毫不客气。天快亮时，她在新账页上签了你们两个人的名字。",
+   "text": "她解扣子的顺序和记账一样：从上往下，一颗不跳。解完了，她摘下金丝眼镜，叠好，放在算盘旁边——那是她今晚唯一一次手抖。\n她要什么就说什么，「这里」「慢」「再来」，像在口述一笔一笔进账。后来她不说了，算盘被撞到地上，珠子滚了一屋。\n天快亮时，她披着外套坐回桌前，在新账页上签了你们两个人的名字。签你的名字时字歪了一笔，她盯着看了很久，没有改。",
    "choices": [
     {
      "id": "natalia_night_back",
@@ -11219,7 +12474,7 @@
    "id": "s06_night__natalia_night_lead__3",
    "type": "dialogue",
    "background": "natalia_ledger_night.cg",
-   "text": "你说了算。她让你知道，她是真的愿意。天亮时，账页上的数字变成了三七。",
+   "text": "你说了算。你让她先把眼镜摘了，她摘了；让她把那句「三七太多」收回去，她咬着嘴唇不收，你就不紧不慢地等她收。她骂你的时候还在算账，算到后来数字全乱了。\n天亮时，账页上的数字变成了三七。墨迹边上有一个很浅的指印，是她按上去的。",
    "choices": [
     {
      "id": "lead_back",

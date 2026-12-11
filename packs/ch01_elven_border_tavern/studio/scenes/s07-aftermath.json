@@ -259,7 +259,7 @@
       "choices": [
         {
           "id": "rite_yes",
-          "text": "「愿意。」",
+          "text": "「愿意。灯要怎么点，你教我。」",
           "check": {
             "id": "chk_ward_rite",
             "save": "con",
@@ -282,7 +282,7 @@
         },
         {
           "id": "rite_no",
-          "text": "「……下次吧。」",
+          "text": "「……下次吧。今晚我只想陪你把灯守完。」",
           "effects": [
             {
               "op": "relationship",
@@ -888,7 +888,7 @@
       "choices": [
         {
           "id": "pact_take",
-          "text": "「我要。」",
+          "text": "「我要。金币要，你也要。」",
           "goto": "villain_pact"
         },
         {

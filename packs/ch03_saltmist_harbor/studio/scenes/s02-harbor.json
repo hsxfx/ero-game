@@ -333,6 +333,49 @@
           "goto": "s06_night:vessa_cabin"
         },
         {
+          "id": "hub_aldina",
+          "text": "阿尔蒂娜在住处门口等你。她没穿铠甲，手里攥着一张纸。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "met_vessa",
+              "eq": true
+            },
+            {
+              "flag": "aldina_beat3",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al3_camp"
+        },
+        {
+          "id": "hub_aldina_road",
+          "text": "灯塔下的礁石上站着一个披蓝披风的人。她在等谁，你心里有数。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            },
+            {
+              "flag": "met_vessa",
+              "eq": true
+            },
+            {
+              "flag": "aldina_beat3",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "al3_cross"
+        },
+        {
           "id": "hub_tide",
           "text": "潮水涨到了第三根木桩。系紧护腕——黑潮号今夜起锚。",
           "requires": [
@@ -346,8 +389,867 @@
             }
           ],
           "goto": "s07_blacktide:approach"
+        },
+        {
+          "id": "hub_shop",
+          "text": "去「老锚头船具铺」。招牌是一只锈了一半的真锚。",
+          "goto": "m3_shop"
+        },
+        {
+          "id": "hub_bounty",
+          "text": "港务厅门口围着一圈人：灰鸥号沉在外礁，税银箱还在船上。",
+          "requires": [
+            {
+              "flag": "m3_job_done",
+              "eq": false
+            }
+          ],
+          "goto": "m3_job"
         }
       ]
+    },
+    {
+      "id": "m3_shop",
+      "lines": [
+        {
+          "text": "「老锚头船具铺」的招牌是一只真的锚，锈得只剩一半。铺子主人只有一条腿，另一条是一截磨得发亮的桅杆。"
+        },
+        {
+          "speaker": "老锚头",
+          "text": "要药酒、要刀油、要一件挨得住鱼叉的衣裳——都有。要命？命不卖，自己留着。"
+        },
+        {
+          "text": "柜台上摆着一排泡在酒里的海藻，绿得发黑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m3_draught",
+          "text": "「海藻药酒，一瓶。再苦也比挨刀好。」（8 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 8
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -8
+            },
+            {
+              "op": "item",
+              "id": "potion_healing",
+              "qty": 1
+            }
+          ],
+          "goto": "m3_shop"
+        },
+        {
+          "id": "m3_oil",
+          "text": "「盐火油。黑潮号上的人，该见见白火星。」（6 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 6
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -6
+            },
+            {
+              "op": "item",
+              "id": "salt_oil",
+              "qty": 1
+            }
+          ],
+          "goto": "m3_shop"
+        },
+        {
+          "id": "m3_jerkin",
+          "text": "「那件鲨皮短甲，我穿上试试。」（28 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 28
+            },
+            {
+              "flag": "bought_sharkskin",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -28
+            },
+            {
+              "op": "modifier",
+              "id": "sharkskin_jerkin",
+              "label": "鲨皮短甲",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_sharkskin",
+              "value": true
+            }
+          ],
+          "goto": "m3_shop"
+        },
+        {
+          "id": "m3_tip",
+          "text": "「黑潮号吃水多深、哪边船舷低——你修过它，你记得。」（14 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 14
+            },
+            {
+              "flag": "bought_hull_tip",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -14
+            },
+            {
+              "op": "modifier",
+              "id": "hull_tip",
+              "label": "知道黑潮号的船舷",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "long_rest",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_hull_tip",
+              "value": true
+            }
+          ],
+          "goto": "m3_shop"
+        },
+        {
+          "id": "m3_haggle",
+          "text": "[说服] 「我要是能把黑潮号沉了，你这条街的生意会好一半。打个折？」",
+          "requires": [
+            {
+              "flag": "m3_haggled",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_m3_haggle",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "m3_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "m3_haggled",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m3_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "m3_haggled",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m3_leave",
+          "text": "「改天再来。你那条桅杆腿，替我多站一会儿。」",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m3_job",
+      "lines": [
+        {
+          "text": "港务厅门口围着一圈人。一张告示：「灰鸥号沉于外礁，船上有港务厅的税银箱一只。捞起者，得箱中银两之半。」"
+        },
+        {
+          "text": "一个渔妇撇嘴：「外礁那地方，水底下全是黑潮号的人扔下去的东西。前两个下去捞的，一个被网缠住了，一个到现在还没上来。」"
+        },
+        {
+          "text": "退潮还有一个时辰。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m3_go",
+          "text": "[运动·高难] 憋一口长气，顺着灰鸥号的桅杆潜下去。",
+          "check": {
+            "id": "chk_m3_dive",
+            "skill": "athletics",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "m3_job2"
+            },
+            "failure": {
+              "goto": "m3_lose",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "m3_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m3_skip",
+          "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m3_job2",
+      "lines": [
+        {
+          "text": "灰鸥号侧躺在礁石之间，船舱门被海草糊住了。税银箱就在船长室的地板上，用铁链锁着——还有一只机关锁，锁眼边上刻着黑潮号的浪纹。"
+        },
+        {
+          "text": "你只剩半口气。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m3_go2",
+          "text": "[调查·高难] 在箱子的锁眼里摸清机关，别让它把手指夹断。",
+          "check": {
+            "id": "chk_m3_lock",
+            "skill": "investigation",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "m3_win",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 100
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 300
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "m3_job_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m3_part",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 25
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 100
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "m3_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_win",
+      "lines": [
+        {
+          "text": "锁舌弹开的那一声，在水底下听起来像骨头断了。你拖着箱子浮上来的时候，眼前全是金星。"
+        },
+        {
+          "text": "港务厅的书记官当着所有人的面开箱：两百银。一半归你，折成一百金，一个子儿不少。那个渔妇在人群里冲你吹了声口哨。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m3_part",
+      "lines": [
+        {
+          "text": "机关夹住了你的手指。你硬拽出来，拽掉了一块皮，箱子没打开，只扯下了一截铁链和一袋散落的银币。"
+        },
+        {
+          "text": "书记官把那袋银币折成二十五金给你：「剩下的，等下一个不怕夹手的人吧。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m3_lose",
+      "lines": [
+        {
+          "text": "你在水底找不到桅杆了。海水灌进鼻子，你凭着最后一口气蹬上了水面。"
+        },
+        {
+          "text": "趴在礁石上吐了半天海水，你才发现腰间的钱袋被礁石刮破了，也不知道漏了多少。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3_camp",
+      "lines": [
+        {
+          "text": "傍晚，阿尔蒂娜在住处门口拦住你。她没穿铠甲，只穿着一件洗得发白的亚麻衬衣，手里攥着一张纸。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "今天下午，栈桥尽头。你从黑潮号的小艇上下来，手里拿着维萨的钱袋。我看见了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "圣武士姐姐，那钱袋是——",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "葳恩话没说完，阿尔蒂娜抬手止住了她。葳恩冲你挤了挤眼睛：这事，你自己说。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我不想听别人替你解释。"
+        },
+        {
+          "text": "她把那张纸摊开：一张黑布帮的收据，盖着维萨的浪纹火漆。经手人一栏，写着一个和你的名字很像的名字。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "晨曦堂的堂主当年也是这样。白天替孤儿院募捐，晚上收黑布帮的钱。圣盘丢的那一夜，守夜的名单是他排的。……我不想再看错一个人。"
+        },
+        {
+          "text": "她的声音很平，可攥着收据的手指，把纸都攥破了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al3_explain",
+          "text": "「那钱袋是维萨扔给我的封口费。我原封不动扔进了港务厅的募捐箱，箱子底下有登记。你去查。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "cleared"
+            }
+          ],
+          "goto": "al3_cleared"
+        },
+        {
+          "id": "al3_persuade",
+          "text": "[说服] 握住她攥着收据的那只手：「你看错过一个人，所以现在谁都不敢信。可你想信我，不然你不会来问。」",
+          "check": {
+            "id": "chk_al3_persuade",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "al3_close",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat3",
+                  "value": "cleared_close"
+                }
+              ]
+            },
+            "failure": {
+              "goto": "al3_unresolved",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_beat3",
+                  "value": "unresolved"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "al3_pride",
+          "text": "「你该信我。我不解释。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "unresolved"
+            }
+          ],
+          "goto": "al3_unresolved"
+        },
+        {
+          "id": "al3_turn",
+          "text": "「你跟了我一下午？」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "stung"
+            }
+          ],
+          "goto": "al3_stung"
+        }
+      ]
+    },
+    {
+      "id": "al3_cleared",
+      "lines": [
+        {
+          "text": "她看着你，看了很久，然后又低头看了一遍那张收据，好像第一次看清上面的字。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……经手人写的是「布里安」。不是你。"
+        },
+        {
+          "text": "她把收据撕成两半，又撕成四半，扔进了海里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我欠你一句对不起，和一顿饭。饭我请。对不起……我说不好，你先收着这一句。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3_close",
+      "art": "aldina_linen_dusk.cg",
+      "lines": [
+        {
+          "text": "她的手在你掌心里抖了一下，没有抽回去。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……是。我想信你。想得都怕了。"
+        },
+        {
+          "text": "她第一次在你面前掉眼泪。没有声音，眼泪掉下来，她自己用袖子一抹，抹得很凶，像在擦一面不听话的盾。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "别看。圣武士不哭。……再握一会儿。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3_unresolved",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "好。"
+        },
+        {
+          "text": "她只说了一个字，转身走了。那张收据被她留在门槛上，被风吹得一翻一翻。"
+        },
+        {
+          "text": "那天晚上她守夜，离你的房门比平时远了三步。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3_stung",
+      "lines": [
+        {
+          "text": "她的脸红了。气的，又不全是气的。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我没有跟你一下午。我跟了你……半下午。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我在跟黑潮号的人。恰好你也在。"
+        },
+        {
+          "text": "这个谎她自己都说不下去。她把收据塞进你手里：「你自己看。看完告诉我，是不是你。」"
+        },
+        {
+          "text": "你看了，经手人是别人。她听完，点了点头，耳根一直红到她转身走掉。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3_cross",
+      "lines": [
+        {
+          "text": "灯塔下的礁石上，有人在等你。蓝披风被海风吹得猎猎响，盾斜背在背上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我从灰烬渡口一路跟着黑布帮的货到这里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我看见你和维萨同桌吃饭了。她手上那枚戒指，你也戴着。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "告诉我，他们拿什么拴住了你？钱？还是你在乎的人？……我可以帮你解开。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "text": "她看着你的样子，像看一个被锁在船底的人。她以为你身不由己。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "圣盘的线索指向白隼城，可那批货先到了这里。你也在追黑潮号？",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "text": "浪头打上礁石，溅湿了你们两个人的靴子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "al3c_let",
+          "text": "垂下眼睛，什么都不解释，任她相信你是被拴住的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "thinks_savable"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al3c_let_n"
+        },
+        {
+          "id": "al3c_truth",
+          "text": "「没人拴我。戒指是我自己要的。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "knows_dark"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al3c_truth_n"
+        },
+        {
+          "id": "al3c_dark",
+          "text": "往前一步，近得能看清她睫毛上的盐粒：「你一路跟着的，真是黑布帮的货？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "dark_spark"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al3c_dark_n"
+        },
+        {
+          "id": "al3c_share",
+          "text": "把你打听到的黑潮号起锚时辰告诉她。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "aldina_beat3",
+              "value": "shared"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_met_road",
+              "value": true
+            }
+          ],
+          "goto": "al3c_share_n"
+        }
+      ]
+    },
+    {
+      "id": "al3c_let_n",
+      "lines": [
+        {
+          "text": "她松了一口气，好像终于找到了答案。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我就知道。"
+        },
+        {
+          "text": "她握了一下你的手，握得很紧：「等我。等我找到圣盘，我回来接你。」"
+        },
+        {
+          "text": "她走了。你低头看自己的手，掌心里还留着她护手上的凉气。你一个字都没说，可这比撒谎还坏——你自己知道。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3c_truth_n",
+      "lines": [
+        {
+          "text": "她的脸一点点白下去。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……是吗。"
+        },
+        {
+          "text": "她退了一步，又退了一步，手按上剑柄，又松开。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那下次见面，我就不问了。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3c_dark_n",
+      "lines": [
+        {
+          "text": "她没有退。她的呼吸乱了一拍，然后抬手——一巴掌打在你脸上，很响。"
+        },
+        {
+          "text": "打完了，她也没走。你们就这么站着，浪一下一下打上来。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……别再这么跟我说话。"
+        },
+        {
+          "text": "她说这句话的时候，看的是你的嘴。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "al3c_share_n",
+      "lines": [
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "今夜子时。好。"
+        },
+        {
+          "text": "她用小刀把这个时辰刻在了盾背面，刻在那九行誓词旁边。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "旅人，你和那些人不一样。这句话我很少说。"
+        }
+      ],
+      "next": "hub"
     }
   ]
 }

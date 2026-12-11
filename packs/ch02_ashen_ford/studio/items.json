@@ -5,6 +5,37 @@
       "name": "柯林的借据",
       "description": "四十金币的赌债借据，盖着黑布帮的灰色火漆。能救一个人，也能拴住一个人。",
       "value": 0
+    },
+    {
+      "id": "potion_healing",
+      "name": "鳗油补剂",
+      "description": "皮普自己熬的鳗鱼油，腥得冲鼻子，喝下去胃里像烧了一把小火。战斗中用附赠动作服下。",
+      "value": 7,
+      "use": {
+        "heal": "2d4+2",
+        "action": "bonus"
+      }
+    },
+    {
+      "id": "ash_oil",
+      "name": "灰烬油",
+      "description": "掺了炉灰的刀油，砍进肉里会烫。本场战斗伤害 +2。",
+      "value": 5,
+      "use": {
+        "action": "bonus",
+        "modifiers": [
+          {
+            "id": "ash_oil_on",
+            "label": "灰烬油（伤害 +2）",
+            "applies": "damage",
+            "value": 2,
+            "duration": {
+              "unit": "encounter",
+              "count": 1
+            }
+          }
+        ]
+      }
     }
   ]
 }

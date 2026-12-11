@@ -689,7 +689,7 @@
    "id": "s02_common_room__lanterns__2",
    "type": "dialogue",
    "background": "tavern_interior.scene_bg",
-   "text": "她擦杯子的手停了一下，手腕上的符文刺青闪过一丝微光，又熄了。",
+   "text": "她擦杯子的手停了一下，手腕上的符文刺青亮了一下，又熄了。",
    "next": "s02_common_room__lanterns__3"
   },
   {
@@ -2006,7 +2006,7 @@
    "choices": [
     {
      "id": "accept_hero_kind",
-     "text": "「交给我。」",
+     "text": "「交给我。地窖里的东西，我替你清干净。」",
      "requires": [
       {
        "kind": "flag",
@@ -3793,6 +3793,17 @@
      "id": "hub_cellar",
      "text": "不等了。现在就下地窖。",
      "next": "s06_cellar_fight__descend"
+    },
+    {
+     "id": "hub_bounty",
+     "text": "边门的告示板上钉了张新悬赏。赏金那一栏，数字很大。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m1_job_done"
+      }
+     ],
+     "next": "s04_evening__m1_job"
     }
    ]
   },
@@ -4372,6 +4383,68 @@
      "next": "s04_evening__shop_counter"
     },
     {
+     "id": "shop_bracer",
+     "text": "买下那副银叶护腕（永久，护甲等级 +1）。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "bought_bracer_ch1"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 25,
+     "effects": [
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "silver_bracer",
+        "key": "ac",
+        "label": "银叶护腕",
+        "duration": "permanent",
+        "value": 1
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_bracer_ch1",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_tip",
+     "text": "「走私贩子从地道哪一头上来，你心里有数吧？这个我也买。」",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "bought_tunnel_tip"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 10,
+     "effects": [
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "tunnel_tip",
+        "key": "initiative",
+        "label": "知道地道口",
+        "duration": "long_rest",
+        "value": 2
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_tunnel_tip",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
      "id": "shop_leave",
      "text": "合上柜子，回到酒馆里。（今晚不再营业）",
      "next": "s04_evening__hub"
@@ -4480,11 +4553,202 @@
      "next": "s04_evening__shop_counter"
     },
     {
+     "id": "shop_bracer_again",
+     "text": "买下那副银叶护腕（永久，护甲等级 +1）。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "bought_bracer_ch1"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 25,
+     "effects": [
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "silver_bracer",
+        "key": "ac",
+        "label": "银叶护腕",
+        "duration": "permanent",
+        "value": 1
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_bracer_ch1",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_tip_again",
+     "text": "「走私贩子从地道哪一头上来，你心里有数吧？这个我也买。」",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "bought_tunnel_tip"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 10,
+     "effects": [
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "tunnel_tip",
+        "key": "initiative",
+        "label": "知道地道口",
+        "duration": "long_rest",
+        "value": 2
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_tunnel_tip",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
      "id": "shop_leave_again",
      "text": "合上柜子，回到酒馆里。（今晚不再营业）",
      "next": "s04_evening__hub"
     }
    ]
+  },
+  {
+   "id": "s04_evening__m1_job",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "边门的告示板上钉着一张新悬赏，墨迹还没干：「走私贩『灰狐』，常在银皮林东缘出没。活捉，赏六十金。——萨洛林」\n底下有人用炭笔补了一行小字：「上一个去抓他的，回来少了两根手指。」\n林子边缘的雾已经起来了。",
+   "choices": [
+    {
+     "id": "m1_go",
+     "text": "[求生·高难] 顺着林子里被踩断的蕨叶，追他的脚印。",
+     "check": {
+      "id": "chk_m1_track",
+      "dc": 15,
+      "skill": "survival"
+     },
+     "on_success": {
+      "next": "s04_evening__m1_job2"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "m1_job_done",
+        "value": true
+       }
+      ],
+      "next": "s04_evening__m1_lose"
+     }
+    },
+    {
+     "id": "m1_skip",
+     "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+     "next": "s04_evening__hub"
+    }
+   ]
+  },
+  {
+   "id": "s04_evening__m1_job2",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "脚印在一条干涸的溪沟边断了。对面的灌木里，有一点火星一明一灭——他在抽烟，等着看谁追上来。\n他背后是一道两人高的土坎，翻过去就是精灵的巡逻线。只要让他先跑，你就追不上了。",
+   "choices": [
+    {
+     "id": "m1_go2",
+     "text": "[运动·高难] 不给他先跑的机会：从溪沟里直扑过去，抢在他翻坎之前把他按倒。",
+     "check": {
+      "id": "chk_m1_tackle",
+      "dc": 15,
+      "skill": "athletics"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 60
+       },
+       {
+        "kind": "xp",
+        "amount": 200
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "m1_job_done",
+        "value": true
+       }
+      ],
+      "next": "s04_evening__m1_win"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 15
+       },
+       {
+        "kind": "xp",
+        "amount": 66
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "flag",
+        "flag": "m1_job_done",
+        "value": true
+       }
+      ],
+      "next": "s04_evening__m1_part"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04_evening__m1_win",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你们一起滚进溪沟的烂泥里。他的匕首擦着你的耳朵扎进土里，你的膝盖顶住了他的胸口。\n萨洛林亲自来点的赏金。他数钱的时候第一次正眼看你：「人类。六十金，一个子儿不少。下次有活，我还贴在这儿。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s04_evening__m1_part",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你扑了个空，只抓住他半截斗篷。他翻过土坎，消失在精灵的巡逻线后面。\n萨洛林看着那半截斗篷，扔给你十五金：「算你把他吓出了边境。下次，抓人。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s04_evening__m1_lose",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你在林子里绕到半夜，蕨叶都长得一个样。\n回来的时候，靴子里灌满了泥。告示板上的悬赏被人用炭笔画了个叉——不是你画的。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__massage_start",
@@ -4712,7 +4976,7 @@
    "id": "s05_nsfw_beats__massage_intimate__3",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
-   "text": "她丰腴、温热、不紧不慢。像她按摩一样，她找到你身上每一处紧绷的地方，然后用整个身体把它们一点点揉开。水汽把一切都弄得模糊，只剩下她的喘息贴在你耳边，和你自己失控的心跳。\n结束后，她用热毛巾把你擦干净，像照顾一个累坏的孩子——可她看你的眼神完全不是那么回事。",
+   "text": "她不紧不慢。拇指沿着你的脊椎一节一节往下数，数到腰窝换成掌根，再后来，换成了她自己——温泉水漫过石台边缘，她贴着你的耳朵数：「一、二……放松，人类，憋气是会抽筋的。」\n石室里唯一一盏灯被水汽糊住了。你只看得见她鬓角的白发湿成一缕一缕，和她额头上一颗汗珠，顺着下巴滴在你胸口。\n结束后，她用热毛巾把你擦干，手法跟擦一只刚洗好的陶碗差不多。擦到锁骨时她停了停，低头在那里咬了一口，不重，留了个印子。",
    "next": "s05_nsfw_beats__massage_intimate__4"
   },
   {
@@ -4967,14 +5231,14 @@
    "id": "s05_nsfw_beats__dance_backstage__3",
    "type": "dialogue",
    "background": "sera_backroom.cg",
-   "text": "她不急。她用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求她的时候停下来，笑着看你。铃铛一直在响，响到你分不清是她的还是你的。\n最后她终于解开银链，被你按进那堆柔软的薄纱里。",
+   "text": "她不急。指尖从你被扣住的手腕描到肘弯，描到你开始躲；嘴唇贴着你的颈侧，一句一句数落台下那些客人，每数落一个，就咬一下。银链撞在衣架上，叮叮当当。\n你快要开口求她的时候，她停了，抬头冲你笑：「说出来。」你说了。她这才解开银链——然后是薄纱、铃铛，和一阵你后来怎么也想不起顺序的响动。",
    "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__dance_lose",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
-   "text": "你踩到了她的脚。然后是自己的脚。然后你们俩一起摔在舞台上，她压在你身上，薄纱缠住了你的腰带。\n全场哄笑。瑟拉没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。",
+   "text": "你先踩了她的脚，又绊了自己一下，两个人一起摔在舞台上。她压在你身上，薄纱缠住了你的腰带。\n全场哄笑。瑟拉没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。",
    "next": "s05_nsfw_beats__dance_lose__2",
    "effects": [
     {
@@ -6732,7 +6996,7 @@
    "id": "s05_nsfw_beats__honey_good",
    "type": "dialogue",
    "background": "tavern_private_room.scene_bg.night",
-   "text": "他在床上和在楼下一样爱说话。喘息的间隙，他炫耀起自己刚花大价钱订的「古董」——一块会发光的石头，「从边境结界里取出来的，你能想象吗？」\n你停了一下。然后你继续——温柔地、耐心地，让他把买家、交货时间、尾款交给谁，全都在快乐里说了出来。\n你什么都没偷。你只是带走了真相。",
+   "text": "他在床上和在楼下一样爱说话。你吻他的肩膀，他在讲他新订的「古董」；你解开他的腰带，他还在讲——一块会发光的石头，「从边境结界里取出来的，你能想象吗？」\n你停了一下，然后继续，不紧不慢。每当他想起要防着你，你就让他再忘掉一点。等他瘫在枕头上傻笑时，买家、交货时辰、尾款交给谁，他全说了，说得还挺得意。\n你什么都没偷。你只是带走了真相。",
    "next": "s05_nsfw_beats__honey_exit",
    "effects": [
     {
@@ -7140,7 +7404,7 @@
     },
     {
      "id": "brom_refused_leave",
-     "text": "「那改天。」",
+     "text": "「那改天。下回我请酒，你别跑。」",
      "next": "s04_evening__hub"
     }
    ]
@@ -9697,7 +9961,7 @@
    "choices": [
     {
      "id": "rite_yes",
-     "text": "「愿意。」",
+     "text": "「愿意。灯要怎么点，你教我。」",
      "check": {
       "id": "chk_ward_rite",
       "dc": 12,
@@ -9720,7 +9984,7 @@
     },
     {
      "id": "rite_no",
-     "text": "「……下次吧。」",
+     "text": "「……下次吧。今晚我只想陪你把灯守完。」",
      "effects": [
       {
        "kind": "relationship",
@@ -10477,7 +10741,7 @@
    "choices": [
     {
      "id": "pact_take",
-     "text": "「我要。」",
+     "text": "「我要。金币要，你也要。」",
      "next": "s07_aftermath__villain_pact"
     },
     {
@@ -11794,7 +12058,7 @@
    "id": "s08_side_quests__aldina_vigil_night",
    "type": "dialogue",
    "background": "aldina_vigil_night.cg",
-   "text": "她答应得很轻，轻到你差点没听见。\n守夜的营火烧到一半，她卸下了板甲，一件一件，像在拆一座城墙。每卸一件，她都看你一眼，确认你还在、你还想要。",
+   "text": "她答应得很轻，营火噼啪一声就盖过去了。你没听清，又问了一遍。她瞪了你一眼：「圣武士不说第二遍。」——然后说了第二遍。\n板甲是她自己卸的。肩甲的皮扣有一根卡住了，她低头解了三次没解开，最后是你伸手替她拨开的。她说「谢谢」，说得像在战场上谢一个替她挡了一刀的人。\n胸甲底下是一件被汗浸透、又被夜风吹干的亚麻衬衣，领口有一圈洗不掉的锈印。你的手指碰到那圈锈印，她整个人绷紧了，又一点一点松下来。",
    "next": "s08_side_quests__aldina_vigil_night__2",
    "effects": [
     {
@@ -11829,16 +12093,16 @@
    "id": "s08_side_quests__aldina_vigil_night__2",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait.blush",
+   "portrait": "aldina.portrait",
    "background": "aldina_vigil_night.cg",
-   "text": "……我没做过这种事。不是没做过——是没在立誓之后做过。你慢一点。",
+   "text": "……我没做过这种事。不是没做过——是没在立誓之后做过。你慢一点。我要是开始背誓词，你就停下来，等我背完。",
    "next": "s08_side_quests__aldina_vigil_night__3"
   },
   {
    "id": "s08_side_quests__aldina_vigil_night__3",
    "type": "dialogue",
    "background": "aldina_vigil_night.cg",
-   "text": "你很慢。她也终于不再背誓词了。火光把她的金发染成了晨曦的颜色。\n天亮时她靠在你肩上睡着了，手还握着你的手，像握着剑柄。",
+   "text": "她背了两次。第一次背到第三句就停了，第二次只背了半句。后来她不背了，握剑磨出的茧刮过你的手背，粗得像砂纸。营火烧得很旺，她咬着下唇一声不出，只在你碰到她肋下那道旧疤的时候，很长地吸了一口气。\n天快亮时，火只剩一堆红炭。她靠在你肩上睡着了，手还攥着你的手，攥得像攥剑柄。很久以后你才知道，那是她十一年来第一次在守夜时睡着。",
    "next": "s07_aftermath__hero_end"
   },
   {
@@ -12658,7 +12922,7 @@
    "choices": [
     {
      "id": "nyx_yes",
-     "text": "「是。」",
+     "text": "「是。今晚你领。」",
      "effects": [
       {
        "kind": "relationship",
@@ -12770,7 +13034,7 @@
    "choices": [
     {
      "id": "nyx_counter_yes",
-     "text": "「……是。」",
+     "text": "「……是。你领就你领。」",
      "effects": [
       {
        "kind": "relationship",
@@ -12782,7 +13046,7 @@
     },
     {
      "id": "nyx_counter_later",
-     "text": "「改天。」",
+     "text": "「改天。今晚的火，先留着。」",
      "next": "s07_aftermath__villain_night_hub"
     }
    ]

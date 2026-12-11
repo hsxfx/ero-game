@@ -5,6 +5,34 @@
    "name": "贝壳戒指",
    "description": "内侧刻着一道浪。在盐雾港，它比刀好使，也比刀招人恨。",
    "value": 0
+  },
+  {
+   "id": "potion_healing",
+   "name": "海藻药酒",
+   "description": "老锚头泡了三年的海藻酒，咸、苦、上头。战斗中用附赠动作喝一口。",
+   "value": 8,
+   "use": {
+    "action": "bonus",
+    "heal": "2d4+2"
+   }
+  },
+  {
+   "id": "salt_oil",
+   "name": "盐火油",
+   "description": "船上点信号用的盐火油，抹在刃上，一碰就炸出白火星。本场战斗伤害 +2。",
+   "value": 6,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "salt_oil_on",
+      "key": "damage",
+      "label": "盐火油（伤害 +2）",
+      "duration": "encounter",
+      "value": 2
+     }
+    ]
+   }
   }
  ]
 }

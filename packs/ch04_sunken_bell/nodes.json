@@ -2739,6 +2739,53 @@
      "next": "s06_night__nyx_tempt"
     },
     {
+     "id": "hub_aldina",
+     "text": "黄昏时，崖顶灰石庙对面的空地上，有人在做晚祷。是阿尔蒂娜。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "met_marta"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_camp"
+    },
+    {
+     "id": "hub_aldina_road",
+     "text": "码头上来了一条外地的小船，船头那面盾上画着旭日。",
+     "requires": [
+      {
+       "kind": "not_in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "met_marta"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross"
+    },
+    {
      "id": "hub_tide",
      "text": "后天到了。大潮正在退，水底那座庙的门露出了海面。系紧靴子。",
      "requires": [
@@ -2752,8 +2799,1199 @@
       }
      ],
      "next": "s07_bell__approach"
+    },
+    {
+     "id": "hub_shop",
+     "text": "去赫达的晒网棚。岛上不兴用钱，可她收外乡人的钱。",
+     "next": "s02_isle__m4_shop"
+    },
+    {
+     "id": "hub_bounty",
+     "text": "晒网场边上，一个缺门牙的老渔夫一直冲你使眼色。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m4_job_done"
+      }
+     ],
+     "next": "s02_isle__m4_job"
     }
    ]
+  },
+  {
+   "id": "s02_isle__m4_shop",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "赫达的晒网棚里挂满了补了又补的渔网，网眼里卡着干透的海星。棚子一角堆着几个陶罐，罐口用油布扎着。",
+   "next": "s02_isle__m4_shop__2"
+  },
+  {
+   "id": "s02_isle__m4_shop__2",
+   "type": "dialogue",
+   "speaker": "hedda",
+   "portrait": "hedda.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "岛上不兴用钱。不过外乡人的钱，我收。",
+   "next": "s02_isle__m4_shop__3"
+  },
+  {
+   "id": "s02_isle__m4_shop__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她嚼着海带，眼睛一直盯着你的钱袋，嘴角往下撇。",
+   "choices": [
+    {
+     "id": "m4_balm",
+     "text": "「鱼油膏，来一罐。」（6 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 6
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -6
+      },
+      {
+       "kind": "item",
+       "item": "potion_healing",
+       "count": 1
+      }
+     ],
+     "next": "s02_isle__m4_shop"
+    },
+    {
+     "id": "m4_wax",
+     "text": "「蜂蜡耳塞。钟响的时候，我想听见自己的心跳。」（4 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 4
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -4
+      },
+      {
+       "kind": "item",
+       "item": "wax_plugs",
+       "count": 1
+      }
+     ],
+     "next": "s02_isle__m4_shop"
+    },
+    {
+     "id": "m4_buckler",
+     "text": "「墙上那面鲸骨小圆盾，卖吗？」（26 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 26
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_buckler"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -26
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "whalebone_buckler",
+        "key": "ac",
+        "label": "鲸骨小圆盾",
+        "duration": "permanent",
+        "value": 1
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_buckler",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__m4_shop"
+    },
+    {
+     "id": "m4_tip",
+     "text": "「崖下那座沉庙，退潮时从哪儿进去最近？你在岛上活了六十年。」（12 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 12
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_nave_tip"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -12
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "nave_tip",
+        "key": "initiative",
+        "label": "知道沉庙的侧门",
+        "duration": "long_rest",
+        "value": 3
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_nave_tip",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__m4_shop"
+    },
+    {
+     "id": "m4_leave",
+     "text": "「先这样。你的海带，留着自己嚼吧。」",
+     "next": "s02_isle__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__m4_job",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "晒网场边上，一个缺了门牙的老渔夫拉住你，压着嗓子：「崖下的潮洞里，钟母藏着三十年的供奉箱。大潮前那一退，洞口会露出来半个时辰。」\n「我老了，游不动了。你捞上来，分我一成就行。……别让钟母知道是我说的。」\n洞口那一圈礁石上，挂着几截被浪泡白的绳子。",
+   "choices": [
+    {
+     "id": "m4_go",
+     "text": "[求生·高难] 数准退潮的时辰，趁洞口露出来的那一刻钻进去。",
+     "check": {
+      "id": "chk_m4_tide",
+      "dc": 15,
+      "skill": "survival"
+     },
+     "on_success": {
+      "next": "s02_isle__m4_job2"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "reputation",
+        "faction": "net_village",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "m4_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_isle__m4_lose"
+     }
+    },
+    {
+     "id": "m4_skip",
+     "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+     "next": "s02_isle__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__m4_job2",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "洞里比你想的深。海水退到你的腰，脚底下全是滑溜溜的贝壳。尽头的石台上摆着一排木箱，每只箱子上都刻着一个名字——三十年里被钟领走的人。\n海水已经开始往回涨了。",
+   "choices": [
+    {
+     "id": "m4_go2",
+     "text": "[调查·高难] 在漆黑的洞里摸到供奉箱，认出哪只箱子底下压着机关。",
+     "check": {
+      "id": "chk_m4_chest",
+      "dc": 16,
+      "skill": "investigation"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 120
+       },
+       {
+        "kind": "xp",
+        "amount": 300
+       },
+       {
+        "kind": "reputation",
+        "faction": "net_village",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "m4_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_isle__m4_win"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 30
+       },
+       {
+        "kind": "xp",
+        "amount": 100
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "flag",
+        "flag": "m4_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_isle__m4_part"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__m4_win",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你挑中了第三只箱子：它底下没有绊绳。箱子里是银鱼钩、铜戒指、一枚枚磨得发亮的金币——三十年的供奉，沉得你差点浮不上来。\n老渔夫拿了他的一成，剩下的一百二十金，他看都没多看一眼：「你拿走吧。那些东西，本来就不该给钟。」",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__m4_part",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你拖错了箱子。绊绳一拉，洞顶落下一阵碎石，你抓起手边的一把东西就往外游。\n攥在手里的是三十金和一只小小的铜铃。老渔夫看着那只铃，什么都没说。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__m4_lose",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你算错了潮水。洞口在你眼前合上，你被浪推回礁石上，后背刮出一道血口子。\n老渔夫远远地看着你，摇摇头，走了。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4_camp",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "崖顶风很大。阿尔蒂娜跪在灰石庙对面的空地上，面朝大海，在做晚祷。旭日盾立在她身前，替她挡着风。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_camp__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_camp__3"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_camp__2",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "下崖的石阶半路上，葳恩提着灯在等你。她冲你比了个「去吧」的手势，自己坐在石阶上数起了星星。",
+   "next": "s02_isle__al4_camp__3"
+  },
+  {
+   "id": "s02_isle__al4_camp__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你在她身后站了很久，她才开口，没有回头。",
+   "next": "s02_isle__al4_camp__4"
+  },
+  {
+   "id": "s02_isle__al4_camp__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "晨曦誓约一共九句。我每天晚上念一遍，念了十一年，从来没有念错过。\n今天念到第七句，我卡住了。",
+   "next": "s02_isle__al4_camp__5"
+  },
+  {
+   "id": "s02_isle__al4_camp__5",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你知道第七句是什么。她刻在盾背面，刻得最深的那一句。",
+   "next": "s02_isle__al4_camp__6"
+  },
+  {
+   "id": "s02_isle__al4_camp__6",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "「誓者不偏私。」……我偏了。",
+   "next": "s02_isle__al4_camp__7"
+  },
+  {
+   "id": "s02_isle__al4_camp__7",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "水底的钟响了一下。她的肩膀动了动，没有转过来。",
+   "choices": [
+    {
+     "id": "al4_same",
+     "text": "在她身边跪下，肩膀挨着她的肩膀：「我也偏了。从你让我替你拉盾带那天起。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 3
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "confessed_half"
+      }
+     ],
+     "next": "s02_isle__al4_half"
+    },
+    {
+     "id": "al4_finish",
+     "text": "「把誓词念完。我在这儿听着。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "oath_first"
+      }
+     ],
+     "next": "s02_isle__al4_finish_n"
+    },
+    {
+     "id": "al4_kiss",
+     "text": "扳过她的肩膀，吻她。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "kissed"
+      }
+     ],
+     "next": "s02_isle__al4_kiss_n"
+    },
+    {
+     "id": "al4_release",
+     "text": "「别为我偏。你的誓，比我重要。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "released"
+      }
+     ],
+     "next": "s02_isle__al4_release_n"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_half",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她终于转过头。风把她的金发吹得乱七八糟，有几缕粘在嘴角上。",
+   "next": "s02_isle__al4_half__2"
+  },
+  {
+   "id": "s02_isle__al4_half__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "……盾带。你还记得。\n我还没找到圣盘。我欠晨曦堂一个夜，欠了十一年。等我把它还上，等我能站直了跟你说——我再把这句话说完。",
+   "next": "s02_isle__al4_half__3"
+  },
+  {
+   "id": "s02_isle__al4_half__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她伸出手，又缩回去，最后只是把你衣领上的一粒沙子弹掉了。",
+   "next": "s02_isle__al4_half__4"
+  },
+  {
+   "id": "s02_isle__al4_half__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你等得了吗？",
+   "next": "s02_isle__al4_half__5"
+  },
+  {
+   "id": "s02_isle__al4_half__5",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你说等得了。她笑了，笑得像是终于卸下了一面很重的盾。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4_finish_n",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她深吸一口气，从第七句重新念起。「誓者不偏私。」念得很稳。第八句，第九句。\n念完了，她把额头抵在盾沿上，抵了很久。",
+   "next": "s02_isle__al4_finish_n__2"
+  },
+  {
+   "id": "s02_isle__al4_finish_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "……谢谢。你让我念完了。",
+   "next": "s02_isle__al4_finish_n__3"
+  },
+  {
+   "id": "s02_isle__al4_finish_n__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她没说谢什么。你们都知道。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4_kiss_n",
+   "type": "dialogue",
+   "background": "aldina_cliff_kiss.cg",
+   "text": "她僵了一瞬，然后吻了回来——又急又重，像一个守了太久的夜终于熬到了天亮。\n她的护手掉在石头上，当的一声。水底的钟又响了。她猛地退开，喘着气，眼睛却还看着你。",
+   "next": "s02_isle__al4_kiss_n__2"
+  },
+  {
+   "id": "s02_isle__al4_kiss_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_cliff_kiss.cg",
+   "text": "不是在这儿。不是在这口钟底下。\n……但不是不。你听清楚：不是不。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4_release_n",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她沉默了很久。",
+   "next": "s02_isle__al4_release_n__2"
+  },
+  {
+   "id": "s02_isle__al4_release_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "……你总是这样。把最难的那一半自己背走。",
+   "next": "s02_isle__al4_release_n__3"
+  },
+  {
+   "id": "s02_isle__al4_release_n__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她站起来，把盾背好。从你身边走过的时候，肩膀轻轻碰了你一下。",
+   "next": "s02_isle__al4_release_n__4"
+  },
+  {
+   "id": "s02_isle__al4_release_n__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "好。我不偏。……我试试。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4_cross",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "网角村的码头上来了一条外地的小船。船头站着一个披蓝披风的人，盾上的旭日被海风吹得发亮。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__3"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__4"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__5"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__6"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_cross__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "我听说岛上来了一个替钟母做事的外乡人。我猜是你。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__5"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__6"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_cross__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "灰烬渡口，盐雾港，现在是这里。每一次我追到黑布帮的货，你都在旁边。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__6"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_cross__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "我不想再猜了。跟我走。离开这座岛，我在晨曦堂替你说话——就说你是被逼的。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_isle__al4_cross__6"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4_cross__5",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "旅人。又是你。钟母的庙里有结界石，也许还有圣盘的线索。",
+   "next": "s02_isle__al4_cross__6"
+  },
+  {
+   "id": "s02_isle__al4_cross__6",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "水底的钟响了一下。她握紧了剑柄。",
+   "choices": [
+    {
+     "id": "al4c_refuse",
+     "text": "「我不是被逼的。从来都不是。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "refused_rescue"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__al4c_refuse_n"
+    },
+    {
+     "id": "al4c_tempt",
+     "text": "「你追了我三个港口。承认吧——你追的不是圣盘。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "dark_spark"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__al4c_tempt_n"
+    },
+    {
+     "id": "al4c_cruel",
+     "text": "「你的誓救不回一只丢了的盘子，也救不了我。回你的晨曦堂哭去吧。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -3
+      },
+      {
+       "kind": "reputation",
+       "faction": "old_god_cult",
+       "delta": 2
+      },
+      {
+       "kind": "reputation",
+       "faction": "net_village",
+       "delta": -1
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "cruel"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__al4c_cruel_n"
+    },
+    {
+     "id": "al4c_join",
+     "text": "「钟母的庙，一起去看看？」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat4",
+       "value": "allied"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_isle__al4c_join_n"
+    }
+   ]
+  },
+  {
+   "id": "s02_isle__al4c_refuse_n",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她闭了一下眼睛。",
+   "next": "s02_isle__al4c_refuse_n__2"
+  },
+  {
+   "id": "s02_isle__al4c_refuse_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "……我知道。我只是想听你亲口说一次。",
+   "next": "s02_isle__al4c_refuse_n__3"
+  },
+  {
+   "id": "s02_isle__al4c_refuse_n__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她转身上了船。船离岸三丈，她回头喊了一句什么，被风吹散了。你只听见最后两个字：「白隼。」",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4c_tempt_n",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她的手从剑柄上滑了下来。",
+   "next": "s02_isle__al4c_tempt_n__2"
+  },
+  {
+   "id": "s02_isle__al4c_tempt_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "……我追的是圣盘。",
+   "next": "s02_isle__al4c_tempt_n__3"
+  },
+  {
+   "id": "s02_isle__al4c_tempt_n__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你没说话，只是看着她。她的耳根一点点红了，红得比盾上的旭日还亮。",
+   "next": "s02_isle__al4c_tempt_n__4"
+  },
+  {
+   "id": "s02_isle__al4c_tempt_n__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "圣盘在白隼城。我要回白隼城了。……你要是敢跟来，就别让我在晨曦堂的台阶上看见你。",
+   "next": "s02_isle__al4c_tempt_n__5"
+  },
+  {
+   "id": "s02_isle__al4c_tempt_n__5",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "这句话怎么听，都像一张请帖。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4c_cruel_n",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她没有哭。她只是点了点头，好像终于把一笔账算清了。",
+   "next": "s02_isle__al4c_cruel_n__2"
+  },
+  {
+   "id": "s02_isle__al4c_cruel_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "好。下次见面，我不会再劝你。",
+   "next": "s02_isle__al4c_cruel_n__3"
+  },
+  {
+   "id": "s02_isle__al4c_cruel_n__3",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她的船开走的时候，船尾那面小小的旭日旗，被她亲手降了下来。",
+   "next": "s02_isle__hub"
+  },
+  {
+   "id": "s02_isle__al4c_join_n",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "一起。",
+   "next": "s02_isle__al4c_join_n__2"
+  },
+  {
+   "id": "s02_isle__al4c_join_n__2",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "她跳下船，盾在背上撞出一声闷响。",
+   "next": "s02_isle__al4c_join_n__3"
+  },
+  {
+   "id": "s02_isle__al4c_join_n__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "这是第三次了，旅人。一次是巧合，两次是缘分，三次……晨曦誓约里说，三次是该问名字的时候。",
+   "next": "s02_isle__al4c_join_n__4"
+  },
+  {
+   "id": "s02_isle__al4c_join_n__4",
+   "type": "dialogue",
+   "background": "sunken_bell_isle.scene_bg",
+   "text": "你告诉了她你的名字。她念了一遍，像念一句新的誓词。",
+   "next": "s02_isle__hub"
   },
   {
    "id": "s03_marta__audience",
@@ -11692,7 +12930,7 @@
    "id": "s06_night__wren_night",
    "type": "dialogue",
    "background": "wren_oath_night.cg",
-   "text": "她跪下来替你解靴带，就像三年前签约那天一样——只是这一次，解完了，她没有站起来，而是抬头看着你，等你说「谢谢」。\n你说了。她让你说了很多遍。侍奉和回报，是她的游戏，规则由她定，你只需要每一步都看着她的眼睛。\n后来她蜷在你的斗篷里，听着外面的潮声。水底的钟又响了一下，她没有发抖。",
+   "text": "她跪下来替你解靴带，和三年前签约那天一样。左脚，右脚，靴子并排放好，鞋尖朝外——她说这样你半夜要跑，伸脚就能穿上。\n只是这一次，解完了，她没有站起来。她仰头看着你，湿头发贴在脸上，等你说「谢谢」。你说了。她摇头：「不对，要叫名字。」你叫了，她才肯起身，膝盖上还沾着沙子。\n侍奉和回报是她的游戏，规则由她定：她替你解开一样东西，你就得替她解开一样；她亲你一下，你就得说一句真话。你说了很多句。有一句让她停了很久，把脸埋进你的斗篷里，肩膀一抖一抖的，分不清是笑还是别的。\n后来她蜷在你的斗篷里，听着外面的潮声。水底的钟又响了一下，她没有发抖。",
    "next": "s06_night__wren_night__2"
   },
   {
@@ -12358,7 +13596,7 @@
    "id": "s06_night__nyx_night",
    "type": "dialogue",
    "background": "nyx_contract_night.cg",
-   "text": "她领得很慢，像在一条一条念合同。每念一条，就停下来等你点头；你点了头，她才往下念。紫火在墙上烧出你们的影子，影子比人还要放肆。\n后半夜，火字一行一行熄灭了。她的尾巴缠在你手腕上，松松地，像一个随时可以解开的结。",
+   "text": "她领得很慢，像在一条一条念合同。第一条：指尖从你的喉结滑到锁骨，停住，「可以？」你点头。第二条：尾巴绕上你的手腕，绕了一圈半，「可以？」你点头，她才绕紧一点。\n紫火字在墙上一行一行亮起来，每念完一条，就熄一行。她的角抵着你的额头，呼出来的气有硫磺和蜂蜜的味道——她说那是从庙里偷的蜂蜜，三十年都没吃腻。\n念到最后几条，她自己也念不连贯了，含糊地说「这条……你自己读」。你读了。\n后半夜，火字全熄了。她的尾巴还缠在你手腕上，松松地，像一个随时可以解开的结。",
    "next": "s06_night__nyx_night__2"
   },
   {
@@ -12414,7 +13652,7 @@
    "id": "s06_night__nyx_night_lead__3",
    "type": "dialogue",
    "background": "nyx_contract_night.cg",
-   "text": "你领。她让你知道，她是真想看看你能把这份合同写到哪一页。天亮的时候，墙上还剩一行没熄的火字：「续约。」",
+   "text": "你领。你让她把尾巴放下，她放了，尾尖却一直在床单上不安分地敲；你让她别动，她动了一下，你就停，停到她咬着牙说「……不动了」。她掌心的火烧得乱七八糟，把枕头燎出一道焦边。\n天亮的时候，墙上还剩一行没熄的火字：「续约。」",
    "choices": [
     {
      "id": "lead_back",
@@ -12495,7 +13733,7 @@
     },
     {
      "id": "counter_cards",
-     "text": "「打牌。」",
+     "text": "「打牌。赢的人问问题。」",
      "effects": [
       {
        "kind": "relationship",
@@ -12850,7 +14088,7 @@
    "choices": [
     {
      "id": "tc_yes",
-     "text": "「……签。」",
+     "text": "「……签。名字写在哪儿？」",
      "effects": [
       {
        "kind": "flag",
@@ -12978,7 +14216,7 @@
    "id": "s06_night__nyx_tempt_night",
    "type": "dialogue",
    "background": "nyx_contract_night.cg",
-   "text": "她把这一夜当成合同的第一页来写，写得很仔细。她问一句，你答一句；你犹豫了，她就停下来等。她说「灰烬」是你们的停止词，她自己也守。\n天亮时，你手臂内侧多了一行烙上去的紫字。你走的路，从此和她的是同一条。",
+   "text": "她把这一夜当成合同的第一页来写。她问一句，你答一句：「怕吗？」「不怕。」「骗人。」你一犹豫，她就停下来，什么都不做，只是等。\n「灰烬」是你们的停止词，她自己也守。有一次是她先喊的——她的火燎到了你的手臂。她立刻熄了掌心，捧着你的手腕吹了很久，吹得自己都笑了。\n天亮时，你手臂内侧多了一行烙上去的紫字。你走的路，从此和她的是同一条。",
    "next": "s06_night__nyx_tempt_night__2"
   },
   {
@@ -13084,7 +14322,7 @@
    "id": "s06_night__nyx_tempt_free__3",
    "type": "dialogue",
    "background": "nyx_contract_night.cg",
-   "text": "天亮时她已经走了，窗台上留着半瓶酒，和一行很快就熄灭的紫字：「下次，我还是会开价。」",
+   "text": "那一夜她没有开价。她脱下那件总是半敞着的皮背心，叠好，放在窗台上，好像那是她身上唯一值钱的东西。她碰你的时候很小心，比签合同的时候小心得多。\n天亮时她已经走了，窗台上留着半瓶酒，和一行很快就熄灭的紫字：「下次，我还是会开价。」",
    "choices": [
     {
      "id": "tempt_free_back",
