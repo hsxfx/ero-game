@@ -148,7 +148,7 @@ export function validatePack(pack: Pack): ValidationReport {
       err("budget_mismatch", `${p}.budget.adjusted_xp`, `declared ${e.budget.adjusted_xp}, computed ${xp.adjusted}`);
     }
     const band = difficultyOf(xp.adjusted, e.party.size, e.party.level);
-    if (band !== e.difficulty) warn("difficulty_band", p, `declared ${e.difficulty} but adjusted XP ${xp.adjusted} is ${band} for party ${e.party.size}×L${e.party.level}`);
+    if (band !== e.difficulty && e.budget.simulated_win === undefined) warn("difficulty_band", p, `declared ${e.difficulty} but adjusted XP ${xp.adjusted} is ${band} for party ${e.party.size}×L${e.party.level}`);
   }
 
   // Flags / relationships

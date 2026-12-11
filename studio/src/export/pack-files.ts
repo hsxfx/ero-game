@@ -1,5 +1,6 @@
 import { strToU8, zipSync } from "fflate";
 import { isZh } from "../i18n/strings";
+import { balanceErrors, balanceReport, type BalanceStat } from "./balance";
 import { intimateQa } from "./intimate-qa";
 import { languageGate } from "./language-gate";
 import { styleReport } from "./style-report";
@@ -67,6 +68,8 @@ export interface ExportResult {
   report: RuntimeReport;
   /** Locked writing-rule warnings (export/style-report.ts); they never block the export. */
   style: string[];
+  /** Simulated win rates per encounter (export/balance.ts); a fight outside its band fails the report. */
+  balance: BalanceStat[];
 }
 
 /**
@@ -102,12 +105,14 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   // Shipped packs are zh-CN; other languages are dev fixtures, where the QA findings only warn.
   const qa = intimateQa(pack);
   const qaBlocks = isZh(pack.manifest.language);
+  const balance = balanceReport(pack, runtime);
+  const unbalanced = balanceErrors(balance);
   const report: RuntimeReport = {
-    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0),
-    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : [])],
+    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0) && unbalanced.length === 0,
+    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
-  return { files, runtime, notes, report, style: styleReport(pack) };
+  return { files, runtime, notes, report, style: styleReport(pack), balance };
 }
 
 export interface StudioModel {
