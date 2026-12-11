@@ -94,3 +94,10 @@ Game data references art slot ids (`lyria.portrait.smile`), resolved through `ar
 ## Audio
 
 Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; 音频设置 (title screen, or 音频 in the top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
+
+## Loading and build size
+
+- Bundled pack art is imported as lossy WebP (quality 0.8) capped at 2048 px (`[importer_defaults]` in `project.godot`); `tools/sync_packs.sh` keeps PNG UI art (frames, icons, rings) lossless. The web `index.pck` dropped from ~95 MB to ~20 MB; CI fails the export above 40 MiB.
+- The sync server sends the web build brotli- or gzip-compressed (wasm ~34 MB → ~6.5 MB) with ETag revalidation, so a phone's first load is ~26 MB and later loads are mostly `304`s.
+- `ArtResolver.texture` keeps the 24 most recently used textures; crop fallbacks are `AtlasTexture` regions instead of copied images. `prefetch()` starts loading upcoming scene backgrounds and speaker portraits (from the title screen, on entering a chapter, and on every dialogue node) on worker threads, or one per frame on the no-thread web build.
+- Boot prints `startup: title after N ms`.

@@ -164,3 +164,36 @@ func test_bad_art_refs_warn() -> void:
 	a.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [{"id": "p.portrait", "subject": "p", "type": "portrait", "status": "needed"}]})
 	var w := PackValidator.art_warnings({"characters": [{"id": "p", "kind": "pc", "art": {"portrait": "p.portrait", "bust": "ghost.bust", "full": "not-an-id"}}]}, a)
 	eq(w.size(), 2, "two warnings: %s" % str(w))
+
+
+func test_crop_is_an_atlas_region() -> void:
+	var a := _ch01()
+	var only_full := ArtResolver.new()
+	only_full.art_dir = a.art_dir
+	only_full.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [a.slots["lyria.full"]]})
+	var bust := only_full.texture("lyria.bust")
+	ok(bust is AtlasTexture, "crop fallback is an AtlasTexture, not a copied image")
+	if bust is AtlasTexture:
+		var full: Texture2D = (bust as AtlasTexture).atlas
+		var c: Rect2 = ArtResolver.CROPS["bust"]
+		eq(bust.get_size(), (c.size * Vector2(full.get_size())).floor(), "region size follows the crop rect")
+		ok(bust.get_image() != null, "region image readable (tokens are cut from it)")
+
+
+func test_texture_cache_is_bounded_and_prefetch_pumps() -> void:
+	var a := _ch01()
+	var ids: Array = a.slots.keys().filter(func(id): return a.resolve(id).path != "")
+	ok(ids.size() > ArtResolver.CACHE_MAX, "enough slots to overflow the cache")
+	var few := ids.slice(0, 3)
+	a.prefetch(few)
+	eq(a.pending_prefetches(), 3, "loose files queue for pumping")
+	a.prefetch(few)
+	eq(a.pending_prefetches(), 3, "prefetching twice does not queue twice")
+	for i in 3:
+		a.pump()
+	eq(a.pending_prefetches(), 0, "one texture per pump")
+	ok(a._tex_cache.has(few[0]), "prefetched texture cached")
+	for id in ids.slice(0, ArtResolver.CACHE_MAX + 4):
+		a.texture(id)
+	eq(a._tex_cache.size(), ArtResolver.CACHE_MAX, "cache capped")
+	ok(not a._tex_cache.has(ids[0]), "least recently used evicted")

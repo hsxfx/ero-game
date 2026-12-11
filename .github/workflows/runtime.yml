@@ -297,6 +297,15 @@ jobs:
           cd "$RUNNER_TEMP/websmoke" && npm init -y > /dev/null && npm i -q --no-audit --no-fund playwright-core@1.49
           node web_smoke.mjs "$GITHUB_WORKSPACE/build/web" "$(command -v google-chrome || command -v chromium)" | grep -v "^\[console\]   "
 
+      # Phones download the web build over mobile data: keep it in check (pack art is lossy WebP
+      # capped at 2048 px; the sync server serves wasm/pck brotli-compressed).
+      - name: Web build size budget
+        run: |
+          pck=$(stat -c %s build/web/index.pck); wasm=$(stat -c %s build/web/index.wasm)
+          wasm_br=$(node -e "const z=require('zlib');process.stdout.write(String(z.brotliCompressSync(require('fs').readFileSync('build/web/index.wasm'),{params:{[z.constants.BROTLI_PARAM_QUALITY]:5}}).length))")
+          echo "index.pck $((pck / 1048576)) MiB, index.wasm $((wasm / 1048576)) MiB ($((wasm_br / 1048576)) MiB brotli)" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$pck" -lt $((40 * 1048576)) || { echo "::error::index.pck over the 40 MiB budget"; exit 1; }
+
       - name: Exported Windows build is a PE64 with the game embedded
         run: |
           file build/windows/ero-game.exe | tee /dev/stderr | grep -qE "PE32\+ executable.*GUI.*x86-64"

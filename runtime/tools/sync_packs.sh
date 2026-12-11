@@ -13,5 +13,10 @@ for dir in "$src"/*/; do
   [ -f "$dir/manifest.json" ] || { echo "skip $id (no manifest.json)"; continue; }
   rm -rf "${dst:?}/$id"
   cp -r "$dir" "$dst/$id"
+  # Photos (jpg) use the project's lossy WebP import default; UI art (png: frames, icons, rings)
+  # stays lossless so nine-slice borders and thin lines don't pick up artifacts.
+  find "$dst/$id" -name '*.png' | while read -r f; do
+    [ -f "$f.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\n' > "$f.import"
+  done
   echo "bundled $id"
 done

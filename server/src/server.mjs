@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
+import { promisify } from "node:util";
+import zlib from "node:zlib";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { timingSafeEqual, createHash } from "node:crypto";
 import { checksum, parseGodotJson } from "./canon.mjs";
@@ -21,6 +23,23 @@ const MIME = {
   ".webmanifest": "application/manifest+json",
   ".css": "text/css; charset=utf-8",
 };
+
+const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".wasm", ".pck", ".json", ".svg", ".css", ".webmanifest"]);
+const brotli = promisify(zlib.brotliCompress);
+const gzip = promisify(zlib.gzip);
+
+function pickEncoding(accept = "") {
+  const offered = new Map();
+  for (const part of String(accept).split(",")) {
+    const [name, ...params] = part.trim().toLowerCase().split(";");
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+    offered.set(name, q ? Number(q.slice(2)) : 1);
+  }
+  for (const enc of ["br", "gzip"]) {
+    if ((offered.get(enc) ?? offered.get("*") ?? 0) > 0) return enc;
+  }
+  return "";
+}
 
 class HttpError extends Error {
   constructor(status, code, extra = {}) {
@@ -146,13 +165,42 @@ export async function buildServer(opts) {
     }
     if (!st.isFile()) throw new HttpError(404, "not_found");
     const ext = extname(file).toLowerCase();
-    res.writeHead(200, {
+    const etag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+    const headers = {
       "Content-Type": MIME[ext] ?? "application/octet-stream",
-      "Content-Length": st.size,
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=300",
-    });
+      ETag: etag,
+      Vary: "Accept-Encoding",
+    };
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers);
+      return res.end();
+    }
+    const enc = COMPRESSIBLE.has(ext) && st.size >= 1024 ? pickEncoding(req.headers["accept-encoding"]) : "";
+    if (enc) {
+      const body = await compressed(file, st, enc);
+      res.writeHead(200, { ...headers, "Content-Encoding": enc, "Content-Length": body.length });
+      return res.end(req.method === "HEAD" ? undefined : body);
+    }
+    res.writeHead(200, { ...headers, "Content-Length": st.size });
     if (req.method === "HEAD") return res.end();
     createReadStream(file).pipe(res);
+  }
+
+  // The Godot wasm is ~34 MB raw and ~6 MB as brotli; phones on mobile data feel that most.
+  // Compressed bodies are built once per file version and kept in memory.
+  const compressCache = new Map();
+  async function compressed(file, st, enc) {
+    const key = `${file}\0${enc}`;
+    const hit = compressCache.get(key);
+    if (hit && hit.size === st.size && hit.mtimeMs === st.mtimeMs) return hit.body;
+    const raw = await readFile(file);
+    const body =
+      enc === "br"
+        ? await brotli(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } })
+        : await gzip(raw, { level: 6 });
+    compressCache.set(key, { size: st.size, mtimeMs: st.mtimeMs, body });
+    return body;
   }
 
   const server = createServer(async (req, res) => {

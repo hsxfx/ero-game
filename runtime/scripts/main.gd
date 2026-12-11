@@ -93,6 +93,7 @@ func _ready() -> void:
 		_smoke_test.call_deferred()
 		return
 	_show_title()
+	print("startup: title after %d ms" % Time.get_ticks_msec())
 	if "--demo" in OS.get_cmdline_user_args():
 		_demo.call_deferred()
 
@@ -102,6 +103,8 @@ func _process(delta: float) -> void:
 		_toast_t -= delta
 		if _toast_t <= 0:
 			toast.text = ""
+	if Game.pack != null:
+		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
 		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
@@ -249,6 +252,9 @@ func _show_title() -> void:
 		v.add_child(UiKit.button("返回游戏", _resume_game))
 	root_ui.add_child(bg)
 	root_ui.move_child(bg, 0)
+	var first := Game.pack.chapter(Game.pack.entry_chapter_id())
+	Game.pack.art.prefetch([str(first.get("map", {}).get("background", ""))])
+	_prefetch_nodes([str(first.get("entry_node", ""))])
 	UiKit.focus_later(v.get_child(4) as Button)
 	AudioBus.on_title()
 
@@ -303,10 +309,51 @@ func _enter_chapter() -> void:
 	dialogue.visible = false
 	dialogue.bind(Game.runner, Game.pack)
 	Game.runner.combat_requested.connect(_on_combat_requested)
+	Game.runner.node_changed.connect(func(_v): _prefetch_nodes(next_node_ids(Game.runner.node)))
+	_prefetch_chapter()
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
 	AudioBus.on_map(Game.state.chapter_id)
 	wiki_panel.bind(Game.wiki, Game.state)
+
+
+## Every node id a node can lead to (choices, check outcomes, branches), at any depth.
+static func next_node_ids(v: Variant, out: Array = []) -> Array:
+	if v is Dictionary:
+		for k in v:
+			if k == "next" and v[k] is String and v[k] != "" and not v[k] in out:
+				out.append(v[k])
+			else:
+				next_node_ids(v[k], out)
+	elif v is Array:
+		for e in v:
+			next_node_ids(e, out)
+	return out
+
+
+## Backgrounds and speaker portraits of upcoming nodes load while the player is still reading.
+func _prefetch_nodes(node_ids: Array) -> void:
+	var pack := Game.pack
+	var ids: Array = []
+	for nid in node_ids:
+		var n := pack.node(str(nid))
+		if n.is_empty():
+			continue
+		ids.append(str(n.get("background", "")))
+		var sp := str(n.get("speaker", ""))
+		if n.has("portrait"):
+			ids.append(str(n.portrait))
+		elif sp != "":
+			ids.append(pack.character_art_id(sp, "portrait"))
+	pack.art.prefetch(ids)
+
+
+func _prefetch_chapter() -> void:
+	var ids: Array = []
+	for c in Game.state.party():
+		ids.append(Game.pack.character_art_id(c.id, "portrait"))
+	Game.pack.art.prefetch(ids)
+	_prefetch_nodes(world.visible_hotspots().map(func(h): return str(h.get("node", ""))))
 
 
 func _on_hotspot(h: Dictionary) -> void:

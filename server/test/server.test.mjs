@@ -4,6 +4,8 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { request } from "node:http";
+import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { buildServer } from "../src/server.mjs";
 
 const TOKEN = "test-token-0123456789abcdef";
@@ -16,6 +18,7 @@ before(async () => {
   await mkdir(web);
   await writeFile(join(web, "index.html"), "<html>game</html>");
   await writeFile(join(web, "index.wasm"), Buffer.from([0, 97, 115, 109]));
+  await writeFile(join(web, "index.js"), "console.log('godot');\n".repeat(400));
   await writeFile(join(dir, "secret.txt"), "nope");
   ({ server } = await buildServer({ token: TOKEN, dataDir: join(dir, "data"), webRoot: web, maxBodyBytes: 256 * 1024 }));
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -138,4 +141,35 @@ test("serves the web build with wasm MIME and blocks traversal", async () => {
   }
   r = await fetch(base + "/index.html", { method: "POST" });
   assert.equal(r.status, 405);
+});
+
+function raw(path, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const req = request(base + path, { headers }, (res) => {
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+test("compresses the web build for clients that accept it, with ETag revalidation", async () => {
+  const plain = await raw("/index.js");
+  assert.equal(plain.headers["content-encoding"], undefined);
+  const js = plain.body.toString();
+  const br = await raw("/index.js", { "Accept-Encoding": "gzip, deflate, br" });
+  assert.equal(br.headers["content-encoding"], "br");
+  assert.equal(br.headers.vary, "Accept-Encoding");
+  assert.ok(br.body.length < js.length / 4);
+  assert.equal(brotliDecompressSync(br.body).toString(), js);
+  const gz = await raw("/index.js", { "Accept-Encoding": "gzip, br;q=0" });
+  assert.equal(gz.headers["content-encoding"], "gzip");
+  assert.equal(gunzipSync(gz.body).toString(), js);
+  const again = await raw("/index.js", { "If-None-Match": plain.headers.etag });
+  assert.equal(again.status, 304);
+  assert.equal(again.body.length, 0);
+  // Tiny files are not worth compressing.
+  assert.equal((await raw("/index.wasm", { "Accept-Encoding": "br" })).headers["content-encoding"], undefined);
 });
