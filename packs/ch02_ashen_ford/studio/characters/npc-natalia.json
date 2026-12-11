@@ -1,0 +1,60 @@
+{
+  "id": "natalia",
+  "kind": "npc",
+  "name": "娜塔莉亚",
+  "age": 36,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "莫德雷的副手兼账房，成年人类女性，三十六岁。黑发盘成发髻插一支铅笔，金丝眼镜，深红色收腰外套，指尖总有墨迹。笑得很少，算得很快。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "black_bun",
+      "spectacles",
+      "crimson_coat",
+      "ink_stains",
+      "fixer"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 9,
+    "dex": 12,
+    "con": 10,
+    "int": 17,
+    "wis": 13,
+    "cha": 14
+  },
+  "ac": 11,
+  "hp": 9,
+  "skills": [
+    "insight",
+    "deception",
+    "investigation"
+  ],
+  "personality": "对莫德雷忠诚到一半：她想要他的位置。欣赏有野心的人，把欲望当作交易的一部分，从不假装那是爱。",
+  "voice": {
+    "style": "冷静、精确、带一点讽刺。",
+    "samples": [
+      "三成。少一个铜子都不谈。",
+      "我们都清楚这是什么，不是吗？"
+    ]
+  },
+  "desires": [
+    "莫德雷的位置",
+    "干净的账",
+    "一个配得上她的同谋"
+  ],
+  "artSlots": [
+    "natalia.portrait"
+  ],
+  "tags": [
+    "villain_patron",
+    "nsfw_partner"
+  ],
+  "values": {
+    "good_evil": -1
+  }
+}

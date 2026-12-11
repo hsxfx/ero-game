@@ -1,0 +1,161 @@
+{
+ "schema_version": "0.1.0",
+ "id": "ch02_ashen_ford",
+ "version": "0.1.0",
+ "title": "第二章：灰烬渡口",
+ "description": "承接第一章四种结局。银枝河下游的灰烬渡口，黑布帮执事莫德雷握着葳恩哥哥的借据。站在关税站还是黑布帮一边，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+ "adult_only": true,
+ "language": "zh-CN",
+ "authors": [
+  "ero-game chapter 2 (Studio export)"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "ch02"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "wren"
+  ],
+  "inventory": {},
+  "gold": 15,
+  "flags": {
+   "path": "undecided",
+   "chapter1_ending": "",
+   "companion_chosen": "",
+   "lyria_betrayed": false,
+   "lantern_restored": false,
+   "lantern_sold": false,
+   "gorrick_fate": "",
+   "owes_rhaedric": false,
+   "aldina_sworn": false,
+   "nyx_pact": false,
+   "lyria_lover": false,
+   "brom_lover": false,
+   "wren_lover": false,
+   "aldina_lover": false,
+   "nyx_lover": false,
+   "robbed_oswin": false,
+   "ward_bonded": false,
+   "ch01_imported": false,
+   "chapter2_result": "",
+   "chapter2_ending": "",
+   "spotted_lookouts": false,
+   "met_mordrey": false,
+   "mordrey_hostile": false,
+   "mordrey_job": false,
+   "knows_iou_chest": false,
+   "ivette_met": false,
+   "ivette_joined": false,
+   "ivette_flirted": false,
+   "ivette_night_done": false,
+   "ivette_lover": false,
+   "ivette_asked_no": false,
+   "knows_ivette_father": false,
+   "ivette_turned_down": false,
+   "wren_fear_known": false,
+   "wren_debt_paid": false,
+   "wren_debt_resolved": false,
+   "wren_alone": false,
+   "wren_leveraged": false,
+   "wren_left": false,
+   "corin_redeemed": false,
+   "corin_works": false,
+   "owns_corin_debt": false,
+   "corin_fled": false,
+   "wren_asked_no": false,
+   "wren_bonded": false,
+   "wren_turned_down": false,
+   "natalia_done": false,
+   "natalia_partner": false,
+   "natalia_lover": false,
+   "natalia_spurned": false,
+   "dorn_fate": "",
+   "recovered_some_stones": false,
+   "stole_iou": false,
+   "sergeant_fate": "",
+   "owes_natalia": false,
+   "owes_mordrey": false,
+   "aldina_left_ch2": false,
+   "bloodline_hidden_infernal": false
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  },
+  "carry": {
+   "from_pack": "ch01_elven_border_tavern",
+   "flags": [
+    "path",
+    "chapter1_ending",
+    "companion_chosen",
+    "lyria_betrayed",
+    "lantern_restored",
+    "lantern_sold",
+    "gorrick_fate",
+    "owes_rhaedric",
+    "aldina_sworn",
+    "nyx_pact",
+    "lyria_lover",
+    "brom_lover",
+    "wren_lover",
+    "aldina_lover",
+    "nyx_lover",
+    "robbed_oswin",
+    "ward_bonded"
+   ],
+   "characters": [
+    "pc_default",
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx"
+   ]
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "river_wardens",
+   "name": "银枝河关税站",
+   "initial": 0,
+   "description": "守着银枝河下游的精灵关税站与他们的卫兵。英雄线的「声望」。"
+  },
+  {
+   "id": "black_cloth",
+   "name": "黑布帮",
+   "initial": 0,
+   "description": "控制河道的走私团伙，地区执事是莫德雷。恶徒线的「恶名」。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json",
+  "rules.json"
+ ]
+}

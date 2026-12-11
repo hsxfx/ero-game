@@ -1684,7 +1684,7 @@
       "choices": [
         {
           "id": "ledger_buy",
-          "text": "付十金。",
+          "text": "数出十枚金币，一枚一枚摞在他膝头：「成交。」",
           "requires": [
             {
               "stat": "gold",
@@ -1802,7 +1802,7 @@
         },
         {
           "id": "ledger_leave",
-          "text": "「不感兴趣。」",
+          "text": "「别人的烂账，我自己的都还没算完。」",
           "goto": "s04_evening:hub"
         }
       ]

@@ -6,6 +6,7 @@ chapter: 2
 level: 2
 party_size: 3
 language: zh-CN
+pc_name: 旅人
 tone: 紧张, 暧昧, 道德灰色
 themes: 第一章的后果, 忠诚的代价, 河上的秩序与黑布会
 

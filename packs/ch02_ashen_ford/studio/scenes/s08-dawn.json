@@ -1,0 +1,464 @@
+{
+  "id": "s08_dawn",
+  "title": "渡口的清晨",
+  "location": "ashen_ford",
+  "art": "ashen_ford.scene_bg.dawn",
+  "nodes": [
+    {
+      "id": "dawn",
+      "lines": [
+        {
+          "text": "天亮了。灰烬渡口的灰旗，一夜之间少了一半——或者多了一倍。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。我想好了。侍从约……我想重新立一次。这次不是因为谁欠谁。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "relationship": "wren",
+              "gte": 6
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。我还在。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "relationship": "wren",
+              "lte": 5
+            }
+          ]
+        },
+        {
+          "text": "葳恩的位置空着。码头上有人说，看见一个栗色头发的姑娘搭上了往北的船。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "船夫在喊开船，嗓子被晨雾泡得发哑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dawn_talk",
+          "text": "[说服·道德骰] 把伙伴们叫到一起：「下一程，还跟我走吗？」",
+          "check": {
+            "id": "chk_dawn_party",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ivette",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "lyria",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "lyria",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_go",
+          "text": "什么都不说，把第一只箱子扛上船。愿意的人，自然会跟上。",
+          "goto": "dawn_grey"
+        }
+      ]
+    },
+    {
+      "id": "dawn_good",
+      "lines": [
+        {
+          "text": "你说的是真心话。他们听出来了。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "我跟你。不是因为欠你什么。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "我的船还缺个会撑篙的。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "旭日在上，我的誓约仍在。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "真心话？真恶心。……我还是跟着吧，你欠我的还没还完。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "不知道是谁先笑了，然后船头船尾都是笑声。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_grey",
+      "lines": [
+        {
+          "text": "没人多说什么。行李装上了船。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "下一站有酒吗？那我去。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "走吧，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "缆绳解开了，船身轻轻一晃。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_evil",
+      "lines": [
+        {
+          "text": "你说的是利益，不是情义。有人听进去了，有人没有。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这才像话。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……我会跟到下一个镇子。之后，看你。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "钱给够就行。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "之后很久，没人再说话。只有船桨划水的声音。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "ending_hub",
+      "lines": [
+        {
+          "text": "船要开了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "to_hero_jailed",
+          "text": "回头看一眼关税站：莫德雷在牢里。",
+          "requires": [
+            {
+              "flag": "chapter2_result",
+              "eq": "hero_mordrey_jailed"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_jailed"
+        },
+        {
+          "id": "to_hero_secured",
+          "text": "回头看一眼关税站：结界石保住了，莫德雷还在河上。",
+          "requires": [
+            {
+              "flag": "chapter2_result",
+              "eq": "hero_secured"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_secured"
+        },
+        {
+          "id": "to_hero_lost",
+          "text": "回头看一眼关税站：仓库空了，可你还活着。",
+          "requires": [
+            {
+              "flag": "chapter2_result",
+              "eq": "hero_stones_lost"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_lost"
+        },
+        {
+          "id": "to_villain_delivered",
+          "text": "回头看一眼税馆：莫德雷在窗口朝你举杯。",
+          "requires": [
+            {
+              "flag": "chapter2_result",
+              "eq": "villain_delivered"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_delivered"
+        },
+        {
+          "id": "to_villain_bailed",
+          "text": "回头看一眼地牢：你欠下的账，迟早要还。",
+          "requires": [
+            {
+              "flag": "chapter2_result",
+              "eq": "villain_caught_bailed"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_bailed"
+        }
+      ]
+    },
+    {
+      "id": "end_hero_jailed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_ending",
+          "value": "hero_mordrey_jailed"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "黑布帮在银枝河下游的执事进了牢。关税站的人说，你的名字会传到河口。"
+        },
+        {
+          "text": "【第二章 · 完】英雄线：灰执事落网。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_secured",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_ending",
+          "value": "hero_stones_secured"
+        }
+      ],
+      "lines": [
+        {
+          "text": "结界石回到了关税站。莫德雷逃了——但他知道你在找他。"
+        },
+        {
+          "text": "【第二章 · 完】英雄线：守住了货，放走了人。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_ending",
+          "value": "hero_stones_lost"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你输了一仗。结界石没了，莫德雷笑着走了。可你还站着，伙伴们也还在。"
+        },
+        {
+          "text": "【第二章 · 完】英雄线：惨败而归，来日再算。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_delivered",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_ending",
+          "value": "villain_mordrey_promoted"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "货安全送到。莫德雷在账本上给你添了一行，黑布帮的灰旗为你让路。"
+        },
+        {
+          "text": "莫德雷背后，娜塔莉亚冲你眨了眨眼。她的账，和他的不是同一本。",
+          "requires": [
+            {
+              "flag": "natalia_partner",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第二章 · 完】恶徒线：黑布帮的新红人。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_bailed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_ending",
+          "value": "villain_in_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你从牢里出来了，欠着一笔算不清的账。黑布帮记着，关税站也记着。"
+        },
+        {
+          "text": "【第二章 · 完】恶徒线：一身债，一条命。"
+        }
+      ],
+      "end": "chapter_complete"
+    }
+  ]
+}

@@ -2767,7 +2767,7 @@
     },
     {
      "id": "lyria_to_decide",
-     "text": "「让我想一下。」",
+     "text": "「别急着拉弓。我先想想，今晚该带谁下地窖。」",
      "requires": [
       {
        "kind": "flag",
@@ -3145,7 +3145,7 @@
     },
     {
      "id": "brom_to_decide",
-     "text": "「让我想一下。」",
+     "text": "拍拍他的斧柄：「留着力气。我还没决定带谁。」",
      "requires": [
       {
        "kind": "flag",
@@ -3274,7 +3274,7 @@
    "choices": [
     {
      "id": "lyria_refused_to_brom",
-     "text": "去找布洛姆。",
+     "text": "闻了闻自己的袖口，苦笑着走向吧台尽头的布洛姆。",
      "requires": [
       {
        "kind": "not_flag",
@@ -3990,11 +3990,11 @@
    "id": "s04_evening__rest",
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
-   "text": "房间在树的二层，窗外就是结界灯的青光。床铺是苔藓和羊毛的，软得不像话。\n你闭上眼睛。",
+   "text": "房间在树的二层，窗外就是结界灯的青光。床铺是苔藓和羊毛的，软得不像话。\n青光透过眼皮，像有人在很远的地方提着灯走来走去。你闭上眼睛。",
    "choices": [
     {
      "id": "rest_dream",
-     "text": "（睡着）",
+     "text": "（任由苔藓床把你拖进梦里）",
      "requires": [
       {
        "kind": "flag",
@@ -4045,7 +4045,7 @@
    "choices": [
     {
      "id": "brief_cloak",
-     "text": "穿上斗篷。",
+     "text": "把斗篷抖开披上，兜帽压到眉毛：「结果，你会有的。」",
      "effects": [
       {
        "kind": "modifier",
@@ -4725,7 +4725,7 @@
     },
     {
      "id": "dance_watch_leave",
-     "text": "鼓掌，回到大堂。",
+     "text": "鼓掌，把第二枚银币压在台沿，转身回大堂。",
      "effects": [
       {
        "kind": "relationship",
@@ -4844,7 +4844,7 @@
    "choices": [
     {
      "id": "wager_arm_go",
-     "text": "[运动] 发力。",
+     "text": "[运动] 咬紧牙关，把整条胳膊的力气压上去。",
      "check": {
       "id": "chk_wager_armwrestle",
       "dc": 14,
@@ -6418,7 +6418,7 @@
    "choices": [
     {
      "id": "honey_exit_debut",
-     "text": "回到大堂。",
+     "text": "整了整衣领，回到大堂，装作什么都没发生过。",
      "requires": [
       {
        "kind": "flag",
@@ -6431,7 +6431,7 @@
     },
     {
      "id": "honey_exit_evening_hero",
-     "text": "回到大堂。",
+     "text": "整了整衣领，回到大堂，装作什么都没发生过。",
      "requires": [
       {
        "kind": "flag",
@@ -6444,7 +6444,7 @@
     },
     {
      "id": "honey_exit_evening_villain",
-     "text": "回到大堂。",
+     "text": "整了整衣领，回到大堂，装作什么都没发生过。",
      "requires": [
       {
        "kind": "flag",
@@ -7119,7 +7119,7 @@
     },
     {
      "id": "spot_charge",
-     "text": "直接冲下去。",
+     "text": "不等了。踩着楼梯一跃而下：「谁先动刀，谁先倒！」",
      "next": "s06_cellar_fight__hero_fight"
     }
    ]
@@ -7266,7 +7266,7 @@
    "id": "s06_cellar_fight__gorrick_surrenders__4",
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
-   "text": "他抬起头，等你决定他的命运。",
+   "text": "他抬起头，碎牙间漏着风，眼睛一直往你的剑尖上瞟。",
    "choices": [
     {
      "id": "gorrick_interrogate",
@@ -7917,7 +7917,7 @@
     },
     {
      "id": "villain_attack",
-     "text": "拔剑。",
+     "text": "不废话了。拔剑，打出给地道里的信号。",
      "next": "s06_cellar_fight__villain_fight"
     }
    ]
@@ -8017,7 +8017,7 @@
    "id": "s06_cellar_fight__faelan_surrenders__4",
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
-   "text": "他抬起头，等你决定他的命运。",
+   "text": "他抬起头，没有求第二遍，只是把手按在胸甲内侧——那里大概缝着儿子的画像。",
    "choices": [
     {
      "id": "faelan_kill",
@@ -8680,7 +8680,7 @@
    "id": "s07_aftermath__hero_night_hub",
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
-   "text": "夜还很长。\n你想怎么度过它？",
+   "text": "楼下的琴声停了，酒馆里只剩结界灯嗡嗡的低鸣。\n你的手还在发抖——是打完架的那种抖。这样的夜，一个人睡不着。",
    "choices": [
     {
      "id": "hn_aldina",
@@ -8851,7 +8851,7 @@
     },
     {
      "id": "hero_end_choice",
-     "text": "回房间睡到中午。",
+     "text": "谁也不找了。回房间，一觉睡到中午。",
      "next": "s07_aftermath__hero_end"
     }
    ]
@@ -9034,7 +9034,7 @@
     },
     {
      "id": "rite_end",
-     "text": "在她身边睡去。",
+     "text": "把脸埋进她带着灯油味的发间，就这样睡去。",
      "effects": [
       {
        "kind": "relationship",
@@ -9168,7 +9168,7 @@
     },
     {
      "id": "overwhelm_end",
-     "text": "昏睡过去。",
+     "text": "光还在血管里嗡嗡作响，你在她怀里昏睡过去。",
      "effects": [
       {
        "kind": "relationship",
@@ -9439,7 +9439,7 @@
    "id": "s07_aftermath__villain_night_hub",
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
-   "text": "夜还很长。\n你想怎么度过它？",
+   "text": "金币袋压在桌上，沉得像一个还没被发现的秘密。\n楼下有人在议论地窖的血迹。你不想下去听，也不想一个人待着。",
    "choices": [
     {
      "id": "vn_nyx",
@@ -9800,7 +9800,7 @@
     },
     {
      "id": "pact_end",
-     "text": "在金币堆里睡去。",
+     "text": "踢开硌腰的金币，枕着他的胳膊睡去——刀还挂在手边。",
      "effects": [
       {
        "kind": "relationship",
@@ -10111,7 +10111,7 @@
    "choices": [
     {
      "id": "night_end_hero",
-     "text": "天亮了。",
+     "text": "晨钟响了。下楼去见梅莉丝。",
      "requires": [
       {
        "kind": "flag",
@@ -10124,7 +10124,7 @@
     },
     {
      "id": "night_end_villain",
-     "text": "天亮了。",
+     "text": "晨钟响了。下楼去找雷德里克对账。",
      "requires": [
       {
        "kind": "flag",
@@ -10161,7 +10161,7 @@
    "choices": [
     {
      "id": "night_lyria_refused_hero",
-     "text": "回到楼下。",
+     "text": "对着关上的门站了一会儿，才下楼。",
      "requires": [
       {
        "kind": "flag",
@@ -10174,7 +10174,7 @@
     },
     {
      "id": "night_lyria_refused_villain",
-     "text": "回到楼下。",
+     "text": "对着关上的门站了一会儿，才下楼。",
      "requires": [
       {
        "kind": "flag",
@@ -10211,7 +10211,7 @@
    "choices": [
     {
      "id": "night_brom_refused_hero",
-     "text": "回到楼下。",
+     "text": "听着门后很快响起的鼾声，笑着下楼。",
      "requires": [
       {
        "kind": "flag",
@@ -10224,7 +10224,7 @@
     },
     {
      "id": "night_brom_refused_villain",
-     "text": "回到楼下。",
+     "text": "听着门后很快响起的鼾声，笑着下楼。",
      "requires": [
       {
        "kind": "flag",
@@ -12475,7 +12475,7 @@
    "choices": [
     {
      "id": "ledger_buy",
-     "text": "付十金。",
+     "text": "数出十枚金币，一枚一枚摞在他膝头：「成交。」",
      "requires": [
       {
        "kind": "gold",
@@ -12599,7 +12599,7 @@
     },
     {
      "id": "ledger_leave",
-     "text": "「不感兴趣。」",
+     "text": "「别人的烂账，我自己的都还没算完。」",
      "next": "s04_evening__hub"
     }
    ]

@@ -427,7 +427,7 @@
         },
         {
           "id": "lyria_to_decide",
-          "text": "「让我想一下。」",
+          "text": "「别急着拉弓。我先想想，今晚该带谁下地窖。」",
           "requires": [
             {
               "flag": "met_brom",
@@ -732,7 +732,7 @@
         },
         {
           "id": "brom_to_decide",
-          "text": "「让我想一下。」",
+          "text": "拍拍他的斧柄：「留着力气。我还没决定带谁。」",
           "requires": [
             {
               "flag": "met_lyria",
@@ -861,7 +861,7 @@
       "choices": [
         {
           "id": "lyria_refused_to_brom",
-          "text": "去找布洛姆。",
+          "text": "闻了闻自己的袖口，苦笑着走向吧台尽头的布洛姆。",
           "requires": [
             {
               "flag": "met_brom",

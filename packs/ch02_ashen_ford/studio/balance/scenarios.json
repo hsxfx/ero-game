@@ -1,0 +1,84 @@
+{
+  "settings": {
+    "maxRounds": 20,
+    "packTacticsUptime": 0.6,
+    "rangedTargetWeight": 0.5,
+    "defendTargetWeight": 1.6
+  },
+  "scenarios": [
+    {
+      "id": "raid_lyria",
+      "label": "英雄线仓库突袭（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_warehouse_raid",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "raid_brom",
+      "label": "英雄线仓库突袭（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_warehouse_raid",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "raid_ivette",
+      "label": "英雄线仓库突袭（主角 + 葳恩 + 伊薇特）",
+      "encounter": "enc_warehouse_raid",
+      "companion": "ivette",
+      "gate": true
+    },
+    {
+      "id": "raid_alone",
+      "label": "英雄线：葳恩离队且无伙伴（压力测试）",
+      "encounter": "enc_warehouse_raid",
+      "retainers": false
+    },
+    {
+      "id": "patrol_brom",
+      "label": "恶徒线押货遇巡（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_warehouse_patrol",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "patrol_nyx",
+      "label": "恶徒线押货遇巡（主角 + 葳恩 + 妮克丝）",
+      "encounter": "enc_warehouse_patrol",
+      "companion": "nyx",
+      "gate": true
+    },
+    {
+      "id": "patrol_tipoff_brom",
+      "label": "恶徒线：娜塔莉亚出卖路线（多一名卫兵，布洛姆）",
+      "encounter": "enc_warehouse_patrol",
+      "companion": "brom",
+      "flags": {
+        "natalia_spurned": true
+      },
+      "gate": true
+    },
+    {
+      "id": "patrol_leveraged",
+      "label": "恶徒线：葳恩离队，仅妮克丝（压力测试）",
+      "encounter": "enc_warehouse_patrol",
+      "companion": "nyx",
+      "retainers": false
+    },
+    {
+      "id": "runtime_raid_lyria",
+      "label": "当前运行时规则：仓库突袭（莉瑞娅）",
+      "encounter": "enc_warehouse_raid",
+      "companion": "lyria",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_patrol_brom",
+      "label": "当前运行时规则：押货遇巡（布洛姆）",
+      "encounter": "enc_warehouse_patrol",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    }
+  ]
+}

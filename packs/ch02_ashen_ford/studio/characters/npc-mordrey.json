@@ -1,0 +1,63 @@
+{
+  "id": "mordrey",
+  "kind": "npc",
+  "name": "「灰执事」莫德雷",
+  "aliases": [
+    "莫德雷"
+  ],
+  "age": 54,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "黑布帮在银枝河下游的地区执事，成年人类男性，五十四岁。瘦高，灰白短发梳得一丝不乱，灰色立领长袍，左手戴一只黑手套，袖口永远干净。说话慢，从不提高声音。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "grey_hair",
+      "grey_robe",
+      "black_glove",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 12,
+    "con": 11,
+    "int": 16,
+    "wis": 14,
+    "cha": 15
+  },
+  "ac": 12,
+  "hp": 22,
+  "skills": [
+    "insight",
+    "deception",
+    "intimidation"
+  ],
+  "personality": "把每个人都看成一本账：欠多少，能还多少，什么时候收。不碰刀，也从不亲手做脏事。对你，他一半是生意人的欣赏，一半是记仇。",
+  "voice": {
+    "style": "温和、慢条斯理、用「我们」代替「我」。",
+    "samples": [
+      "茶凉了就不好喝了。我们把账说清楚，好吗？",
+      "你在荆幕镇做的事，我们都记下了。"
+    ]
+  },
+  "desires": [
+    "秩序",
+    "控制河道",
+    "让欠债的人还债"
+  ],
+  "artSlots": [
+    "mordrey.portrait"
+  ],
+  "tags": [
+    "antagonist",
+    "black_cloth"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

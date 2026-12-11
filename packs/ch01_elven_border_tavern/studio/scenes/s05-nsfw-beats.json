@@ -652,7 +652,7 @@
         },
         {
           "id": "dance_watch_leave",
-          "text": "鼓掌，回到大堂。",
+          "text": "鼓掌，把第二枚银币压在台沿，转身回大堂。",
           "goto": "s04_evening:hub",
           "role": "refuse",
           "effects": [
@@ -756,7 +756,7 @@
       "choices": [
         {
           "id": "wager_arm_go",
-          "text": "[运动] 发力。",
+          "text": "[运动] 咬紧牙关，把整条胳膊的力气压上去。",
           "check": {
             "id": "chk_wager_armwrestle",
             "skill": "athletics",
@@ -2171,7 +2171,7 @@
       "choices": [
         {
           "id": "honey_exit_debut",
-          "text": "回到大堂。",
+          "text": "整了整衣领，回到大堂，装作什么都没发生过。",
           "requires": [
             {
               "flag": "path",
@@ -2183,7 +2183,7 @@
         },
         {
           "id": "honey_exit_evening_hero",
-          "text": "回到大堂。",
+          "text": "整了整衣领，回到大堂，装作什么都没发生过。",
           "requires": [
             {
               "flag": "path",
@@ -2195,7 +2195,7 @@
         },
         {
           "id": "honey_exit_evening_villain",
-          "text": "回到大堂。",
+          "text": "整了整衣领，回到大堂，装作什么都没发生过。",
           "requires": [
             {
               "flag": "path",

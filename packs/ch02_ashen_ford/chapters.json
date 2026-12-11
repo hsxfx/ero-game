@@ -1,0 +1,47 @@
+{
+ "chapters": [
+  {
+   "id": "ch02",
+   "title": "第二章：灰烬渡口",
+   "entry_node": "s01_recap__start",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "ashen_ford.scene_bg",
+    "background_color": "#1f2a2e",
+    "hotspots": [
+     {
+      "id": "ford_hub",
+      "label": "灰烬渡口",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s02_ford__hub",
+      "kind": "object",
+      "color": "#8fa3a8",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s02_ford__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter2_ending",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -12,6 +12,63 @@
     "scene": "s01_border_gate",
     "node": "start"
   },
+  "authors": [
+    "ero-game chapter 1 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch01",
+    "endingFlag": "chapter1_ending",
+    "factions": [
+      {
+        "id": "thornveil",
+        "role": "town",
+        "name": "荆幕镇",
+        "initial": 0,
+        "description": "精灵边陲小镇的守灯人、门卫队与镇民。英雄线的「声望」。"
+      },
+      {
+        "id": "black_cloth",
+        "role": "underworld",
+        "name": "黑布帮",
+        "initial": 0,
+        "description": "借地道走私的团伙与他们的靠山。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "tavern_interior.scene_bg.night",
+      "background_color": "#2a1f1a",
+      "hotspots": [
+        {
+          "id": "evening_hub",
+          "label": "银枝酒馆·入夜",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s04_evening:hub",
+          "kind": "object",
+          "color": "#c98f52",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
   "files": {
     "beats": "beats.json",
     "rules": "rules/resources.json",

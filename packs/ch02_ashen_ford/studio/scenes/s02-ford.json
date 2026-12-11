@@ -1,0 +1,267 @@
+{
+  "id": "s02_ford",
+  "title": "灰烬渡口",
+  "location": "ashen_ford",
+  "art": "ashen_ford.scene_bg",
+  "nodes": [
+    {
+      "id": "arrive",
+      "lines": [
+        {
+          "text": "灰烬渡口一半是精灵关税站的白石台阶，一半是人类和半身人的木头河港。每一根缆桩上都挂着一面灰色小旗——黑布帮的旗。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，荆幕镇的消息比我们先到了。码头上有人在看你。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "chapter1_ending",
+              "eq": "hero_lantern_restored"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "戈里克跑掉的事传开了。码头上那几个人……是在认你的脸。",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "hero_pyrrhic"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，荆幕镇的金币在这儿也好使。码头上有人朝你点头。",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "villain_stone_sold"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "保你出来的人在等你。码头上那几个，是来「接」你的。",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "villain_caught"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "这里的风有铁锈味。黑布帮的地盘。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "河港好啊，酒便宜，架也多。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "旭日照不到的地方，才需要誓约。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "闻到了吗？是钱的味道。我喜欢这里。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "你踏上码头。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "arrive_insight",
+          "text": "[洞察] 先看清码头上谁在望风。",
+          "check": {
+            "id": "chk_arrive_insight",
+            "skill": "insight",
+            "dc": 10,
+            "charmApplies": true,
+            "success": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "spotted_lookouts",
+                  "value": true
+                },
+                {
+                  "op": "modifier",
+                  "id": "ford_wary",
+                  "label": "看穿眼线",
+                  "applies": "skill:insight",
+                  "value": 1,
+                  "duration": {
+                    "unit": "scene",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "arrive_walk",
+          "text": "让他们看。你径直走向税馆的白石台阶。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "lines": [
+        {
+          "text": "渡口的喧闹在你周围起伏：缆绳、鱼腥、讨价还价。"
+        },
+        {
+          "text": "黑布帮的灰旗在风里抖。",
+          "requires": [
+            {
+              "flag": "met_mordrey",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "一个半身人小贩把烤鱼递到你鼻子底下：「客官，渡口的规矩，先吃饱再惹事。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub_mordrey",
+          "text": "去税馆。请陌生人喝茶的人，通常是来收账的。",
+          "requires": [
+            {
+              "flag": "met_mordrey",
+              "eq": false
+            }
+          ],
+          "goto": "s03_mordrey:tea"
+        },
+        {
+          "id": "hub_docks",
+          "text": "去最外头那条红船。听说船长敢在夜里跑急流，也敢骂黑布帮。",
+          "requires": [
+            {
+              "flag": "ivette_met",
+              "eq": false
+            }
+          ],
+          "goto": "s04_ivette:docks"
+        },
+        {
+          "id": "hub_wren",
+          "text": "葳恩一下午都没吭声。回舱房，听她把话说完。",
+          "requires": [
+            {
+              "flag": "met_mordrey",
+              "eq": true
+            },
+            {
+              "flag": "wren_debt_resolved",
+              "eq": false
+            }
+          ],
+          "goto": "s05_wren:cabin"
+        },
+        {
+          "id": "hub_ivette_night",
+          "text": "船尾那盏红灯亮了。伊薇特说过，有酒。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "ivette_joined",
+              "eq": true
+            },
+            {
+              "flag": "ivette_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:ivette_boat"
+        },
+        {
+          "id": "hub_natalia",
+          "text": "税馆后屋还亮着灯。娜塔莉亚递过纸条：「有笔账，只能当面算。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "met_mordrey",
+              "eq": true
+            },
+            {
+              "flag": "natalia_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:natalia_office"
+        },
+        {
+          "id": "hub_warehouse",
+          "text": "午夜的钟敲响了。紧了紧护腕，去仓库。",
+          "requires": [
+            {
+              "flag": "met_mordrey",
+              "eq": true
+            },
+            {
+              "flag": "wren_debt_resolved",
+              "eq": true
+            }
+          ],
+          "goto": "s07_warehouse:approach"
+        }
+      ]
+    }
+  ]
+}

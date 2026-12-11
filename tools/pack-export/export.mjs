@@ -5,6 +5,7 @@
 //   --check: exit 1 if the files on disk differ from a fresh export (CI staleness gate).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { loadChain, mergeCharacters } from '../pack-common/chain.mjs';
 
 const args = process.argv.slice(2);
 const studioDir = resolve(args.find((a) => !a.startsWith('--')) ?? 'packs/ch01_elven_border_tavern/studio');
@@ -18,7 +19,8 @@ const F = studio.files;
 const beats = read(F.beats);
 const resources = read(F.rules);
 const moralSpec = read(F.moralDie);
-const characters = asList(F.characters).map(read);
+const chain = loadChain(studioDir, studio);
+const characters = mergeCharacters(asList(F.characters).map(read), chain.characters.map((c) => c.data));
 const monsters = read(F.monsters).monsters;
 const encounters = asList(F.encounters).map(read);
 const scenes = asList(F.scenes).map(read);
@@ -28,8 +30,9 @@ const items = F.items ? read(F.items).items : [];
 const errors = [];
 const warnings = [];
 
-const TOWN = 'thornveil';
-const UNDERWORLD = 'black_cloth';
+const CH = studio.chapter;
+const TOWN = CH.factions.find((f) => f.role === 'town').id;
+const UNDERWORLD = CH.factions.find((f) => f.role === 'underworld').id;
 const infamyTownPenalty = resources.reputation?.infamyTownPenalty ?? 0.5;
 const CONTINUE = '继续';
 
@@ -152,6 +155,8 @@ function mapEffect(e, refs) {
       return [{ kind: 'relationship', npc: e.npc, delta: e.delta }];
     case 'recruit':
       return [{ kind: 'recruit', companion: e.companion }];
+    case 'dismiss':
+      return [{ kind: 'dismiss', companion: e.companion }];
     case 'dismiss':
       return [{ kind: 'dismiss', companion: e.companion }];
     case 'item':
@@ -327,7 +332,6 @@ const TRAIT_NAMES = {
 };
 const ROLE = { tank: 'tank', dps: 'damage', support: 'support', control: 'control', none: '' };
 const HP_PER_LEVEL = { fighter: 6, ranger: 6, barbarian: 7, rogue: 5, cleric: 5, bard: 5, wizard: 4, paladin: 6 };
-const DEFAULT_MODE = { lyria: 'follow', mara: 'attack' };
 function mapAttacks(list = [], ownerId) {
   return list.map((a, i) => {
     const ranged = !!a.ranged;
@@ -362,7 +366,7 @@ const charsOut = characters.map((c) => {
   if (features.length) out.features = features;
   if (c.resources) out.resources = { charm: c.resources.charm ?? 0, stamina: c.resources.stamina ?? 10, stamina_max: c.resources.staminaMax ?? 10 };
   if (c.kind === 'companion' || pc) out.combat_role = ROLE[c.role] ?? '';
-  if (c.kind === 'companion') out.default_mode = DEFAULT_MODE[c.id] ?? 'follow';
+  if (c.kind === 'companion') out.default_mode = c.defaultMode ?? 'follow';
   if (c.faction) out.faction = c.faction;
   if (c.values) out.values = c.values;
   out.bio = [c.appearance.summary, c.personality].filter(Boolean).join('\n\n');
@@ -383,8 +387,9 @@ const monstersOut = monsters.map((m) => {
 const refs0 = new Set();
 const mapEnemies = (list) => list.map((en) => ({ ref: monsterId.get(en.monster), count: en.count, ...(en.arrivesRound ? { arrives_round: en.arrivesRound } : {}) }));
 const mapSurrender = (sceneId, s) => s && { ref: monsterId.get(s.monster), hp_fraction: s.hpFraction, next: target(sceneId, s.goto) };
+const encounterScene = new Map(scenes.flatMap((s) => s.nodes.filter((n) => n.encounter).map((n) => [n.encounter.id, s.id])));
 const encountersOut = encounters.map((e) => {
-  const sceneId = 's06_cellar_fight';
+  const sceneId = encounterScene.get(e.id);
   const roster = e.runtime?.enemies ?? e.enemies;
   const out = {
     id: e.id,
@@ -411,22 +416,20 @@ const rulesOut = codex.entries
 
 // ---------- chapter + manifest ----------
 const entry = nid(studio.entry.scene, studio.entry.node);
-const hub = nid('s04_evening', 'hub');
 const chapter = {
-  id: 'ch01',
+  id: CH.id,
   title: studio.title,
   entry_node: entry,
   map: {
-    size: [1280, 720],
-    spawn: [640, 600],
-    background: 'tavern_interior.scene_bg.night',
-    background_color: '#2a1f1a',
-    hotspots: [
-      { id: 'evening_hub', label: '银枝酒馆·入夜', rect: [540, 260, 200, 120], node: hub, kind: 'object', color: '#c98f52', requires: [{ kind: 'seen', node: hub }, { kind: 'flag', flag: 'chapter1_ending', value: '' }] },
-    ],
+    ...CH.map,
+    hotspots: CH.map.hotspots.map((h) => {
+      const n = target(studio.entry.scene, h.node);
+      const { requiresSeen, ...rest } = { ...h, node: n, requires: [...(h.requiresSeen ? [{ kind: 'seen', node: n }] : []), ...mapConditions(h.requires)] };
+      return rest;
+    }),
   },
 };
-const startFlags = Object.fromEntries(beats.flags.map((f) => [f.id, f.default ?? false]));
+const startFlags = Object.fromEntries([...chain.flags, ...beats.flags].map((f) => [f.id, f.default ?? false]));
 const pcChar = characters.find((c) => c.kind === 'pc');
 if (pcChar.bloodline) startFlags[`bloodline_${pcChar.bloodline.id}`] = !!pcChar.bloodline.enabled;
 const manifest = {
@@ -437,16 +440,13 @@ const manifest = {
   description: studio.description,
   adult_only: true,
   language: studio.locale,
-  authors: ['ero-game chapter 1 (Studio export)'],
+  authors: studio.authors ?? ['ero-game (Studio export)'],
   license: { content: 'pack', srd: 'CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md' },
   entry: { chapter: chapter.id },
-  start: { pc: pcChar.id, party: characters.filter((c) => c.startsInParty).map((c) => c.id), inventory: {}, gold: pcChar.resources?.gold ?? 0, flags: startFlags, alignment: { good_evil: 0, law_chaos: 0 } },
+  start: { pc: pcChar.id, party: characters.filter((c) => c.startsInParty).map((c) => c.id), inventory: {}, gold: pcChar.resources?.gold ?? 0, flags: startFlags, alignment: { good_evil: 0, law_chaos: 0 }, ...(studio.continues ? { carry: { from_pack: studio.continues.pack, flags: chain.flags.map((f) => f.id), characters: chain.characters.map((c) => c.data.id) } } : {}) },
   moral_die: '1d6',
   moral_tables: { default: moralSpec.table },
-  factions: [
-    { id: TOWN, name: '荆幕镇', initial: 0, description: '精灵边陲小镇的守灯人、门卫队与镇民。英雄线的「声望」。' },
-    { id: UNDERWORLD, name: '黑布帮', initial: 0, description: '借地道走私的团伙与他们的靠山。恶徒线的「恶名」。' },
-  ],
+  factions: CH.factions.map(({ role, ...f }) => f),
   content: ['characters.json', 'chapters.json', 'nodes.json', 'encounters.json', 'items.json', 'rules.json'],
 };
 

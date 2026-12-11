@@ -5,6 +5,7 @@
 // Scenarios live in <pack>/balance/scenarios.json. --check exits 1 if any gated scenario misses its encounter's balanceTargets.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
+import { loadChain, mergeCharacters } from '../pack-common/chain.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -20,7 +21,7 @@ const CHECK = args.includes('--check');
 const readJson = (rel) => JSON.parse(readFileSync(join(packDir, rel), 'utf8'));
 const manifest = readJson('manifest.json');
 const rules = readJson(manifest.files.rules);
-const characters = Object.fromEntries(manifest.files.characters.map((f) => readJson(f)).map((c) => [c.id, c]));
+const characters = Object.fromEntries(mergeCharacters(manifest.files.characters.map((f) => readJson(f)), loadChain(packDir, manifest).characters.map((c) => c.data)).map((c) => [c.id, c]));
 const monsters = Object.fromEntries(readJson(manifest.files.monsters).monsters.map((m) => [m.id, m]));
 const encounters = Object.fromEntries(manifest.files.encounters.map((f) => readJson(f)).map((e) => [e.id, e]));
 const scenarioFile = readJson('balance/scenarios.json');

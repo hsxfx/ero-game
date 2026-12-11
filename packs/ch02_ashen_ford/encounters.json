@@ -1,0 +1,123 @@
+{
+ "encounters": [
+  {
+   "id": "enc_warehouse_raid",
+   "name": "仓库突袭（英雄线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "bandit",
+     "count": 2
+    },
+    {
+     "ref": "hook_dorn",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 12
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "bandit",
+      "count": 1
+     },
+     {
+      "ref": "bandit",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
+      "ref": "hook_dorn",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "hook_dorn",
+     "hp_fraction": 0.5,
+     "next": "s07_warehouse__dorn_yields"
+    }
+   }
+  },
+  {
+   "id": "enc_warehouse_patrol",
+   "name": "押货遇巡（恶徒线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "guard",
+     "count": 2
+    },
+    {
+     "ref": "warden_sergeant",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 20
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "guard",
+      "count": 2
+     },
+     {
+      "ref": "warden_sergeant",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "warden_sergeant",
+     "hp_fraction": 0.5,
+     "next": "s07_warehouse__sergeant_yields"
+    },
+    "variants": [
+     {
+      "id": "ivette_tipoff",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "natalia_spurned"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "guard",
+        "count": 2
+       },
+       {
+        "ref": "guard",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "warden_sergeant",
+        "count": 1,
+        "arrives_round": 3
+       }
+      ],
+      "surrender": {
+       "ref": "warden_sergeant",
+       "hp_fraction": 0.5,
+       "next": "s07_warehouse__sergeant_yields"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

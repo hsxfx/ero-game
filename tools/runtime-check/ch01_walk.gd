@@ -2,11 +2,12 @@ extends SceneTree
 ## Headless check of a Studio-exported pack against the Godot runtime (runtime PR #3 APIs).
 ## Loads the pack through PackLoader + PackValidator, then random-walks the story with the real
 ## SceneRunner, fighting every combat node with the runtime Combat engine (PC attacks the weakest foe).
-## Usage (from runtime/): godot --headless --path . -s <this file> -- --pack=<pack dir> [--walks=400]
+## Usage (from runtime/): godot --headless --path . -s <this file> -- --pack=<pack dir> [--walks=400] [--ending-flag=chapter1_ending]
 ## Exit code 1 on validator errors, stuck nodes or unreachable endings.
 
 var walks := 400
 var pack_path := ""
+var ending_flag := "chapter1_ending"
 
 
 func _init() -> void:
@@ -15,6 +16,8 @@ func _init() -> void:
 			pack_path = a.substr(7)
 		elif a.begins_with("--walks="):
 			walks = int(a.substr(8))
+		elif a.begins_with("--ending-flag="):
+			ending_flag = a.substr(14)
 	var r := PackLoader.load_pack(pack_path)
 	print("pack %s: %d errors, %d warnings" % [pack_path, r.errors.size(), r.warnings.size()])
 	for e in r.errors:
@@ -89,7 +92,7 @@ func _init() -> void:
 			var m: Dictionary = res.get("check", {}).get("moral", {})
 			if not m.is_empty():
 				branches[m.branch] += 1
-		var ending: String = str(s.flags.get("chapter1_ending", ""))
+		var ending: String = str(s.flags.get(ending_flag, ""))
 		endings[ending if ending != "" else "(none)"] = int(endings.get(ending if ending != "" else "(none)", 0)) + 1
 	print("walks: %d, nodes visited %d/%d, intimate nodes visited %d" % [walks, visited.size(), pack.nodes.size(), intimate.size()])
 	print("endings: ", endings)

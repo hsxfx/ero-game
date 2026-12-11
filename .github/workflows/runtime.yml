@@ -38,6 +38,7 @@ jobs:
           python3 packs/schema/validate_pack.py runtime/packs
           if [ -d packs/chapter-1 ]; then python3 packs/schema/validate_pack.py packs/chapter-1; fi
           python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
+          python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
 
       - name: Cache Godot
         id: godot-cache
@@ -87,6 +88,15 @@ jobs:
           cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
           ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch01_elven_border_tavern --walks=300 2>&1 | grep -v "^  warn " | tee ../ch01_walk.log
           grep -q "RESULT OK" ../ch01_walk.log
+
+      - name: Chapter 2 pack playthroughs
+        if: hashFiles('packs/ch02_ashen_ford/manifest.json') != ''
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
+          ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch02_ashen_ford --walks=300 --ending-flag=chapter2_ending 2>&1 | grep -v "^  warn " | tee ../ch02_walk.log
+          grep -q "RESULT OK" ../ch02_walk.log
 
   export:
     runs-on: ubuntu-latest

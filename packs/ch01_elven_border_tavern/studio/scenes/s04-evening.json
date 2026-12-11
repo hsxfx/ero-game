@@ -519,7 +519,7 @@
           "text": "房间在树的二层，窗外就是结界灯的青光。床铺是苔藓和羊毛的，软得不像话。"
         },
         {
-          "text": "你闭上眼睛。"
+          "text": "青光透过眼皮，像有人在很远的地方提着灯走来走去。你闭上眼睛。"
         }
       ],
       "onEnter": [
@@ -536,7 +536,7 @@
       "choices": [
         {
           "id": "rest_dream",
-          "text": "（睡着）",
+          "text": "（任由苔藓床把你拖进梦里）",
           "requires": [
             {
               "bloodline": "hidden_infernal"
@@ -580,7 +580,7 @@
       "choices": [
         {
           "id": "brief_cloak",
-          "text": "穿上斗篷。",
+          "text": "把斗篷抖开披上，兜帽压到眉毛：「结果，你会有的。」",
           "effects": [
             {
               "op": "modifier",

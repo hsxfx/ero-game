@@ -1,0 +1,407 @@
+{
+  "id": "s04_ivette",
+  "title": "渡口码头",
+  "location": "ford_docks",
+  "art": "ford_docks.scene_bg",
+  "nodes": [
+    {
+      "id": "docks",
+      "lines": [
+        {
+          "text": "最外头那条渡船漆成暗红色，船头绑着一串风干的辣椒。船长正踩在船舷上补帆。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "要过河？白天找别人。夜里、急流、不问货——才找我。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "先说好：黑布帮的货，我不运。给多少都不运。"
+        },
+        {
+          "text": "她把撑篙扔给你。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "撑一段给我看。翻了，算你倒霉。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "docks_pole",
+          "text": "[运动] 接住撑篙，跳上船。",
+          "check": {
+            "id": "chk_docks_pole",
+            "skill": "athletics",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "ivette",
+            "success": {
+              "goto": "docks_won",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ivette_met",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "docks_soaked",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ivette_met",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "docks_wren",
+          "text": "把撑篙递给葳恩：「她比我稳。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "goto": "docks_wren_try"
+        },
+        {
+          "id": "docks_pay",
+          "text": "「我不撑篙，我付钱。」（5 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -5
+            },
+            {
+              "op": "flag",
+              "id": "ivette_met",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            }
+          ],
+          "goto": "docks_paid"
+        },
+        {
+          "id": "docks_leave",
+          "text": "把撑篙扔回去：「今天不想在河里洗澡。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "docks_wren_try",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ivette_met",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "ivette",
+          "delta": 2
+        },
+        {
+          "op": "relationship",
+          "npc": "wren",
+          "delta": 1
+        }
+      ],
+      "lines": [
+        {
+          "text": "葳恩接过撑篙，三下就把船撑进了急流，又稳稳地撑了回来。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "……你的侍从比你强。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大教的。（小声）才怪。"
+        }
+      ],
+      "next": "docks_won"
+    },
+    {
+      "id": "docks_soaked",
+      "lines": [
+        {
+          "text": "第三篙你踩空了。河水冷得像刀子。"
+        },
+        {
+          "text": "等你爬上岸，半个码头都在笑。伊薇特笑得最大声——然后扔给你一条毯子。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "不错，没淹死。今晚来，我教你怎么撑。"
+        }
+      ],
+      "next": "docks_won"
+    },
+    {
+      "id": "docks_paid",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "钱我收。可我不跟只会掏钱的人交朋友。"
+        },
+        {
+          "text": "她把钱塞进腰包，转身继续补帆。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "paid_back",
+          "text": "「交朋友太贵，交钱便宜。」转身就走。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "docks_won",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "行。你有点意思。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "听说你今天去见了那个灰袍子？",
+          "requires": [
+            {
+              "flag": "met_mordrey",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "他烧过我爹的船。你要是跟他对着干——我的船和弓，算一份。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "你替他干活，是吧？……别上我的船。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "你要是哪天跟黑布帮对着干，来找我。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "undecided"
+            }
+          ]
+        },
+        {
+          "text": "她把补好的帆一抖，帆布拍在风里，啪的一声。她在等你开口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_join",
+          "text": "「一起去端了他的仓库。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "ivette"
+            },
+            {
+              "op": "flag",
+              "id": "ivette_joined",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": 3
+            }
+          ],
+          "goto": "ivette_joins"
+        },
+        {
+          "id": "won_ask_drink",
+          "text": "[说服] 「补完帆，一起喝一杯？」",
+          "check": {
+            "id": "chk_ivette_drink",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "ivette",
+            "success": {
+              "goto": "ivette_drink_yes",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "ivette_flirted",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ivette_drink_no",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "won_bye",
+          "text": "冲她抬了抬下巴：「船长，回头见。」",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_joins",
+      "lines": [
+        {
+          "text": "她把短弓往背上一甩，跳上码头。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "先说清楚：我跟的是这件事，不是你。……暂时。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "joins_back",
+          "text": "「暂时就够了。」把她的短弓递还给她。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_drink_yes",
+      "lines": [
+        {
+          "text": "她从船舱里摸出一瓶浑浊的米酒，倒了两碗。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "晚上来船尾，有更好的。……别想多。也别想少。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "drink_back",
+          "text": "一口闷了米酒：「晚上见，船长。」",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_drink_no",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "我不跟刚认识的人喝酒。……你人还行，就是太急。"
+        },
+        {
+          "text": "她笑着把你推下了船。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "drink_no_back",
+          "text": "揉着被推疼的肩膀，在码头上笑出声来。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    }
+  ]
+}

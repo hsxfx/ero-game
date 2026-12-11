@@ -1,0 +1,53 @@
+{
+  "id": "corin",
+  "kind": "npc",
+  "name": "柯林",
+  "age": 27,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "葳恩的哥哥，成年人类男性，二十七岁。和葳恩一样的栗色头发和雀斑，瘦，眼下发青，手指不停地搓一枚骰子。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "chestnut_hair",
+      "freckles",
+      "gambler"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 10,
+    "int": 11,
+    "wis": 8,
+    "cha": 12
+  },
+  "ac": 11,
+  "hp": 7,
+  "skills": [
+    "sleight_of_hand"
+  ],
+  "personality": "不坏，只是软弱。欠了黑布帮一笔赌债，一直躲着妹妹，怕她知道，又盼着她来救。",
+  "voice": {
+    "style": "急、心虚、爱找借口。",
+    "samples": [
+      "我本来能赢回来的！就差一把！"
+    ]
+  },
+  "desires": [
+    "翻本",
+    "被妹妹原谅"
+  ],
+  "artSlots": [
+    "corin.portrait"
+  ],
+  "tags": [
+    "debtor"
+  ],
+  "values": {
+    "law_chaos": -1
+  }
+}

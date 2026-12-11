@@ -1,0 +1,96 @@
+{
+  "id": "ivette",
+  "kind": "companion",
+  "name": "伊薇特·罗安",
+  "aliases": [
+    "伊薇特"
+  ],
+  "age": 31,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "tanned",
+      "curly_hair",
+      "red_bandana",
+      "leather_vest",
+      "shortbow",
+      "ferry_captain"
+    ]
+  },
+  "role": "dps",
+  "class": {
+    "id": "ranger",
+    "level": 1,
+    "features": [
+      "宿敌：黑布帮"
+    ]
+  },
+  "abilities": {
+    "str": 12,
+    "dex": 16,
+    "con": 13,
+    "int": 10,
+    "wis": 14,
+    "cha": 11
+  },
+  "ac": 14,
+  "hp": 11,
+  "proficiencyBonus": 2,
+  "skills": [
+    "athletics",
+    "survival",
+    "perception"
+  ],
+  "saves": [
+    "str",
+    "dex"
+  ],
+  "attacks": [
+    {
+      "name": "短弓",
+      "toHit": 5,
+      "damage": "1d6+3",
+      "damageType": "piercing",
+      "range": "80/320",
+      "ranged": true
+    },
+    {
+      "name": "剥皮刀",
+      "toHit": 5,
+      "damage": "1d4+3",
+      "damageType": "slashing"
+    }
+  ],
+  "personality": "嘴硬心软，记仇也记恩。黑布帮烧过她父亲的船，她这辈子不会替他们运一箱货。喜欢胆子大、手脚稳的人，讨厌说大话的人。",
+  "voice": {
+    "style": "短句、河上的粗话、偶尔突然温柔。",
+    "samples": [
+      "撑篙？你那叫搅汤。",
+      "酒照喝，人留不留随你。"
+    ]
+  },
+  "desires": [
+    "自由的河",
+    "一条好船",
+    "有人陪她守夜"
+  ],
+  "artSlots": [
+    "ivette.portrait",
+    "ivette.full"
+  ],
+  "tags": [
+    "recruitable",
+    "romanceable",
+    "hero_leaning"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": -1
+  },
+  "defaultMode": "attack"
+}

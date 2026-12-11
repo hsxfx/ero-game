@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - "packs/ch01_elven_border_tavern/**"
+      - "packs/ch02_ashen_ford/**"
+      - "docs/studio-feedback.md"
       - "tools/**"
       - ".github/workflows/chapter01-pack.yml"
 
@@ -32,12 +34,18 @@ jobs:
         run: node tools/pack-lint/lint.mjs packs/ch01_elven_border_tavern/studio
       - name: Runtime export is up to date
         run: node tools/pack-export/export.mjs packs/ch01_elven_border_tavern/studio --check
+      - name: Chapter 2 lint and export
+        run: |
+          node tools/pack-lint/lint.mjs packs/ch02_ashen_ford/studio
+          node tools/pack-export/export.mjs packs/ch02_ashen_ford/studio --check
       - name: Art pipeline tests and art check
         run: |
           node --test tools/art-pipeline/art.test.mjs
           node tools/art-pipeline/art.mjs check packs/ch01_elven_border_tavern
       - name: Balancer gates
-        run: node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
+        run: |
+          node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
+          node tools/balancer/simulate.mjs packs/ch02_ashen_ford/studio --check --trials 4000
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,3 +53,4 @@ jobs:
         run: |
           pip install jsonschema
           python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
+          python3 packs/schema/validate_pack.py packs/ch02_ashen_ford

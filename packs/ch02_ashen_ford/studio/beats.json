@@ -1,0 +1,727 @@
+{
+  "chapter": "ch02_ashen_ford",
+  "summary": "承接第一章四种结局，主角带着侍从葳恩与伙伴顺银枝河抵达灰烬渡口。黑布帮地区执事「灰执事」莫德雷开出条件，手里握着葳恩哥哥的借据；道德骰与选择决定你站在关税站还是黑布帮一边。新伙伴：渡船船长伊薇特（可攻略）；新对手：莫德雷与他的账房娜塔莉亚。",
+  "paths": [
+    {
+      "id": "hero",
+      "summary": "拒绝莫德雷，与关税站和伊薇特端掉仓库。",
+      "commit": "tea_refuse / chk_tea_balance good / chk_tea_threat → flag path=hero",
+      "locks": [
+        "nsfw_natalia_ledger",
+        "enc_warehouse_patrol"
+      ],
+      "unlocks": [
+        "nsfw_ivette_river",
+        "ivette 入队",
+        "enc_warehouse_raid"
+      ]
+    },
+    {
+      "id": "villain",
+      "summary": "替莫德雷押货，与娜塔莉亚密谋，或拿借据拴住葳恩。",
+      "commit": "tea_accept / chk_tea_balance evil → flag path=villain",
+      "locks": [
+        "nsfw_ivette_river",
+        "ivette 入队"
+      ],
+      "unlocks": [
+        "nsfw_natalia_ledger",
+        "enc_warehouse_patrol",
+        "choose_leverage"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "river_barge",
+      "name": "银枝河货船",
+      "summary": "顺流而下的货船。",
+      "art": "river_barge.scene_bg"
+    },
+    {
+      "id": "ashen_ford",
+      "name": "灰烬渡口",
+      "summary": "一半精灵关税站、一半人类河港。",
+      "art": "ashen_ford.scene_bg"
+    },
+    {
+      "id": "toll_house",
+      "name": "渡口税馆",
+      "summary": "莫德雷喝茶的地方。",
+      "art": "toll_house.scene_bg"
+    },
+    {
+      "id": "ford_docks",
+      "name": "渡口码头",
+      "summary": "伊薇特的红色渡船。",
+      "art": "ford_docks.scene_bg"
+    },
+    {
+      "id": "barge_cabin",
+      "name": "货船舱房",
+      "summary": "葳恩的小舱房。",
+      "art": "barge_cabin.scene_bg"
+    },
+    {
+      "id": "toll_warehouse",
+      "name": "关税站仓库",
+      "summary": "堆满结界石的白石仓库。",
+      "art": "toll_warehouse.scene_bg"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_recap",
+      "order": 10,
+      "kind": "debut",
+      "title": "前情与重聚",
+      "summary": "读取或回顾第一章结局；按旗标重新集结伙伴（阿尔蒂娜只随英雄、妮克丝只随恶徒）。",
+      "scene": "s01_recap",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b02_arrival",
+      "order": 20,
+      "kind": "hook",
+      "title": "抵达灰烬渡口",
+      "summary": "葳恩与伙伴按第一章结局评论；洞察认出眼线。",
+      "scene": "s02_ford",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b03_hook",
+      "order": 30,
+      "kind": "branch",
+      "title": "灰执事的账",
+      "summary": "莫德雷开价并亮出葳恩哥哥的借据；拒绝/接活/道德骰/威吓，可改写第一章的道路，伙伴当场表态。",
+      "scene": "s03_mordrey",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral",
+        "check": "chk_tea_balance",
+        "branches": {
+          "good": "识破莫德雷，转向英雄线（声望+3 道德+3）",
+          "grey": "两边都不站，只拿走仓库情报（魅力+1）",
+          "evil": "顺势接活，转向恶徒线（恶名+3 道德-3）"
+        }
+      }
+    },
+    {
+      "id": "b04_recruit_ivette",
+      "order": 40,
+      "kind": "recruit",
+      "title": "渡船船长伊薇特",
+      "summary": "运动检定撑船（失败落水受辱但不死）；英雄线入队，可约酒。",
+      "scene": "s04_ivette",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b05_wren_debt",
+      "order": 50,
+      "kind": "branch",
+      "title": "葳恩的借据",
+      "summary": "忠诚之线：替她还债、陪她找柯林（道德骰）、袖手旁观，或拿借据要挟（恶徒，她解约离队）。",
+      "scene": "s05_wren",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_corin_talk",
+        "branches": {
+          "good": "柯林回头，葳恩好感+5（道德+5）",
+          "grey": "柯林去扛货抵债（金-5）",
+          "evil": "把债转到自己名下（道德-5，得到借据）"
+        }
+      }
+    },
+    {
+      "id": "b06_night",
+      "order": 60,
+      "kind": "nsfw",
+      "title": "渡口之夜",
+      "summary": "英雄线伊薇特的船尾之夜；恶徒线娜塔莉亚的「签字画押」。拒绝都有后果。",
+      "scene": "s06_night",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b07_climax",
+      "order": 70,
+      "kind": "climax",
+      "title": "黑旗之夜",
+      "summary": "英雄线突袭仓库、追莫德雷；恶徒线押货遇巡。输了不会结束游戏：落水被救或入狱被保。",
+      "scene": "s07_warehouse",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b08_dawn",
+      "order": 80,
+      "kind": "resolution",
+      "title": "渡口的清晨",
+      "summary": "伙伴去留（道德骰）；葳恩重立或解除侍从约；五种结局。",
+      "scene": "s08_dawn",
+      "required": true,
+      "path": "any"
+    }
+  ],
+  "npcs": [
+    "mordrey",
+    "natalia",
+    "corin"
+  ],
+  "companions": [
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+  ],
+  "companion_roles": {
+    "ivette": {
+      "role": "新的可攻略伙伴：渡船船长，英雄线入队；成年人类女性 31 岁，游侠",
+      "look": "晒黑，深棕卷发扎红头巾，皮背心，短弓，剥皮刀，手臂缆绳旧疤"
+    },
+    "wren": {
+      "role": "忠诚侍从（继承自第一章）；本章忠诚之线围绕哥哥柯林的借据",
+      "look": "见第一章"
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_arrive_insight",
+      "skill": "insight",
+      "dc": 10,
+      "scene": "s02_ford",
+      "stakes": "[洞察] 认出码头眼线"
+    },
+    {
+      "id": "chk_tea_balance",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s03_mordrey",
+      "stakes": "[说服·道德骰] 两边都不站",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_tea_threat",
+      "skill": "intimidation",
+      "dc": 15,
+      "scene": "s03_mordrey",
+      "stakes": "[威吓] 掀茶桌要借据"
+    },
+    {
+      "id": "chk_docks_pole",
+      "skill": "athletics",
+      "dc": 12,
+      "scene": "s04_ivette",
+      "stakes": "[运动] 在急流里撑船"
+    },
+    {
+      "id": "chk_ivette_drink",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s04_ivette",
+      "stakes": "[说服] 约伊薇特喝一杯"
+    },
+    {
+      "id": "chk_wren_insight",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s05_wren",
+      "stakes": "[洞察] 听出葳恩没说的话"
+    },
+    {
+      "id": "chk_corin_talk",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s05_wren",
+      "stakes": "[说服·道德骰] 劝柯林",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_corin_threaten",
+      "skill": "intimidation",
+      "dc": 11,
+      "scene": "s05_wren",
+      "stakes": "[威吓] 吓住柯林"
+    },
+    {
+      "id": "chk_wren_ask2",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s05_wren",
+      "stakes": "[说服] 请葳恩留下"
+    },
+    {
+      "id": "chk_ivette_night",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s06_night",
+      "stakes": "[说服] 请伊薇特让你留下"
+    },
+    {
+      "id": "chk_natalia_terms",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s06_night",
+      "stakes": "[欺瞒] 跟娜塔莉亚讨价还价"
+    },
+    {
+      "id": "chk_warehouse_spot",
+      "skill": "perception",
+      "dc": 12,
+      "scene": "s07_warehouse",
+      "stakes": "[察觉] 摸清打手位置"
+    },
+    {
+      "id": "chk_dorn_fate",
+      "scene": "s07_warehouse",
+      "stakes": "[道德骰] 杜恩的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_river_chase",
+      "skill": "survival",
+      "dc": 13,
+      "scene": "s07_warehouse",
+      "stakes": "[生存] 追莫德雷的船"
+    },
+    {
+      "id": "chk_lost_track",
+      "skill": "survival",
+      "dc": 12,
+      "scene": "s07_warehouse",
+      "stakes": "[生存] 败后追踪"
+    },
+    {
+      "id": "chk_warehouse_steal",
+      "skill": "stealth",
+      "dc": 13,
+      "scene": "s07_warehouse",
+      "stakes": "[隐匿] 偷借据"
+    },
+    {
+      "id": "chk_sergeant_fate",
+      "scene": "s07_warehouse",
+      "stakes": "[道德骰] 队长的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_jail_bluff",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_warehouse",
+      "stakes": "[欺瞒] 牢中诈术"
+    },
+    {
+      "id": "chk_dawn_party",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_dawn",
+      "stakes": "[说服·道德骰] 伙伴去留",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_warehouse_raid",
+      "target": "medium",
+      "summary": "英雄线：黑布帮打手分波 + 「铁钩」杜恩（半血投降）。"
+    },
+    {
+      "id": "enc_warehouse_patrol",
+      "target": "medium",
+      "summary": "恶徒线：关税站卫兵 + 队长（半血求饶）；拒绝娜塔莉亚则多一名伏兵。"
+    }
+  ],
+  "flags": [
+    {
+      "id": "ch01_imported",
+      "default": false,
+      "meaning": "由运行时读档写入：已承接第一章存档（为假时进入前情回顾）"
+    },
+    {
+      "id": "chapter2_result",
+      "default": "",
+      "meaning": "仓库一夜的结果：hero_mordrey_jailed / hero_secured / hero_stones_lost / villain_delivered / villain_caught_bailed"
+    },
+    {
+      "id": "chapter2_ending",
+      "default": "",
+      "meaning": "第二章结局 id（{path}_{variant}）"
+    },
+    {
+      "id": "spotted_lookouts",
+      "default": false,
+      "meaning": "到港洞察成功：认出黑布帮眼线"
+    },
+    {
+      "id": "met_mordrey",
+      "default": false,
+      "meaning": "见过莫德雷"
+    },
+    {
+      "id": "mordrey_hostile",
+      "default": false,
+      "meaning": "与莫德雷翻脸"
+    },
+    {
+      "id": "mordrey_job",
+      "default": false,
+      "meaning": "接了莫德雷的活"
+    },
+    {
+      "id": "knows_iou_chest",
+      "default": false,
+      "meaning": "知道借据锁在莫德雷的铁皮箱里"
+    },
+    {
+      "id": "ivette_met",
+      "default": false,
+      "meaning": "在码头见过伊薇特"
+    },
+    {
+      "id": "ivette_joined",
+      "default": false,
+      "meaning": "伊薇特入队"
+    },
+    {
+      "id": "ivette_flirted",
+      "default": false,
+      "meaning": "伊薇特答应晚上喝一杯"
+    },
+    {
+      "id": "ivette_night_done",
+      "default": false,
+      "meaning": "船尾之夜已结束"
+    },
+    {
+      "id": "ivette_lover",
+      "default": false,
+      "meaning": "与伊薇特共度一夜"
+    },
+    {
+      "id": "ivette_asked_no",
+      "default": false,
+      "meaning": "伊薇特说「打完再问」"
+    },
+    {
+      "id": "knows_ivette_father",
+      "default": false,
+      "meaning": "知道红椒号的事"
+    },
+    {
+      "id": "ivette_turned_down",
+      "default": false,
+      "meaning": "拒绝留在伊薇特的船上"
+    },
+    {
+      "id": "wren_fear_known",
+      "default": false,
+      "meaning": "听出葳恩怕被赶走"
+    },
+    {
+      "id": "wren_debt_paid",
+      "default": false,
+      "meaning": "替柯林还了债"
+    },
+    {
+      "id": "wren_debt_resolved",
+      "default": false,
+      "meaning": "葳恩的借据一事告一段落"
+    },
+    {
+      "id": "wren_alone",
+      "default": false,
+      "meaning": "让葳恩自己处理"
+    },
+    {
+      "id": "wren_leveraged",
+      "default": false,
+      "meaning": "拿借据要挟葳恩"
+    },
+    {
+      "id": "wren_left",
+      "default": false,
+      "meaning": "葳恩解除侍从约离开"
+    },
+    {
+      "id": "corin_redeemed",
+      "default": false,
+      "meaning": "柯林改过"
+    },
+    {
+      "id": "corin_works",
+      "default": false,
+      "meaning": "柯林去码头扛货抵债"
+    },
+    {
+      "id": "owns_corin_debt",
+      "default": false,
+      "meaning": "柯林的债转到了主角名下"
+    },
+    {
+      "id": "corin_fled",
+      "default": false,
+      "meaning": "柯林跑了"
+    },
+    {
+      "id": "wren_asked_no",
+      "default": false,
+      "meaning": "葳恩说今晚心里太乱"
+    },
+    {
+      "id": "wren_bonded",
+      "default": false,
+      "meaning": "与葳恩共度一夜"
+    },
+    {
+      "id": "wren_turned_down",
+      "default": false,
+      "meaning": "对葳恩说今晚不行"
+    },
+    {
+      "id": "natalia_done",
+      "default": false,
+      "meaning": "与娜塔莉亚的谈判已结束"
+    },
+    {
+      "id": "natalia_partner",
+      "default": false,
+      "meaning": "与娜塔莉亚合伙"
+    },
+    {
+      "id": "natalia_lover",
+      "default": false,
+      "meaning": "与娜塔莉亚「签字画押」"
+    },
+    {
+      "id": "natalia_spurned",
+      "default": false,
+      "meaning": "拒绝娜塔莉亚：她卖掉了押货路线"
+    },
+    {
+      "id": "dorn_fate",
+      "default": "",
+      "meaning": "杜恩下场：jailed/fled/dead"
+    },
+    {
+      "id": "recovered_some_stones",
+      "default": false,
+      "meaning": "败后追回部分结界石"
+    },
+    {
+      "id": "stole_iou",
+      "default": false,
+      "meaning": "从铁皮箱偷出借据"
+    },
+    {
+      "id": "sergeant_fate",
+      "default": "",
+      "meaning": "关税站队长下场：spared/bribed/dead"
+    },
+    {
+      "id": "owes_natalia",
+      "default": false,
+      "meaning": "欠娜塔莉亚人情"
+    },
+    {
+      "id": "owes_mordrey",
+      "default": false,
+      "meaning": "欠莫德雷保释金"
+    },
+    {
+      "id": "aldina_left_ch2",
+      "default": false,
+      "meaning": "阿尔蒂娜因主角堕落而离队"
+    }
+  ],
+  "relationships": [
+    {
+      "npc": "ivette",
+      "start": 0,
+      "thresholds": {
+        "6": "船尾之夜",
+        "-5": "不再载你"
+      }
+    },
+    {
+      "npc": "mordrey",
+      "start": 0,
+      "thresholds": {
+        "5": "器重",
+        "-5": "记仇"
+      }
+    },
+    {
+      "npc": "natalia",
+      "start": 0,
+      "thresholds": {
+        "5": "同谋",
+        "-3": "出卖"
+      }
+    },
+    {
+      "npc": "corin",
+      "start": 0,
+      "thresholds": {
+        "3": "改过"
+      }
+    }
+  ],
+  "nsfw_beats": [
+    {
+      "id": "nsfw_wren_devotion",
+      "title": "舱房里的心意",
+      "partners": [
+        "wren"
+      ],
+      "tags": [
+        "tender",
+        "devotion",
+        "first_time_together",
+        "afterglow"
+      ],
+      "scene": "s05_wren",
+      "path": "any",
+      "consent": "葳恩明确说「我想要你，不是因为侍从约，也不是因为四十金币」，并强调拒绝她也不会离开；侍从约随时可由她解除。若主角拿借据要挟，她解约离队，此场景不会出现。",
+      "mechanic": "好感≥4 时她主动开口（接受/拥抱/婉拒）；好感不足时主角可以开口问（说服 DC13），她可以说今晚不行。",
+      "numericHooks": [
+        "stamina -2",
+        "relationship wren +1~3",
+        "attack +1（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s05_wren:wren_after#after_wren_ask"
+        ],
+        "accept": [
+          "s05_wren:wren_offer#offer_yes"
+        ],
+        "refuse": [
+          "s05_wren:wren_offer#offer_no"
+        ],
+        "alternate": [
+          "s05_wren:wren_offer#offer_talk"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_ivette_river",
+      "title": "红灯船尾",
+      "partners": [
+        "ivette"
+      ],
+      "tags": [
+        "romance",
+        "river_night",
+        "banter",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "hero",
+      "consent": "伊薇特事先邀请（约过酒时）或在主角开口后明确说「我想。留下来」；她也可以说「打完了再问我一次」。",
+      "mechanic": "约过酒则她邀请；否则主角开口（说服 DC13）。",
+      "numericHooks": [
+        "stamina -2",
+        "relationship ivette +4~6",
+        "initiative +2（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:ivette_boat#boat_ask"
+        ],
+        "accept": [
+          "s06_night:ivette_boat#boat_stay"
+        ],
+        "refuse": [
+          "s06_night:ivette_boat#boat_leave"
+        ],
+        "alternate": [
+          "s06_night:ivette_boat#boat_drink"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_natalia_ledger",
+      "title": "签字画押",
+      "partners": [
+        "natalia"
+      ],
+      "tags": [
+        "power_play",
+        "bargain",
+        "ledger",
+        "pc_leads",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "villain",
+      "consent": "娜塔莉亚把欲望和交易都摆在明面上：「你愿意，就关上门；不愿意，我们照样谈生意」，并约定停止词「结账」。双方都是清醒、自愿的成年人；黑暗之处在于背叛莫德雷的密谋，而非性本身。",
+      "mechanic": "接受（道德−5、恶名+3）/ 欺瞒 DC14 讨价还价并主导 / 只谈生意 / 拒绝（她出卖押货路线，仓库战多一名卫兵）。",
+      "numericHooks": [
+        "stamina -2",
+        "morality -5",
+        "infamy +3",
+        "gold +5~10",
+        "skill:deception +2（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:natalia_office#office_terms"
+        ],
+        "accept": [
+          "s06_night:natalia_office#office_yes"
+        ],
+        "refuse": [
+          "s06_night:natalia_office#office_refuse",
+          "s06_night:natalia_counter#counter_refuse"
+        ],
+        "alternate": [
+          "s06_night:natalia_office#office_business"
+        ]
+      }
+    }
+  ],
+  "art_slots": [
+    "mordrey.portrait",
+    "ivette.portrait",
+    "ivette.full",
+    "natalia.portrait",
+    "corin.portrait",
+    "river_barge.scene_bg",
+    "ashen_ford.scene_bg",
+    "ashen_ford.scene_bg.dawn",
+    "toll_house.scene_bg",
+    "ford_docks.scene_bg",
+    "ford_docks.scene_bg.night",
+    "barge_cabin.scene_bg",
+    "toll_warehouse.scene_bg",
+    "wren_cabin_night.cg",
+    "ivette_river_night.cg",
+    "natalia_ledger_night.cg"
+  ]
+}

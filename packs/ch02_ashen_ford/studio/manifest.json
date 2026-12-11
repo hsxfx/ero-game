@@ -1,0 +1,141 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch02_ashen_ford",
+  "version": "0.1.0",
+  "title": "第二章：灰烬渡口",
+  "description": "承接第一章四种结局。银枝河下游的灰烬渡口，黑布帮执事莫德雷握着葳恩哥哥的借据。站在关税站还是黑布帮一边，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_recap",
+    "node": "start"
+  },
+  "authors": [
+    "ero-game chapter 2 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch02",
+    "endingFlag": "chapter2_ending",
+    "requiredBeatKinds": [
+      "debut",
+      "hook",
+      "branch",
+      "nsfw",
+      "climax"
+    ],
+    "factions": [
+      {
+        "id": "river_wardens",
+        "role": "town",
+        "name": "银枝河关税站",
+        "initial": 0,
+        "description": "守着银枝河下游的精灵关税站与他们的卫兵。英雄线的「声望」。"
+      },
+      {
+        "id": "black_cloth",
+        "role": "underworld",
+        "name": "黑布帮",
+        "initial": 0,
+        "description": "控制河道的走私团伙，地区执事是莫德雷。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "ashen_ford.scene_bg",
+      "background_color": "#1f2a2e",
+      "hotspots": [
+        {
+          "id": "ford_hub",
+          "label": "灰烬渡口",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s02_ford:hub",
+          "kind": "object",
+          "color": "#8fa3a8",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter2_ending",
+              "eq": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "continues": {
+    "pack": "ch01_elven_border_tavern",
+    "studio": "../../ch01_elven_border_tavern/studio",
+    "characters": [
+      "pc_default",
+      "wren",
+      "lyria",
+      "brom",
+      "aldina",
+      "nyx"
+    ],
+    "flags": [
+      "path",
+      "chapter1_ending",
+      "companion_chosen",
+      "lyria_betrayed",
+      "lantern_restored",
+      "lantern_sold",
+      "gorrick_fate",
+      "owes_rhaedric",
+      "aldina_sworn",
+      "nyx_pact",
+      "lyria_lover",
+      "brom_lover",
+      "wren_lover",
+      "aldina_lover",
+      "nyx_lover",
+      "robbed_oswin",
+      "ward_bonded"
+    ]
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "../../ch01_elven_border_tavern/studio/rules/resources.json",
+    "characters": [
+      "characters/npc-mordrey.json",
+      "characters/companion-ivette.json",
+      "characters/npc-natalia.json",
+      "characters/npc-corin.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-warehouse-raid.json",
+      "encounters/enc-warehouse-patrol.json"
+    ],
+    "scenes": [
+      "scenes/s01-recap.json",
+      "scenes/s02-ford.json",
+      "scenes/s03-mordrey.json",
+      "scenes/s04-ivette.json",
+      "scenes/s05-wren.json",
+      "scenes/s06-night.json",
+      "scenes/s07-warehouse.json",
+      "scenes/s08-dawn.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "../art/art_slots.json",
+    "moralDie": "../../ch01_elven_border_tavern/studio/rules/moral-die.json",
+    "items": "items.json"
+  },
+  "attribution": "../ATTRIBUTION.md"
+}

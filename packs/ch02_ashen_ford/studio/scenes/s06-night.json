@@ -1,0 +1,750 @@
+{
+  "id": "s06_night",
+  "title": "渡口之夜",
+  "location": "ford_docks",
+  "art": "ford_docks.scene_bg.night",
+  "nodes": [
+    {
+      "id": "ivette_boat",
+      "nsfw": {
+        "beat": "nsfw_ivette_river",
+        "tags": [
+          "romance",
+          "river_night",
+          "banter"
+        ]
+      },
+      "lines": [
+        {
+          "text": "伊薇特的渡船停在最外头，船尾挂着一盏红灯。她温了一壶酒，给你倒了一碗。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "明天就是仓库了。今晚……你留下来吗？",
+          "requires": [
+            {
+              "flag": "ivette_flirted",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "明天就是仓库了。来，喝。",
+          "requires": [
+            {
+              "flag": "ivette_flirted",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "红灯在水面上碎成一片，又慢慢拼回来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "boat_stay",
+          "text": "「我留下。」",
+          "requires": [
+            {
+              "flag": "ivette_flirted",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "ivette_lover",
+              "value": true
+            }
+          ],
+          "goto": "ivette_night",
+          "role": "accept"
+        },
+        {
+          "id": "boat_ask",
+          "text": "[说服] 放下碗：「我想留下来过夜。你呢？」",
+          "requires": [
+            {
+              "flag": "ivette_flirted",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_ivette_night",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "ivette",
+            "success": {
+              "goto": "ivette_yes",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ivette_no",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "ivette",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "ivette_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "boat_drink",
+          "text": "「酒喝完，我就回去。」陪她把酒喝完，聊她父亲的船。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "knows_ivette_father",
+              "value": true
+            }
+          ],
+          "goto": "ivette_talk",
+          "role": "alternate"
+        },
+        {
+          "id": "boat_leave",
+          "text": "把碗里的酒喝干：「今晚不了。明天得有人清醒着。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "ivette_turned_down",
+              "value": true
+            }
+          ],
+          "goto": "ivette_leave",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "ivette_yes",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "flag",
+          "id": "ivette_lover",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "ivette",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "……我还以为你永远不会问。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "我想。留下来。"
+        },
+        {
+          "text": "她把酒碗推开。"
+        }
+      ],
+      "next": "ivette_night"
+    },
+    {
+      "id": "ivette_no",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "不。不是你不好——是明天要拼命，我不想今晚分心。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "打完了再问我一次。"
+        },
+        {
+          "text": "她给你满上了酒。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "no_back",
+          "text": "举碗跟她碰了一下：「那就说定了。打完再问。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "ivette_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_night",
+      "art": "ivette_river_night.cg",
+      "nsfw": {
+        "beat": "nsfw_ivette_river",
+        "tags": [
+          "romance",
+          "river_night",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她吹灭了红灯。船在水上轻轻地晃，她的手比河水暖，吻比米酒烈。"
+        },
+        {
+          "text": "她在你耳边说：「慢一点。我们有一整夜。」后来，你们就那样躺在船舱里，听着急流在船底唱歌。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ivette_night_back",
+          "text": "天亮时，她把撑篙塞给你：「送我回码头，这次别翻。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "ivette_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "ivette_steady",
+              "label": "河上的默契",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_talk",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "我爹的船叫「红椒号」。黑布帮放火那天，他还在船上。"
+        },
+        {
+          "text": "她说完，把酒一口喝干，没再说话。你陪她坐到月亮落下去。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_back",
+          "text": "把空酒碗倒扣在船舷上，替红椒号敬一碗。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "ivette_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "ivette_leave",
+      "lines": [
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "行。明天别迟到。"
+        },
+        {
+          "text": "她背过身去收拾酒碗。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "leave_back",
+          "text": "「明天，仓库见。」跳上码头时没有回头。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "ivette_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "natalia_office",
+      "nsfw": {
+        "beat": "nsfw_natalia_ledger",
+        "tags": [
+          "power_play",
+          "bargain",
+          "ledger"
+        ]
+      },
+      "lines": [
+        {
+          "text": "税馆后屋堆满账本。娜塔莉亚摘下金丝眼镜，用铅笔敲了敲桌面。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "莫德雷老了。关税站的账，有三成可以「走丢」，只要押货的人愿意闭嘴。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "我们二八分——我二你八，前提是你站我这边，不站他那边。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "至于怎么「签字画押」……我想要你，你看起来也不讨厌我。我们都清楚这不是爱。你愿意，就关上门；不愿意，我们照样谈生意。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "office_yes",
+          "text": "关上门：「成交。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "natalia_partner",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "natalia_lover",
+              "value": true
+            }
+          ],
+          "goto": "natalia_night",
+          "role": "accept"
+        },
+        {
+          "id": "office_terms",
+          "text": "[欺瞒] 「三七。另外，今晚我说了算。」",
+          "check": {
+            "id": "chk_natalia_terms",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "natalia",
+            "success": {
+              "goto": "natalia_night_lead",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 10
+                },
+                {
+                  "op": "relationship",
+                  "npc": "natalia",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "natalia_partner",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "natalia_lover",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "natalia_counter",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "natalia",
+                  "delta": -1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "office_business",
+          "text": "「只谈生意。门开着。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "natalia_partner",
+              "value": true
+            }
+          ],
+          "goto": "natalia_business",
+          "role": "alternate"
+        },
+        {
+          "id": "office_refuse",
+          "text": "把她的铅笔放回桌上：「我不背着莫德雷做事。也不背着你。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "natalia_spurned",
+              "value": true
+            }
+          ],
+          "goto": "natalia_refused",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "natalia_counter",
+      "nsfw": {
+        "beat": "nsfw_natalia_ledger",
+        "tags": [
+          "power_play",
+          "bargain"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "三七？你很敢要。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "二八，门由我关。你愿意就留下，不愿意我们还是二八。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "counter_yes",
+          "text": "沉默片刻，伸手替她摘下眼镜：「……好。门你来关。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "natalia_partner",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "natalia_lover",
+              "value": true
+            }
+          ],
+          "goto": "natalia_night",
+          "role": "accept"
+        },
+        {
+          "id": "counter_business",
+          "text": "推开门，让走廊的风吹进来：「那就只谈生意。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "natalia_partner",
+              "value": true
+            }
+          ],
+          "goto": "natalia_business",
+          "role": "alternate"
+        },
+        {
+          "id": "counter_refuse",
+          "text": "「二八？那你找别人签字吧。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": -3
+            },
+            {
+              "op": "flag",
+              "id": "natalia_spurned",
+              "value": true
+            }
+          ],
+          "goto": "natalia_refused",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "natalia_night",
+      "art": "natalia_ledger_night.cg",
+      "nsfw": {
+        "beat": "nsfw_natalia_ledger",
+        "tags": [
+          "power_play",
+          "bargain",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她把账本推到桌角，摘下发髻上的铅笔。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "想停，就说「结账」。我也一样。"
+        },
+        {
+          "text": "她像算账一样精确，也像算账一样毫不客气。天快亮时，她在新账页上签了你们两个人的名字。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "natalia_night_back",
+          "text": "系好扣子，顺手把她的铅笔插回发髻：「合作愉快。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "natalia_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "natalia_ledger",
+              "label": "娜塔莉亚的内线",
+              "applies": "skill:deception",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "natalia_night_lead",
+      "art": "natalia_ledger_night.cg",
+      "nsfw": {
+        "beat": "nsfw_natalia_ledger",
+        "tags": [
+          "power_play",
+          "pc_leads",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她挑了挑眉，把铅笔递给你。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "好。今晚你说了算。……想停，就说「结账」。"
+        },
+        {
+          "text": "你说了算。她让你知道，她是真的愿意。天亮时，账页上的数字变成了三七。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lead_back",
+          "text": "在账页上按下手印，墨还没干就出了门。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "natalia_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "natalia_ledger",
+              "label": "娜塔莉亚的内线",
+              "applies": "skill:deception",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "natalia_business",
+      "lines": [
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "聪明。生意归生意。"
+        },
+        {
+          "text": "你们握手。她的手很凉。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "business_back",
+          "text": "把那只凉手握得更紧了一点：「八成。别想赖。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "natalia_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "natalia_refused",
+      "lines": [
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "忠心。真稀罕。"
+        },
+        {
+          "text": "她重新戴上眼镜。你出门时，听见她在账本上划了一笔——你的名字。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "refused_back",
+          "text": "听着铅笔划纸的声音，慢慢带上门。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "natalia_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    }
+  ]
+}

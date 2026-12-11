@@ -1,0 +1,145 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch02_ashen_ford",
+  "note": "第二章引用、但 art/art_slots.json 尚未提供的美术槽。第一章角色的美术从 ch01 继承（见 manifest.continues）。",
+  "slots": [
+    {
+      "id": "mordrey.portrait",
+      "subject": "mordrey",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "黑布帮在银枝河下游的地区执事，成年人类男性，五十四岁。瘦高，灰白短发梳得一丝不乱，灰色立领长袍，左手戴一只黑手套，袖口永远干净。说话慢，从不提高声音。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "ivette.portrait",
+      "subject": "ivette",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "ivette.full",
+      "subject": "ivette",
+      "type": "full",
+      "status": "needed",
+      "prompt_template": "character_full",
+      "description": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。 全身立绘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "natalia.portrait",
+      "subject": "natalia",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "莫德雷的副手兼账房，成年人类女性，三十六岁。黑发盘成发髻插一支铅笔，金丝眼镜，深红色收腰外套，指尖总有墨迹。笑得很少，算得很快。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "corin.portrait",
+      "subject": "corin",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "葳恩的哥哥，成年人类男性，二十七岁。和葳恩一样的栗色头发和雀斑，瘦，眼下发青，手指不停地搓一枚骰子。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "river_barge.scene_bg",
+      "subject": "river_barge",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "银枝河上的货船船舱与甲板，晨雾，船尾挂灯，木箱与缆绳。"
+    },
+    {
+      "id": "ashen_ford.scene_bg",
+      "subject": "ashen_ford",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "灰烬渡口全景：左边精灵关税站的白石台阶，右边人类木头河港，缆桩上挂满灰色小旗，白天。"
+    },
+    {
+      "id": "ashen_ford.scene_bg.dawn",
+      "subject": "ashen_ford",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同上，清晨，雾气，金色晨光照在河面。"
+    },
+    {
+      "id": "toll_house.scene_bg",
+      "subject": "toll_house",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "渡口税馆二楼：长窗外是整条河，茶桌、账本架、一只上锁的铁皮箱。"
+    },
+    {
+      "id": "ford_docks.scene_bg",
+      "subject": "ford_docks",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "渡口码头：木栈桥、渔船，最外头一条漆成暗红色的渡船，船头挂着风干辣椒。"
+    },
+    {
+      "id": "ford_docks.scene_bg.night",
+      "subject": "ford_docks",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同上，夜晚，红灯，河水映着月光。"
+    },
+    {
+      "id": "barge_cabin.scene_bg",
+      "subject": "barge_cabin",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "货船里的小舱房：窄床、油灯、挂在墙上的短剑与手弩。"
+    },
+    {
+      "id": "toll_warehouse.scene_bg",
+      "subject": "toll_warehouse",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "关税站仓库内部，夜：白石墙、成堆透出青光的木箱、二楼的栏杆。"
+    },
+    {
+      "id": "wren_cabin_night.cg",
+      "subject": "wren_cabin_night",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "scene_cg",
+      "description": "葳恩与主角在货船舱房，油灯下相拥（成人向，双方成年且自愿，见 art bible）。"
+    },
+    {
+      "id": "ivette_river_night.cg",
+      "subject": "ivette_river_night",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "scene_cg",
+      "description": "伊薇特与主角在红灯渡船的船尾，夜色与河水（成人向，双方成年且自愿）。"
+    },
+    {
+      "id": "natalia_ledger_night.cg",
+      "subject": "natalia_ledger_night",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "scene_cg",
+      "description": "娜塔莉亚在堆满账本的后屋，铅笔与金丝眼镜放在一旁（成人向，双方成年且自愿）。"
+    }
+  ]
+}

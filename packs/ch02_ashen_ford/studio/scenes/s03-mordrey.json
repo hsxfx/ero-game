@@ -1,0 +1,614 @@
+{
+  "id": "s03_mordrey",
+  "title": "渡口税馆",
+  "location": "toll_house",
+  "art": "toll_house.scene_bg",
+  "nodes": [
+    {
+      "id": "tea",
+      "lines": [
+        {
+          "text": "税馆二楼，窗外是整条河。一个穿灰袍的男人给你倒茶，左手的黑手套一尘不染。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "请坐。我们在荆幕镇的买卖，被你搅黄了。灯芯石没送到，人进了牢。这笔账，我们得算一算。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "请坐。你在荆幕镇做得漂亮。我们喜欢能办事的人。下一趟活，更大，也更脏。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "顺便一提——你的小侍从，葳恩。她哥哥柯林欠我们四十金币的赌债。借据在我这里。"
+        },
+        {
+          "text": "他把一张折好的纸推到茶杯旁边，又收了回去。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "我们可以把它撕掉。也可以拿去找她。你说呢？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tea_refuse",
+          "text": "「我不替黑布帮做事。这份提议，我会原样告诉关税站。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "met_mordrey",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "mordrey",
+              "delta": -5
+            },
+            {
+              "op": "flag",
+              "id": "mordrey_hostile",
+              "value": true
+            }
+          ],
+          "goto": "tea_refused"
+        },
+        {
+          "id": "tea_accept",
+          "text": "「什么活？做完了，借据归我。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "met_mordrey",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "mordrey_job",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "mordrey",
+              "delta": 3
+            }
+          ],
+          "goto": "tea_accepted"
+        },
+        {
+          "id": "tea_balance",
+          "text": "[说服·道德骰] 「先别急着站队。我们都还有别的选择。」",
+          "check": {
+            "id": "chk_tea_balance",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "mordrey",
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "tea_refused",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "hero"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_mordrey",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_iou_chest",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "tea_grey",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "met_mordrey",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_iou_chest",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "tea_accepted",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "villain"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_mordrey",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "mordrey_job",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_iou_chest",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "tea_threat",
+          "text": "[威吓] 掀了他的茶桌：「借据。现在。」",
+          "check": {
+            "id": "chk_tea_threat",
+            "skill": "intimidation",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "mordrey",
+            "success": {
+              "goto": "tea_flinch",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "path",
+                  "value": "hero"
+                },
+                {
+                  "op": "flag",
+                  "id": "met_mordrey",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "mordrey_hostile",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_iou_chest",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "tea_thrown_out",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "path",
+                  "value": "hero"
+                },
+                {
+                  "op": "flag",
+                  "id": "met_mordrey",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "mordrey_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tea_refused",
+      "lines": [
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "可惜。我们会再见面的——在仓库，或者在河底。"
+        },
+        {
+          "text": "他起身送客，礼数周全得像在送葬。"
+        },
+        {
+          "text": "你下楼时，葳恩一直盯着那张借据消失的方向。"
+        }
+      ],
+      "next": "tea_after"
+    },
+    {
+      "id": "tea_accepted",
+      "lines": [
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "午夜，关税站仓库。一船货，从精灵眼皮底下运出去。做得好，借据就是你的。"
+        },
+        {
+          "text": "他笑了。黑手套轻轻拍了拍你的手背。"
+        }
+      ],
+      "next": "tea_after"
+    },
+    {
+      "id": "tea_grey",
+      "lines": [
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "有意思。我们给你一夜时间想清楚。"
+        },
+        {
+          "text": "他没有逼你选。你下楼时注意到，他的借据锁进了床头那只铁皮箱。"
+        }
+      ],
+      "next": "tea_after"
+    },
+    {
+      "id": "tea_flinch",
+      "lines": [
+        {
+          "text": "茶杯碎了一地。莫德雷第一次眨了眼。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "……借据在铁皮箱里。你要，就来拿。"
+        },
+        {
+          "text": "他没叫人。他只是记住了你。"
+        }
+      ],
+      "next": "tea_after"
+    },
+    {
+      "id": "tea_thrown_out",
+      "lines": [
+        {
+          "text": "你的手还没碰到桌沿，两个打手已经把你架了起来，从二楼的楼梯一路「送」到街上。"
+        },
+        {
+          "text": "半个码头都看见了。有人吹口哨，有人往你脚边吐瓜子壳。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "年轻人。茶凉了就不好喝了。"
+        }
+      ],
+      "next": "tea_after"
+    },
+    {
+      "id": "tea_after",
+      "lines": [
+        {
+          "text": "回到码头，同伴们围了过来。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你选了另一条路。我不是怪你。我只是没想到。",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "villain_stone_sold"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你选了另一条路。我不是怪你。我只是没想到。",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "villain_caught"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……荆幕镇那个人，去哪儿了？",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "hero_lantern_restored"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……荆幕镇那个人，去哪儿了？",
+          "requires": [
+            {
+              "flag": "chapter1_ending",
+              "eq": "hero_pyrrhic"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "这才是我认识的你。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "我跟你来，不是为了替黑布帮押货。……我会看着你。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "拒了？有骨气。可惜那趟活的钱。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "这才对嘛。钱就是钱。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你若向黑暗低头，我的誓约便到此为止。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "拒绝黑布帮？无聊。不过……你的脸色倒是挺好看的。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "text": "风把灰旗吹得哗哗响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "after_aldina_leaves",
+          "text": "阿尔蒂娜解下了誓约的绶带，放在你手里。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch2",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -10
+            }
+          ],
+          "goto": "s02_ford:hub"
+        },
+        {
+          "id": "after_back",
+          "text": "把这些话都咽下去，回到码头的喧闹里。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_ford:hub"
+        },
+        {
+          "id": "after_back_hero",
+          "text": "拍拍阿尔蒂娜的盾：「走吧，今晚有你出力的地方。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_ford:hub"
+        },
+        {
+          "id": "after_back_grey",
+          "text": "不回答任何人的眼神，先回码头再说。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "undecided"
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_ford:hub"
+        }
+      ]
+    }
+  ]
+}

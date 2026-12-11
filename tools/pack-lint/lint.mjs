@@ -4,11 +4,12 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { validate } from './jsonschema-lite.mjs';
+import { loadChain } from '../pack-common/chain.mjs';
 
 const args = process.argv.slice(2);
 const packDir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--schema') ?? 'packs/ch01_elven_border_tavern/studio');
 const schemaFlag = args.indexOf('--schema');
-const schemaPath = schemaFlag >= 0 ? resolve(args[schemaFlag + 1]) : join(packDir, '_schema/pack.schema.json');
+const schemaPath = schemaFlag >= 0 ? resolve(args[schemaFlag + 1]) : join(import.meta.dirname, 'ero-pack.schema.json');
 
 const errors = [];
 const warnings = [];
@@ -49,6 +50,7 @@ export function loadPack() {
     artManifest: f.artManifest && existsSync(join(packDir, f.artManifest)) ? readJson(f.artManifest) : null,
     codex: readJson(f.codex),
     items: f.items ? readJson(f.items) : { items: [] },
+    chain: loadChain(packDir, manifest),
   };
   check(f.beats, 'beatsTable', pack.beats);
   check(f.rules, 'rules', pack.rules);
@@ -69,19 +71,21 @@ export function loadPack() {
 const checkOutcomes = (c) => [c.success, c.failure, ...Object.values(c.branches ?? {})].filter(Boolean);
 
 function crossCheck(pack) {
-  const chars = new Map(pack.characters.filter(([, c]) => c).map(([, c]) => [c.id, c]));
+  const chars = new Map([...pack.chain.characters.map((c) => c.data), ...pack.characters.filter(([, c]) => c).map(([, c]) => c)].map((c) => [c.id, c]));
   const monsters = new Set((pack.monsters?.monsters ?? []).map((m) => m.id));
   const encounters = new Map(pack.encounters.filter(([, e]) => e).map(([, e]) => [e.id, e]));
   const scenes = new Map(pack.scenes.filter(([, s]) => s).map(([, s]) => [s.id, s]));
   const codex = new Set((pack.codex?.entries ?? []).map((e) => e.id));
   const items = new Set((pack.items?.items ?? []).map((i) => i.id));
-  const produced = new Set((pack.artManifest?.slots ?? []).map((s) => s.id));
+  const produced = new Set([...(pack.artManifest?.slots ?? []), ...pack.chain.art].map((s) => s.id));
   const requested = new Set((pack.artRequests?.slots ?? []).map((s) => s.id));
   for (const id of requested) if (produced.has(id)) warnings.push(`art request ${id} already produced; drop it from art-requests.json`);
   const art = new Set([...produced, ...requested]);
   const beats = pack.beats ?? {};
   const locations = new Set((beats.locations ?? []).map((l) => l.id));
-  const flagsDeclared = new Set((beats.flags ?? []).map((f) => f.id));
+  const flagsDeclared = new Set([...pack.chain.flags, ...(beats.flags ?? [])].map((f) => f.id));
+  const ENDING = pack.manifest.chapter.endingFlag;
+  for (const h of pack.manifest.chapter.map.hotspots) for (const c of h.requires ?? []) if ('flag' in c && !flagsDeclared.has(c.flag)) errors.push(`map hotspot ${h.id}: undeclared flag ${c.flag}`);
   const nsfwBeats = new Map((beats.nsfw_beats ?? []).map((b) => [b.id, b]));
   const checksInScenes = new Map();
   const nsfwNodes = new Map();
@@ -110,7 +114,7 @@ function crossCheck(pack) {
 
   const effectRefs = (where, effects = []) => {
     for (const e of effects) {
-      if (e.op === 'recruit' && chars.get(e.companion)?.kind !== 'companion') errors.push(`${where}: recruit of non-companion ${e.companion}`);
+      if ((e.op === 'recruit' || e.op === 'dismiss') && chars.get(e.companion)?.kind !== 'companion') errors.push(`${where}: recruit of non-companion ${e.companion}`);
       if (e.op === 'relationship' && !chars.has(e.npc)) errors.push(`${where}: relationship with unknown ${e.npc}`);
       if (e.op === 'codex' && !codex.has(e.entry)) errors.push(`${where}: unknown codex entry ${e.entry}`);
       if (e.op === 'flag') flagsUsed.add(e.id);
@@ -190,6 +194,8 @@ function crossCheck(pack) {
         if (!encounters.has(node.encounter.id)) errors.push(`${where}: unknown encounter ${node.encounter.id}`);
         addGoto(node.encounter.victory.goto, 'victory');
         addGoto(node.encounter.defeat.goto, 'defeat');
+        const enc = encounters.get(node.encounter.id);
+        for (const sur of [enc?.surrender, ...(enc?.variants ?? []).map((v) => v.surrender)].filter(Boolean)) addGoto(sur.goto, 'surrender');
         effectRefs(where, node.encounter.victory.effects);
         effectRefs(where, node.encounter.defeat.effects);
       }
@@ -293,7 +299,7 @@ function crossCheck(pack) {
     else if (impl.moralDie.weight !== b.moral_die.weight || impl.moralDie.lean !== b.moral_die.lean) errors.push(`branch beat ${b.id}: moral_die weight/lean differ from pack`);
   }
   if ((beats.beats ?? []).filter((b) => b.kind === 'branch' && b.required).length < 2) errors.push('need at least two required branch (moral_die pivot) beats');
-  for (const kind of ['debut', 'hook', 'recruit', 'tutorial', 'nsfw', 'branch']) {
+  for (const kind of pack.manifest.chapter.requiredBeatKinds ?? ['debut', 'hook', 'recruit', 'tutorial', 'nsfw', 'branch']) {
     if (!(beats.beats ?? []).some((b) => b.kind === kind && b.required)) errors.push(`beats table lacks a required "${kind}" beat`);
   }
   for (const id of [...(beats.npcs ?? []), ...(beats.companions ?? [])]) if (!chars.has(id)) errors.push(`beats table: unknown character ${id}`);
@@ -347,14 +353,14 @@ function crossCheck(pack) {
       const all = [...(node.onEnter ?? []), ...(node.choices ?? []).flatMap((c) => [...(c.effects ?? []), ...(c.check ? checkOutcomes(c.check).flatMap((o) => o.effects ?? []) : [])])];
       for (const e of all) if (e.op === 'flag' && e.id === 'path') commits.add(e.value);
       if (node.end === 'chapter_complete' && reachable.has(`${scene.id}:${node.id}`)) {
-        const p = (node.onEnter ?? []).find((e) => e.op === 'flag' && e.id === 'chapter1_ending');
+        const p = (node.onEnter ?? []).find((e) => e.op === 'flag' && e.id === ENDING);
         if (p) endingsByPath.add(String(p.value).split('_')[0]);
       }
     }
   }
   for (const p of ['hero', 'villain']) {
     if (!commits.has(p)) errors.push(`no effect commits path="${p}"`);
-    if (!endingsByPath.has(p)) errors.push(`no reachable chapter_complete ending tagged chapter1_ending=${p}_*`);
+    if (!endingsByPath.has(p)) errors.push(`no reachable chapter_complete ending tagged ${ENDING}=${p}_*`);
   }
   const DARK_TAGS = new Set(['demonic', 'predatory', 'surrender', 'overwhelm', 'humiliation', 'corruption']);
   const choiceAt = (ref) => {

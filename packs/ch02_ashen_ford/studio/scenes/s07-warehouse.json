@@ -1,0 +1,961 @@
+{
+  "id": "s07_warehouse",
+  "title": "关税站仓库",
+  "location": "toll_warehouse",
+  "art": "toll_warehouse.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "午夜。关税站仓库的白石墙下，河水黑得像墨。"
+        },
+        {
+          "text": "你听见里面有人在搬箱子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "approach_hero",
+          "text": "冲关税站的卫兵比了个手势：后门交给你们，前门交给我。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_prep"
+        },
+        {
+          "id": "approach_villain",
+          "text": "拉低兜帽，从侧门溜进去，和搬货的人点头示意。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_prep"
+        },
+        {
+          "id": "approach_grey",
+          "text": "还没想好帮谁。先缩进货堆后面，看这出戏怎么唱。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "undecided"
+            }
+          ],
+          "hidden": true,
+          "goto": "grey_watch"
+        }
+      ]
+    },
+    {
+      "id": "grey_watch",
+      "lines": [
+        {
+          "text": "你在货堆后面看着：黑布帮的人在搬结界石，关税站的巡逻队正往这边来。你必须选一边。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grey_hero",
+          "text": "吹响口哨，给巡逻队报信。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "grey_villain",
+          "text": "帮黑布帮把箱子搬上船。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "mordrey_job",
+              "value": true
+            }
+          ],
+          "goto": "villain_prep"
+        }
+      ]
+    },
+    {
+      "id": "hero_prep",
+      "lines": [
+        {
+          "text": "仓库里堆满了箱子，每一箱都透着青光——结界石。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "左边货堆后面，三个。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，莫德雷的铁皮箱在楼上。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "knows_iou_chest",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "箱缝里漏出的青光，照着每个人绷紧的脸。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hero_spot",
+          "text": "[察觉] 先摸清打手的位置。",
+          "check": {
+            "id": "chk_warehouse_spot",
+            "skill": "perception",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "warehouse_spotted",
+                  "label": "摸清埋伏",
+                  "applies": "initiative",
+                  "value": 5,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hero_charge",
+          "text": "一脚踹开仓库门：「关税站办案！谁动谁先挨刀！」",
+          "goto": "hero_fight"
+        }
+      ]
+    },
+    {
+      "id": "hero_fight",
+      "lines": [
+        {
+          "text": "「铁钩」杜恩从货堆上跳下来，铁钩在灯下划出一道弧。"
+        },
+        {
+          "speaker": "杜恩",
+          "text": "莫德雷说你会来。他还说，河底很安静。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fight_go",
+          "text": "拔剑：「河底确实安静。你下去替我听听。」",
+          "goto": "hero_battle"
+        }
+      ]
+    },
+    {
+      "id": "hero_battle",
+      "lines": [
+        {
+          "text": "打手们扑了上来。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_warehouse_raid",
+        "victory": {
+          "goto": "hero_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "hero_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dorn_yields",
+      "lines": [
+        {
+          "text": "杜恩跪了下来，铁钩扔在脚边。"
+        },
+        {
+          "speaker": "杜恩",
+          "text": "别、别杀我！我说！莫德雷……他在河上有条船，货都在船上！"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dorn_mercy",
+          "text": "[道德骰] 决定杜恩的下场。",
+          "check": {
+            "id": "chk_dorn_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "dorn_fate",
+                    "value": "jailed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "dorn_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "dorn_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero_won",
+      "lines": [
+        {
+          "text": "最后一个打手倒下。关税站的卫兵冲进来，把箱子一个个贴上封条。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "漂亮。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "text": "莫德雷不在。窗外，一条没点灯的船正往下游漂。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_chase",
+          "text": "抄起一支船桨：「他跑不过急流，也跑不过我。」",
+          "goto": "hero_river"
+        },
+        {
+          "id": "won_stay",
+          "text": "「让他跑。」一屁股坐在结界石箱子上：「东西在，人迟早抓得到。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "chapter2_result",
+              "value": "hero_secured"
+            }
+          ],
+          "goto": "s08_dawn:dawn"
+        }
+      ]
+    },
+    {
+      "id": "hero_river",
+      "lines": [
+        {
+          "text": "你跳上码头边的小船，往下游追。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "river_ivette",
+          "text": "把舵柄塞给伊薇特：「你的河。你说了算。」",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_caught_mordrey"
+        },
+        {
+          "id": "river_survival",
+          "text": "[生存] 盯着水面的波纹，自己追。",
+          "check": {
+            "id": "chk_river_chase",
+            "skill": "survival",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_caught_mordrey"
+            },
+            "failure": {
+              "goto": "hero_mordrey_escapes",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero_caught_mordrey",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "hero_mordrey_jailed"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "你们在急流口追上了那条船。莫德雷站在船头，黑手套举了起来——投降。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "我们会再见面的。在牢里，或者在法庭上。"
+        },
+        {
+          "text": "关税站的人把他押走时，他一直在笑。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "hero_mordrey_escapes",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "hero_secured"
+        }
+      ],
+      "lines": [
+        {
+          "text": "急流太急了。你看着那条船消失在下游的雾里。"
+        },
+        {
+          "text": "至少，仓库里的结界石保住了。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "hero_lost",
+      "lines": [
+        {
+          "text": "你醒过来时，躺在一条船的船舱里，浑身是水。"
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "你沉下去的时候，我还以为要给你收尸。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……你吓死我了。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "仓库空了。结界石和莫德雷一起，消失在了下游。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lost_track",
+          "text": "[生存] 撑着站起来：「船走不远。追。」",
+          "check": {
+            "id": "chk_lost_track",
+            "skill": "survival",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_mordrey_escapes",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "recovered_some_stones",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_lost_stones",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lost_rest",
+          "text": "盯着船舱顶的裂缝：「……让我躺一会儿。就一会儿。」",
+          "goto": "hero_lost_stones"
+        }
+      ]
+    },
+    {
+      "id": "hero_lost_stones",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "hero_stones_lost"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": -3
+        }
+      ],
+      "lines": [
+        {
+          "text": "天亮时，关税站的人在河滩上捡回了两箱碎掉的结界石。剩下的，再也找不到了。"
+        },
+        {
+          "text": "你还活着。故事还没完。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "villain_prep",
+      "lines": [
+        {
+          "text": "莫德雷的人在搬箱子。你的任务：把货送上船，别让关税站的人看见。"
+        },
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "巡逻的路线我改过了。你欠我一次。",
+          "requires": [
+            {
+              "flag": "natalia_partner",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，莫德雷的铁皮箱在楼上……借据在里面。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "knows_iou_chest",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "搬货的人喊着号子，正好盖住你的脚步声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "villain_steal",
+          "text": "[隐匿] 趁乱上楼，把铁皮箱里的借据摸出来。",
+          "check": {
+            "id": "chk_warehouse_steal",
+            "skill": "stealth",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "item",
+                  "id": "corin_iou",
+                  "qty": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "stole_iou",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "mordrey",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "villain_load",
+          "text": "借据的事以后再说。今晚，你只是个搬箱子的。",
+          "goto": "villain_fight"
+        }
+      ]
+    },
+    {
+      "id": "villain_fight",
+      "lines": [
+        {
+          "text": "最后一箱刚上船，仓库门被踹开了。"
+        },
+        {
+          "speaker": "关税站队长",
+          "text": "关税站办案！放下箱子！"
+        },
+        {
+          "text": "娜塔莉亚说过，今晚没有巡逻。",
+          "requires": [
+            {
+              "flag": "natalia_spurned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "卫兵的盾牌在门口排成一堵墙，灯火在盾面上一跳一跳。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vfight_go",
+          "text": "一脚踩住箱子：「货不放。人，你们自己挑。」",
+          "goto": "villain_battle"
+        }
+      ]
+    },
+    {
+      "id": "villain_battle",
+      "lines": [
+        {
+          "text": "卫兵们举盾逼了上来。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_warehouse_patrol",
+        "victory": {
+          "goto": "villain_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "villain_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sergeant_yields",
+      "lines": [
+        {
+          "text": "关税站队长单膝跪地，剑掉在地上。"
+        },
+        {
+          "speaker": "关税站队长",
+          "text": "我……我家里还有孩子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sergeant_fate",
+          "text": "[道德骰] 决定队长的下场。",
+          "check": {
+            "id": "chk_sergeant_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "sergeant_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "sergeant_fate",
+                    "value": "bribed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": -5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "sergeant_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -10
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "villain_won",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "villain_delivered"
+        }
+      ],
+      "lines": [
+        {
+          "text": "货船离岸了。你站在码头上，看着它消失在雾里。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "漂亮。我们没有看错人。",
+          "requires": [
+            {
+              "flag": "mordrey_job",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "河风很冷。你口袋里的金币很暖。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "villain_lost",
+      "lines": [
+        {
+          "text": "盾牌砸在你脸上。你倒下时，听见货船被拖回岸边的声音。"
+        },
+        {
+          "text": "你醒来时，手上戴着镣铐，坐在关税站的地牢里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vlost_natalia",
+          "text": "娜塔莉亚出现在牢门外，手里晃着钥匙。",
+          "requires": [
+            {
+              "flag": "natalia_partner",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "natalia",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "owes_natalia",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed"
+        },
+        {
+          "id": "vlost_bluff",
+          "text": "[欺瞒] 「我是关税站的线人。去问你们队长。」",
+          "check": {
+            "id": "chk_jail_bluff",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_escaped",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_bailed_mordrey",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "owes_mordrey",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vlost_wait",
+          "text": "靠着湿墙闭上眼。黑布帮会来捞你的——连本带利。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "owes_mordrey",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed_mordrey"
+        }
+      ]
+    },
+    {
+      "id": "villain_bailed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "villain_caught_bailed"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "娜塔莉亚",
+          "portrait": "natalia.portrait",
+          "text": "你欠我两次了。"
+        },
+        {
+          "text": "她没说怎么打开的牢门。你也没问。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "villain_escaped",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "villain_caught_bailed"
+        }
+      ],
+      "lines": [
+        {
+          "text": "看守犹豫了一下，去找队长了。你用藏在靴子里的铁丝，在他回来之前打开了镣铐。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    },
+    {
+      "id": "villain_bailed_mordrey",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter2_result",
+          "value": "villain_caught_bailed"
+        },
+        {
+          "op": "relationship",
+          "npc": "mordrey",
+          "delta": -2
+        }
+      ],
+      "lines": [
+        {
+          "text": "第二天中午，莫德雷亲自来接你。他替你交了保释金，又在账本上记了一笔。"
+        },
+        {
+          "speaker": "莫德雷",
+          "portrait": "mordrey.portrait",
+          "text": "我们的账，越来越长了。"
+        }
+      ],
+      "next": "s08_dawn:dawn"
+    }
+  ]
+}

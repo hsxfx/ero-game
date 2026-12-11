@@ -317,6 +317,21 @@
             "entry"
           ],
           "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "dismiss"
+            },
+            "companion": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "op",
+            "companion"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -974,6 +989,15 @@
         "startsInParty": {
           "type": "boolean",
           "description": "Companion that is in the party from the start (exported to manifest start.party)."
+        },
+        "defaultMode": {
+          "enum": [
+            "follow",
+            "attack",
+            "defend",
+            "support"
+          ],
+          "description": "Companion AI default order."
         }
       }
     },
@@ -1423,6 +1447,165 @@
         },
         "attribution": {
           "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chapter": {
+          "type": "object",
+          "required": [
+            "id",
+            "endingFlag",
+            "factions",
+            "map"
+          ],
+          "additionalProperties": false,
+          "description": "Runtime chapter record: id, the flag that names the ending, factions (one town and one underworld role for renown/infamy) and the map.",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "endingFlag": {
+              "$ref": "#/$defs/id"
+            },
+            "factions": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "role",
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "role": {
+                    "enum": [
+                      "town",
+                      "underworld"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "initial": {
+                    "type": "integer"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "map": {
+              "type": "object",
+              "required": [
+                "size",
+                "spawn",
+                "hotspots"
+              ],
+              "properties": {
+                "size": {
+                  "type": "array"
+                },
+                "spawn": {
+                  "type": "array"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "background_color": {
+                  "type": "string"
+                },
+                "hotspots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label",
+                      "rect",
+                      "node"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "rect": {
+                        "type": "array"
+                      },
+                      "node": {
+                        "type": "string",
+                        "description": "scene:node"
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "color": {
+                        "type": "string"
+                      },
+                      "requiresSeen": {
+                        "type": "boolean"
+                      },
+                      "requires": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "requiredBeatKinds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Beat kinds that must exist as required beats (default: the chapter-1 set including tutorial and recruit)."
+            }
+          }
+        },
+        "continues": {
+          "type": "object",
+          "required": [
+            "pack",
+            "studio"
+          ],
+          "additionalProperties": false,
+          "description": "Earlier pack this chapter continues: its studio dir, the characters compiled in from it, and the flags carried over (declared there).",
+          "properties": {
+            "pack": {
+              "$ref": "#/$defs/id"
+            },
+            "studio": {
+              "type": "string"
+            },
+            "characters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
         }
       }
     },
@@ -2003,6 +2186,8 @@
                   "full",
                   "scene_bg",
                   "scene_cg",
+                  "cg",
+                  "ui",
                   "icon"
                 ]
               },

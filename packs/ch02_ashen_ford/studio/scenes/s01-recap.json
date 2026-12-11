@@ -1,0 +1,432 @@
+{
+  "id": "s01_recap",
+  "title": "前情：顺流而下",
+  "location": "river_barge",
+  "art": "river_barge.scene_bg",
+  "nodes": [
+    {
+      "id": "start",
+      "lines": [
+        {
+          "text": "第二章 · 灰烬渡口"
+        },
+        {
+          "text": "银枝河在荆幕镇下游变宽、变浑。货船吃水很深，船尾的灯一晃一晃。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "start_imported",
+          "text": "荆幕镇那一夜的每个细节，你都记得。",
+          "requires": [
+            {
+              "flag": "ch01_imported",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup"
+        },
+        {
+          "id": "start_recap",
+          "text": "回想荆幕镇的那一夜……",
+          "requires": [
+            {
+              "flag": "ch01_imported",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "recap"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "lines": [
+        {
+          "text": "你没有读取第一章的存档。荆幕镇那一夜，最后是怎么收场的？"
+        },
+        {
+          "text": "（这只决定第二章的起点；选择会写进本章的旗标。）"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_hero_win",
+          "text": "母灯复明。雷德里克倒台，戈里克进了牢。（英雄·圆满）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter1_ending",
+              "value": "hero_lantern_restored"
+            },
+            {
+              "op": "flag",
+              "id": "lantern_restored",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "gorrick_fate",
+              "value": "jailed"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "recap_hero_pyrrhic",
+          "text": "母灯复明，可戈里克带着半箱货逃了。（英雄·惨胜）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter1_ending",
+              "value": "hero_pyrrhic"
+            },
+            {
+              "op": "flag",
+              "id": "lantern_restored",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "gorrick_fate",
+              "value": "fled"
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "recap_villain_win",
+          "text": "灯芯石卖了个好价钱。雷德里克欠你一个人情。（恶徒·得手）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter1_ending",
+              "value": "villain_stone_sold"
+            },
+            {
+              "op": "flag",
+              "id": "lantern_sold",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "owes_rhaedric",
+              "value": false
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "recap_villain_caught",
+          "text": "你被关税卫兵按在地上，是黑布帮把你保了出来。（恶徒·被捕）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter1_ending",
+              "value": "villain_caught"
+            },
+            {
+              "op": "flag",
+              "id": "owes_rhaedric",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        }
+      ]
+    },
+    {
+      "id": "recap_companion",
+      "lines": [
+        {
+          "text": "那一夜之后，除了侍从葳恩，还有谁跟着你上了船？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_lyria",
+          "text": "莉瑞娅，背着她的长弓。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "lyria"
+            }
+          ],
+          "goto": "regroup"
+        },
+        {
+          "id": "recap_brom",
+          "text": "布洛姆，扛着他的巨斧。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "brom"
+            }
+          ],
+          "goto": "regroup"
+        },
+        {
+          "id": "recap_alone",
+          "text": "没有别人。只有葳恩。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": ""
+            }
+          ],
+          "goto": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "regroup",
+      "lines": [
+        {
+          "text": "船舱里，葳恩正在给你的剑上油。她抬头看了你一眼，又低下头，嘴角带着笑。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "少爷——不，现在该叫你老大了吧？到渡口还有半个时辰。"
+        },
+        {
+          "text": "葳恩说话时，有人掀开了舱帘。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_lyria",
+          "text": "莉瑞娅弯腰钻进船舱，把长弓靠在你身边。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rg_brom",
+          "text": "布洛姆的巨斧先探了进来，然后是他的大胡子。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "brom"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "brom"
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rg_none",
+          "text": "只是风。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rg_lyria_gone",
+          "text": "只是风。莉瑞娅没有来。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_aldina"
+        }
+      ]
+    },
+    {
+      "id": "regroup_aldina",
+      "lines": [
+        {
+          "text": "甲板上传来脚步声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_aldina",
+          "text": "阿尔蒂娜在船头擦她的盾，旭日纹在晨雾里发亮。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rg_no_aldina",
+          "text": "是船夫在收缆。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rg_aldina_left",
+          "text": "是船夫在收缆。阿尔蒂娜的誓约，只对英雄有效。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        }
+      ]
+    },
+    {
+      "id": "regroup_nyx",
+      "lines": [
+        {
+          "text": "船舷边有一簇紫色的火光一闪而过。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_nyx",
+          "text": "妮克丝坐在货箱上，尾巴尖一下一下敲着木板。",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            }
+          ],
+          "goto": "arrive_cut"
+        },
+        {
+          "id": "rg_no_nyx",
+          "text": "大概是看错了。",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "arrive_cut"
+        },
+        {
+          "id": "rg_nyx_left",
+          "text": "大概是看错了。妮克丝的契约，只和恶徒做买卖。",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "arrive_cut"
+        }
+      ]
+    },
+    {
+      "id": "arrive_cut",
+      "lines": [
+        {
+          "text": "货船靠岸时，雾刚好散开。"
+        }
+      ],
+      "next": "s02_ford:arrive"
+    }
+  ]
+}

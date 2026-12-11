@@ -44,6 +44,30 @@ Pain points from authoring Chapter 2 (`packs/ch02_ashen_ford/`) with the Studio 
 16. The chrome is English-only, and long CJK beat titles are cut short ("葳恩的…").
 17. The Analyze → edit → Generate loop itself works: editing a summary marks the pack stale, and Generate shows the role table for every intimate node. The role table is the most useful view in the tool.
 
+## Regression after #20 (6502bdf): item 1
+
+I re-ran `npx tsx src/cli/build-pack.ts --outline ../packs/ch02_ashen_ford/outline.md` with `pc_name: 旅人` added to the outline. No LLM provider is configured in the agent environment, so this covers the zh-CN stub path and the language gate, not real generation. `npm run validate` reports `OK (0 warnings)`. The build has 7 characters, 72 nodes and 1 encounter.
+
+**Fixed:**
+- Hub, check, outro and intimate framework text is Simplified Chinese.
+- Creature names are Chinese (收税打手, 拦路匪徒).
+- The PC is 旅人, taken from `pc_name:`.
+
+**Still open:**
+- **English slips past the language gate.**
+  - `language-gate.ts` measures the share of Latin characters in a string, so a mostly-Chinese string with English inside passes.
+  - Example: the intro node keeps the ending ids `hero_lantern_restored / hero_pyrrhic …` from my author note (item 8).
+  - Example: character bios start with the raw role id (`antagonist。…`, `fixer。…`).
+  - `tools/pack-export` rejects any Latin word outside dice notation. Something similar here (ids, role words) would catch both.
+- **Stub prose breaks the locked style rules** (no itinerary narration, every choice states a stance).
+  - The exit choice 「暂且作罢，先去别处看看。」 appears 7 times, plus 3 bare 「继续」.
+  - The hub prompt 「在灰烬渡口，你打算怎么做？」 and the outro 「你整理好心绪，今夜还有许多事要做。」 are the same in every scene.
+  - Check results quote the choice back: 「看出码头上谁在为黑布会望风，奏效了：……「看出码头上谁在为黑布会望风」替你抢到了先机」.
+  - Names are padded with ASCII spaces: 「在 渡口税馆 ，」.
+  - Intimate choices are still partly tag text: 「亲近：气氛恰到好处」 (item 11).
+  - `screenStyle` runs only on LLM candidates. Running it on the stub output too, as a warning, would surface these.
+- **Not re-tested, out of #20's scope:** items 2–4 (model.json round-trip, chaining, existing companions) and 5–10 (grammar). These are the blockers for re-running ch02 end to end through the Studio.
+
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.

@@ -74,10 +74,10 @@
       "id": "hero_night_hub",
       "lines": [
         {
-          "text": "夜还很长。"
+          "text": "楼下的琴声停了，酒馆里只剩结界灯嗡嗡的低鸣。"
         },
         {
-          "text": "你想怎么度过它？"
+          "text": "你的手还在发抖——是打完架的那种抖。这样的夜，一个人睡不着。"
         }
       ],
       "choices": [
@@ -238,7 +238,7 @@
         },
         {
           "id": "hero_end_choice",
-          "text": "回房间睡到中午。",
+          "text": "谁也不找了。回房间，一觉睡到中午。",
           "goto": "hero_end"
         }
       ]
@@ -389,7 +389,7 @@
         },
         {
           "id": "rite_end",
-          "text": "在她身边睡去。",
+          "text": "把脸埋进她带着灯油味的发间，就这样睡去。",
           "goto": "hero_end",
           "role": "refuse",
           "effects": [
@@ -511,7 +511,7 @@
         },
         {
           "id": "overwhelm_end",
-          "text": "昏睡过去。",
+          "text": "光还在血管里嗡嗡作响，你在她怀里昏睡过去。",
           "goto": "hero_end",
           "role": "refuse",
           "effects": [
@@ -684,10 +684,10 @@
       "id": "villain_night_hub",
       "lines": [
         {
-          "text": "夜还很长。"
+          "text": "金币袋压在桌上，沉得像一个还没被发现的秘密。"
         },
         {
-          "text": "你想怎么度过它？"
+          "text": "楼下有人在议论地窖的血迹。你不想下去听，也不想一个人待着。"
         }
       ],
       "choices": [
@@ -990,7 +990,7 @@
         },
         {
           "id": "pact_end",
-          "text": "在金币堆里睡去。",
+          "text": "踢开硌腰的金币，枕着他的胳膊睡去——刀还挂在手边。",
           "goto": "villain_end",
           "role": "refuse",
           "effects": [
@@ -1263,7 +1263,7 @@
       "choices": [
         {
           "id": "night_end_hero",
-          "text": "天亮了。",
+          "text": "晨钟响了。下楼去见梅莉丝。",
           "requires": [
             {
               "flag": "path",
@@ -1275,7 +1275,7 @@
         },
         {
           "id": "night_end_villain",
-          "text": "天亮了。",
+          "text": "晨钟响了。下楼去找雷德里克对账。",
           "requires": [
             {
               "flag": "path",
@@ -1306,7 +1306,7 @@
       "choices": [
         {
           "id": "night_lyria_refused_hero",
-          "text": "回到楼下。",
+          "text": "对着关上的门站了一会儿，才下楼。",
           "requires": [
             {
               "flag": "path",
@@ -1318,7 +1318,7 @@
         },
         {
           "id": "night_lyria_refused_villain",
-          "text": "回到楼下。",
+          "text": "对着关上的门站了一会儿，才下楼。",
           "requires": [
             {
               "flag": "path",
@@ -1348,7 +1348,7 @@
       "choices": [
         {
           "id": "night_brom_refused_hero",
-          "text": "回到楼下。",
+          "text": "听着门后很快响起的鼾声，笑着下楼。",
           "requires": [
             {
               "flag": "path",
@@ -1360,7 +1360,7 @@
         },
         {
           "id": "night_brom_refused_villain",
-          "text": "回到楼下。",
+          "text": "听着门后很快响起的鼾声，笑着下楼。",
           "requires": [
             {
               "flag": "path",

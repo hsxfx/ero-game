@@ -1,0 +1,830 @@
+{
+  "id": "s05_wren",
+  "title": "货船舱房",
+  "location": "barge_cabin",
+  "art": "barge_cabin.scene_bg",
+  "nodes": [
+    {
+      "id": "cabin",
+      "lines": [
+        {
+          "text": "舱房很小，一盏油灯。葳恩坐在床沿，双手交握，像在等审判。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "柯林的事……我早该告诉你。他是我哥。他欠的债，不是我的债。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "侍从约是我自己立的，随时可以解开——这个你知道。我不想拿它求你什么。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我只是想听你说，你打算怎么办。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cabin_insight",
+          "text": "[洞察] 先听她没说出口的话。",
+          "check": {
+            "id": "chk_wren_insight",
+            "skill": "insight",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "wren",
+            "success": {
+              "goto": "cabin_heard",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "wren_fear_known",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "cabin_choose"
+            }
+          }
+        },
+        {
+          "id": "cabin_direct",
+          "text": "在她身边坐下，膝盖碰着膝盖：「说吧。我听着。」",
+          "goto": "cabin_choose"
+        }
+      ]
+    },
+    {
+      "id": "cabin_heard",
+      "lines": [
+        {
+          "text": "你看见她指节发白。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……我怕的不是黑布帮。我怕你觉得我是个麻烦，然后让我走。"
+        },
+        {
+          "text": "她终于说出来了。"
+        }
+      ],
+      "next": "cabin_choose"
+    },
+    {
+      "id": "cabin_choose",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "choose_pay",
+          "text": "「四十金币，我替他还。」（40 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 40
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -40
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "wren_debt_paid",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "wren_debt_resolved",
+              "value": true
+            }
+          ],
+          "goto": "wren_paid"
+        },
+        {
+          "id": "choose_corin",
+          "text": "「我陪你去找柯林，当面说清楚。」",
+          "goto": "corin"
+        },
+        {
+          "id": "choose_alone",
+          "text": "「这是你家的事。我不插手。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "wren_alone",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "wren_debt_resolved",
+              "value": true
+            }
+          ],
+          "goto": "wren_alone"
+        },
+        {
+          "id": "choose_leverage",
+          "text": "「借据在我手里，你就哪儿也别想去。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "mordrey_job",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -10
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -10
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "wren_leveraged",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "wren_debt_resolved",
+              "value": true
+            }
+          ],
+          "goto": "wren_leveraged"
+        }
+      ]
+    },
+    {
+      "id": "corin",
+      "lines": [
+        {
+          "text": "柯林躲在鱼市后面的赌棚里，看见葳恩，手里的骰子掉了。"
+        },
+        {
+          "speaker": "柯林",
+          "portrait": "corin.portrait",
+          "text": "葳恩？！我……我本来能赢回来的！就差一把！"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "哥。别说了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "corin_talk",
+          "text": "[说服·道德骰] 「你妹妹替你扛了够久了。」",
+          "check": {
+            "id": "chk_corin_talk",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "corin",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "corin_good",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 5
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "corin",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "flag",
+                    "id": "corin_redeemed",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "wren_debt_resolved",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "corin_grey",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "corin",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": -5
+                  },
+                  {
+                    "op": "flag",
+                    "id": "corin_works",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "wren_debt_resolved",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "corin_evil",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": -3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -5
+                  },
+                  {
+                    "op": "item",
+                    "id": "corin_iou",
+                    "qty": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "owns_corin_debt",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "wren_debt_resolved",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "corin_threaten",
+          "text": "[威吓] 揪住他的领子：「再赌一次，我亲手把你扔进河里。」",
+          "check": {
+            "id": "chk_corin_threaten",
+            "skill": "intimidation",
+            "dc": 11,
+            "charmApplies": true,
+            "target": "corin",
+            "success": {
+              "goto": "corin_scared",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "corin",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "corin_works",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "wren_debt_resolved",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "corin_ran",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": -1
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "corin_fled",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "wren_debt_resolved",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "corin_good",
+      "lines": [
+        {
+          "text": "柯林哭了。他把骰子扔进河里，答应去关税站扛货，一个铜子一个铜子地还。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……谢谢你。不是谢你救他。是谢你没让我一个人。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "corin_grey",
+      "lines": [
+        {
+          "text": "柯林答应去码头扛货抵债。他没看葳恩，葳恩也没看他。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "至少他肯干活了。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "corin_evil",
+      "lines": [
+        {
+          "text": "你让柯林把债转到了你名下。他千恩万谢——还不知道自己换了个债主。"
+        },
+        {
+          "text": "葳恩看着那张新借据，很久没说话。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "corin_scared",
+      "lines": [
+        {
+          "text": "柯林吓得连连点头，第二天一早就去码头扛货了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你吓到他了。也许他就需要被吓一下。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "corin_ran",
+      "lines": [
+        {
+          "text": "柯林挣开你，钻进人群跑了。整个鱼市都看见你扑了个空。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "他会回来的。……他总会回来的。"
+        },
+        {
+          "text": "这件事没完，但今晚只能这样了。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wren_paid",
+      "lines": [
+        {
+          "text": "你把钱袋放在她手里。她愣住了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "四十金币……你知道这是多少吗？"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我会还你的。不是用侍从约——是用我自己。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wren_alone",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……好。我自己去。"
+        },
+        {
+          "text": "她起身时没看你。门关得很轻。"
+        },
+        {
+          "text": "第二天你听说，她当掉了母亲留下的银坠子，还了柯林一半的债。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "alone_back",
+          "text": "把她留下的空茶碗洗干净，放回原处。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_leveraged",
+      "lines": [
+        {
+          "text": "葳恩的脸一点点白下去。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……原来在你眼里，我是一张借据。"
+        },
+        {
+          "text": "她解下腰间印着你家徽的短罩衫，叠好，放在床上。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "侍从约是我自己立的。现在，我自己解开它。"
+        },
+        {
+          "text": "她走了。你留下了借据，失去了唯一一个从一开始就站在你身边的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "leveraged_back",
+          "text": "把那件叠好的罩衫塞进箱底，不去看它。",
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "wren"
+            },
+            {
+              "op": "flag",
+              "id": "wren_left",
+              "value": true
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_after",
+      "lines": [
+        {
+          "text": "回到舱房，油灯已经快灭了。葳恩没有走。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……今晚，能不能别让我一个人？",
+          "requires": [
+            {
+              "relationship": "wren",
+              "gte": 4
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "谢谢你。……早点睡吧。",
+          "requires": [
+            {
+              "relationship": "wren",
+              "lte": 3
+            }
+          ]
+        },
+        {
+          "text": "河水拍着船板，一下，又一下。她没有起身。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "after_wren_night",
+          "text": "「留下吧。」",
+          "requires": [
+            {
+              "relationship": "wren",
+              "gte": 4
+            }
+          ],
+          "hidden": true,
+          "goto": "wren_offer"
+        },
+        {
+          "id": "after_wren_ask",
+          "text": "[说服] 「今晚……要不要留下？」",
+          "requires": [
+            {
+              "relationship": "wren",
+              "lte": 3
+            }
+          ],
+          "check": {
+            "id": "chk_wren_ask2",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "wren",
+            "success": {
+              "goto": "wren_offer",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wren_not_tonight",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "wren_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "after_goodnight",
+          "text": "揉乱她的头发：「睡吧。天塌下来，我先顶着。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 1
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_not_tonight",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……不是不想。是今晚心里太乱了。你别生气。"
+        },
+        {
+          "text": "她在你脸颊上飞快地亲了一下，跑了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "not_tonight_back",
+          "text": "摸了摸被她亲过的地方，独自笑了一会儿。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_offer",
+      "nsfw": {
+        "beat": "nsfw_wren_devotion",
+        "tags": [
+          "tender",
+          "devotion",
+          "first_time_together"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她把油灯拨亮了一点，在床沿坐下，离你很近。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我想要你，不是因为侍从约，也不是因为四十金币。是因为我自己想。你也想吗？"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "你说不，我也不会走。真的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "offer_yes",
+          "text": "握住她的手：「我想。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "wren_bonded",
+              "value": true
+            }
+          ],
+          "goto": "wren_night",
+          "role": "accept"
+        },
+        {
+          "id": "offer_talk",
+          "text": "把她搂进怀里：「今晚就这样抱着，好吗？」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": 1
+            }
+          ],
+          "goto": "wren_hold",
+          "role": "alternate"
+        },
+        {
+          "id": "offer_no",
+          "text": "握住她发抖的手，却没有再靠近：「今晚不行。但我哪儿也不去。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "wren_turned_down",
+              "value": true
+            }
+          ],
+          "goto": "wren_no_tonight",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "wren_night",
+      "art": "wren_cabin_night.cg",
+      "nsfw": {
+        "beat": "nsfw_wren_devotion",
+        "tags": [
+          "tender",
+          "devotion",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她笑了，眼睛亮得像油灯。她解开你的衣扣时手在抖，你吻她的时候，抖的就是你了。"
+        },
+        {
+          "text": "后来，你们挤在那张窄床上，听着河水拍船。她把脸埋在你肩上，小声说了一句什么。你没听清，但你知道是什么意思。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "night_back",
+          "text": "天亮时替她掖好被角，轻手轻脚地出门。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "wren_devotion",
+              "label": "葳恩的心意",
+              "applies": "attack",
+              "value": 1,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc and wren"
+            }
+          ],
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_hold",
+      "lines": [
+        {
+          "text": "你们就那样抱着，一直到油灯灭了。她睡着时，还攥着你的袖子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hold_back",
+          "text": "轻轻抽出被她攥住的袖子，换了件衣服出门。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_no_tonight",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……嗯。你在就好。"
+        },
+        {
+          "text": "她靠着你坐了一会儿，然后回了自己的铺位。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "no_tonight_back",
+          "text": "等她的呼吸平稳了，才吹灭油灯。",
+          "goto": "s02_ford:hub"
+        }
+      ]
+    }
+  ]
+}
