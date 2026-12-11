@@ -1,0 +1,26 @@
+{
+  "encounters": [
+    {
+      "id": "enc_b03_0",
+      "name": "收税打手",
+      "difficulty": "medium",
+      "xp": 200,
+      "monsters": [
+        {
+          "ref": "cr_thug",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "gold",
+          "delta": 20
+        }
+      ],
+      "rules_refs": [
+        "combat_turns",
+        "encounter_difficulty"
+      ]
+    }
+  ]
+}

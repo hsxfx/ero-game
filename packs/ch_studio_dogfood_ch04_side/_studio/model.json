@@ -1,0 +1,5599 @@
+{
+  "format": "ero-studio.model/1",
+  "manifest": {
+    "format": "ero-pack",
+    "schema_version": 1,
+    "pack_id": "ch_studio_dogfood_ch04_side",
+    "version": "0.1.0",
+    "title": "沉钟岛支线：雾角灯塔",
+    "language": "zh-CN",
+    "content": {
+      "rating": "adult",
+      "all_characters_adult": true,
+      "themes": [
+        "第四章的余波",
+        "守约"
+      ]
+    },
+    "chapter": {
+      "index": 5,
+      "title": "沉钟岛支线：雾角灯塔",
+      "level_range": [
+        2,
+        3
+      ]
+    },
+    "entry": {
+      "scene": "sc_b01",
+      "location": "foghorn_light"
+    },
+    "protagonist": {
+      "allowed_ancestries": [
+        "human",
+        "tiefling_bloodline"
+      ],
+      "appearance": "human",
+      "default_ancestry": "human",
+      "name": "旅人",
+      "start_level": 2
+    },
+    "stat_defs": [
+      {
+        "id": "charm",
+        "name": {
+          "en": "Charm",
+          "zh": "魅力"
+        },
+        "description": {
+          "en": "Social allure built through adult encounters. Adds to Charisma social skills.",
+          "zh": "通过成人向互动累积的吸引力，加成魅力类社交检定。"
+        },
+        "min": 0,
+        "max": 20,
+        "default": 0,
+        "kind": "score",
+        "roll_bonus": {
+          "applies_to": [
+            "skill:persuasion",
+            "skill:deception",
+            "skill:performance"
+          ],
+          "pivot": 0,
+          "step": 5,
+          "max_bonus": 3
+        }
+      },
+      {
+        "id": "stamina",
+        "name": {
+          "en": "Stamina",
+          "zh": "体力"
+        },
+        "description": {
+          "en": "Spent on demanding activities; refills on a long rest.",
+          "zh": "进行高强度活动时消耗，长休后回满。"
+        },
+        "min": 0,
+        "max": 10,
+        "default": 6,
+        "kind": "resource",
+        "recovers_on": "long_rest"
+      },
+      {
+        "id": "good_evil",
+        "name": {
+          "en": "Good / Evil",
+          "zh": "善恶"
+        },
+        "description": {
+          "en": "Runtime alignment axis: heroic (positive) to evil (negative); every 25 points shifts the moral die by 1.",
+          "zh": "运行时阵营轴：正值为善、负值为恶；每 25 点使道德骰偏移 1。"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "alignment"
+      },
+      {
+        "id": "law_chaos",
+        "name": {
+          "en": "Law / Chaos",
+          "zh": "守序混乱"
+        },
+        "description": {
+          "en": "Runtime alignment axis: lawful (positive) to chaotic (negative).",
+          "zh": "运行时阵营轴：正值守序、负值混乱。"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "alignment"
+      },
+      {
+        "id": "rep_fishers",
+        "name": {
+          "en": "Reputation: 沉钟岛渔会"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "reputation",
+        "faction": "fishers"
+      },
+      {
+        "id": "rep_tide_remnant",
+        "name": {
+          "en": "Reputation: 潮主残党"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "reputation",
+        "faction": "tide_remnant"
+      }
+    ],
+    "factions": [
+      {
+        "id": "fishers",
+        "name": "沉钟岛渔会",
+        "reputation_stat": "rep_fishers",
+        "hostile_below": -60
+      },
+      {
+        "id": "tide_remnant",
+        "name": "潮主残党",
+        "reputation_stat": "rep_tide_remnant",
+        "hostile_below": -60
+      }
+    ],
+    "morality": {
+      "axis_stat": "good_evil",
+      "heroic_at": 25,
+      "evil_at": -25
+    },
+    "moral_die": {
+      "die": "d6",
+      "alignment_bias": {
+        "step": 25,
+        "max_shift": 4
+      }
+    },
+    "files": {
+      "beats": {
+        "path": "beats.json",
+        "count": 6
+      },
+      "locations": {
+        "path": "locations.json",
+        "count": 2
+      },
+      "npcs": {
+        "path": "npcs.json",
+        "count": 1
+      },
+      "companions": {
+        "path": "companions.json",
+        "count": 6
+      },
+      "checks": {
+        "path": "checks.json",
+        "count": 15
+      },
+      "encounters": {
+        "path": "encounters.json",
+        "count": 1
+      },
+      "flags": {
+        "path": "flags.json",
+        "count": 97
+      },
+      "relationships": {
+        "path": "relationships.json",
+        "count": 7
+      },
+      "nsfw_beats": {
+        "path": "nsfw_beats.json",
+        "count": 3
+      },
+      "art_slots": {
+        "path": "art/art_slots.json",
+        "count": 28
+      },
+      "scenes": {
+        "path": "scenes.json",
+        "count": 6
+      },
+      "bestiary": {
+        "path": "bestiary.json",
+        "count": 1
+      },
+      "branches": {
+        "path": "branches.json",
+        "count": 2
+      }
+    },
+    "assets_dir": "art",
+    "attribution": "ATTRIBUTION.md",
+    "continues": {
+      "from_pack": "ch04_sunken_bell",
+      "characters": [
+        "pc_default",
+        "wren",
+        "lyria",
+        "brom",
+        "aldina",
+        "nyx",
+        "ivette"
+      ],
+      "flags": [
+        {
+          "id": "path",
+          "default": "undecided"
+        },
+        {
+          "id": "chapter1_ending",
+          "default": ""
+        },
+        {
+          "id": "chapter2_ending",
+          "default": ""
+        },
+        {
+          "id": "chapter3_ending",
+          "default": ""
+        },
+        {
+          "id": "companion_chosen",
+          "default": ""
+        },
+        {
+          "id": "lyria_betrayed",
+          "default": false
+        },
+        {
+          "id": "aldina_sworn",
+          "default": false
+        },
+        {
+          "id": "nyx_pact",
+          "default": false
+        },
+        {
+          "id": "brom_lover",
+          "default": false
+        },
+        {
+          "id": "ivette_joined",
+          "default": false
+        },
+        {
+          "id": "wren_bonded",
+          "default": false
+        },
+        {
+          "id": "wren_left",
+          "default": false
+        },
+        {
+          "id": "owes_mordrey",
+          "default": false
+        },
+        {
+          "id": "brom_found",
+          "default": false
+        },
+        {
+          "id": "brom_declined",
+          "default": false
+        },
+        {
+          "id": "brom_took_money",
+          "default": false
+        },
+        {
+          "id": "karan_fate",
+          "default": ""
+        },
+        {
+          "id": "selin_lover",
+          "default": false
+        },
+        {
+          "id": "vessa_lover",
+          "default": false
+        },
+        {
+          "id": "owes_vessa",
+          "default": false
+        },
+        {
+          "id": "vessa_deposed",
+          "default": false
+        },
+        {
+          "id": "aldina_left_ch3",
+          "default": false
+        },
+        {
+          "id": "ch03_imported",
+          "default": false
+        },
+        {
+          "id": "chapter4_result",
+          "default": ""
+        },
+        {
+          "id": "chapter4_ending",
+          "default": ""
+        },
+        {
+          "id": "read_the_wax",
+          "default": false
+        },
+        {
+          "id": "met_marta",
+          "default": false
+        },
+        {
+          "id": "marta_hostile",
+          "default": false
+        },
+        {
+          "id": "marta_job",
+          "default": false
+        },
+        {
+          "id": "knows_hedda_secret",
+          "default": false
+        },
+        {
+          "id": "knows_bell_crack",
+          "default": false
+        },
+        {
+          "id": "aldina_left_ch4",
+          "default": false
+        },
+        {
+          "id": "lyria_left_ch4",
+          "default": false
+        },
+        {
+          "id": "nyx_arc_done",
+          "default": false
+        },
+        {
+          "id": "nyx_coup",
+          "default": false
+        },
+        {
+          "id": "nyx_signed_ch4",
+          "default": false
+        },
+        {
+          "id": "nyx_plan",
+          "default": ""
+        },
+        {
+          "id": "nyx_sold",
+          "default": false
+        },
+        {
+          "id": "nyx_alone",
+          "default": false
+        },
+        {
+          "id": "nyx_free_ally",
+          "default": false
+        },
+        {
+          "id": "nyx_refused_pact",
+          "default": false
+        },
+        {
+          "id": "nyx_freed",
+          "default": false
+        },
+        {
+          "id": "nyx_leashed",
+          "default": false
+        },
+        {
+          "id": "bell_warned",
+          "default": false
+        },
+        {
+          "id": "village_done",
+          "default": false
+        },
+        {
+          "id": "village_rallied",
+          "default": false
+        },
+        {
+          "id": "tithe_silver",
+          "default": false
+        },
+        {
+          "id": "ilsa_taken",
+          "default": false
+        },
+        {
+          "id": "ilsa_hidden",
+          "default": false
+        },
+        {
+          "id": "ilsa_freed",
+          "default": false
+        },
+        {
+          "id": "village_robbed",
+          "default": false
+        },
+        {
+          "id": "village_owned",
+          "default": false
+        },
+        {
+          "id": "village_enraged",
+          "default": false
+        },
+        {
+          "id": "boats_burned",
+          "default": false
+        },
+        {
+          "id": "wren_found",
+          "default": false
+        },
+        {
+          "id": "wren_stays_isle",
+          "default": false
+        },
+        {
+          "id": "wren_night_done",
+          "default": false
+        },
+        {
+          "id": "wren_devoted",
+          "default": false
+        },
+        {
+          "id": "wren_oath_renewed",
+          "default": false
+        },
+        {
+          "id": "wren_freed",
+          "default": false
+        },
+        {
+          "id": "wren_asked_no",
+          "default": false
+        },
+        {
+          "id": "wren_turned_down",
+          "default": false
+        },
+        {
+          "id": "nyx_night_done",
+          "default": false
+        },
+        {
+          "id": "nyx_lover",
+          "default": false
+        },
+        {
+          "id": "nyx_asked_no",
+          "default": false
+        },
+        {
+          "id": "nyx_spurned",
+          "default": false
+        },
+        {
+          "id": "warden_fate",
+          "default": ""
+        },
+        {
+          "id": "barto_fate",
+          "default": ""
+        },
+        {
+          "id": "marta_fate",
+          "default": ""
+        },
+        {
+          "id": "marta_betrayed",
+          "default": false
+        },
+        {
+          "id": "marta_deposed",
+          "default": false
+        },
+        {
+          "id": "marta_suspicious",
+          "default": false
+        },
+        {
+          "id": "owes_marta",
+          "default": false
+        },
+        {
+          "id": "bell_cracked",
+          "default": false
+        },
+        {
+          "id": "bloodline_hidden_infernal",
+          "default": false
+        }
+      ],
+      "party": [
+        "wren"
+      ],
+      "inherited": [
+        {
+          "id": "pc_default",
+          "kind": "pc",
+          "name": "旅人",
+          "age": 27,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "fighter",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 16,
+            "dex": 13,
+            "con": 15,
+            "int": 9,
+            "wis": 11,
+            "cha": 14
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "persuasion",
+              "insight",
+              "perception"
+            ],
+            "saves": [
+              "str",
+              "con"
+            ]
+          },
+          "ac": 16,
+          "hp": 12,
+          "attacks": [
+            {
+              "id": "pc_default_melee_1",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+5",
+              "damage_type": "piercing",
+              "range": 5
+            },
+            {
+              "id": "pc_default_ranged_2",
+              "name": "标枪",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "features": [
+            {
+              "id": "second_wind",
+              "name": "复苏之风",
+              "type": "heal",
+              "action": "bonus",
+              "heal": "1d10+level",
+              "uses": 1,
+              "recharge": "short_rest",
+              "target": "self"
+            }
+          ],
+          "resources": {
+            "charm": 10,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "bio": "二十七岁左右的成年人类男性。深棕色短发略乱，琥珀色眼睛，淡淡胡茬。绿色兜帽旅行斗篷、棕色皮背心、米白衬衫，腰挎短剑；背心下藏着一件链衫，盾牌战斗时才从背上卸下。在精灵眼里是典型的「短命种」。\n\n由玩家决定：本章可走正义英雄线或掠食/犯罪恶徒线。默认台词风格：冷静、带一点自嘲的短命种幽默。",
+          "bloodline": {
+            "id": "hidden_infernal",
+            "flag": "bloodline_hidden_infernal",
+            "appearance": "human",
+            "grants": [
+              "外观完全人类：圆耳、无角、无尾、人类肤色与眼睛；仅情绪激动时琥珀色瞳孔深处闪一下余烬色（叙事用，不影响检定）",
+              "对话中解锁 [血统] 选项（条件 {bloodline: hidden_infernal}）",
+              "火焰伤害抗性（SRD tiefling Hellish Resistance 改写为血统被动）",
+              "解锁「余烬之梦」NSFW 场景"
+            ]
+          }
+        },
+        {
+          "id": "wren",
+          "kind": "companion",
+          "name": "葳恩",
+          "age": 23,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "rogue",
+          "level": 1,
+          "hp_per_level": 5,
+          "alignment_track": "pc",
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 10,
+            "dex": 16,
+            "con": 12,
+            "int": 11,
+            "wis": 12,
+            "cha": 13
+          },
+          "proficiencies": {
+            "skills": [
+              "stealth",
+              "acrobatics",
+              "perception",
+              "sleight_of_hand",
+              "insight"
+            ],
+            "saves": [
+              "dex",
+              "int"
+            ]
+          },
+          "ac": 14,
+          "hp": 9,
+          "attacks": [
+            {
+              "id": "wren_melee_1",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 5
+            },
+            {
+              "id": "wren_ranged_2",
+              "name": "手弩",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 0,
+            "law_chaos": 1
+          },
+          "bio": "成年人类女性，主角的贴身侍从，外表二十三岁上下。娇小，栗色短发编着一条细辫，榛色大眼睛，鼻梁上一片雀斑。皮甲外套印着主角家徽的短罩衫，腰间两把短剑，背一把手弩。笑起来露出一颗小虎牙。\n\n三年前自己找上门、立下侍从约的平民姑娘：管行李、管钱袋、管你的背后。侍从约是她自己选的，随时可以解除——她从没想过解除。忠心、嘴甜、记仇（替你记），对你的每一个决定都会说出自己的看法，但最后总会跟你走。"
+        },
+        {
+          "id": "lyria",
+          "kind": "companion",
+          "name": "莉瑞娅",
+          "age": 128,
+          "ancestry": "wood_elf",
+          "appearance": "wood_elf",
+          "class": "ranger",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 10,
+            "dex": 17,
+            "con": 13,
+            "int": 10,
+            "wis": 14,
+            "cha": 13
+          },
+          "proficiencies": {
+            "skills": [
+              "perception",
+              "stealth",
+              "survival",
+              "performance",
+              "insight"
+            ],
+            "saves": [
+              "str",
+              "dex"
+            ]
+          },
+          "ac": 15,
+          "hp": 11,
+          "attacks": [
+            {
+              "id": "lyria_ranged_1",
+              "name": "长弓",
+              "to_hit": 5,
+              "damage": "1d8+3",
+              "damage_type": "piercing",
+              "range": 150
+            },
+            {
+              "id": "lyria_melee_2",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 5
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 1
+          },
+          "bio": "成年精灵女性，外表约二十八岁。银金色长发编成侧辫，绿眼睛，尖耳。绿/米色束腰长裙外套皮质胸衣背心和短披肩，过膝长靴；背上一把鲁特琴、一张长弓。左臂有新愈的箭伤，用缎带缠着。\n\n被边境巡林队除名的前巡林员，如今在银枝酒馆驻唱换食宿——因为三年前她放走了一个偷越结界、快冻死的人类孩子。表面上嘴甜爱笑、拿歌词调戏客人；骨子里骄傲、讨厌被同情、对守约的人极忠诚。对短命种那种「急着活」的热度有说不出口的好奇。正义感很强：恶徒线上她会离队，或被你骗着同行。"
+        },
+        {
+          "id": "brom",
+          "kind": "companion",
+          "name": "布洛姆·霍尔特",
+          "age": 38,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "fighter",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 17,
+            "dex": 12,
+            "con": 16,
+            "int": 9,
+            "wis": 11,
+            "cha": 10
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "intimidation"
+            ],
+            "saves": [
+              "str",
+              "con"
+            ]
+          },
+          "ac": 16,
+          "hp": 13,
+          "attacks": [
+            {
+              "id": "brom_melee_1",
+              "name": "巨斧",
+              "to_hit": 5,
+              "damage": "1d12+3",
+              "damage_type": "slashing",
+              "range": 5
+            },
+            {
+              "id": "brom_ranged_2",
+              "name": "手斧（投掷）",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "slashing",
+              "range": 20
+            }
+          ],
+          "features": [
+            {
+              "id": "second_wind",
+              "name": "复苏之风",
+              "type": "heal",
+              "action": "bonus",
+              "heal": "1d10+level",
+              "uses": 1,
+              "recharge": "short_rest",
+              "target": "self"
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": -1,
+            "law_chaos": -1
+          },
+          "bio": "成年人类男佣兵，银枝酒馆的看场人，外表三十八岁上下。肌肉结实，灰白相间的络腮胡，眉骨上一道旧疤，左肩一块钢制护肩，腰间系红腰带，背一柄双手巨斧。笑起来很大声。\n\n他原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩他一个。佣兵脾气：先谈价钱，再谈对错；对敌人从不手软，对讨价还价的雇主更没耐心。他会跟着英雄线走，但会嘲笑「免费的善心」；在恶徒线他如鱼得水。豪爽、贪酒、对喜欢的人毫不掩饰。"
+        },
+        {
+          "id": "aldina",
+          "kind": "companion",
+          "name": "阿尔蒂娜",
+          "age": 30,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "paladin",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 16,
+            "dex": 10,
+            "con": 14,
+            "int": 10,
+            "wis": 12,
+            "cha": 15
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "persuasion",
+              "insight",
+              "religion"
+            ],
+            "saves": [
+              "wis",
+              "cha"
+            ]
+          },
+          "ac": 18,
+          "hp": 12,
+          "attacks": [
+            {
+              "id": "aldina_melee_1",
+              "name": "长剑",
+              "to_hit": 5,
+              "damage": "1d8+3",
+              "damage_type": "slashing",
+              "range": 5
+            },
+            {
+              "id": "aldina_ranged_2",
+              "name": "标枪",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 1,
+            "law_chaos": 1
+          },
+          "bio": "成年人类女性，晨曦誓约的圣武士，外表三十岁上下。金色高马尾，蓝眼睛，银色板甲外罩无字的旭日罩袍，蓝色披风，旭日纹圆盾。\n\n从南边一路追圣物走私贩子追到精灵边境。正直到近乎固执，但不迂腐：她相信誓言，更相信肯为誓言流血的人。只会和英雄线的主角同行。"
+        },
+        {
+          "id": "nyx",
+          "kind": "companion",
+          "name": "妮克丝",
+          "age": 30,
+          "ancestry": "tiefling",
+          "appearance": "tiefling",
+          "class": "sorcerer",
+          "level": 1,
+          "hp_per_level": 5,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 8,
+            "dex": 14,
+            "con": 13,
+            "int": 12,
+            "wis": 10,
+            "cha": 17
+          },
+          "proficiencies": {
+            "skills": [
+              "deception",
+              "arcana",
+              "intimidation",
+              "persuasion"
+            ],
+            "saves": [
+              "con",
+              "cha"
+            ]
+          },
+          "ac": 12,
+          "hp": 8,
+          "attacks": [
+            {
+              "id": "nyx_ranged_1",
+              "name": "火焰箭",
+              "to_hit": 5,
+              "damage": "1d10",
+              "damage_type": "fire",
+              "range": 120
+            },
+            {
+              "id": "nyx_melee_2",
+              "name": "匕首",
+              "to_hit": 4,
+              "damage": "1d4+2",
+              "damage_type": "piercing",
+              "range": 5
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": -1,
+            "law_chaos": -1
+          },
+          "bio": "成年提夫林女性，林中古神教团的术士，外表三十岁上下。淡紫色皮肤，弯曲的黑角，铲形尾尖，深紫色波浪长发，金色眼睛，黑红两色长袍，掌心常燃着一簇紫焰。\n\n林中古神教团派来收灯芯石的「手」。愉快、残忍、坦率得吓人：她从不假装自己是好人，也从不强迫谁——她喜欢别人自己点头。只会和恶徒线的主角同行。"
+        },
+        {
+          "id": "ivette",
+          "kind": "companion",
+          "name": "伊薇特·罗安",
+          "age": 31,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "ranger",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 12,
+            "dex": 16,
+            "con": 13,
+            "int": 10,
+            "wis": 14,
+            "cha": 11
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "survival",
+              "perception"
+            ],
+            "saves": [
+              "str",
+              "dex"
+            ]
+          },
+          "ac": 14,
+          "hp": 11,
+          "attacks": [
+            {
+              "id": "ivette_ranged_1",
+              "name": "短弓",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 80
+            },
+            {
+              "id": "ivette_melee_2",
+              "name": "剥皮刀",
+              "to_hit": 5,
+              "damage": "1d4+3",
+              "damage_type": "slashing",
+              "range": 5
+            }
+          ],
+          "combat_role": "damage",
+          "default_mode": "attack",
+          "values": {
+            "good_evil": 1,
+            "law_chaos": -1
+          },
+          "bio": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。\n\n嘴硬心软，记仇也记恩。黑布帮烧过她父亲的船，她这辈子不会替他们运一箱货。喜欢胆子大、手脚稳的人，讨厌说大话的人。"
+        }
+      ]
+    },
+    "playtime": {
+      "target_minutes": 30,
+      "estimated_minutes": 36.8
+    },
+    "build": {
+      "tool": "ero-studio",
+      "tool_version": "0.2.0",
+      "seed": "1",
+      "generators": {
+        "location": "stub.location@0.1.0",
+        "npc": "stub.npc@0.1.0",
+        "companion": "stub.companion@0.1.0",
+        "branch": "stub.branch@0.1.0",
+        "creature": "stub.creature@0.1.0",
+        "check": "stub.check@0.1.0",
+        "encounter": "stub.encounter@0.1.0",
+        "nsfw_beat": "stub.nsfw_beat@0.1.0",
+        "scene": "stub.scene@0.1.0",
+        "art_slot": "stub.art_slot@0.1.0"
+      }
+    }
+  },
+  "branch_groups": [
+    {
+      "id": "bg_b03_0",
+      "beat_id": "b03",
+      "title": "货仓里的钱怎么办",
+      "flag": "bg_b03_0",
+      "exclusive": true
+    }
+  ],
+  "art_style": "docs/art-bible.md",
+  "tables": {
+    "beats": [
+      {
+        "id": "b01",
+        "order": 0,
+        "kind": "hook",
+        "title": "熄灭的灯塔",
+        "summary": "雾角灯塔「守灯人」欧丝\n葳恩\n \n灯塔三夜没亮，渔船不敢出海。欧丝说灯油被人换成了海水。",
+        "optional": false,
+        "location_ids": [
+          "foghorn_light"
+        ],
+        "npc_ids": [
+          "ose"
+        ],
+        "companion_ids": [
+          "wren"
+        ],
+        "check_ids": [
+          "chk_b01_0"
+        ],
+        "scene_ids": [
+          "sc_b01"
+        ],
+        "sets_flags": [
+          "b01_done"
+        ]
+      },
+      {
+        "id": "side_01",
+        "order": 1,
+        "kind": "side",
+        "title": "「守灯人」欧丝的私事",
+        "summary": "「守灯人」欧丝在雾角灯塔拦住你，压低声音说有件事只能托付给外人：一批货在半路上不见了。答不答应、怎么查、查到之后怎么办，全看你。",
+        "optional": true,
+        "location_ids": [
+          "foghorn_light"
+        ],
+        "npc_ids": [
+          "ose"
+        ],
+        "check_ids": [
+          "chk_side_01_0",
+          "chk_side_01_1"
+        ],
+        "scene_ids": [
+          "sc_side_01"
+        ],
+        "sets_flags": [
+          "side_01_done"
+        ],
+        "notes": "由目标时长自动补充的支线"
+      },
+      {
+        "id": "b02",
+        "order": 2,
+        "kind": "side",
+        "title": "欧丝的骰子",
+        "summary": "雾角灯塔\n「守灯人」欧丝\n欧丝守了十年灯，闷得发慌，要和你掷一局骰子，输的人替对方守一夜灯。",
+        "optional": true,
+        "location_ids": [
+          "foghorn_light"
+        ],
+        "npc_ids": [
+          "ose"
+        ],
+        "check_ids": [
+          "chk_b02_0"
+        ],
+        "nsfw_beat_ids": [
+          "nsfw_b02_0"
+        ],
+        "scene_ids": [
+          "sc_b02"
+        ],
+        "sets_flags": [
+          "b02_done"
+        ]
+      },
+      {
+        "id": "b03",
+        "order": 3,
+        "kind": "twist",
+        "title": "礁石下的货仓",
+        "summary": "黑礁货仓\n潮主的残党把灯油藏在礁石下，卖油的钱买通了渔会里的人。",
+        "optional": false,
+        "location_ids": [
+          "reef_cache"
+        ],
+        "check_ids": [
+          "chk_b03_0"
+        ],
+        "encounter_ids": [
+          "enc_b03_0"
+        ],
+        "scene_ids": [
+          "sc_b03"
+        ],
+        "branch_group_ids": [
+          "bg_b03_0"
+        ],
+        "sets_flags": [
+          "b03_done"
+        ]
+      },
+      {
+        "id": "b04",
+        "order": 4,
+        "kind": "side",
+        "title": "妮克丝的条件",
+        "summary": "黑礁货仓\n妮克丝\n\n\n妮克丝说她能让内鬼自己开口，只要你答应她一个条件。",
+        "optional": true,
+        "location_ids": [
+          "reef_cache"
+        ],
+        "companion_ids": [
+          "nyx"
+        ],
+        "check_ids": [
+          "chk_b04_0"
+        ],
+        "nsfw_beat_ids": [
+          "nsfw_b04_0"
+        ],
+        "scene_ids": [
+          "sc_b04"
+        ],
+        "path": "evil",
+        "requires": {
+          "flag": "nyx_pact"
+        },
+        "sets_flags": [
+          "b04_done"
+        ]
+      },
+      {
+        "id": "b05",
+        "order": 5,
+        "kind": "resolution",
+        "title": "灯又亮了",
+        "summary": "雾角灯塔\n葳恩\n灯塔重新亮起的那一夜，葳恩在塔顶等你。",
+        "optional": false,
+        "location_ids": [
+          "foghorn_light"
+        ],
+        "companion_ids": [
+          "wren"
+        ],
+        "nsfw_beat_ids": [
+          "nsfw_b05_0"
+        ],
+        "scene_ids": [
+          "sc_b05"
+        ],
+        "variants": [
+          {
+            "path": "heroic",
+            "summary": "渔船一艘接一艘出了港。"
+          },
+          {
+            "path": "evil",
+            "summary": "内鬼每个月都会把一袋钱放在灯塔门口。"
+          }
+        ],
+        "sets_flags": [
+          "b05_done"
+        ]
+      }
+    ],
+    "bestiary": [
+      {
+        "id": "cr_thug",
+        "name": "收税打手",
+        "size": "medium",
+        "type": "humanoid",
+        "cr": "1/2",
+        "xp": 100,
+        "ac": 11,
+        "hp": 32,
+        "hp_dice": "5d8+10",
+        "speed": 30,
+        "abilities": {
+          "str": 15,
+          "dex": 11,
+          "con": 14,
+          "int": 10,
+          "wis": 10,
+          "cha": 11
+        },
+        "attacks": [
+          {
+            "id": "mace",
+            "name": "钉锤",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d6+2",
+            "damage_type": "bludgeoning",
+            "reach_ft": 5
+          }
+        ],
+        "multiattack": 2,
+        "skills": {
+          "perception": 0
+        },
+        "srd_source": "Thug",
+        "art_slot_ids": [],
+        "provenance": {
+          "generator": "stub.creature",
+          "version": "0.1.0",
+          "seed": "1/creature:cr_thug/c0",
+          "score": 1,
+          "hash": "9bd8a46b081dc89e"
+        }
+      }
+    ],
+    "branches": [
+      {
+        "id": "br_b03_0_heroic",
+        "group_id": "bg_b03_0",
+        "path": "heroic",
+        "alignment": [
+          "lawful"
+        ],
+        "title": "交给渔会，揭出内鬼",
+        "summary": "交给渔会，揭出内鬼（善之路）",
+        "on_commit": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "good_evil",
+            "delta": 10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "law_chaos",
+            "delta": 10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_fishers",
+            "delta": 10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_tide_remnant",
+            "delta": -10
+          }
+        ],
+        "companion_reactions": [
+          {
+            "companion": "wren",
+            "delta": 1,
+            "line": "葳恩点点头：「换我也会这么做。」"
+          },
+          {
+            "companion": "lyria",
+            "delta": 1,
+            "line": "莉瑞娅点点头：「换我也会这么做。」"
+          },
+          {
+            "companion": "brom",
+            "delta": 1,
+            "line": "布洛姆·霍尔特点点头：「换我也会这么做。」"
+          },
+          {
+            "companion": "aldina",
+            "delta": 1,
+            "line": "阿尔蒂娜点点头：「换我也会这么做。」"
+          },
+          {
+            "companion": "nyx",
+            "delta": 1,
+            "line": "妮克丝点点头：「换我也会这么做。」"
+          },
+          {
+            "companion": "ivette",
+            "delta": 1,
+            "line": "伊薇特·罗安点点头：「换我也会这么做。」"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.branch",
+          "version": "0.1.0",
+          "seed": "1/branch:br_b03_0_heroic/c0",
+          "score": 1,
+          "hash": "05016c88238cc49a"
+        }
+      },
+      {
+        "id": "br_b03_0_evil",
+        "group_id": "bg_b03_0",
+        "path": "evil",
+        "alignment": [
+          "chaotic"
+        ],
+        "title": "把钱揣进自己口袋，让内鬼欠你一笔",
+        "summary": "把钱揣进自己口袋，让内鬼欠你一笔（恶之路）",
+        "on_commit": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "good_evil",
+            "delta": -17
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "law_chaos",
+            "delta": -10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_fishers",
+            "delta": -10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_tide_remnant",
+            "delta": 10
+          }
+        ],
+        "companion_reactions": [
+          {
+            "companion": "wren",
+            "delta": -1,
+            "line": "葳恩皱起眉：「这笔账我记下了。」"
+          },
+          {
+            "companion": "lyria",
+            "delta": -1,
+            "line": "莉瑞娅皱起眉：「这笔账我记下了。」"
+          },
+          {
+            "companion": "brom",
+            "delta": -1,
+            "line": "布洛姆·霍尔特皱起眉：「这笔账我记下了。」"
+          },
+          {
+            "companion": "aldina",
+            "delta": -1,
+            "line": "阿尔蒂娜皱起眉：「这笔账我记下了。」"
+          },
+          {
+            "companion": "nyx",
+            "delta": -1,
+            "line": "妮克丝皱起眉：「这笔账我记下了。」"
+          },
+          {
+            "companion": "ivette",
+            "delta": -1,
+            "line": "伊薇特·罗安皱起眉：「这笔账我记下了。」"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.branch",
+          "version": "0.1.0",
+          "seed": "1/branch:br_b03_0_evil/c0",
+          "score": 0.973,
+          "hash": "6e82c0a450c6c71d"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "chk_b01_0",
+        "kind": "skill",
+        "ability": "int",
+        "skill": "investigation",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "闻一闻灯油里掺了什么",
+        "success": {
+          "text": "你借着夜色和人声的掩护，顺顺当当地过了这一关。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "手一抖，东西掉在地上，清脆的一声传得老远，「心神不宁」让你接下来的调查更吃力。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_b01_0_rattled",
+              "target": "pc",
+              "key": "skill:investigation",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "b01",
+        "srd_rule": "skill_investigation",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b01_0/c0",
+          "score": 1,
+          "hash": "5a56c97b527785a6"
+        }
+      },
+      {
+        "id": "chk_side_01_0",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "不动声色地察言观色",
+        "success": {
+          "text": "对方拍了拍你的肩，算是认下了你这个人。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "对方反问了一句，你一时竟答不上来，「心神不宁」让你接下来的洞悉更吃力。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_side_01_0_rattled",
+              "target": "pc",
+              "key": "skill:insight",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "side_01",
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_01_0/c0",
+          "score": 0.989,
+          "hash": "fc58c6fbed51f89e"
+        }
+      },
+      {
+        "id": "chk_side_01_1",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "perception",
+        "dc": 10,
+        "roller": "pc",
+        "retry": "never",
+        "label": "眯起眼，细看周遭动静",
+        "success": {
+          "text": "没有人察觉，你已经得手。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "身后传来脚步声，你只能就此作罢，「心神不宁」让你接下来的察觉更吃力。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_side_01_1_rattled",
+              "target": "pc",
+              "key": "skill:perception",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "side_01",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "你答应过的事一件没落下，这比任何赏钱都让人安心。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "事情办成了，你收下报酬，没人多问一句。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 10
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "你逼对方写下一张欠条，墨迹未干就揣进了自己怀里。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 30
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_tide_remnant",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "事情没成，可众人都看见你挡在了弱者前面。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "什么也没捞着，至少也没惹上麻烦。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "你把失败推到一个跑腿的人头上，那人的眼神里全是恨。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_perception",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_01_1/c0",
+          "score": 0.993,
+          "hash": "b0714febec44e11e"
+        }
+      },
+      {
+        "id": "chk_b02_0",
+        "kind": "skill",
+        "ability": "int",
+        "skill": "investigation",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "翻查线索，找出破绽",
+        "success": {
+          "text": "你咬牙撑住了，最难的那一下总算过去。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "一阵风刮过来，把你的动作全打乱了，「心神不宁」让你接下来的调查更吃力。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_b02_0_rattled",
+              "target": "pc",
+              "key": "skill:investigation",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "b02",
+        "srd_rule": "skill_investigation",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b02_0/c0",
+          "score": 0.985,
+          "hash": "414b56961045136e"
+        }
+      },
+      {
+        "id": "chk_b03_0",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 13,
+        "roller": "pc",
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "never",
+        "label": "好言相劝，说动对方",
+        "success": {
+          "text": "话说到了点子上，对方的眼神变了。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "对方的眼神冷了下去，像是把你从名单上划掉了，「心神不宁」让你接下来的说服更吃力。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_b03_0_rattled",
+              "target": "pc",
+              "key": "skill:persuasion",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "b03",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "你顺手替一个吓坏了的路人解了围，没留姓名。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "对方欠你一个人情，你没急着讨。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 10
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "你让对方当众低了头，好处到手，仇也结下了。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 30
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_tide_remnant",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "事情黄了，你还是把答应过的那份情分送到了。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "事情卡住了，你决定先放一放，等风头过去。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "没成。你放话说迟早要讨回来，这话很快传开了。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b03_0/c0",
+          "score": 0.991,
+          "hash": "6519560e223de7a0"
+        }
+      },
+      {
+        "id": "chk_b04_0",
+        "kind": "skill",
+        "ability": "dex",
+        "skill": "stealth",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "压低身形，悄悄摸过去",
+        "success": {
+          "text": "你一气呵成，回过神来才发现手心全是汗。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 20
+            }
+          ]
+        },
+        "failure": {
+          "text": "你算错了一步，整个计划跟着散了架，你累得够呛。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b04",
+        "moral_die": {
+          "weights": {
+            "good": 1,
+            "grey": 2,
+            "evil": 3
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "事情办成了，你没让任何人替你背锅，旁观的人记住了你的名字。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "事情办得漂亮，可你清楚，这只是因为今天运气站在你这边。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 10
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "你让在场的人都看清楚了：跟你作对是什么下场。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 30
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_tide_remnant",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "你低头道了歉，旁边有人悄悄点了点头。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "你耸耸肩，把这次失手当成交了学费。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "你恼羞成怒地掀了桌子，从此这里没人愿意再跟你打交道。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_stealth",
+        "provenance": {
+          "generator": "stub.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b04_0/c0",
+          "score": 0.996,
+          "hash": "163231cccffbc299"
+        }
+      },
+      {
+        "id": "chk_nsfw_b02_0_a",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "deception",
+        "dc": 10,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b02",
+        "srd_rule": "skill_deception",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b02_0/c0",
+          "score": 1,
+          "hash": "88362106ddda650d"
+        }
+      },
+      {
+        "id": "chk_nsfw_b02_0_b",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "performance",
+        "dc": 12,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b02",
+        "srd_rule": "skill_performance",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b02_0/c0",
+          "score": 1,
+          "hash": "5839699c3bd65e1a"
+        }
+      },
+      {
+        "id": "chk_nsfw_b02_0_alt",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 9,
+        "retry": "after_rest",
+        "success": {
+          "effects": []
+        },
+        "failure": {
+          "effects": []
+        },
+        "beat_id": "b02",
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b02_0/c0",
+          "score": 1,
+          "hash": "99921a7e5e50a700"
+        }
+      },
+      {
+        "id": "chk_nsfw_b04_0_a",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 10,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b04",
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b04_0/c0",
+          "score": 0.95,
+          "hash": "b790b46ab7c4974b"
+        }
+      },
+      {
+        "id": "chk_nsfw_b04_0_b",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "deception",
+        "dc": 12,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b04",
+        "srd_rule": "skill_deception",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b04_0/c0",
+          "score": 0.95,
+          "hash": "f3f3eb722de6ae28"
+        }
+      },
+      {
+        "id": "chk_nsfw_b04_0_alt",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 9,
+        "retry": "after_rest",
+        "success": {
+          "effects": []
+        },
+        "failure": {
+          "effects": []
+        },
+        "beat_id": "b04",
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b04_0/c0",
+          "score": 0.95,
+          "hash": "68417f5d15448b4f"
+        }
+      },
+      {
+        "id": "chk_nsfw_b05_0_a",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 10,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b05",
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b05_0/c0",
+          "score": 0.948,
+          "hash": "b12d028205854163"
+        }
+      },
+      {
+        "id": "chk_nsfw_b05_0_b",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "performance",
+        "dc": 12,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b05",
+        "srd_rule": "skill_performance",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b05_0/c0",
+          "score": 0.948,
+          "hash": "c0f0a1719833b6be"
+        }
+      },
+      {
+        "id": "chk_nsfw_b05_0_alt",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 9,
+        "retry": "after_rest",
+        "success": {
+          "effects": []
+        },
+        "failure": {
+          "effects": []
+        },
+        "beat_id": "b05",
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b05_0/c0",
+          "score": 0.948,
+          "hash": "806be422f1cad974"
+        }
+      }
+    ],
+    "companions": [
+      {
+        "id": "wren",
+        "name": "葳恩",
+        "ancestry": "human",
+        "adult": true,
+        "age": 23,
+        "apparent_age": 23,
+        "class": "rogue",
+        "background": "entertainer",
+        "level": 2,
+        "abilities": {
+          "dex": 15,
+          "con": 14,
+          "cha": 13,
+          "int": 12,
+          "wis": 8,
+          "str": 10
+        },
+        "hp_max": 17,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "shortsword",
+            "name": "短剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d6+2",
+            "damage_type": "piercing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "dex",
+          "int"
+        ],
+        "skills": [
+          "sleight_of_hand",
+          "acrobatics",
+          "deception"
+        ],
+        "combat_role": [
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "lowest_hp",
+            "nearest"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "blunt",
+          "sample_lines": [
+            "要么付钱，要么喝酒，要么走人。",
+            "你会打？好，我们正缺这样的人。"
+          ]
+        },
+        "motivation": "攒够钱买一张出境的船票",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "总算有点意思了。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "我受伤了——掩护我！"
+          },
+          {
+            "trigger": "victory",
+            "line": "干得不赖，搭档。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "下次还要。尽快。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_wren",
+        "art_slot_ids": [
+          "wren.portrait",
+          "wren.bust",
+          "wren.full"
+        ],
+        "nsfw_prefs": [
+          "tender"
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:wren/c0",
+          "score": 1,
+          "hash": "9a77a3f66c6566dc"
+        }
+      },
+      {
+        "id": "lyria",
+        "name": "莉瑞娅",
+        "ancestry": "wood_elf",
+        "adult": true,
+        "age": 128,
+        "apparent_age": 32,
+        "class": "ranger",
+        "background": "outlander",
+        "level": 2,
+        "abilities": {
+          "dex": 15,
+          "wis": 14,
+          "con": 13,
+          "str": 12,
+          "int": 8,
+          "cha": 10
+        },
+        "hp_max": 18,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longbow",
+            "name": "长弓",
+            "kind": "ranged",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "piercing",
+            "range_ft": [
+              150,
+              600
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "dex"
+        ],
+        "skills": [
+          "survival",
+          "stealth"
+        ],
+        "combat_role": [
+          "tank",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "warm",
+          "sample_lines": [
+            "第一杯我请，第二杯咱们再谈。",
+            "坐，快坐——你看起来像是被这条路嚼过一遍。"
+          ]
+        },
+        "motivation": "替一位秘密情人躲开巡夜的卫兵",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "速战速决吧。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "可不能就这样倒下……"
+          },
+          {
+            "trigger": "victory",
+            "line": "干得不赖，搭档。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "下次还要。尽快。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_lyria",
+        "art_slot_ids": [
+          "lyria.portrait",
+          "lyria.bust",
+          "lyria.full"
+        ],
+        "nsfw_prefs": [],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:lyria/c0",
+          "score": 0.988,
+          "hash": "1f3d0ad45dd48315"
+        }
+      },
+      {
+        "id": "brom",
+        "name": "布洛姆·霍尔特",
+        "ancestry": "human",
+        "adult": true,
+        "age": 38,
+        "apparent_age": 38,
+        "class": "fighter",
+        "background": "entertainer",
+        "level": 2,
+        "abilities": {
+          "str": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "cha": 10,
+          "int": 8
+        },
+        "hp_max": 20,
+        "ac": 16,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longsword",
+            "name": "长剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "slashing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "con"
+        ],
+        "skills": [
+          "acrobatics",
+          "intimidation"
+        ],
+        "combat_role": [
+          "support",
+          "tank",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "teasing",
+          "sample_lines": [
+            "迷路了，旅人？还是专门来招惹漂亮面孔的？",
+            "你脸红得真快，我喜欢。"
+          ]
+        },
+        "motivation": "挽回一桩旧丑闻里丢掉的名声",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "速战速决吧。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "可不能就这样倒下……"
+          },
+          {
+            "trigger": "victory",
+            "line": "干得不赖，搭档。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "下次还要。尽快。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_brom",
+        "art_slot_ids": [
+          "brom.portrait",
+          "brom.bust",
+          "brom.full"
+        ],
+        "nsfw_prefs": [],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:brom/c2",
+          "score": 0.976,
+          "hash": "7685407b07e6e094"
+        }
+      },
+      {
+        "id": "aldina",
+        "name": "阿尔蒂娜",
+        "ancestry": "human",
+        "adult": true,
+        "age": 30,
+        "apparent_age": 30,
+        "class": "paladin",
+        "background": "criminal",
+        "level": 2,
+        "abilities": {
+          "str": 15,
+          "cha": 14,
+          "con": 13,
+          "wis": 12,
+          "dex": 10,
+          "int": 8
+        },
+        "hp_max": 18,
+        "ac": 16,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longsword",
+            "name": "长剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "slashing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "wis",
+          "cha"
+        ],
+        "skills": [
+          "religion",
+          "athletics"
+        ],
+        "combat_role": [
+          "striker",
+          "tank",
+          "support"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "melancholic",
+          "sample_lines": [
+            "有些夜里，这里的歌听起来像是告别。",
+            "边境记得每一个从这里走过的人。"
+          ]
+        },
+        "motivation": "在边境税吏回来之前，让边境还清欠债",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "总算有点意思了。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "可不能就这样倒下……"
+          },
+          {
+            "trigger": "victory",
+            "line": "干得不赖，搭档。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "你可真让人意外。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_aldina",
+        "art_slot_ids": [
+          "aldina.portrait",
+          "aldina.bust",
+          "aldina.full"
+        ],
+        "nsfw_prefs": [],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:aldina/c1",
+          "score": 0.984,
+          "hash": "6288d2b1b174834e"
+        }
+      },
+      {
+        "id": "nyx",
+        "name": "妮克丝",
+        "ancestry": "tiefling",
+        "adult": true,
+        "age": 30,
+        "apparent_age": 28,
+        "class": "sorcerer",
+        "background": "outlander",
+        "level": 2,
+        "abilities": {
+          "cha": 15,
+          "con": 14,
+          "dex": 13,
+          "wis": 12,
+          "int": 8,
+          "str": 10
+        },
+        "hp_max": 14,
+        "ac": 12,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "fire_bolt",
+            "name": "火焰箭",
+            "kind": "spell",
+            "to_hit": 4,
+            "damage": "1d10",
+            "damage_type": "fire",
+            "range_ft": [
+              120,
+              120
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "con",
+          "cha"
+        ],
+        "skills": [
+          "persuasion",
+          "insight",
+          "performance"
+        ],
+        "spells": [
+          {
+            "id": "fire_bolt",
+            "level": 0
+          },
+          {
+            "id": "magic_missile",
+            "level": 1,
+            "slots_per_long_rest": 3
+          },
+          {
+            "id": "charm_person",
+            "level": 1,
+            "slots_per_long_rest": 3
+          }
+        ],
+        "combat_role": [
+          "support",
+          "striker",
+          "controller"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "caster",
+            "highest_threat"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "playful",
+          "sample_lines": [
+            "哟，新面孔。让我看看你有几斤几两。",
+            "赌一枚银币，你跳舞赢不了我。"
+          ]
+        },
+        "motivation": "查明失踪手足的真相",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "速战速决吧。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "我受伤了——掩护我！"
+          },
+          {
+            "trigger": "victory",
+            "line": "酒钱你出。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "下次还要。尽快。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b04",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_nyx",
+        "art_slot_ids": [
+          "nyx.portrait",
+          "nyx.bust",
+          "nyx.full"
+        ],
+        "nsfw_prefs": [
+          "bargain"
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:nyx/c0",
+          "score": 0.987,
+          "hash": "7982f500e8a617cb"
+        }
+      },
+      {
+        "id": "ivette",
+        "name": "伊薇特·罗安",
+        "ancestry": "human",
+        "adult": true,
+        "age": 31,
+        "apparent_age": 31,
+        "class": "ranger",
+        "background": "folk_hero",
+        "level": 2,
+        "abilities": {
+          "dex": 15,
+          "wis": 14,
+          "con": 13,
+          "str": 12,
+          "int": 8,
+          "cha": 10
+        },
+        "hp_max": 18,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longbow",
+            "name": "长弓",
+            "kind": "ranged",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "piercing",
+            "range_ft": [
+              150,
+              600
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "dex"
+        ],
+        "skills": [
+          "survival",
+          "nature"
+        ],
+        "combat_role": [
+          "support",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "lowest_hp",
+            "nearest"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "formal",
+          "sample_lines": [
+            "在这里，客气不要钱，别的都要。",
+            "劳驾，请说明你来此地的事由。"
+          ]
+        },
+        "motivation": "挽回一桩旧丑闻里丢掉的名声",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "站我后面。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "可不能就这样倒下……"
+          },
+          {
+            "trigger": "victory",
+            "line": "酒钱你出。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "你可真让人意外。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": []
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_ivette",
+        "art_slot_ids": [
+          "ivette.portrait",
+          "ivette.bust",
+          "ivette.full"
+        ],
+        "nsfw_prefs": [],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:ivette/c0",
+          "score": 0.974,
+          "hash": "718853ab73e7359c"
+        }
+      }
+    ],
+    "encounters": [
+      {
+        "id": "enc_b03_0",
+        "name": "收税打手",
+        "beat_id": "b03",
+        "location_id": "reef_cache",
+        "difficulty": "medium",
+        "party": {
+          "size": 3,
+          "level": 2
+        },
+        "budget": {
+          "threshold_xp": 300,
+          "adjusted_xp": 300,
+          "raw_xp": 200,
+          "multiplier": 1.5,
+          "simulated_win": 0.923
+        },
+        "enemies": [
+          {
+            "creature_id": "cr_thug",
+            "count": 2
+          }
+        ],
+        "terrain": [
+          "open_ground",
+          "trees_half_cover"
+        ],
+        "surprise": "none",
+        "can_flee": true,
+        "on_victory": {
+          "goto": {
+            "scene": "sc_b03",
+            "node": "enc_b03_0_won"
+          },
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 200
+            },
+            {
+              "op": "gold",
+              "delta": 20
+            }
+          ]
+        },
+        "on_defeat": {
+          "goto": {
+            "scene": "sc_b03",
+            "node": "enc_b03_0_lost"
+          },
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -2
+            }
+          ]
+        },
+        "provenance": {
+          "generator": "stub.encounter",
+          "version": "0.1.0",
+          "seed": "1/encounter:enc_b03_0/c0",
+          "score": 0.958,
+          "hash": "df3435787fe3d266"
+        }
+      }
+    ],
+    "flags": [
+      {
+        "id": "aldina_left_ch3",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_left_ch4",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_sworn",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "b01_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b02_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b03_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b04_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b05_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "barto_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "bell_cracked",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "bell_warned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "bg_b03_0",
+        "type": "string",
+        "default": "",
+        "scope": "chapter"
+      },
+      {
+        "id": "bloodline_hidden_infernal",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "boats_burned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_declined",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_found",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_took_money",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ch03_imported",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter1_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter2_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter3_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter4_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter4_result",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "companion_chosen",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "ilsa_freed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ilsa_hidden",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ilsa_taken",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ivette_joined",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "karan_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "knows_bell_crack",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "knows_hedda_secret",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "lyria_betrayed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "lyria_left_ch4",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_betrayed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_deposed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_hostile",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_job",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "marta_suspicious",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "met_marta",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "met_ose",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "nyx_alone",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_arc_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_asked_no",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_coup",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_free_ally",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_freed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_leashed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_night_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_pact",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_plan",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_refused_pact",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_signed_ch4",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_sold",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_spurned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_marta",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_mordrey",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_vessa",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "path",
+        "type": "string",
+        "default": "undecided",
+        "scope": "campaign"
+      },
+      {
+        "id": "read_the_wax",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "rel_pc_aldina_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_aldina_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_brom_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_brom_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ivette_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ivette_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_lyria_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_lyria_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_nyx_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_nyx_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ose_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ose_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_wren_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_wren_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "selin_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "side_01_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "tithe_silver",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_deposed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "village_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "village_enraged",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "village_owned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "village_rallied",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "village_robbed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "warden_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_asked_no",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_bonded",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_devoted",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_found",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_freed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_left",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_night_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_oath_renewed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_stays_isle",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_turned_down",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      }
+    ],
+    "locations": [
+      {
+        "id": "foghorn_light",
+        "name": "雾角灯塔",
+        "description": "长满青苔的石板广场上，商队在守卫的注视下卸货。",
+        "kind": "exterior",
+        "exits": [
+          {
+            "to": "reef_cache",
+            "label": "前往黑礁货仓"
+          }
+        ],
+        "ambient_tags": [
+          "night_air",
+          "music"
+        ],
+        "rest": "none",
+        "bg_art_slot": "foghorn_light.scene_bg",
+        "provenance": {
+          "generator": "stub.location",
+          "version": "0.1.0",
+          "seed": "1/location:foghorn_light/c0",
+          "score": 1,
+          "hash": "77c339ff4c085f15"
+        }
+      },
+      {
+        "id": "reef_cache",
+        "name": "黑礁货仓",
+        "description": "被遗忘的地窖，墙上刻满走私客的记账划痕。",
+        "kind": "dungeon",
+        "parent_id": "foghorn_light",
+        "exits": [
+          {
+            "to": "foghorn_light",
+            "label": "前往雾角灯塔"
+          }
+        ],
+        "ambient_tags": [
+          "night_air",
+          "quiet"
+        ],
+        "rest": "none",
+        "bg_art_slot": "reef_cache.scene_bg",
+        "provenance": {
+          "generator": "stub.location",
+          "version": "0.1.0",
+          "seed": "1/location:reef_cache/c1",
+          "score": 0.98,
+          "hash": "605d859faf5f1711"
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "ose",
+        "name": "「守灯人」欧丝",
+        "ancestry": "human",
+        "adult": true,
+        "age": 38,
+        "apparent_age": 27,
+        "role": "本地人",
+        "motivation": "查出是谁一直在克扣商队的过路费",
+        "voice": {
+          "style": "playful",
+          "sample_lines": [
+            "哟，新面孔。让我看看你有几斤几两。",
+            "赌一枚银币，你跳舞赢不了我。"
+          ]
+        },
+        "home_location_id": "foghorn_light",
+        "attitude": "friendly",
+        "art_slot_ids": [
+          "ose.portrait",
+          "ose.bust"
+        ],
+        "nsfw_prefs": [
+          "tease"
+        ],
+        "provenance": {
+          "generator": "stub.npc",
+          "version": "0.1.0",
+          "seed": "1/npc:ose/c0",
+          "score": 1,
+          "hash": "31c825acdd346962"
+        }
+      }
+    ],
+    "nsfw_beats": [
+      {
+        "id": "nsfw_b02_0",
+        "beat_id": "b02",
+        "scene_id": "sc_b02",
+        "location_id": "foghorn_light",
+        "title": "撩拨「守灯人」欧丝",
+        "summary": "「守灯人」欧丝的目光在你身上停了片刻——若即若离、欲拒还迎的游戏，只等你一句话。",
+        "participants": [
+          "ose"
+        ],
+        "consent": true,
+        "framing": "warm",
+        "tags": [
+          "tease",
+          "roleplay"
+        ],
+        "intensity": 2,
+        "mechanic": {
+          "type": "choice",
+          "approaches": [
+            {
+              "id": "nsfw_b02_0_a",
+              "label": "欲擒故纵，偏不让「守灯人」欧丝如愿。",
+              "check_id": "chk_nsfw_b02_0_a",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "id": "nsfw_b02_0_b",
+              "label": "顺着「守灯人」欧丝编的戏，把自己的角色演到底。",
+              "check_id": "chk_nsfw_b02_0_b",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            }
+          ]
+        },
+        "costs": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "stamina",
+            "delta": -1
+          }
+        ],
+        "outcomes": {
+          "success": {
+            "text": "雨点敲着雾角灯塔的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」后半夜下起了雨，欧丝蜷在你怀里，睡得比谁都沉。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "charm",
+                "delta": 1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b02_0_afterglow",
+                "target": "pc",
+                "key": "skill:persuasion",
+                "delta": 1,
+                "duration": "long_rest",
+                "label": "余韵"
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_ose",
+                "delta": 3
+              }
+            ]
+          },
+          "failure": {
+            "text": "「守灯人」欧丝按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b02_0_flustered",
+                "target": "pc",
+                "key": "skill:insight",
+                "delta": -1,
+                "duration": "scene",
+                "label": "面红耳赤"
+              }
+            ]
+          }
+        },
+        "refusal": {
+          "label": "对「守灯人」欧丝摇摇手指：「这一局，我不陪。」",
+          "text": "「守灯人」欧丝挑了挑眉，转身去找下一个玩伴，你们之间的热乎劲淡了些。",
+          "effects": [
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_ose",
+              "delta": -1
+            }
+          ]
+        },
+        "alternate": {
+          "label": "陪「守灯人」欧丝把这场游戏玩完，但只到此为止",
+          "check_id": "chk_nsfw_b02_0_alt",
+          "success": {
+            "text": "「守灯人」欧丝玩得尽兴，拍着你的肩说下次还找你。",
+            "effects": [
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_ose",
+                "delta": 2
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ]
+          },
+          "failure": {
+            "text": "「守灯人」欧丝嫌你放不开，兴致缺缺地收了场。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        "repeatable": "once",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "moral": "good",
+              "text": "你把对方的感受放在自己前面，对方看在眼里。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "grey",
+              "text": "你们谁也没提以后，这样就很好。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "evil",
+              "text": "你许下一个根本不打算兑现的承诺。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 2
+                }
+              ]
+            }
+          ]
+        },
+        "art_slot_ids": [
+          "nsfw_b02_0.cg"
+        ],
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b02_0/c0",
+          "score": 1,
+          "hash": "726b81b24f0e03be"
+        }
+      },
+      {
+        "id": "nsfw_b04_0",
+        "beat_id": "b04",
+        "scene_id": "sc_b04",
+        "location_id": "reef_cache",
+        "title": "和妮克丝做一笔私下交易",
+        "summary": "妮克丝把条件摆在你面前——以一个人情换一个人情，条件由你开。两个成年人，各取所需，答不答应全在你。",
+        "participants": [
+          "nyx"
+        ],
+        "consent": true,
+        "framing": "dark",
+        "path": "evil",
+        "branch_id": "br_b03_0_evil",
+        "victims_faction": "fishers",
+        "tags": [
+          "bargain"
+        ],
+        "intensity": 3,
+        "mechanic": {
+          "type": "choice",
+          "approaches": [
+            {
+              "id": "nsfw_b04_0_a",
+              "label": "把条件说清楚，和妮克丝各取所需。",
+              "check_id": "chk_nsfw_b04_0_a",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "id": "nsfw_b04_0_b",
+              "label": "顺着妮克丝的心意说下去，一步步把话题引到你要的地方。",
+              "check_id": "chk_nsfw_b04_0_b",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            }
+          ]
+        },
+        "requires": {
+          "branch": "br_b03_0_evil"
+        },
+        "costs": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "outcomes": {
+          "success": {
+            "text": "黑礁货仓里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝靠在你肩上，轻声说了句只有你听见的话。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "charm",
+                "delta": 2
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b04_0_afterglow",
+                "target": "pc",
+                "key": "skill:persuasion",
+                "delta": 1,
+                "duration": "long_rest",
+                "label": "余韵"
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_nyx",
+                "delta": 1
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "good_evil",
+                "delta": -5
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "rep_fishers",
+                "delta": -5
+              }
+            ]
+          },
+          "failure": {
+            "text": "妮克丝把你的手放回你膝上，拍了拍：「下回吧。」",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b04_0_flustered",
+                "target": "pc",
+                "key": "skill:insight",
+                "delta": -1,
+                "duration": "scene",
+                "label": "面红耳赤"
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_nyx",
+                "delta": -2
+              }
+            ]
+          }
+        },
+        "refusal": {
+          "label": "听完妮克丝开出的条件，摇头说不",
+          "text": "你推开那份条件。妮克丝不会忘记这份冷落，想促成此事的人也不会。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "good_evil",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_nyx",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "rep_tide_remnant",
+              "delta": -5
+            }
+          ]
+        },
+        "alternate": {
+          "label": "拿出你的筹码，和妮克丝换一个人情",
+          "check_id": "chk_nsfw_b04_0_alt",
+          "success": {
+            "text": "妮克丝掂了掂你给的东西，痛快地应下了这个人情。",
+            "effects": [
+              {
+                "op": "gold",
+                "delta": 20
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "rep_tide_remnant",
+                "delta": 3
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_nyx",
+                "delta": 1
+              }
+            ]
+          },
+          "failure": {
+            "text": "妮克丝把东西推了回来：「这点分量，换不来我的人情。」",
+            "effects": [
+              {
+                "op": "gold",
+                "delta": -10
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_nyx",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        "repeatable": "once",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "moral": "good",
+              "text": "你在利用对方之前停了手。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -3
+                }
+              ]
+            },
+            {
+              "moral": "grey",
+              "text": "这是一场买卖，你们都清楚，也都满意。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 20
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -5
+                }
+              ]
+            },
+            {
+              "moral": "evil",
+              "text": "你逼对方当着你的面写下自己的把柄。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -10
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_fishers",
+                  "delta": -10
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_tide_remnant",
+                  "delta": 5
+                },
+                {
+                  "op": "modifier",
+                  "id": "leverage_held",
+                  "target": "pc",
+                  "key": "skill:intimidation",
+                  "delta": 1,
+                  "duration": "long_rest",
+                  "label": "把柄在手"
+                }
+              ]
+            }
+          ]
+        },
+        "art_slot_ids": [
+          "nsfw_b04_0.cg"
+        ],
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b04_0/c0",
+          "score": 0.95,
+          "hash": "6ff9d09b63460dd1"
+        }
+      },
+      {
+        "id": "nsfw_b05_0",
+        "beat_id": "b05",
+        "scene_id": "sc_b05",
+        "location_id": "foghorn_light",
+        "title": "与葳恩温存",
+        "summary": "葳恩的目光在你身上停了片刻——不急不躁、只属于两个人的温柔，只等你一句话。",
+        "participants": [
+          "wren"
+        ],
+        "consent": true,
+        "framing": "warm",
+        "tags": [
+          "tender",
+          "dance"
+        ],
+        "intensity": 2,
+        "mechanic": {
+          "type": "choice",
+          "approaches": [
+            {
+              "id": "nsfw_b05_0_a",
+              "label": "握住葳恩的手，什么也不说。",
+              "check_id": "chk_nsfw_b05_0_a",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "id": "nsfw_b05_0_b",
+              "label": "牵起葳恩的手，带进人群中央的那支舞。",
+              "check_id": "chk_nsfw_b05_0_b",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            }
+          ]
+        },
+        "costs": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "stamina",
+            "delta": -1
+          }
+        ],
+        "outcomes": {
+          "success": {
+            "text": "窗外的潮声一阵紧过一阵，屋里只剩一盏快燃尽的油灯，灯罩上蒙着一层盐霜。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」窗外的声响远了，只剩葳恩的心跳贴着你的胸口。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "charm",
+                "delta": 1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b05_0_afterglow",
+                "target": "pc",
+                "key": "skill:persuasion",
+                "delta": 1,
+                "duration": "long_rest",
+                "label": "余韵"
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_wren",
+                "delta": 3
+              }
+            ]
+          },
+          "failure": {
+            "text": "葳恩笑着退开半步：「你还没让我想好。」",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b05_0_flustered",
+                "target": "pc",
+                "key": "skill:insight",
+                "delta": -1,
+                "duration": "scene",
+                "label": "面红耳赤"
+              }
+            ]
+          }
+        },
+        "refusal": {
+          "label": "把葳恩推给旁边起哄的人，自己溜出雾角灯塔",
+          "text": "葳恩被人群缠住，回头找你时你已经不见了；第二天对方见了你只哼了一声。",
+          "effects": [
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_wren",
+              "delta": -1
+            }
+          ]
+        },
+        "alternate": {
+          "label": "跟葳恩打赌：谁先笑场谁请客",
+          "check_id": "chk_nsfw_b05_0_alt",
+          "success": {
+            "text": "葳恩先笑了出来，乖乖掏钱请了全场一轮。",
+            "effects": [
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_wren",
+                "delta": 2
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ]
+          },
+          "failure": {
+            "text": "你先绷不住，葳恩得意地把账单拍在你面前。",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        "repeatable": "once",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "moral": "good",
+              "text": "你在对方耳边说的那句话，是真的。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "grey",
+              "text": "对方说这只是一夜，你点头说好。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "evil",
+              "text": "对方睡着后，你翻看了对方的信件。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 2
+                }
+              ]
+            }
+          ]
+        },
+        "art_slot_ids": [
+          "nsfw_b05_0.cg"
+        ],
+        "provenance": {
+          "generator": "stub.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b05_0/c0",
+          "score": 0.948,
+          "hash": "f4f77a2369df5e34"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel_pc_ose",
+        "a": "pc",
+        "b": "ose",
+        "kind": "lust",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_ose_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_ose_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.npc",
+          "version": "0.1.0",
+          "seed": "1/npc:ose/c0",
+          "score": 1,
+          "hash": "64eebc91be9411e5"
+        }
+      },
+      {
+        "id": "rel_pc_wren",
+        "a": "pc",
+        "b": "wren",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_wren_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_wren_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:wren/c0",
+          "score": 1,
+          "hash": "3a73cd5f1cdee6e6"
+        }
+      },
+      {
+        "id": "rel_pc_lyria",
+        "a": "pc",
+        "b": "lyria",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_lyria_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_lyria_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:lyria/c0",
+          "score": 0.988,
+          "hash": "fbff74287e5a1d14"
+        }
+      },
+      {
+        "id": "rel_pc_brom",
+        "a": "pc",
+        "b": "brom",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_brom_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_brom_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:brom/c2",
+          "score": 0.976,
+          "hash": "8ea4cdb462bc7272"
+        }
+      },
+      {
+        "id": "rel_pc_aldina",
+        "a": "pc",
+        "b": "aldina",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_aldina_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_aldina_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:aldina/c1",
+          "score": 0.984,
+          "hash": "b15b53928a91f83a"
+        }
+      },
+      {
+        "id": "rel_pc_nyx",
+        "a": "pc",
+        "b": "nyx",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_nyx_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_nyx_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:nyx/c0",
+          "score": 0.987,
+          "hash": "94f6fdc965d12bcc"
+        }
+      },
+      {
+        "id": "rel_pc_ivette",
+        "a": "pc",
+        "b": "ivette",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_ivette_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_ivette_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "stub.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:ivette/c0",
+          "score": 0.974,
+          "hash": "95d69918bb455536"
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "id": "sc_b01",
+        "title": "熄灭的灯塔",
+        "beat_id": "b01",
+        "location_id": "foghorn_light",
+        "trigger": {
+          "type": "manual"
+        },
+        "bg_art_slot": "foghorn_light.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾角灯塔「守灯人」欧丝\n葳恩\n \n灯塔三夜没亮，渔船不敢出海。欧丝说灯油被人换成了海水。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "ose",
+            "portrait_slot": "ose.portrait",
+            "text": "哟，新面孔。让我看看你有几斤几两。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_ose",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "「守灯人」欧丝抱着胳膊等你开口，雾角灯塔里的嘈杂像是一下子远了。",
+            "choices": [
+              {
+                "id": "c_chk_b01_0",
+                "text": "[调查·难度13] 闻一闻灯油里掺了什么",
+                "once": true,
+                "check_id": "chk_b01_0",
+                "on_success": {
+                  "node": "chk_b01_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b01_0_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "朝「守灯人」欧丝点点头，起身离开雾角灯塔。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_b01_0_ok",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "你借着夜色和人声的掩护，顺顺当当地过了这一关。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b01_0_fail",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "手一抖，东西掉在地上，清脆的一声传得老远，「心神不宁」让你接下来的调查更吃力。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾角灯塔在你身后合上了门，夜还长。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b01_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b01/c0",
+          "score": 0.928,
+          "hash": "8ece8e10fa6b9fb1"
+        }
+      },
+      {
+        "id": "sc_side_01",
+        "title": "「守灯人」欧丝的私事",
+        "beat_id": "side_01",
+        "location_id": "foghorn_light",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "side_01_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "foghorn_light.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "「守灯人」欧丝在雾角灯塔拦住你，压低声音说有件事只能托付给外人：一批货在半路上不见了。答不答应、怎么查、查到之后怎么办，全看你。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "ose",
+            "portrait_slot": "ose.portrait",
+            "text": "赌一枚银币，你跳舞赢不了我。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_ose",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "「守灯人」欧丝的目光落在你身上，没有催，也没有移开。",
+            "choices": [
+              {
+                "id": "c_chk_side_01_0",
+                "text": "[洞悉·难度13] 不动声色地察言观色",
+                "once": true,
+                "check_id": "chk_side_01_0",
+                "on_success": {
+                  "node": "chk_side_01_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_01_0_fail"
+                }
+              },
+              {
+                "id": "c_chk_side_01_1",
+                "text": "[察觉·难度10·道德骰] 眯起眼，细看周遭动静",
+                "once": true,
+                "check_id": "chk_side_01_1",
+                "on_success": {
+                  "node": "chk_side_01_1_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_01_1_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "把「守灯人」欧丝的话记在心里，先走一步。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_side_01_0_ok",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "对方拍了拍你的肩，算是认下了你这个人。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_0_fail",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "对方反问了一句，你一时竟答不上来，「心神不宁」让你接下来的洞悉更吃力。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_1_ok",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "没有人察觉，你已经得手。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_1_fail",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "身后传来脚步声，你只能就此作罢，「心神不宁」让你接下来的察觉更吃力。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你在雾角灯塔留下的痕迹，迟早会有人发现。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "side_01_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_side_01/c0",
+          "score": 0.993,
+          "hash": "b30c327dcf1a4ea5"
+        }
+      },
+      {
+        "id": "sc_b02",
+        "title": "欧丝的骰子",
+        "beat_id": "b02",
+        "location_id": "foghorn_light",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "b02_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "foghorn_light.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾角灯塔\n「守灯人」欧丝\n欧丝守了十年灯，闷得发慌，要和你掷一局骰子，输的人替对方守一夜灯。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "ose",
+            "portrait_slot": "ose.portrait",
+            "text": "「守灯人」欧丝朝你点了点头，等你说话。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_ose",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "雾角灯塔里人来人往，「守灯人」欧丝却只看着你，像在掂量你的分量。",
+            "choices": [
+              {
+                "id": "c_chk_b02_0",
+                "text": "[调查·难度13] 翻查线索，找出破绽",
+                "once": true,
+                "check_id": "chk_b02_0",
+                "on_success": {
+                  "node": "chk_b02_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b02_0_fail"
+                }
+              },
+              {
+                "id": "c_nsfw_b02_0",
+                "text": "撩拨「守灯人」欧丝",
+                "once": true,
+                "goto": {
+                  "node": "nsfw_b02_0_play"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "「改天再聊。」你冲「守灯人」欧丝抬了抬下巴，转身出门。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_b02_0_ok",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "你咬牙撑住了，最难的那一下总算过去。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b02_0_fail",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "一阵风刮过来，把你的动作全打乱了，「心神不宁」让你接下来的调查更吃力。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b02_0_play",
+            "kind": "nsfw",
+            "nsfw_beat_id": "nsfw_b02_0",
+            "on_success": {
+              "node": "nsfw_b02_0_ok"
+            },
+            "on_failure": {
+              "node": "nsfw_b02_0_fail"
+            },
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b02_0_ok",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "雨点敲着雾角灯塔的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」后半夜下起了雨，欧丝蜷在你怀里，睡得比谁都沉。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b02_0_fail",
+            "kind": "line",
+            "speaker": "ose",
+            "text": "「守灯人」欧丝按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "这一页翻过去了，可雾角灯塔的人不会忘记你。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b02_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b02/c0",
+          "score": 0.993,
+          "hash": "3cf645953e519fbe"
+        }
+      },
+      {
+        "id": "sc_b03",
+        "title": "礁石下的货仓",
+        "beat_id": "b03",
+        "location_id": "reef_cache",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "b03_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "reef_cache.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "黑礁货仓\n潮主的残党把灯油藏在礁石下，卖油的钱买通了渔会里的人。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "黑礁货仓里的人都在忙自己的事，没人注意到你——暂时。",
+            "choices": [
+              {
+                "id": "c_br_b03_0_heroic",
+                "text": "交给渔会，揭出内鬼",
+                "path": "heroic",
+                "alignment": [
+                  "lawful"
+                ],
+                "requires": {
+                  "branch_group": "bg_b03_0",
+                  "decided": false
+                },
+                "effects": [
+                  {
+                    "op": "branch",
+                    "branch": "br_b03_0_heroic"
+                  }
+                ],
+                "goto": {
+                  "node": "br_b03_0_heroic_commit"
+                }
+              },
+              {
+                "id": "c_br_b03_0_evil",
+                "text": "把钱揣进自己口袋，让内鬼欠你一笔",
+                "path": "evil",
+                "alignment": [
+                  "chaotic"
+                ],
+                "requires": {
+                  "branch_group": "bg_b03_0",
+                  "decided": false
+                },
+                "effects": [
+                  {
+                    "op": "branch",
+                    "branch": "br_b03_0_evil"
+                  }
+                ],
+                "goto": {
+                  "node": "br_b03_0_evil_commit"
+                }
+              },
+              {
+                "id": "c_chk_b03_0",
+                "text": "[说服·难度13·道德骰] 好言相劝，说动对方",
+                "once": true,
+                "check_id": "chk_b03_0",
+                "on_success": {
+                  "node": "chk_b03_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b03_0_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "不跟他们废话了，动手。",
+                "requires": {
+                  "branch_group": "bg_b03_0",
+                  "decided": true
+                },
+                "show_locked": true,
+                "goto": {
+                  "node": "fight_enc_b03_0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "br_b03_0_heroic_commit",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩点点头：「换我也会这么做。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "br_b03_0_evil_commit",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩皱起眉：「这笔账我记下了。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b03_0_ok",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "话说到了点子上，对方的眼神变了。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b03_0_fail",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "对方的眼神冷了下去，像是把你从名单上划掉了，「心神不宁」让你接下来的说服更吃力。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "fight_enc_b03_0",
+            "kind": "encounter",
+            "encounter_id": "enc_b03_0"
+          },
+          {
+            "id": "enc_b03_0_won",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "最后一个敌人倒下，四周终于安静下来。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "enc_b03_0_lost",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你醒过来，浑身是伤，颜面扫地。",
+            "effects": [
+              {
+                "op": "hp",
+                "target": "party",
+                "amount": "1d8",
+                "kind": "heal"
+              }
+            ],
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你摸了摸怀里的东西，确认它还在，然后走进夜色。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b03_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b03/c0",
+          "score": 0.994,
+          "hash": "e04184c0ac0276d9"
+        }
+      },
+      {
+        "id": "sc_b04",
+        "title": "妮克丝的条件",
+        "beat_id": "b04",
+        "location_id": "reef_cache",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b03_done",
+                "eq": true
+              },
+              {
+                "branch": "br_b03_0_evil"
+              },
+              {
+                "flag": "nyx_pact"
+              },
+              {
+                "flag": "b04_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "path": "evil",
+        "bg_art_slot": "reef_cache.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "黑礁货仓\n妮克丝\n\n\n妮克丝说她能让内鬼自己开口，只要你答应她一个条件。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "黑礁货仓的灯火摇晃，每个角落都像藏着一句没说出口的话。",
+            "choices": [
+              {
+                "id": "c_chk_b04_0",
+                "text": "[隐匿·难度13·道德骰] 压低身形，悄悄摸过去",
+                "once": true,
+                "check_id": "chk_b04_0",
+                "on_success": {
+                  "node": "chk_b04_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b04_0_fail"
+                }
+              },
+              {
+                "id": "c_nsfw_b04_0",
+                "text": "和妮克丝做一笔私下交易",
+                "once": true,
+                "path": "evil",
+                "requires": {
+                  "branch": "br_b03_0_evil"
+                },
+                "show_locked": true,
+                "goto": {
+                  "node": "nsfw_b04_0_play"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "朝暗处点点头，悄悄退出黑礁货仓。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_b04_0_ok",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你一气呵成，回过神来才发现手心全是汗。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b04_0_fail",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你算错了一步，整个计划跟着散了架，你累得够呛。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b04_0_play",
+            "kind": "nsfw",
+            "nsfw_beat_id": "nsfw_b04_0",
+            "on_success": {
+              "node": "nsfw_b04_0_ok"
+            },
+            "on_failure": {
+              "node": "nsfw_b04_0_fail"
+            },
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b04_0_ok",
+            "kind": "line",
+            "speaker": "nyx",
+            "text": "黑礁货仓里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝靠在你肩上，轻声说了句只有你听见的话。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b04_0_fail",
+            "kind": "line",
+            "speaker": "nyx",
+            "text": "妮克丝把你的手放回你膝上，拍了拍：「下回吧。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你在黑礁货仓留下的痕迹，迟早会有人发现。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b04_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b04/c0",
+          "score": 0.993,
+          "hash": "9501c431bcaf89b6"
+        }
+      },
+      {
+        "id": "sc_b05",
+        "title": "灯又亮了",
+        "beat_id": "b05",
+        "location_id": "foghorn_light",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b03_done",
+                "eq": true
+              },
+              {
+                "flag": "b05_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "foghorn_light.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "switch",
+            "text": "雾角灯塔安静得过分，你听得见自己的心跳。",
+            "cases": [
+              {
+                "when": {
+                  "path": "heroic"
+                },
+                "goto": {
+                  "node": "intro_heroic"
+                },
+                "label": "心里那杆秤还在，你朝该站的那一边走去。"
+              },
+              {
+                "when": {
+                  "path": "evil"
+                },
+                "goto": {
+                  "node": "intro_evil"
+                },
+                "label": "别人的规矩是别人的；你只认自己开的价。"
+              }
+            ],
+            "next": {
+              "node": "intro_default"
+            },
+            "default_label": "先看清局面，再决定站哪一边。"
+          },
+          {
+            "id": "intro_heroic",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "渔船一艘接一艘出了港。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "intro_evil",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "内鬼每个月都会把一袋钱放在灯塔门口。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "intro_default",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾角灯塔\n葳恩\n灯塔重新亮起的那一夜，葳恩在塔顶等你。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "风从雾角灯塔穿过，带着潮气和陌生人的低语。",
+            "choices": [
+              {
+                "id": "c_nsfw_b05_0",
+                "text": "与葳恩温存",
+                "once": true,
+                "goto": {
+                  "node": "nsfw_b05_0_play"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "拍拍衣襟上的灰，去下一个地方碰运气。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "nsfw_b05_0_play",
+            "kind": "nsfw",
+            "nsfw_beat_id": "nsfw_b05_0",
+            "on_success": {
+              "node": "nsfw_b05_0_ok"
+            },
+            "on_failure": {
+              "node": "nsfw_b05_0_fail"
+            },
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b05_0_ok",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "窗外的潮声一阵紧过一阵，屋里只剩一盏快燃尽的油灯，灯罩上蒙着一层盐霜。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」窗外的声响远了，只剩葳恩的心跳贴着你的胸口。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b05_0_fail",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩笑着退开半步：「你还没让我想好。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "end",
+            "text": "故事的这一章，暂且停在这里。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b05_done",
+                "value": true
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "generator": "stub.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b05/c0",
+          "score": 0.924,
+          "hash": "03609be9459beb67"
+        }
+      }
+    ]
+  }
+}

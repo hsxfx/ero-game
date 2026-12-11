@@ -358,6 +358,9 @@ function parseBranch(tag: Tag, warnings: string[], beatTitle: string): BranchReq
   const options: BranchOption[] = [];
   for (const p of tag.positional) {
     const m = OPTION_RE.exec(p.trim());
+    // Tag arguments split on commas too, so "evil: 把钱揣进口袋，让他欠你一笔" arrives in two pieces.
+    const prev = options[options.length - 1];
+    if (!m && prev && p.trim()) { prev.title = `${prev.title}${/[\u3400-\u9fff]/.test(p) ? "，" : ", "}${p.trim()}`; continue; }
     if (!m) { warnings.push(`Beat "${beatTitle}": @branch option "${p}" needs a heroic:/evil:/neutral: prefix.`); continue; }
     options.push({
       path: m[1]!.toLowerCase() as Path,
@@ -456,6 +459,9 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
     if (n === "pc") return "pc";
     const byName = nameIndex.get(n.toLowerCase());
     if (byName) return byName;
+    // 「守灯人」欧丝 is also just 欧丝.
+    const bare = [...nameIndex].find(([k]) => k.replace(/「[^」]*」|“[^”]*”|"[^"]*"/g, "").trim() === n.toLowerCase());
+    if (bare) return bare[1];
     if (npcs.has(n) || companions.has(n)) return n;
     const slug = slugify(n, "npc");
     if (npcs.has(slug) || companions.has(slug)) return slug;

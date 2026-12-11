@@ -185,7 +185,7 @@
       },
       "flags": {
         "path": "flags.json",
-        "count": 81
+        "count": 82
       },
       "relationships": {
         "path": "relationships.json",
@@ -456,6 +456,10 @@
         },
         {
           "id": "aldina_left_ch3",
+          "default": false
+        },
+        {
+          "id": "vessa_table_done",
           "default": false
         },
         {
@@ -3539,6 +3543,12 @@
         "scope": "campaign"
       },
       {
+        "id": "vessa_table_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
         "id": "watch_alerted",
         "type": "bool",
         "default": false,
@@ -3702,7 +3712,7 @@
         ],
         "outcomes": {
           "success": {
-            "text": "葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。",
+            "text": "雾钟码头的灯芯噼啪响了一声，墙上两个人的影子跟着晃了晃，又挨近了些。葳恩凑近半寸又停住，鼻尖几乎碰到你，像在等你先越过那条线。你越过去了。葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。天快亮时，葳恩裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
             "effects": [
               {
                 "op": "stat",
@@ -3855,7 +3865,7 @@
           "version": "0.1.0",
           "seed": "1/nsfw_beat:nsfw_b03_0/c0",
           "score": 0.931,
-          "hash": "7b59df712da11dbd"
+          "hash": "08e3f5f930610b8d"
         }
       }
     ],
@@ -4858,7 +4868,7 @@
             "id": "nsfw_b03_0_ok",
             "kind": "line",
             "speaker": "wren",
-            "text": "葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。",
+            "text": "雾钟码头的灯芯噼啪响了一声，墙上两个人的影子跟着晃了晃，又挨近了些。葳恩凑近半寸又停住，鼻尖几乎碰到你，像在等你先越过那条线。你越过去了。葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。天快亮时，葳恩裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
             "next": {
               "node": "hub"
             }
@@ -5006,8 +5016,8 @@
           "generator": "stub.scene",
           "version": "0.1.0",
           "seed": "1/scene:sc_b03/c0",
-          "score": 0.993,
-          "hash": "d74ac20c9d33b7d3"
+          "score": 0.994,
+          "hash": "5a9a4c4854adf5a5"
         }
       },
       {

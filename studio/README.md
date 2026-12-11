@@ -98,6 +98,20 @@ Front matter `continues: ../ch01_elven_border_tavern` (a runtime pack folder, re
 - Evil paths use non-sexual villainy plus dark-but-consensual framing (`manipulation`, `corruption`, `power_play`, `leverage`, `bargain`, `temptation`). Dark beats are gated to the evil path and must carry alignment and reputation consequences.
 - Every intimate beat keeps full player choice. The player can always propose (`role: "accept"`), and a check plus the NPC's reaction decides the result. The player can also refuse, which has consequences (`role: "refuse"`), or take a non-sexual alternate path (`role: "alternate"`). Locked proposals stay visible (`show_locked`). Both the schema and the validators enforce this.
 
+### Intimate-prose QA additions
+
+`export/intimate-qa.ts` (the zh export gate from #52) also runs the intimate-prose screen in `core/intimate-screen.ts#screenIntimate` on every adult beat, whoever wrote it. The writer applies the same screen to model candidates, so a hollow Grok reply falls back to the next candidate or the stub. Errors block zh exports and are warnings for other languages; warnings go to the style notes.
+
+| Rule | Blocks | What it catches |
+|---|---|---|
+| `thin` | yes | Success prose no finer than a CG caption. Text-only beats (no selected CG) need ≥ 90 characters, ≥ 3 sentences and ≥ 3 senses (touch, light, sound, smell, taste). Beats with a CG need ≥ 50 characters, 2 sentences and 2 senses, must run 20+ characters past the CG caption, and must add a sense it lacks. |
+| `cliche` | yes | Stock romance metaphors on top of #52's AI-speak list: 如潮水, 触电, 融化, 欲火, 情不自禁, 小鹿乱撞… (`CLICHES_ZH`) |
+| `exposition` | yes | Telling instead of showing: 你感到很幸福, 气氛变得暧昧, 共度良宵, 一切尽在不言中 |
+| `success_template` | half the prose shared, or one sentence in 4+ beats | One success template reused across partners (character and location names masked). A sentence shared by 2–3 beats only warns. |
+| `consent_cue`, `name_repeat` | no | Text-only prose that never shows the partner asking or waiting; a name repeated 4+ times in one scene |
+
+The stub builds success prose from a setting, the partner's ask (`i18n/intimate-prose.ts`, one pool per scene kind), #52's core line, and an aftermath. Each part is picked least-used with names masked, and the aftermath is the first that clears the text-only floor.
+
 ## Pack output
 
 `compile.ts` maps the IR onto runtime collections:

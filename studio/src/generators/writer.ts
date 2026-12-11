@@ -1,5 +1,7 @@
 import { textOf } from "../core/ids";
-import type { Text } from "../ir/types";
+import { intimateBrief, screenIntimate, type IntimateRole, type IntimateScene } from "../core/intimate-screen";
+import { intimateKind } from "./stub/pools";
+import type { NsfwBeat, Text } from "../ir/types";
 import { extractJson } from "../llm/json";
 import { contextBlock, languageGuide, rulesBlock, styleBlock } from "../llm/rules";
 import { cjkRatio, screenProse, screenStyle, screenText } from "../llm/screen";
@@ -83,6 +85,18 @@ export interface WriterOptions {
   /** Minimum CJK share per line when the pack language is Chinese (default 0.5). */
   minCjk?: number;
   maxChars?: number;
+  /** Set for intimate beats: their adult texts also go through `screenIntimate`. */
+  intimate?: IntimateScene;
+}
+
+/** Which intimate line a writer path is; undefined for titles and fields the prose screen doesn't read. */
+export function intimateRoleOf(path: string): IntimateRole | undefined {
+  if (/^record\.outcomes\.success\.text$/.test(path)) return "success";
+  if (/^record\.outcomes\.failure\.text$/.test(path)) return "failure";
+  if (/^record\.summary$/.test(path)) return "summary";
+  if (/^record\.refusal\.text$/.test(path)) return "refusal";
+  if (/^record\.alternate\.(success|failure)\.text$/.test(path)) return "alternate";
+  return undefined;
 }
 
 /** Check a writer reply against its text slots; returns rejection reasons (empty = accepted). */
@@ -97,6 +111,8 @@ export function screenWriterReply(slots: TextSlot[], texts: Record<string, unkno
     for (const hit of screenText(t, s.adult)) errs.push(`${s.path}: ${hit.rule} ("${hit.match}")`);
     for (const hit of screenStyle(t, s.role)) errs.push(`${s.path}: ${hit.rule} ("${hit.match.slice(0, 30)}")`);
     if (s.adult || s.path.includes("moral_die")) for (const hit of screenProse(t)) errs.push(`${s.path}: ${hit.rule} ("${hit.match.slice(0, 30)}")`);
+    const role = o.intimate && intimateRoleOf(s.path);
+    if (role) for (const hit of screenIntimate(t, role, o.intimate!)) if (hit.severity === "error") errs.push(`${s.path}: intimate ${hit.rule} (${hit.match.slice(0, 40)})`);
   }
   return errs;
 }
@@ -120,13 +136,16 @@ export function createWriterGenerator<K extends SlotKind>(base: SlotGenerator<K>
       const doc = structuredClone({ record: draft.record, ...(draft.extras ? { extras: draft.extras } : {}) });
       const slots = collectTextSlots(doc, lang);
       if (!slots.length) return draft;
+      const nsfw = base.kind === "nsfw_beat" ? (draft.record as unknown as NsfwBeat) : undefined;
+      const intimate: IntimateScene | undefined = nsfw ? { kind: intimateKind(nsfw.tags, nsfw.framing ?? "warm"), language: lang, textOnly: true } : undefined;
       const system = [
         "You are the writer for an adult (18+) fantasy CRPG. The game's structure is fixed; you only write the words.",
         languageGuide(lang),
         rulesBlock(),
         styleBlock(lang),
+        ...(intimate ? [intimateBrief(lang, intimate.kind, intimate.textOnly)] : []),
         "Rewrite every listed text in the target language as finished game prose. Keep each line's meaning, speaker and consequence;",
-        "make it specific to this beat and cast. Choices are short (under 30 characters), start with a verb and carry a stance. Narration 1-3 sentences.",
+        "make it specific to this beat and cast. Choices are short (under 30 characters), start with a verb and carry a stance. Narration 1-3 sentences, except intimate success prose (see the intimate rules).",
         "Outcome lines (role outcome / alternate / refusal) must spell out the concrete consequence listed in their draft.",
         "Do not include mechanics tags like [DC 12]; they are added automatically.",
         'Reply with JSON only: {"texts": {"<path>": "<text>", ...}} covering every path.',
@@ -140,7 +159,7 @@ export function createWriterGenerator<K extends SlotKind>(base: SlotGenerator<K>
       });
       const parsed = extractJson(reply) as { texts?: Record<string, unknown> };
       const texts = parsed.texts ?? {};
-      const errs = screenWriterReply(slots, texts, lang, opts);
+      const errs = screenWriterReply(slots, texts, lang, { ...opts, ...(intimate ? { intimate } : {}) });
       if (errs.length) throw new WriterRejected(`writer reply rejected: ${errs.slice(0, 4).join("; ")}${errs.length > 4 ? ` (+${errs.length - 4})` : ""}`);
       for (const s of slots) {
         const body = (texts[s.path] as string).trim().replace(/^\[[^\]]+\]\s*/, "");

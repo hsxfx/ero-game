@@ -1,0 +1,178 @@
+{
+  "chapters": [
+    {
+      "id": "ch05",
+      "title": "沉钟岛支线：雾角灯塔",
+      "entry_node": "sc_b01__intro",
+      "map": {
+        "size": [
+          1280,
+          720
+        ],
+        "spawn": [
+          640,
+          600
+        ],
+        "background": "foghorn_light.scene_bg",
+        "background_color": "#2b2230",
+        "hotspots": [
+          {
+            "id": "hs_sc_side_01",
+            "label": "「守灯人」欧丝的私事",
+            "rect": [
+              40,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_side_01__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "side_01_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_side_01__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b02",
+            "label": "欧丝的骰子",
+            "rect": [
+              350,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b02__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b02_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b02__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b03",
+            "label": "礁石下的货仓",
+            "rect": [
+              660,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b03__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b03__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b04",
+            "label": "妮克丝的条件",
+            "rect": [
+              970,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b04__intro",
+            "kind": "object",
+            "color": "#8a3b4a",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "exclusive_is",
+                "group": "bg_b03_0",
+                "choice": "br_b03_0_evil"
+              },
+              {
+                "kind": "flag",
+                "flag": "nyx_pact"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b04_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b04__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b05",
+            "label": "灯又亮了",
+            "rect": [
+              40,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b05__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b05_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b05__intro"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

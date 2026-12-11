@@ -1,7 +1,7 @@
 import { strToU8, zipSync } from "fflate";
 import { isZh } from "../i18n/strings";
 import { balanceErrors, balanceReport, type BalanceStat } from "./balance";
-import { intimateQa } from "./intimate-qa";
+import { intimateProseQa, intimateQa } from "./intimate-qa";
 import { estimatePack, type PlaytimeEstimate } from "../core/playtime";
 import { languageGate } from "./language-gate";
 import { styleReport } from "./style-report";
@@ -106,7 +106,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   const semantic = validateRuntimePack(runtime, art);
   const foreign = languageGate(runtime);
   // Shipped packs are zh-CN; other languages are dev fixtures, where the QA findings only warn.
-  const qa = intimateQa(pack);
+  const qa = intimateQa(pack, art.slots);
   const qaBlocks = isZh(pack.manifest.language);
   const balance = balanceReport(pack, runtime);
   const unbalanced = balanceErrors(balance);
@@ -120,7 +120,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
-  return { files, runtime, notes, report, style: styleReport(pack), balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
+  return { files, runtime, notes, report, style: [...styleReport(pack), ...intimateProseQa(pack, art.slots).warnings], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
 }
 
 export interface StudioModel {

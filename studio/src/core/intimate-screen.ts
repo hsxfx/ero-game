@@ -1,0 +1,101 @@
+import type { IntimateKind } from "../i18n/strings";
+
+/**
+ * Intimate-prose screens on top of `llm/screen.ts#screenProse` (AI-speak): stock romance metaphors
+ * it doesn't list, telling instead of showing, and success prose no finer than a CG caption.
+ */
+export type IntimateRole = "success" | "failure" | "summary" | "refusal" | "alternate" | "label";
+export type IntimateRule = "cliche" | "exposition" | "thin" | "consent_cue";
+export interface IntimateHit { rule: IntimateRule; severity: "error" | "warn"; match: string }
+
+export interface IntimateScene {
+  kind: IntimateKind;
+  language: string;
+  /** No selected CG: the prose alone carries the scene. */
+  textOnly: boolean;
+  /** CG caption (art slot notes or description) the prose must out-detail. */
+  caption?: string;
+}
+
+export const CLICHES_ZH = [
+  "如潮水", "潮水般", "触电", "融化", "欲火", "欲望的火焰", "干柴烈火", "天雷勾动地火", "情不自禁", "不由自主", "小鹿乱撞",
+  "沉沦", "仿佛被点燃", "点燃了彼此", "炽热的目光", "前所未有", "漏跳了一拍", "说不出的感觉", "夜色一下子变得很长", "空气变得暧昧",
+];
+const CLICHE_ZH = new RegExp(CLICHES_ZH.join("|"), "g");
+const CLICHE_EN = /\b(waves? of (pleasure|desire)|melt(ed|ing) into|fire of desire|like never before|heart skipped a beat|souls? (entwined|intertwined))\b/gi;
+const EXPOSITION_ZH = /(你|她|他|对方|两人|你们)(感到|觉得|感觉到?)(无比|十分|非常|很|一阵)?(幸福|满足|开心|害羞|紧张|兴奋|温暖|甜蜜|快乐|放松|心动)|气氛(变得|十分|很|渐渐)(暧昧|微妙|旖旎|火热)|共度良宵|一切尽在不言中|关系(更近|更进)了?一步/g;
+const EXPOSITION_EN = /\b(you (both )?(feel|felt) (so )?(happy|content|close|warm)|the mood (grows|becomes) (intimate|romantic))\b/gi;
+
+const SENSES_ZH: [string, RegExp][] = [
+  ["touch", /碰|手|指甲|手臂|烙|卸下|跪|解开?|蜷|抱|搂|靠|枕|牵|揽|压|按|咬|舔|尾巴|斗篷里|怀里|膝|指尖|掌心|手腕|手指|指节|握|抚|贴着?|摩挲|缠|蹭|攥|捏|吻|唇|肩|腰|颈|耳垂|发梢|皮肤|体温|发烫|温热|凉意|额头|胸口|后背/],
+  ["sight", /火|看|灯|烛|月光|影子|光|暗|眼睛|目光|映|白汽|颜色|红|紫/],
+  ["sound", /听|问|答|念|哼|唱|喊|低声|轻声|嗓音|说了|声|响|低语|耳边|呼吸|喘|潮声|钟|雨点|雨声|心跳|笑了|轻笑|叹/],
+  ["smell", /味|香|酒|咸|甜|苦|汗|烟|气息/],
+];
+const SENSES_EN: [string, RegExp][] = [
+  ["touch", /\b(against|chin|cuffs?|cloak|curl|fingers?|hands?|collar|nail|cheek|hair|palm|wrist|lips?|kiss|skin|shoulder|waist|neck|warm|cool|press|brush|hold)\w*/i],
+  ["sight", /\b(lamp|candle|light|shadow|moon|eyes?|gaze|glow|dark)\w*/i],
+  ["sound", /\b(breath|whisper|laugh|sound|hum|rain|waves?|bell|murmur|heartbeat)\w*/i],
+  ["smell", /\b(scent|smell|taste|wine|salt|sweet|smoke|soap)\w*/i],
+];
+/** The partner asks, waits or checks in: consent shown on the page as well as in the choices. */
+const CONSENT_ZH = /点头|等你|问你|问：|可以吗|还能说不|说不|你呢|你说要|要不要|就说|不拦|由你|你先|你愿意|愿意吗|好不好|答应|喊停|说停/;
+const CONSENT_EN = /\b(asks?|waits? for|nod|willing|for you to|tell me|if you want|say no|may I|is this all right|you decide|your call)\b/i;
+
+const isZh = (lang: string) => lang.toLowerCase().startsWith("zh");
+const sentenceCount = (t: string) => t.split(/[。！？!?\n]+|(?<=[.」”])\s+/).filter((s) => s.replace(/[\s\p{P}]/gu, "").length >= 4).length;
+/** Characters for zh, words otherwise. */
+export const proseLength = (t: string, lang: string) => isZh(lang) ? t.replace(/[\s\p{P}\p{S}]/gu, "").length : t.split(/\s+/).filter(Boolean).length;
+export const sensesIn = (t: string, lang: string) => (isZh(lang) ? SENSES_ZH : SENSES_EN).filter(([, re]) => re.test(t)).map(([k]) => k);
+
+/** What the success prose needs: a text-only scene is the whole experience, a CG carries part of it. */
+export const PROSE_FLOOR = {
+  zh: { textOnly: { chars: 90, sentences: 3, senses: 3 }, withCg: { chars: 50, sentences: 2, senses: 2 } },
+  en: { textOnly: { chars: 45, sentences: 3, senses: 3 }, withCg: { chars: 30, sentences: 2, senses: 2 } },
+};
+
+export function screenIntimate(text: string, role: IntimateRole, scene: IntimateScene): IntimateHit[] {
+  const hits: IntimateHit[] = [];
+  const zh = isZh(scene.language);
+  const body = text.replace(/^\[[^\]]*\]\s*/, "").trim();
+  const cliches = [...new Set(body.match(zh ? CLICHE_ZH : CLICHE_EN) ?? [])];
+  if (cliches.length) hits.push({ rule: "cliche", severity: "error", match: cliches.join("、") });
+  const told = [...new Set(body.match(zh ? EXPOSITION_ZH : EXPOSITION_EN) ?? [])];
+  if (told.length) hits.push({ rule: "exposition", severity: "error", match: told.join("、") });
+  if (role !== "success") return hits;
+  const floor = (zh ? PROSE_FLOOR.zh : PROSE_FLOOR.en)[scene.textOnly ? "textOnly" : "withCg"];
+  const len = proseLength(body, scene.language);
+  const need = Math.max(floor.chars, scene.caption ? proseLength(scene.caption, scene.language) + (zh ? 20 : 12) : 0);
+  const senses = sensesIn(body, scene.language);
+  const capSenses = scene.caption ? sensesIn(scene.caption, scene.language) : [];
+  const thin: string[] = [];
+  if (len < need) thin.push(`${len}${zh ? "字" : " words"} < ${need}`);
+  if (sentenceCount(body) < floor.sentences) thin.push(`${sentenceCount(body)} 句 < ${floor.sentences}`);
+  if (senses.length < floor.senses) thin.push(`感官 ${senses.join("/") || "无"} < ${floor.senses}`);
+  if (scene.caption && !senses.some((s) => !capSenses.includes(s))) thin.push("没有比 CG 说明多出的感官细节");
+  if (thin.length) hits.push({ rule: "thin", severity: "error", match: thin.join("；") });
+  if (scene.textOnly && !(zh ? CONSENT_ZH : CONSENT_EN).test(body)) {
+    hits.push({ rule: "consent_cue", severity: "warn", match: zh ? "正文没有写出对方询问或等待你的回应" : "the prose never shows the partner asking or waiting" });
+  }
+  return hits;
+}
+
+/** Writing brief for model calls on intimate beats; `screenIntimate` enforces the checkable parts. */
+export function intimateBrief(language: string, kind: IntimateKind, textOnly: boolean): string {
+  const f = (isZh(language) ? PROSE_FLOOR.zh : PROSE_FLOOR.en)[textOnly ? "textOnly" : "withCg"];
+  if (isZh(language)) {
+    return [
+      `Intimate beat (scene kind: ${kind}). Rules for the adult-flagged texts (hard, screened):`,
+      `- outcomes.success.text 是这一场的正文，${textOnly ? "没有 CG，文字要独自撑起画面" : "有 CG，但文字要比 CG 说明更细"}：至少 ${f.chars} 字、${f.sentences} 句，写到至少 ${f.senses} 种感官（触感／光影／声音／气味），只写这两个人、这个地点才有的细节。`,
+      "- 写出对方在询问或等你回应（如「可以吗？」、等你点头、「你要是想走，我也不拦」），双方都清醒、都情愿。",
+      "- 用具体动作推进：谁先伸手、碰到哪里、对方怎么回应、事后留下什么痕迹；不写「你感到很幸福」「气氛变得暧昧」「共度良宵」这类总结。",
+      `- 禁用空泛比喻：${CLICHES_ZH.slice(0, 14).join("、")}……`,
+    ].join("\n");
+  }
+  return [
+    `Intimate beat (scene kind: ${kind}). Rules for adult-flagged texts (hard, screened):`,
+    `- outcomes.success.text carries the scene${textOnly ? " with no CG" : ", finer than its CG caption"}: at least ${f.chars} words, ${f.sentences} sentences, ${f.senses} senses (touch, light, sound, smell), details only this pair in this place would have.`,
+    "- Show the partner asking or waiting for your answer; both clearly willing.",
+    "- Concrete actions, no summaries, no stock metaphors (waves of desire, melting into each other).",
+  ].join("\n");
+}

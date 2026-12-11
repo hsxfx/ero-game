@@ -6,7 +6,9 @@ import type { InjectedContext, SlotGenerator } from "../contracts";
 import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
 import { DARK_TAGS, intimateKind, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
 import { leastUsedIndex, nameOf, packCorpus, poolStart, STUB_VERSION } from "./util";
-import { hashOf, strings } from "../../i18n/strings";
+import { hashOf, isZh, rot, strings } from "../../i18n/strings";
+import { intimateFrame } from "../../i18n/intimate-prose";
+import { screenIntimate } from "../../core/intimate-screen";
 import { andCond } from "../../analyzer/outline";
 
 const textOfName = (t: import("../../ir/types").Text) => textOf(t);
@@ -298,7 +300,37 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         failure: { text: altLine.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       };
     const outcomeCorpus = packCorpus(ctx).map((t) => t.split(who).join("\u0000"));
-    const okI = leastUsedIndex((j) => [S.nsfwSuccess("\u0000", j)], poolStart(ctx, `${slot.id}:ok`), outcomeCorpus);
+    // Success prose: setting + the partner asking + the beat's core line + aftermath, each part least-used.
+    // After the first mention a titled name drops its title (「守灯人」欧丝 → 欧丝), or becomes 她/他.
+    const leadRow = participants.length === 1 ? ctx.canon.get("companions", participants[0]!) ?? ctx.canon.get("npcs", participants[0]!) : undefined;
+    const pronoun = isZh(lang) && leadRow?.pronouns ? (/^(she|her|她)/i.test(leadRow.pronouns) ? "她" : /^(he|him|他)/i.test(leadRow.pronouns) ? "他" : undefined) : undefined;
+    const later = participants.length === 1 ? (who.replace(/「[^」]*」/g, "").trim() || who) : who;
+    const frame = intimateFrame(lang, kind, who, pronoun ?? later, nameOf(ctx, beat.location_ids[0]!));
+    // Frame parts are counted with every character and location name masked, and a beat that already shares a chosen part
+    // weighs ten times, so no two beats end up sharing half their prose.
+    const castNames = [...ctx.canon.all("npcs"), ...ctx.canon.all("companions"), ...ctx.canon.all("locations")].map((r) => textOf(r.name, lang)).filter((x) => x.length > 1)
+      .flatMap((x) => [x, x.replace(/「[^」]*」/g, "").trim()]).filter((x) => x.length > 1).sort((x, y) => y.length - x.length);
+    const maskCast = (x: string) => castNames.reduce((acc, nm) => acc.split(nm).join("\u0000"), [who, later].reduce((acc, nm) => acc.split(nm).join("\u0000"), x));
+    const proseCorpus = ctx.canon.all("nsfw_beats").map((n) => maskCast(textOf(n.outcomes.success.text ?? "", lang))).filter(Boolean);
+    const chosen: string[] = [];
+    const corpusNow = () => [...proseCorpus, ...Array.from({ length: 10 }, () => proseCorpus.filter((c) => chosen.some((p) => c.includes(p)))).flat()];
+    const pickIndex = (pool: string[], salt: string) => leastUsedIndex((k) => [maskCast(rot(pool, k))], poolStart(ctx, `${slot.id}:${salt}`), corpusNow());
+    const pickPart = (pool: string[], salt: string) => {
+      const part = rot(pool, pickIndex(pool, salt));
+      chosen.push(maskCast(part));
+      return part;
+    };
+    const clean = (j: number) => screenIntimate(S.nsfwSuccess(later, j), "failure", { kind, language: lang, textOnly: true }).length === 0;
+    let okI = leastUsedIndex((j) => [S.nsfwSuccess("\u0000", j)], poolStart(ctx, `${slot.id}:ok`), outcomeCorpus);
+    for (let k = 0; k < 12 && !clean(okI); k++) okI++;
+    const head = [pickPart(frame.setting, "set"), pickPart(frame.ask, "ask"), S.nsfwSuccess(later, okI)];
+    const join = (parts: string[]) => parts.join(isZh(lang) ? "" : " ");
+    chosen.push(maskCast(head[2]!));
+    const cost = (d: string) => corpusNow().filter((c) => c.includes(maskCast(d))).length;
+    const afters = [...frame.after].sort((x, y) => cost(x) - cost(y) || frame.after.indexOf(x) - frame.after.indexOf(y));
+    const fits = (t: string) => !screenIntimate(t, "success", { kind, language: lang, textOnly: true }).some((h) => h.severity === "error");
+    const compose = (core: string) => afters.map((d) => join([head[0]!, head[1]!, core, d])).find(fits) ?? join([head[0]!, head[1]!, core, afters[0]!]);
+    const successText = compose(head[2]!);
     const failI = leastUsedIndex((j) => [S.nsfwFailure("\u0000", j)], poolStart(ctx, `${slot.id}:fail`), outcomeCorpus);
     const requires: Condition | undefined = andCond(gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined, req.requires);
     // Compared with the partner's name masked out, so two partners never share one title template.
@@ -326,7 +358,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       costs: [{ op: "stat", target: "pc", stat: "stamina", delta: -Math.max(1, Math.round(intensity / 2)) }],
       outcomes: {
         success: {
-          text: S.nsfwSuccess(who, okI),
+          text: successText,
           effects: [
             { op: "stat", target: "pc", stat: "charm", delta: intensity >= 3 ? 2 : 1 },
             { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: S.afterglow },
@@ -349,7 +381,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       moral_die: moralDie(req.moral, nsfwMoralTable(ctx, framing, victims?.reputation_stat, slot.id)),
       art_slot_ids: [ids.art(slot.id, "cg")],
     };
-    if (req.module) applyModule(ctx, record, checks, req.module, who, taken, mask);
+    if (req.module) applyModule(ctx, record, checks, req.module, who, taken, mask, compose);
     return { record, extras: { checks } };
   },
 };
@@ -362,7 +394,7 @@ const MODULE_SKILL: Record<IntimateModuleKind, Skill> = {
  * Turns an adult beat into an optional add-on (docs/intimate-modules.md): one check whose skill fits the
  * module, module wording, every route sets the carried plot flags, and consenting observers react.
  */
-function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: NonNullable<NsfwBeat["module"]>, who: string, taken: Set<string>, mask: (t: string, n: string) => string): void {
+function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: NonNullable<NsfwBeat["module"]>, who: string, taken: Set<string>, mask: (t: string, n: string) => string, compose: (core: string) => string): void {
   const S = strings(ctx.constraints.language);
   const observers = mod.observers.filter((o) => o !== nb.participants[0]);
   const obsNames = observers.map((o) => nameOf(ctx, o)).join(S.and);
@@ -378,7 +410,7 @@ function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: N
   }
   const carry: Effect[] = mod.carries.map((flag) => ({ op: "flag", flag, value: true }));
   const watched = (d: number): Effect[] => observers.flatMap((o) => relEffect(ctx, o, d));
-  nb.outcomes.success = { text: S.module.success(mod.kinds, who, obsNames, salt), effects: [...nb.outcomes.success.effects, ...carry, ...watched(1)] };
+  nb.outcomes.success = { text: compose(S.module.success(mod.kinds, who, obsNames, salt)), effects: [...nb.outcomes.success.effects, ...carry, ...watched(1)] };
   nb.outcomes.failure = { text: S.module.failure(mod.kinds, who, obsNames, salt), effects: [...nb.outcomes.failure.effects, ...carry] };
   nb.refusal = { label: S.module.refuse.label(mod.kinds, who), text: S.module.refuse.text(who, salt), effects: [...nb.refusal.effects, ...carry] };
   nb.alternate = {

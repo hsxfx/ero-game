@@ -171,3 +171,29 @@ Content that only some players see (path-gated, `requires`, or on a side path) c
 - **Live LLM generation was not run.** The key the user filled in is not visible to this VM or to the Studio app: there are no `STUDIO_LLM_*` environment variables here, and `list-available-secrets` shows no app secrets for `studio`. The pack is stub output; CI keeps using the recorded `llm-zh-mini` fixture. Once the key reaches the app or this VM, rerun the same command with `--llm env --record`.
 
 **Style variety** is not in this PR: #52 covers it (`studio/src/i18n/zh-variety.ts`).
+
+## Intimate-prose QA additions and the ch04 side-quest dogfood (`packs/ch_studio_dogfood_ch04_side/`)
+
+These rules sit on top of #52's blocking zh QA in `studio/src/export/intimate-qa.ts`; the README lists them under "Intimate-prose QA additions". The writer applies the same screen to model candidates.
+
+**What it caught on existing output:**
+- **The recorded model reply in `llm-zh-mini` fails it.** The "good" Grok-style candidate 「绯樱笑着靠近，主动吻上你的唇。烛火摇曳，你们心照不宣地关上了后台的门。」 (34 characters) is rejected as `thin`. The fixture now records a full scene for that reply.
+- **#52's single-line success pool alone is caption-level.** The stub now wraps that line in a setting, the partner's ask and an aftermath.
+- **The hand-authored nights in ch01–ch04 all pass the with-CG floor.**
+
+**Dogfood:** a 5-beat ch04 side-quest outline (the lighthouse keeper 欧丝, a Nyx deal behind `nyx_pact` on the evil path, and a play beat with Wren), built with `--playtime 30 --fresh`.
+- **Playtime:** 24.8 minutes as written; scaled to an estimated 36.8 against a 30-minute target.
+- **Intimate QA:** 0 errors across 3 beats.
+- **Checks:** `validate_pack.py` and `npm run validate` OK, `SMOKE OK`, and 200 walks `RESULT OK` (49 of 50 nodes visited; all 50 statically reachable). zh visible text and font coverage are clean.
+- **Grok was not used.** `STUDIO_LLM_API_KEY` reaches only the published Studio app, not this VM, and publishing is still blocked. This pack is stub output.
+
+The 30-minute dogfood (`packs/ch_studio_dogfood_30m/`) was rebuilt with the same stub: outline 21.5 minutes, estimated 40.5 against the 30-minute target; validate, `SMOKE OK`, and walks 54/54.
+
+**Found while dogfooding (fixed in this PR):**
+- **A comma inside a branch option split it in two.** 「evil/chaotic: 把钱揣进自己口袋，让内鬼欠你一笔」 arrived as two options. `parseBranch` now re-joins an unprefixed piece onto the option before it.
+- **`with=欧丝` did not find 「守灯人」欧丝.** The analyzer now also matches a titled name by its bare name.
+- **Location names hid repeated frame lines.** The same setting in 后院 and 大堂 counted as two lines, so two beats could share half their prose. Frame picks now mask character and location names.
+
+**Still open:**
+- **Setting sentences ignore the location type.** Candles and beeswax in a reef-cave warehouse read fine, but moonlight through a window would not. The setting pools could be keyed by interior, exterior and dungeon.
+- **#52's core line can contradict the setting.** 「后半夜下起了雨」 can follow a setting where it is already raining. This is in the `zh-variety.ts` pool, which the other Studio worker owns.
