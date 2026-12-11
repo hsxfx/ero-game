@@ -19,6 +19,7 @@ import { DEFAULT_SCORERS, DEFAULT_WEIGHTS } from "../scoring/scorers";
 import { editedRows, stampHashes } from "../core/edits";
 import { rebalanceEncounters } from "../export/balance";
 import { ids, planSlots } from "./plan";
+import { mergePriors, type PriorChapter } from "../chain/prior";
 
 export const STUDIO_VERSION = "0.2.0";
 
@@ -40,6 +41,8 @@ export interface PipelineOptions {
    * content that no longer matches `provenance.hash`) replace what this run would generate under the same id.
    */
   keep?: Pick<Pack, "tables">;
+  /** Earlier chapters whose lines, openers and beat shapes this one must not repeat (oldest first). */
+  prior?: readonly PriorChapter[];
 }
 
 class CanonStore implements Canon {
@@ -141,6 +144,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
   const scorers = opts.scorers ?? DEFAULT_SCORERS;
   const weights = { ...DEFAULT_WEIGHTS, ...(opts.weights ?? {}) };
   const root = new Rng(opts.seed);
+  const prior = opts.prior?.length ? mergePriors(opts.prior) : undefined;
   const plan = planSlots(sheet);
   const canon = new CanonStore(plan.planned);
   const { stat_defs, factions } = moralityStats(sheet);
@@ -217,6 +221,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
           sheet, beat, story_so_far: storySoFar(sheet, beat?.order), canon, constraints: constraints(),
           rng: root.fork(slot.key).fork(`${label}${i}`),
           candidate: `${label}${i}`,
+          ...(prior ? { prior } : {}),
         };
         let res: SlotResult;
         let errors: string[];

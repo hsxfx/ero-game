@@ -4,7 +4,8 @@ import { balanceErrors, balanceReport, type BalanceStat } from "./balance";
 import { intimateProseQa, intimateQa } from "./intimate-qa";
 import { estimatePack, type PlaytimeEstimate } from "../core/playtime";
 import { languageGate } from "./language-gate";
-import { styleReport } from "./style-report";
+import { crossChapterReport, styleReport } from "./style-report";
+import type { PriorChapter } from "../chain/prior";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
 import type { SlotTrace } from "../generators/contracts";
 import { tableFile } from "../ir/validate";
@@ -60,6 +61,8 @@ export interface ExportOptions extends CompileOptions {
   beatSheet?: unknown;
   /** Pipeline trace; the writer's prose rewrites and rewrite-exhausted rejections go to `style`. */
   trace?: SlotTrace[];
+  /** Earlier chapters to check for cross-chapter repetition (style warnings). */
+  prior?: readonly PriorChapter[];
 }
 
 /** Style-report lines for writer rewrites: fixed on the chosen candidate, or still failing after the last round. */
@@ -137,7 +140,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
-  return { files, runtime, notes, report, style: [...styleReport(pack), ...intimateProseQa(pack, art.slots).warnings, ...writerRewriteReport(opts.trace ?? [])], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
+  return { files, runtime, notes, report, style: [...styleReport(pack), ...crossChapterReport(runtime, opts.prior ?? []), ...intimateProseQa(pack, art.slots).warnings, ...writerRewriteReport(opts.trace ?? [])], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
 }
 
 export interface StudioModel {

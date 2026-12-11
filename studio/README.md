@@ -91,6 +91,7 @@ Front matter `continues: ../ch01_elven_border_tavern` (a runtime pack folder, re
 - **Flags and party.** Carried flags keep the previous pack's defaults (`scope: "campaign"`). The runtime manifest gets `start.party` and `start.carry {from_pack, flags, characters}`, the same shape `tools/pack-common/chain.mjs` writes.
 - **Studio-built parents.** Studio packs list every flag in `start.flags`, defaults included, so a later Studio chapter can carry them.
 - **Where the parent comes from.** `npm run pack` resolves `continues:` from disk. In the web UI, drop the previous chapter's runtime folder first (it loads as 上一章), then analyze the outline. Without the parent, the analyzer warns and nothing is carried.
+- **Variety across chapters.** A chained chapter reads every earlier chapter (following `start.carry.from_pack` back to the first). Its pooled lines, approach labels, reactions and intimate titles skip wording those chapters already used, and a hub with several kinds of play gets an order no earlier beat had. For chapters built back to back without `continues:`, pass `--after <pack dir>` (repeatable). The style report then flags lines, scene openers (names masked) and runs of three or more beat shapes that repeat an earlier chapter. What remains is usually the outline's own text.
 
 ### Adult content rules
 
