@@ -140,7 +140,9 @@ func creature(cid: String) -> Creature:
 		return null
 	var c := Creature.from_dict(d)
 	creatures[cid] = c
-	for sid in c.learned_skills.duplicate():
+	var start_skills: Array = c.learned_skills.duplicate()
+	c.learned_skills.clear()
+	for sid in start_skills:
 		ClassSystem.learn(self, c, str(sid), true)
 	ClassSystem.sync(self, c)
 	return c
@@ -265,13 +267,19 @@ func gain_xp(amount: int) -> void:
 	for c in party():
 		if lvl > c.level:
 			var gained: int = lvl - c.level
-			var per := int(pack.character(c.id).get("hp_per_level", 6))
+			var base: Dictionary = pack.character(c.id)
+			var per := int(base.get("hp_per_level", 6))
+			if c.current_class != str(base.get("class", c.current_class)):
+				per = int(pack.class_def(c.current_class).get("hp_per_level", per))
 			c.level = lvl
-			c.max_hp += gained * maxi(per + c.ability_mod("con"), 1)
+			c.max_hp += gained * (maxi(per + c.ability_mod("con"), 1) + ClassSystem.hp_bonus_per_level(self, c))
 			c.hp = c.max_hp
 			add_journal("%s 升到了 %d 级。" % [c.name, lvl])
 			for sk in ClassSystem.on_level_up(self, c, gained):
 				add_journal("%s 习得「%s」。" % [c.name, sk.get("name", sk.id)])
+			var n := ClassSystem.pending_count(self, c)
+			if n > 0:
+				add_journal("%s 有 %d 项升级选择待定（角色卡「升级」）。" % [c.name, n])
 
 
 func to_save() -> Dictionary:

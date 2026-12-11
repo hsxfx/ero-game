@@ -639,6 +639,10 @@ static func _classes(list: Array, ids: Dictionary, errors: Array[String]) -> voi
 			for md in g.get("modifiers", []):
 				if not md.has("key"):
 					errors.append("%s: modifier needs key" % sw)
+			if g.has("hp_per_level") and int(g.hp_per_level) < 1:
+				errors.append("%s: hp_per_level must be >= 1" % sw)
+		for why in ClassSystem.pick_set_problems(c):
+			errors.append("%s: %s" % [where, why])
 	var catalog := ClassSystem.merge_catalog(list)
 	ids["_classes"] = catalog
 	ids["_skills"] = ClassSystem.skill_index(catalog)
@@ -660,6 +664,9 @@ static func _character_classes(c: Dictionary, where: String, ids: Dictionary, er
 			errors.append("%s: unknown learned skill %s" % [where, sid])
 	if c.has("alignment_track") and not str(c.alignment_track) in ClassSystem.TRACK_MODES:
 		errors.append("%s: alignment_track must be one of %s" % [where, ClassSystem.TRACK_MODES])
+	for flag in c.get("track_flags", {}):
+		if not str(c.track_flags[flag]) in ClassSystem.TRACKS:
+			errors.append("%s: track_flags.%s must be one of %s" % [where, flag, ClassSystem.TRACKS])
 	var cur := str(c.get("current_class", ""))
 	if cur != "" and not ids._classes.has(cur):
 		errors.append("%s: current_class %s is not in the class catalog" % [where, cur])

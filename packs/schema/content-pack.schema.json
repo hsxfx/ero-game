@@ -2314,6 +2314,7 @@
     },
     "type": {
      "enum": [
+      "buff",
       "extra_attack",
       "guard",
       "heal",
@@ -2746,6 +2747,24 @@
       "evil"
      ],
      "description": "Tendency source for class tracks. auto: PC follows the good/evil axis, others the sign of values.good_evil; pc: mirror the PC."
+    },
+    "track_flags": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "good",
+       "neutral",
+       "evil"
+      ]
+     },
+     "description": "{flag: track}: once a story flag is set it overrides the class tendency (e.g. a fallen paladin turns evil)."
+    },
+    "picks_done": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Level-up choices already answered: {\"class:level\": skill id}. Usually left out; choices made in play are saved."
     }
    },
    "allOf": [
@@ -3423,8 +3442,17 @@
        "items": {
         "type": "string"
        }
+      },
+      "hp_per_level": {
+       "type": "integer",
+       "minimum": 1,
+       "description": "Extra max HP per character level; applied for levels already gained when learned, and on every later level-up."
       }
      }
+    },
+    "pick": {
+     "type": "boolean",
+     "description": "Part of the choose-one set at this class level (the player picks one at level-up) instead of auto-learned."
     }
    }
   },

@@ -2,10 +2,13 @@
 // Monte Carlo encounter balancer (plan §4.5).
 // Usage:
 //   node tools/balancer/simulate.mjs packs/chapter01-tavern [--trials 5000] [--seed 1] [--check] [--report path.md] [--json path.json]
-// Scenarios live in <pack>/balance/scenarios.json. --check exits 1 if any gated scenario misses its encounter's balanceTargets.
+//   node tools/balancer/simulate.mjs packs/chapter01-tavern --class-builds [--trials 1000] [--check] [--report path.md]
+// Scenarios live in <pack>/balance/scenarios.json. --check exits 1 if any gated scenario misses its encounter's balanceTargets
+// (or, with --class-builds, if a class build, pick option or track falls outside the class-build ranges below).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { loadChain, mergeCharacters } from '../pack-common/chain.mjs';
+import * as builds from './class-builds.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -14,7 +17,7 @@ const opt = (name, dflt) => {
 };
 const VALUE_FLAGS = new Set(['--trials', '--seed', '--report', '--json']);
 const packDir = resolve(args.find((a, i) => !a.startsWith('--') && !VALUE_FLAGS.has(args[i - 1])) ?? 'packs/ch01_elven_border_tavern/studio');
-const TRIALS = Number(opt('trials', 5000));
+const TRIALS = Number(opt('trials', args.includes('--class-builds') ? 1000 : 5000));
 const SEED = Number(opt('seed', 1));
 const CHECK = args.includes('--check');
 
@@ -190,7 +193,7 @@ function attackMode(attacker, target, adv0, dis0) {
   return { adv, dis };
 }
 // One attack roll against `target`, with cover vs ranged and auto-crits on paralyzed targets in melee.
-function strike(field, attacker, target, atk, { adv = false, dis = false, toHitBonus = 0, damageBonus = 0 } = {}) {
+function strike(field, attacker, target, atk, { adv = false, dis = false, toHitBonus = 0, damageBonus = 0, hitDice = [] } = {}) {
   const m = attackMode(attacker, target, adv, dis);
   const r = rollAttack(m.adv, m.dis);
   const ac = target.ac + (atk.ranged ? coverOf(field, target) : 0);
@@ -199,7 +202,13 @@ function strike(field, attacker, target, atk, { adv = false, dis = false, toHitB
   if (!hit) return 0;
   const crit = r === 20 || (!atk.ranged && target.cond && INCAPACITATING.has(target.cond.kind));
   const before = target.hp + target.tempHp;
-  applyDamage(target, rollDice(atk.damage, crit) + damageBonus, atk.damageType);
+  let extra = 0;
+  for (const h of hitDice) {
+    if (h.uses <= 0) continue;
+    extra += rollDice(h.die, crit);
+    h.uses -= 1;
+  }
+  applyDamage(target, rollDice(atk.damage, crit) + damageBonus + extra, atk.damageType);
   return Math.max(0, before - (target.hp + target.tempHp));
 }
 // Start of a creature's turn: climbing out of deep water or being incapacitated uses it up.
@@ -245,8 +254,13 @@ function fireTick(field, fighters, round) {
 }
 const failChance = (field, t, ability, dc) => Math.min(0.95, Math.max(0.05, (dc - saveBonus(t, ability) - (ability === 'dex' ? coverOf(field, t) : 0) - 1) / 20));
 const spellDice = (sp, caster) => (sp.heal ?? sp.damage ?? '0').replace('mod', String(caster.castMod)).replace(/\+-/, '-');
-const hasSlot = (c, sp) => sp.level === 0 || Object.entries(c.slots).some(([lvl, n]) => Number(lvl) >= sp.level && n > 0);
+// Class features that work like spells (limited uses per rest, no slot) carry `uses`.
+const hasSlot = (c, sp) => (sp.uses !== undefined ? sp.uses > 0 : sp.level === 0 || Object.entries(c.slots).some(([lvl, n]) => Number(lvl) >= sp.level && n > 0));
 function spendSlot(c, sp) {
+  if (sp.uses !== undefined) {
+    sp.uses -= 1;
+    return;
+  }
   if (sp.level === 0) return;
   const lvl = Object.keys(c.slots).map(Number).filter((l) => l >= sp.level && c.slots[l] > 0).sort((a, b) => a - b)[0];
   c.slots[lvl] -= 1;
@@ -254,7 +268,8 @@ function spendSlot(c, sp) {
 const weaponEv = (actor, t) => {
   const atk = actor.attacks[0];
   const p = Math.min(0.95, Math.max(0.05, (21 + atk.toHit - t.ac) / 20));
-  return p * avgDice(atk.damage) * actor.multiattack;
+  const onHit = atk.weapon ? (actor.hitDice ?? []).reduce((s, h) => s + (h.uses > 0 ? avgDice(h.die) : 0), 0) : 0;
+  return p * (avgDice(atk.damage) + (atk.damageBonus ?? 0) + onHit) * actor.multiattack;
 };
 // Hostile caster turn: heal an ally under 40%, open with a buff, control by threat x fail chance, else
 // the best damage spell when it beats the weapon (no leveled slots on targets the weapon will finish).
@@ -443,12 +458,20 @@ function startingParty(scenario) {
 
 function runFight(enc, scenario, settings) {
   const rt = !!settings.runtime;
-  const party = [fromCharacter(Object.values(characters).find((c) => c.kind === 'pc'), scenario, 'pc', rt)];
+  const party = [settings.pcBuild ? structuredClone(settings.pcBuild) : fromCharacter(Object.values(characters).find((c) => c.kind === 'pc'), scenario, 'pc', rt)];
   let comp = null;
   if (scenario.companion) party.push((comp = fromCharacter(characters[scenario.companion], scenario, 'companion', rt)));
   if (scenario.companionOrder === 'defend' && comp) comp.defending = true;
   for (const id of startingParty(scenario)) party.push(fromCharacter(characters[id], scenario, 'retainer', rt));
   const enemies = enc.enemies.flatMap((e) => Array.from({ length: e.count }, () => fromMonster(monsters[e.monster], e.label, rt ? 1 : e.arrivesRound, rt)));
+  if (settings.stress) {
+    for (const e of enemies) {
+      e.maxHp = e.hp = Math.round(e.hp * settings.stress.hp);
+      e.ac += settings.stress.ac;
+      e.toHitBonus = (e.toHitBonus ?? 0) + settings.stress.toHit;
+      e.damageBonus += settings.stress.damage;
+    }
+  }
   const surrender = !rt && enc.surrender ? { id: enc.surrender.monster, frac: enc.surrender.hpFraction } : null;
 
   for (const c of [...party, ...enemies]) c.init = d(20) + c.initMod + rand() * 0.01;
@@ -509,13 +532,21 @@ function runFight(enc, scenario, settings) {
             actor.hp = Math.min(actor.maxHp, actor.hp + rollDice(actor.secondWind.dice));
             actor.secondWind.uses -= 1;
           }
+          const heal = (actor.heals ?? []).find((h) => h.uses > 0);
+          if (heal && actor.hp <= actor.maxHp / 2) {
+            actor.hp = Math.min(actor.maxHp, actor.hp + rollDice(heal.dice));
+            heal.uses -= 1;
+          }
           // Allies pick a downed friend up only via narrative; balancer keeps it pure combat.
           const target = pickPartyTarget(enemies, round);
           if (!target) break;
-          if (!(actor.role === 'tank' && hazardShove(field, actor, target))) {
+          const foes = standing(enemies).filter((e) => e.arrivesRound <= round);
+          if (actor.spells?.length && castSpell(field, actor, standing(party), foes, round, settings)) {
+            for (const e of enemies) surrenderCheck(e);
+          } else if (!(actor.role === 'tank' && hazardShove(field, actor, target))) {
             for (const atk of actor.attacks) {
               const bonus = actor.rage?.active && !atk.ranged ? actor.rage.damageBonus : 0;
-              strike(field, actor, target, atk, { adv: actor.advantage, dis: actor.disadvantage, damageBonus: actor.damageBonus + bonus });
+              strike(field, actor, target, atk, { adv: actor.advantage, dis: actor.disadvantage, damageBonus: actor.damageBonus + bonus + (atk.damageBonus ?? 0), hitDice: atk.weapon ? actor.hitDice : [] });
               surrenderCheck(target);
             }
           }
@@ -620,6 +651,93 @@ function resolveEncounter(base, scenario) {
   if (scenario.encounterOverride) enc = { ...enc, ...scenario.encounterOverride, variantId: 'override' };
   return enc;
 }
+
+// ---------- class builds (--class-builds) ----------
+// 1) Every class × allowed track, built as a level-1 PC, replaces the pack PC in each gated runtime
+//    scenario. Its mean win rate must reach the scenarios' mean winRateMin minus CLASS_SLACK.winRate
+//    (builds are generic creation defaults, not the hand-tuned pack PC). PC down rate is reported and
+//    flagged (⚠) above pcDownRateMax + CLASS_SLACK.pcDownRate but not gated: light-armoured casters
+//    go down more often by design and the companion usually finishes the fight. Only a chain's first
+//    chapter is gated; chained chapters get the created PC from the previous one (level, picks), so
+//    their level-1 rows are reported for information.
+// 2) At each pick level the same encounters are scaled up (STRESS) and every fight-relevant option
+//    of a choose-one set, and the good vs evil build of each class, are compared: the spread in win
+//    rate must stay within PARITY so no option is a trap or a must-pick and no track is the "strong" one.
+const CLASS_SLACK = { winRate: 0.1, pcDownRate: 0.1 };
+const PARITY = { option: 0.15, track: 0.15 };
+const stress = (lv) => ({ hp: 1 + 0.6 * (lv - 1), ac: Math.floor((lv - 1) / 2), toHit: Math.floor((lv - 1) / 2), damage: lv - 1 });
+
+function runClassBuilds() {
+  const base = { maxRounds: 20, packTacticsUptime: 0.6, rangedTargetWeight: 0.5, defendTargetWeight: 1.6, ...scenarioFile.settings };
+  const scen = scenarioFile.scenarios.filter((s) => s.runtime && s.gate);
+  if (!scen.length) {
+    console.log('no gated runtime scenarios; nothing to check');
+    return 0;
+  }
+  const run = (build, lv) => {
+    const all = scen.map((s) => {
+      const enc = resolveEncounter(encounters[s.encounter], s);
+      const settings = { ...base, ...enc.simulation, ...s.settings, runtime: true, pcBuild: build, ...(lv > 1 ? { stress: stress(lv) } : {}) };
+      return { s, enc, stats: simulate(enc, { ...s, id: `${s.id}:${build.id}` }, settings) };
+    });
+    const mean = (k) => all.reduce((t, r) => t + r.stats[k], 0) / all.length;
+    return { all, winRate: mean('winRate'), pcDownRate: mean('pcDownRate') };
+  };
+  const fails = [];
+  const out = ['### Level-1 builds in gated runtime scenarios', '', '| build | AC | HP | win | PC down | verdict |', '| --- | --- | --- | --- | --- | --- |'];
+  const tracksOf = (c) => (c.allowed_tracks ?? ['good', 'evil']).filter((t) => t !== 'common');
+  for (const c of Object.values(builds.classes)) {
+    for (const track of tracksOf(c)) {
+      const b = builds.buildCombatant(c.id, track, 1);
+      const r = run(b, 1);
+      const meanTarget = (k) => r.all.reduce((t, x) => t + (x.enc.balanceTargets?.[k] ?? 0), 0) / r.all.length;
+      const winMin = meanTarget('winRateMin') - CLASS_SLACK.winRate;
+      const downMax = meanTarget('pcDownRateMax') + CLASS_SLACK.pcDownRate;
+      const ok = r.winRate >= winMin || !!manifest.continues;
+      if (r.winRate < winMin && !manifest.continues) fails.push(`${c.id}/${track} L1: mean win ${pct(r.winRate)} < ${pct(winMin)}`);
+      const note = r.pcDownRate > downMax ? ` ⚠ PC down > ${pct(downMax)}` : '';
+      out.push(`| ${c.name} ${c.tracks?.[track]?.name ?? '中立'} | ${b.ac} | ${b.maxHp} | ${pct(r.winRate)} | ${pct(r.pcDownRate)} | ${r.winRate >= winMin ? 'pass' : ok ? `info: win < ${pct(winMin)} (chained chapter)` : `FAIL: win < ${pct(winMin)}`}${note} |`);
+    }
+  }
+  out.push('', '### Pick parity (stressed encounters; win rate per option)', '', '| class | track | level | options | spread | verdict |', '| --- | --- | --- | --- | --- | --- |');
+  const trackOut = ['', '### Good vs evil build parity (stressed; recommended picks)', '', '| class | level | good | evil | Δ | verdict |', '| --- | --- | --- | --- | --- | --- |'];
+  for (const c of Object.values(builds.classes)) {
+    const levels = [...new Set(c.skills.filter((s) => s.pick).map((s) => s.level))].sort((a, b) => a - b);
+    for (const lv of levels) {
+      const byTrack = {};
+      for (const track of tracksOf(c)) {
+        const opts = builds.pickOptions(c.id, lv, track).filter(builds.combatRelevant);
+        const res = opts.map((o) => ({ o, r: run(builds.buildCombatant(c.id, track, lv, { [lv]: o.id }), lv) }));
+        byTrack[track] = run(builds.buildCombatant(c.id, track, lv), lv).winRate;
+        if (res.length < 2) continue;
+        const w = res.map((x) => x.r.winRate);
+        const spread = Math.max(...w) - Math.min(...w);
+        const ok = spread <= PARITY.option;
+        if (!ok) fails.push(`${c.id}/${track} L${lv} pick spread ${pct(spread)}`);
+        out.push(`| ${c.name} | ${track} | ${lv} | ${res.map((x) => `${x.o.name} ${pct(x.r.winRate)}`).join('，')} | ${pct(spread)} | ${ok ? 'pass' : 'FAIL'} |`);
+      }
+      if (byTrack.good !== undefined && byTrack.evil !== undefined) {
+        const delta = Math.abs(byTrack.good - byTrack.evil);
+        const ok = delta <= PARITY.track;
+        if (!ok) fails.push(`${c.id} L${lv} good/evil Δ ${pct(delta)}`);
+        trackOut.push(`| ${c.name} | ${lv} | ${pct(byTrack.good)} | ${pct(byTrack.evil)} | ${pct(delta)} | ${ok ? 'pass' : 'FAIL'} |`);
+      }
+    }
+  }
+  const text = [...out, ...trackOut].join('\n');
+  console.log(`class builds: trials=${TRIALS} seed=${SEED} scenarios=${scen.map((s) => s.id).join(',')}\n${text}`);
+  const reportPath = opt('report');
+  if (reportPath) {
+    mkdirSync(dirname(resolve(reportPath)), { recursive: true });
+    writeFileSync(resolve(reportPath), `<!-- generated by tools/balancer/simulate.mjs --class-builds; trials=${TRIALS} seed=${SEED} -->\n${text}\n`);
+  }
+  if (CHECK && fails.length) {
+    console.error(`${fails.length} class-build check(s) out of range:\n  ${fails.join('\n  ')}`);
+    return 1;
+  }
+  return 0;
+}
+if (args.includes('--class-builds')) process.exit(runClassBuilds());
 
 // ---------- main ----------
 const settingsBase = { maxRounds: 20, packTacticsUptime: 0.6, rangedTargetWeight: 0.5, defendTargetWeight: 1.6, ...scenarioFile.settings };

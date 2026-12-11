@@ -333,8 +333,10 @@ func test_scene_runner_sets_evil_track() -> void:
 	r.start("brawl")
 	s.flags[SceneRunner.LAST_STAND_FLAG] = true
 	ok(not r.make_combat().last_stand_active(), "neutral PC: order inactive")
-	s.alignment.good_evil = -40
-	ok(r.make_combat().last_stand_active(), "evil track: order active")
+	s.alignment.good_evil = -(ClassSystem.TRACK_THRESHOLD - 1)
+	ok(not r.make_combat().last_stand_active(), "just short of the evil track: order inactive")
+	s.alignment.good_evil = -ClassSystem.TRACK_THRESHOLD
+	ok(r.make_combat().last_stand_active(), "evil track at the class-track threshold: order active")
 
 
 func test_low_hp_companion_retreats_without_provoking() -> void:

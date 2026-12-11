@@ -1010,6 +1010,17 @@
                 "$ref": "#/$defs/id"
               },
               "description": "Class skill ids (runtime/data/classes.json or pack classes) learned from the start; permanent."
+            },
+            "trackFlags": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "good",
+                  "neutral",
+                  "evil"
+                ]
+              },
+              "description": "Story flags that override the class tendency once set (runtime track_flags), e.g. {\"aldina_fallen\": \"evil\"} turns a paladin onto the tyrant track."
             }
           }
         },

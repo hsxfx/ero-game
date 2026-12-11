@@ -158,6 +158,7 @@
    "class": "ranger",
    "level": 1,
    "hp_per_level": 6,
+   "alignment_track": "good",
    "proficiency_bonus": 2,
    "abilities": {
     "str": 10,
@@ -222,6 +223,7 @@
    "class": "fighter",
    "level": 1,
    "hp_per_level": 6,
+   "alignment_track": "evil",
    "proficiency_bonus": 2,
    "abilities": {
     "str": 17,
@@ -296,6 +298,10 @@
    "class": "paladin",
    "level": 1,
    "hp_per_level": 6,
+   "alignment_track": "good",
+   "track_flags": {
+    "aldina_fallen": "evil"
+   },
    "proficiency_bonus": 2,
    "abilities": {
     "str": 16,
@@ -359,7 +365,8 @@
    "appearance": "tiefling",
    "class": "sorcerer",
    "level": 1,
-   "hp_per_level": 5,
+   "hp_per_level": 4,
+   "alignment_track": "evil",
    "proficiency_bonus": 2,
    "abilities": {
     "str": 8,
@@ -455,6 +462,7 @@
    "class": "ranger",
    "level": 1,
    "hp_per_level": 6,
+   "alignment_track": "good",
    "proficiency_bonus": 2,
    "abilities": {
     "str": 12,

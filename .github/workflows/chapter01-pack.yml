@@ -84,6 +84,12 @@ jobs:
           node tools/balancer/simulate.mjs packs/ch03_saltmist_harbor/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch04_sunken_bell/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch05_falcon_city/studio --check --trials 4000
+      - name: Class-build balance (every class × track, pick parity)
+        run: |
+          for p in ch01_elven_border_tavern ch02_ashen_ford ch03_saltmist_harbor ch04_sunken_bell ch05_falcon_city; do
+            node tools/balancer/simulate.mjs packs/$p/studio --class-builds --check &
+          done
+          wait -n && wait -n && wait -n && wait -n && wait -n
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

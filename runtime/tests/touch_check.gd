@@ -67,6 +67,20 @@ func _check_size(sz: Vector2i) -> void:
 	await _check_drag(tag + " sheet", vp, main.sheet._body)
 	main.sheet.visible = false
 
+	# Level 4: a pick set and the ability bump are both pending on the level-up tab.
+	var st: GameState = _game().state
+	st.gain_xp(maxi(2700 - st.xp, 0))
+	for mode in ["asi", "feat"]:
+		main.sheet.open(st, "levelup")
+		main.sheet._level.asi_mode = mode
+		main.sheet._level.refresh()
+		await _frames(3)
+		_check_screen("%s levelup %s" % [tag, mode], main.sheet, sz)
+	main.sheet.open(st, "class")
+	await _frames(3)
+	_check_screen(tag + " class", main.sheet, sz)
+	main.sheet.visible = false
+
 	main.wiki_panel.open()
 	await _frames(3)
 	_check_screen(tag + " wiki", main.wiki_panel, sz)

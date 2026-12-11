@@ -9,6 +9,7 @@ extends PanelContainer
 
 signal open_sheet
 signal open_journal
+signal open_levelup
 signal open_wiki
 signal save_pressed
 signal load_pressed
@@ -155,6 +156,16 @@ func refresh() -> void:
 		_status.add_child(UiKit.stat_chip(pk, "reputation", str(reps.size()), UiKit.TEXT, "声望：" + "，".join(reps)))
 	_status.add_child(UiKit.stat_chip(pk, "gold", str(state.gold), UiKit.HEROIC, "金币"))
 	_status.add_child(UiKit.xp_chip(pk, pc.level, state.xp))
+	var pending := 0
+	for c in state.party():
+		if c != null:
+			pending += ClassSystem.pending_count(state, c)
+	if pending > 0:
+		var lb := UiKit.button("可升级（%d）" % pending, func(): open_levelup.emit())
+		lb.tooltip_text = "有待定的升级选择：进阶技能、属性提升或专长"
+		lb.add_theme_color_override("font_color", UiKit.HEROIC)
+		lb.custom_minimum_size.y = UiKit.tap_h(32)
+		_status.add_child(lb)
 	_apply_layout()
 
 

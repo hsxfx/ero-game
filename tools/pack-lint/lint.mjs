@@ -109,6 +109,7 @@ function crossCheck(pack) {
   for (const c of chars.values()) {
     for (const slot of c.artSlots ?? []) if (!art.has(slot)) errors.push(`character ${c.id}: unknown art slot ${slot}`);
     for (const sid of c.class?.learned ?? []) if (!classSkillIds.has(sid)) errors.push(`character ${c.id}: unknown class skill ${sid}`);
+    for (const [flag, t] of Object.entries(c.class?.trackFlags ?? {})) if (!['good', 'neutral', 'evil'].includes(t)) errors.push(`character ${c.id}: trackFlags.${flag} must be good, neutral or evil`);
   }
 
   const resolveGoto = (sceneId, target) => {

@@ -175,6 +175,91 @@
    "creature_type": "humanoid",
    "upcast_targets": 1,
    "summary": "一个类人生物必须通过感知豁免，否则在持续时间内陷入麻痹（专注，至多 1 分钟）。它在自己每个回合结束时重复豁免。每高于二环的法术位多一个目标。需要专注。"
+  },
+  {
+   "id": "vicious_mockery",
+   "name": "恶言相加",
+   "level": 0,
+   "school": "enchantment",
+   "action": "action",
+   "range": 60,
+   "effect": "save_damage",
+   "save": "wis",
+   "damage": "1d4",
+   "damage_type": "psychic",
+   "cantrip_scaling": true,
+   "summary": "你对一个能听见你的生物念出一串夹带魔力的辱骂。目标须进行感知豁免，失败则受到 1d4 心灵伤害（SRD 中它下一次攻击检定还会具有劣势，本作暂未实现）。伤害在 5、11、17 级时各增加 1d4。"
+  },
+  {
+   "id": "thunderwave",
+   "name": "雷鸣波",
+   "level": 1,
+   "school": "evocation",
+   "action": "action",
+   "range": 15,
+   "targets": 2,
+   "effect": "save_damage",
+   "save": "con",
+   "damage": "2d8",
+   "damage_type": "thunder",
+   "half_on_save": true,
+   "upcast_dice": "1d8",
+   "summary": "一道雷鸣冲击波自你身边扫过。15 尺立方内每个生物进行体质豁免，失败受到 2d8 雷鸣伤害，成功则减半（SRD 中失败者还会被推开 10 尺，本作暂未实现）。每高于一环的法术位 +1d8。"
+  },
+  {
+   "id": "hunters_mark",
+   "name": "猎人印记",
+   "level": 1,
+   "school": "divination",
+   "action": "bonus",
+   "range": 90,
+   "targets": 1,
+   "target_side": "ally",
+   "effect": "buff",
+   "concentration": true,
+   "rounds": 600,
+   "modifiers": [
+    {
+     "key": "damage",
+     "die": "1d6",
+     "label": "猎人印记"
+    }
+   ],
+   "summary": "附赠动作：你选定猎物，持续时间内你的武器攻击命中时额外造成 1d6 伤害（专注，至多 1 小时）。本作简化为对施法者自身生效、命中任何敌人都加伤害。需要专注。"
+  },
+  {
+   "id": "divine_favor",
+   "name": "神恩术",
+   "level": 1,
+   "school": "evocation",
+   "action": "bonus",
+   "range": 0,
+   "targets": 1,
+   "target_side": "ally",
+   "effect": "buff",
+   "concentration": true,
+   "rounds": 10,
+   "modifiers": [
+    {
+     "key": "damage",
+     "die": "1d4",
+     "label": "神恩术"
+    }
+   ],
+   "summary": "附赠动作：你的祷告让武器闪耀神光，持续时间内武器命中时额外造成 1d4 光耀伤害（专注，至多 1 分钟）。需要专注。"
+  },
+  {
+   "id": "chromatic_orb",
+   "name": "彩色法球",
+   "level": 1,
+   "school": "evocation",
+   "action": "action",
+   "range": 90,
+   "effect": "attack",
+   "damage": "3d8",
+   "damage_type": "fire",
+   "upcast_dice": "1d8",
+   "summary": "你朝一个生物掷出一颗魔力球。远程法术攻击；命中时造成 3d8 伤害（SRD 中可选强酸、寒冷、火焰、闪电、毒素或雷鸣，本作固定为火焰）。每高于一环的法术位 +1d8。"
   }
  ]
 }

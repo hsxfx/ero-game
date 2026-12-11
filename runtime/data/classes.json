@@ -1,155 +1,1826 @@
 {
- "version": 1,
- "note": "Default class catalog (ero-game house rules, simplified class building). Packs may add or override classes by id through a top-level `classes` collection.",
+ "version": 2,
+ "note": "Default class catalog (ero-game house rules, simplified class building). Skills with `pick: true` form a choose-one set per class level; `feats` are the alternative to an ability bump at `asi_levels`. Packs may add or override classes by id through a top-level `classes` collection.",
  "classes": [
   {
    "id": "fighter",
-   "start": {"hit_die": 10, "saves": ["str", "con"], "skills": ["athletics", "perception"], "armor": {"name": "链衫与盾牌", "base": 13, "dex_cap": 2, "shield": 2}, "attacks": [{"name": "长剑", "ability": "str", "damage": "1d8", "damage_type": "slashing", "range": 5}, {"name": "标枪", "ability": "str", "damage": "1d6", "damage_type": "piercing", "range": 30}], "role": "tank", "suggested": {"str": 15, "con": 14, "dex": 13, "cha": 12, "wis": 10, "int": 8}, "primary": ["str", "con"]},
+   "start": {
+    "hit_die": 10,
+    "saves": ["str", "con"],
+    "skills": ["athletics", "perception"],
+    "armor": {"name": "链衫与盾牌", "base": 13, "dex_cap": 2, "shield": 2},
+    "attacks": [
+     {"name": "长剑", "ability": "str", "damage": "1d8", "damage_type": "slashing", "range": 5},
+     {"name": "标枪", "ability": "str", "damage": "1d6", "damage_type": "piercing", "range": 30}
+    ],
+    "role": "tank",
+    "suggested": {"str": 15, "con": 14, "dex": 13, "cha": 12, "wis": 10, "int": 8},
+    "primary": ["str", "con"]
+   },
    "name": "战士",
    "description": "披甲持刃的前线。善途成为守护同伴的守誓者，恶途成为以恐惧开路的掠夺者。",
    "hp_per_level": 6,
    "allowed_tracks": ["good", "neutral", "evil"],
-   "tracks": {
-    "good": {"name": "守誓者", "description": "以誓言护人：更硬的防线、更诚恳的言辞。"},
-    "evil": {"name": "掠夺者", "description": "以凶威夺物：更狠的刀、更吓人的嘴。"}
-   },
+   "tracks": {"good": {"name": "守誓者", "description": "以誓言护人：更硬的防线、更诚恳的言辞。"}, "evil": {"name": "掠夺者", "description": "以凶威夺物：更狠的刀、更吓人的嘴。"}},
    "skills": [
-    {"id": "fighter_second_wind", "name": "复苏之风", "level": 1, "track": "common",
+    {
+     "id": "fighter_second_wind",
+     "name": "复苏之风",
+     "level": 1,
+     "track": "common",
      "description": "附赠动作恢复 1d10＋等级 点生命值，短休后恢复。",
-     "grants": {"features": [{"id": "second_wind", "name": "复苏之风", "type": "heal", "action": "bonus", "heal": "1d10+level", "uses": 1, "recharge": "short_rest", "target": "self"}]}},
-    {"id": "fighter_style_defense", "name": "战斗风格·防御", "level": 1, "track": "common",
+     "grants": {
+      "features": [
+       {
+        "id": "second_wind",
+        "name": "复苏之风",
+        "type": "heal",
+        "action": "bonus",
+        "heal": "1d10+level",
+        "uses": 1,
+        "recharge": "short_rest",
+        "target": "self"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fighter_style_defense",
+     "name": "战斗风格·防御",
+     "level": 1,
+     "track": "common",
      "description": "护甲等级 ＋1。",
-     "grants": {"modifiers": [{"key": "ac", "value": 1}]}},
-    {"id": "fighter_oath_ward", "name": "庇护誓言", "level": 1, "track": "good",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "fighter_oath_ward",
+     "name": "庇护誓言",
+     "level": 1,
+     "track": "good",
      "description": "可以替同伴挡刀（护卫反应）；守誓者的坦诚让说服检定 ＋2；历练使经验收入 ＋10%。",
-     "grants": {"features": [{"id": "oath_ward", "name": "庇护誓言", "type": "guard", "action": "free"}], "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]}},
-    {"id": "fighter_reaver_menace", "name": "掠夺凶威", "level": 1, "track": "evil",
+     "grants": {
+      "features": [{"id": "oath_ward", "name": "庇护誓言", "type": "guard", "action": "free"}],
+      "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]
+     }
+    },
+    {
+     "id": "fighter_reaver_menace",
+     "name": "掠夺凶威",
+     "level": 1,
+     "track": "evil",
      "description": "获得威吓熟练，威吓检定 ＋2；出手更狠，伤害 ＋1；搜刮使金币收入 ＋20%。",
-     "grants": {"skill_profs": ["intimidation"], "modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "damage", "value": 1}, {"key": "reward.gold", "value": 20}]}},
-    {"id": "fighter_iron_will", "name": "钢铁意志", "level": 2, "track": "common",
+     "grants": {
+      "skill_profs": ["intimidation"],
+      "modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "damage", "value": 1}, {"key": "reward.gold", "value": 20}]
+     }
+    },
+    {
+     "id": "fighter_iron_will",
+     "name": "钢铁意志",
+     "level": 2,
+     "track": "common",
      "description": "感知豁免 ＋2。",
-     "grants": {"modifiers": [{"key": "save.wis", "value": 2}]}},
-    {"id": "fighter_shield_wall", "name": "坚守阵线", "level": 2, "track": "good",
+     "grants": {"modifiers": [{"key": "save.wis", "value": 2}]}
+    },
+    {
+     "id": "fighter_shield_wall",
+     "name": "坚守阵线",
+     "level": 2,
+     "track": "good",
      "description": "护甲等级再 ＋1。",
-     "grants": {"modifiers": [{"key": "ac", "value": 1}]}},
-    {"id": "fighter_bloodlust", "name": "嗜血狂攻", "level": 2, "track": "evil",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "fighter_bloodlust",
+     "name": "嗜血狂攻",
+     "level": 2,
+     "track": "evil",
      "description": "攻击检定 ＋1。",
-     "grants": {"modifiers": [{"key": "attack", "value": 1}]}},
-    {"id": "fighter_unbroken", "name": "仁者无畏", "level": 3, "track": "good",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "fighter_style_dueling",
+     "name": "战斗风格·对决",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "单手剑的分寸：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "fighter_tough_body",
+     "name": "坚韧体魄",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "挨得住：体质豁免 ＋2；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"modifiers": [{"key": "save.con", "value": 2}], "hp_per_level": 1}
+    },
+    {
+     "id": "fighter_rally",
+     "name": "振奋号令",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "一声喊让同伴重新站稳：「振奋号令」：附赠动作让一名同伴或自己恢复 1d6+等级 点生命值（1 次，短休后恢复）。",
+     "grants": {
+      "features": [{"id": "rally", "name": "振奋号令", "type": "heal", "action": "bonus", "heal": "1d6+level", "uses": 1, "recharge": "short_rest", "target": "ally"}]
+     }
+    },
+    {
+     "id": "fighter_brutal",
+     "name": "残酷打击",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "下手不留余地：伤害 ＋1；威吓检定 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 1}]}
+    },
+    {
+     "id": "fighter_unbroken",
+     "name": "仁者无畏",
+     "level": 3,
+     "track": "good",
      "description": "所有豁免 ＋1。",
-     "grants": {"modifiers": [{"key": "save.all", "value": 1}]}},
-    {"id": "fighter_terror", "name": "恐惧之名", "level": 3, "track": "evil",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}]}
+    },
+    {
+     "id": "fighter_terror",
+     "name": "恐惧之名",
+     "level": 3,
+     "track": "evil",
      "description": "威吓检定再 ＋2，先攻 ＋2。",
-     "grants": {"modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "initiative", "value": 2}]}}
+     "grants": {"modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "initiative", "value": 2}]}
+    },
+    {
+     "id": "fighter_precise",
+     "name": "精准攻击",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "看准了再出手：攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "fighter_sentinel",
+     "name": "哨兵",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "谁也别想从你身边溜过去：先攻 ＋2；察觉检定 ＋2。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}, {"key": "skill.perception", "value": 2}]}
+    },
+    {
+     "id": "fighter_bodyguard",
+     "name": "舍身护主",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "刀先砍在你身上：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "fighter_killer",
+     "name": "嗜杀",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "血让你更快：伤害 ＋1；先攻 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "initiative", "value": 1}]}
+    },
+    {
+     "id": "fighter_extra_attack",
+     "name": "额外攻击",
+     "level": 5,
+     "track": "common",
+     "description": "攻击动作可以挥砍两次。",
+     "grants": {"features": [{"id": "extra_attack", "name": "额外攻击", "type": "passive", "count": 2}]}
+    },
+    {
+     "id": "fighter_heavy",
+     "name": "重甲精通",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "甲胄就是第二层皮：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "fighter_weapon_master",
+     "name": "武器大师",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "什么兵器到手里都顺：攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "fighter_bulwark",
+     "name": "誓约壁垒",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "誓言让你站得更稳：护甲等级 ＋1；说服检定 ＋2。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "skill.persuasion", "value": 2}]}
+    },
+    {
+     "id": "fighter_butcher",
+     "name": "屠夫",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "战场就是屠宰场：伤害 ＋1；威吓检定 ＋2；金币收入 ＋10%。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 2}, {"key": "reward.gold", "value": 10}]}
+    }
    ]
   },
   {
    "id": "rogue",
-   "start": {"hit_die": 8, "saves": ["dex", "int"], "skills": ["stealth", "sleight_of_hand", "deception", "perception"], "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "短剑", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 5}, {"name": "短弓", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 80}], "role": "damage", "suggested": {"dex": 15, "con": 14, "cha": 13, "wis": 12, "int": 10, "str": 8}, "primary": ["dex", "cha"]},
+   "start": {
+    "hit_die": 8,
+    "saves": ["dex", "int"],
+    "skills": ["stealth", "sleight_of_hand", "deception", "perception"],
+    "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0},
+    "attacks": [
+     {"name": "短剑", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 5},
+     {"name": "短弓", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 80}
+    ],
+    "role": "damage",
+    "suggested": {"dex": 15, "con": 14, "cha": 13, "wis": 12, "int": 10, "str": 8},
+    "primary": ["dex", "cha"]
+   },
    "name": "游荡者",
    "description": "身手灵巧的潜行者。善途是劫富济贫的义贼，恶途是一刀封喉的割喉者。",
    "hp_per_level": 5,
    "allowed_tracks": ["good", "neutral", "evil"],
-   "tracks": {
-    "good": {"name": "义贼", "description": "看穿人心、为弱者开口。"},
-    "evil": {"name": "割喉者", "description": "暗处出刀、谎话连篇。"}
-   },
+   "tracks": {"good": {"name": "义贼", "description": "看穿人心、为弱者开口。"}, "evil": {"name": "割喉者", "description": "暗处出刀、谎话连篇。"}},
    "skills": [
-    {"id": "rogue_expertise", "name": "专精", "level": 1, "track": "common",
+    {
+     "id": "rogue_expertise",
+     "name": "专精",
+     "level": 1,
+     "track": "common",
      "description": "隐匿与巧手获得熟练和专精（熟练加值翻倍）。",
-     "grants": {"skill_profs": ["stealth", "sleight_of_hand"], "expertise": ["stealth", "sleight_of_hand"]}},
-    {"id": "rogue_cunning", "name": "灵巧身手", "level": 1, "track": "common",
+     "grants": {"skill_profs": ["stealth", "sleight_of_hand"], "expertise": ["stealth", "sleight_of_hand"]}
+    },
+    {
+     "id": "rogue_cunning",
+     "name": "灵巧身手",
+     "level": 1,
+     "track": "common",
      "description": "先攻 ＋2。",
-     "grants": {"modifiers": [{"key": "initiative", "value": 2}]}},
-    {"id": "rogue_robin", "name": "劫富济贫", "level": 1, "track": "good",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}]}
+    },
+    {
+     "id": "rogue_robin",
+     "name": "劫富济贫",
+     "level": 1,
+     "track": "good",
      "description": "获得洞悉熟练；替穷人说话时理直气壮，说服检定 ＋2；经验收入 ＋10%。",
-     "grants": {"skill_profs": ["insight"], "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]}},
-    {"id": "rogue_cutthroat", "name": "割喉", "level": 1, "track": "evil",
+     "grants": {"skill_profs": ["insight"], "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]}
+    },
+    {
+     "id": "rogue_cutthroat",
+     "name": "割喉",
+     "level": 1,
+     "track": "evil",
      "description": "专挑要害下手，伤害 ＋2；摸尸使金币收入 ＋15%。",
-     "grants": {"modifiers": [{"key": "damage", "value": 2}, {"key": "reward.gold", "value": 15}]}},
-    {"id": "rogue_evasion", "name": "闪避", "level": 2, "track": "good",
+     "grants": {"modifiers": [{"key": "damage", "value": 2}, {"key": "reward.gold", "value": 15}]}
+    },
+    {
+     "id": "rogue_evasion",
+     "name": "闪避",
+     "level": 2,
+     "track": "good",
      "description": "敏捷豁免 ＋2。",
-     "grants": {"modifiers": [{"key": "save.dex", "value": 2}]}},
-    {"id": "rogue_poison", "name": "淬毒与谎言", "level": 2, "track": "evil",
+     "grants": {"modifiers": [{"key": "save.dex", "value": 2}]}
+    },
+    {
+     "id": "rogue_poison",
+     "name": "淬毒与谎言",
+     "level": 2,
+     "track": "evil",
      "description": "攻击检定 ＋1，欺瞒检定 ＋2。",
-     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "skill.deception", "value": 2}]}}
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "skill.deception", "value": 2}]}
+    },
+    {
+     "id": "rogue_street_smarts",
+     "name": "街头智慧",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "城里的门道你都懂：获得察觉熟练；获得调查熟练。",
+     "grants": {"skill_profs": ["perception", "investigation"]}
+    },
+    {
+     "id": "rogue_deadly",
+     "name": "致命打击",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "专找破绽：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "rogue_nimble_guard",
+     "name": "护身巧技",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "替人挡刀也要先护住自己：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "rogue_dark_blade",
+     "name": "暗刃",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "刀比话快：伤害 ＋1；先攻 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "initiative", "value": 1}]}
+    },
+    {
+     "id": "rogue_sneak",
+     "name": "偷袭精通",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "出手前就算好了角度：攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "rogue_uncanny",
+     "name": "直觉闪避",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "身体比脑子先躲：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "rogue_folk_hero",
+     "name": "义贼之名",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "穷人们会替你望风：护甲等级 ＋1；所有豁免 ＋1；说服检定 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "save.all", "value": 1}, {"key": "skill.persuasion", "value": 1}]}
+    },
+    {
+     "id": "rogue_assassin",
+     "name": "割喉专家",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "对方还没拔刀就结束了：先攻 ＋3；隐匿检定 ＋2。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 3}, {"key": "skill.stealth", "value": 2}]}
+    },
+    {
+     "id": "rogue_evasive",
+     "name": "极速闪避",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "风一样的身法：护甲等级 ＋1；敏捷豁免 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "save.dex", "value": 1}]}
+    },
+    {
+     "id": "rogue_reliable",
+     "name": "熟能生巧",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "做过的事就不会失手：所有检定 ＋1。",
+     "grants": {"modifiers": [{"key": "check.all", "value": 1}]}
+    },
+    {
+     "id": "rogue_paragon",
+     "name": "侠盗",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "名声比刀更锋利：攻击检定 ＋1；说服检定 ＋2。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "skill.persuasion", "value": 2}]}
+    },
+    {
+     "id": "rogue_killer",
+     "name": "刺客",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "一刀一个价钱：伤害 ＋2；金币收入 ＋10%。",
+     "grants": {"modifiers": [{"key": "damage", "value": 2}, {"key": "reward.gold", "value": 10}]}
+    }
    ]
   },
   {
    "id": "wizard",
-   "start": {"hit_die": 6, "saves": ["int", "wis"], "skills": ["arcana", "investigation"], "armor": {"name": "无甲", "base": 10, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}], "role": "control", "suggested": {"int": 15, "con": 14, "dex": 13, "wis": 12, "cha": 10, "str": 8}, "primary": ["int", "con"]},
+   "start": {
+    "hit_die": 6,
+    "saves": ["int", "wis"],
+    "skills": ["arcana", "investigation"],
+    "armor": {"name": "无甲", "base": 10, "dex_cap": 99, "shield": 0},
+    "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}],
+    "role": "control",
+    "suggested": {"int": 15, "con": 14, "dex": 13, "wis": 12, "cha": 10, "str": 8},
+    "primary": ["int", "con"]
+   },
    "name": "法师",
    "description": "钻研秘法的施法者。善途修守护秘法，恶途修支配秘法。",
    "hp_per_level": 4,
    "spellcasting_ability": "int",
    "allowed_tracks": ["good", "neutral", "evil"],
-   "tracks": {
-    "good": {"name": "守护秘法", "description": "结界与制敌而不杀的法术。"},
-    "evil": {"name": "支配秘法", "description": "焚灭与操控他人的法术。"}
-   },
+   "tracks": {"good": {"name": "守护秘法", "description": "结界与制敌而不杀的法术。"}, "evil": {"name": "支配秘法", "description": "焚灭与操控他人的法术。"}},
    "skills": [
-    {"id": "wizard_cantrips", "name": "秘法入门", "level": 1, "track": "common",
+    {
+     "id": "wizard_cantrips",
+     "name": "秘法入门",
+     "level": 1,
+     "track": "common",
      "description": "习得火焰箭、魔法飞弹，获得两个一环法术位与奥秘熟练。",
-     "grants": {"spells": ["fire_bolt", "magic_missile"], "spell_slots": {"1": 2}, "skill_profs": ["arcana"]}},
-    {"id": "wizard_ward", "name": "秘法护盾", "level": 1, "track": "good",
+     "grants": {"spells": ["fire_bolt", "magic_missile"], "spell_slots": {"1": 2}, "skill_profs": ["arcana"]}
+    },
+    {
+     "id": "wizard_ward",
+     "name": "秘法护盾",
+     "level": 1,
+     "track": "good",
      "description": "护甲等级 ＋1；习得冷冻射线（减速而不致命）。",
-     "grants": {"spells": ["ray_of_frost"], "modifiers": [{"key": "ac", "value": 1}]}},
-    {"id": "wizard_scorch", "name": "焚灭", "level": 1, "track": "evil",
+     "grants": {"spells": ["ray_of_frost"], "modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "wizard_scorch",
+     "name": "焚灭",
+     "level": 1,
+     "track": "evil",
      "description": "习得燃烧之手；威吓检定 ＋1。",
-     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "skill.intimidation", "value": 1}]}},
-    {"id": "wizard_sanctum", "name": "庇护法阵", "level": 3, "track": "good",
+     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "skill.intimidation", "value": 1}]}
+    },
+    {
+     "id": "wizard_focus",
+     "name": "秘法精研",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "咒式更紧凑：法术豁免难度 ＋1。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}]}
+    },
+    {
+     "id": "wizard_thunder",
+     "name": "雷鸣波",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "一圈雷声推开近身的敌人：习得雷鸣波。",
+     "grants": {"spells": ["thunderwave"]}
+    },
+    {
+     "id": "wizard_abjure",
+     "name": "防护结界",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "随身的结界：护甲等级 ＋1；体质豁免 ＋2。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "save.con", "value": 2}]}
+    },
+    {
+     "id": "wizard_soul_drain",
+     "name": "灵魂汲取",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "每一道法术都带走一点生气：伤害 ＋1；威吓检定 ＋2。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 2}]}
+    },
+    {
+     "id": "wizard_sanctum",
+     "name": "庇护法阵",
+     "level": 3,
+     "track": "good",
      "description": "所有豁免 ＋1，获得一个额外一环法术位。",
-     "grants": {"spell_slots": {"1": 3}, "modifiers": [{"key": "save.all", "value": 1}]}},
-    {"id": "wizard_dominate", "name": "支配人心", "level": 3, "track": "evil",
+     "grants": {"spell_slots": {"1": 3}, "modifiers": [{"key": "save.all", "value": 1}]}
+    },
+    {
+     "id": "wizard_dominate",
+     "name": "支配人心",
+     "level": 3,
+     "track": "evil",
      "description": "习得人类定身术，获得两个二环法术位。",
-     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 2}}}
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 2}}
+    },
+    {
+     "id": "wizard_recovery",
+     "name": "奥术恢复",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "冥想里找回魔力：一环法术位上限 4。",
+     "grants": {"spell_slots": {"1": 4}}
+    },
+    {
+     "id": "wizard_orb",
+     "name": "彩色法球",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "一颗会变色的魔力球：习得彩色法球。",
+     "grants": {"spells": ["chromatic_orb"]}
+    },
+    {
+     "id": "wizard_mage_armor",
+     "name": "法师护甲",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "一层看不见的护甲：护甲等级 ＋2。",
+     "grants": {"modifiers": [{"key": "ac", "value": 2}]}
+    },
+    {
+     "id": "wizard_mind_lash",
+     "name": "心灵鞭笞",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "直接抽打对方的意识：「心灵鞭笞」：动作，目标智力豁免失败受 3d6 心灵伤害（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "mind_lash",
+        "name": "心灵鞭笞",
+        "type": "save_attack",
+        "action": "action",
+        "save": "int",
+        "damage": "3d6",
+        "damage_type": "psychic",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "int",
+        "range": 30
+       }
+      ]
+     }
+    },
+    {
+     "id": "wizard_empower",
+     "name": "法术强化",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "魔力压得更狠：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "wizard_second_circle",
+     "name": "二环秘法",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "更深的咒式：一环法术位上限 4；二环法术位上限 3。",
+     "grants": {"spell_slots": {"1": 4, "2": 3}}
+    },
+    {
+     "id": "wizard_ward_master",
+     "name": "庇护大师",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "结界成了本能：所有豁免 ＋1；护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "wizard_dominator",
+     "name": "支配大师",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "意志薄弱的人在你面前就是傀儡：法术豁免难度 ＋1；威吓检定 ＋2。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}, {"key": "skill.intimidation", "value": 2}]}
+    }
    ]
   },
   {
    "id": "cleric",
-   "start": {"hit_die": 8, "saves": ["wis", "cha"], "skills": ["religion", "insight", "medicine"], "armor": {"name": "鳞甲与盾牌", "base": 14, "dex_cap": 2, "shield": 2}, "attacks": [{"name": "硬头锤", "ability": "str", "damage": "1d6", "damage_type": "bludgeoning", "range": 5}], "role": "healer", "suggested": {"wis": 15, "con": 14, "str": 13, "cha": 12, "dex": 10, "int": 8}, "primary": ["wis", "con"]},
+   "start": {
+    "hit_die": 8,
+    "saves": ["wis", "cha"],
+    "skills": ["religion", "insight", "medicine"],
+    "armor": {"name": "鳞甲与盾牌", "base": 14, "dex_cap": 2, "shield": 2},
+    "attacks": [{"name": "硬头锤", "ability": "str", "damage": "1d6", "damage_type": "bludgeoning", "range": 5}],
+    "role": "healer",
+    "suggested": {"wis": 15, "con": 14, "str": 13, "cha": 12, "dex": 10, "int": 8},
+    "primary": ["wis", "con"]
+   },
    "name": "牧师",
    "description": "侍奉光明之神的祭司。神恩只眷顾善良或中立者：倾向转恶时无法再获得新的牧师技能，已学会的仍然保留。",
    "hp_per_level": 5,
    "spellcasting_ability": "wis",
    "allowed_tracks": ["good", "neutral"],
-   "tracks": {
-    "good": {"name": "慈光", "description": "治愈与祝福。"}
-   },
+   "tracks": {"good": {"name": "慈光", "description": "治愈与祝福。"}},
    "skills": [
-    {"id": "cleric_rites", "name": "圣职入门", "level": 1, "track": "common",
+    {
+     "id": "cleric_rites",
+     "name": "圣职入门",
+     "level": 1,
+     "track": "common",
      "description": "习得圣焰、疗伤术，获得两个一环法术位与宗教熟练。",
-     "grants": {"spells": ["sacred_flame", "cure_wounds"], "spell_slots": {"1": 2}, "skill_profs": ["religion"]}},
-    {"id": "cleric_mercy", "name": "慈光", "level": 1, "track": "good",
-     "description": "习得治愈真言与祝福术。",
-     "grants": {"spells": ["healing_word", "bless"]}},
-    {"id": "cleric_guiding", "name": "光导", "level": 2, "track": "good",
+     "grants": {"spells": ["sacred_flame", "cure_wounds"], "spell_slots": {"1": 2}, "skill_profs": ["religion"]}
+    },
+    {"id": "cleric_mercy", "name": "慈光", "level": 1, "track": "good", "description": "习得治愈真言与祝福术。", "grants": {"spells": ["healing_word", "bless"]}},
+    {
+     "id": "cleric_guiding",
+     "name": "光导",
+     "level": 2,
+     "track": "good",
      "description": "习得光导箭与信仰护盾。",
-     "grants": {"spells": ["guiding_bolt", "shield_of_faith"]}}
+     "grants": {"spells": ["guiding_bolt", "shield_of_faith"]}
+    },
+    {
+     "id": "cleric_channel",
+     "name": "引导神力·治愈",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "神力化作一阵暖流：「引导神力·治愈」：动作让一名同伴或自己恢复 2d6+等级 点生命值（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "channel_heal",
+        "name": "引导神力·治愈",
+        "type": "heal",
+        "action": "action",
+        "heal": "2d6+level",
+        "uses": 1,
+        "recharge": "short_rest",
+        "target": "ally"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cleric_strike",
+     "name": "神圣打击",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "武器与圣焰都带着神威：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "cleric_life",
+     "name": "生命门徒",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "神给你的生命力格外旺盛：医药检定 ＋2；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"hp_per_level": 1, "modifiers": [{"key": "skill.medicine", "value": 2}]}
+    },
+    {
+     "id": "cleric_potent",
+     "name": "神术强化",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "祷词更有分量：法术豁免难度 ＋1。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}]}
+    },
+    {
+     "id": "cleric_hold",
+     "name": "神圣束缚",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "以神名命令对方停下：习得人类定身术；二环法术位上限 2。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 2}}
+    },
+    {
+     "id": "cleric_sanctuary",
+     "name": "圣光守护",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "光护着你的心神：所有豁免 ＋1；宗教检定 ＋2。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "skill.religion", "value": 2}]}
+    },
+    {
+     "id": "cleric_bulwark",
+     "name": "神圣之盾",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "盾上的圣徽替你挡刀：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "cleric_searing_light",
+     "name": "神圣烈光",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "一道灼目的光柱：「神圣烈光」：动作，目标敏捷豁免失败受 3d6 光耀伤害，成功减半（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "searing_light",
+        "name": "神圣烈光",
+        "type": "save_attack",
+        "action": "action",
+        "save": "dex",
+        "damage": "3d6",
+        "damage_type": "radiant",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "wis",
+        "range": 30,
+        "half_on_save": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "cleric_radiance",
+     "name": "慈光普照",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "更多的祷告得到回应：一环法术位上限 4；二环法术位上限 3。",
+     "grants": {"spell_slots": {"1": 4, "2": 3}}
+    }
    ]
   },
   {
    "id": "warlock",
-   "start": {"hit_die": 8, "saves": ["wis", "cha"], "skills": ["deception", "intimidation", "arcana"], "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}], "role": "damage", "suggested": {"cha": 15, "con": 14, "dex": 13, "wis": 12, "int": 10, "str": 8}, "primary": ["cha", "con"]},
+   "start": {
+    "hit_die": 8,
+    "saves": ["wis", "cha"],
+    "skills": ["deception", "intimidation", "arcana"],
+    "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0},
+    "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}],
+    "role": "damage",
+    "suggested": {"cha": 15, "con": 14, "dex": 13, "wis": 12, "int": 10, "str": 8},
+    "primary": ["cha", "con"]
+   },
    "name": "邪术师",
    "description": "与深渊存在立约的施法者。契约只接纳邪恶或中立者：倾向转善时无法再获得新的邪术师技能，已学会的仍然保留。",
    "hp_per_level": 5,
    "spellcasting_ability": "cha",
    "allowed_tracks": ["evil", "neutral"],
-   "tracks": {
-    "evil": {"name": "深渊契约", "description": "焚烧、定身与契约魅惑。"}
-   },
+   "tracks": {"evil": {"name": "深渊契约", "description": "焚烧、定身与契约魅惑。"}},
    "skills": [
-    {"id": "warlock_pact", "name": "立约", "level": 1, "track": "common",
-     "description": "习得火焰箭，获得一个一环法术位与欺瞒熟练。",
-     "grants": {"spells": ["fire_bolt"], "spell_slots": {"1": 1}, "skill_profs": ["deception"]}},
-    {"id": "warlock_allure", "name": "契约魅惑", "level": 1, "track": "evil",
+    {
+     "id": "warlock_pact",
+     "name": "立约",
+     "level": 1,
+     "track": "common",
+     "description": "习得火焰箭，获得一个一环法术位与欺瞒熟练；护甲等级 ＋1；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"spells": ["fire_bolt"], "spell_slots": {"1": 1}, "skill_profs": ["deception"], "modifiers": [{"key": "ac", "value": 1}], "hp_per_level": 1}
+    },
+    {
+     "id": "warlock_allure",
+     "name": "契约魅惑",
+     "level": 1,
+     "track": "evil",
      "description": "习得燃烧之手；所有魅力检定 ＋1。",
-     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "check.cha", "value": 1}]}},
-    {"id": "warlock_bind", "name": "深渊束缚", "level": 2, "track": "evil",
+     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "check.cha", "value": 1}]}
+    },
+    {
+     "id": "warlock_bind",
+     "name": "深渊束缚",
+     "level": 2,
+     "track": "evil",
      "description": "习得人类定身术，获得一个二环法术位。",
-     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}}}
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}}
+    },
+    {
+     "id": "warlock_agonizing",
+     "name": "折磨之焰",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "契约之火烧得更疼：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "warlock_devil_sight",
+     "name": "魔鬼之瞳",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "黑暗对你不是障碍：察觉检定 ＋2；先攻 ＋2。",
+     "grants": {"modifiers": [{"key": "skill.perception", "value": 2}, {"key": "initiative", "value": 2}]}
+    },
+    {
+     "id": "warlock_dark_blessing",
+     "name": "黑暗祝福",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "主子赏你一口气：威吓检定 ＋2；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"hp_per_level": 1, "modifiers": [{"key": "skill.intimidation", "value": 2}]}
+    },
+    {
+     "id": "warlock_blade",
+     "name": "契约之刃",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "契约之力引导你的手：攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "warlock_mockery",
+     "name": "恶毒低语",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "契约主人借你几句狠话：习得恶言相加、雷鸣波；一环法术位上限 2。",
+     "grants": {"spells": ["vicious_mockery", "thunderwave"], "spell_slots": {"1": 2}}
+    },
+    {
+     "id": "warlock_succubus",
+     "name": "魅魔之吻",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "一个吻抽走对方的魂：「魅魔之吻」：动作，目标感知豁免失败受 2d8 心灵伤害（1 次，短休后恢复）；说服检定 ＋2。",
+     "grants": {
+      "features": [
+       {
+        "id": "succubus_kiss",
+        "name": "魅魔之吻",
+        "type": "save_attack",
+        "action": "action",
+        "save": "wis",
+        "damage": "2d8",
+        "damage_type": "psychic",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30
+       }
+      ],
+      "modifiers": [{"key": "skill.persuasion", "value": 2}]
+     }
+    },
+    {
+     "id": "warlock_potent",
+     "name": "契约强效",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "契约之力更难抵抗：法术豁免难度 ＋1。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}]}
+    },
+    {
+     "id": "warlock_tome",
+     "name": "契约之书",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "主人给的书里还有更多咒文：一环法术位上限 2；二环法术位上限 2。",
+     "grants": {"spell_slots": {"1": 2, "2": 2}}
+    },
+    {
+     "id": "warlock_hellfire",
+     "name": "深渊之火",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "从脚下喷出深渊的火：「深渊之火」：动作，目标敏捷豁免失败受 4d6 火焰伤害，成功减半（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "abyss_fire",
+        "name": "深渊之火",
+        "type": "save_attack",
+        "action": "action",
+        "save": "dex",
+        "damage": "4d6",
+        "damage_type": "fire",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30,
+        "half_on_save": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "paladin",
+   "start": {
+    "hit_die": 10,
+    "saves": ["wis", "cha"],
+    "skills": ["athletics", "persuasion"],
+    "armor": {"name": "鳞甲与盾牌", "base": 14, "dex_cap": 2, "shield": 2},
+    "attacks": [
+     {"name": "长剑", "ability": "str", "damage": "1d8", "damage_type": "slashing", "range": 5},
+     {"name": "标枪", "ability": "str", "damage": "1d6", "damage_type": "piercing", "range": 30}
+    ],
+    "role": "tank",
+    "suggested": {"str": 15, "cha": 14, "con": 13, "wis": 12, "dex": 10, "int": 8},
+    "primary": ["str", "cha"]
+   },
+   "name": "圣武士",
+   "description": "以誓言为力量的重甲战士。善途立下奉献誓言、以光护人；恶途立下暴君誓言、以恐惧统御。",
+   "hp_per_level": 6,
+   "spellcasting_ability": "cha",
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {"good": {"name": "奉献誓言", "description": "誓守仁慈与诚实：护盾、祝福与灵光。"}, "evil": {"name": "暴君誓言", "description": "以力服人、以惧治众：更狠的斩击、更重的威压。"}},
+   "skills": [
+    {
+     "id": "paladin_lay_on_hands",
+     "name": "圣疗之手",
+     "level": 1,
+     "track": "common",
+     "description": "掌心的誓光能合拢伤口：「圣疗之手」：附赠动作让一名同伴或自己恢复 1d8+等级 点生命值（2 次，长休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "lay_on_hands",
+        "name": "圣疗之手",
+        "type": "heal",
+        "action": "bonus",
+        "heal": "1d8+level",
+        "uses": 2,
+        "recharge": "long_rest",
+        "target": "ally",
+        "ability": "cha"
+       }
+      ]
+     }
+    },
+    {
+     "id": "paladin_divine_sense",
+     "name": "神圣感知",
+     "level": 1,
+     "track": "common",
+     "description": "能嗅出不洁与谎言：获得宗教熟练；洞悉检定 ＋2。",
+     "grants": {"skill_profs": ["religion"], "modifiers": [{"key": "skill.insight", "value": 2}]}
+    },
+    {
+     "id": "paladin_devotion",
+     "name": "奉献誓言",
+     "level": 1,
+     "track": "good",
+     "description": "立誓守护弱者：习得信仰护盾；一环法术位上限 1；说服检定 ＋2；经验收入 ＋10%。",
+     "grants": {
+      "spells": ["shield_of_faith"],
+      "spell_slots": {"1": 1},
+      "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]
+     }
+    },
+    {
+     "id": "paladin_tyranny",
+     "name": "暴君誓言",
+     "level": 1,
+     "track": "evil",
+     "description": "立誓以力服人：获得威吓熟练；威吓检定 ＋2；伤害 ＋1；金币收入 ＋20%。",
+     "grants": {
+      "skill_profs": ["intimidation"],
+      "modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "damage", "value": 1}, {"key": "reward.gold", "value": 20}]
+     }
+    },
+    {
+     "id": "paladin_smite",
+     "name": "至圣斩",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "把誓言灌进剑刃：「至圣斩」：免费动作，下一次命中额外造成 2d8 光耀伤害（2 次，长休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "divine_smite",
+        "name": "至圣斩",
+        "type": "buff",
+        "action": "free",
+        "target": "self",
+        "uses": 2,
+        "recharge": "long_rest",
+        "modifiers": [{"key": "damage", "die": "2d8", "uses": 1, "label": "至圣斩"}]
+       }
+      ]
+     }
+    },
+    {
+     "id": "paladin_style_defense",
+     "name": "战斗风格·守御",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "盾不离身：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "paladin_sacred_weapon",
+     "name": "圣武器",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "剑上燃起晨光：习得神恩术；一环法术位上限 2；攻击检定 ＋1。",
+     "grants": {"spells": ["divine_favor"], "spell_slots": {"1": 2}, "modifiers": [{"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "paladin_cruel_strike",
+     "name": "残虐斩",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "专挑最疼的地方砍：伤害 ＋1；威吓检定 ＋2。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 2}]}
+    },
+    {
+     "id": "paladin_aura",
+     "name": "奉献灵光",
+     "level": 3,
+     "track": "good",
+     "description": "身边的人也被誓光照着：习得祝福术；一环法术位上限 2；所有豁免 ＋1。",
+     "grants": {"spells": ["bless"], "spell_slots": {"1": 2}, "modifiers": [{"key": "save.all", "value": 1}]}
+    },
+    {
+     "id": "paladin_dread",
+     "name": "恐惧灵光",
+     "level": 3,
+     "track": "evil",
+     "description": "站在你面前就让人腿软：攻击检定 ＋1；先攻 ＋2；威吓检定 ＋2。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "initiative", "value": 2}, {"key": "skill.intimidation", "value": 2}]}
+    },
+    {
+     "id": "paladin_dueling",
+     "name": "战斗风格·对决",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "单手剑的分寸：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "paladin_health",
+     "name": "神圣健体",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "誓光养着筋骨：体质豁免 ＋2；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"modifiers": [{"key": "save.con", "value": 2}], "hp_per_level": 1}
+    },
+    {
+     "id": "paladin_turn",
+     "name": "驱散邪秽",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "高举圣徽，光芒灼烧邪恶：「驱散邪秽」：动作，目标感知豁免失败受 2d8 光耀伤害（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "turn_unholy",
+        "name": "驱散邪秽",
+        "type": "save_attack",
+        "action": "action",
+        "save": "wis",
+        "damage": "2d8",
+        "damage_type": "radiant",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30
+       }
+      ]
+     }
+    },
+    {
+     "id": "paladin_conquer",
+     "name": "征服威压",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "一声断喝压垮意志：「征服威压」：动作，目标感知豁免失败受 2d8 心灵伤害（1 次，短休后恢复）；威吓检定 ＋1。",
+     "grants": {
+      "features": [
+       {
+        "id": "conquering_presence",
+        "name": "征服威压",
+        "type": "save_attack",
+        "action": "action",
+        "save": "wis",
+        "damage": "2d8",
+        "damage_type": "psychic",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30
+       }
+      ],
+      "modifiers": [{"key": "skill.intimidation", "value": 1}]
+     }
+    },
+    {
+     "id": "paladin_extra_attack",
+     "name": "额外攻击",
+     "level": 5,
+     "track": "common",
+     "description": "攻击动作可以挥砍两次。",
+     "grants": {"features": [{"id": "extra_attack", "name": "额外攻击", "type": "passive", "count": 2}]}
+    },
+    {
+     "id": "paladin_heavy",
+     "name": "重甲精通",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "甲胄就是第二层皮：护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "paladin_vigilance",
+     "name": "誓者警醒",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "睡觉也睁着一只眼：先攻 ＋2；察觉检定 ＋2；感知豁免 ＋1。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}, {"key": "skill.perception", "value": 2}, {"key": "save.wis", "value": 1}]}
+    },
+    {
+     "id": "paladin_courage",
+     "name": "勇气灵光",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "恐惧在你身边站不住脚：所有豁免 ＋1；说服检定 ＋2。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "skill.persuasion", "value": 2}]}
+    },
+    {
+     "id": "paladin_command",
+     "name": "暴君号令",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "一句话让人动弹不得：习得人类定身术；二环法术位上限 1；威吓检定 ＋2。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}, "modifiers": [{"key": "skill.intimidation", "value": 2}]}
+    }
+   ]
+  },
+  {
+   "id": "ranger",
+   "start": {
+    "hit_die": 10,
+    "saves": ["str", "dex"],
+    "skills": ["survival", "perception"],
+    "armor": {"name": "镶钉皮甲", "base": 12, "dex_cap": 99, "shield": 0},
+    "attacks": [
+     {"name": "长弓", "ability": "dex", "damage": "1d8", "damage_type": "piercing", "range": 150},
+     {"name": "短剑", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 5}
+    ],
+    "role": "damage",
+    "suggested": {"dex": 15, "wis": 14, "con": 13, "str": 12, "int": 10, "cha": 8},
+    "primary": ["dex", "wis"]
+   },
+   "name": "游侠",
+   "description": "荒野里的弓手与追踪者。善途成为守护林境的守望者，恶途成为拿人头换金币的猎首者。",
+   "hp_per_level": 6,
+   "spellcasting_ability": "wis",
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {"good": {"name": "林境守望者", "description": "守护边境与过路人：疗伤、庇护与警觉。"}, "evil": {"name": "猎首者", "description": "悬赏单就是猎物名单：更准、更狠、更值钱。"}},
+   "skills": [
+    {
+     "id": "ranger_tracker",
+     "name": "追踪者",
+     "level": 1,
+     "track": "common",
+     "description": "看得懂泥地里的故事：获得隐匿熟练；求生检定 ＋2；察觉检定 ＋1。",
+     "grants": {"skill_profs": ["stealth"], "modifiers": [{"key": "skill.survival", "value": 2}, {"key": "skill.perception", "value": 1}]}
+    },
+    {
+     "id": "ranger_archery",
+     "name": "战斗风格·箭术",
+     "level": 1,
+     "track": "common",
+     "description": "弓弦就是手指的延伸：敏捷攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "attack.dex", "value": 1}]}
+    },
+    {
+     "id": "ranger_warden",
+     "name": "守望誓约",
+     "level": 1,
+     "track": "good",
+     "description": "替过路人守着林子：习得疗伤术；一环法术位上限 1；获得医药熟练；经验收入 ＋10%。",
+     "grants": {"spells": ["cure_wounds"], "spell_slots": {"1": 1}, "skill_profs": ["medicine"], "modifiers": [{"key": "reward.xp", "value": 10}]}
+    },
+    {
+     "id": "ranger_bounty",
+     "name": "赏金猎首",
+     "level": 1,
+     "track": "evil",
+     "description": "活要见人，死要见头：伤害 ＋1；威吓检定 ＋2；金币收入 ＋15%。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 2}, {"key": "reward.gold", "value": 15}]}
+    },
+    {
+     "id": "ranger_hunters_mark",
+     "name": "猎人印记",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "盯上了就跑不掉：习得猎人印记；一环法术位上限 2。",
+     "grants": {"spells": ["hunters_mark"], "spell_slots": {"1": 2}}
+    },
+    {
+     "id": "ranger_explorer",
+     "name": "荒野行者",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "先听见，先拔弓：先攻 ＋2；察觉检定 ＋2。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}, {"key": "skill.perception", "value": 2}]}
+    },
+    {
+     "id": "ranger_spring",
+     "name": "林泉之息",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "林间清泉也愿意帮你：习得治愈真言；一环法术位上限 2。",
+     "grants": {"spells": ["healing_word"], "spell_slots": {"1": 2}}
+    },
+    {
+     "id": "ranger_poison",
+     "name": "淬毒箭簇",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "箭头抹着见血封喉的东西：伤害 ＋1；欺瞒检定 ＋2。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.deception", "value": 2}]}
+    },
+    {
+     "id": "ranger_greenward",
+     "name": "林野庇护",
+     "level": 3,
+     "track": "good",
+     "description": "林子替你挡刀，也替你指路：护甲等级 ＋1；伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "ranger_trophy",
+     "name": "战利品猎人",
+     "level": 3,
+     "track": "evil",
+     "description": "猎物越凶，赏金越高：攻击检定 ＋1；先攻 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "initiative", "value": 1}]}
+    },
+    {
+     "id": "ranger_colossus",
+     "name": "巨兽杀手",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "专找猎物最软的地方：伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "ranger_hide",
+     "name": "隐迹行者",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "连鸟都不知道你来过：隐匿获得专精（熟练加值翻倍）；敏捷豁免 ＋1。",
+     "grants": {"expertise": ["stealth"], "modifiers": [{"key": "save.dex", "value": 1}]}
+    },
+    {
+     "id": "ranger_watch",
+     "name": "守望之眼",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "夜里也看得见危险：察觉检定 ＋2；先攻 ＋2；洞悉检定 ＋1。",
+     "grants": {"modifiers": [{"key": "skill.perception", "value": 2}, {"key": "initiative", "value": 2}, {"key": "skill.insight", "value": 1}]}
+    },
+    {
+     "id": "ranger_ambush",
+     "name": "暗处猎杀",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "猎物还没看见你，就已经倒下：先攻 ＋3；隐匿检定 ＋2。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 3}, {"key": "skill.stealth", "value": 2}]}
+    },
+    {
+     "id": "ranger_extra_attack",
+     "name": "额外攻击",
+     "level": 5,
+     "track": "common",
+     "description": "攻击动作可以挥砍两次。",
+     "grants": {"features": [{"id": "extra_attack", "name": "额外攻击", "type": "passive", "count": 2}]}
+    },
+    {
+     "id": "ranger_evasion",
+     "name": "迅捷闪避",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "风吹草动就已经让开：护甲等级 ＋1；敏捷豁免 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "save.dex", "value": 1}]}
+    },
+    {
+     "id": "ranger_thunder",
+     "name": "落雷箭雨",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "一声炸响清出一片空地：习得雷鸣波；一环法术位上限 3；伤害 ＋1。",
+     "grants": {"spells": ["thunderwave"], "spell_slots": {"1": 3}, "modifiers": [{"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "ranger_guardian",
+     "name": "林境守卫",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "你守着的地方没人敢闯：护甲等级 ＋1；攻击检定 ＋1；医药检定 ＋2。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "attack", "value": 1}, {"key": "skill.medicine", "value": 2}]}
+    },
+    {
+     "id": "ranger_headhunter",
+     "name": "猎首狂热",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "每一颗人头都明码标价：伤害 ＋1；威吓检定 ＋1；金币收入 ＋10%。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 1}, {"key": "reward.gold", "value": 10}]}
+    }
+   ]
+  },
+  {
+   "id": "bard",
+   "start": {
+    "hit_die": 8,
+    "saves": ["dex", "cha"],
+    "skills": ["performance", "persuasion"],
+    "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0},
+    "attacks": [
+     {"name": "细剑", "ability": "dex", "damage": "1d8", "damage_type": "piercing", "range": 5},
+     {"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 20}
+    ],
+    "role": "control",
+    "suggested": {"cha": 15, "dex": 14, "con": 13, "wis": 12, "int": 10, "str": 8},
+    "primary": ["cha", "dex"]
+   },
+   "name": "吟游诗人",
+   "description": "用歌声与言辞作战的施法者。善途唱希望之歌鼓舞同伴，恶途唱蛊惑之歌操弄人心。",
+   "hp_per_level": 5,
+   "spellcasting_ability": "cha",
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {"good": {"name": "希望之歌", "description": "让同伴站得更稳：祝福、疗愈与勇气。"}, "evil": {"name": "蛊惑之歌", "description": "让敌人听话：谎言、定身与恐惧。"}},
+   "skills": [
+    {
+     "id": "bard_inspiration",
+     "name": "吟游激励",
+     "level": 1,
+     "track": "common",
+     "description": "一段旋律让同伴手更稳：「吟游激励」：附赠动作，一名同伴下一次攻击检定 ＋1d6（2 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "bardic_inspiration",
+        "name": "吟游激励",
+        "type": "buff",
+        "action": "bonus",
+        "target_side": "ally",
+        "uses": 2,
+        "recharge": "short_rest",
+        "modifiers": [{"key": "attack", "die": "1d6", "uses": 1, "label": "吟游激励"}]
+       }
+      ]
+     }
+    },
+    {
+     "id": "bard_spells",
+     "name": "诗韵入门",
+     "level": 1,
+     "track": "common",
+     "description": "词句本身就是咒语：习得恶言相加、治愈真言；一环法术位上限 2；获得欺瞒熟练。",
+     "grants": {"spells": ["vicious_mockery", "healing_word"], "spell_slots": {"1": 2}, "skill_profs": ["deception"]}
+    },
+    {
+     "id": "bard_hope",
+     "name": "希望之歌",
+     "level": 1,
+     "track": "good",
+     "description": "唱给需要勇气的人：习得祝福术；说服检定 ＋2；经验收入 ＋10%。",
+     "grants": {"spells": ["bless"], "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]}
+    },
+    {
+     "id": "bard_whisper",
+     "name": "蛊惑低语",
+     "level": 1,
+     "track": "evil",
+     "description": "每句话都带着钩子：欺瞒检定 ＋2；威吓检定 ＋1；金币收入 ＋15%。",
+     "grants": {"modifiers": [{"key": "skill.deception", "value": 2}, {"key": "skill.intimidation", "value": 1}, {"key": "reward.gold", "value": 15}]}
+    },
+    {
+     "id": "bard_jack",
+     "name": "万事通",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "什么都懂一点：所有检定 ＋1。",
+     "grants": {"modifiers": [{"key": "check.all", "value": 1}]}
+    },
+    {
+     "id": "bard_lullaby",
+     "name": "安眠之歌",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "休息时的歌让伤好得更快：体质豁免 ＋1；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"hp_per_level": 1, "modifiers": [{"key": "save.con", "value": 1}]}
+    },
+    {
+     "id": "bard_hymn_ward",
+     "name": "圣歌护佑",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "歌声化成护盾：习得信仰护盾；一环法术位上限 3。",
+     "grants": {"spells": ["shield_of_faith"], "spell_slots": {"1": 3}}
+    },
+    {
+     "id": "bard_curse_ditty",
+     "name": "诅咒小调",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "刻薄的词更伤人：法术豁免难度 ＋1；欺瞒检定 ＋1。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}, {"key": "skill.deception", "value": 1}]}
+    },
+    {
+     "id": "bard_rally",
+     "name": "鼓舞人心",
+     "level": 3,
+     "track": "good",
+     "description": "倒下的人也想再站起来：习得疗伤术；一环法术位上限 3。",
+     "grants": {"spells": ["cure_wounds"], "spell_slots": {"1": 3}}
+    },
+    {
+     "id": "bard_binding_song",
+     "name": "定身咒歌",
+     "level": 3,
+     "track": "evil",
+     "description": "一个音符钉住对方的脚：习得人类定身术；二环法术位上限 1。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}}
+    },
+    {
+     "id": "bard_expertise",
+     "name": "专精",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "台上台下都是行家：说服、表演获得专精（熟练加值翻倍）。",
+     "grants": {"expertise": ["persuasion", "performance"]}
+    },
+    {
+     "id": "bard_thunder",
+     "name": "轰鸣和弦",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "一记重音震飞人群：习得雷鸣波；一环法术位上限 3。",
+     "grants": {"spells": ["thunderwave"], "spell_slots": {"1": 3}}
+    },
+    {
+     "id": "bard_courage",
+     "name": "勇气圣歌",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "唱到人不再害怕：所有豁免 ＋1；说服检定 ＋1。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "skill.persuasion", "value": 1}]}
+    },
+    {
+     "id": "bard_silver_tongue",
+     "name": "蛊惑之舌",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "真话假话都说得一样动听：欺瞒检定 ＋2；洞悉检定 ＋2；金币收入 ＋10%。",
+     "grants": {"modifiers": [{"key": "skill.deception", "value": 2}, {"key": "skill.insight", "value": 2}, {"key": "reward.gold", "value": 10}]}
+    },
+    {
+     "id": "bard_font",
+     "name": "灵感之泉",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "曲子越唱越多：一环法术位上限 4；二环法术位上限 2。",
+     "grants": {"spell_slots": {"1": 4, "2": 2}}
+    },
+    {
+     "id": "bard_countercharm",
+     "name": "反迷惑",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "你的歌能把人从魔咒里拉回来：感知豁免 ＋2；魅力豁免 ＋2。",
+     "grants": {"modifiers": [{"key": "save.wis", "value": 2}, {"key": "save.cha", "value": 2}]}
+    },
+    {
+     "id": "bard_healing_hymn",
+     "name": "疗愈颂歌",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "一曲唱完伤口合拢：「疗愈颂歌」：动作让一名同伴或自己恢复 2d8+调整值 点生命值（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "healing_hymn",
+        "name": "疗愈颂歌",
+        "type": "heal",
+        "action": "action",
+        "heal": "2d8+mod",
+        "uses": 1,
+        "recharge": "short_rest",
+        "target": "ally",
+        "ability": "cha"
+       }
+      ]
+     }
+    },
+    {
+     "id": "bard_terror_aria",
+     "name": "恐惧咏叹",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "高音刺进脑子里：「恐惧咏叹」：动作，目标感知豁免失败受 3d6 心灵伤害（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "terror_aria",
+        "name": "恐惧咏叹",
+        "type": "save_attack",
+        "action": "action",
+        "save": "wis",
+        "damage": "3d6",
+        "damage_type": "psychic",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorcerer",
+   "start": {
+    "hit_die": 6,
+    "saves": ["con", "cha"],
+    "skills": ["arcana", "deception"],
+    "armor": {"name": "无甲", "base": 10, "dex_cap": 99, "shield": 0},
+    "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 20}],
+    "role": "damage",
+    "suggested": {"cha": 15, "con": 14, "dex": 13, "wis": 12, "int": 10, "str": 8},
+    "primary": ["cha", "con"]
+   },
+   "name": "术士",
+   "description": "魔力流在血里的天生施法者。善途唤醒天界血脉，恶途点燃炼狱血脉。",
+   "hp_per_level": 4,
+   "spellcasting_ability": "cha",
+   "allowed_tracks": ["good", "neutral", "evil"],
+   "tracks": {"good": {"name": "天界血脉", "description": "血里有一缕晨光：疗愈、护佑与光辉。"}, "evil": {"name": "炼狱血脉", "description": "血里有一团余烬：烈焰、支配与恐惧。"}},
+   "skills": [
+    {
+     "id": "sorc_innate",
+     "name": "天生魔力",
+     "level": 1,
+     "track": "common",
+     "description": "第一次失控的火花：习得火焰箭、彩色法球；一环法术位上限 2。",
+     "grants": {"spells": ["fire_bolt", "chromatic_orb"], "spell_slots": {"1": 2}}
+    },
+    {
+     "id": "sorc_resilience",
+     "name": "血脉韧性",
+     "level": 1,
+     "track": "common",
+     "description": "魔力替你挡住一部分伤害：护甲等级 ＋1；每级生命值 ＋1（立即按当前等级补足）。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}], "hp_per_level": 1}
+    },
+    {
+     "id": "sorc_celestial",
+     "name": "天界血脉",
+     "level": 1,
+     "track": "good",
+     "description": "温暖的光从指尖流出：习得治愈真言、光导箭；护甲等级 ＋1；说服检定 ＋2；经验收入 ＋10%。",
+     "grants": {
+      "spells": ["healing_word", "guiding_bolt"],
+      "modifiers": [{"key": "ac", "value": 1}, {"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 10}]
+     }
+    },
+    {
+     "id": "sorc_infernal",
+     "name": "炼狱血脉",
+     "level": 1,
+     "track": "evil",
+     "description": "余烬在血里烧：习得燃烧之手；威吓检定 ＋2；金币收入 ＋15%。",
+     "grants": {"spells": ["burning_hands"], "modifiers": [{"key": "skill.intimidation", "value": 2}, {"key": "reward.gold", "value": 15}]}
+    },
+    {
+     "id": "sorc_focus",
+     "name": "魔力精炼",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "瞄得更准，打得更狠：攻击检定 ＋1；伤害 ＋1。",
+     "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "sorc_thunder",
+     "name": "雷鸣迸发",
+     "level": 2,
+     "track": "common",
+     "pick": true,
+     "description": "压不住的魔力炸成一圈雷声：习得雷鸣波。",
+     "grants": {"spells": ["thunderwave"]}
+    },
+    {
+     "id": "sorc_ward",
+     "name": "天界护佑",
+     "level": 2,
+     "track": "good",
+     "pick": true,
+     "description": "光在身边凝成护盾：习得信仰护盾；一环法术位上限 3。",
+     "grants": {"spells": ["shield_of_faith"], "spell_slots": {"1": 3}}
+    },
+    {
+     "id": "sorc_hellish_touch",
+     "name": "炼狱之触",
+     "level": 2,
+     "track": "evil",
+     "pick": true,
+     "description": "法术带着硫磺味：伤害 ＋1；欺瞒检定 ＋2。",
+     "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.deception", "value": 2}]}
+    },
+    {
+     "id": "sorc_radiance",
+     "name": "天界之辉",
+     "level": 3,
+     "track": "good",
+     "description": "天界之光护住你，也灼烧来敌：二环法术位上限 1；护甲等级 ＋1；伤害 ＋1。",
+     "grants": {"spell_slots": {"2": 1}, "modifiers": [{"key": "ac", "value": 1}, {"key": "damage", "value": 1}]}
+    },
+    {
+     "id": "sorc_hellfire",
+     "name": "地狱烈焰",
+     "level": 3,
+     "track": "evil",
+     "description": "烧掉对方的意志：习得人类定身术；二环法术位上限 1；法术豁免难度 ＋1。",
+     "grants": {"spells": ["hold_person"], "spell_slots": {"2": 1}, "modifiers": [{"key": "spell_dc", "value": 1}]}
+    },
+    {
+     "id": "sorc_empowered",
+     "name": "法术强效",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "魔力压得更深：法术豁免难度 ＋1。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}]}
+    },
+    {
+     "id": "sorc_missile",
+     "name": "奥术飞弹",
+     "level": 3,
+     "track": "common",
+     "pick": true,
+     "description": "不会落空的魔力：习得魔法飞弹；一环法术位上限 4。",
+     "grants": {"spells": ["magic_missile"], "spell_slots": {"1": 4}}
+    },
+    {
+     "id": "sorc_aegis",
+     "name": "圣光守护",
+     "level": 3,
+     "track": "good",
+     "pick": true,
+     "description": "光替你挡下一部分恶意：护甲等级 ＋1；感知豁免 ＋1。",
+     "grants": {"modifiers": [{"key": "ac", "value": 1}, {"key": "save.wis", "value": 1}]}
+    },
+    {
+     "id": "sorc_devil_sight",
+     "name": "恶魔之瞳",
+     "level": 3,
+     "track": "evil",
+     "pick": true,
+     "description": "黑暗里也看得一清二楚：先攻 ＋2；攻击检定 ＋1。",
+     "grants": {"modifiers": [{"key": "initiative", "value": 2}, {"key": "attack", "value": 1}]}
+    },
+    {
+     "id": "sorc_surge",
+     "name": "魔力泉涌",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "魔力满到溢出：一环法术位上限 4；二环法术位上限 2。",
+     "grants": {"spell_slots": {"1": 4, "2": 2}}
+    },
+    {
+     "id": "sorc_twin",
+     "name": "精准魔力",
+     "level": 5,
+     "track": "common",
+     "pick": true,
+     "description": "让法术更难躲开：法术豁免难度 ＋1；奥秘检定 ＋2。",
+     "grants": {"modifiers": [{"key": "spell_dc", "value": 1}, {"key": "skill.arcana", "value": 2}]}
+    },
+    {
+     "id": "sorc_wings",
+     "name": "天使之翼",
+     "level": 5,
+     "track": "good",
+     "pick": true,
+     "description": "背后展开光的羽翼：所有豁免 ＋1；护甲等级 ＋1。",
+     "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "ac", "value": 1}]}
+    },
+    {
+     "id": "sorc_hell_pillar",
+     "name": "炼狱火柱",
+     "level": 5,
+     "track": "evil",
+     "pick": true,
+     "description": "地面裂开喷出地狱火：「炼狱火柱」：动作，目标敏捷豁免失败受 4d6 火焰伤害，成功减半（1 次，短休后恢复）。",
+     "grants": {
+      "features": [
+       {
+        "id": "hell_pillar",
+        "name": "炼狱火柱",
+        "type": "save_attack",
+        "action": "action",
+        "save": "dex",
+        "damage": "4d6",
+        "damage_type": "fire",
+        "uses": 1,
+        "recharge": "short_rest",
+        "ability": "cha",
+        "range": 30,
+        "half_on_save": true
+       }
+      ]
+     }
+    }
    ]
   }
- ]
+ ],
+ "feats": [
+  {"id": "feat_tough", "name": "健壮", "level": 4, "track": "common", "description": "比别人更能挨：每级生命值 ＋2（立即按当前等级补足）。", "grants": {"hp_per_level": 2}},
+  {
+   "id": "feat_alert",
+   "name": "警觉",
+   "level": 4,
+   "track": "common",
+   "description": "从不被打个措手不及：先攻 ＋5。",
+   "grants": {"modifiers": [{"key": "initiative", "value": 5}]}
+  },
+  {
+   "id": "feat_veteran",
+   "name": "百战老兵",
+   "level": 4,
+   "track": "common",
+   "description": "刀口舔血的经验：攻击检定 ＋1；伤害 ＋1。",
+   "grants": {"modifiers": [{"key": "attack", "value": 1}, {"key": "damage", "value": 1}]}
+  },
+  {
+   "id": "feat_resilient",
+   "name": "坚韧",
+   "level": 4,
+   "track": "common",
+   "description": "身体和心神都更扛得住：所有豁免 ＋1；体质豁免 ＋1。",
+   "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "save.con", "value": 1}]}
+  },
+  {
+   "id": "feat_charmer",
+   "name": "风情万种",
+   "level": 4,
+   "track": "common",
+   "description": "一颦一笑都是武器：获得表演熟练；说服检定 ＋2；欺瞒检定 ＋2。",
+   "grants": {"skill_profs": ["performance"], "modifiers": [{"key": "skill.persuasion", "value": 2}, {"key": "skill.deception", "value": 2}]}
+  },
+  {
+   "id": "feat_pure_heart",
+   "name": "圣洁之心",
+   "level": 4,
+   "track": "good",
+   "description": "善行让你问心无愧：所有豁免 ＋1；说服检定 ＋2；经验收入 ＋5%。",
+   "grants": {"modifiers": [{"key": "save.all", "value": 1}, {"key": "skill.persuasion", "value": 2}, {"key": "reward.xp", "value": 5}]}
+  },
+  {
+   "id": "feat_dark_mark",
+   "name": "黑暗印记",
+   "level": 4,
+   "track": "evil",
+   "description": "恶名本身就是武器：伤害 ＋1；威吓检定 ＋2；金币收入 ＋10%。",
+   "grants": {"modifiers": [{"key": "damage", "value": 1}, {"key": "skill.intimidation", "value": 2}, {"key": "reward.gold", "value": 10}]}
+  }
+ ],
+ "asi_levels": [4, 8, 12, 16, 19]
 }

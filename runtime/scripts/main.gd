@@ -95,6 +95,7 @@ func _ready() -> void:
 	_layout_for_size()
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_journal.connect(func(): journal.open(Game.state))
+	hud.open_levelup.connect(func(): sheet.open(Game.state, "levelup"))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
 	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))

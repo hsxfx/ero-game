@@ -10,6 +10,10 @@ extends RefCounted
 ##   them. Their grants (modifiers, features, spells, slots, proficiencies) stay on the creature.
 ## - Change class (转职): all class levels move to the new class. Multiclass (兼修): levels stay where
 ##   they are and future level-ups go to the new class. Either is allowed once per long rest.
+## - Level-up choices: skills with `pick: true` at the same class level form a choose-one set (options
+##   filtered by tendency, like everything else). Character levels in `asi_levels` give an ability bump
+##   (+2 to one score or +1 to two, max 20) or a feat instead. Pending choices are derived from levels;
+##   only the answers are stored (`picks_done`, `asi_done`), so saves and class changes stay consistent.
 
 const DEFAULTS_PATH := "res://data/classes.json"
 const TRACK_THRESHOLD := 10
@@ -18,17 +22,33 @@ const SKILL_TRACKS := ["common", "good", "evil"]
 const TRACK_MODES := ["auto", "pc", "good", "neutral", "evil"]
 const MOD_SOURCE := "class_skill"
 
-static var _defaults := []
+const ABILITY_MAX := 20
+const ASI_POINTS := 2
+
+static var _catalog := {}
 
 
-static func default_classes() -> Array:
-	if _defaults.is_empty():
+static func _data() -> Dictionary:
+	if _catalog.is_empty():
 		var f := FileAccess.open(DEFAULTS_PATH, FileAccess.READ)
 		if f != null:
 			var d = JSON.parse_string(f.get_as_text())
 			if d is Dictionary:
-				_defaults = d.get("classes", [])
-	return _defaults
+				_catalog = d
+	return _catalog
+
+
+static func default_classes() -> Array:
+	return _data().get("classes", [])
+
+
+## Feats offered instead of an ability bump; skill-shaped, `track` gates them like class skills.
+static func feats() -> Array:
+	return _data().get("feats", [])
+
+
+static func asi_levels() -> Array:
+	return _data().get("asi_levels", [4, 8, 12, 16, 19])
 
 
 ## Default catalog with pack classes merged over it by id: {class_id: class_def}.
@@ -49,6 +69,11 @@ static func skill_index(catalog: Dictionary) -> Dictionary:
 			var sd: Dictionary = s.duplicate(true)
 			sd["class"] = cid
 			out[str(s.id)] = sd
+	for ft in feats():
+		var fd: Dictionary = ft.duplicate(true)
+		fd["class"] = ""
+		fd["feat"] = true
+		out[str(ft.id)] = fd
 	return out
 
 
@@ -63,6 +88,9 @@ static func tendency_for(good_evil: int) -> String:
 ## Current tendency of a creature: the PC follows the alignment axis; others follow their
 ## `alignment_track` (pc = mirror the PC) or, when unset, the sign of their `values.good_evil`.
 static func tendency(state: GameState, c: Creature) -> String:
+	for flag in c.track_flags:
+		if state.flags.get(flag, false):
+			return str(c.track_flags[flag])
 	var mode := c.track_mode
 	if mode == "auto":
 		if c.id == state.pc_id():
@@ -99,6 +127,8 @@ static func sync(state: GameState, c: Creature) -> Array:
 		var lv := int(c.class_levels[cid])
 		for s in cdef.get("skills", []):
 			var st := str(s.get("track", "common"))
+			if s.get("pick", false):
+				continue
 			if int(s.get("level", 1)) <= lv and (st == "common" or st == track) and not (str(s.id) in c.learned_skills):
 				learn(state, c, str(s.id), true)
 				out.append(state.pack.class_skill(str(s.id)))
@@ -113,8 +143,20 @@ static func learn(state: GameState, c: Creature, sid: String, fresh: bool = true
 	var newly := not (sid in c.learned_skills)
 	if newly:
 		c.learned_skills.append(sid)
+		var per := int(s.get("grants", {}).get("hp_per_level", 0))
+		if per > 0:
+			c.max_hp += per * c.level
+			c.hp += per * c.level
 	apply_grants(state, c, s, fresh and newly)
 	return newly
+
+
+## Extra hit points per level from learned skills and feats (`grants.hp_per_level`).
+static func hp_bonus_per_level(state: GameState, c: Creature) -> int:
+	var n := 0
+	for sid in c.learned_skills:
+		n += int(state.pack.class_skill(str(sid)).get("grants", {}).get("hp_per_level", 0))
+	return n
 
 
 ## Applies a skill's grants. Safe to repeat (save load re-applies every learned skill).
@@ -233,6 +275,8 @@ static func track_name(state: GameState, cid: String, track: String) -> String:
 
 ## Where a skill comes from, e.g. "战士·守誓者 1 级".
 static func skill_source(state: GameState, s: Dictionary) -> String:
+	if s.get("feat", false):
+		return "专长"
 	var cid := str(s.get("class", ""))
 	var st := str(s.get("track", "common"))
 	var tname := "通用" if st == "common" else track_name(state, cid, st)
@@ -246,10 +290,259 @@ static func skill_lock_reason(state: GameState, c: Creature, s: Dictionary) -> S
 	var track := tendency(state, c)
 	var st := str(s.get("track", "common"))
 	var parts: Array = []
+	if s.get("feat", false):
+		return "" if track_ok(track, s) else "需要%s倾向" % Zh.track(str(s.get("track", "common")))
 	if int(c.class_levels.get(cid, 0)) < int(s.get("level", 1)):
 		parts.append("%s %d 级" % [class_label(state, cid), int(s.get("level", 1))])
+	if s.get("pick", false):
+		var done := str(c.picks_done.get("%s:%d" % [cid, int(s.get("level", 1))], ""))
+		if done != "":
+			return "同级进阶已选「%s」" % state.pack.class_skill(done).get("name", done)
 	if st != "common" and st != track:
 		parts.append("%s倾向" % Zh.track(st))
 	elif not class_allows(cdef, track):
 		parts.append("回到%s接纳的倾向" % class_label(state, cid))
+	if parts.is_empty() and s.get("pick", false):
+		return "进阶可选：到「升级」页选择"
 	return ("需要" + "、".join(parts)) if not parts.is_empty() else ""
+
+
+static func track_ok(track: String, s: Dictionary) -> bool:
+	var st := str(s.get("track", "common"))
+	return st == "common" or st == track
+
+
+# --- level-up choices --------------------------------------------------------
+
+## A choose-one set must offer 2-3 options on every tendency the class accepts (one option is not a
+## choice; more than three crowds a phone screen).
+static func pick_set_problems(cdef: Dictionary) -> Array:
+	var out: Array = []
+	var by_level := {}
+	for s in cdef.get("skills", []):
+		if s.get("pick", false):
+			var lv := int(s.get("level", 1))
+			if not by_level.has(lv):
+				by_level[lv] = []
+			by_level[lv].append(str(s.get("track", "common")))
+	for lv in by_level:
+		for t in cdef.get("allowed_tracks", TRACKS):
+			var n: int = by_level[lv].filter(func(x): return x == "common" or x == t).size()
+			if n < 2 or n > 3:
+				out.append("%d 级进阶在「%s」倾向下有 %d 个选项（需要 2–3 个）" % [lv, Zh.track(t), n])
+	return out
+
+## Unanswered choose-one sets: [{key, class, level, options: [skill], available: [skill]}].
+## A set is offered while the class accepts the creature's tendency and at least one option fits it.
+static func pending_picks(state: GameState, c: Creature) -> Array:
+	var out: Array = []
+	if c == null or state == null or state.pack == null:
+		return out
+	var track := tendency(state, c)
+	for cid in c.class_levels:
+		var cdef: Dictionary = state.pack.classes.get(cid, {})
+		if cdef.is_empty() or not class_allows(cdef, track):
+			continue
+		for lv in range(1, int(c.class_levels[cid]) + 1):
+			var key := "%s:%d" % [cid, lv]
+			if c.picks_done.has(key):
+				continue
+			var opts := pick_options(state, str(cid), lv)
+			var avail := opts.filter(func(x): return track_ok(track, x))
+			if not avail.is_empty():
+				out.append({"key": key, "class": str(cid), "level": lv, "options": opts, "available": avail})
+	return out
+
+
+## Every option of a class level's choose-one set, whatever the tendency (skill dicts with "class").
+static func pick_options(state: GameState, cid: String, lv: int) -> Array:
+	var out: Array = []
+	for s in state.pack.classes.get(cid, {}).get("skills", []):
+		if s.get("pick", false) and int(s.get("level", 1)) == lv:
+			out.append(state.pack.class_skill(str(s.id)))
+	return out
+
+
+## Learns the chosen option; returns "" or why it was refused.
+static func choose_pick(state: GameState, c: Creature, key: String, sid: String) -> String:
+	for p in pending_picks(state, c):
+		if p.key != key:
+			continue
+		for s in p.available:
+			if str(s.id) == sid:
+				c.picks_done[key] = sid
+				learn(state, c, sid, true)
+				state.add_journal("%s 在%s %d 级选择了「%s」。" % [c.name, class_label(state, p["class"]), p.level, s.get("name", sid)])
+				state.changed.emit()
+				return ""
+		return "这个选项不适合当前倾向"
+	return "没有待选的进阶"
+
+
+## The option a companion would take: its tendency's track skill first, else the first common one.
+static func recommended_pick(state: GameState, c: Creature, p: Dictionary) -> String:
+	var track := tendency(state, c)
+	for s in p.available:
+		if str(s.get("track", "common")) == track:
+			return str(s.id)
+	return str(p.available[0].id) if not p.available.is_empty() else ""
+
+
+## Character levels with an unanswered ability bump / feat choice.
+static func pending_asi(c: Creature) -> Array:
+	var out: Array = []
+	for lv in asi_levels():
+		if int(lv) <= c.level and not c.asi_done.has(str(int(lv))):
+			out.append(int(lv))
+	return out
+
+
+static func pending_count(state: GameState, c: Creature) -> int:
+	return pending_picks(state, c).size() + pending_asi(c).size()
+
+
+## "" when `bumps` ({ability: points}) is a legal ability bump for this creature.
+static func asi_problem(c: Creature, bumps: Dictionary) -> String:
+	var total := 0
+	for ab in bumps:
+		var n := int(bumps[ab])
+		if not ab in Srd.ABILITIES or n < 0 or n > ASI_POINTS:
+			return "无效的属性加值"
+		if int(c.abilities.get(ab, 10)) + n > ABILITY_MAX:
+			return "%s不能超过 %d" % [Zh.ability(ab), ABILITY_MAX]
+		total += n
+	if total != ASI_POINTS:
+		return "需要分配 %d 点（还剩 %d 点）" % [ASI_POINTS, ASI_POINTS - total]
+	return ""
+
+
+## Applies an ability bump at character level `lv`. A higher Constitution modifier raises max HP for
+## every level already gained (SRD rule).
+static func apply_asi(state: GameState, c: Creature, lv: int, bumps: Dictionary) -> String:
+	if not lv in pending_asi(c):
+		return "这一级没有待选的属性提升"
+	var why := asi_problem(c, bumps)
+	if why != "":
+		return why
+	var con_before := c.ability_mod("con")
+	var parts: Array = []
+	for ab in bumps:
+		if int(bumps[ab]) > 0:
+			c.abilities[ab] = int(c.abilities.get(ab, 10)) + int(bumps[ab])
+			parts.append("%s +%d" % [Zh.ability(ab), int(bumps[ab])])
+	var hp_gain := (c.ability_mod("con") - con_before) * c.level
+	if hp_gain > 0:
+		c.max_hp += hp_gain
+		c.hp += hp_gain
+	c.asi_done[str(lv)] = {"kind": "asi", "abilities": bumps.duplicate()}
+	state.add_journal("%s 在 %d 级提升了属性：%s。" % [c.name, lv, "、".join(parts)])
+	state.changed.emit()
+	return ""
+
+
+## Feats this creature may take now: not yet learned and fitting its tendency.
+static func feat_options(state: GameState, c: Creature) -> Array:
+	var track := tendency(state, c)
+	var out: Array = []
+	for ft in feats():
+		if not (str(ft.id) in c.learned_skills) and track_ok(track, ft):
+			out.append(state.pack.class_skill(str(ft.id)))
+	return out
+
+
+static func take_feat(state: GameState, c: Creature, lv: int, fid: String) -> String:
+	if not lv in pending_asi(c):
+		return "这一级没有待选的属性提升"
+	for ft in feat_options(state, c):
+		if str(ft.id) == fid:
+			c.asi_done[str(lv)] = {"kind": "feat", "skill": fid}
+			learn(state, c, fid, true)
+			state.add_journal("%s 在 %d 级获得专长「%s」。" % [c.name, lv, ft.get("name", fid)])
+			state.changed.emit()
+			return ""
+	return "这个专长现在不能选"
+
+
+## What a class level unlocks on each tendency, for previews: {common|good|evil: [skill]} where each
+## skill carries "pick" when it is one option of a choose-one set.
+static func level_preview(state: GameState, cid: String, lv: int) -> Dictionary:
+	var out := {"common": [], "good": [], "evil": []}
+	for s in state.pack.classes.get(cid, {}).get("skills", []):
+		if int(s.get("level", 1)) == lv:
+			out[str(s.get("track", "common"))].append(state.pack.class_skill(str(s.id)))
+	return out
+
+
+## Skills a change / multiclass into `target` would learn right away on the current tendency.
+static func change_preview(state: GameState, c: Creature, target: String, mode: String) -> Array:
+	var cdef: Dictionary = state.pack.classes.get(target, {})
+	var track := tendency(state, c)
+	if cdef.is_empty() or not class_allows(cdef, track):
+		return []
+	var lv := maxi(total_levels(c), c.level) if mode == "change" else int(c.class_levels.get(target, 0))
+	var out: Array = []
+	for s in cdef.get("skills", []):
+		if not s.get("pick", false) and int(s.get("level", 1)) <= lv and track_ok(track, s) and not (str(s.id) in c.learned_skills):
+			out.append(state.pack.class_skill(str(s.id)))
+	return out
+
+
+## Choose-one sets a change / multiclass into `target` would open for picking.
+static func change_pick_count(state: GameState, c: Creature, target: String, mode: String) -> int:
+	var cdef: Dictionary = state.pack.classes.get(target, {})
+	var track := tendency(state, c)
+	if cdef.is_empty() or not class_allows(cdef, track):
+		return 0
+	var lv := maxi(total_levels(c), c.level) if mode == "change" else int(c.class_levels.get(target, 0))
+	var n := 0
+	for l in range(1, lv + 1):
+		if not c.picks_done.has("%s:%d" % [target, l]) and pick_options(state, target, l).any(func(x): return track_ok(track, x)):
+			n += 1
+	return n
+
+
+## Why an option of a choose-one set (or a feat) can't be taken on the current tendency ("" if it can).
+static func option_lock_reason(state: GameState, c: Creature, s: Dictionary) -> String:
+	var st := str(s.get("track", "common"))
+	if track_ok(tendency(state, c), s):
+		return ""
+	return "需要%s倾向（善恶 %s %+d）" % [Zh.track(st), "≥" if st == "good" else "≤", TRACK_THRESHOLD if st == "good" else -TRACK_THRESHOLD]
+
+
+## Answers every pending choice the way a companion would: recommended picks, and an ability bump
+## on the class's primary ability (+2, or +1/+1 when that would pass the cap). Returns how many.
+static func auto_resolve(state: GameState, c: Creature) -> int:
+	var n := 0
+	var guard := 0
+	while guard < 40:
+		guard += 1
+		var picks := pending_picks(state, c)
+		if picks.is_empty():
+			break
+		if choose_pick(state, c, picks[0].key, recommended_pick(state, c, picks[0])) != "":
+			break
+		n += 1
+	for lv in pending_asi(c):
+		if apply_asi(state, c, lv, recommended_asi(state, c)) == "":
+			n += 1
+	return n
+
+
+static func recommended_asi(state: GameState, c: Creature) -> Dictionary:
+	var prim: Array = state.pack.class_def(c.current_class).get("start", {}).get("primary", [])
+	var order: Array = prim.duplicate()
+	var rest: Array = Srd.ABILITIES.duplicate()
+	rest.sort_custom(func(a, b): return int(c.abilities.get(a, 10)) > int(c.abilities.get(b, 10)))
+	for a in rest:
+		if not a in order:
+			order.append(a)
+	for a in order:
+		if int(c.abilities.get(a, 10)) + ASI_POINTS <= ABILITY_MAX:
+			return {a: ASI_POINTS}
+	var out := {}
+	for a in order:
+		if int(c.abilities.get(a, 10)) < ABILITY_MAX:
+			out[a] = 1
+			if out.size() == ASI_POINTS:
+				return out
+	return out

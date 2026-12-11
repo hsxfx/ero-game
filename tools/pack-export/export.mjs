@@ -352,7 +352,10 @@ const TRAIT_NAMES = {
   surrenders_at_quarter_hp: '残血求饶',
 };
 const ROLE = { tank: 'tank', dps: 'damage', support: 'support', control: 'control', none: '' };
-const HP_PER_LEVEL = { fighter: 6, ranger: 6, barbarian: 7, rogue: 5, cleric: 5, bard: 5, wizard: 4, paladin: 6 };
+const HP_PER_LEVEL = {
+  barbarian: 7, druid: 5, monk: 5,
+  ...Object.fromEntries(JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/classes.json'), 'utf8')).classes.map((k) => [k.id, k.hp_per_level])),
+};
 function mapAttacks(list = [], ownerId) {
   return list.map((a, i) => {
     const ranged = !!a.ranged;
@@ -379,6 +382,7 @@ const charsOut = characters.map((c) => {
   };
   if (c.class) Object.assign(out, { class: c.class.id, level: c.class.level, hp_per_level: HP_PER_LEVEL[c.class.id] ?? 5 });
   if (c.class?.track && c.class.track !== 'auto') out.alignment_track = c.class.track;
+  if (c.class?.trackFlags && Object.keys(c.class.trackFlags).length) out.track_flags = c.class.trackFlags;
   if (c.class?.learned?.length) out.learned_skills = c.class.learned;
   if (c.proficiencyBonus) out.proficiency_bonus = c.proficiencyBonus;
   out.abilities = c.abilities;
