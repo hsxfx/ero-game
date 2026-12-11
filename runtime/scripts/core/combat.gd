@@ -114,6 +114,7 @@ func _arrive(c: Creature) -> void:
 	if pos <= turn_index:
 		turn_index += 1
 	_say("%s 加入战斗！（先攻 %d）" % [c.name, initiative[c.id]], {"type": "arrive", "id": c.id})
+	_boss_intro()
 
 
 ## Brings in every wave due by `rnd`.
@@ -231,11 +232,7 @@ func start() -> void:
 	round_num = 1
 	turn_index = -1
 	_say("—— 第 1 轮 ——")
-	var b := boss()
-	if b != null:
-		_ref(["house_boss_fights"])
-		if str(boss_rule.get("intro_bark", "")) != "":
-			_say("◆ " + str(boss_rule.intro_bark), {"type": "bark", "id": b.id})
+	_boss_intro()
 	if not terrain.is_empty():
 		_ref(["house_terrain"])
 		_say("地形：" + "；".join(terrain.map(func(t): return terrain_text(t))))
@@ -453,8 +450,8 @@ func deal_damage(src: Creature, t: Creature, amount: int, damage_type: String, c
 		adj = t.hp + t.temp_hp - 1
 		_say("%s 收住力道，给 %s 留了一条活路。" % [src.name, t.name], {"type": "pulled_blow", "id": t.id})
 	var dealt := t.take_damage(adj, crit)
-	_check_surrender(t)
 	_check_phases()
+	_check_surrender(t)
 	if src != null:
 		last_target_of[src.id] = t.id
 		last_attacker_of[t.id] = src.id
@@ -1188,6 +1185,17 @@ func boss() -> Creature:
 		if not c.dead and not c.is_party() and str(c.data.get("id", c.id)) == ref:
 			return c
 	return null
+
+
+## Logs the boss's intro bark once, when it is first on the field (at the start or on arrival).
+func _boss_intro() -> void:
+	var b := boss()
+	if b == null or phases_done.has("intro"):
+		return
+	phases_done["intro"] = true
+	_ref(["house_boss_fights"])
+	if str(boss_rule.get("intro_bark", "")) != "":
+		_say("◆ " + str(boss_rule.intro_bark), {"type": "bark", "id": b.id})
 
 
 func _round_start() -> void:

@@ -288,3 +288,29 @@ func test_field_text_shows_terrain_and_legendary() -> void:
 	ok(not CombatPanel.field_text(cb).contains("泼洒的灯油"), "dormant hazard hidden")
 	cb.deal_damage(null, boss, boss.max_hp - boss.max_hp / 2, "piercing")
 	ok(CombatPanel.field_text(cb).contains("传奇动作 1/1"), "legendary points shown")
+
+
+func test_late_boss_barks_on_arrival_and_phase_precedes_surrender() -> void:
+	var ctx := _hexer(13)
+	var s: GameState = ctx[0]
+	var cb := Combat.new(ctx[3])
+	var enc: Dictionary = s.pack.encounter("alley_hexer").duplicate(true)
+	var roster := SceneRunner.build_roster(s.pack, enc.monsters)
+	var hexer: Creature = roster[0]
+	cb.setup(s.party(), [roster[1]], enc)
+	cb.surrender_rule = {"ref": "thornback_hexer", "hp_fraction": 0.25}
+	cb.add_reinforcement(hexer, 2)
+	cb.start()
+	eq(_count(cb, "又来几个送上门的"), 0, "no intro before the boss arrives")
+	cb._arrivals(2)
+	eq(_count(cb, "又来几个送上门的"), 1, "intro bark on arrival")
+	cb.deal_damage(null, hexer, hexer.hp - 1, "piercing")
+	var lines: Array = cb.combat_log
+	var bark := -1
+	var yielded := -1
+	for i in lines.size():
+		if lines[i].contains("踢翻油灯") and bark < 0:
+			bark = i
+		if lines[i].contains("投降") and yielded < 0:
+			yielded = i
+	ok(bark >= 0 and yielded > bark, "phase bark logged before the surrender (%d, %d)" % [bark, yielded])
