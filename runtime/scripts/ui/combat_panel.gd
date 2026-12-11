@@ -113,7 +113,7 @@ func _render_roster() -> void:
 		if c.is_conscious() and not foes.is_empty():
 			status += " ⚔ " + ", ".join(foes.map(func(o): return o.name.split(" ")[0]))
 		var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
-		var nm := UiKit.label("%s%s  (%d)  AC %d  %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col)
+		var nm := UiKit.label("%s%s  (%d)  AC %d  %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nm)
 		row.add_child(_bar(c))

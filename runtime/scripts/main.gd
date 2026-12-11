@@ -3,6 +3,7 @@ extends Node
 ## exploration map -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
 ##
 ## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK".
+## `-- --demo` plays a paced, visible tour of the placeholder chapter for screen captures.
 
 var world: ChapterWorld
 var ui: CanvasLayer
@@ -62,6 +63,8 @@ func _ready() -> void:
 		_smoke_test.call_deferred()
 		return
 	_show_title()
+	if "--demo" in OS.get_cmdline_user_args():
+		_demo.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -81,7 +84,7 @@ func _toast(t: String) -> void:
 func _show_error() -> void:
 	var p := PanelContainer.new()
 	p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	var l := UiKit.label("No playable content pack.\n\n" + "\n".join(Game.load_errors), 16)
+	var l := UiKit.label("No playable content pack.\n\n" + "\n".join(Game.load_errors), 16, UiKit.TEXT, true)
 	l.custom_minimum_size.x = 800
 	p.add_child(l)
 	root_ui.add_child(p)
@@ -102,8 +105,8 @@ func _show_title() -> void:
 	v.custom_minimum_size.x = 520
 	center.add_child(v)
 	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))
-	v.add_child(UiKit.label(Game.pack.title, 24))
-	v.add_child(UiKit.label("Pack %s v%s · schema %s\n%s" % [Game.pack.id, Game.pack.version, Game.pack.schema_version, Game.pack_path], 13, UiKit.MUTED))
+	v.add_child(UiKit.label(Game.pack.title, 24, UiKit.TEXT, true))
+	v.add_child(UiKit.label("Pack %s v%s · schema %s\n%s" % [Game.pack.id, Game.pack.version, Game.pack.schema_version, Game.pack_path], 13, UiKit.MUTED, true))
 	v.add_child(UiKit.label("Adults only. All characters are 18+.", 14, UiKit.MUTED))
 	v.add_child(UiKit.button("New Game", _new_game))
 	var cont := UiKit.button("Continue (autosave)", func(): if Game.load_game().ok: _enter_chapter())
@@ -205,3 +208,84 @@ func _smoke_test() -> void:
 	var ok: bool = sr.ok and lr.ok and Game.state.party_ids.size() >= 2 and Game.state.used_rules.size() > 5
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
+
+
+# --- demo tour (screen capture) ----------------------------------------------
+
+func _wait(t: float) -> void:
+	await get_tree().create_timer(t).timeout
+
+
+func _demo_choose(i: int, pause: float = 2.2) -> void:
+	if Game.runner.active and i < Game.runner.view().choices.size():
+		Game.runner.choose(i)
+	await _wait(pause)
+
+
+func _demo_fight(turn_pause: float) -> void:
+	var n := 0
+	while combat.cb != null and combat.cb.outcome == "" and n < 80:
+		n += 1
+		var cb := combat.cb
+		if cb.is_player_turn():
+			var foes := cb.opponents_of(cb.pc())
+			if not foes.is_empty():
+				cb.act_attack(cb.current(), foes[0].id)
+			combat._refresh()
+			await _wait(turn_pause)
+			cb.end_turn()
+		cb.run_until_player()
+		combat._refresh()
+		await _wait(turn_pause)
+	await _wait(1.5)
+	if combat.cb != null:
+		combat._finish()
+	await _wait(2.0)
+
+
+func _demo() -> void:
+	SaveManager.save_dir = "user://demo_saves"
+	await _wait(2.5)
+	Game.new_game(7)
+	_enter_chapter()
+	await _wait(2.5)
+	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
+	await _wait(3.0)
+	await _demo_choose(0)
+	Game.runner.start("lyra_intro")
+	await _wait(2.5)
+	await _demo_choose(1, 3.0)
+	await _demo_choose(0)
+	Game.runner.start("mirelle_intro")
+	await _wait(2.0)
+	await _demo_choose(0)
+	while Game.runner.active and Game.runner.view().choices.size() > 0:
+		await _demo_choose(0, 1.2)
+	Game.state.flags["heard_rumor"] = true
+	Game.runner.start("brawl_start")
+	await _wait(2.5)
+	await _demo_choose(0, 1.0)
+	await _demo_fight(0.9)
+	for _i in 3:
+		if Game.runner.active and Game.runner.view().choices.size() > 0:
+			await _demo_choose(0, 3.0)
+	Game.state.set_mode("lyra", "attack")
+	Game.runner.start("hexer_meet")
+	await _wait(3.0)
+	await _demo_choose(0, 1.0)
+	await _demo_fight(0.9)
+	if Game.runner.active:
+		await _demo_choose(0, 2.0)
+	Game.runner.start("lyra_backroom")
+	await _wait(3.5)
+	await _demo_choose(Game.runner.view().choices.size() - 1, 3.0)
+	sheet.open(Game.state)
+	await _wait(3.5)
+	sheet.visible = false
+	wiki_panel.open("opportunity_attacks")
+	await _wait(3.5)
+	wiki_panel.open("spell_hold_person")
+	await _wait(3.0)
+	wiki_panel.visible = false
+	await _wait(1.5)
+	get_tree().quit(0)
