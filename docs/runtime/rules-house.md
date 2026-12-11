@@ -1,6 +1,6 @@
 # House rules (not SRD)
 
-ero-game layers these on SRD 5.1. All are data-driven by the pack, and each one has an entry in the in-game wiki marked "house rule".
+The runtime layers these on SRD 5.1. All are data-driven by the pack, and each one has an entry in the in-game wiki marked "house rule".
 
 ## Charm and stamina
 

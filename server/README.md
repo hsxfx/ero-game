@@ -1,4 +1,4 @@
-# ero-game sync server
+# Sync server
 
 Single-user save sync for the Godot runtime, plus static hosting for the web build. Node 22,
 no dependencies. API contract: [`docs/runtime/save-sync-api.md`](../docs/runtime/save-sync-api.md).
