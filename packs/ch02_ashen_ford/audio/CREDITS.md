@@ -13,8 +13,8 @@
 
 | 槽位 | 中文名 | 类型 | 占位配方 |
 | --- | --- | --- | --- |
-| `ashen_ford.scene_bgm` | 灰烬渡口·河风 | 场景音乐 | pad |
-| `ashen_ford.scene_bgm.night` | 灰烬渡口·夜泊 | 场景音乐 | pad |
-| `toll_house.scene_bgm` | 收费站·账本与秤 | 场景音乐 | pad |
+| `ashen_ford.scene_bgm` | 灰烬渡口·河风 | 场景音乐 | drone + river |
+| `ashen_ford.scene_bgm.night` | 灰烬渡口·夜泊 | 场景音乐 | lute + river |
+| `toll_house.scene_bgm` | 收费站·账本与秤 | 场景音乐 | lute + crowd |
 | `warehouse_raid.combat_bgm` | 仓库突袭 | 战斗音乐 | pulse |
-| `river_night.intimate_ambience` | 河夜微澜 | 亲密氛围 | warm_bed |
+| `river_night.intimate_ambience` | 河夜微澜 | 亲密氛围 | warm_bed + river |

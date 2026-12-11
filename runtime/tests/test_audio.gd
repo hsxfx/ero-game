@@ -62,7 +62,8 @@ func test_placeholder_streams_loop_seamlessly() -> void:
 	if st is AudioStreamWAV:
 		var w := st as AudioStreamWAV
 		eq(w.loop_mode, AudioStreamWAV.LOOP_FORWARD, "bgm loops")
-		eq(w.data.size(), 8 * AudioSynth.RATE * 2, "8 s of 16-bit mono")
+		var secs := float(a.slots["silverbranch_tavern.scene_bgm"].placeholder.seconds)
+		eq(w.data.size(), int(secs * AudioSynth.RATE) * 2, "recipe length of 16-bit mono")
 		var first := w.data.decode_s16(0)
 		var last := w.data.decode_s16(w.data.size() - 2)
 		ok(absi(first - last) < 2500, "loop seam is continuous (%d vs %d)" % [first, last])
@@ -79,6 +80,56 @@ func test_every_preset_renders() -> void:
 	var a := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
 	var b := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
 	eq(a.data, b.data, "deterministic per seed key")
+
+
+
+func test_triads_follow_the_mode() -> void:
+	eq(AudioSynth._triad(1, "major"), [0, 4, 7], "I")
+	eq(AudioSynth._triad(6, "major"), [9, 12, 16], "vi")
+	eq(AudioSynth._triad(5, "minor"), [7, 10, 14], "v in natural minor")
+	eq(AudioSynth._triad(7, "minor"), [10, 14, 17], "VII")
+
+
+func test_mood_recipes_render_and_differ() -> void:
+	var recs := [
+		{"preset": "lute", "progression": [1, 4, 5, 1], "bpm": 96, "seconds": 3},
+		{"preset": "drone", "tension": 2, "seconds": 3},
+		{"preset": "bells", "strikes": 3, "seconds": 3},
+		{"preset": "pad", "progression": [1, 6, 4, 5], "seconds": 3},
+		{"preset": "pulse", "style": "war", "seconds": 3},
+		{"preset": "pulse", "style": "tense", "seconds": 3},
+		{"preset": "silence", "bed": "rain", "seconds": 3},
+	]
+	var seen := {}
+	for r in recs:
+		var w := AudioSynth.render(r, "mood")
+		eq(w.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s loops" % str(r))
+		eq(w.data.size(), int(3 * AudioSynth.RATE) * 2, "%s loop length" % str(r))
+		ok(not seen.has(w.data), "%s sounds different from the others" % str(r))
+		seen[w.data] = true
+	for bed in AudioSynth.BEDS:
+		var plain := AudioSynth.render({"preset": "pad", "seconds": 2}, "b")
+		var mixed := AudioSynth.render({"preset": "pad", "seconds": 2, "bed": bed}, "b")
+		ok(plain.data != mixed.data, "bed %s is audible" % bed)
+		eq(mixed.data, AudioSynth.render({"preset": "pad", "seconds": 2, "bed": bed}, "b").data, "bed %s deterministic" % bed)
+
+
+## Scenes within a chapter should not all share one placeholder sound.
+func test_scene_placeholders_vary_per_pack() -> void:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell"]:
+		var p := _load(pid)
+		if p == null:
+			continue
+		var kinds := {}
+		var scenes := 0
+		for id in p.audio.slots:
+			var slot: Dictionary = p.audio.slots[id]
+			if str(slot.type) != "scene_bgm" or slot.has("file"):
+				continue
+			scenes += 1
+			var ph: Dictionary = slot.get("placeholder", {})
+			kinds["%s+%s" % [ph.get("preset", ""), ph.get("bed", "")]] = true
+		ok(kinds.size() >= mini(scenes, 3), "%s: %d scene placeholders use %d distinct recipes" % [pid, scenes, kinds.size()])
 
 
 func test_license_rules() -> void:

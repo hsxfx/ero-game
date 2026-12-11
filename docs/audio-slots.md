@@ -87,8 +87,11 @@ packs/<pack_id>/audio/
 | `preset` | 适合 | 主要参数 |
 | --- | --- | --- |
 | `silence` | 需要“静场”的槽位 | `seconds` |
-| `pad` | 场景音乐 | `root_hz` 根音频率、`mode`（`major` 大调 / `minor` 小调）、`seconds`（1–30） |
-| `pulse` | 战斗音乐 | `root_hz`、`mode`、`bpm`、`seconds` |
+| `pad` | 场景音乐（铺底和声） | `root_hz` 根音频率、`mode`（`major` 大调 / `minor` 小调）、`seconds`（1–30）；可选 `progression` 和弦进行 |
+| `lute` | 酒馆、渔村、夜泊等有“人味”的场景 | 拨弦琶音：`root_hz`、`mode`、`bpm`、`progression`（默认 `[1, 4, 5, 1]`）、`seconds` |
+| `drone` | 地窖、废墟、走私船、神殿等压抑或肃穆的场景 | 低音长音：`root_hz`、`tension`（`0` 纯五度 / `1` 小二度摩擦 / `2` 三全音）、`seconds` |
+| `bells` | 灯塔、沉钟、神殿等空旷神秘的场景 | 稀疏钟声：`root_hz`、`mode`、`strikes` 每轮敲击次数、可选 `notes`（半音列表）、`seconds` |
+| `pulse` | 战斗音乐 | `root_hz`、`mode`、`bpm`、`style`（`drive` 每拍底鼓 / `war` 战鼓与通鼓 / `tense` 压低和声与十六分滴答）、`seconds` |
 | `noise_bed` | 风声、水声、人声嘈杂等环境底 | `color`（`dark` / `bright`）、`swells` 每轮起伏次数、`seconds` |
 | `warm_bed` | 亲密氛围 | `root_hz`、`breaths` 每轮呼吸起伏次数、`heartbeat_bpm`（0 为关闭心跳）、`seconds` |
 | `blip` | 按键音 | `root_hz`、`ms` |
@@ -96,6 +99,22 @@ packs/<pack_id>/audio/
 | `chime` | 胜利 / 败退 | `root_hz`、`notes`（相对根音的半音列表，如 `[0, 4, 7, 12]` 上行、`[7, 3, 0]` 下行） |
 
 所有配方都可加 `gain`（0–1，默认 0.5）。
+
+**和弦进行** `progression`：用所选调式的级数（1–7）写，如大调 `[1, 4, 5, 1]`（I–IV–V–I）、`[1, 6, 4, 5]`；小调 `[1, 6, 7, 1]`。每个和弦平均分配循环时长，最后一个和弦会过渡回第一个，所以循环点正好落在换和弦处。
+
+**环境层** `bed`：任何循环配方都可以叠一层环境声，`bed_level`（0–1，默认 0.35）控制音量。
+
+| `bed` | 声音 | 常用于 |
+| --- | --- | --- |
+| `fire` | 柴火噼啪 | 酒馆夜晚、烛光亲密场景 |
+| `crowd` | 人声嘈杂 | 白天酒馆、收费站、水手酒馆 |
+| `wind` | 起伏的风 | 城门、崖顶、灯塔 |
+| `river` | 流水 | 渡口、河边 |
+| `surf` | 海浪起落 | 港口、海岛、船上 |
+| `drip` | 带回声的滴水 | 地窖、沉没的大殿 |
+| `rain` | 雨声 | 雨夜场景 |
+
+挑配方时先读槽位 `brief` 里的情绪和乐器：同一章里不同场景尽量用不同的 `preset` + `bed` 组合，玩家切换场景时能立刻听出变化（`runtime/tests/test_audio.gd` 会检查每章至少三种组合）。`bpm` 可以照抄 `brief.tempo_bpm`；`lute` 的 `seconds` 取能整除小节的长度（如 96 bpm、4 个和弦用 10 秒）听起来最自然。
 
 试听占位音：
 

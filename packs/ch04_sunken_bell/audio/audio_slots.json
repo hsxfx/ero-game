@@ -20,10 +20,13 @@
     ]
    },
    "placeholder": {
-    "preset": "pad",
+    "preset": "bells",
     "root_hz": 164.81,
     "mode": "minor",
-    "seconds": 10
+    "strikes": 3,
+    "seconds": 12,
+    "bed": "surf",
+    "bed_level": 0.45
    }
   },
   {
@@ -47,7 +50,15 @@
     "preset": "pad",
     "root_hz": 138.59,
     "mode": "minor",
-    "seconds": 12
+    "progression": [
+     1,
+     6,
+     4,
+     5
+    ],
+    "seconds": 14,
+    "bed": "surf",
+    "bed_level": 0.3
    }
   },
   {
@@ -67,10 +78,12 @@
     ]
    },
    "placeholder": {
-    "preset": "pad",
-    "root_hz": 185.0,
-    "mode": "minor",
-    "seconds": 10
+    "preset": "drone",
+    "root_hz": 92.5,
+    "tension": 0,
+    "seconds": 12,
+    "bed": "wind",
+    "bed_level": 0.5
    }
   },
   {
@@ -90,10 +103,19 @@
     ]
    },
    "placeholder": {
-    "preset": "pad",
+    "preset": "lute",
     "root_hz": 220.0,
     "mode": "major",
-    "seconds": 8
+    "bpm": 92,
+    "progression": [
+     1,
+     4,
+     6,
+     5
+    ],
+    "seconds": 10.43,
+    "bed": "surf",
+    "bed_level": 0.2
    }
   },
   {
@@ -113,10 +135,12 @@
     ]
    },
    "placeholder": {
-    "preset": "pad",
-    "root_hz": 123.47,
-    "mode": "minor",
-    "seconds": 12
+    "preset": "drone",
+    "root_hz": 61.74,
+    "tension": 2,
+    "seconds": 14,
+    "bed": "drip",
+    "bed_level": 0.5
    }
   },
   {
@@ -140,7 +164,8 @@
     "root_hz": 87.31,
     "mode": "minor",
     "bpm": 138,
-    "seconds": 8
+    "style": "war",
+    "seconds": 6.96
    }
   },
   {
@@ -160,11 +185,13 @@
     ]
    },
    "placeholder": {
-    "preset": "warm_bed",
-    "root_hz": 110.0,
+    "preset": "bells",
+    "root_hz": 261.63,
+    "mode": "major",
+    "strikes": 2,
     "seconds": 12,
-    "heartbeat_bpm": 56,
-    "breaths": 4
+    "bed": "surf",
+    "bed_level": 0.35
    }
   }
  ],

@@ -21,10 +21,19 @@
     "notes": "可无缝循环；开头结尾同调同速"
    },
    "placeholder": {
-    "preset": "pad",
+    "preset": "lute",
     "root_hz": 196.0,
     "mode": "major",
-    "seconds": 8
+    "bpm": 96,
+    "progression": [
+     1,
+     4,
+     5,
+     1
+    ],
+    "seconds": 10,
+    "bed": "crowd",
+    "bed_level": 0.2
    }
   },
   {
@@ -46,10 +55,19 @@
     "notes": "主菜单与第一章地图也用这首"
    },
    "placeholder": {
-    "preset": "pad",
+    "preset": "lute",
     "root_hz": 174.61,
     "mode": "major",
-    "seconds": 10
+    "bpm": 72,
+    "progression": [
+     1,
+     6,
+     4,
+     5
+    ],
+    "seconds": 13.33,
+    "bed": "fire",
+    "bed_level": 0.3
    }
   },
   {
@@ -72,7 +90,15 @@
     "preset": "pad",
     "root_hz": 220.0,
     "mode": "minor",
-    "seconds": 8
+    "progression": [
+     1,
+     6,
+     7,
+     1
+    ],
+    "seconds": 12,
+    "bed": "wind",
+    "bed_level": 0.35
    }
   },
   {
@@ -92,10 +118,12 @@
     ]
    },
    "placeholder": {
-    "preset": "pad",
-    "root_hz": 146.83,
-    "mode": "minor",
-    "seconds": 8
+    "preset": "drone",
+    "root_hz": 73.42,
+    "tension": 1,
+    "seconds": 12,
+    "bed": "drip",
+    "bed_level": 0.45
    }
   },
   {
@@ -119,7 +147,8 @@
     "root_hz": 110.0,
     "mode": "minor",
     "bpm": 132,
-    "seconds": 8
+    "style": "tense",
+    "seconds": 7.27
    }
   },
   {
@@ -143,6 +172,7 @@
     "root_hz": 98.0,
     "mode": "minor",
     "bpm": 120,
+    "style": "war",
     "seconds": 8
    }
   },
@@ -167,7 +197,9 @@
     "preset": "warm_bed",
     "root_hz": 130.81,
     "seconds": 8,
-    "heartbeat_bpm": 64
+    "heartbeat_bpm": 64,
+    "bed": "fire",
+    "bed_level": 0.2
    }
   },
   {
