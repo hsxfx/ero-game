@@ -13,6 +13,7 @@ var dialogue: DialoguePanel
 var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
+var sync_panel: SyncPanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -40,21 +41,24 @@ func _ready() -> void:
 	root_ui.add_child(sheet)
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
+	sync_panel = SyncPanel.new()
+	root_ui.add_child(sync_panel)
 	toast = UiKit.label("", 16, UiKit.ACCENT_2)
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel]:
+	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel]:
 		p.visible = false
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): Game.save_game("slot1"))
 	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
-	hud.sync_pressed.connect(func(): Game.push_save("slot1"))
+	hud.sync_pressed.connect(func(): sync_panel.open())
+	sync_panel.closed.connect(func(): if title != null and title.visible: _show_title())
 	hud.menu_pressed.connect(_show_title)
 	Game.toast.connect(_toast)
-	Game.sync.completed.connect(func(op, okk, code, _b): _toast("同步%s：%s（%d）" % [str({"push": "上传", "pull": "下载", "list": "列表", "delete": "删除"}.get(op, op)), "成功" if okk else "失败", code]))
+	Game.sync.completed.connect(func(op, okk, code, _b): if op != "list": _toast("同步%s：%s（%d）" % [str({"push": "上传", "pull": "下载", "delete": "删除"}.get(op, op)), "成功" if okk else "失败", code]))
 
 	if not Game.boot_pack():
 		_show_error()
@@ -73,7 +77,7 @@ func _process(delta: float) -> void:
 		if _toast_t <= 0:
 			toast.text = ""
 	if world != null:
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and (title == null or not title.visible)
 
 
 func _toast(t: String) -> void:
@@ -133,6 +137,7 @@ func _show_title() -> void:
 	load1.disabled = not FileAccess.file_exists(SaveManager.slot_path("slot1"))
 	v.add_child(load1)
 	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
+	v.add_child(UiKit.button("云同步", func(): sync_panel.open()))
 	if Game.state != null:
 		v.add_child(UiKit.button("返回游戏", func(): title.visible = false; hud.visible = true))
 	root_ui.add_child(bg)

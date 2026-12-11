@@ -1,0 +1,13 @@
+{
+  "name": "ero-game-sync-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-user save-sync server for ero-game; also serves the web build.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

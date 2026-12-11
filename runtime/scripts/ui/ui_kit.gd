@@ -34,8 +34,14 @@ static func style(color: Color, radius: int = 10, border: Color = Color.TRANSPAR
 	return s
 
 
+## Embedded Noto Sans SC subset with symbol fallbacks; web builds have no system CJK font.
+static func ui_font() -> Font:
+	return load("res://fonts/ui_font.tres")
+
+
 static func make_theme() -> Theme:
 	var t := Theme.new()
+	t.default_font = ui_font()
 	t.default_font_size = 18
 	t.set_stylebox("panel", "PanelContainer", style(PANEL, 14, Color("#4a3560")))
 	t.set_stylebox("normal", "Button", style(Color("#3a2850"), 8, Color("#5a4278"), 10))

@@ -35,7 +35,7 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 | `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `game_state.gd`, `rules_wiki.gd` |
 | `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd` |
 | `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
-| `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sketch) |
+| `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sync with [`server/`](../../server), settings in `user://sync.cfg`) |
 | `scripts/ui/`, `scripts/world/`, `scripts/main.gd` | Code-built UI and the exploration map |
 | `data/srd/rules_wiki.json` | In-game rules reference (SRD 5.1 paraphrase, CC-BY-4.0) + house rules |
 | `packs/placeholder/` | Bundled placeholder chapter |
@@ -74,7 +74,11 @@ You need Godot 4.3 export templates. Android also needs the Android SDK path and
 
 ## Saves and sync
 
-Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. The HTTP sync contract for the future server: [`save-sync-api.md`](save-sync-api.md).
+Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. 云同步 (title screen, or 同步 in the top bar) uploads and downloads slots through the single-user server in [`server/`](../../server), which also hosts the web build; contract: [`save-sync-api.md`](save-sync-api.md). Server address and token stay in `user://sync.cfg` on the device. The web build defaults to the page's own origin.
+
+## Fonts
+
+Every build embeds `runtime/fonts/ui_font.tres`: a Noto Sans SC subset (GB2312 plus every character the runtime and packs use) with Noto Sans Symbols fallbacks. Web exports cannot fall back to system fonts, so without it zh-CN text renders as boxes. CI runs `tools/runtime-check/font_coverage.py`; when it reports a missing character, rebuild with `tools/fonts/build_cjk_subset.py`.
 
 ## Art
 

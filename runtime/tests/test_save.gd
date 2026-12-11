@@ -81,3 +81,38 @@ func test_sync_unconfigured() -> void:
 	eq(c.url("/saves/a"), "http://localhost:8787/v1/saves/a", "url join")
 	ok(c.headers().has("Authorization: Bearer tok"), "auth header")
 	c.free()
+
+
+func test_sync_config_persists() -> void:
+	var old := SyncClient.config_path
+	SyncClient.config_path = "user://test_sync_%d.cfg" % Time.get_ticks_usec()
+	var a := SyncClient.new()
+	a.configure(" http://10.0.0.2:8787/ ", " secret-token ")
+	a.known_revisions = {"slot1": 4}
+	a.save_config()
+	var b := SyncClient.new()
+	b.load_config()
+	eq(b.base_url, "http://10.0.0.2:8787", "url trimmed and kept")
+	eq(b.token, "secret-token", "token kept")
+	eq(b.device_id, a.device_id, "device id stable")
+	eq(b.device_id.length(), 16, "random device id")
+	eq(int(b.known_revisions.slot1), 4, "revisions kept")
+	DirAccess.remove_absolute(SyncClient.config_path)
+	SyncClient.config_path = old
+	a.free()
+	b.free()
+
+
+func test_sync_accept_pulled() -> void:
+	var ctx := new_state(1)
+	var env := SaveManager.make_envelope(ctx[0], "slot1", 5)
+	var wire: Dictionary = JSON.parse_string(JSON.stringify(env))
+	wire.base_revision = 4
+	var got := SyncClient.accept_pulled("slot1", wire)
+	ok(not got.has("error"), "valid pull accepted: %s" % str(got.get("error", "")))
+	ok(not got.has("base_revision"), "base_revision stripped")
+	ok(SyncClient.accept_pulled("autosave", wire).has("error"), "slot mismatch rejected")
+	wire.data.gold = 4242
+	eq(SyncClient.accept_pulled("slot1", wire).get("error", ""), "存档校验失败（文件被改动）", "tampered pull rejected")
+	ok(SyncClient.accept_pulled("slot1", "nope").has("error"), "garbage rejected")
+	eq(SyncClient.error_text(401), "访问令牌不正确。", "auth error text")

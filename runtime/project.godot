@@ -56,6 +56,10 @@ interact={
 ]
 }
 
+[gui]
+
+theme/custom_font="res://fonts/ui_font.tres"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

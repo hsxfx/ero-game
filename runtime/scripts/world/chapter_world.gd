@@ -38,7 +38,7 @@ func setup(p_state: GameState) -> void:
 		pc_pos = Vector2(sp[0], sp[1])
 	comp_pos.clear()
 	trail.clear()
-	font = ThemeDB.fallback_font
+	font = UiKit.ui_font()
 	bg_tex = state.pack.art.texture(str(m.get("background", ""))) if str(m.get("background", "")) != "" else null
 	queue_redraw()
 

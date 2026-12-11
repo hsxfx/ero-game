@@ -1,0 +1,14 @@
+services:
+  ero-game:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${SYNC_PORT:-8787}:8787"
+    environment:
+      SYNC_TOKEN: ${SYNC_TOKEN:?set SYNC_TOKEN in server/.env (at least 16 characters)}
+    volumes:
+      - saves:/data
+      - ${WEB_BUILD:-../build/web}:/srv/web:ro
+
+volumes:
+  saves:

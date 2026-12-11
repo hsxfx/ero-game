@@ -10,6 +10,10 @@ ero-game house rules (charm, stamina, intimate scenes, companion modes, defeat h
 
 No Wizards of the Coast or Paizo trademarks, product identity, or setting material is used. All world, character and place names are original.
 
+## Fonts
+
+`runtime/fonts/` embeds subsets of Noto Sans SC (Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'), Noto Sans Symbols and Noto Sans Symbols 2 (Copyright 2022 The Noto Project Authors), all under the SIL Open Font License 1.1 (`runtime/fonts/OFL.txt`). The subsets are modified versions: Noto Sans SC is instanced at weight 400 and all three are limited to the characters the game uses (`tools/fonts/build_cjk_subset.py`).
+
 ## Code
 
 Project code is MIT-licensed (see `LICENSE`).

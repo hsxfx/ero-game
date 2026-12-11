@@ -8,6 +8,8 @@ on:
       - "runtime/**"
       - "packs/**"
       - "tools/runtime-check/**"
+      - "tools/fonts/**"
+      - "server/**"
       - ".github/workflows/runtime.yml"
 
 jobs:
@@ -46,6 +48,13 @@ jobs:
       # (same rule as the pack exporter's zh-CN guard).
       - name: zh-CN player-visible text
         run: python3 tools/runtime-check/zh_visible.py
+
+      # Web builds have no system font fallback: every glyph in runtime/ and packs/ text must be
+      # in the embedded font subsets (runtime/fonts/).
+      - name: Embedded font covers all text
+        run: |
+          pip install -q fonttools brotli
+          python3 tools/runtime-check/font_coverage.py
 
       - name: Cache Godot
         id: godot-cache
@@ -114,6 +123,54 @@ jobs:
             ~/godot/godot --headless --path . -s res://tests/pack_walk.gd -- --pack=$p --walks=300 --ending-flag=${pair##*:} 2>&1 | grep -v "^  warn " | tee ../ending.log
             grep -q "RESULT OK" ../ending.log || { echo "::error::ending coverage failed ($p)"; exit 1; }
           done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # SyncClient + Game against the real server/ (push, pull, conflict, keep-local) for every pack.
+      - name: Save sync end-to-end
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          tok=ci-sync-token-$RANDOM$RANDOM$RANDOM
+          (cd ../server && SYNC_TOKEN=$tok DATA_DIR=$RUNNER_TEMP/sync PORT=8799 node src/main.mjs > ../sync-server.log 2>&1 &)
+          for i in $(seq 20); do curl -sf http://127.0.0.1:8799/healthz && break; sleep 0.5; done
+          for args in "" $(for p in $PACKS; do echo "--pack=$p"; done); do
+            ~/godot/godot --headless --path . -s res://tests/sync_e2e.gd -- --server=http://127.0.0.1:8799 --token=$tok $args 2>&1 | tee ../sync-e2e.log
+            grep -q "RESULT OK" ../sync-e2e.log || { echo "::error::sync e2e failed ($args)"; cat ../sync-server.log; exit 1; }
+          done
+
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (sha256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Server tests
+        working-directory: server
+        run: npm test
+      - name: Docker image builds and serves
+        working-directory: server
+        run: |
+          docker build -q -t ero-game-sync .
+          mkdir -p "$RUNNER_TEMP/web" && echo "<html>ok</html>" > "$RUNNER_TEMP/web/index.html"
+          docker run -d --name sync -p 8788:8787 -e SYNC_TOKEN=ci-docker-token-0123456789 -v "$RUNNER_TEMP/web:/srv/web:ro" ero-game-sync
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8788/healthz && break; sleep 1; done
+          curl -sf http://127.0.0.1:8788/ | grep -q ok
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8788/v1/saves)" = 401
+          curl -sf -H "Authorization: Bearer ci-docker-token-0123456789" http://127.0.0.1:8788/v1/saves | grep -q '"saves"'
+          docker logs sync
 
   export:
     runs-on: ubuntu-latest
