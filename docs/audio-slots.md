@@ -3,7 +3,7 @@
 本文说明内容包如何声明、命名、挂接和填充音频，供音频工作者、写手和程序共同遵守。定稿音乐不必等：每个槽位在拿到正式文件前，运行时都会按配方即时合成占位音，游戏从第一天起就“有声音”，后续只需替换文件。
 
 - 数据结构：[`packs/schema/audio-slots.schema.json`](../packs/schema/audio-slots.schema.json)（`ero-game.audio_slots/1`）
-- 运行时：`runtime/scripts/pack/audio_resolver.gd`（解析槽位与钩子）、`runtime/scripts/audio/audio_synth.gd`（占位音合成）、`runtime/scripts/autoload/audio_bus.gd`（混音器）、`runtime/scripts/ui/audio_panel.gd`（音频设置面板）
+- 运行时：`runtime/scripts/pack/audio_resolver.gd`（解析槽位与钩子）、`runtime/scripts/audio/audio_synth.gd`（占位音合成）、`runtime/scripts/autoload/audio_bus.gd`（混音器）、`runtime/scripts/ui/settings_panel.gd`（设置界面的「音频」一节）
 - 工具：`tools/audio-pipeline/audio.mjs`（状态、检查、入库、署名）、`runtime/tools/render_audio.gd`（把占位音导出成 WAV 试听）
 
 ## 1. 红线：版权
@@ -54,7 +54,7 @@ packs/<pack_id>/audio/
 | --- | --- | --- |
 | `id` / `subject` / `type` | 是 | 见上；`subject`、`type` 必须与 id 一致 |
 | `status` | 是 | `needed`（还没有文件，播放占位音）→ `candidate`（文件待审）→ `selected`（定稿，必须有 `file`） |
-| `label` | 是 | 玩家可见的中文曲名，显示在音频设置的“正在播放”里 |
+| `label` | 是 | 玩家可见的中文曲名，显示在设置界面「音频」一节的“正在播放”里 |
 | `file` | 定稿时 | `audio/` 下的相对路径 |
 | `license` | 有文件时 | `{spdx, author, source_url, title, modified}`，规则见 §1 |
 | `brief` | 建议 | 给音频工作者的需求：`mood` 情绪、`instruments` 乐器、`tempo_bpm` 速度、`length_s` 长度范围、`notes` 备注 |
@@ -122,7 +122,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
    ```
 
    工具会把文件复制到 `audio/bgm|ambience|sfx/` 下并规范命名、写入 `license`、刷新 `CREDITS.md`。许可不合规会直接拒绝。原创作品用 `--license original`，可不填 `--source`。
-4. 进游戏听：顶栏「音频」或标题画面「音频设置」里能看到“正在播放”的中文曲名；仍是占位音的会标“（占位音）”。
+4. 进游戏听：顶栏或标题画面的「设置」→「音频」里能看到“正在播放”的中文曲名；仍是占位音的会标“（占位音）”。
 5. 定稿时把 `status` 改为 `selected`（或用 `--status selected` 重新 pick），检查：
 
    ```bash
@@ -142,7 +142,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
 ## 9. 运行时混音
 
 - 总线：`Music`（场景/战斗音乐）、`Ambience`（亲密氛围，送到 `Music`，所以跟随音乐音量）、`SFX`（界面音效）。
-- 设置面板「音频设置」：**音乐**、**音效** 两个滑条（0–100%）和 **静音** 开关，保存在本机 `user://audio_settings.cfg`，与存档无关。
+- 设置界面（顶栏或标题画面的「设置」）的「音频」一节：**音乐**、**音效** 两个滑条（0–100%）和 **静音** 开关，保存在本机 `user://audio_settings.cfg`，与存档无关。
 - 静音作用于主总线；滑条为 0 时对应总线完全静音。
 
 ## 10. 当前覆盖（2026-12-11）

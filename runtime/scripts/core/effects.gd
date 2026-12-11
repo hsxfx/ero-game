@@ -255,6 +255,11 @@ static func reward_total(state: GameState, base: int, kind: String, bonuses: Arr
 				if d2 != 0:
 					total += d2
 					parts.append("%s %s" % [m.label, Srd.fmt_mod(d2)])
+	if kind == "gold":
+		var scaled := Difficulty.gold(total, state.difficulty)
+		if scaled != total:
+			parts.append("%s难度 %s" % [Difficulty.NAMES[Difficulty.valid(state.difficulty)], Srd.fmt_mod(scaled - total)])
+			total = scaled
 	return {"total": maxi(total, 0), "note": ("（%s）" % "，".join(parts)) if not parts.is_empty() else ""}
 
 

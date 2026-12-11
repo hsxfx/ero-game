@@ -33,6 +33,8 @@ var playtime_s := 0.0
 var rng_seed := 0
 ## Change class / multiclass is allowed once per long rest (ClassSystem).
 var class_change_used := false
+## Difficulty preset id (Difficulty.IDS); saved with the run.
+var difficulty := Difficulty.DEFAULT
 
 
 func _init(p_pack: ContentPack = null) -> void:
@@ -286,7 +288,7 @@ func to_save() -> Dictionary:
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
 		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
-		"class_change_used": class_change_used,
+		"class_change_used": class_change_used, "difficulty": difficulty,
 		"pc_build": pc_build.duplicate(true),
 	}
 
@@ -339,4 +341,5 @@ func load_save(s: Dictionary) -> void:
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))
 	class_change_used = bool(s.get("class_change_used", false))
+	difficulty = Difficulty.valid(str(s.get("difficulty", Difficulty.DEFAULT)))
 	changed.emit()

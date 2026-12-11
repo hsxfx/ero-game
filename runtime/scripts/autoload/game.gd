@@ -50,10 +50,12 @@ func boot_pack(path: String = "") -> bool:
 func new_game(seed_value: int = -1) -> void:
 	state = GameState.new(pack)
 	state.new_game()
+	var st := _settings()
+	if st != null:
+		state.difficulty = Difficulty.valid(st.difficulty)
 	dice = Dice.new(seed_value)
 	state.rng_seed = seed_value
-	runner = SceneRunner.new(state, dice)
-	_watch_risk(runner)
+	_make_runner()
 	game_started.emit()
 
 
@@ -77,6 +79,30 @@ func _write_risk_save() -> void:
 	env.header.revision = int(prev.get("header", {}).get("revision", 0)) + 1 if prev.get("ok", false) else 1
 	if SaveManager.write_envelope(RISK_SLOT, env):
 		toast.emit("已在危险前自动存档")
+
+
+## The runner shares the global read log so skip-read-text works across runs.
+func _make_runner() -> void:
+	runner = SceneRunner.new(state, dice)
+	_watch_risk(runner)
+	var st := _settings()
+	if st == null:
+		return
+	var pid: String = pack.id
+	runner.read_log = st.read_set(pid)
+	runner.node_changed.connect(func(v): st.mark_read(pid, str(v.get("id", ""))))
+	runner.ended.connect(func(_r): st.save_read_log())
+
+
+func _settings() -> Node:
+	return get_node_or_null("/root/Settings") if is_inside_tree() else null  # zh-ok: autoload path
+
+
+## Changes the current run's difficulty (settings screen); takes effect from the next check or fight.
+func set_difficulty(id: String) -> void:
+	if state != null:
+		state.difficulty = Difficulty.valid(id)
+		state.changed.emit()
 
 
 func save_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
@@ -144,8 +170,7 @@ func load_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 		return r
 	state = s
 	dice = Dice.new(-1)
-	runner = SceneRunner.new(state, dice)
-	_watch_risk(runner)
+	_make_runner()
 	game_started.emit()
 	toast.emit("已读取%s%s" % [Zh.slot(slot), ("（%s）" % r.warning) if r.has("warning") else ""])
 	return r
