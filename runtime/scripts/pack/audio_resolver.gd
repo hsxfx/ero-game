@@ -116,7 +116,7 @@ func has_manifest() -> bool:
 
 
 func _usable(s: Dictionary) -> bool:
-	return str(s.get("status", "needed")) != "needed" and str(s.get("file", "")) != "" and FileAccess.file_exists(audio_dir.path_join(str(s.file)))
+	return str(s.get("status", "needed")) != "needed" and str(s.get("file", "")) != "" and ArtResolver.media_exists(audio_dir.path_join(str(s.file)))
 
 
 func _own_slot(slot_id: String) -> Dictionary:
@@ -266,6 +266,11 @@ func stream(slot_id: String) -> AudioStream:
 		_apply_loop(st, r.slot)
 	_stream_cache[slot_id] = st
 	return st
+
+
+## Drops cached streams, including placeholders rendered before a resource pack was mounted.
+func clear_cache() -> void:
+	_stream_cache.clear()
 
 
 static func placeholder_recipe(slot: Dictionary) -> Dictionary:

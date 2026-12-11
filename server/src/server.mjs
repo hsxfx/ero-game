@@ -165,10 +165,13 @@ export async function buildServer(opts) {
     }
     if (!st.isFile()) throw new HttpError(404, "not_found");
     const ext = extname(file).toLowerCase();
+    // Chapter resource packs (runtime/tools/export_web.sh) carry a content hash in their name and
+    // hold already-compressed WebP/Ogg data: cache forever, send as is.
+    const respack = /^respacks[/\\][^/\\]+\.[0-9a-f]{10}\.pck$/.test(rel);
     const etag = `"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
     const headers = {
       "Content-Type": MIME[ext] ?? "application/octet-stream",
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=300",
+      "Cache-Control": ext === ".html" ? "no-cache" : respack ? "public, max-age=31536000, immutable" : "public, max-age=300",
       ETag: etag,
       Vary: "Accept-Encoding",
     };
@@ -176,7 +179,7 @@ export async function buildServer(opts) {
       res.writeHead(304, headers);
       return res.end();
     }
-    const enc = COMPRESSIBLE.has(ext) && st.size >= 1024 ? pickEncoding(req.headers["accept-encoding"]) : "";
+    const enc = COMPRESSIBLE.has(ext) && !respack && st.size >= 1024 ? pickEncoding(req.headers["accept-encoding"]) : "";
     if (enc) {
       const body = await compressed(file, st, enc);
       res.writeHead(200, { ...headers, "Content-Encoding": enc, "Content-Length": body.length });

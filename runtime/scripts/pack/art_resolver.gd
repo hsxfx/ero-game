@@ -93,7 +93,19 @@ static func parse_id(slot_id: String) -> Dictionary:
 
 
 func _usable(s: Dictionary) -> bool:
-	return str(s.get("status", "needed")) != "needed" and str(s.get("file", "")) != "" and FileAccess.file_exists(art_dir.path_join(str(s.file)))
+	return str(s.get("status", "needed")) != "needed" and str(s.get("file", "")) != "" and media_exists(art_dir.path_join(str(s.file)))
+
+
+## Exports ship only the imported copy of an image (FileAccess sees no res:// jpg there), and web
+## chapter media appears once its resource pack is mounted (ResPacks).
+static func media_exists(path: String) -> bool:
+	return FileAccess.file_exists(path) or (path.begins_with("res://") and ResourceLoader.exists(path))
+
+
+## Drops cached textures, including misses from before a resource pack was mounted.
+func clear_cache() -> void:
+	_tex_cache.clear()
+	_tex_order.clear()
 
 
 func _default_slot(subject: String, type: String) -> Dictionary:

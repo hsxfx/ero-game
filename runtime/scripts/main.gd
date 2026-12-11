@@ -109,6 +109,7 @@ func _ready() -> void:
 	if not Game.boot_pack():
 		_show_error()
 		return
+	await ResPacks.ensure(Game.pack.id)
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_smoke_test.call_deferred()
 		return

@@ -297,7 +297,7 @@ jobs:
         run: |
           set -e
           mkdir -p ../build/web ../build/linux ../build/windows ../build/android
-          ~/godot/godot --headless --path . --export-release "Web" ../build/web/index.html
+          tools/export_web.sh ../build/web
           ~/godot/godot --headless --path . --export-release "Linux" ../build/linux/ero-game.x86_64
           ~/godot/godot --headless --path . --export-release "Windows" ../build/windows/ero-game.exe
           ~/godot/godot --headless --path . --export-debug "Android" ../build/android/ero-game-debug.apk
@@ -330,14 +330,21 @@ jobs:
           cd "$RUNNER_TEMP/websmoke" && npm init -y > /dev/null && npm i -q --no-audit --no-fund playwright-core@1.49
           node web_smoke.mjs "$GITHUB_WORKSPACE/build/web" "$(command -v google-chrome || command -v chromium)" | grep -v "^\[console\]   "
 
-      # Phones download the web build over mobile data: keep it in check (pack art is lossy WebP
-      # capped at 2048 px; the sync server serves wasm/pck brotli-compressed).
+      # Phones download the web build over mobile data: keep it in check. Chapter art/audio lives in
+      # respacks/<pack>.<hash>.pck, downloaded when that chapter boots (tools/export_web.sh), so the
+      # base index.pck holds engine data, scripts, fonts and pack JSON only. The sync server serves
+      # wasm/pck brotli-compressed and caches the hashed chapter packs for good.
       - name: Web build size budget
         run: |
           pck=$(stat -c %s build/web/index.pck); wasm=$(stat -c %s build/web/index.wasm)
           wasm_br=$(node -e "const z=require('zlib');process.stdout.write(String(z.brotliCompressSync(require('fs').readFileSync('build/web/index.wasm'),{params:{[z.constants.BROTLI_PARAM_QUALITY]:5}}).length))")
           echo "index.pck $((pck / 1048576)) MiB, index.wasm $((wasm / 1048576)) MiB ($((wasm_br / 1048576)) MiB brotli)" | tee -a "$GITHUB_STEP_SUMMARY"
-          test "$pck" -lt $((40 * 1048576)) || { echo "::error::index.pck over the 40 MiB budget"; exit 1; }
+          test "$pck" -lt $((20 * 1048576)) || { echo "::error::base index.pck over the 20 MiB budget"; exit 1; }
+          ls build/web/respacks/*.pck > /dev/null || { echo "::error::no chapter resource packs"; exit 1; }
+          for f in build/web/respacks/*.pck; do
+            n=$(stat -c %s "$f"); echo "$(basename "$f") $((n / 1024)) KiB" | tee -a "$GITHUB_STEP_SUMMARY"
+            test "$n" -lt $((24 * 1048576)) || { echo "::error::$(basename "$f") over the 24 MiB per-chapter budget"; exit 1; }
+          done
 
       - name: Exported Windows build is a PE64 with the game embedded
         run: |

@@ -19,6 +19,9 @@ before(async () => {
   await writeFile(join(web, "index.html"), "<html>game</html>");
   await writeFile(join(web, "index.wasm"), Buffer.from([0, 97, 115, 109]));
   await writeFile(join(web, "index.js"), "console.log('godot');\n".repeat(400));
+  await mkdir(join(web, "respacks"));
+  await writeFile(join(web, "respacks", "ch01_demo.0123456789.pck"), Buffer.alloc(4096, 7));
+  await writeFile(join(web, "index.pck"), Buffer.alloc(4096, 7));
   await writeFile(join(dir, "secret.txt"), "nope");
   ({ server } = await buildServer({ token: TOKEN, dataDir: join(dir, "data"), webRoot: web, maxBodyBytes: 256 * 1024 }));
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -172,4 +175,15 @@ test("compresses the web build for clients that accept it, with ETag revalidatio
   assert.equal(again.body.length, 0);
   // Tiny files are not worth compressing.
   assert.equal((await raw("/index.wasm", { "Accept-Encoding": "br" })).headers["content-encoding"], undefined);
+});
+
+test("chapter resource packs are cached for good and sent uncompressed", async () => {
+  const pack = await raw("/respacks/ch01_demo.0123456789.pck", { "Accept-Encoding": "br, gzip" });
+  assert.equal(pack.status, 200);
+  assert.equal(pack.headers["content-encoding"], undefined);
+  assert.equal(pack.headers["cache-control"], "public, max-age=31536000, immutable");
+  assert.equal(pack.body.length, 4096);
+  const main = await raw("/index.pck", { "Accept-Encoding": "br" });
+  assert.equal(main.headers["cache-control"], "public, max-age=300");
+  assert.equal(main.headers["content-encoding"], "br");
 });
