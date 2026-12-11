@@ -379,7 +379,7 @@ dependencies):
 | `token <pack> <subject> --ring party\|enemy` | Builds `<subject>.token` from the selected portrait under `token_ring_<ring>.ui` (needs `ffmpeg`) |
 | `labels <pack>` | Writes each slot's zh-CN `label` from the chapter data and `art/labels.json` |
 | `sync <pack>` | Drops requests whose slot is already `selected` |
-| `check <pack>` | Files exist, naming, recorded sizes match the files, `adult_verified` on character art, `consent: true` on non-`sfw` CGs, stale requests (CI runs it) |
+| `check <pack>` | Files exist, naming, recorded sizes match the files, JPEG chroma sampling Godot can decode, `adult_verified` on character art, `consent: true` on non-`sfw` CGs, stale requests (CI runs it) |
 
 `tools/art-pipeline/key_sheet.py` (Pillow) keys a `#00FF00` sheet and splits it
 into 256×256 transparent icons before `pick`:
@@ -409,6 +409,13 @@ about 35 s per 1280×720 image), upscales go through Real-ESRGAN
 the exact size. Without it, Lanczos + light unsharp. Use the ESRGAN path for
 the 2560×1440 and 1296×1728 targets; the generator outputs 1280×720 and
 864×1152.
+
+JPEGs must use 4:2:0 (or 4:4:4 with `1×1` factors on every component).
+Godot's decoder fails with error 16 on ffmpeg's default `yuvj444p` output from
+RGB input (all components `1×2`), although other viewers open those files.
+`pick --resize` passes `-pix_fmt yuvj420p`. To fix an existing file, run
+`ffmpeg -i f.jpg -pix_fmt yuvj420p -q:v 2 out.jpg`. CI decodes every selected
+file with Godot itself (`runtime/tests/art_load.gd` in `runtime.yml`).
 
 Template fields come from `art/prompt_fields.json`:
 

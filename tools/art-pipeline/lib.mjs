@@ -63,6 +63,29 @@ export function imageSize(buf) {
 }
 
 /**
+ * JPEG sampling factors per component as `HV` hex pairs (`'22'` = 2x2), or null for non-JPEG.
+ * Godot's decoder needs chroma at `11` with luma `11`/`12`/`21`/`22`; ffmpeg's yuvj444p output
+ * (all `12`) loads elsewhere but fails in Godot with error 16.
+ */
+export function jpegSampling(buf) {
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  for (let i = 2; i + 9 < buf.length; ) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return Array.from({ length: buf[i + 9] }, (_, k) => buf[i + 11 + 3 * k].toString(16).padStart(2, '0'));
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  return null;
+}
+
+export function godotDecodesJpeg(sampling) {
+  if (!sampling || sampling.length === 1) return true;
+  return ['11', '12', '21', '22'].includes(sampling[0]) && sampling.slice(1).every((f) => f === '11');
+}
+
+/**
  * Templates from docs/art-slots.md §4: the STYLE_CHAR / ADULT / STYLE_BG blockquotes and every
  * "### `name`" heading followed by a fenced block. The doc stays the single source of truth.
  */
@@ -355,7 +378,10 @@ export function checkPack(state) {
     if (!s.fallback_of && !new RegExp(`^${fileStem(s.id).replace(/[.]/g, '\\.')}__v\\d+\\.(jpg|png)$`).test(base)) warnings.push(`${s.id}: file name ${base} does not follow ${fileStem(s.id)}__v<N>`);
     if (!s.file.startsWith(`${slotDir(s.id)}/`)) warnings.push(`${s.id}: file not under ${slotDir(s.id)}/`);
     try {
-      const size = imageSize(readFileSync(p));
+      const fileBuf = readFileSync(p);
+      const size = imageSize(fileBuf);
+      const sampling = jpegSampling(fileBuf);
+      if (!godotDecodesJpeg(sampling)) errors.push(`${s.id}: JPEG sampling ${sampling.join('/')} does not load in Godot; re-encode with ffmpeg -pix_fmt yuvj420p`);
       if (s.size && (s.size[0] !== size[0] || s.size[1] !== size[1])) errors.push(`${s.id}: size ${s.size} but file is ${size}`);
     } catch (e) {
       errors.push(`${s.id}: ${e.message}`);

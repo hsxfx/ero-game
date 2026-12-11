@@ -112,6 +112,11 @@ jobs:
             if grep -q "SCRIPT ERROR" ../layout.log; then echo "::error::GDScript errors during layout check ($p)"; exit 1; fi
           done
 
+      # Other decoders accept JPEGs Godot rejects (4:4:4 chroma), so decode with Godot itself.
+      - name: Every selected art file loads in Godot
+        working-directory: runtime
+        run: ~/godot/godot --headless --path . -s res://tests/art_load.gd -- $(for p in $PACKS; do echo "--pack=$p"; done)
+
       - name: Story graph walk (every pack)
         working-directory: runtime
         run: |

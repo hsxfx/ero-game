@@ -111,7 +111,9 @@ switch (cmd) {
         execFileSync(ESRGAN, ['-i', resolve(imageArg), '-o', src, '-n', scale === 4 ? 'realesrgan-x4plus-anime' : 'realesr-animevideov3', '-s', String(scale)], { stdio: 'ignore' });
         filter = 'lanczos';
       }
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', `scale=${w}:${h}:flags=${filter}`, '-q:v', '2', out]);
+      // Godot's JPEG decoder rejects 4:4:4 chroma, which ffmpeg picks for RGB input.
+      const pix = ext === 'jpg' ? ['-pix_fmt', 'yuvj420p'] : [];
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', `scale=${w}:${h}:flags=${filter}`, ...pix, '-q:v', '2', out]);
       buf = readFileSync(out);
     }
     const slot = applyPick(state, {

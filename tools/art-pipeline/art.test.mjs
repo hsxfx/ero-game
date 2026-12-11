@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  applyLabels, applyPick, checkPack, fileStem, imageSize, loadPack, nextVersion, parseSlotId, parseTemplates, renderPrompt, slotDir, slotsById,
+  applyLabels, applyPick, checkPack, fileStem, godotDecodesJpeg, imageSize, jpegSampling, loadPack, nextVersion, parseSlotId, parseTemplates, renderPrompt, slotDir, slotsById,
 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -150,4 +150,13 @@ test('CLI: fallback selects open explicit CGs with their suggestive cut', () => 
   slotsById(state).get('kiss.cg').file = 'cg/other.png';
   writeFileSync(join(dir, 'art/cg/other.png'), png(64, 36));
   assert.match(checkPack(state).errors.join('\n'), /fallback_of kiss\.cg does not share its file/);
+});
+
+test('JPEG sampling: Godot rejects non-11 chroma (ffmpeg yuvj444p from RGB input)', () => {
+  const sof = (fs) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0, 8, 0, 8, fs.length]), Buffer.from(fs.flatMap((f, k) => [k + 1, f, 0])), Buffer.alloc(8)]);
+  assert.deepEqual(jpegSampling(sof([0x22, 0x11, 0x11])), ['22', '11', '11']);
+  assert.ok(godotDecodesJpeg(jpegSampling(sof([0x22, 0x11, 0x11]))));
+  assert.ok(godotDecodesJpeg(jpegSampling(sof([0x11, 0x11, 0x11]))));
+  assert.ok(!godotDecodesJpeg(jpegSampling(sof([0x12, 0x12, 0x12]))));
+  assert.equal(jpegSampling(png(4, 4)), null);
 });
