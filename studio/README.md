@@ -50,9 +50,14 @@ A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level
 | `@variant(heroic: …; evil: …)` | path-specific summary |
 | `@moral(d6, good=2, grey=2, evil=2)` | moral modifier die beside the beat's checks |
 | `@nsfw(tags; with=Name; mechanic=choice\|check\|contest; intensity=1-5; framing=warm\|dark)` | consensual adult beat |
+| `@requires(flag, !flag, flag=value, flag!=value, party:id)` / `@if(…)` | flag gate on the whole beat: its map hotspot opens only when every term holds, and the beat leaves the main chain so an unmet gate never blocks the chapter |
+| `requires=…` on `@check`, `@fight`, `@nsfw` | flag gate on one piece of a beat (terms joined by spaces or `&`). A gated check is hidden until it holds. A gated fight is skipped by everyone else. A gated adult beat stays visible but locked, like path locks |
+| `@variant(lyria_lover: …; chapter2_ending=hero: …; heroic&wren_left: …)` | flag variants of the beat's opening; they win over plain path variants |
 | `@flag(id)`, `@optional`, `@tone(…)`, `@note(…)` | misc |
 
 A plain prose outline or a JSON beat sheet also works; the analyzer fills in gaps and reports warnings.
+
+A gate on a flag that nothing in the pack sets, and that isn't carried from a previous chapter, raises a `flag_never_set` warning: that gate never opens. This usually means a typo, or a missing `carry_flags:` entry.
 
 ### Chapter chaining
 

@@ -262,6 +262,8 @@ export interface Check {
   crit_failure?: CheckOutcome;
   beat_id?: Id;
   path?: Path;
+  /** Flag gate: the check's choice is hidden until this holds. */
+  requires?: Condition;
   moral_die?: MoralDie;
   srd_rule?: string;
   provenance?: Provenance;

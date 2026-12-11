@@ -112,7 +112,7 @@ function deriveFlags(pack: Pack): Flag[] {
     if (e.op === "flag") note(e.flag, typeof e.value === "boolean" ? "bool" : typeof e.value === "number" ? "int" : "string");
   }
   for (const { condition: c } of sites.conditions) {
-    if ("flag" in c) note(c.flag, c.eq !== undefined ? (typeof c.eq === "boolean" ? "bool" : typeof c.eq === "number" ? "int" : "string") : "int");
+    if ("flag" in c) note(c.flag, c.eq !== undefined ? (typeof c.eq === "boolean" ? "bool" : typeof c.eq === "number" ? "int" : "string") : c.gte !== undefined || c.lte !== undefined ? "int" : "bool");
   }
   for (const b of pack.tables.beats) b.sets_flags?.forEach((f) => note(f, "bool"));
   const carried = new Map((pack.manifest.continues?.flags ?? []).map((f) => [f.id, f.default]));
@@ -278,6 +278,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
       ...(moralNode?.moral_die ? { moral_die: moralNode.moral_die } : {}),
       ...(groups.length ? { branch_group_ids: groups } : {}),
       ...(b.variants.length ? { variants: b.variants.map((v) => ({ path: v.path, summary: v.summary })) } : {}),
+      ...(b.requires ? { requires: b.requires } : {}),
       sets_flags: [ids.doneFlag(b.id), ...b.flags],
       ...(b.notes ? { notes: b.notes } : {}),
     };

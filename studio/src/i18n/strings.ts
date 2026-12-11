@@ -20,6 +20,8 @@ export interface Strings {
   moveOnNpc(npc: string, loc: string, i: number): string;
   /** Route line of a path switch: the player recalls the path they chose. */
   recallPath(path: string, i: number): string;
+  /** Route line of a flag variant: the player recalls something from earlier. */
+  recallPast(i: number): string;
   /** Route line for players whose path skips a path-locked fight. */
   skipFight(i: number): string;
   /** Narration before a path-locked fight's routes. */
@@ -250,6 +252,7 @@ export const ZH: Strings = {
     "深吸一口气，你迈步向前。",
     "先看清局面，再决定站哪一边。",
   ], i),
+  recallPast: (i) => rot(["你想起之前留下的那笔账。", "旧事还在心头，你没法装作不知道。", "有些事，你记得比谁都清楚。", "你没忘记那一夜发生过什么。"], i),
   fightLooms: (i) => rot(["空气一下子绷紧了，有人的手按上了刀柄。", "对面的人慢慢围了上来。", "灯影里亮起一线刀光。"], i),
   skipFight: (i) => rot(["这场架不归你打，你绕了过去。", "刀光留给别人，你从侧门溜走。", "你看了一眼混战，转身走另一条路。"], i),
   faceFight: (i) => rot(["拔出武器，迎上前去。", "把同伴挡在身后，先动手的人是你。", "握紧兵刃，等对方先露破绽。", "不跟他们废话了，动手。", "深吸一口气，踏进刀光里。"], i),
@@ -421,6 +424,7 @@ export const EN: Strings = {
     : path === "evil"
       ? ["You remember what you're after, and what it has already cost.", "You haven't gone soft so far. Today won't be the day."]
       : ["You steady yourself and look at what's in front of you.", "One breath, and you step forward."], i),
+  recallPast: (i) => rot(["You remember what was left unsettled.", "Some things you remember better than anyone."], i),
   fightLooms: (i) => rot(["The air tightens; a hand drifts to a hilt.", "They start to close in.", "Steel glints in the lamplight."], i),
   skipFight: (i) => rot(["This fight isn't yours; you go around it.", "You leave the blades to others and slip past."], i),
   faceFight: (i) => rot(["Face what's coming.", "Step in front of your companions and strike first.", "Grip your weapon and wait for an opening."], i),

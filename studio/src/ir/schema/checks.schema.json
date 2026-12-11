@@ -131,6 +131,10 @@
         "path": {
           "$ref": "common.schema.json#/$defs/path"
         },
+        "requires": {
+          "description": "Flag gate: the check's choice is hidden until this holds.",
+          "$ref": "common.schema.json#/$defs/condition"
+        },
         "moral_die": {
           "$ref": "common.schema.json#/$defs/moralDie"
         }

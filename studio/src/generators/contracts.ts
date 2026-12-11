@@ -92,6 +92,8 @@ export interface SlotRequestMap {
     branch_group_ids: string[];
     /** Whole-beat path restriction. */
     path?: Path;
+    /** Whole-beat flag gate (`@requires`). */
+    requires?: import("../ir/types").Condition;
     /** For path-restricted checks: branch that unlocks them. */
     path_branches: Partial<Record<Path, string>>;
   };

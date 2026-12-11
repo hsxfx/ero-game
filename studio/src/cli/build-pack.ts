@@ -9,7 +9,7 @@
 // Usage: npm run pack -- --model <pack dir> [--out <dir>] [--zip <file>]
 //   recompile a pack from its edited _studio/model.json without regenerating anything
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { analyzeWithLlm } from "../analyzer/llm";
 import { analyzeOutline, normalizeSheet } from "../analyzer/outline";
 import { clientFromEnv } from "../llm/openai";
@@ -71,7 +71,7 @@ async function main() {
       : analyzeOutline(readFileSync(outline!, "utf8"));
   const cont = sheet.meta.continues;
   if (cont?.source && !cont.from_pack) {
-    const parent = readChainSource(join(dirname(sheetPath ?? outline!), cont.source));
+    const parent = readChainSource(resolve(dirname(sheetPath ?? outline!), cont.source));
     if (parent && outline && !sheetPath && arg("analyzer") !== "llm") sheet = analyzeOutline(readFileSync(outline, "utf8"), { chain: parent });
     else if (parent) {
       const { info, warnings } = resolveChain(parent, { characters: cont.characters, flags: cont.flags.map((f) => f.id), party: cont.party }, cont.source);

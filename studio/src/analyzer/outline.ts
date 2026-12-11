@@ -2,7 +2,7 @@ import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
 import { applyChain, inheritedDrafts, resolveChain, type ChainSource } from "../chain/chain";
-import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type { Ability, AlignmentTag, BeatKind, Condition, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 import type {
   BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
 } from "./types";
@@ -41,7 +41,7 @@ const TAG_KEYS = new Set([
   "tags", "tag", "with", "mechanic", "mode", "intensity", "class", "role", "roles",
   "ancestry", "age", "kind", "in", "dc", "label", "enemies",
   "consent", "framing", "path", "leaning", "favours", "title",
-  "good", "grey", "gray", "evil", "die", "moral",
+  "good", "grey", "gray", "evil", "die", "moral", "requires", "if",
 ]);
 /** Tags whose options look like `heroic: text`; only `title` is a key there. */
 const OPTION_TAGS = new Set(["branch", "choice", "variant"]);
@@ -164,7 +164,7 @@ function inferKind(title: string, body: string, index: number, total: number): B
 
 const DIES: DieSize[] = ["d4", "d6", "d8", "d10", "d12", "d20"];
 /** Keys that configure a tag rather than describe its subject. */
-const META_KEYS = new Set(["path", "good", "grey", "evil", "die", "moral", "label", "dc"]);
+const META_KEYS = new Set(["path", "good", "grey", "evil", "die", "moral", "label", "dc", "requires", "if"]);
 
 /** Reads `d8`, `good=3`, `grey=2`, `evil=1` from any tag. Undefined when no moral keys present. */
 function parseMoral(tag: Tag): MoralRequest | undefined {
@@ -173,6 +173,34 @@ function parseMoral(tag: Tag): MoralRequest | undefined {
   if (!has && !die && !tag.kv.moral) return undefined;
   const n = (k: string, d: number) => Math.min(20, Math.max(0, parseInt(tag.kv[k] ?? "", 10) || (tag.kv[k] === "0" ? 0 : d)));
   return { ...(die ? { die } : {}), weights: { good: n("good", 2), grey: n("grey", 2), evil: n("evil", 2) } };
+}
+
+const scalar = (v: string): boolean | number | string => (/^(true|yes)$/i.test(v) ? true : /^(false|no)$/i.test(v) ? false : /^-?\d+$/.test(v) ? Number(v) : v);
+
+/**
+ * Flag gate grammar, all terms must hold: `flag` (set / truthy), `!flag` (unset), `flag=value`,
+ * `flag!=value`, `party:companion`. Terms are separated by spaces, `&` or commas.
+ */
+export function parseRequires(expr: string, warn: (msg: string) => void): Condition | undefined {
+  const terms: Condition[] = [];
+  for (const raw of expr.split(/[\s&,，]+/).filter(Boolean)) {
+    const t = raw.trim();
+    let m: RegExpExecArray | null;
+    if ((m = /^party:([a-z][a-z0-9_]*)$/i.exec(t))) terms.push({ companion_in_party: m[1]!.toLowerCase() });
+    else if ((m = /^(?:!|not_)([a-z][a-z0-9_]*)$/i.exec(t))) terms.push({ flag: m[1]!.toLowerCase(), eq: false });
+    else if ((m = /^([a-z][a-z0-9_]*)!=(.+)$/i.exec(t))) terms.push({ not: { flag: m[1]!.toLowerCase(), eq: scalar(m[2]!) } });
+    else if ((m = /^([a-z][a-z0-9_]*)==?(.+)$/i.exec(t))) terms.push({ flag: m[1]!.toLowerCase(), eq: scalar(m[2]!) });
+    else if ((m = /^([a-z][a-z0-9_]*)$/i.exec(t))) terms.push({ flag: m[1]!.toLowerCase() });
+    else warn(`requires: "${t}" is not a flag condition (flag, !flag, flag=value, flag!=value, party:id); ignored`);
+  }
+  return terms.length === 0 ? undefined : terms.length === 1 ? terms[0] : { all: terms };
+}
+
+/** Both conditions; either may be missing. */
+export function andCond(a: Condition | undefined, b: Condition | undefined): Condition | undefined {
+  if (!a) return b;
+  if (!b) return a;
+  return { all: [...("all" in a ? a.all : [a]), ...("all" in b ? b.all : [b])] };
 }
 
 function parseCheck(tag: Tag, warnings: string[], beatTitle: string): CheckRequest {
@@ -193,14 +221,20 @@ function parseCheck(tag: Tag, warnings: string[], beatTitle: string): CheckReque
   if (path) req.path = path;
   const moral = parseMoral(tag);
   if (moral) req.moral = moral;
+  const gate = tag.kv.requires ?? tag.kv.if;
+  const requires = gate ? parseRequires(gate, (m) => warnings.push(`Beat "${beatTitle}": ${m}`)) : undefined;
+  if (requires) req.requires = requires;
   if (!req.skill && !req.ability) warnings.push(`Beat "${beatTitle}": @check without skill/ability; generator will choose.`);
   return req;
 }
 
-function parseFight(tag: Tag): FightRequest {
+function parseFight(tag: Tag, warn: (msg: string) => void): FightRequest {
   const req: FightRequest = { difficulty: "medium", enemies: [] };
   const path = asPath(tag.kv.path);
   if (path) req.path = path;
+  const gate = tag.kv.requires ?? tag.kv.if;
+  const requires = gate ? parseRequires(gate, warn) : undefined;
+  if (requires) req.requires = requires;
   const parts = [...tag.positional, ...Object.entries(tag.kv).filter(([k]) => !META_KEYS.has(k)).map(([k, v]) => `${k}: ${v}`)];
   for (const p of parts) {
     const low = p.toLowerCase().trim();
@@ -256,6 +290,9 @@ function parseNsfw(tag: Tag, resolveChar: (name: string) => string | undefined, 
   else if (req.tags.some((t) => DARK_NSFW_TAGS.includes(t))) req.framing = "dark";
   const moral = parseMoral(tag);
   if (moral) req.moral = moral;
+  const gate = tag.kv.requires ?? tag.kv.if;
+  const requires = gate ? parseRequires(gate, warn) : undefined;
+  if (requires) req.requires = requires;
   return req;
 }
 
@@ -467,7 +504,12 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
           break;
         }
         case "check": beat.checks.push(parseCheck(tag, warnings, titleClean)); break;
-        case "fight": case "encounter": beat.fights.push(parseFight(tag)); break;
+        case "fight": case "encounter": beat.fights.push(parseFight(tag, (m) => warnings.push(`Beat "${titleClean}": ${m}`))); break;
+        case "requires": case "if": {
+          const gate = parseRequires(tag.positional.join(" "), (m) => warnings.push(`Beat "${titleClean}": ${m}`));
+          beat.requires = andCond(beat.requires, gate);
+          break;
+        }
         case "nsfw": case "adult": {
           const n = parseNsfw(tag, resolveChar, (m) => warnings.push(`Beat "${titleClean}": ${m}`));
           if (n) beat.nsfw.push(n);
@@ -478,7 +520,14 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
         case "variant":
           for (const p of tag.positional) {
             const m = /^(heroic|evil|neutral)\s*[:=]\s*(.+)$/i.exec(p.trim());
-            if (m) beat.variants.push({ path: m[1]!.toLowerCase() as Path, summary: m[2]!.trim() });
+            if (m) { beat.variants.push({ path: m[1]!.toLowerCase() as Path, summary: m[2]!.trim() }); continue; }
+            // `lyria_lover: …` / `chapter2_ending=hero: …` / `heroic&lyria_lover: …`
+            const f = /^([!a-z][a-z0-9_=!&:]*?)\s*[:：]\s*(.+)$/i.exec(p.trim());
+            if (!f) continue;
+            const terms = f[1]!.split("&");
+            const path = terms.map((x) => asPath(x)).find(Boolean);
+            const requires = parseRequires(terms.filter((x) => !asPath(x)).join(" "), (msg) => warnings.push(`Beat "${titleClean}": ${msg}`));
+            if (requires) beat.variants.push({ path: path ?? "neutral", summary: f[2]!.trim(), requires });
           }
           break;
         case "faction": break;
@@ -556,6 +605,7 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     ...(b.moral ? { moral: b.moral } : {}),
     branches: b.branches ?? [],
     variants: b.variants ?? [],
+    ...(b.requires ? { requires: b.requires } : {}),
     ...(b.key_points?.length ? { key_points: b.key_points } : {}),
     ...(b.art?.length ? { art: b.art } : {}),
   })).map((b) => ({

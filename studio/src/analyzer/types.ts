@@ -1,4 +1,4 @@
-import type { Ability, AlignmentTag, ArtKind, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type { Ability, AlignmentTag, Condition, ArtKind, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 
 /** Moral-die request: weights and die; generators write the branch table. */
 export interface MoralRequest {
@@ -88,6 +88,8 @@ export interface CheckRequest {
   label?: string;
   path?: Path;
   moral?: MoralRequest;
+  /** Flag gate (`requires=…`); the choice is hidden until it holds. */
+  requires?: Condition;
 }
 
 export interface FightRequest {
@@ -96,6 +98,8 @@ export interface FightRequest {
   enemies: { hint: string; count?: number }[];
   tutorial?: boolean;
   path?: Path;
+  /** Flag gate: players who don't meet it skip the fight. */
+  requires?: Condition;
 }
 
 export interface NsfwRequest {
@@ -106,6 +110,8 @@ export interface NsfwRequest {
   framing: NsfwFraming;
   path?: Path;
   moral?: MoralRequest;
+  /** Flag gate, on top of the path gate. */
+  requires?: Condition;
 }
 
 /** Extra art the author wants for a beat (variant expression, time-of-day background...). */
@@ -138,7 +144,10 @@ export interface BeatDraft {
   /** Beat-level moral die: default for its checks and a moral roll at the beat's end. */
   moral?: MoralRequest;
   branches: BranchRequest[];
-  variants: { path: Path; summary: string }[];
+  /** Per-path or per-flag tellings of the beat; a variant with `requires` wins over a plain path one. */
+  variants: { path: Path; summary: string; requires?: Condition }[];
+  /** Flag gate (`@requires(…)`): the scene only opens once it holds, outside the main chain. */
+  requires?: Condition;
   /** Key story points the scene text must hit, in order. */
   key_points?: string[];
   art?: ArtRequest[];

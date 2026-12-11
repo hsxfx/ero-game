@@ -45,18 +45,25 @@ export const stubScene: SlotGenerator<"scene"> = {
     // Intro, with per-path tellings of the same beat.
     const introText = `${beat.summary}`;
     const greetOrHub = npc ? "greet" : hub;
-    if (beat.variants.length) {
+    const routed = [
+      ...beat.variants.filter((v) => v.requires).map((v, k) => ({ v, id: `intro_if${k}` })),
+      ...beat.variants.filter((v) => !v.requires && v.path !== "neutral").map((v) => ({ v, id: `intro_${v.path}` })),
+    ];
+    if (routed.length) {
       nodes.push({
         id: "intro", kind: "switch",
         text: fresh((i) => S.hubPrompt(nameOf(ctx, loc), i), beat.order + 1),
-        cases: beat.variants.filter((v) => v.path !== "neutral").map((v) => ({ when: { path: v.path as "heroic" | "evil" }, goto: { node: `intro_${v.path}` }, label: S.recallPath(v.path, beat.order) })),
+        // Flag variants first (most specific), then path variants; the plain telling is the fall-through.
+        cases: routed.map(({ v, id }, k) => ({
+          when: and(v.requires, v.path !== "neutral" ? { path: v.path as "heroic" | "evil" } : undefined)!,
+          goto: { node: id },
+          label: v.requires ? fresh(S.recallPast, beat.order + k) : S.recallPath(v.path, beat.order),
+        })),
         next: { node: "intro_default" },
         default_label: S.recallPath("neutral", beat.order),
       });
-      for (const v of beat.variants.filter((x) => x.path !== "neutral")) {
-        nodes.push({ id: `intro_${v.path}`, kind: "line", speaker: "narrator", text: v.summary, next: { node: greetOrHub } });
-      }
-      nodes.push({ id: "intro_default", kind: "line", speaker: "narrator", text: beat.variants.find((v) => v.path === "neutral")?.summary ?? introText, next: { node: greetOrHub } });
+      for (const { v, id } of routed) nodes.push({ id, kind: "line", speaker: "narrator", text: v.summary, next: { node: greetOrHub } });
+      nodes.push({ id: "intro_default", kind: "line", speaker: "narrator", text: beat.variants.find((v) => v.path === "neutral" && !v.requires)?.summary ?? introText, next: { node: greetOrHub } });
     } else {
       nodes.push({ id: "intro", kind: "line", speaker: "narrator", text: introText, next: { node: greetOrHub } });
     }
@@ -99,13 +106,15 @@ export const stubScene: SlotGenerator<"scene"> = {
     for (const cid of r.check_ids) {
       const c = ctx.canon.get("checks", cid);
       if (!c) continue;
-      const gate = c.path && c.path !== "neutral" ? (r.path_branches[c.path] ? { branch: r.path_branches[c.path]! } : { path: c.path as "heroic" | "evil" }) : undefined;
+      const pathGate = c.path && c.path !== "neutral" ? (r.path_branches[c.path] ? { branch: r.path_branches[c.path]! } : { path: c.path as "heroic" | "evil" }) : undefined;
+      const gate = and(pathGate, c.requires);
       choices.push({
         id: `c_${cid}`,
         text: `${S.checkTag(c.skill ?? c.ability, c.dc, !!c.moral_die)} ${textOf(c.label, lang) || S.skillAction(c.skill ?? c.ability)}`,
         once: true,
         ...(c.path ? { path: c.path } : {}),
-        ...(gate ? { requires: gate, show_locked: true } : {}),
+        // Path locks stay visible (the player sees what the other path offers); flag gates stay hidden.
+        ...(gate ? { requires: gate, show_locked: !c.requires } : {}),
         check_id: cid,
         on_success: { node: `${cid}_ok` },
         on_failure: { node: `${cid}_fail` },
@@ -161,9 +170,10 @@ export const stubScene: SlotGenerator<"scene"> = {
       const after = r.encounter_ids[i + 1] ? `fight_${r.encounter_ids[i + 1]}` : afterFights;
       const enc = ctx.canon.get("encounters", eid);
       const p = enc?.path;
-      if (p && p !== "neutral") {
-        // Path-locked fight: players on other paths skip straight past it.
-        const when: Condition = r.path_branches[p] ? { branch: r.path_branches[p]! } : { path: p };
+      const pathWhen: Condition | undefined = p && p !== "neutral" ? (r.path_branches[p] ? { branch: r.path_branches[p]! } : { path: p }) : undefined;
+      const when = and(pathWhen, enc?.requires);
+      if (when) {
+        // Path-locked or flag-gated fight: everyone else skips straight past it.
         nodes.push({ id: `fight_${eid}`, kind: "switch", text: fresh(S.fightLooms, beat.order + i), cases: [{ when, goto: { node: `start_${eid}` }, label: fresh(S.faceFight, beat.order + i + 1) }], next: { node: after }, default_label: fresh(S.skipFight, beat.order + i) });
         nodes.push({ id: `start_${eid}`, kind: "encounter", encounter_id: eid });
       } else {
@@ -200,8 +210,8 @@ export const stubScene: SlotGenerator<"scene"> = {
     const pathGate: Condition | undefined = r.path && r.path !== "neutral"
       ? (r.path_branches[r.path] ? { branch: r.path_branches[r.path]! } : { path: r.path as "heroic" | "evil" })
       : undefined;
-    const trigger: Scene["trigger"] = r.unlock_flag || pathGate
-      ? { type: "enter", requires: and(r.unlock_flag ? { flag: r.unlock_flag, eq: true } : undefined, pathGate, { flag: r.done_flag, eq: false }), once: true }
+    const trigger: Scene["trigger"] = r.unlock_flag || pathGate || r.requires
+      ? { type: "enter", requires: and(r.unlock_flag ? { flag: r.unlock_flag, eq: true } : undefined, pathGate, r.requires, { flag: r.done_flag, eq: false }), once: true }
       : { type: "manual" };
     const record: Scene = {
       id: slot.id,

@@ -345,6 +345,18 @@ export function validatePack(pack: Pack): ValidationReport {
     else if ("branch_group" in c) { if (!groupIds.has(c.branch_group)) err("missing_ref", path, `unknown branch group "${c.branch_group}"`); }
   }
 
+  // A gate on a flag nothing in this pack sets can only open through a carried (campaign) flag.
+  const setFlags = new Set<string>([
+    ...sites.effects.flatMap(({ effect: e }) => (e.op === "flag" ? [e.flag] : [])),
+    ...t.beats.flatMap((b) => b.sets_flags ?? []),
+    ...t.relationships.flatMap((r) => (r.thresholds ?? []).flatMap((th) => (th.sets_flag ? [th.sets_flag] : []))),
+    ...pack.branch_groups.map((g) => g.flag),
+    ...t.flags.filter((f) => f.scope === "campaign").map((f) => f.id),
+  ]);
+  const unset = new Map<string, string>();
+  for (const { condition: c, path } of sites.conditions) if ("flag" in c && c.eq !== false && !setFlags.has(c.flag) && !unset.has(c.flag)) unset.set(c.flag, path);
+  for (const [flag, path] of unset) warn("flag_never_set", path, `flag "${flag}" is never set in this pack and is not carried from a previous chapter; this gate never opens`);
+
   // Chapter-level goals from the plan: something to fight, someone to recruit, an adult line with numbers.
   if (t.encounters.length === 0) warn("goal", "encounters", "pack has no encounter");
   if (t.companions.length === 0) warn("goal", "companions", "pack has no recruitable companion");

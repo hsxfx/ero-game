@@ -7,6 +7,7 @@ import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
 import { DARK_TAGS, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
 import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
 import { hashOf, strings } from "../../i18n/strings";
+import { andCond } from "../../analyzer/outline";
 
 const textOfName = (t: import("../../ir/types").Text) => textOf(t);
 
@@ -87,6 +88,7 @@ export const stubCheck: SlotGenerator<"check"> = {
       failure: { text: outcome(false, failure), effects: failure },
       ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
       ...(req.path ? { path: req.path } : {}),
+      ...(req.requires ? { requires: req.requires } : {}),
       ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx)) } : {}),
       srd_rule: skill ? `skill_${skill}` : "ability_checks",
     };
@@ -162,6 +164,7 @@ export const stubEncounter: SlotGenerator<"encounter"> = {
       surprise: "none",
       can_flee: !req.tutorial,
       ...(req.path ? { path: req.path } : {}),
+      ...(req.requires ? { requires: req.requires } : {}),
       on_victory: { goto: { scene: scene_id, node: `${slot.id}_won` }, effects: [{ op: "xp", amount: Math.max(1, chosen.raw) }, { op: "gold", delta: 5 * level * chosen.counts.reduce((a, b) => a + b, 0) }] },
       on_defeat: { goto: { scene: scene_id, node: `${slot.id}_lost` }, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -2 }] },
     };
@@ -273,7 +276,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         success: { text: S.altWarm.ok(who), effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
         failure: { text: S.altWarm.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       };
-    const requires: Condition | undefined = gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined;
+    const requires: Condition | undefined = andCond(gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined, req.requires);
     // Compared with the partner's name masked out, so two partners never share one title template.
     const mask = (title: string, name: string) => title.split(name).join("\u0000");
     const taken = new Set(ctx.canon.all("nsfw_beats").map((n) => mask(textOf(n.title, lang), n.participants.map((p) => nameOf(ctx, p)).join(S.and))));

@@ -197,7 +197,8 @@ export function planSlots(sheet: BeatSheet): Plan {
 
   // Scenes: main beats chain into the next main beat; side beats unlock after the preceding main beat.
   // Path-locked beats leave the main chain; they unlock by trigger once the path is taken.
-  const main = beats.filter((b) => !b.optional && (!b.path || b.path === "neutral"));
+  // Flag-gated beats leave it too: a gate nobody meets must not block the chapter.
+  const main = beats.filter((b) => !b.optional && (!b.path || b.path === "neutral") && !b.requires);
   for (const b of beats) {
     const refs = beatRefs.get(b.id)!;
     const mainIdx = main.indexOf(b);
@@ -215,6 +216,7 @@ export function planSlots(sheet: BeatSheet): Plan {
         nsfw_beat_ids: refs.nsfw_beat_ids,
         branch_group_ids: groupsByBeat.get(b.id) ?? [],
         ...(b.path ? { path: b.path } : {}),
+        ...(b.requires ? { requires: b.requires } : {}),
         path_branches: Object.fromEntries((["heroic", "evil"] as const).map((p) => [p, latestBranch(b.order, p)]).filter(([, v]) => v)),
         recruit_ids: sheet.companions.filter((c) => !c.existing && slots.some((s) => s.kind === "companion" && s.id === c.id && (s as SlotSpec<"companion">).request.recruit_beat_id === b.id)).map((c) => c.id),
       },

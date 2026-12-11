@@ -54,6 +54,7 @@ export function collectSites(pack: Pack): { effects: EffectSite[]; conditions: C
     const p = `checks[${c.id}]`;
     cond(c.advantage_if, `${p}.advantage_if`);
     cond(c.disadvantage_if, `${p}.disadvantage_if`);
+    cond(c.requires, `${p}.requires`);
     for (const k of ["success", "failure", "crit_success", "crit_failure"] as const) fx(c[k]?.effects, `${p}.${k}.effects`);
     moral(c.moral_die, `${p}.moral_die`);
   });
