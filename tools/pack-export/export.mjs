@@ -316,7 +316,8 @@ function compileNode(scene, node) {
     last.type = 'intimate';
     last.consent = true;
     last.participants = ['pc', ...beat.partners];
-    last.tags = [...new Set([...(node.nsfw.tags ?? []), beat.path === 'any' ? null : `path_${beat.path}`].filter(Boolean))];
+    const moduleTags = beat.module ? ['mod_side', ...beat.module.kinds.map((k) => `mod_${k}`)] : [];
+    last.tags = [...new Set([...(node.nsfw.tags ?? []), ...moduleTags, beat.path === 'any' ? null : `path_${beat.path}`].filter(Boolean))];
     last.beat = node.nsfw.beat;
     node.choices.forEach((ch, i) => {
       if (ch.role) last.choices[i].role = ch.role;

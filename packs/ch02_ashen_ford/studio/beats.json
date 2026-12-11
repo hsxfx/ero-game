@@ -203,6 +203,13 @@
       "stakes": "[洞察] 认出码头眼线"
     },
     {
+      "id": "chk_cover_stealth",
+      "skill": "stealth",
+      "dc": 12,
+      "scene": "s02_ford",
+      "stakes": "[隐匿·附加] 盐包后面别被人撞见"
+    },
+    {
       "id": "chk_tea_balance",
       "skill": "persuasion",
       "dc": 13,
@@ -557,6 +564,11 @@
       "id": "aldina_left_ch2",
       "default": false,
       "meaning": "阿尔蒂娜因主角堕落而离队"
+    },
+    {
+      "id": "ford_cover_done",
+      "default": false,
+      "meaning": "附加模块：盐包后的掩护已经发生（接受、改为只数人或拒绝都算）"
     }
   ],
   "relationships": [
@@ -703,6 +715,55 @@
         "alternate": [
           "s06_night:natalia_office#office_business"
         ]
+      }
+    },
+    {
+      "id": "nsfw_mod_ford_cover",
+      "title": "盐包后的小两口",
+      "partners": [
+        "wren"
+      ],
+      "tags": [
+        "teasing",
+        "public",
+        "discreet",
+        "quest_tease"
+      ],
+      "scene": "s02_ford",
+      "path": "any",
+      "consent": "葳恩自己提出装成小两口，并明说「这是我自己想要的，跟侍从约没关系」，也给了「不想就站着陪我数完」的退路；主角可以只抱着听她报数，或者走开自己看。",
+      "mechanic": "附加模块，挂在抵达码头的洞察检定旁边。接受后隐匿 DC12：成功在盐包后亲热、数清三个眼线（洞察+1）；失败被烤鱼小贩撞见，只数清两个。另一条路只抱着听她报数。拒绝回到码头，洞察检定照常可用。",
+      "numericHooks": [
+        "relationship wren -1~+3",
+        "charm +1~2",
+        "stamina -1",
+        "skill:insight +1（本场景）"
+      ],
+      "options": {
+        "accept": [
+          "s02_ford:cover_offer#cover_yes"
+        ],
+        "refuse": [
+          "s02_ford:cover_offer#cover_no"
+        ],
+        "alternate": [
+          "s02_ford:cover_offer#cover_count"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "discreet",
+          "quest_tease",
+          "observed"
+        ],
+        "host": "s02_ford:arrive_look",
+        "entry": "s02_ford:arrive_look#arrive_cover",
+        "rejoin": "s02_ford:hub",
+        "carries": [
+          "spotted_lookouts"
+        ],
+        "observers": [],
+        "observer_consent": "码头上的眼线和行人只看得见一对搂在一起的人，看不清也听不见；真正的亲热发生在两垛盐包中间，被撞见时小贩只看到两人抱着，立刻走开。"
       }
     }
   ],
