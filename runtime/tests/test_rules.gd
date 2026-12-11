@@ -125,3 +125,15 @@ func test_death_and_damage() -> void:
 	m.faction = "hostile"
 	m.take_damage(10)
 	ok(m.dead, "monster dies at 0")
+
+
+func test_pack_wiki_categories_are_zh() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/ch01_elven_border_tavern"))
+	ok(r.pack != null, "ch01 pack loads")
+	if r.pack == null:
+		return
+	var w := RulesWiki.load_default(r.pack)
+	eq(w.entry("ch01_modifiers").get("category", ""), "本作规则", "house -> 本作规则")
+	eq(w.entry("ch01_cover").get("category", ""), "核心规则", "srd -> 核心规则")
+	ok(not "house" in w.categories and not "srd" in w.categories, "no raw category ids listed")
+	eq(r.pack.rules_entries["ch01_modifiers"].category, "house", "pack data itself untouched")

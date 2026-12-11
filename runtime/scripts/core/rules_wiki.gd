@@ -4,6 +4,8 @@ extends RefCounted
 ## (SRD 5.1 paraphrase, CC-BY-4.0) plus ero-game house rules; packs may add entries.
 
 const BASE_PATH := "res://data/srd/rules_wiki.json"
+## Category ids the pack exporter writes, shown under the base wiki's Chinese categories.
+const CATEGORY_IDS := {"srd": "核心规则", "house": "本作规则"}
 
 var entries := {}
 var attribution := ""
@@ -19,7 +21,11 @@ static func load_default(pack: ContentPack = null) -> RulesWiki:
 			w.entries[e.id] = e
 	if pack != null:
 		for id in pack.rules_entries:
-			w.entries[id] = pack.rules_entries[id]
+			var e: Dictionary = pack.rules_entries[id].duplicate()
+			var cat := str(e.get("category", ""))
+			if CATEGORY_IDS.has(cat):
+				e.category = CATEGORY_IDS[cat]
+			w.entries[id] = e
 	for e in w.entries.values():
 		var c := str(e.get("category", "通用"))
 		if not c in w.categories:
