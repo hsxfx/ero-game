@@ -445,6 +445,20 @@
       "dc": 16,
       "scene": "s02_isle",
       "stakes": "[调查] 认出没有机关的供奉箱（高难：120 金 + 300 经验）"
+    },
+    {
+      "id": "chk_straps_insight",
+      "skill": "insight",
+      "dc": 12,
+      "scene": "s02_isle",
+      "stakes": "[洞察·附加] 系盾带时读懂她的界线"
+    },
+    {
+      "id": "chk_nets_stealth",
+      "skill": "stealth",
+      "dc": 13,
+      "scene": "s05_village",
+      "stakes": "[隐匿·附加] 渔网后面别被补网的女人看清"
     }
   ],
   "encounters": [
@@ -739,6 +753,16 @@
       "id": "aldina_beat4",
       "default": "",
       "meaning": "女主线·第四章（半句告白）：confessed_half / oath_first / kissed / released（同行）；refused_rescue / dark_spark / cruel / allied（路遇）"
+    },
+    {
+      "id": "aldina_straps_done",
+      "default": false,
+      "meaning": "附加模块：大潮前替阿尔蒂娜系过盾带（接受、只系扣子或拒绝都算）"
+    },
+    {
+      "id": "nyx_nets_done",
+      "default": false,
+      "meaning": "附加模块：妮克丝在渔网后讲过赫达的事（接受、只聊天或拒绝都算）"
     }
   ],
   "relationships": [
@@ -897,6 +921,99 @@
         "alternate": [
           "s06_night:nyx_tempt#t_wine"
         ]
+      }
+    },
+    {
+      "id": "nsfw_mod_aldina_straps",
+      "title": "盾带",
+      "partners": [
+        "aldina"
+      ],
+      "tags": [
+        "tender",
+        "teasing",
+        "mid_task",
+        "observed"
+      ],
+      "scene": "s02_isle",
+      "path": "hero",
+      "consent": "阿尔蒂娜自己开口，并亲口划下界线：「你的手要是不想只碰扣子——可以。到扣子为止，到皮带为止。别的，等我把欠晨曦堂的那一夜还上。」也给了「只想系扣子也好」的退路。越界时她扣住手腕，主角照做。与她女主线里「不是在这儿……但不是不」一致：只到抚触，不到性。",
+      "mechanic": "附加模块，挂在网角村枢纽（英雄线、阿尔蒂娜同行、见过钟母、好感≥5）。接受后洞察 DC12：成功读懂她的界线，一边系盾带一边看她念完钟母模子上的铸口；失败手越过皮带，被她按回扣子上。只系扣子或拒绝，她都会说出砂眼。",
+      "numericHooks": [
+        "relationship aldina -1~+3",
+        "charm +2"
+      ],
+      "options": {
+        "accept": [
+          "s02_isle:straps_offer#straps_yes"
+        ],
+        "refuse": [
+          "s02_isle:straps_offer#straps_no"
+        ],
+        "alternate": [
+          "s02_isle:straps_offer#straps_quick"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "mid_task",
+          "observed"
+        ],
+        "host": "s02_isle:hub",
+        "entry": "s02_isle:hub#hub_straps",
+        "rejoin": "s02_isle:hub",
+        "carries": [
+          "knows_bell_crack"
+        ],
+        "observers": [],
+        "observer_consent": "屋里只有阿尔蒂娜和主角，门闩着，外面的人看不见。旁观的是玩家：看她念甲带清单的声音怎么一点点乱掉，又怎么守住自己划的线。"
+      }
+    },
+    {
+      "id": "nsfw_mod_nyx_nets",
+      "title": "网影",
+      "partners": [
+        "nyx"
+      ],
+      "tags": [
+        "teasing",
+        "public",
+        "discreet",
+        "quest_tease"
+      ],
+      "scene": "s05_village",
+      "path": "villain",
+      "consent": "两个成年人，妮克丝自愿提出拿抚摸换秘密，同时说明「不想换，我也照样告诉你」，并重申停止词「灰烬」；尾巴缠腕「一抽就开」。主角同意后才开始，她在讲之前也等主角点头；也可以只聊天，或者直接走开，秘密照样拿到。",
+      "mechanic": "附加模块，挂在晒网场（恶徒线、妮克丝同行）。接受后隐匿 DC13：成功她在网影里一边被摸一边讲完赫达的秘密；失败被补网女人掀开网角看见两双脚，秘密照讲。只聊天或拒绝，她都会把秘密告诉你。拿到秘密后晒网场的「威吓赫达」选项随之出现。",
+      "numericHooks": [
+        "relationship nyx -1~+3",
+        "charm +1~2",
+        "stamina -1"
+      ],
+      "options": {
+        "accept": [
+          "s05_village:nets_offer#nets_yes"
+        ],
+        "refuse": [
+          "s05_village:nets_offer#nets_no"
+        ],
+        "alternate": [
+          "s05_village:nets_offer#nets_talk"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "discreet",
+          "quest_tease"
+        ],
+        "host": "s05_village:square_look",
+        "entry": "s05_village:square_look#sq_nets",
+        "rejoin": "s05_village:square_look",
+        "carries": [
+          "knows_hedda_secret"
+        ],
+        "observers": [],
+        "observer_consent": "补网的女人隔着一层层渔网只看得见晃动的网影，看不清人；掀开网角的那一下只看见两双脚和一截尾巴尖，她立刻放下网，梭子声没断。"
       }
     }
   ],
