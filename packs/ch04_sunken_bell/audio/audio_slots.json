@@ -1,0 +1,231 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "ch04_sunken_bell",
+ "notes": "所有槽位当前为 needed：运行时按 placeholder 配方程序生成占位音，不含任何第三方音频。填槽流程见 docs/audio-slots.md。 未声明的槽位与钩子（界面音效、通用战斗曲）沿第三、二、一章继承。",
+ "slots": [
+  {
+   "id": "sunken_bell_isle.scene_bgm",
+   "subject": "sunken_bell_isle",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "沉钟岛·潮间",
+   "volume_db": -4,
+   "brief": {
+    "mood": "海上孤岛，潮水起落，古老而神秘",
+    "instruments": "低音钟声（远）、竖琴、海浪",
+    "tempo_bpm": 76,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 164.81,
+    "mode": "minor",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "sunken_bell_isle.scene_bgm.night",
+   "subject": "sunken_bell_isle",
+   "type": "scene_bgm",
+   "variant": "night",
+   "status": "needed",
+   "label": "沉钟岛·夜潮",
+   "volume_db": -5,
+   "brief": {
+    "mood": "夜里的岛，月光、潮声、心事与契约",
+    "instruments": "钢片琴、低音弦乐长音、远浪",
+    "tempo_bpm": 62,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 138.59,
+    "mode": "minor",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "cliff_temple.scene_bgm",
+   "subject": "cliff_temple",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "崖顶神殿",
+   "volume_db": -5,
+   "brief": {
+    "mood": "悬崖上的神殿，肃穆、风大、隐约的信仰压迫感",
+    "instruments": "管风琴式长音、男声哼鸣（无歌词）、风声",
+    "tempo_bpm": 68,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 185.0,
+    "mode": "minor",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "net_village.scene_bgm",
+   "subject": "net_village",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "网村·渔歌",
+   "volume_db": -4,
+   "brief": {
+    "mood": "渔村日常，朴素、潮湿、表面平静下的钟税压力",
+    "instruments": "木吉他、手鼓、渔网与木桶声",
+    "tempo_bpm": 92,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 220.0,
+    "mode": "major",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "drowned_nave.scene_bgm",
+   "subject": "drowned_nave",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "沉没的中殿",
+   "volume_db": -5,
+   "brief": {
+    "mood": "退潮后露出的水下大殿，诡异、回声、危险逼近",
+    "instruments": "低音钟、水滴回声、弦乐不协和长音",
+    "tempo_bpm": 56,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 123.47,
+    "mode": "minor",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "bell_temple.combat_bgm",
+   "subject": "bell_temple",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "沉钟殿之战",
+   "volume_db": -3,
+   "brief": {
+    "mood": "退潮时限内的殿中决战，紧迫、宏大",
+    "instruments": "战鼓、钟声重击、弦乐断奏",
+    "tempo_bpm": 138,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 87.31,
+    "mode": "minor",
+    "bpm": 138,
+    "seconds": 8
+   }
+  },
+  {
+   "id": "tide_bell.intimate_ambience",
+   "subject": "tide_bell",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "潮汐钟语",
+   "volume_db": -6,
+   "brief": {
+    "mood": "夜潮中的亲密场景，潮声与远钟交织、私密温柔；不含人声呻吟",
+    "instruments": "温暖垫音、远钟泛音、轻浪",
+    "tempo_bpm": 56,
+    "length_s": [
+     60,
+     180
+    ]
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 110.0,
+    "seconds": 12,
+    "heartbeat_bpm": 56,
+    "breaths": 4
+   }
+  }
+ ],
+ "hooks": [
+  {
+   "on": "title",
+   "slot": "sunken_bell_isle.scene_bgm"
+  },
+  {
+   "on": "map",
+   "chapter": "ch04",
+   "slot": "sunken_bell_isle.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "sunken_bell_isle.scene_bg",
+   "slot": "sunken_bell_isle.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "sunken_bell_isle.scene_bg.night",
+   "slot": "sunken_bell_isle.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "open_sea.scene_bg",
+   "slot": "sunken_bell_isle.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "cliff_temple.scene_bg",
+   "slot": "cliff_temple.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "cliff_edge.scene_bg",
+   "slot": "cliff_temple.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "net_village.scene_bg",
+   "slot": "net_village.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "drowned_nave.scene_bg",
+   "slot": "drowned_nave.scene_bgm"
+  },
+  {
+   "on": "node",
+   "prefix": "s07_bell__",
+   "slot": "drowned_nave.scene_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_bell_temple",
+   "slot": "bell_temple.combat_bgm"
+  },
+  {
+   "on": "intimate",
+   "slot": "tide_bell.intimate_ambience"
+  }
+ ]
+}

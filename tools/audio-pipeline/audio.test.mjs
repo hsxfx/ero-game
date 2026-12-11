@@ -33,7 +33,7 @@ const slot = (id, extra = {}) => {
 };
 
 test('shipped packs pass the audio check', () => {
-  for (const p of ['ch01_elven_border_tavern', 'ch02_ashen_ford', 'ch03_saltmist_harbor']) {
+  for (const p of ['ch01_elven_border_tavern', 'ch02_ashen_ford', 'ch03_saltmist_harbor', 'ch04_sunken_bell']) {
     const { errors } = checkPack(loadChain(join(PACKS, p)));
     assert.deepEqual(errors, [], p);
   }

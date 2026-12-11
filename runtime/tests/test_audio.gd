@@ -18,7 +18,7 @@ func _audio_warnings(pack_id: String) -> Array:
 
 
 func test_packs_declare_audio_cleanly() -> void:
-	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor"]:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell"]:
 		var p := _load(pid)
 		if p == null:
 			continue
@@ -150,3 +150,12 @@ func test_audio_bus_settings_and_cues() -> void:
 	eq(bus.current.ambience, "", "ambience stops after the intimate node")
 	bus.stop_all()
 	bus.free()
+
+
+func test_ch04_hooks_and_inherited_default_combat() -> void:
+	var a := _load("ch04_sunken_bell").audio
+	eq(a.map_music("ch04"), "sunken_bell_isle.scene_bgm", "ch04 map")
+	eq(a.node_music("s06_night__x", "sunken_bell_isle.scene_bg.night"), "sunken_bell_isle.scene_bgm.night", "night variant")
+	eq(a.combat_music("enc_bell_temple"), "bell_temple.combat_bgm", "own combat")
+	eq(a.combat_music("enc_village_militia"), "skirmish.combat_bgm", "default combat inherited from ch01")
+	eq(a.node_ambience("s06_night__nyx_contract__6", "intimate"), "tide_bell.intimate_ambience", "ch04 intimate")
