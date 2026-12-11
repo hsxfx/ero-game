@@ -9,6 +9,8 @@ extends Node
 var world: ChapterWorld
 var ui: CanvasLayer
 var root_ui: Control
+## The current scene's node `background` art (scene_bg / cg slot), behind the top bar and dialogue.
+var scene_bg: TextureRect
 var hud: Hud
 var dialogue: DialoguePanel
 var combat: CombatPanel
@@ -47,6 +49,13 @@ func _ready() -> void:
 	root_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_ui.theme = UiKit.make_theme()
 	ui.add_child(root_ui)
+	scene_bg = TextureRect.new()
+	scene_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scene_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	scene_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scene_bg.visible = false
+	root_ui.add_child(scene_bg)
 	hud = Hud.new()
 	root_ui.add_child(hud)
 	dialogue = DialoguePanel.new()
@@ -138,6 +147,8 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
+	if scene_bg != null:
+		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and (title == null or not title.visible)
 		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
 		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
 
@@ -370,8 +381,19 @@ func _enter_chapter() -> void:
 	Game.runner.shop_requested.connect(_on_shop_requested)
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
+	scene_bg.texture = null
+	Game.runner.started.connect(func(_nid): scene_bg.texture = null)
+	Game.runner.node_changed.connect(_show_node_background)
+	Game.runner.ended.connect(func(_r): scene_bg.texture = null)
 	AudioBus.on_map(Game.state.chapter_id)
 	wiki_panel.bind(Game.wiki, Game.state)
+
+
+## A node without its own background keeps the one the scene last showed.
+func _show_node_background(v: Dictionary) -> void:
+	var bg := str(v.get("background", ""))
+	if bg != "":
+		scene_bg.texture = Game.pack.art.texture(bg)
 
 
 ## Every node id a node can lead to (choices, check outcomes, branches), at any depth.
@@ -700,8 +722,11 @@ func _smoke_walk() -> void:
 	_clear_saves()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	print("smoke walk: nodes:%d/%d fights:%d trades:%d gear:%d steps:%d map:%d end:%s save:%s load:%s" % [r.visited, Game.pack.nodes.size(), r.fights, r.trades, gear, r.steps, r.map, r.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
-	var ok: bool = audio_ok and sr.ok and lr.ok and r.visited >= mini(3, Game.pack.nodes.size()) and r.reason in ["chapter_end", "game_over"]
+	print("smoke walk: nodes:%d/%d fights:%d trades:%d gear:%d steps:%d map:%d backgrounds:%d/%d end:%s save:%s load:%s" % [r.visited, Game.pack.nodes.size(), r.fights, r.trades, gear, r.steps, r.map, r.bg_shown, r.bg_nodes, r.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	var bg_ok: bool = r.bg_nodes == 0 or r.bg_shown > 0
+	if not bg_ok:
+		print("SMOKE FAILED: nodes have background art but none was shown")  # zh-ok: smoke-test log
+	var ok: bool = audio_ok and bg_ok and sr.ok and lr.ok and r.visited >= mini(3, Game.pack.nodes.size()) and r.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
 
@@ -738,6 +763,8 @@ func _smoke_play_chapter() -> Dictionary:
 	var traded_at := {}
 	var steps := 0
 	var map_visits := 0
+	var bg_nodes := 0
+	var bg_shown := 0
 	while steps < 2000:
 		steps += 1
 		if not Game.runner.active:
@@ -751,6 +778,11 @@ func _smoke_play_chapter() -> Dictionary:
 			Game.runner.start(str(spot.node))
 			continue
 		visited[str(Game.runner.node.get("id", ""))] = true
+		var bg := str(Game.runner.node.get("background", ""))
+		if bg != "" and str(Game.pack.art.resolve(bg).get("path", "")) != "":
+			bg_nodes += 1
+			if scene_bg.texture != null:
+				bg_shown += 1
 		if combat.visible:
 			fights += 1
 			combat.autoplay()
@@ -771,7 +803,7 @@ func _smoke_play_chapter() -> Dictionary:
 		if pick < 0:
 			return {"error": "no enabled choice at node %s" % Game.runner.node.get("id", "?")}  # zh-ok: smoke-test log
 		Game.runner.choose(pick)
-	return {"reason": last.reason, "visited": visited.size(), "fights": fights, "trades": trades, "steps": steps, "map": map_visits}
+	return {"reason": last.reason, "visited": visited.size(), "fights": fights, "trades": trades, "steps": steps, "map": map_visits, "bg_nodes": bg_nodes, "bg_shown": bg_shown}
 
 
 ## Opens the bag and equips every piece of gear the PC can wear; returns how many were equipped.
