@@ -77,6 +77,14 @@
           "description": "If adapted from an SRD 5.1 stat block, the SRD creature name (for attribution).",
           "type": "string"
         },
+        "spells": {
+          "description": "SRD spell ids (runtime/data/srd/spells.json); hostile casters use them in combat.",
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "spell_slots": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "spellcasting_ability": { "$ref": "common.schema.json#/$defs/ability" },
+        "condition_immunities": { "type": "array", "items": { "type": "string" } },
         "art_slot_ids": { "$ref": "common.schema.json#/$defs/artSlotRefList" },
         "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
       }

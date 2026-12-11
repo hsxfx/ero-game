@@ -44,7 +44,44 @@
      "hp_fraction": 0.5,
      "next": "s07_warehouse__dorn_yields"
     }
-   }
+   },
+   "boss": {
+    "ref": "hook_dorn",
+    "intro_bark": "杜恩把铁钩往柱子上一砸：「谁放你们进来的？」",
+    "phases": [
+     {
+      "id": "dorn_rage",
+      "name": "恼羞成怒",
+      "at_hp_fraction": 0.75,
+      "bark": "杜恩一脚踹翻油灯：「烧！连货带人一起烧！」",
+      "effects": [
+       {
+        "kind": "hazard",
+        "hazard": "lamp_oil"
+       }
+      ]
+     }
+    ]
+   },
+   "terrain": [
+    {
+     "id": "crates",
+     "kind": "cover",
+     "name": "成堆的货箱",
+     "grade": "half",
+     "side": "hostile"
+    },
+    {
+     "id": "lamp_oil",
+     "kind": "fire",
+     "name": "泼洒的灯油",
+     "active": false,
+     "damage": "1d4",
+     "damage_type": "fire",
+     "save": "dex",
+     "dc": 10
+    }
+   ]
   },
   {
    "id": "enc_warehouse_patrol",
@@ -117,7 +154,52 @@
       }
      }
     ]
-   }
+   },
+   "boss": {
+    "ref": "warden_sergeant",
+    "intro_bark": "关税站队长举起长矛：「奉领主之命，查货！」",
+    "phases": [
+     {
+      "id": "whistle",
+      "name": "开闸",
+      "at_hp_fraction": 0.75,
+      "bark": "队长一把拉开水闸：「让河水替我收货！」",
+      "effects": [
+       {
+        "kind": "hazard",
+        "hazard": "ford_current"
+       },
+       {
+        "kind": "legendary",
+        "per_round": 1
+       }
+      ]
+     }
+    ],
+    "legendary": {
+     "per_round": 0,
+     "actions": [
+      {
+       "id": "shield_shove",
+       "name": "盾牌顶撞",
+       "cost": 1,
+       "save": "str",
+       "dc": 10,
+       "condition": "in_water",
+       "targets": 1
+      }
+     ]
+    }
+   },
+   "terrain": [
+    {
+     "id": "ford_current",
+     "kind": "deep_water",
+     "name": "泄闸的渡口急流",
+     "active": false,
+     "dc": 10
+    }
+   ]
   }
  ]
 }

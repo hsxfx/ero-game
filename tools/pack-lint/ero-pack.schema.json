@@ -1294,6 +1294,38 @@
         "character": {
           "type": "string",
           "description": "Character id whose portrait and token this monster shows in combat (for a named character fought under a separate stat block)."
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "SRD spell ids from runtime/data/srd/spells.json."
+        },
+        "spellSlots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "spellcastingAbility": {
+          "$ref": "#/$defs/ability"
+        },
+        "saves": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "conditionImmunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "creatureType": {
+          "type": "string"
         }
       }
     },
@@ -1377,6 +1409,12 @@
               },
               "note": {
                 "type": "string"
+              },
+              "boss": {
+                "$ref": "#/$defs/boss"
+              },
+              "terrain": {
+                "$ref": "#/$defs/encounter/properties/terrain"
               }
             }
           }
@@ -1442,8 +1480,7 @@
         "terrain": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "$ref": "#/$defs/terrainFeature"
           }
         },
         "surrender": {
@@ -1554,6 +1591,9 @@
               }
             }
           }
+        },
+        "boss": {
+          "$ref": "#/$defs/boss"
         }
       }
     },
@@ -2694,6 +2734,287 @@
               }
             }
           }
+        }
+      }
+    },
+    "bossAction": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Boss action: attack (an attack name from the boss's stat block), save effect, kind heal/withdraw, or hazard toggle.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "bark": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "attack": {
+          "type": "string"
+        },
+        "save": {
+          "$ref": "#/$defs/ability"
+        },
+        "dc": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "damage": {
+          "$ref": "#/$defs/dice"
+        },
+        "damageType": {
+          "type": "string"
+        },
+        "halfOnSave": {
+          "type": "boolean"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targets": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "all"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "heal",
+            "withdraw"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/dice"
+        },
+        "hazard": {
+          "$ref": "#/$defs/id"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "boss": {
+      "type": "object",
+      "required": [
+        "monster"
+      ],
+      "additionalProperties": false,
+      "description": "Boss fight: phases with zh-CN barks, legendary actions (after party turns) and lair actions (top of each round). See docs/runtime/rules-house.md#boss-fights-and-terrain.",
+      "properties": {
+        "monster": {
+          "$ref": "#/$defs/id"
+        },
+        "introBark": {
+          "type": "string"
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "bark"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "atHpFraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "atRound": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "bark": {
+                "type": "string"
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "modifier",
+                        "heal",
+                        "summon",
+                        "hazard",
+                        "legendary",
+                        "cleanse"
+                      ]
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "enum": [
+                        "advantage",
+                        "disadvantage"
+                      ]
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "$ref": "#/$defs/dice"
+                    },
+                    "monster": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4
+                    },
+                    "hazard": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "perRound": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "legendary": {
+          "type": "object",
+          "required": [
+            "perRound",
+            "actions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "perRound": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/bossAction"
+              }
+            }
+          }
+        },
+        "lair": {
+          "type": "object",
+          "required": [
+            "actions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/bossAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "terrainFeature": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "Entries with `kind` are exported to the runtime as mechanical terrain; entries with only `text` are design notes.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string"
+        },
+        "coverBonus": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "fire",
+            "deep_water",
+            "cover"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "damage": {
+          "$ref": "#/$defs/dice"
+        },
+        "damageType": {
+          "type": "string"
+        },
+        "save": {
+          "$ref": "#/$defs/ability"
+        },
+        "dc": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "grade": {
+          "enum": [
+            "half",
+            "three_quarters"
+          ]
+        },
+        "side": {
+          "enum": [
+            "party",
+            "hostile",
+            "both"
+          ]
         }
       }
     }

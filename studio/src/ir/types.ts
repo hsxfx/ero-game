@@ -233,6 +233,11 @@ export interface Creature {
   multiattack?: number;
   traits?: { id: Id; text: Text }[];
   srd_source?: string;
+  /** SRD spell ids (runtime/data/srd/spells.json); hostile casters use them via the runtime's MonsterSpells. */
+  spells?: Id[];
+  spell_slots?: Record<string, number>;
+  spellcasting_ability?: Ability;
+  condition_immunities?: string[];
   art_slot_ids?: Id[];
   provenance?: Provenance;
 }
@@ -290,6 +295,9 @@ export interface Encounter {
   enemies: { creature_id: Id; count: number; npc_id?: Id }[];
   allies?: Id[];
   terrain?: string[];
+  /** Mechanical terrain the runtime resolves (fire, deep water, cover); `terrain` stays descriptive tags. */
+  terrain_features?: TerrainFeature[];
+  boss?: EncounterBoss;
   surprise?: "none" | "party" | "enemies";
   can_flee?: boolean;
   path?: Path;
@@ -298,6 +306,72 @@ export interface Encounter {
   on_defeat: { goto?: Goto; effects?: Effect[] };
   on_flee?: { goto?: Goto; effects?: Effect[] };
   provenance?: Provenance;
+}
+
+export interface TerrainFeature {
+  id: Id;
+  kind: "fire" | "deep_water" | "cover";
+  name: Text;
+  active?: boolean;
+  damage?: string;
+  damage_type?: string;
+  save?: Ability;
+  dc?: number;
+  grade?: "half" | "three_quarters";
+  side?: "party" | "hostile" | "both";
+}
+
+/** Exactly one of `attack` (an attack id of the boss's creature), `save`, `kind` or `hazard`. */
+export interface BossAction {
+  id: Id;
+  name: Text;
+  bark?: Text;
+  cost?: number;
+  attack?: Id;
+  save?: Ability;
+  dc?: number;
+  damage?: string;
+  damage_type?: string;
+  half_on_save?: boolean;
+  condition?: string;
+  rounds?: number;
+  targets?: number | "all";
+  kind?: "heal" | "withdraw";
+  amount?: string;
+  hazard?: Id;
+  active?: boolean;
+}
+
+export interface BossPhaseEffect {
+  kind: "modifier" | "heal" | "summon" | "hazard" | "legendary" | "cleanse";
+  key?: string;
+  value?: number;
+  mode?: "advantage" | "disadvantage";
+  label?: Text;
+  amount?: string;
+  creature_id?: Id;
+  count?: number;
+  hazard?: Id;
+  active?: boolean;
+  per_round?: number;
+}
+
+export interface BossPhase {
+  id: Id;
+  name?: Text;
+  at_hp_fraction?: number;
+  at_round?: number;
+  /** Shouted at the phase change; required. */
+  bark: Text;
+  effects?: BossPhaseEffect[];
+}
+
+export interface EncounterBoss {
+  creature_id: Id;
+  intro_bark?: Text;
+  phases?: BossPhase[];
+  legendary?: { per_round: number; actions: BossAction[] };
+  lair?: { actions: BossAction[] };
 }
 
 export interface Flag {

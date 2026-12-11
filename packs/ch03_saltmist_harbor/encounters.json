@@ -73,10 +73,89 @@
        "ref": "karan_boss",
        "hp_fraction": 0.5,
        "next": "s07_blacktide__karan_yields"
+      },
+      "boss": {
+       "ref": "karan_boss",
+       "intro_bark": "卡兰拔出钉头锤，咧嘴一笑：「我早说过，盐雾港容不下两条船。」",
+       "phases": [
+        {
+         "id": "chain_sweep",
+         "name": "锚链横扫",
+         "at_hp_fraction": 0.75,
+         "bark": "卡兰抡起锚链横扫甲板：「都给我滚下船！」",
+         "effects": [
+          {
+           "kind": "legendary",
+           "per_round": 1
+          }
+         ]
+        }
+       ],
+       "legendary": {
+        "per_round": 0,
+        "actions": [
+         {
+          "id": "chain_lash",
+          "name": "锚链抽击",
+          "cost": 1,
+          "save": "str",
+          "dc": 11,
+          "condition": "in_water",
+          "targets": 1
+         }
+        ]
+       }
       }
      }
     ]
-   }
+   },
+   "boss": {
+    "ref": "anchor_hand",
+    "intro_bark": "葛罗把锚链缠上手臂：「下海喂鱼去吧！」",
+    "phases": [
+     {
+      "id": "chain_sweep",
+      "name": "锚链横扫",
+      "at_hp_fraction": 0.75,
+      "bark": "葛罗抡起锚链横扫甲板：「都给我滚下船！」",
+      "effects": [
+       {
+        "kind": "legendary",
+        "per_round": 1
+       }
+      ]
+     }
+    ],
+    "legendary": {
+     "per_round": 0,
+     "actions": [
+      {
+       "id": "chain_lash",
+       "name": "锚链抽击",
+       "cost": 1,
+       "save": "str",
+       "dc": 11,
+       "condition": "in_water",
+       "targets": 1
+      }
+     ]
+    }
+   },
+   "terrain": [
+    {
+     "id": "black_sea",
+     "kind": "deep_water",
+     "name": "船舷外的黑水",
+     "dc": 11
+    },
+    {
+     "id": "rigging",
+     "kind": "cover",
+     "name": "桅杆与缆桶",
+     "grade": "half",
+     "side": "both"
+    }
+   ]
   },
   {
    "id": "enc_harbor_watch",
@@ -149,7 +228,44 @@
       }
      }
     ]
-   }
+   },
+   "boss": {
+    "ref": "selin_watch",
+    "intro_bark": "赛琳提灯照亮甲板：「港务署办案，放下武器！」",
+    "phases": [
+     {
+      "id": "fire_arrows",
+      "name": "火箭",
+      "at_hp_fraction": 0.75,
+      "bark": "赛琳高举提灯：「放火箭！烧了他们的帆！」",
+      "effects": [
+       {
+        "kind": "hazard",
+        "hazard": "burning_sail"
+       }
+      ]
+     }
+    ]
+   },
+   "terrain": [
+    {
+     "id": "bulwark",
+     "kind": "cover",
+     "name": "船舷护板",
+     "grade": "half",
+     "side": "party"
+    },
+    {
+     "id": "burning_sail",
+     "kind": "fire",
+     "name": "着火的帆布",
+     "active": false,
+     "damage": "1d4",
+     "damage_type": "fire",
+     "save": "dex",
+     "dc": 10
+    }
+   ]
   }
  ]
 }

@@ -605,7 +605,7 @@
     "dex": 11,
     "con": 14,
     "int": 10,
-    "wis": 10,
+    "wis": 13,
     "cha": 11
    },
    "ac": 11,
@@ -641,6 +641,14 @@
     }
    ],
    "multiattack": 2,
+   "spells": [
+    "sacred_flame",
+    "cure_wounds"
+   ],
+   "spell_slots": {
+    "1": 2
+   },
+   "spellcasting_ability": "wis",
    "srd": "Thug (SRD 5.1)"
   },
   {

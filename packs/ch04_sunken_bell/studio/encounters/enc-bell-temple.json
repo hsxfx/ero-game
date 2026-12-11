@@ -113,5 +113,47 @@
         "delta": 15
       }
     ]
+  },
+  "terrain": [
+    {
+      "id": "nave_pool",
+      "kind": "deep_water",
+      "name": "回涌的潮水",
+      "dc": 11,
+      "text": "欧伦唤潮后，海水重新灌进殿底，被推下去的人得挣扎着爬上台阶。",
+      "active": false
+    }
+  ],
+  "boss": {
+    "monster": "bell_warden",
+    "introBark": "欧伦站在残钟下，声音在穹顶回荡：「潮水会带走一切不洁之物。」",
+    "phases": [
+      {
+        "id": "tide_call",
+        "name": "唤潮",
+        "atHpFraction": 0.75,
+        "bark": "欧伦敲响残钟：「潮水，听我号令！」",
+        "effects": [
+          {
+            "kind": "hazard",
+            "hazard": "nave_pool"
+          }
+        ]
+      }
+    ],
+    "lair": {
+      "actions": [
+        {
+          "id": "toll",
+          "name": "残钟余响",
+          "save": "wis",
+          "dc": 10,
+          "condition": "frightened",
+          "rounds": 1,
+          "targets": 1,
+          "bark": "残钟无风自鸣，震得人心发慌。"
+        }
+      ]
+    }
   }
 }

@@ -12950,13 +12950,31 @@
    "id": "s07_dawnhall__fall__2",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait",
+   "portrait": "aldina_fallen.portrait.sad",
    "background": "dawn_hall.scene_bg",
-   "text": "九句誓词。我守了十九年。守的是他。\n教我。教我怎么不守夜。\n……别骗我说这是对的。我知道这不对。我只是不想再一个人跪在这儿了。",
+   "text": "九句誓词。我守了十九年。守的是他。",
    "next": "s07_dawnhall__fall__3"
   },
   {
    "id": "s07_dawnhall__fall__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina_fallen.portrait.determined",
+   "background": "dawn_hall.scene_bg",
+   "text": "教我。教我怎么不守夜。",
+   "next": "s07_dawnhall__fall__4"
+  },
+  {
+   "id": "s07_dawnhall__fall__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina_fallen.portrait.sad",
+   "background": "dawn_hall.scene_bg",
+   "text": "……别骗我说这是对的。我知道这不对。我只是不想再一个人跪在这儿了。",
+   "next": "s07_dawnhall__fall__5"
+  },
+  {
+   "id": "s07_dawnhall__fall__5",
    "type": "intimate",
    "background": "dawn_hall.scene_bg",
    "text": "她抬头看你。那双很浅的灰眼睛里，有什么东西碎了，也有什么东西刚长出来。",
@@ -13109,7 +13127,7 @@
    "id": "s07_dawnhall__fall_night__2",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait",
+   "portrait": "aldina_fallen.portrait",
    "background": "aldina_fall_night.cg",
    "text": "走吧。",
    "choices": [
@@ -13144,7 +13162,7 @@
    "id": "s07_dawnhall__fall_bound__2",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait",
+   "portrait": "aldina_fallen.portrait.annoyed",
    "background": "dawn_hall.scene_bg",
    "text": "我知道你在做什么。",
    "next": "s07_dawnhall__fall_bound__3"
@@ -13160,7 +13178,7 @@
    "id": "s07_dawnhall__fall_bound__4",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait",
+   "portrait": "aldina_fallen.portrait.smirk",
    "background": "dawn_hall.scene_bg",
    "text": "……好。从今往后，这把剑往哪儿指，你说了算。至少你不会在我的茶里放东西——你会当着我的面说。",
    "next": "s07_dawnhall__fall_bound__5"
@@ -13218,7 +13236,7 @@
    "id": "s07_dawnhall__fall_kneel__2",
    "type": "dialogue",
    "speaker": "aldina",
-   "portrait": "aldina.portrait",
+   "portrait": "aldina_fallen.portrait.sad",
    "background": "dawn_hall.scene_bg",
    "text": "……你是第一个陪我跪着、却不要我念誓词的人。",
    "next": "s07_dawnhall__fall_kneel__3"

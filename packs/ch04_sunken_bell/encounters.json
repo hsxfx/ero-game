@@ -81,7 +81,48 @@
       }
      }
     ]
-   }
+   },
+   "boss": {
+    "ref": "bell_warden",
+    "intro_bark": "欧伦站在残钟下，声音在穹顶回荡：「潮水会带走一切不洁之物。」",
+    "phases": [
+     {
+      "id": "tide_call",
+      "name": "唤潮",
+      "at_hp_fraction": 0.75,
+      "bark": "欧伦敲响残钟：「潮水，听我号令！」",
+      "effects": [
+       {
+        "kind": "hazard",
+        "hazard": "nave_pool"
+       }
+      ]
+     }
+    ],
+    "lair": {
+     "actions": [
+      {
+       "id": "toll",
+       "name": "残钟余响",
+       "bark": "残钟无风自鸣，震得人心发慌。",
+       "save": "wis",
+       "dc": 10,
+       "condition": "frightened",
+       "rounds": 1,
+       "targets": 1
+      }
+     ]
+    }
+   },
+   "terrain": [
+    {
+     "id": "nave_pool",
+     "kind": "deep_water",
+     "name": "回涌的潮水",
+     "active": false,
+     "dc": 11
+    }
+   ]
   },
   {
    "id": "enc_village_militia",
@@ -154,7 +195,49 @@
       }
      }
     ]
-   }
+   },
+   "boss": {
+    "ref": "barto_militia",
+    "intro_bark": "巴尔托把渔叉往石阶上一顿：「钟税？网角村一个铜子也不交！」",
+    "phases": [
+     {
+      "id": "cast_nets",
+      "name": "撒网",
+      "at_hp_fraction": 0.75,
+      "bark": "巴尔托扯开嗓子：「网角村的，撒网！」",
+      "effects": [
+       {
+        "kind": "legendary",
+        "per_round": 1
+       }
+      ]
+     }
+    ],
+    "legendary": {
+     "per_round": 0,
+     "actions": [
+      {
+       "id": "net_throw",
+       "name": "抛网",
+       "cost": 1,
+       "save": "dex",
+       "dc": 11,
+       "condition": "restrained",
+       "rounds": 1,
+       "targets": 1
+      }
+     ]
+    }
+   },
+   "terrain": [
+    {
+     "id": "pillars",
+     "kind": "cover",
+     "name": "石阶两侧的残柱",
+     "grade": "half",
+     "side": "both"
+    }
+   ]
   }
  ]
 }

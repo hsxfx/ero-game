@@ -6,7 +6,7 @@ import type { ErrorObject, ValidateFunction } from "ajv";
 import contentPackSchema from "../../../packs/schema/content-pack.schema.json";
 import artSlotsSchema from "../../../packs/schema/art-slots.schema.json";
 import type { ArtManifest } from "../ir/types";
-import type { RtChoice, RtEffect, RtNode, RtOutcome, RtReq, RuntimePack } from "./types";
+import type { RtCharacter, RtChoice, RtEffect, RtEncounter, RtNode, RtOutcome, RtReq, RuntimePack } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
 
 /** art_resolver.gd TYPES; a slot of any other type makes the runtime reject art_slots.json. */
@@ -238,6 +238,7 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
   for (const e of p.encounters) {
     for (const mon of e.monsters) if (!chars.has(mon.ref)) errors.push(`encounters.${e.id}: monster ${mon.ref} missing`);
     effects(e.rewards, `encounters.${e.id}.rewards`);
+    battlefield(e, `encounters.${e.id}`, chars, errors);
   }
   for (const ch of p.chapters) {
     const w = `chapters.${ch.id}`;
@@ -298,4 +299,50 @@ export function artWarnings(p: RuntimePack, art: ArtManifest): string[] {
     else if (!ids.has(id) && !declared.has(`${subject}.${type}`)) out.push(`${where}: art slot ${id} not declared in art_slots.json`);
   }
   return out;
+}
+
+const TERRAIN_KINDS = ["fire", "deep_water", "cover"];
+const PHASE_EFFECTS = ["modifier", "heal", "summon", "hazard", "legendary", "cleanse"];
+
+/** Port of pack_validator.gd `_battlefield` (Studio packs have no staged rosters or surrender rules). */
+function battlefield(e: RtEncounter, where: string, chars: Map<string, RtCharacter>, errors: string[]): void {
+  const tids = new Set<string>();
+  for (const t of e.terrain ?? []) {
+    const tw = `${where}.terrain.${t.id}`;
+    if (!t.id || tids.has(t.id)) errors.push(`${tw}: terrain needs a unique id`);
+    tids.add(t.id);
+    if (!TERRAIN_KINDS.includes(t.kind)) errors.push(`${tw}: terrain kind must be one of ${TERRAIN_KINDS.join(", ")}`);
+    if (!t.name) errors.push(`${tw}: terrain needs a name`);
+    if (t.save && !ABILITIES.includes(t.save)) errors.push(`${tw}: save must be an ability`);
+  }
+  const b = e.boss;
+  if (!b) return;
+  const bw = `${where}.boss`;
+  if (!e.monsters.some((m) => m.ref === b.ref)) errors.push(`${bw}: boss ref ${b.ref} is not in the roster`);
+  const attacks = new Set((chars.get(b.ref)?.attacks ?? []).map((a) => a.id));
+  for (const ph of b.phases ?? []) {
+    const pw = `${bw}.phases.${ph.id}`;
+    if (!ph.bark) errors.push(`${pw}: every phase needs a bark`);
+    if ((ph.at_hp_fraction === undefined) === (ph.at_round === undefined)) errors.push(`${pw}: set exactly one of at_hp_fraction or at_round`);
+    for (const fx of ph.effects ?? []) {
+      const k = String(fx.kind ?? "");
+      if (!PHASE_EFFECTS.includes(k)) errors.push(`${pw}: effect kind ${k} unknown`);
+      else if (k === "summon" && !chars.has(String(fx.ref ?? ""))) errors.push(`${pw}: summon ref ${String(fx.ref ?? "")} missing`);
+      else if (k === "hazard" && !tids.has(String(fx.hazard ?? ""))) errors.push(`${pw}: hazard ${String(fx.hazard ?? "")} is not in terrain`);
+    }
+  }
+  for (const group of ["legendary", "lair"] as const) {
+    for (const act of b[group]?.actions ?? []) {
+      const aw = `${bw}.${group}.${act.id}`;
+      if (!act.name) errors.push(`${aw}: action needs a name`);
+      if (act.attack !== undefined) {
+        if (!attacks.has(act.attack)) errors.push(`${aw}: attack ${act.attack} is not in ${b.ref}'s stat block`);
+      } else if (act.save !== undefined) {
+        if (!ABILITIES.includes(act.save)) errors.push(`${aw}: save must be an ability`);
+      } else if (!["heal", "withdraw"].includes(act.kind ?? "") && act.hazard === undefined) {
+        errors.push(`${aw}: action needs attack, save, kind (heal/withdraw) or hazard`);
+      }
+      if (act.hazard !== undefined && !tids.has(act.hazard)) errors.push(`${aw}: hazard ${act.hazard} is not in terrain`);
+    }
+  }
 }

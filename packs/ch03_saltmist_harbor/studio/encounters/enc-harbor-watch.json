@@ -101,5 +101,44 @@
         "delta": 20
       }
     ]
+  },
+  "terrain": [
+    {
+      "id": "bulwark",
+      "kind": "cover",
+      "name": "船舷护板",
+      "grade": "half",
+      "side": "party",
+      "text": "守船的一方躲在护板后。"
+    },
+    {
+      "id": "burning_sail",
+      "kind": "fire",
+      "name": "着火的帆布",
+      "active": false,
+      "damage": "1d4",
+      "damageType": "fire",
+      "save": "dex",
+      "dc": 10,
+      "text": "赛琳下令放火箭后，落下的帆布在甲板上烧起来。"
+    }
+  ],
+  "boss": {
+    "monster": "selin_watch",
+    "introBark": "赛琳提灯照亮甲板：「港务署办案，放下武器！」",
+    "phases": [
+      {
+        "id": "fire_arrows",
+        "name": "火箭",
+        "atHpFraction": 0.75,
+        "bark": "赛琳高举提灯：「放火箭！烧了他们的帆！」",
+        "effects": [
+          {
+            "kind": "hazard",
+            "hazard": "burning_sail"
+          }
+        ]
+      }
+    ]
   }
 }
