@@ -17,10 +17,17 @@ npm run validate -- ../packs/ch01_elven_border_tavern
 npm test && npm run typecheck && npm run eval
 ```
 
+Web UI: `npm run dev`, then open the printed URL. `npm run build` writes a static build to `dist/`.
+
+1. **Source.** Paste or open an outline (`.md`), a beat sheet (`.json`), a pack exported by Studio (`.zip` or folder; Studio reopens it from `_studio/beat_sheet.json` and keeps its `art/art_slots.json`), or a hand-authored `packs/<id>/studio/` tree. Then press **Analyze**.
+2. **Beats.** Edit, reorder or delete beats. Each beat has editors for its kind, path, summary, checks, adult beats and fights, plus a raw-JSON editor. Any edit marks the pack stale.
+3. **Pack.** **Generate** runs the seeded pipeline and validation. The panel lists errors, warnings and compile notes, a "full player choice" table for every intimate node, and a preview of each file. **Export zip** downloads the pack; **Save beat sheet** downloads the edited sheet, which `npm run pack -- --sheet` also accepts.
+
 CLI:
 
 - `npm run pack -- --outline <file> [--config <json>] [--seed <s>] [--out <dir>] [--zip <file>] [--sheet <beat-sheet.json>]` builds a pack. `--sheet` starts from an edited beat sheet instead of an outline. The command prints compile notes and validation results, and exits 1 on any error.
 - `npm run validate -- <pack dir>` runs the `packs/schema` JSON Schemas, a port of `runtime/scripts/pack/pack_validator.gd`, and the IR validator when `_studio/model.json` exists.
+- `npm run import -- <packs/<id>/studio> [--out sheet.json]` reads a hand-authored `ero-pack` source tree into a beat sheet (see below).
 - `npm run eval` checks the fixtures in `evals/fixtures/` against invariants and snapshots. After an intended output change, run `npm run eval:update`.
 
 Builds are deterministic: the same outline, config and seed always give byte-identical files. `manifest.build` records the tool version, seed, generator ids and the outline's SHA-256.
@@ -62,6 +69,19 @@ A plain prose outline or a JSON beat sheet also works; the analyzer fills in gap
 - **Attribution.** `ATTRIBUTION.md` is a copy of the repo-root SRD 5.1 notice. The root file is canonical.
 
 Some IR constructs have no exact runtime equivalent. The compiler emits the closest match and lists a note: switch nodes, contest checks, conditional advantage, crits, `stat_bonus`, moral-die shifts, numeric flag comparisons and flag `add`.
+
+## Hand-authored chapters (`packs/<id>/studio/`)
+
+Chapters written by hand (format `ero-pack`, compiled by `tools/pack-export`) can be opened in Studio. `src/import/studio-sources.ts` maps the tree onto the beat sheet:
+
+- beats keep their order, path (`hero`/`villain` become `heroic`/`evil`) and required flag;
+- checks go to the beat whose moral die names them, otherwise to the first beat of their scene;
+- adult beats go to the beat on the same path in their scene;
+- tutorial encounters become fights, and the chapter's hero/villain split becomes an exclusive branch on its hook beat.
+
+The same consent screen as outlines applies, so non-consent tags are dropped. Tags that need an author's review (`predatory`, `deception`, `overwhelm`, ...) raise a warning.
+
+Only beat-level intent is imported. Authored scene prose stays in `scenes/*.json`, and `tools/pack-export` remains its compiler, so regenerating from the sheet produces Studio's stub prose rather than the authored scenes.
 
 ## Generators
 

@@ -189,11 +189,7 @@ function parseNsfw(tag: Tag, resolveChar: (name: string) => string | undefined, 
   const tagsVal = tag.kv.tags ?? tag.kv.tag;
   req.tags = splitList(tagsVal).map((t) => slugify(t, "tag"));
   for (const p of tag.positional) if (!DIES.includes(p.trim().toLowerCase() as DieSize)) req.tags.push(slugify(p, "tag"));
-  const rejected = req.tags.filter((t) => NON_CONSENT_RE.test(t));
-  if (rejected.length) {
-    warn(`@nsfw tags removed (non-consensual content is not supported): ${rejected.join(", ")}.`);
-    req.tags = req.tags.filter((t) => !rejected.includes(t));
-  }
+  req.tags = screenNsfwTags(req.tags, (bad) => warn(`@nsfw tags removed (non-consensual content is not supported): ${bad.join(", ")}.`));
   for (const name of (tag.kv.with ?? "").split(/[\s/|+&]+/).filter(Boolean)) {
     const id = resolveChar(name);
     if (id) req.with.push(id);
@@ -209,6 +205,13 @@ function parseNsfw(tag: Tag, resolveChar: (name: string) => string | undefined, 
   const moral = parseMoral(tag);
   if (moral) req.moral = moral;
   return req;
+}
+
+/** Drops tags that describe non-consensual content; every adult beat is consensual. */
+export function screenNsfwTags(tags: string[], onRejected?: (rejected: string[]) => void): string[] {
+  const rejected = tags.filter((t) => NON_CONSENT_RE.test(t));
+  if (rejected.length) onRejected?.(rejected);
+  return tags.filter((t) => !rejected.includes(t));
 }
 
 function emptyMeta(): SheetMeta {
@@ -457,6 +460,7 @@ export function analyzeOutline(src: string): BeatSheet {
 /** Fill defaults on a (possibly hand-edited or JSON-imported) sheet. */
 export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
   const meta = { ...emptyMeta(), ...(input.meta ?? {}) };
+  const warnings = [...(input.warnings ?? [])];
   const beats = (input.beats ?? []).map((b, i): BeatDraft => ({
     id: b.id ?? `b${String(i + 1).padStart(2, "0")}`,
     order: b.order ?? i,
@@ -477,13 +481,20 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     ...(b.moral ? { moral: b.moral } : {}),
     branches: b.branches ?? [],
     variants: b.variants ?? [],
-  })).map((b) => ({ ...b, nsfw: b.nsfw.map((n) => ({ ...n, framing: n.framing ?? "warm" })) }));
+  })).map((b) => ({
+    ...b,
+    nsfw: b.nsfw.map((n) => ({
+      ...n,
+      tags: screenNsfwTags(n.tags ?? [], (bad) => warnings.push(`${b.id}: adult-beat tags removed (non-consensual content is not supported): ${bad.join(", ")}.`)),
+      framing: n.framing ?? ((n.tags ?? []).some((t) => DARK_NSFW_TAGS.includes(t)) ? "dark" : "warm"),
+    })),
+  }));
   return {
     meta,
     beats,
     locations: (input.locations ?? []).map((l) => ({ ...l, tags: l.tags ?? [] })),
     npcs: (input.npcs ?? []).map((n) => ({ ...n, tags: n.tags ?? [] })),
     companions: (input.companions ?? []).map((c) => ({ ...c, roles: c.roles ?? [], tags: c.tags ?? [] })),
-    warnings: input.warnings ?? [],
+    warnings,
   };
 }
