@@ -85,5 +85,31 @@
   "nodes.json",
   "encounters.json",
   "items.json"
+ ],
+ "shops": [
+  {
+   "id": "faelwen_counter",
+   "name": "菲尔温的柜台",
+   "keeper": "faelwen",
+   "faction": "lantern_leaf",
+   "prefers": "good",
+   "stock": [
+    {
+     "item": "potion_healing",
+     "count": 4
+    },
+    {
+     "item": "antitoxin",
+     "count": 2
+    },
+    {
+     "item": "silk_rope"
+    },
+    {
+     "item": "leafweave_cloak",
+     "count": 1
+    }
+   ]
+  }
  ]
 }

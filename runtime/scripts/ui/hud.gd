@@ -154,6 +154,7 @@ func refresh() -> void:
 	if not reps.is_empty():
 		_status.add_child(UiKit.stat_chip(pk, "reputation", str(reps.size()), UiKit.TEXT, "声望：" + "，".join(reps)))
 	_status.add_child(UiKit.stat_chip(pk, "gold", str(state.gold), UiKit.HEROIC, "金币"))
+	_status.add_child(UiKit.xp_chip(pk, pc.level, state.xp))
 	_apply_layout()
 
 

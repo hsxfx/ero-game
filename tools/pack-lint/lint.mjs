@@ -125,6 +125,10 @@ function crossCheck(pack) {
       if (e.op === 'flag') flagsUsed.add(e.id);
       if (e.op === 'item' && !items.has(e.id)) errors.push(`${where}: unknown item ${e.id}`);
       if (e.op === 'learnSkill' && !classSkillIds.has(e.skill)) errors.push(`${where}: unknown class skill ${e.skill}`);
+      if (e.op === 'reward') {
+        for (const id of Object.keys(e.items ?? {})) if (!items.has(id)) errors.push(`${where}: reward item ${id} unknown`);
+        if (e.tier === 'major') majorRewards.push(where);
+      }
     }
   };
   const condRefs = (where, conds = []) => {
@@ -136,6 +140,22 @@ function crossCheck(pack) {
       if ('learnedSkill' in c && !classSkillIds.has(c.learnedSkill)) errors.push(`${where}: unknown class skill ${c.learnedSkill}`);
     }
   };
+  const majorRewards = [];
+  const shops = new Map((pack.items?.shops ?? []).map((s) => [s.id, s]));
+  const factionIds = new Set(pack.manifest.chapter.factions.map((f) => f.id));
+  for (const s of shops.values()) {
+    const where = `shop ${s.id}`;
+    if (s.keeper && !chars.has(s.keeper)) errors.push(`${where}: keeper ${s.keeper} is not a character`);
+    if (s.faction && !['town', 'underworld'].includes(s.faction) && !factionIds.has(s.faction)) errors.push(`${where}: unknown faction ${s.faction}`);
+    const seen = new Set();
+    for (const st of s.stock) {
+      if (!items.has(st.item)) errors.push(`${where}: stock item ${st.item} unknown`);
+      if (seen.has(st.item)) errors.push(`${where}: stock lists ${st.item} twice`);
+      seen.add(st.item);
+      condRefs(where, st.requires);
+    }
+  }
+  for (const i of pack.items?.items ?? []) condRefs(`item ${i.id}`, i.requires);
   const numeric = (effects = []) => effects.some((e) => e.op === 'stat' || e.op === 'modifier');
   const runtimeNumeric = (effects = []) => effects.some((e) => ['stat', 'modifier', 'relationship'].includes(e.op));
   const ROLES = ['accept', 'refuse', 'alternate'];
@@ -167,6 +187,8 @@ function crossCheck(pack) {
         if (line.portrait && !art.has(line.portrait)) errors.push(`${where}: unknown portrait ${line.portrait}`);
       }
       if (node.art && !art.has(node.art)) errors.push(`${where}: unknown art ${node.art}`);
+      if (node.shop && !shops.has(node.shop)) errors.push(`${where}: unknown shop ${node.shop}`);
+      if (node.shop && (node.encounter || node.nsfw || node.end)) errors.push(`${where}: a shop node cannot also be an encounter, nsfw or end node`);
       if (node.next) addGoto(node.next, 'next');
       (node.choices ?? []).forEach((ch, i) => {
         const ctx = `choice[${i}]`;
@@ -237,6 +259,8 @@ function crossCheck(pack) {
       edges.set(key, outs);
     }
   }
+
+  if (!majorRewards.length) warnings.push('no reward with tier "major": the quality lock wants at least one hard, high-payout (gold + xp) node per chapter');
 
   const entry = `${pack.manifest.entry.scene}:${pack.manifest.entry.node}`;
   if (!edges.has(entry)) errors.push(`manifest entry ${entry} not found`);

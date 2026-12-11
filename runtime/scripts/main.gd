@@ -14,8 +14,11 @@ var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
 var journal: JournalPanel
+var shop_panel: ShopPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
+var save_panel: SavePanel
+var creation: CreationPanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -52,22 +55,32 @@ func _ready() -> void:
 	root_ui.add_child(sheet)
 	journal = JournalPanel.new()
 	root_ui.add_child(journal)
+	shop_panel = ShopPanel.new()
+	root_ui.add_child(shop_panel)
+	shop_panel.closed.connect(func(): dialogue.visible = Game.runner != null and Game.runner.active; hud.refresh())
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
 	root_ui.add_child(sync_panel)
 	audio_panel = AudioPanel.new()
 	root_ui.add_child(audio_panel)
+	save_panel = SavePanel.new()
+	root_ui.add_child(save_panel)
+	save_panel.loaded.connect(_enter_chapter)
+	save_panel.closed.connect(func(): if title != null and title.visible: _show_title())
+	creation = CreationPanel.new()
+	root_ui.add_child(creation)
+	creation.finished.connect(_start_new_game)
 	toast = UiKit.label("", 16, UiKit.ACCENT_2)
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, audio_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, audio_panel, creation, shop_panel]:
 		p.visible = false
-	for p in [combat, sheet, journal, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels() + [journal, audio_panel]:
 		p.set_meta("min_top", p.offset_top)
-	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels():
 		p.set_meta("side", p.offset_left)
 		p.set_meta("bottom", p.offset_bottom)
 	for sc in dialogue.find_children("*", "ScrollContainer", true, false):
@@ -80,8 +93,8 @@ func _ready() -> void:
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_journal.connect(func(): journal.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
-	hud.save_pressed.connect(func(): Game.save_game("slot1"))
-	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
+	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
+	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
 	hud.sync_pressed.connect(func(): sync_panel.open())
 	hud.audio_pressed.connect(func(): audio_panel.open())
 	sync_panel.closed.connect(func(): if title != null and title.visible: _show_title())
@@ -111,7 +124,7 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -125,18 +138,23 @@ func _apply_orientation() -> void:
 		win.content_scale_size = want
 
 
+func _panels() -> Array:
+	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel]
+
+
 func is_compact() -> bool:
 	return root_ui.size.x < COMPACT_W
 
 
 func _layout_for_size() -> void:
 	var compact := is_compact()
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in _panels():
 		p.offset_left = 8.0 if compact else float(p.get_meta("side"))
 		p.offset_right = -p.offset_left
 		p.offset_bottom = -8.0 if compact else float(p.get_meta("bottom"))
 	combat.set_compact(compact)
 	wiki_panel.set_compact(compact)
+	shop_panel.set_compact(compact)
 	_fit_world()
 	if title != null and title.visible and title.get_meta("compact", false) != compact:
 		_show_title()
@@ -185,7 +203,7 @@ func _input(event: InputEvent) -> void:
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in [combat, sheet, journal, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels() + [journal, audio_panel]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 	_fit_world()
 
@@ -207,7 +225,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet, journal]:
+	for p in [hud, dialogue, combat, sheet, journal, shop_panel]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -243,12 +261,13 @@ func _show_title() -> void:
 	v.add_child(UiKit.label("内容包版本 %s · 数据格式 %s" % [Game.pack.version, Game.pack.schema_version], 13, UiKit.MUTED, true))
 	v.add_child(UiKit.label("仅限成人。所有角色均已年满 18 岁。", 14, UiKit.MUTED))
 	v.add_child(UiKit.button("新游戏", _new_game))
-	var cont := UiKit.button("继续（自动存档）", func(): if Game.load_game().ok: _enter_chapter())
-	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
+	var latest := SaveManager.latest_slot()
+	var cont := UiKit.button("继续（%s）" % Zh.slot(latest) if latest != "" else "继续", func(): if Game.load_game(latest).ok: _enter_chapter())
+	cont.disabled = latest == ""
 	v.add_child(cont)
-	var load1 := UiKit.button("读取存档位 1", func(): if Game.load_game("slot1").ok: _enter_chapter())
-	load1.disabled = not FileAccess.file_exists(SaveManager.slot_path("slot1"))
-	v.add_child(load1)
+	var load_b := UiKit.button("读取存档", func(): save_panel.open(SavePanel.Mode.LOAD))
+	load_b.disabled = latest == ""
+	v.add_child(load_b)
 	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
 	v.add_child(UiKit.button("云同步", func(): sync_panel.open()))
 	v.add_child(UiKit.button("音频设置", func(): audio_panel.open()))
@@ -287,20 +306,37 @@ func _show_game_over() -> void:
 	var hero := Game.state.pc()
 	v.add_child(UiKit.label("游戏结束", 48, UiKit.ACCENT))
 	v.add_child(UiKit.label("%s 死去了。" % (hero.name if hero else "你"), 20, UiKit.TEXT, true))
+	var buttons: Array[Button] = []
+	if FileAccess.file_exists(SaveManager.slot_path(Game.RISK_SLOT)):
+		buttons.append(UiKit.button("重试这一幕（危险前自动存档）", func(): bg.queue_free(); if Game.load_game(Game.RISK_SLOT).ok: _enter_chapter()))
 	var cont := UiKit.button("读取自动存档", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
 	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
-	v.add_child(cont)
-	v.add_child(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
+	buttons.append(cont)
+	buttons.append(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
+	for b in buttons:
+		v.add_child(b)
 	root_ui.add_child(bg)
-	UiKit.focus_later(cont if not cont.disabled else v.get_child(3) as Button)
+	UiKit.focus_later(buttons.filter(func(b): return not b.disabled)[0])
 
 
 func _new_game() -> void:
+	creation.open(Game.pack, Game.pack.default_pc_id())
+
+
+## `choices` from the creation screen; {} keeps the pack's default PC.
+func _start_new_game(choices: Dictionary) -> void:
 	Game.new_game()
+	if not choices.is_empty():
+		_apply_creation(choices)
 	_enter_chapter()
 	var entry := str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", ""))
 	if entry != "":
 		Game.runner.start(entry)
+
+
+func _apply_creation(choices: Dictionary) -> void:
+	var pid := Game.state.pc_id()
+	Game.state.apply_build(CharacterBuilder.build(Game.pack, pid, choices), CharacterBuilder.flags_for(Game.pack, pid, choices))
 
 
 func _enter_chapter() -> void:
@@ -315,6 +351,7 @@ func _enter_chapter() -> void:
 	Game.runner.combat_requested.connect(_on_combat_requested)
 	Game.runner.node_changed.connect(func(_v): _prefetch_nodes(next_node_ids(Game.runner.node)))
 	_prefetch_chapter()
+	Game.runner.shop_requested.connect(_on_shop_requested)
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
 	AudioBus.on_map(Game.state.chapter_id)
@@ -368,6 +405,11 @@ func _on_combat_requested(eid: String, _node: Dictionary) -> void:
 	dialogue.visible = false
 	AudioBus.on_combat(eid)
 	combat.start(Game.runner.make_combat(), Game.state)
+
+
+func _on_shop_requested(shop_id: String) -> void:
+	dialogue.visible = false
+	shop_panel.open(Game.state, shop_id)
 
 
 func _on_combat_done(outcome: String) -> void:
@@ -568,12 +610,25 @@ func _demo_next_hotspot() -> Dictionary:
 func _smoke_walk() -> void:
 	SaveManager.save_dir = "user://smoke_saves"
 	Game.new_game(42)
+	creation.open(Game.pack, Game.state.pc_id())
+	creation.select_origin("tiefling_bloodline")
+	for i in CreationPanel.STEPS.size() - 1:
+		creation._go_next()
+	if creation.step != CreationPanel.STEPS.size() - 1 or creation.step_block() != "":
+		print("SMOKE FAILED: creation stuck at step %d: %s" % [creation.step, creation.step_block()])  # zh-ok: smoke-test log
+		get_tree().quit(1)
+		return
+	creation.visible = false
+	_apply_creation(creation.choices)
+	print("smoke creation: %s %s/%s hp:%d ac:%d" % [Game.state.pc().name, Game.state.pc().data.get("ancestry", ""), Game.state.pc().current_class, Game.state.pc().max_hp, Game.state.pc().ac()])  # zh-ok: smoke-test log
 	_enter_chapter()
 	var last := {"reason": ""}
 	Game.runner.ended.connect(func(reason): last.reason = reason)
 	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
 	var visited := {}
 	var fights := 0
+	var trades := 0
+	var traded_at := {}
 	var steps := 0
 	var map_visits := 0
 	while steps < 2000:
@@ -594,12 +649,18 @@ func _smoke_walk() -> void:
 			combat.autoplay()
 			combat._finish()
 			continue
+		if shop_panel.visible:
+			trades += _smoke_trade()
+			shop_panel.close()
 		var choices: Array = Game.runner.view().choices
+		var traded: bool = traded_at.has(str(Game.runner.node.get("id", "")))
 		var pick := -1
 		for i in choices.size():
-			if choices[i].enabled:
+			if choices[i].enabled and not (traded and choices[i].kind == "shop"):
 				pick = i
 				break
+		if pick >= 0 and choices[pick].kind == "shop":
+			traded_at[str(Game.runner.node.get("id", ""))] = true
 		if pick < 0:
 			print("SMOKE FAILED: no enabled choice at node %s" % Game.runner.node.get("id", "?"))
 			get_tree().quit(1)
@@ -623,10 +684,22 @@ func _smoke_walk() -> void:
 		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	print("smoke walk: nodes:%d/%d fights:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	print("smoke walk: nodes:%d/%d fights:%d trades:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, trades, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
 	var ok: bool = audio_ok and sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
+
+
+## Buys and sells one of whatever the open shop allows; returns the number of trades made.
+func _smoke_trade() -> int:
+	var n := 0
+	for rows_buy in [[Shop.buy_rows(Game.state, shop_panel.shop_id), true], [Shop.sell_rows(Game.state, shop_panel.shop_id), false]]:
+		for r in rows_buy[0]:
+			if r.enabled:
+				shop_panel._trade(str(r.item), rows_buy[1])
+				n += 1
+				break
+	return n
 
 
 func _smoke_hotspot() -> Dictionary:

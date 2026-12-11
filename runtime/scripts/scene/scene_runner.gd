@@ -10,6 +10,10 @@ signal node_changed(view: Dictionary)
 signal combat_requested(encounter_id: String, node: Dictionary)
 signal ended(reason: String)
 signal lines_emitted(lines: Array)
+## Emitted by start() before the first node is entered.
+signal started(node_id: String)
+## A shop node's 交易 choice: the UI opens the shop and the runner stays on the node.
+signal shop_requested(shop_id: String)
 
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
@@ -38,7 +42,19 @@ var _switch_depth := 0
 
 func start(node_id: String) -> void:
 	active = true
+	started.emit(node_id)
 	_enter(node_id)
+
+
+## Nodes where a roll or a fight can go badly: checks, the moral die, combat, and dialogue
+## with a check on any choice.
+static func is_risky(n: Dictionary) -> bool:
+	if str(n.get("type", "")) in ["check", "moral", "combat"]:
+		return true
+	for c in n.get("choices", []):
+		if c is Dictionary and c.has("check"):
+			return true
+	return false
 
 
 func _enter(node_id: String) -> void:
@@ -103,7 +119,7 @@ func fmt(text: String) -> String:
 		out = out.replace("{pc}", pc.name)
 	for cid in state.pack.characters:
 		if out.contains("{" + cid + "}"):
-			out = out.replace("{" + cid + "}", str(state.pack.characters[cid].get("name", cid)))
+			out = out.replace("{" + cid + "}", str(state.pack.character(cid).get("name", cid)))
 	return out
 
 
@@ -117,6 +133,10 @@ func _choices_raw() -> Array:
 			if node.has(k):
 				roll[k] = node[k]
 		return [roll]
+	if t == "shop":
+		var own: Array = node.get("choices", [])
+		var trade := {"id": "_shop", "text": "交易", "kind": "shop"}
+		return [trade] + (own if not own.is_empty() else [{"id": "_continue", "text": "离开", "next": node.get("next", "")}])
 	if t == "moral":
 		return [{"id": "_moral", "text": str(node.get("roll_text", "听从良心")) + "  [道德骰]",
 			"moral": node.get("moral", {}), "moral_branches": node.get("moral_branches", {})}]
@@ -195,7 +215,7 @@ func view() -> Dictionary:
 		if ch.has("price"):
 			var full := int(ch.price)
 			label += ("  [%d 金]" % price) if price == full else ("  [%d 金，原价 %d]" % [price, full])
-		var kind := "check" if ch.has("check") else ("moral" if ch.has("moral") or ch.has("moral_branches") else "")
+		var kind := "check" if ch.has("check") else ("moral" if ch.has("moral") or ch.has("moral_branches") else str(ch.get("kind", "")))
 		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
 			kind = "check_moral"
 		choices.append({"index": i, "text": label, "enabled": enabled, "reason": reason, "kind": kind,
@@ -337,6 +357,9 @@ func choose(view_index: int) -> Dictionary:
 	if view_index < 0 or view_index >= v.choices.size() or not v.choices[view_index].enabled:
 		return {"lines": [], "error": "invalid choice"}  # zh-ok: caller bug, never shown
 	var ch: Dictionary = _choices_raw()[v.choices[view_index].index]
+	if str(ch.get("id", "")) == "_shop":
+		shop_requested.emit(str(node.get("shop", "")))
+		return {"lines": [], "shop": str(node.get("shop", ""))}
 	var lines: Array[String] = []
 	var good_before := int(state.alignment.get("good_evil", 0))
 	var is_intimate := str(node.get("type", "")) == "intimate"

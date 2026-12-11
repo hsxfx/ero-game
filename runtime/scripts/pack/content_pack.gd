@@ -24,10 +24,26 @@ var classes := {}
 var class_skills := {}
 ## Chapters of the packs this one continues, oldest first: [{pack_id, chapter}] (PackLoader).
 var chain_chapters: Array = []
+## The current run's character-creation result, merged over the pack PC (GameState owns it).
+var _overridden := {}
+var shops := {}
 
 
 func character(cid: String) -> Dictionary:
-	return characters.get(cid, {})
+	return _overridden.get(cid, characters.get(cid, {}))
+
+
+func set_character_override(cid: String, over: Dictionary) -> void:
+	if over.is_empty():
+		_overridden.erase(cid)
+		return
+	var d: Dictionary = characters.get(cid, {}).duplicate(true)
+	d.merge(over.duplicate(true), true)
+	_overridden[cid] = d
+
+
+func clear_character_overrides() -> void:
+	_overridden.clear()
 
 
 func chapter(cid: String) -> Dictionary:
@@ -62,6 +78,10 @@ func class_skill(sid: String) -> Dictionary:
 func set_classes(pack_classes: Array) -> void:
 	classes = ClassSystem.merge_catalog(pack_classes)
 	class_skills = ClassSystem.skill_index(classes)
+
+
+func shop(sid: String) -> Dictionary:
+	return shops.get(sid, {})
 
 
 ## Resolves an art slot id (see ArtResolver); always returns a dict, placeholder when missing.

@@ -36,6 +36,29 @@
       ]
      },
      {
+      "id": "counter",
+      "label": "菲尔温的柜台（商店）",
+      "rect": [
+       760,
+       80,
+       150,
+       70
+      ],
+      "node": "faelwen_shop",
+      "kind": "object",
+      "color": "#e0c060",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "met_faelwen"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "robbed_tavern"
+       }
+      ]
+     },
+     {
       "id": "bar_cold",
       "label": "菲尔温（冷眼）",
       "rect": [

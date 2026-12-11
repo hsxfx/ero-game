@@ -1,8 +1,8 @@
 extends SceneTree
 ## Touch / orientation check: boots the real main scene in touch mode inside SubViewports sized
-## like phones held upright and sideways, opens every screen (title, dialogue, character sheet,
-## wiki, cloud sync, combat), and fails when a tap target is under 44 px tall, a control leaves
-## the screen horizontally, or a finger drag does not scroll a long text.
+## like phones held upright and sideways, opens every screen (title, each new-game creation step,
+## dialogue, character sheet, wiki, cloud sync, save / load, combat), and fails when a tap target is
+## under 44 px tall, a control leaves the screen horizontally, or a finger drag does not scroll a long text.
 ##
 ## Usage (from runtime/): godot --headless --path . -s res://tests/touch_check.gd -- [--pack=<dir>]
 
@@ -45,6 +45,13 @@ func _check_size(sz: Vector2i) -> void:
 	_check_screen(tag + " title", main.title, sz)
 
 	main._new_game()
+	await _frames(3)
+	var creation: CreationPanel = main.creation
+	creation.select_origin("tiefling_bloodline")
+	for i in CreationPanel.STEPS.size():
+		await _frames(2)
+		_check_screen("%s creation %s" % [tag, creation.step_key()], creation, sz)
+		creation._go_next()
 	await _frames(4)
 	if main.dialogue.visible:
 		_check_screen(tag + " dialogue", main.dialogue, sz, true)
@@ -70,7 +77,20 @@ func _check_size(sz: Vector2i) -> void:
 	_check_screen(tag + " sync", main.sync_panel, sz)
 	main.sync_panel.visible = false
 
+	# SavePanel.Mode SAVE / LOAD; naming the class here would compile it before the Game autoload exists.
+	for m in [0, 1]:
+		main.save_panel.open(m)
+		await _frames(3)
+		_check_screen(tag + (" save" if m == 0 else " load"), main.save_panel, sz)
+		main.save_panel.visible = false
+
 	var game := _game()
+	if not game.pack.shops.is_empty():
+		main.shop_panel.open(game.state, str(game.pack.shops.keys()[0]))
+		await _frames(3)
+		_check_screen(tag + " shop", main.shop_panel, sz)
+		main.shop_panel.visible = false
+
 	var enc_ids: Array = game.pack.encounters.keys()
 	if not enc_ids.is_empty():
 		game.runner.node = {"encounter": enc_ids[0]}

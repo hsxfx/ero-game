@@ -59,6 +59,8 @@ jobs:
           done
       - name: Prose QA (no AI-cavity phrasing in intimate text)
         run: for p in packs/ch0*/studio; do node tools/pack-lint/prose-qa.mjs "$p" --strict; done
+      - name: Studio shops and rewards export tests
+        run: node --test tools/pack-export/economy.test.mjs
       - name: Art pipeline tests and art check
         run: |
           node --test tools/art-pipeline/art.test.mjs

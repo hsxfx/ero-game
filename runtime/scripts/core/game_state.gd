@@ -8,6 +8,8 @@ const SAVE_FORMAT := 1
 
 var pack: ContentPack
 var creatures := {}
+## Character-creation override for the PC ({} = the pack's PC as written).
+var pc_build := {}
 var party_ids: Array = []
 var companion_modes := {}
 var flags := {}
@@ -39,6 +41,8 @@ func _init(p_pack: ContentPack = null) -> void:
 
 func new_game(pc_id: String = "") -> void:
 	creatures.clear()
+	pc_build = {}
+	pack.clear_character_overrides()
 	party_ids.clear()
 	flags = pack.start.get("flags", {}).duplicate(true)
 	relationships.clear()
@@ -82,6 +86,17 @@ func creature(cid: String) -> Creature:
 		ClassSystem.learn(self, c, str(sid), true)
 	ClassSystem.sync(self, c)
 	return c
+
+
+## Installs a character-creation result (CharacterBuilder.build) for the PC and its start flags.
+func apply_build(build: Dictionary, start_flags: Dictionary = {}) -> void:
+	var pid := pc_id()
+	pc_build = build.duplicate(true)
+	pack.set_character_override(pid, pc_build)
+	creatures.erase(pid)
+	for f in start_flags:
+		flags[f] = start_flags[f]
+	pc()
 
 
 func pc_id() -> String:
@@ -217,11 +232,17 @@ func to_save() -> Dictionary:
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
 		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
 		"class_change_used": class_change_used,
+		"pc_build": pc_build.duplicate(true),
 	}
 
 
 func load_save(s: Dictionary) -> void:
 	creatures.clear()
+	pack.clear_character_overrides()
+	pc_build = s.get("pc_build", {}).duplicate(true)
+	var saved_party: Array = s.get("party_ids", [])
+	if not pc_build.is_empty() and not saved_party.is_empty():
+		pack.set_character_override(str(saved_party[0]), pc_build)
 	var al0: Dictionary = s.get("alignment", {})
 	alignment = {"good_evil": int(al0.get("good_evil", 0)), "law_chaos": int(al0.get("law_chaos", 0))}
 	party_ids = s.get("party_ids", []).duplicate()

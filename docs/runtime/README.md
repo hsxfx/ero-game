@@ -37,13 +37,14 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 
 | Path | What |
 | --- | --- |
-| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `game_state.gd`, `rules_wiki.gd` |
+| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `character_builder.gd`, `game_state.gd`, `rules_wiki.gd` |
 | `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd`, `audio_resolver.gd` |
 | `scripts/audio/audio_synth.gd`, `scripts/autoload/audio_bus.gd` | Procedural placeholder audio; the `AudioBus` autoload mixer (Music / Ambience / SFX buses, cross-fades, settings) |
 | `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
 | `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sync with [`server/`](../../server), settings in `user://sync.cfg`) |
 | `scripts/ui/`, `scripts/world/`, `scripts/main.gd` | Code-built UI and the exploration map |
-| `data/classes.json` | Default class catalog (classes, good/evil skill tracks); see [`class-system.md`](class-system.md) |
+| `data/classes.json` | Default class catalog (classes, good/evil skill tracks, creation starting kits); see [`class-system.md`](class-system.md) |
+| `data/creation.json`, `scripts/core/character_builder.gd`, `scripts/ui/creation_panel.gd` | New-game character creation (origin, class, SRD point buy, name, portrait); see [`character-creation.md`](character-creation.md) |
 | `data/srd/rules_wiki.json` | In-game rules reference (SRD 5.1 paraphrase, CC-BY-4.0) + house rules |
 | `packs/placeholder/` | Bundled placeholder chapter |
 | `tests/` | Headless unit tests, plus `layout_check.gd` / `touch_check.gd` UI checks |
@@ -81,7 +82,9 @@ You need Godot 4.3 export templates. Android also needs the Android SDK path and
 
 ## Saves and sync
 
-Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. 云同步 (title screen, or 同步 in the top bar) uploads and downloads slots through the single-user server in [`server/`](../../server), which also hosts the web build; contract: [`save-sync-api.md`](save-sync-api.md). Server address and token stay in `user://sync.cfg` on the device. The web build defaults to the page's own origin.
+Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. Players get six manual slots (`slot1`–`slot6`) through 存档 / 读档 in the top bar; overwriting or deleting a slot takes a second tap to confirm. Two automatic slots sit beside them: `autosave` is written after each scene, and `autosave_risk` (危险前自动存档) holds the state from the start of the current scene and is written as soon as the player reaches a risky beat: a skill check, a moral choice, a fight, or a choice that carries a check (`SceneRunner.is_risky`). On the game-over screen, 重试这一幕 loads it. On the title screen, 继续 loads the most recent player-visible save and 读取存档 lists them all.
+
+云同步 (title screen, or 同步 in the top bar) uploads and downloads slots through the single-user server in [`server/`](../../server), which also hosts the web build; contract: [`save-sync-api.md`](save-sync-api.md). Server address and token stay in `user://sync.cfg` on the device. The web build defaults to the page's own origin.
 
 ## Fonts
 

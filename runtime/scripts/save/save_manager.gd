@@ -7,6 +7,11 @@ extends RefCounted
 const ENVELOPE_FORMAT := 1
 
 static var save_dir := "user://saves"
+const MANUAL_SLOTS := ["slot1", "slot2", "slot3", "slot4", "slot5", "slot6"]
+## `autosave` after every scene; `autosave_risk` holds the state from just before the last scene
+## that reached a check, moral die or fight, so a bad roll or a lost battle can be retried.
+const AUTO_SLOTS := ["autosave", "autosave_risk"]
+const PLAYER_SLOTS := ["autosave", "autosave_risk", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6"]
 
 
 static func slot_path(slot: String) -> String:
@@ -115,6 +120,14 @@ static func list_slots() -> Array:
 			out.append(env.header)
 	out.sort_custom(func(a, b): return int(a.get("saved_at", 0)) > int(b.get("saved_at", 0)))
 	return out
+
+
+## Player-facing slot with the newest save ("" when there is none), for 继续.
+static func latest_slot() -> String:
+	for h in list_slots():
+		if str(h.get("slot", "")) in PLAYER_SLOTS:
+			return str(h.slot)
+	return ""
 
 
 static func delete(slot: String) -> void:

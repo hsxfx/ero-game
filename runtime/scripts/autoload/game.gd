@@ -6,6 +6,7 @@ signal game_started
 signal toast(text: String)
 
 const AUTOSAVE_SLOT := "autosave"
+const RISK_SLOT := "autosave_risk"
 
 var pack: ContentPack
 var pack_path := ""
@@ -52,7 +53,30 @@ func new_game(seed_value: int = -1) -> void:
 	dice = Dice.new(seed_value)
 	state.rng_seed = seed_value
 	runner = SceneRunner.new(state, dice)
+	_watch_risk(runner)
 	game_started.emit()
+
+
+var _scene_snapshot := {}
+
+
+## State at the start of each scene is kept in memory and written to RISK_SLOT the first time
+## that scene reaches a risky node; loading it replays the whole scene from before it began.
+func _watch_risk(r: SceneRunner) -> void:
+	r.started.connect(func(_nid):
+		_scene_snapshot = {} if state.flags.get("_game_over", false) else JSON.parse_string(JSON.stringify(SaveManager.make_envelope(state, RISK_SLOT, 0))))
+	r.node_changed.connect(func(_view):
+		if not _scene_snapshot.is_empty() and SceneRunner.is_risky(r.node):
+			_write_risk_save())
+
+
+func _write_risk_save() -> void:
+	var env := _scene_snapshot
+	_scene_snapshot = {}
+	var prev := SaveManager.read_envelope(RISK_SLOT)
+	env.header.revision = int(prev.get("header", {}).get("revision", 0)) + 1 if prev.get("ok", false) else 1
+	if SaveManager.write_envelope(RISK_SLOT, env):
+		toast.emit("已在危险前自动存档")
 
 
 func save_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
@@ -74,6 +98,7 @@ func load_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 	state = s
 	dice = Dice.new(-1)
 	runner = SceneRunner.new(state, dice)
+	_watch_risk(runner)
 	game_started.emit()
 	toast.emit("已读取%s%s" % [Zh.slot(slot), ("（%s）" % r.warning) if r.has("warning") else ""])
 	return r

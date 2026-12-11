@@ -15,7 +15,7 @@ const PARTY_RING := Color("#5ac08a")
 const FOE_RING := Color("#e05a6a")
 
 ## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
-const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚"}
+const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚", "xp": "▲"}
 
 static var _token_cache := {}
 
@@ -188,6 +188,12 @@ static func rich(min_h: int = 0) -> RichTextLabel:
 	return r
 
 
+## "2026-12-11 20:31" in the device's time zone.
+static func local_time(unix: int) -> String:
+	var t := unix + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+	return Time.get_datetime_string_from_unix_time(t, true).substr(0, 16)
+
+
 static func focus_later(c: Control) -> void:
 	(func():
 		if is_instance_valid(c) and c.is_inside_tree() and c.visible:
@@ -299,6 +305,31 @@ static func stat_chip(pack: ContentPack, name: String, text: String, color: Colo
 
 
 const FRAME_PAD := 12
+
+
+## Level and XP progress toward the next level (SRD thresholds) for the status bar.
+static func xp_chip(pack: ContentPack, level: int, xp: int) -> Control:
+	var h := hbox(4)
+	h.add_child(icon(pack, "xp", 20))
+	var cur := Srd.XP_BY_LEVEL[clampi(level - 1, 0, Srd.XP_BY_LEVEL.size() - 1)]
+	var maxed := level >= Srd.XP_BY_LEVEL.size()
+	var nxt := cur if maxed else Srd.XP_BY_LEVEL[level]
+	h.add_child(label("%d 级" % level, 15, HEROIC))
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(64, 10)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.min_value = cur
+	bar.max_value = maxi(nxt, cur + 1)
+	bar.value = clampi(xp, cur, nxt) if not maxed else bar.max_value
+	bar.add_theme_stylebox_override("fill", style(HEROIC, 4, Color.TRANSPARENT, 0))
+	h.add_child(bar)
+	h.add_child(label("已满级" if maxed else "%d/%d" % [xp, nxt], 13, MUTED))
+	h.tooltip_text = "经验值 %d（已满级）" % xp if maxed else "经验值 %d，升到 %d 级还需 %d" % [xp, level + 1, nxt - xp]
+	for c in h.get_children():
+		c.mouse_filter = Control.MOUSE_FILTER_PASS
+		c.tooltip_text = h.tooltip_text
+	return h
 
 
 ## Dialogue box style: the pack's nine-slice `dialogue_frame.ui` when present, else a flat panel.

@@ -201,7 +201,8 @@ func walk(pack: ContentPack, seed_value: int, visited: Dictionary, fights: Dicti
 		var fresh: Array = []
 		var raw: Array = runner._choices_raw()
 		for i in v.choices.size():
-			if not v.choices[i].enabled:
+			# Trading never moves the story; a shop node always offers a way on.
+			if not v.choices[i].enabled or v.choices[i].kind == "shop":
 				continue
 			enabled.append(i)
 			var ch: Dictionary = raw[v.choices[i].index]
