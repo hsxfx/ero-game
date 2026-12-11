@@ -29,14 +29,34 @@ const ITINERARY = [
   [/首先[^。！？]*接着[^。！？]*最后/, '「首先…接着…最后」流水账'],
 ];
 const GENERIC = [[/检定(成功|失败)|一切都很美好|度过了(美好|难忘)的|共度良宵|美好的(夜晚|时光)/, '空泛结果：写清楚发生了什么']];
+// Fade-outs that make the reader guess what happened.
+export const VEILED = [
+  [/(后来|之后|接下来|剩下)的事/, '「后来的事」跳过了正文'],
+  [/(想不起|记不清)(来)?(顺序|后来|是怎么)/, '「想不起顺序」跳过了正文'],
+  [/别的(声音|响动)|一阵.{0,16}响动/, '「别的声音」让读者去猜'],
+  [/(再|已)?不(再)?是从前|不言而喻|无需多言|不必多说|一切尽在/, '含糊收束'],
+  [/尽了兴|胡闹|折腾了?(一夜|半夜|一晚)|该做的事|成年人的事|大人的事|那种事|这件事/, '用代称略过了亲密本身'],
+  [/换成了(她|他)自己/, '「换成了她自己」是哑谜'],
+  [/一夜(过去|无话)|夜还很长|夜色.{0,2}长/, '用时间跳过了正文'],
+];
+// Gutter slang and web-novel porn diction: keep the language literary.
+export const CRUDE = /鸡巴|肉棒|小穴|骚穴|淫水|浪叫|操(你|她|我)|干(死|翻)|贱(货|人)|母狗|骚货|爽死/;
+// What a reader must be able to see: bodies and acts named plainly.
+export const CLEAR = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|坐了?下去|骑(在|上)|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)/g;
 const SOFTENERS = /轻轻|缓缓|慢慢|微微|淡淡|静静/g;
+
+export function clearHits(lines) {
+  return lines.map((l) => l.text ?? '').join('').match(CLEAR) ?? [];
+}
 
 export function qaLines(lines) {
   const problems = [];
   let youRun = 0;
   for (const [i, line] of lines.entries()) {
     const t = line.text ?? '';
-    for (const [re, why] of [...AI_SPEAK, ...ITINERARY, ...GENERIC]) {
+    const crude = t.match(CRUDE);
+    if (crude) problems.push(`line ${i + 1}: 粗口/网文黄文词，换成文学语言（「${crude[0]}」）`);
+    for (const [re, why] of [...AI_SPEAK, ...ITINERARY, ...GENERIC, ...VEILED]) {
       const m = t.match(re);
       if (m) problems.push(`line ${i + 1}: ${why}（「${m[0]}」）`);
     }
@@ -104,6 +124,12 @@ function main() {
       if (first && first !== key) sink.push(`${key}: 与 ${first} 重复同一句「${t.slice(0, 20)}…」`);
       else seen.set(t, key);
     }
+  }
+  // Every beat must, somewhere, say plainly what the two people do with their bodies.
+  for (const b of beats.nsfw_beats ?? []) {
+    const nodes = scenes.flatMap((s) => s.nodes.filter((n) => n.nsfw?.beat === b.id));
+    const best = Math.max(0, ...nodes.map((n) => new Set(clearHits(n.lines ?? [])).size));
+    if (best < 2) errors.push(`${b.id}: 没有一个节点把身体和动作写清楚（明确的身体/动作词 ${best} 个 < 2）；读者不该靠猜`);
   }
   for (const w of warnings) console.warn(`warn: ${w}`);
   for (const e of errors) console.error(`error: ${e}`);

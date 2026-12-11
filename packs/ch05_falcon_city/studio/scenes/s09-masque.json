@@ -388,15 +388,6 @@
     },
     {
       "id": "cassian_balcony",
-      "nsfw": {
-        "beat": "nsfw_cassian_balcony",
-        "tags": [
-          "tease",
-          "kiss",
-          "masquerade",
-          "discreet"
-        ]
-      },
       "lines": [
         {
           "text": "阳台上没有别人。卡西安靠着栏杆，面具推到了额头上，露出一双深褐色的眼睛。"
@@ -434,13 +425,13 @@
         {
           "speaker": "卡西安",
           "portrait": "cassian.portrait",
-          "text": "我想吻你。只是吻。你可以说不，我照样给你倒酒；你也可以说别的，我听着。"
+          "text": "我想请你替我做一件事：明天塔上要是乱起来，替我看一眼她的脸——她到底会不会认出我。你可以说不，我照样给你倒酒。"
         }
       ],
       "choices": [
         {
           "id": "cb_yes",
-          "text": "「吻吧。我看你摘那只手套，看了一晚上。」",
+          "text": "「我替你看。我看你摘那只手套，看了一晚上，就知道你要说真话。」",
           "effects": [
             {
               "op": "relationship",
@@ -449,12 +440,11 @@
             },
             {
               "op": "flag",
-              "id": "cassian_kissed",
+              "id": "cassian_confided",
               "value": true
             }
           ],
-          "goto": "cassian_kiss",
-          "role": "accept"
+          "goto": "cassian_kiss"
         },
         {
           "id": "cb_ask",
@@ -475,7 +465,7 @@
                 },
                 {
                   "op": "flag",
-                  "id": "cassian_kissed",
+                  "id": "cassian_confided",
                   "value": true
                 },
                 {
@@ -495,12 +485,11 @@
                 }
               ]
             }
-          },
-          "role": "accept"
+          }
         },
         {
           "id": "cb_drink",
-          "text": "「先倒酒。吻的事，等你摘下另一只手套再说。」",
+          "text": "「先倒酒。托付的事，等你摘下另一只手套再说。」",
           "effects": [
             {
               "op": "relationship",
@@ -508,8 +497,7 @@
               "delta": 2
             }
           ],
-          "goto": "cassian_drink",
-          "role": "alternate"
+          "goto": "cassian_drink"
         },
         {
           "id": "cb_no",
@@ -526,22 +514,13 @@
               "value": true
             }
           ],
-          "goto": "cassian_no",
-          "role": "refuse"
+          "goto": "cassian_no"
         }
       ],
       "art": "regent_balcony.scene_bg.night"
     },
     {
       "id": "cassian_kiss",
-      "nsfw": {
-        "beat": "nsfw_cassian_balcony",
-        "tags": [
-          "kiss",
-          "discreet",
-          "afterglow"
-        ]
-      },
       "onEnter": [
         {
           "op": "flag",
@@ -551,15 +530,14 @@
       ],
       "lines": [
         {
-          "text": "他吻得很慢，像在沙场上绕着对手走圈，一步一步试探你的底。楼下的乐声换了一支曲子，他没停。"
+          "text": "他把另一只手套也摘了，攥在手里，攥得指节发白。楼下的乐声换了一支曲子，他讲了很久：斗技场的沙子，五十场胜利，还有一个从没叫过的称呼。"
         },
         {
-          "text": "分开的时候，他把面具摘下来，扣在你脸上。"
+          "text": "讲完了，他把面具摘下来，扣在你脸上。"
         },
         {
           "speaker": "卡西安",
-          "portrait": "cassian.portrait",
-          "text": "借你。今晚有人问你是谁，你就说是假面。"
+          "text": "借你。今晚有人问你是谁，你就说是假面。明天……替我看她一眼。"
         },
         {
           "text": "他从阳台翻了下去，落在花园里，冲你鞠了一躬。"
@@ -1041,12 +1019,11 @@
           "text": "老大……混血巷的人，连这扇门都进不来。现在我站在正中间。"
         },
         {
-          "text": "舞池那头，戴银隼半面具的男人靠着柱子，冲你们举了举杯，嘴角一挑，像在说：跳吧，我看着。"
+          "text": "二楼栏杆边，罗薇娜正和老学士说话。她低头看了你们一眼，指尖在杯沿上点了点，像在说：跳吧，我看着。"
         },
         {
           "speaker": "葳恩",
-          "portrait": "wren.portrait",
-          "text": "他看得见，就让他看。别人只看见两张面具，谁也认不出谁。你想离我近一点，就近一点；不想，我们就规规矩矩跳完这一支，我照样替你听楼上的动静。"
+          "text": "夫人看得见，就让她看。别人只看见两张面具，谁也认不出谁。你想离我近一点，就近一点；不想，我们就规规矩矩跳完这一支，我照样替你听楼上的动静。"
         }
       ],
       "choices": [
@@ -1123,7 +1100,7 @@
           "text": "「弩机后面留葛文一个人就够了。暗梯从柴房上去。」——楼上的声音落下来，正好落在你们两张面具中间。"
         },
         {
-          "text": "柱子边上，银隼面具的男人慢慢鼓了三下掌，转身走开了，像看完了一出好戏。满厅的面具里，没有一个人认出这是谁。"
+          "text": "栏杆上，罗薇娜的话没停，眼睛却一直落在你们身上。一曲终了，她冲你们举了举杯，转身走开了，像看完了一出好戏。满厅的面具里，没有一个人认出这是谁。"
         },
         {
           "speaker": "葳恩",

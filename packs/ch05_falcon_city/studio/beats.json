@@ -229,7 +229,7 @@
       "order": 80,
       "kind": "nsfw",
       "title": "假面舞会",
-      "summary": "可选：察觉布防、和阿尔蒂娜跳舞（葳恩在门口竖大拇指）、卡西安阳台上的一个吻、罗薇娜书房的权力游戏或舞池里的扒窃。全部可跳过。",
+      "summary": "可选：察觉布防、和阿尔蒂娜跳舞（葳恩在门口竖大拇指）、卡西安在阳台上的托付、罗薇娜书房的权力游戏或舞池里的扒窃。全部可跳过。",
       "scene": "s09_masque",
       "required": false,
       "path": "any"
@@ -711,9 +711,9 @@
       "meaning": "第五章剧情旗标（cassian_fate）"
     },
     {
-      "id": "cassian_kissed",
+      "id": "cassian_confided",
       "default": false,
-      "meaning": "第五章剧情旗标（cassian_kissed）"
+      "meaning": "卡西安在阳台上托你替他看罗薇娜一眼"
     },
     {
       "id": "cassian_met",
@@ -1014,7 +1014,7 @@
       "npc": "cassian",
       "start": 0,
       "thresholds": {
-        "3": "阳台"
+        "3": "阳台上的托付"
       }
     },
     {
@@ -1107,40 +1107,6 @@
       }
     },
     {
-      "id": "nsfw_cassian_balcony",
-      "title": "阳台上的假面",
-      "partners": [
-        "cassian"
-      ],
-      "tags": [
-        "tease",
-        "kiss",
-        "masquerade",
-        "discreet"
-      ],
-      "scene": "s09_masque",
-      "path": "any",
-      "consent": "卡西安先问，只要一个吻，明说可以拒绝；主角也可以反问他、只喝酒或离开。双方都是清醒、自愿的成年人。",
-      "mechanic": "接受（好感+3）/ 说服 DC13 问他面具底下 / 只喝酒 / 拒绝（好感−1）。",
-      "numericHooks": [
-        "relationship cassian -1~+3"
-      ],
-      "options": {
-        "ask": [
-          "s09_masque:cassian_balcony#cb_ask"
-        ],
-        "accept": [
-          "s09_masque:cassian_balcony#cb_yes"
-        ],
-        "refuse": [
-          "s09_masque:cassian_balcony#cb_no"
-        ],
-        "alternate": [
-          "s09_masque:cassian_balcony#cb_drink"
-        ]
-      }
-    },
-    {
       "id": "nsfw_rowena_study",
       "title": "封账",
       "partners": [
@@ -1192,7 +1158,7 @@
       "scene": "s09_masque",
       "path": "any",
       "consent": "两个成年人。葳恩自己先说「跟谁跳都行，我说真的」，主角选了她；她明说「你想离我近一点，就近一点；不想，我们就规规矩矩跳完这一支」，亲吻之前还停下来等主角点头。主角可以只规矩地跳，或者让她回去看门。",
-      "mechanic": "附加模块，挂在舞厅枢纽（葳恩同行）。接受后表演 DC13：成功在舞池正中贴身慢舞、被卡西安看着，同时听见罗薇娜说暗梯；失败撞上旁人、面具歪了，撞过去时照样听见。规矩跳完或拒绝，她都会把听到的告诉你。",
+      "mechanic": "附加模块，挂在舞厅枢纽（葳恩同行）。接受后表演 DC13：成功在舞池正中贴身慢舞、被栏杆上的罗薇娜看着，同时听见罗薇娜说暗梯；失败撞上旁人、面具歪了，撞过去时照样听见。规矩跳完或拒绝，她都会把听到的告诉你。",
       "numericHooks": [
         "relationship wren -1~+3",
         "charm +1~2",
@@ -1221,9 +1187,9 @@
           "knows_tower_stair"
         ],
         "observers": [
-          "cassian"
+          "rowena"
         ],
-        "observer_consent": "唯一看得清的是卡西安：他冲两人举杯、示意「跳吧，我看着」，看完鼓掌离开，是自愿的成年观众，也是葳恩点头同意让他看的。满厅客人都戴着面具，只看见两张面具贴着跳舞，看不清是谁。",
+        "observer_consent": "唯一看得清的是罗薇娜：她在二楼栏杆边低头看着、举杯示意「跳吧，我看着」，看完举杯离开，是自愿的成年观众，也是葳恩点头同意让她看的。满厅客人都戴着面具，只看见两张面具贴着跳舞，看不清是谁。",
         "aftertalk": "talk_wren_masque"
       }
     }

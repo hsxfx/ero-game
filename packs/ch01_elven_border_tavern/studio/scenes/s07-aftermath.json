@@ -133,7 +133,7 @@
         },
         {
           "id": "hero_night_brom",
-          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+          "text": "布洛姆拎着两坛酒靠在你房门上：「说好的，喝一杯。」",
           "requires": [
             {
               "companion": "brom"
@@ -355,7 +355,7 @@
         },
         {
           "id": "rite_night_brom",
-          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+          "text": "布洛姆拎着两坛酒靠在你房门上：「说好的，喝一杯。」",
           "requires": [
             {
               "companion": "brom"
@@ -482,7 +482,7 @@
         },
         {
           "id": "overwhelm_night_brom",
-          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+          "text": "布洛姆拎着两坛酒靠在你房门上：「说好的，喝一杯。」",
           "requires": [
             {
               "companion": "brom"
@@ -720,7 +720,7 @@
         },
         {
           "id": "villain_pact",
-          "text": "[共谋] 把金币袋扔到一边：「金币以外，我还想要别的。」",
+          "text": "[共谋] 把金币袋扔到一边：「金币以外，我还想要一成分账。」",
           "goto": "villain_pact_offer"
         },
         {
@@ -744,7 +744,7 @@
         },
         {
           "id": "villain_night_brom",
-          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+          "text": "布洛姆拎着两坛酒靠在你房门上：「说好的，喝一杯。」",
           "requires": [
             {
               "companion": "brom"
@@ -874,22 +874,20 @@
       "lines": [
         {
           "speaker": "雷德里克统领",
-          "portrait": "rhaedric.portrait",
-          "text": "终于。我还以为你只对钱有兴趣。"
+          "text": "终于。我还以为你只对眼前这点钱有兴趣。"
         },
         {
-          "text": "他握住你的手腕，没推开，也没拉近——等你自己决定。"
+          "text": "他把那袋金币推回你面前，没收，也没给——等你自己开价。"
         },
         {
           "speaker": "雷德里克统领",
-          "portrait": "rhaedric.portrait",
-          "text": "我要的是同伙，不是玩具。你要是想要我，就拿出抢东西时的那股劲来。"
+          "text": "我要的是同伙，不是跑腿。想要第二章的一成，就拿出抢东西时的那股劲来，跟我歃血。"
         }
       ],
       "choices": [
         {
           "id": "pact_take",
-          "text": "「我要。金币要，你也要。」",
+          "text": "「我要。金币要，一成也要。」",
           "goto": "villain_pact"
         },
         {
@@ -913,27 +911,16 @@
     },
     {
       "id": "villain_pact",
-      "nsfw": {
-        "beat": "nsfw_villain_pact",
-        "tags": [
-          "criminal_lovers",
-          "power_play",
-          "rough",
-          "elf_partner",
-          "mutual_dominance"
-        ]
-      },
       "lines": [
         {
-          "text": "金币撒了一地。他把你按在软榻上，你又把他翻过来压在金币上，硬币硌得他笑出声，笑声又变成了别的声音。"
+          "text": "他抽出弯刀，在自己掌心划了一道，把刀柄递给你。你也划了一道。两只流血的手握在一起，血滴进那袋金币里。"
         },
         {
-          "text": "你们像在分赃——谁也不让谁，谁都想多拿一点。他咬你，你按住他的手腕让他别动；他骂你，你用吻堵他的嘴。弯刀一直挂在软榻边，冰凉地贴着你的小腿，提醒你这是一个随时可能捅你一刀的男人。这让一切都更烫了。"
+          "text": "然后你们像分赃一样立誓——每一条都讨价还价：谁出人，谁出路，谁先跑，谁替谁背锅。弯刀一直搁在你们之间的桌上，提醒你这是一个随时可能捅你一刀的人。"
         },
         {
           "speaker": "雷德里克统领",
-          "portrait": "rhaedric.portrait",
-          "text": "……好。你是我的了。我也是你的。在我们其中一个卖掉另一个之前。"
+          "text": "……好。从今往后，你是我的同伙。在我们其中一个卖掉另一个之前。"
         }
       ],
       "choices": [
@@ -954,29 +941,11 @@
             }
           ],
           "hidden": true,
-          "goto": "night_lyria",
-          "role": "accept"
-        },
-        {
-          "id": "pact_night_brom",
-          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
-          "requires": [
-            {
-              "companion": "brom"
-            },
-            {
-              "relationship": "brom",
-              "gte": 10
-            }
-          ],
-          "hidden": true,
-          "goto": "night_brom",
-          "role": "accept"
+          "goto": "night_lyria"
         },
         {
           "id": "pact_ledger",
           "text": "坐起来，借着烛光和雷德里克把第二章的分账一笔笔算清楚。",
-          "role": "alternate",
           "effects": [
             {
               "op": "relationship",
@@ -993,9 +962,8 @@
         },
         {
           "id": "pact_end",
-          "text": "踢开硌腰的金币，枕着他的胳膊睡去——刀还挂在手边。",
+          "text": "揣好沾了血的金币袋回房睡觉——刀还挂在手边。",
           "goto": "villain_end",
-          "role": "refuse",
           "effects": [
             {
               "op": "relationship",
@@ -1014,7 +982,7 @@
         {
           "op": "stat",
           "target": "stamina",
-          "delta": -2
+          "delta": -1
         },
         {
           "op": "stat",
@@ -1053,7 +1021,7 @@
         },
         {
           "op": "flag",
-          "id": "rhaedric_lover",
+          "id": "rhaedric_accomplice",
           "value": true
         }
       ],
@@ -1068,7 +1036,7 @@
           "text": "会。但不是今晚。"
         },
         {
-          "text": "他把一枚金币塞进你嘴里，舔掉你嘴角的血，然后把你推出了门。「等你想好了再来。」"
+          "text": "他把一枚金币弹进你怀里，用刀背拍了拍你的脸颊，然后把你推出了门。「等你想好了再来。」"
         }
       ],
       "next": "villain_end"
@@ -1208,15 +1176,6 @@
     {
       "id": "night_brom",
       "art": "inn_room.scene_bg.night",
-      "nsfw": {
-        "beat": "nsfw_companion_night",
-        "tags": [
-          "companion",
-          "size_difference",
-          "playful",
-          "loud"
-        ]
-      },
       "onEnter": [
         {
           "op": "relationship",
@@ -1226,12 +1185,12 @@
         {
           "op": "stat",
           "target": "stamina",
-          "delta": -3
+          "delta": -1
         },
         {
           "op": "modifier",
-          "id": "afterglow",
-          "label": "余韵",
+          "id": "brothers_in_arms",
+          "label": "战友情",
           "applies": "check:all",
           "value": 1,
           "duration": {
@@ -1241,7 +1200,7 @@
       ],
       "lines": [
         {
-          "text": "他把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。"
+          "text": "他把斧头往墙角一扔，一屁股坐在你床边，床腿咔嚓一声断了一根。"
         },
         {
           "speaker": "布洛姆",
@@ -1255,10 +1214,10 @@
               "eq": true
             }
           ],
-          "text": "可等他真的压住你，动作却慢了下来，慢得笨拙，像在搬一件易碎的东西。「……温柔点的那种，我不太会。你教我。」"
+          "text": "他把一坛酒塞给你，声音难得压低了：「……你那天把外衣披我肩上。没人对我那样过。我不会说谢，就陪你喝一坛。」"
         },
         {
-          "text": "他很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，他蜷在你身边，用胡子轻轻蹭你的肩膀。"
+          "text": "你们靠着断了腿的床，把一坛酒喝到见底。他讲灰獠团的老兵怎么偷精灵的蜂蜜酒，讲着讲着就打起了鼾，隔壁的矮人第四次敲墙。天快亮时，他的脑袋沉沉地歪在你肩上，胡子扎得你脖子发痒。"
         }
       ],
       "next": "night_end"
@@ -1346,7 +1305,7 @@
         {
           "speaker": "布洛姆",
           "portrait": "brom.portrait",
-          "text": "酒我收下了，人就算了。今晚我只想睡觉——砍了一晚上，胳膊都抬不起来。明天，明天你再来敲。"
+          "text": "酒我收下了，今晚就算了。我只想睡觉——砍了一晚上，胳膊都抬不起来。明天，明天你再来敲。"
         },
         {
           "text": "门轻轻关上了。"

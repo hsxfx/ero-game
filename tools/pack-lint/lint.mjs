@@ -424,9 +424,17 @@ function crossCheck(pack) {
       }
     }
   }
+  // Romance and erotic content is female-only: every partner is a woman, and so is anyone who knowingly watches.
+  const isFemale = (c) => (c?.appearance?.tags ?? []).includes('female') && !(c.appearance.tags ?? []).includes('male');
+  for (const c of chars.values()) {
+    if ((c.tags ?? []).some((t) => t === 'romanceable' || t === 'nsfw_partner') && !isFemale(c)) errors.push(`character ${c.id}: romanceable / nsfw_partner must be a woman (appearance.tags "female")`);
+  }
   for (const [id, b] of nsfwBeats) {
     if (!scenes.has(b.scene)) errors.push(`nsfw beat ${id}: unknown scene ${b.scene}`);
     for (const p of b.partners) if (!chars.has(p)) errors.push(`nsfw beat ${id}: unknown partner ${p}`);
+    for (const p of b.partners) if (chars.has(p) && !isFemale(chars.get(p))) errors.push(`nsfw beat ${id}: partner ${p} must be a woman (appearance.tags "female")`);
+    for (const o of b.module?.observers ?? []) if (chars.has(o) && !isFemale(chars.get(o))) errors.push(`nsfw beat ${id}: observer ${o} must be a woman (appearance.tags "female")`);
+    if ((b.tags ?? []).includes('male_partner')) errors.push(`nsfw beat ${id}: male_partner content is not allowed`);
     const nodes = nsfwNodes.get(id) ?? [];
     if (nodes.length === 0) errors.push(`nsfw beat ${id}: no scene node tagged with it`);
     for (const n of nodes) if (n.proposal && !n.numeric) errors.push(`nsfw node ${n.key}: proposal nodes need a numeric effect on a choice or its outcomes (runtime rule)`);

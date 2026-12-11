@@ -615,53 +615,6 @@
       "label": "盐雾港灯塔（夜）"
     },
     {
-      "id": "brom_rooftop_night.cg",
-      "subject": "brom_rooftop_night",
-      "type": "cg",
-      "variant": "default",
-      "status": "selected",
-      "file": "cg/brom_rooftop_night__cg__v1.jpg",
-      "size": [
-        2560,
-        1440
-      ],
-      "prompt_template": "cg",
-      "path": "neutral",
-      "rating": "suggestive",
-      "cast": [
-        "pc_default",
-        "brom"
-      ],
-      "consent": true,
-      "adult_verified": true,
-      "notes": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
-      "label": "屋顶上的两坛酒"
-    },
-    {
-      "id": "brom_rooftop_night.cg.explicit",
-      "subject": "brom_rooftop_night",
-      "type": "cg",
-      "variant": "explicit",
-      "status": "selected",
-      "prompt_template": "cg",
-      "path": "neutral",
-      "rating": "suggestive",
-      "cast": [
-        "pc_default",
-        "brom"
-      ],
-      "consent": true,
-      "notes": "Fallback: shows the suggestive brom_rooftop_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
-      "adult_verified": true,
-      "label": "屋顶上的两坛酒（完整版）",
-      "file": "cg/brom_rooftop_night__cg__v1.jpg",
-      "size": [
-        2560,
-        1440
-      ],
-      "fallback_of": "brom_rooftop_night.cg"
-    },
-    {
       "id": "selin_lighthouse_night.cg",
       "subject": "selin_lighthouse_night",
       "type": "cg",

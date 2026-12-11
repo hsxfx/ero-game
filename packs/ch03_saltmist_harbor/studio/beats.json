@@ -523,17 +523,17 @@
     {
       "id": "brom_night_done",
       "default": false,
-      "meaning": "屋顶之夜已结束"
+      "meaning": "屋顶上的酒已喝完"
     },
     {
       "id": "brom_asked_no",
       "default": false,
-      "meaning": "布洛姆说今晚不行"
+      "meaning": "布洛姆说今晚不想说"
     },
     {
       "id": "brom_turned_down",
       "default": false,
-      "meaning": "对布洛姆说今晚不行"
+      "meaning": "屋顶上没陪布洛姆喝完"
     },
     {
       "id": "selin_met",
@@ -696,7 +696,7 @@
       "npc": "brom",
       "start": 3,
       "thresholds": {
-        "5": "屋顶之夜",
+        "5": "屋顶上的二十七个名字",
         "2": "动摇：会拿钱离队"
       }
     },
@@ -731,42 +731,6 @@
     }
   ],
   "nsfw_beats": [
-    {
-      "id": "nsfw_brom_rooftop",
-      "title": "屋顶上的两坛酒",
-      "partners": [
-        "brom"
-      ],
-      "tags": [
-        "rough_tender",
-        "grief",
-        "rooftop",
-        "afterglow"
-      ],
-      "scene": "s06_night",
-      "path": "any",
-      "consent": "好感≥5 时布洛姆亲口说「我想要你」，并给出不涉性的选项（陪他喝完酒）；主角开口时他可以说「今晚不行」。他事先说明「你说停，我就停」。",
-      "mechanic": "好感≥5 他开口（接受/陪酒/婉拒）；好感不足时主角开口（说服 DC12），他可以拒绝。",
-      "numericHooks": [
-        "stamina -2",
-        "relationship brom +2~4",
-        "ac +1（本场景）"
-      ],
-      "options": {
-        "ask": [
-          "s06_night:brom_roof#roof_ask"
-        ],
-        "accept": [
-          "s06_night:brom_roof#roof_yes"
-        ],
-        "refuse": [
-          "s06_night:brom_roof#roof_no"
-        ],
-        "alternate": [
-          "s06_night:brom_roof#roof_drink"
-        ]
-      }
-    },
     {
       "id": "nsfw_selin_lamp",
       "title": "灯室",
@@ -858,7 +822,7 @@
       ],
       "scene": "s03_vessa",
       "path": "any",
-      "consent": "伊薇特主动伸手，并把退路说在前头：「嫌我碍事，就踩我一脚」；主角可以由着她、扣住她的手只让她看船，或者踩她一脚。维萨看出来后明说不介意，卡兰自己移开视线。",
+      "consent": "伊薇特主动伸手，并把退路说在前头：「嫌我碍事，就踩我一脚」；主角可以由着她、扣住她的手只让她看船，或者踩她一脚。维萨看出来后明说不介意，卡兰看不见桌下。",
       "mechanic": "附加模块，挂在维萨的晚宴上、贝壳戒指的决定之前，结束后回到同一个决定。接受后欺瞒 DC13：成功则不露声色（说服+1，本场景）；失败被维萨拆穿取乐（说服-1，本场景）。三条路都会让伊薇特顺手摸清底舱位置。",
       "numericHooks": [
         "relationship ivette -1~+3",
@@ -889,10 +853,9 @@
           "knows_ship_hold"
         ],
         "observers": [
-          "vessa",
-          "karan"
+          "vessa"
         ],
-        "observer_consent": "桌布挡住了桌下的一切；维萨猜到了，明说同意、不介意，还叫伊薇特别停；卡兰自己把视线移开。没有人被迫观看。",
+        "observer_consent": "桌布挡住了桌下的一切；维萨猜到了，明说同意、不介意，还叫伊薇特别停；卡兰站在她身后看不见桌下，只当是鱼刺。没有人被迫观看。",
         "aftertalk": "talk_vessa_table"
       }
     },
@@ -961,7 +924,6 @@
     "blacktide_deck.scene_bg",
     "broken_mast.scene_bg",
     "lighthouse.scene_bg",
-    "brom_rooftop_night.cg",
     "selin_lighthouse_night.cg",
     "vessa_cabin_night.cg"
   ]

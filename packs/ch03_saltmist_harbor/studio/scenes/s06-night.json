@@ -7,14 +7,6 @@
     {
       "id": "brom_roof",
       "art": "broken_mast_roof.scene_bg",
-      "nsfw": {
-        "beat": "nsfw_brom_rooftop",
-        "tags": [
-          "rough_tender",
-          "grief",
-          "rooftop"
-        ]
-      },
       "lines": [
         {
           "text": "断桅酒馆的屋顶是斜的，瓦片被海风吹得冰凉。布洛姆坐在屋脊上，两坛酒，一坛已经空了。整座港口的灯火都在你们脚下。"
@@ -77,7 +69,7 @@
         {
           "speaker": "布洛姆",
           "portrait": "brom.portrait",
-          "text": "我这辈子打赌，都押输赢。今晚不想赌了。……我想要你，就这么简单。你要是不想，就陪我把酒喝完；要是想，就别让我一个人在屋顶上犯傻。",
+          "text": "我这辈子打赌，都押输赢。今晚不想赌了。……别走，陪我把这坛喝完。你要是困了，就下去睡；要是不困，就别让我一个人在屋顶上犯傻。",
           "requires": [
             {
               "relationship": "brom",
@@ -92,7 +84,7 @@
       "choices": [
         {
           "id": "roof_yes",
-          "text": "抢过他的酒坛灌一口，然后吻他：「你赌赢了。」",
+          "text": "抢过他的酒坛灌一口：「你赌赢了。今晚我不下去。」",
           "requires": [
             {
               "relationship": "brom",
@@ -103,7 +95,7 @@
             {
               "op": "stat",
               "target": "stamina",
-              "delta": -2
+              "delta": -1
             },
             {
               "op": "relationship",
@@ -112,16 +104,15 @@
             },
             {
               "op": "flag",
-              "id": "brom_lover",
+              "id": "brom_sworn",
               "value": true
             }
           ],
-          "goto": "brom_night",
-          "role": "accept"
+          "goto": "brom_night"
         },
         {
           "id": "roof_ask",
-          "text": "[说服] 坐到他身边，膝盖碰着他的膝盖：「布洛姆。今晚，别让我一个人下屋顶。」",
+          "text": "[说服] 坐到他身边，肩膀挨着他的肩膀：「布洛姆。跟我说说那二十七个人。」",
           "requires": [
             {
               "relationship": "brom",
@@ -159,8 +150,7 @@
                 }
               ]
             }
-          },
-          "role": "accept"
+          }
         },
         {
           "id": "roof_drink",
@@ -177,12 +167,11 @@
               "delta": 1
             }
           ],
-          "goto": "roof_drink_node",
-          "role": "alternate"
+          "goto": "roof_drink_node"
         },
         {
           "id": "roof_no",
-          "text": "把酒坛还给他：「今晚不行。别误会——不是因为你。」",
+          "text": "把酒坛还给他：「我得去睡了。别误会——不是因为你。」",
           "effects": [
             {
               "op": "relationship",
@@ -195,8 +184,7 @@
               "value": true
             }
           ],
-          "goto": "roof_no_node",
-          "role": "refuse"
+          "goto": "roof_no_node"
         }
       ]
     },
@@ -207,11 +195,11 @@
         {
           "op": "stat",
           "target": "stamina",
-          "delta": -2
+          "delta": -1
         },
         {
           "op": "flag",
-          "id": "brom_lover",
+          "id": "brom_sworn",
           "value": true
         },
         {
@@ -226,13 +214,11 @@
         },
         {
           "speaker": "布洛姆",
-          "portrait": "brom.portrait",
           "text": "你问的？好。好！"
         },
         {
           "speaker": "布洛姆",
-          "portrait": "brom.portrait",
-          "text": "……你说停，我就停。我这人粗，可这句话我听得见。"
+          "text": "……二十七个。我一个一个说，你别嫌长。"
         },
         {
           "text": "他把酒坛放下了。"
@@ -242,34 +228,26 @@
     },
     {
       "id": "brom_night",
-      "art": "brom_rooftop_night.cg",
-      "nsfw": {
-        "beat": "nsfw_brom_rooftop",
-        "tags": [
-          "rough_tender",
-          "afterglow"
-        ]
-      },
+      "art": "broken_mast_roof.scene_bg",
       "lines": [
         {
-          "text": "他的手掌又大又粗，一道刀疤横过掌心，碰你的时候却轻得不像话，像在码头上搬一筐鸡蛋。你笑出了声，他恼羞成怒地堵住你的嘴，胡子扎得你下巴发痒。"
+          "text": "他从老卡斯说起：那个总把最后一块饼留给新兵的老兵，死在精灵的箭底下时，怀里还揣着半块。说一个名字，他就用斧刃在瓦片上刻一道，刻得很深。"
         },
         {
-          "text": "屋顶的瓦片很凉。他把外套垫在你身下，自己的膝盖跪在碎瓦上，磕破了也不吭声，只隔一会儿就停下来问一句：「疼？」"
+          "text": "屋顶的瓦片很凉。他把外套扔给你，自己光着膀子刻，刻到第十九道，斧刃崩了一个口，他骂了一句，换成匕首接着刻。"
         },
         {
-          "text": "港口的灯一盏一盏灭了。他的心跳隔着胸口撞着你的耳朵，咚，咚，过了很久才变回平常的样子。"
+          "text": "港口的灯一盏一盏灭了。二十七道刻痕排成一排，他看了很久，然后在最边上又刻了一道短的。"
         },
         {
           "speaker": "布洛姆",
-          "portrait": "brom.portrait",
           "text": "……二十七个人。现在多了一个，我得护着。"
         }
       ],
       "choices": [
         {
           "id": "brom_night_back",
-          "text": "天亮前把他踹醒：「下屋顶。你的鼾声把海鸥都吵飞了。」",
+          "text": "天亮前把那片刻了名字的瓦揭下来，塞进他的背包：「带着。他们跟我们一起走。」",
           "effects": [
             {
               "op": "flag",
@@ -299,12 +277,10 @@
       "lines": [
         {
           "speaker": "布洛姆",
-          "portrait": "brom.portrait",
-          "text": "……今晚不行。我脑子里全是那二十七张脸。"
+          "text": "……今晚不行。我脑子里全是那二十七张脸，说出口就收不住。"
         },
         {
           "speaker": "布洛姆",
-          "portrait": "brom.portrait",
           "text": "改天你再问。我保证，不让你问第三次。"
         },
         {

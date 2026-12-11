@@ -123,8 +123,8 @@
       "id": "b06_honey_trap",
       "order": 32,
       "kind": "branch",
-      "title": "首秀事件：美人计（掠食）",
-      "summary": "无视勒索，转而勾引富有的精灵买家。道德骰决定得手抢钱、真心一夜，还是只套情报。",
+      "title": "首秀事件：掮客的钱袋（掠食）",
+      "summary": "无视勒索，转而奉承富有的人类掮客、把他灌醉。道德骰决定得手抢钱、心软放过，还是只套情报。",
       "scene": "s05_nsfw_beats",
       "required": false,
       "path": "villain",
@@ -134,7 +134,7 @@
         "check": "chk_honey_trap",
         "branches": {
           "good": "只套出买家情报（道德+4）",
-          "grey": "下不去手，变成一夜风流（魅力+5）",
+          "grey": "下不去手，陪他喝到睡着（魅力+5）",
           "evil": "得手：金+30、恶名+8、道德-12、猎手从容"
         }
       }
@@ -204,7 +204,7 @@
       "order": 60,
       "kind": "side",
       "title": "入夜自由活动",
-      "summary": "午夜前的酒馆：浴房、舞台、赌局、比试、伙伴长谈；英雄线塔姆辛之约，恶徒线雷德里克布置与二次美人计。",
+      "summary": "午夜前的酒馆：浴房、舞台、布洛姆的掰腕拼酒、比试、伙伴长谈；英雄线塔姆辛之约，恶徒线雷德里克布置与二次掠食。",
       "scene": "s04_evening",
       "required": true,
       "path": "any"
@@ -284,7 +284,7 @@
       "order": 80,
       "kind": "resolution",
       "title": "收束（英雄线）",
-      "summary": "母灯复明，声望+10；守灯人之礼（英雄线独占）与伙伴之夜；第二章钩子：雷德里克与巡林队长法伦。",
+      "summary": "母灯复明，声望+10；守灯人之礼（英雄线独占）、莉瑞娅之夜与布洛姆的酒；第二章钩子：雷德里克与巡林队长法伦。",
       "scene": "s07_aftermath",
       "required": true,
       "path": "hero"
@@ -294,7 +294,7 @@
       "order": 81,
       "kind": "resolution",
       "title": "收束（恶徒线）",
-      "summary": "灯芯石卖进林子，金+40，梅莉丝敌视；与雷德里克的共犯之夜（恶徒线独占）；被骗的莉瑞娅离队成敌。",
+      "summary": "灯芯石卖进林子，金+40，梅莉丝敌视；与雷德里克歃血结为共犯（恶徒线独占）；被骗的莉瑞娅离队成敌。",
       "scene": "s07_aftermath",
       "required": true,
       "path": "villain"
@@ -1091,19 +1091,19 @@
       "meaning": "赌局比分（1 领先 / -1 落后）"
     },
     {
-      "id": "brom_owes_night",
+      "id": "brom_owes_favor",
       "default": false,
-      "meaning": "赢下赌局，布洛姆欠你一夜"
+      "meaning": "赢下赌局，布洛姆欠你一件事"
     },
     {
       "id": "brom_tender",
       "default": false,
-      "meaning": "布洛姆温柔线"
+      "meaning": "把外衣披回布洛姆肩上，他记住了"
     },
     {
-      "id": "brom_claimed_pc",
+      "id": "brom_guards_pc",
       "default": false,
-      "meaning": "输掉赌局，被布洛姆当众「认领」"
+      "meaning": "输掉赌局，答应下地窖时站在布洛姆身后"
     },
     {
       "id": "lyria_suspect_named",
@@ -1201,9 +1201,9 @@
       "meaning": "梅莉丝敌视你"
     },
     {
-      "id": "rhaedric_lover",
+      "id": "rhaedric_accomplice",
       "default": false,
-      "meaning": "与雷德里克结为共犯情人"
+      "meaning": "与雷德里克歃血结为共犯"
     },
     {
       "id": "brom_wager_waived",
@@ -1376,9 +1376,9 @@
       "meaning": "向莉瑞娅开口被拒过"
     },
     {
-      "id": "brom_lover",
+      "id": "brom_sworn",
       "default": false,
-      "meaning": "与布洛姆直接上过楼"
+      "meaning": "布洛姆认你做了过命的战友"
     },
     {
       "id": "framed_faelan",
@@ -1444,7 +1444,7 @@
       "npc": "brom",
       "start": 0,
       "thresholds": {
-        "10": "伙伴之夜"
+        "10": "战友之酒"
       }
     },
     {
@@ -1571,7 +1571,6 @@
         "exhibition",
         "dance",
         "public",
-        "male_partner",
         "switch",
         "bondage_light",
         "voyeur"
@@ -1599,49 +1598,6 @@
         ],
         "alternate": [
           "s05_nsfw_beats:dance_win#dance_talk"
-        ]
-      }
-    },
-    {
-      "id": "nsfw_brom_wager",
-      "title": "后院脱衣赌局",
-      "partners": [
-        "brom"
-      ],
-      "tags": [
-        "wager",
-        "strength_contest",
-        "strip_game",
-        "drinking",
-        "public",
-        "dominance",
-        "submission",
-        "tender",
-        "size_difference"
-      ],
-      "scene": "s05_nsfw_beats",
-      "path": "any",
-      "consent": "赌注在开局前讲明且以双方乐意为前提；酒是甜蜜酒，不会醉倒；输家在最后仍可说不，布洛姆会当场取消赌账。",
-      "mechanic": "运动 DC14 掰手腕 + 体质豁免 DC12/14 拼酒；输掉会大幅消耗体力（平衡器 wager_lost 场景）。",
-      "numericHooks": [
-        "stamina -10~-80",
-        "charm +4~6",
-        "intimidation +2（本章）",
-        "brom attack +1（1场战斗）",
-        "ability:int/wis -1（短休）"
-      ],
-      "options": {
-        "ask": [
-          "s05_nsfw_beats:wager_start#wager_direct"
-        ],
-        "accept": [
-          "s05_nsfw_beats:wager_won#wager_won_claim"
-        ],
-        "refuse": [
-          "s05_nsfw_beats:wager_won#wager_won_waive"
-        ],
-        "alternate": [
-          "s05_nsfw_beats:wager_won#wager_won_gentle"
         ]
       }
     },
@@ -1738,9 +1694,6 @@
       ],
       "scene": "s05_nsfw_beats",
       "path": "hero",
-      "exclusiveWith": [
-        "nsfw_honey_trap"
-      ],
       "consent": "塔姆辛主动提出并明说「不是还债、可以拒绝」；主角可拒绝，拒绝也有正向结算。",
       "mechanic": "仅英雄线、塔姆辛获救且不惧怕你时出现；接受或婉拒两种正向结算。",
       "numericHooks": [
@@ -1755,45 +1708,6 @@
         ],
         "refuse": [
           "s05_nsfw_beats:tamsin_start#tamsin_decline"
-        ]
-      }
-    },
-    {
-      "id": "nsfw_honey_trap",
-      "title": "美人计",
-      "partners": [
-        "oswin"
-      ],
-      "tags": [
-        "seduction",
-        "ulterior_motive",
-        "theft_after",
-        "male_partner",
-        "casual",
-        "pillow_talk",
-        "information"
-      ],
-      "scene": "s05_nsfw_beats",
-      "path": "villain",
-      "exclusiveWith": [
-        "nsfw_tamsin_gratitude"
-      ],
-      "consent": "奥斯温是清醒、主动求欢的成年人，进门前两次明确说「想要」，对性行为本身完全知情且自愿；主角隐瞒的只是动机（钱袋），恶分支的偷窃发生在事后，按犯罪处理（恶名、道德）。",
-      "mechanic": "欺瞒 DC13（魅力适用）+ 道德骰↓恶；恶=抢劫得手，灰=真心一夜，善=只套情报。",
-      "numericHooks": [
-        "gold +30",
-        "infamy +8",
-        "morality -12~+4",
-        "charm +3~5",
-        "skill:deception +2",
-        "stamina -1~-2"
-      ],
-      "options": {
-        "ask": [
-          "s05_nsfw_beats:honey_start#honey_go"
-        ],
-        "refuse": [
-          "s05_nsfw_beats:honey_start#honey_back"
         ]
       }
     },
@@ -1814,9 +1728,6 @@
       ],
       "scene": "s07_aftermath",
       "path": "hero",
-      "exclusiveWith": [
-        "nsfw_villain_pact"
-      ],
       "consent": "梅莉丝事先说明、强调「随时可以喊停」，入池前再问一次；主角明确说「我想要」。光太满时她主动停下询问，继续与否由主角决定。",
       "mechanic": "英雄线、梅莉丝好感≥15；体质豁免 DC12 撑住仪式。",
       "numericHooks": [
@@ -1838,65 +1749,21 @@
       }
     },
     {
-      "id": "nsfw_villain_pact",
-      "title": "共犯之夜",
-      "partners": [
-        "rhaedric"
-      ],
-      "tags": [
-        "criminal_lovers",
-        "power_play",
-        "rough",
-        "mutual_dominance",
-        "elf_partner"
-      ],
-      "scene": "s07_aftermath",
-      "path": "villain",
-      "exclusiveWith": [
-        "nsfw_ward_rite"
-      ],
-      "consent": "双方自愿同意：雷德里克等主角自己决定（「我要的是同伙，不是玩具」），主角明确说「我要」；粗暴是双方都想要的权力游戏。",
-      "mechanic": "恶徒线交货后；接受得共犯补正，试探则延后。",
-      "numericHooks": [
-        "skill:deception/sleight_of_hand +2（本章）",
-        "morality -5",
-        "charm +4",
-        "stamina -20"
-      ],
-      "options": {
-        "ask": [
-          "s07_aftermath:villain_night_hub#villain_pact"
-        ],
-        "accept": [
-          "s07_aftermath:villain_pact_offer#pact_take"
-        ],
-        "refuse": [
-          "s07_aftermath:villain_night_hub#villain_end_choice"
-        ],
-        "alternate": [
-          "s07_aftermath:villain_pact_offer#pact_tease"
-        ]
-      }
-    },
-    {
       "id": "nsfw_companion_night",
       "title": "伙伴之夜",
       "partners": [
-        "lyria",
-        "brom"
+        "lyria"
       ],
       "tags": [
         "romance",
         "companion",
         "song",
-        "playful",
-        "loud",
-        "size_difference"
+        "playful"
       ],
       "scene": "s07_aftermath",
       "path": "any",
-      "consent": "伙伴主动来找主角（等在楼梯口/房门口），主角选择前往。",
-      "mechanic": "入队伙伴好感≥10；被骗的莉瑞娅仍可能前来（加深第二章背叛）。",
+      "consent": "莉瑞娅主动来找主角（等在楼梯口），或由主角敲门、她可以拒绝；主角选择前往。",
+      "mechanic": "莉瑞娅好感≥10；被骗的莉瑞娅仍可能前来（加深第二章背叛）。",
       "numericHooks": [
         "check:all +1（长休）",
         "relationship +15",
@@ -1906,9 +1773,7 @@
       "options": {
         "ask": [
           "s07_aftermath:hero_night_hub#hero_ask_lyria",
-          "s07_aftermath:hero_night_hub#hero_ask_brom",
-          "s07_aftermath:villain_night_hub#villain_ask_lyria",
-          "s07_aftermath:villain_night_hub#villain_ask_brom"
+          "s07_aftermath:villain_night_hub#villain_ask_lyria"
         ],
         "accept": [
           "s07_aftermath:hero_night_hub#hero_night_lyria"
@@ -2081,7 +1946,7 @@
       "look": "娇小，栗色短发细辫，榛色眼，雀斑，小虎牙；皮甲加主角家徽短罩衫，双短剑，手弩"
     },
     "brom": {
-      "role": "灰色佣兵（morally_grey）：只认钱和交情，会帮主角干脏活；成年人类男性 38 岁，战士",
+      "role": "灰色佣兵（morally_grey）：只认钱和交情，会帮主角干脏活，是过命的战友而非恋人；成年人类男性 38 岁，战士",
       "look": "肌肉结实，灰白络腮胡，眉骨旧疤，钢护肩，红腰带，双手巨斧"
     },
     "nyx": {
