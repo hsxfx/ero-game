@@ -63,6 +63,8 @@ Positioning is gridless. A melee attack *engages* attacker and target; moving aw
 
 Companions play a combat role (tank / damage / control / support / healer) inside their mode: healers keep slots for healing, damage and control companions spend slots once they have two or more, and everyone uses healing potions on downed allies, respects concentration, takes opportunity attacks and prefers surrender or yielding over a suicidal last stand. See [`rules-house.md`](rules-house.md#combat-roles).
 
+Encounters can declare boss fights (phases with zh-CN barks, legendary and lair actions) and terrain (fire, deep water, cover); hostile casters heal, buff and aim control spells by threat and save odds. See [`rules-house.md`](rules-house.md#boss-fights-and-terrain).
+
 House rules (charm, stamina, intimate scenes, morality, reputation, moral die, companion modes, defeat handling) are documented in [`rules-house.md`](rules-house.md) and labelled as house rules in the in-game wiki.
 
 ## Exports

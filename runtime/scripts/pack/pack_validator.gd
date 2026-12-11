@@ -217,6 +217,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				errors.append("encounters.%s: monster %s missing" % [eid, mon.get("ref", "")])
 		_effects(e.get("rewards", []), "encounters.%s.rewards" % eid, ids, errors)
 		var st: Dictionary = e.get("staged", {})
+		var base_roster: Array = st.get("monsters", e.get("monsters", []))
+		_battlefield(e.get("boss", {}), e.get("terrain", []), base_roster, st.get("surrender", {}), "encounters.%s" % eid, chars, errors)
 		if not st.is_empty():
 			var ew := "encounters.%s.staged" % eid
 			_roster(st.get("monsters", []), st.get("surrender", {}), ew, chars, nodes, errors)
@@ -226,6 +228,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					errors.append("%s: variant needs an id" % vw)
 				_reqs(v.get("requires", []), vw + ".requires", ids, errors)
 				_roster(v.get("monsters", st.get("monsters", [])), v.get("surrender", st.get("surrender", {})), vw, chars, nodes, errors)
+				if v.has("boss") or v.has("terrain"):
+					_battlefield(v.get("boss", e.get("boss", {})), v.get("terrain", e.get("terrain", [])), v.get("monsters", base_roster), v.get("surrender", st.get("surrender", {})), vw, chars, errors)
 
 	_shops(ids, errors)
 	if not ids.nodes.is_empty() and not _has_major_reward(m):
@@ -793,6 +797,77 @@ static func _roster(monsters: Array, surrender: Dictionary, where: String, chars
 		var nx := str(surrender.get("next", ""))
 		if nx != "" and not nodes.has(nx):
 			errors.append("%s: surrender next %s missing" % [where, nx])
+
+
+const TERRAIN_KINDS := ["fire", "deep_water", "cover"]
+const PHASE_EFFECTS := ["modifier", "heal", "summon", "hazard", "legendary", "cleanse"]
+const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
+
+
+## Encounter `boss` and `terrain` blocks: refs resolve, every phase has a zh bark, phase HP
+## thresholds sit above the surrender line, and actions name a real attack or a valid effect.
+static func _battlefield(boss: Dictionary, terrain: Array, monsters: Array, surrender: Dictionary, where: String, chars: Dictionary, errors: Array[String]) -> void:
+	var tids := {}
+	for t in terrain:
+		var tw := "%s.terrain.%s" % [where, t.get("id", "?")]
+		var tid := str(t.get("id", ""))
+		if tid == "" or tids.has(tid):
+			errors.append("%s: terrain needs a unique id" % tw)
+		tids[tid] = true
+		if not str(t.get("kind", "")) in TERRAIN_KINDS:
+			errors.append("%s: terrain kind must be one of %s" % [tw, ", ".join(TERRAIN_KINDS)])
+		if str(t.get("name", "")) == "":
+			errors.append("%s: terrain needs a name" % tw)
+		if t.has("grade") and not str(t.grade) in ["half", "three_quarters"]:
+			errors.append("%s: cover grade must be half or three_quarters" % tw)
+		if t.has("side") and not str(t.side) in ["party", "hostile", "both"]:
+			errors.append("%s: cover side must be party, hostile or both" % tw)
+		if t.has("save") and not str(t.save) in ABILITIES:
+			errors.append("%s: save must be an ability" % tw)
+	if boss.is_empty():
+		return
+	var bw := where + ".boss"
+	var ref := str(boss.get("ref", ""))
+	if not monsters.any(func(m): return str(m.get("ref", "")) == ref):
+		errors.append("%s: boss ref %s is not in the roster" % [bw, ref])
+	var attacks := {}
+	for atk in chars.get(ref, {}).get("attacks", []):
+		attacks[str(atk.get("id", ""))] = true
+	var floor_f := float(surrender.get("hp_fraction", 0.0)) if str(surrender.get("ref", "")) == ref else 0.0
+	for ph in boss.get("phases", []):
+		var pw := "%s.phases.%s" % [bw, ph.get("id", "?")]
+		if str(ph.get("bark", "")) == "":
+			errors.append("%s: every phase needs a bark" % pw)
+		if ph.has("at_hp_fraction") == ph.has("at_round"):
+			errors.append("%s: set exactly one of at_hp_fraction or at_round" % pw)
+		var f := float(ph.get("at_hp_fraction", 1.0))
+		if ph.has("at_hp_fraction") and (f <= floor_f or f >= 1.0):
+			errors.append("%s: at_hp_fraction must be below 1 and above the surrender hp_fraction %.2f" % [pw, floor_f])
+		for fx in ph.get("effects", []):
+			var k := str(fx.get("kind", ""))
+			if not k in PHASE_EFFECTS:
+				errors.append("%s: effect kind %s unknown" % [pw, k])
+			elif k == "summon" and not chars.has(str(fx.get("ref", ""))):
+				errors.append("%s: summon ref %s missing" % [pw, fx.get("ref", "")])
+			elif k == "hazard" and not tids.has(str(fx.get("hazard", ""))):
+				errors.append("%s: hazard %s is not in terrain" % [pw, fx.get("hazard", "")])
+			elif k == "modifier" and str(fx.get("key", "")) == "":
+				errors.append("%s: modifier effect needs a key" % pw)
+	for group in ["legendary", "lair"]:
+		for act in boss.get(group, {}).get("actions", []):
+			var aw := "%s.%s.%s" % [bw, group, act.get("id", "?")]
+			if str(act.get("name", "")) == "":
+				errors.append("%s: action needs a name" % aw)
+			if act.has("attack"):
+				if not attacks.has(str(act.attack)):
+					errors.append("%s: attack %s is not in %s's stat block" % [aw, act.attack, ref])
+			elif act.has("save"):
+				if not str(act.save) in ABILITIES:
+					errors.append("%s: save must be an ability" % aw)
+			elif not str(act.get("kind", "")) in ["heal", "withdraw"] and not act.has("hazard"):
+				errors.append("%s: action needs attack, save, kind (heal/withdraw) or hazard" % aw)
+			if act.has("hazard") and not tids.has(str(act.hazard)):
+				errors.append("%s: hazard %s is not in terrain" % [aw, act.hazard])
 
 
 ## Optional Studio provenance (manifest.build). The runtime ignores it but rejects a

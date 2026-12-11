@@ -81,6 +81,8 @@ static func take_turn(cb: Combat, c: Creature, mode: String) -> void:
 		if mode == "defend":
 			cb.act_dodge(c)
 		return
+	if role == "tank" and not low and cb.hazard_shove(c, target):
+		return
 	var choice := best_offense(cb, c, target, _allow_offensive_slots(c, role, mode))
 	if low and not cb.last_stand_active():
 		var ranged := _best_ranged_attack(cb, c, target)
@@ -407,7 +409,7 @@ static func _best_ranged_attack(cb: Combat, a: Creature, t: Creature) -> Diction
 			continue
 		var ev := Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk)
 		if t != null:
-			ev *= hit_chance(cb.attack_to_hit(a, atk), t.ac())
+			ev *= hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk))
 		if ev > best_ev:
 			best_ev = ev
 			best = atk
@@ -568,7 +570,7 @@ static func adv_estimate(cb: Combat, a: Creature, t: Creature, atk: Dictionary) 
 
 ## {hit, ev}: chance one swing hits and expected damage of the whole Attack action.
 static func attack_forecast(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
-	var p := hit_chance(cb.attack_to_hit(a, atk), t.ac())
+	var p := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk))
 	match adv_estimate(cb, a, t, atk):
 		1:
 			p = 1.0 - (1.0 - p) * (1.0 - p)
@@ -603,7 +605,7 @@ static func best_attack(cb: Combat, a: Creature, t: Creature) -> Dictionary:
 	var best: Dictionary = a.attacks[0]
 	var best_ev := -1.0
 	for atk in a.attacks:
-		var ev := hit_chance(cb.attack_to_hit(a, atk), t.ac()) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
+		var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
 		if ev > best_ev:
 			best_ev = ev
 			best = atk
@@ -611,7 +613,7 @@ static func best_attack(cb: Combat, a: Creature, t: Creature) -> Dictionary:
 
 
 static func _attack_ev(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> float:
-	var ev := hit_chance(cb.attack_to_hit(a, atk), t.ac()) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
+	var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
 	if int(atk.get("range", 5)) > 5 and cb.is_engaged(a):
 		ev *= 0.7
 	return ev
@@ -640,7 +642,7 @@ static func best_offense(cb: Combat, a: Creature, t: Creature, allow_slots: bool
 					ev += (1.0 - fail) * avg / 2.0
 				ev *= mini(SpellBook.target_count(f, 0), cb.opponents_of(a).size())
 			"spell_attack":
-				ev = hit_chance(cb.spell_attack_bonus(a, f), t.ac()) * Dice.average(SpellBook.dice_for(f, "damage", a.level, int(f.get("slot_level", 0))))
+				ev = hit_chance(cb.spell_attack_bonus(a, f), cb.effective_ac(t, {"range": int(f.get("range", 60))})) * Dice.average(SpellBook.dice_for(f, "damage", a.level, int(f.get("slot_level", 0))))
 				if cb.is_engaged(a):
 					ev *= 0.7
 			"auto_damage":

@@ -47,6 +47,7 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_30m
           python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_ch04_side
           python3 packs/schema/validate_pack.py packs/ch05_falcon_city
+          python3 packs/schema/validate_pack.py packs/ch_studio_live_30m
 
       # Locked rule: player-visible text is Simplified Chinese; dice notation is the only Latin allowed
       # (same rule as the pack exporter's zh-CN guard).
