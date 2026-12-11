@@ -285,7 +285,8 @@ export interface Encounter {
   tutorial?: boolean;
   difficulty: Difficulty;
   party: { size: number; level: number };
-  budget: { threshold_xp: number; adjusted_xp: number; raw_xp?: number; multiplier?: number };
+  /** `simulated_win`: party win rate in the balance simulation; it overrides the XP band. */
+  budget: { threshold_xp: number; adjusted_xp: number; raw_xp?: number; multiplier?: number; simulated_win?: number };
   enemies: { creature_id: Id; count: number; npc_id?: Id }[];
   allies?: Id[];
   terrain?: string[];

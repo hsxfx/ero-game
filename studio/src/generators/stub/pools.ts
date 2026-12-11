@@ -1,4 +1,5 @@
-import type { Ability, CombatRole, CR, DamageType, Skill, SrdClass } from "../../ir/types";
+import type { Ability, CombatRole, CR, DamageType, NsfwFraming, Skill, SrdClass } from "../../ir/types";
+import type { IntimateKind } from "../../i18n/strings";
 
 /** Default custom stats every Studio pack declares. */
 export const DEFAULT_STAT_DEFS = [
@@ -135,3 +136,17 @@ export const NSFW_TAGS = Object.keys(NSFW_TAG_SKILL);
 /** Consensual but morally dark vocabulary; keep in sync with DARK_NSFW_TAGS in the analyzer. */
 export const DARK_TAGS = ["manipulation", "corruption", "power_play", "leverage", "bargain", "temptation"];
 export const WARM_TAGS = NSFW_TAGS.filter((t) => !DARK_TAGS.includes(t));
+
+const KIND_OF_TAG: Record<string, IntimateKind> = {
+  bargain: "contract", leverage: "contract", power_play: "contract", manipulation: "contract", contract: "contract",
+  temptation: "temptation", corruption: "temptation", seduction: "temptation", drinking: "temptation", wager: "temptation",
+  dance: "play", tease: "play", flirt: "play", performance: "play", roleplay: "play", endurance: "play", stealth_tryst: "play",
+  massage: "care", bath: "care",
+  bondage: "control", dominance: "control",
+};
+
+/** The kind of moment an adult beat is, from its first tag that names one; outline-only tags fall back by framing. */
+export function intimateKind(tags: readonly string[], framing: NsfwFraming): IntimateKind {
+  for (const t of tags) if (KIND_OF_TAG[t]) return KIND_OF_TAG[t]!;
+  return framing === "dark" ? "temptation" : "tender";
+}

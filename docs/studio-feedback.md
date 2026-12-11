@@ -111,6 +111,25 @@ All three outlines now have `continues:` front matter (ch02 → `../ch01_elven_b
 - **Intimate alternate and refuse choices are templated per partner.** When a partner has two beats, the choices repeat: ch04 has 「和妮克丝只谈生意」×2 and 「回绝妮克丝」×2, ch02 has 「只和伊薇特·罗安喝一杯，聊聊天」×2. A "just talk business" alternate also doesn't fit every beat; it suits a contract scene, not a temptation at the window.
 - **ch02 analyzer note.** The analyzer strips the ending ids out of b01's summary, which is correct. The outline could put them in `@note` instead.
 
+**Style items addressed afterwards (Studio style variety + balance gate):**
+- **Moral-die prompts** are now written per pivot from the scene's place, NPC, decision and path, for example 「为了「钟税」，你已经付过一回价。剩下的，打算怎么收？」. Within a pack no prompt repeats, and 「你的心更偏向哪一边？」 is only the compiler fallback.
+- **Check outcomes and moral-die rows** come from larger pools (`studio/src/i18n/zh-variety.ts`). The pick is the least-used line across the whole pack, with per-pack offsets, so within a pack no adult, moral or check line repeats on ch02–ch04.
+- **Intimate refuse/alternate exits** follow the kind of beat (contract, temptation, tender, play, care, control). Business talk is offered only on contract beats. Nyx's temptation beat now reads 「替妮克丝把杯子斟满，自己却一口不碰」.
+- **Blocking QA for zh exports** (`studio/src/export/intimate-qa.ts`):
+  - AI-speak such as 「嘴角勾起一抹」 and 「度过了美好的夜晚」;
+  - 流水账 narration (然后…接着…, or 「你…了，你…了，你…了」);
+  - tag or stat text such as 「亲近：」 or 「好感度+2」;
+  - an adult or moral line repeated on two records;
+  - refuse/alternate exits that are templates, or business talk on a non-contract beat.
+- **Balance gate.** `studio/src/export/balance.ts` simulates every encounter against the party it was budgeted for, following the rules in `runtime/scripts/core/combat.gd`. Export fails when the win rate falls outside the declared difficulty's band:
+  - tutorial ≥95%;
+  - easy ≥93%;
+  - medium ≥80%;
+  - hard 60–97%;
+  - deadly 30–85%.
+
+  Before export, generated encounters are rebalanced: enemy counts are adjusted, and difficulty is re-declared only when no mix fits. ch02–ch04 medium fights simulate at 89–90% wins.
+
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.

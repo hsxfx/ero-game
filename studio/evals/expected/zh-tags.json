@@ -1,7 +1,7 @@
 {
   "fixture": "zh-tags",
   "seed": "zh-1",
-  "digest": "8003a14497a0b00c",
+  "digest": "866931f5c22be83d",
   "shape": {
     "slot_keys": [
       "location:tavern_exterior",
@@ -131,13 +131,13 @@
     "encounters": [
       {
         "id": "enc_b05_0",
-        "difficulty": "medium",
-        "adjusted_xp": 100
+        "difficulty": "easy",
+        "adjusted_xp": 38
       },
       {
         "id": "enc_b05_1",
         "difficulty": "medium",
-        "adjusted_xp": 100
+        "adjusted_xp": 38
       }
     ],
     "moral_dice": 4,
@@ -159,13 +159,13 @@
     "mean_score": {
       "art_slot": 0.914,
       "branch": 0.996,
-      "check": 0.991,
+      "check": 0.993,
       "companion": 1,
       "creature": 1,
       "encounter": 0.896,
       "location": 0.988,
       "npc": 1,
-      "nsfw_beat": 0.986,
+      "nsfw_beat": 0.987,
       "scene": 0.933
     },
     "fallbacks": 0

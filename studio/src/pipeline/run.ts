@@ -16,6 +16,7 @@ import { validatePack } from "../ir/validate";
 import { collectSites } from "../ir/walk";
 import { DEFAULT_SCORERS, DEFAULT_WEIGHTS } from "../scoring/scorers";
 import { editedRows, stampHashes } from "../core/edits";
+import { rebalanceEncounters } from "../export/balance";
 import { ids, planSlots } from "./plan";
 
 export const STUDIO_VERSION = "0.2.0";
@@ -317,6 +318,8 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
     art_style: ART_PROMPT_STYLE.style_ref,
     branch_groups: plan.branchGroups,
   };
+  const rebalanced = rebalanceEncounters(pack, new Set(edited.get("encounters")?.keys() ?? []));
+  for (const st of trace) if (st.kind === "encounter" && rebalanced.has(st.id)) st.rebalanced = rebalanced.get(st.id);
   pack.tables.flags = deriveFlags(pack);
   for (const t of TABLE_NAMES) pack.manifest.files[t].count = pack.tables[t].length;
   stampHashes(pack);

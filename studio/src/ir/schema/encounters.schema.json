@@ -104,6 +104,12 @@
               "type": "number",
               "minimum": 0.5,
               "maximum": 5
+            },
+            "simulated_win": {
+              "description": "Win rate of the party in the Studio balance simulation (export/balance.ts). When present it, not the XP band, decides whether the declared difficulty holds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
             }
           }
         },

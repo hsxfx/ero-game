@@ -40,6 +40,7 @@ function compileModel(dir: string) {
   for (const e of exp.report.errors) console.error(`error runtime ${e}`);
   for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
   for (const w of exp.style) console.warn(`warning ${w}`);
+  for (const b of exp.balance) console.log(`balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`);
   console.log(`pack ${exp.runtime.manifest.id} compiled from ${join(dir, STUDIO_DIR, "model.json")} → ${out}`);
   if (!issues.ok || !exp.report.ok) process.exit(1);
 }
@@ -103,6 +104,7 @@ async function main() {
   for (const e of exp.report.errors) console.error(`error runtime ${e}`);
   for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
   for (const w of exp.style) console.warn(`warning ${w}`);
+  for (const b of exp.balance) console.log(`balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`);
   const counts = (["characters", "nodes", "encounters", "items"] as const).map((k) => `${k}=${exp.runtime[k].length}`).join(" ");
   console.log(`pack ${exp.runtime.manifest.id} seed=${seed} ${counts}${out ? ` → ${out}` : ""}`);
   if (!result.issues.ok || !exp.report.ok) process.exit(1);

@@ -225,6 +225,8 @@ export interface SlotTrace {
   fallback: boolean;
   /** The slot's record was hand-edited in the previous model and kept as is. */
   kept?: boolean;
+  /** Enemy counts or declared difficulty changed by the balance pass (export/balance.ts). */
+  rebalanced?: string;
 }
 
 export interface PipelineResult {

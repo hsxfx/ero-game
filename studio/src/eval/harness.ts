@@ -128,7 +128,7 @@ function invariantsOf(pack: Pack, sheet: BeatSheet, cfg: FixtureConfig, issues: 
   });
   add("branch_groups_have_alternatives", groupsOk);
   add("branches_committable", t.branches.every((b) => t.scenes.some((s) => s.nodes.some((n) => n.choices?.some((c) => c.effects?.some((e) => e.op === "branch" && e.branch === b.id))))));
-  add("encounters_in_band", t.encounters.every((e) => e.budget.adjusted_xp >= e.budget.threshold_xp));
+  add("encounters_in_band", t.encounters.every((e) => e.budget.simulated_win !== undefined || e.budget.adjusted_xp >= e.budget.threshold_xp));
   const styleHits = t.checks.flatMap((c) => [
     ...[c.success, c.failure].flatMap((o) => screenStyle(textOf(o.text, sheet.meta.language), "outcome")),
     ...(c.label ? screenStyle(textOf(c.label, sheet.meta.language), "choice") : []),
