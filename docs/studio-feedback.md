@@ -133,3 +133,41 @@ All three outlines now have `continues:` front matter (ch02 → `../ch01_elven_b
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.
+
+## Playtime scale: 30-minute dogfood (`packs/ch_studio_dogfood_30m/`)
+
+I gave the Studio a deliberately short outline: 4 beats (a broker's request, a dive into a wreck with one fight, a twist with one intimate beat with Wren, and a resolution), continuing from Chapter 3. I built it with `build-pack --playtime 30` (the outline also sets `时长: 30分钟`).
+
+**Requested vs estimated:**
+- **Requested:** 30 minutes.
+- **Outline as written:** 21.5 minutes.
+- **After scaling:** 40.5 minutes. The scaler added a check to 「账簿上的名字」 and two optional side beats, 「「秤砣」哈尔的私事」 and 「白鸥号残骸夜里的动静」; the second one has a fight. The exported pack has 54 nodes: 6 scenes, 7 checks, 2 fights, 1 intimate beat and 1 branch.
+- **Granularity:** side beats are the smallest unit the scaler adds, and a side beat with a fight is worth about 12 minutes. A short outline therefore lands up to roughly 10 minutes above its target.
+
+**Checks:**
+- `validate_pack.py`: OK, 0 warnings.
+- Godot smoke test: `SMOKE OK`.
+- `pack_walk.gd` with 200 walks: `RESULT OK`, 54/54 nodes visited, 199 walks reach `chapter_end` and 1 ends in `game_over`.
+- zh-CN visible text and font coverage: clean.
+- Balance: #52's export gate simulates both medium fights at 96% wins after its rebalance pass. In the 200 walks, the party won 144 of 146 and 144 of 150 encounters. (Before #52 the random walker won only about a third.)
+
+**Heuristics** (`studio/src/core/playtime.ts`, also documented in `studio/README.md`):
+
+| Unit | Minutes |
+|---|---|
+| Scene (intro, hub, outro) | 1.5 |
+| NPC greeting | 0.5 |
+| Check | 2 |
+| Fight, plus each enemy beyond the second (capped at +2) | 5 + 1 |
+| Intimate beat | 4 |
+| Branch choice | 1 |
+| Moral roll | 0.5 |
+
+Content that only some players see (path-gated, `requires`, or on a side path) counts at half weight. The export fails with `playtime: 预计约 X 分钟，低于目标 Y 分钟` when the pack estimate is below the target, and the UI shows 预计约 N 分钟 / 目标 M 分钟.
+
+**Found while dogfooding:**
+- **The sheet estimate overshot the pack estimate.** The first version assumed every fight would be filled to 4 or more enemies, but this pack's fight kept 2. The plan said 31.5 minutes while the pack measured 29.5, and the export gate failed the build. The fix: the sheet estimate now counts the outline's own enemy counts. The encounter builder only ever raises those, so the pack can't come in below the plan.
+- **Branch alignment tags are easy to put in the wrong place.** I wrote `heroic: 答应交给港务署 / lawful`; the grammar wants `heroic/lawful: 答应交给港务署`. The analyzer kept 「/ lawful」 in the choice text, and the language gate caught it. The analyzer could warn when a choice text ends in `/ <alignment>`.
+- **Live LLM generation was not run.** The key the user filled in is not visible to this VM or to the Studio app: there are no `STUDIO_LLM_*` environment variables here, and `list-available-secrets` shows no app secrets for `studio`. The pack is stub output; CI keeps using the recorded `llm-zh-mini` fixture. Once the key reaches the app or this VM, rerun the same command with `--llm env --record`.
+
+**Style variety** is not in this PR: #52 covers it (`studio/src/i18n/zh-variety.ts`).

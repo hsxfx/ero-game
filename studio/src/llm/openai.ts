@@ -67,16 +67,20 @@ export class OpenAiCompatibleClient implements LlmClient {
 }
 
 /**
- * Provider from environment variables:
- *   STUDIO_LLM_BASE_URL  OpenAI-compatible endpoint (required)
- *   STUDIO_LLM_MODEL     model name (required)
- *   STUDIO_LLM_API_KEY   bearer token (optional for local servers)
+ * Provider from environment variables (Studio reads no others):
+ *   STUDIO_LLM_API_KEY   bearer token; the only secret
+ *   STUDIO_LLM_BASE_URL  OpenAI-compatible endpoint (default: xAI, DEFAULT_LLM_BASE_URL)
+ *   STUDIO_LLM_MODEL     model name (default: DEFAULT_LLM_MODEL)
  *   STUDIO_LLM_JSON_MODE "0" to omit response_format
+ * With the default endpoint a key is required; a custom endpoint (a local server) may run without one.
  */
+export const DEFAULT_LLM_BASE_URL = "https://api.x.ai/v1";
+export const DEFAULT_LLM_MODEL = "grok-4-1-fast-non-reasoning";
+
 export function clientFromEnv(env: Record<string, string | undefined>, fetchImpl?: typeof fetch): OpenAiCompatibleClient | undefined {
-  const baseUrl = env.STUDIO_LLM_BASE_URL;
-  const model = env.STUDIO_LLM_MODEL;
-  if (!baseUrl || !model) return undefined;
+  const baseUrl = env.STUDIO_LLM_BASE_URL?.trim() || DEFAULT_LLM_BASE_URL;
+  const model = env.STUDIO_LLM_MODEL?.trim() || DEFAULT_LLM_MODEL;
+  if (!env.STUDIO_LLM_API_KEY && !env.STUDIO_LLM_BASE_URL?.trim()) return undefined;
   return new OpenAiCompatibleClient({
     baseUrl, model, apiKey: env.STUDIO_LLM_API_KEY, jsonMode: env.STUDIO_LLM_JSON_MODE !== "0", ...(fetchImpl ? { fetch: fetchImpl } : {}),
   });

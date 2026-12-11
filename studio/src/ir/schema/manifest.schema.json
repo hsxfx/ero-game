@@ -315,6 +315,16 @@
       "type": "string",
       "pattern": "^[A-Za-z0-9_./-]+\\.md$"
     },
+    "playtime": {
+      "description": "Requested playtime in minutes and the generated pack's estimate (studio/src/core/playtime.ts).",
+      "type": "object",
+      "required": ["target_minutes"],
+      "additionalProperties": false,
+      "properties": {
+        "target_minutes": { "type": "number", "minimum": 1 },
+        "estimated_minutes": { "type": "number", "minimum": 0 }
+      }
+    },
     "continues": {
       "description": "Previous chapter this pack continues. Carried characters are compiled in verbatim so the runtime pack stays standalone; carried flags keep their values from the save.",
       "type": "object",

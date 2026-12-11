@@ -26,7 +26,7 @@ async function main() {
   const requests: LlmRequest[] = [];
   if (mode === "record") {
     const inner = clientFromEnv(process.env);
-    if (!inner) throw new Error("set STUDIO_LLM_BASE_URL and STUDIO_LLM_MODEL (and STUDIO_LLM_API_KEY if the server needs one)");
+    if (!inner) throw new Error("set STUDIO_LLM_API_KEY (endpoint and model default to xAI; override with STUDIO_LLM_BASE_URL / STUDIO_LLM_MODEL)");
     recording = { ...emptyFixture(inner.id), entries: {} };
     fx.llm = recording;
     client = new RecordedClient(recording, { mode: "record", inner });

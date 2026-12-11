@@ -1,3 +1,4 @@
+import { parseMinutes } from "../core/playtime";
 import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
@@ -129,7 +130,7 @@ function chainOf(meta: SheetMeta): ChainInfo {
 
 function parseFrontMatter(lines: string[], meta: SheetMeta): void {
   for (const line of lines) {
-    const m = /^\s*([a-z_]+)\s*[:=]\s*(.+?)\s*$/i.exec(line);
+    const m = /^\s*([a-z_]+|时长|目标时长|游玩时长)\s*[:=：]\s*(.+?)\s*$/i.exec(line);
     if (!m) continue;
     const key = m[1]!.toLowerCase();
     const val = m[2]!;
@@ -148,6 +149,11 @@ function parseFrontMatter(lines: string[], meta: SheetMeta): void {
       case "carry_characters": chainOf(meta).characters = idList(val); break;
       case "carry_flags": chainOf(meta).flags = idList(val).map((id) => ({ id, default: false })); break;
       case "carry_party": case "start_party": chainOf(meta).party = idList(val); break;
+      case "playtime": case "duration": case "target_minutes": case "时长": case "目标时长": case "游玩时长": {
+        const minutes = parseMinutes(val);
+        if (minutes) meta.playtime_minutes = minutes;
+        break;
+      }
     }
   }
 }

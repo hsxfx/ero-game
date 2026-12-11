@@ -1,0 +1,1849 @@
+{
+  "nodes": [
+    {
+      "id": "sc_b01__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头「秤砣」哈尔\n葳恩\n \n哈尔说沉船「白鸥号」里藏着一本账簿，上面记着半个港口的把柄。他要你替他捞上来，价钱好商量。",
+      "next": "sc_b01__greet"
+    },
+    {
+      "id": "sc_b01__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "第一杯我请，第二杯咱们再谈。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔抱着胳膊等你开口，雾钟码头里的嘈杂像是一下子远了。",
+      "choices": [
+        {
+          "id": "br_b01_0_heroic",
+          "text": "答应交给港务署",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 11
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": -10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "heroic",
+            "lawful"
+          ],
+          "next": "sc_b01__br_b01_0_heroic_commit"
+        },
+        {
+          "id": "br_b01_0_evil",
+          "text": "答应卖给黑潮帮",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -12
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": 10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "evil",
+            "chaotic"
+          ],
+          "next": "sc_b01__br_b01_0_evil_commit"
+        },
+        {
+          "id": "c_chk_b01_0",
+          "text": "[洞悉·难度13·道德骰] 看看哈尔到底在怕什么",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "对方终于肯正眼看你了。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你没收那笔多出来的钱，消息比你走得还快。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "钱货两清。你没问对方要拿它去做什么。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你顺手多拿了一份，没人敢吭声。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "对方起身告辞，留你一个人对着空杯子，「心神不宁」让你接下来的洞悉更吃力。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b01_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "你认了错，没找借口，对方的脸色反倒缓和了些。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "这一趟落了空，连口热茶都没喝上。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你逼着旁人替你赔了钱，自己拍拍手走了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "朝「秤砣」哈尔点点头，起身离开雾钟码头。",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "exclusive_open",
+                "group": "bg_b01_0"
+              }
+            }
+          ],
+          "next": "sc_b01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b01__br_b01_0_heroic_commit",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩点点头：「换我也会这么做。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__br_b01_0_evil_commit",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩皱起眉：「这笔账我记下了。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "对方终于肯正眼看你了。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "对方起身告辞，留你一个人对着空杯子，「心神不宁」让你接下来的洞悉更吃力。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "雾钟码头在你身后合上了门，夜还长。",
+      "next": ""
+    },
+    {
+      "id": "sc_side_01__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔在雾钟码头拦住你，压低声音说有件事只能托付给外人：一批货在半路上不见了。答不答应、怎么查、查到之后怎么办，全看你。",
+      "next": "sc_side_01__greet"
+    },
+    {
+      "id": "sc_side_01__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "坐，快坐——你看起来像是被这条路嚼过一遍。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔的目光落在你身上，没有催，也没有移开。",
+      "choices": [
+        {
+          "id": "c_chk_side_01_0",
+          "text": "[说服·难度13] 好言相劝，说动对方",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "「秤砣」哈尔嘴角一松，算是认下了你。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              },
+              {
+                "kind": "relationship",
+                "npc": "hal",
+                "delta": 2
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_ok"
+          },
+          "on_failure": {
+            "text": "「秤砣」哈尔对你冷淡下来。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "hal",
+                "delta": -1
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_side_01_1",
+          "text": "[隐匿·难度10·道德骰] 压低身形，悄悄摸过去",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "stealth",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "你借着夜色和人声的掩护，顺顺当当地过了这一关。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你本可以多要一份，却只拿了说好的数目。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你把功劳和麻烦一并推给了别人，自己落得清闲。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你让对方当众低了头，好处到手，仇也结下了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "脚下一滑，弄出的声响让所有人都回过头来，你累得够呛。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "你低头道了歉，旁边有人悄悄点了点头。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "什么也没捞着，至少也没惹上麻烦。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你冷笑着撂下一句狠话，在场的人都记住了你的脸。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "把「秤砣」哈尔的话记在心里，先走一步。",
+          "next": "sc_side_01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔嘴角一松，算是认下了你。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔对你冷淡下来。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你借着夜色和人声的掩护，顺顺当当地过了这一关。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "脚下一滑，弄出的声响让所有人都回过头来，你累得够呛。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "side_01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "你在雾钟码头留下的痕迹，迟早会有人发现。",
+      "next": ""
+    },
+    {
+      "id": "sc_b02__intro",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "白鸥号残骸\n潮水退了一半，残骸里还有人先到一步。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__hub",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "白鸥号残骸安静得过分，你听得见自己的心跳。",
+      "choices": [
+        {
+          "id": "c_chk_b02_0",
+          "text": "[运动·难度13] 顶着暗流游进船舱",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "athletics",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "动静压得极低，连自己都快听不见。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_ok"
+          },
+          "on_failure": {
+            "text": "你扭了一下脚踝，只能先停下来喘口气，你累得够呛。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_fail"
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "握紧兵刃，等对方先露破绽。",
+          "next": "sc_b02__fight_enc_b02_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_b02__chk_b02_0_ok",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "动静压得极低，连自己都快听不见。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__chk_b02_0_fail",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "你扭了一下脚踝，只能先停下来喘口气，你累得够呛。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__fight_enc_b02_0",
+      "background": "wreck.scene_bg",
+      "type": "combat",
+      "text": "收税打手",
+      "encounter": "enc_b02_0",
+      "on_victory": {
+        "next": "sc_b02__enc_b02_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_b02__enc_b02_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_b02__enc_b02_0_won",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "最后一个敌人倒下，四周终于安静下来。",
+      "next": "sc_b02__outro"
+    },
+    {
+      "id": "sc_b02__enc_b02_0_lost",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你醒过来，浑身是伤，颜面扫地。",
+      "next": "sc_b02__outro"
+    },
+    {
+      "id": "sc_b02__outro",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b02_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "这一页翻过去了，可白鸥号残骸的人不会忘记你。",
+      "next": ""
+    },
+    {
+      "id": "sc_side_02__intro",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔在白鸥号残骸拦住你，压低声音说有件事只能托付给外人：有人在夜里撬过后门。答不答应、怎么查、查到之后怎么办，全看你。",
+      "next": "sc_side_02__greet"
+    },
+    {
+      "id": "sc_side_02__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「秤砣」哈尔放下手里的活，转过身来。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__hub",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔把杯子往你面前推了推：「说吧，你想要什么？」",
+      "choices": [
+        {
+          "id": "c_chk_side_02_0",
+          "text": "[洞悉·难度13] 不动声色地察言观色",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "你看准了对方的软肋，一句话就说进了心坎。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_0_ok"
+          },
+          "on_failure": {
+            "text": "对方只是礼貌地笑笑，什么也没答应，「心神不宁」让你接下来的洞悉更吃力。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_side_02_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_side_02_1",
+          "text": "[察觉·难度10·道德骰] 眯起眼，细看周遭动静",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "perception",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "一个干脆利落的动作，事情就办妥了。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_1_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把这件事的来龙去脉讲给该知道的人听，一句没添油加醋。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "事情办成了，你收下报酬，没人多问一句。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你开出的价比说好的高了一倍，对方咬着牙认了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "有人喝了一声，你只得先缩回暗处，「心神不宁」让你接下来的察觉更吃力。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_side_02_1_rattled",
+                  "key": "skill.perception",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_1_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "没办成。你把自己的那份赔给了受连累的人。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "对方没给你台阶，你自己找了一个下来。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "没成。你放话说迟早要讨回来，这话很快传开了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "不跟他们废话了，动手。",
+          "next": "sc_side_02__fight_enc_side_02_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_side_02__chk_side_02_0_ok",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "你看准了对方的软肋，一句话就说进了心坎。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_0_fail",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "对方只是礼貌地笑笑，什么也没答应，「心神不宁」让你接下来的洞悉更吃力。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_1_ok",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "一个干脆利落的动作，事情就办妥了。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_1_fail",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "有人喝了一声，你只得先缩回暗处，「心神不宁」让你接下来的察觉更吃力。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__fight_enc_side_02_0",
+      "background": "wreck.scene_bg",
+      "type": "combat",
+      "text": "收税打手",
+      "encounter": "enc_side_02_0",
+      "on_victory": {
+        "next": "sc_side_02__enc_side_02_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_side_02__enc_side_02_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_side_02__enc_side_02_0_won",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "最后一个敌人倒下，四周终于安静下来。",
+      "next": "sc_side_02__outro"
+    },
+    {
+      "id": "sc_side_02__enc_side_02_0_lost",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你醒过来，浑身是伤，颜面扫地。",
+      "next": "sc_side_02__outro"
+    },
+    {
+      "id": "sc_side_02__outro",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "side_02_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "白鸥号残骸的事算是了结了，至少今晚是。",
+      "next": ""
+    },
+    {
+      "id": "sc_b03__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头\n「秤砣」哈尔\n账簿最后一页写着哈尔自己的名字——他欠的债比谁都多。",
+      "next": "sc_b03__greet"
+    },
+    {
+      "id": "sc_b03__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「秤砣」哈尔上下打量着你。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头里人来人往，「秤砣」哈尔却只看着你，像在掂量你的分量。",
+      "choices": [
+        {
+          "id": "c_chk_b03_0",
+          "text": "[调查·难度13·道德骰] 翻查线索，找出破绽",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "investigation",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "没有人察觉，你已经得手。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你顺手替一个吓坏了的路人解了围，没留姓名。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你收下一份不大不小的谢礼，记在心里，也不放在心上。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你捏着对方的把柄把事情办成了，钱袋鼓了，名声却脏了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "手一抖，东西掉在地上，清脆的一声传得老远，「心神不宁」让你接下来的调查更吃力。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b03_0_rattled",
+                  "key": "skill.investigation",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "事情黄了，你还是把答应过的那份情分送到了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "一场空。你在回去的路上把每一步又想了一遍。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把失败推到一个跑腿的人头上，那人的眼神里全是恨。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_nsfw_b03_0",
+          "text": "接下葳恩递来的那杯酒",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0",
+              "value": true
+            }
+          ],
+          "next": "sc_b03__nsfw_b03_0_play"
+        },
+        {
+          "id": "c_move_on",
+          "text": "不等「秤砣」哈尔再开口，你已经走到了门边。",
+          "next": "sc_b03__moral_roll"
+        }
+      ]
+    },
+    {
+      "id": "sc_b03__chk_b03_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "没有人察觉，你已经得手。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__chk_b03_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "手一抖，东西掉在地上，清脆的一声传得老远，「心神不宁」让你接下来的调查更吃力。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_play",
+      "background": "nsfw_b03_0.cg",
+      "type": "intimate",
+      "speaker": "wren",
+      "text": "接下葳恩递来的那杯酒：葳恩的目光在你身上停了片刻——一个对方想接受却不该接受的提议，只等你一句话。",
+      "consent": true,
+      "participants": [
+        "pc_default",
+        "wren"
+      ],
+      "tags": [
+        "temptation"
+      ],
+      "choices": [
+        {
+          "id": "nsfw_b03_0_a",
+          "role": "accept",
+          "text": "放慢节奏，先陪葳恩说说心里话。",
+          "stamina_cost": 1,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "temptation"
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "对方累得睡着了，你替对方掖好被角，守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "只为欢愉本身，不问明天。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "天还没亮你就走了，顺手带走了对方最想藏的那样东西。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "门外有人走过，葳恩一下子清醒过来，拉开了距离。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_b",
+          "role": "accept",
+          "text": "压低声音，凑到葳恩耳边说一句只有两人懂的话。",
+          "stamina_cost": 1,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "temptation"
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 12,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "对方累得睡着了，你替对方掖好被角，守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "只为欢愉本身，不问明天。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "天还没亮你就走了，顺手带走了对方最想藏的那样东西。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "门外有人走过，葳恩一下子清醒过来，拉开了距离。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_alternate",
+          "role": "alternate",
+          "text": "只陪葳恩在雾钟码头坐一会儿，什么也不碰",
+          "check": {
+            "skill": "insight",
+            "dc": 9,
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "雾钟码头渐渐静下来，葳恩说起了从没对人提过的往事。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 2
+              },
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ],
+            "next": "sc_b03__hub"
+          },
+          "on_failure": {
+            "text": "葳恩坐了片刻便起身：「你比我想的还无趣。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b03__hub"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_refuse",
+          "role": "refuse",
+          "text": "替葳恩把杯子斟满，自己却一口不碰",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "journal",
+              "text": "葳恩看懂了你的意思，独自喝完了那杯酒，再没提别的。"
+            }
+          ],
+          "next": "sc_b03__hub"
+        }
+      ],
+      "rules_refs": [
+        "house_intimacy"
+      ]
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_ok",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_fail",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "门外有人走过，葳恩一下子清醒过来，拉开了距离。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__moral_roll",
+      "background": "bell_docks.scene_bg",
+      "type": "moral",
+      "text": "「秤砣」哈尔的那句话还在耳边，你心里那杆秤开始往一边沉。",
+      "moral": {
+        "axis": "good_evil",
+        "table": "w2_2_2_d6"
+      },
+      "moral_branches": {
+        "heroic": {
+          "text": "办完事，你把对方落下的钱袋原样还了回去。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 5
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b03__moral_good"
+        },
+        "grey": {
+          "text": "事情办得漂亮，可你清楚，这只是因为今天运气站在你这边。",
+          "effects": [
+            {
+              "kind": "gold",
+              "delta": 15
+            }
+          ],
+          "next": "sc_b03__moral_grey"
+        },
+        "evil": {
+          "text": "你把听来的秘密转手卖了，买家是对方最怕的人。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -5
+            },
+            {
+              "kind": "gold",
+              "delta": 45
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": -5
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b03__moral_evil"
+        }
+      },
+      "roll_text": "顺从本心"
+    },
+    {
+      "id": "sc_b03__moral_good",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "办完事，你把对方落下的钱袋原样还了回去。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__moral_grey",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "事情办得漂亮，可你清楚，这只是因为今天运气站在你这边。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__moral_evil",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你把听来的秘密转手卖了，买家是对方最怕的人。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b03_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "有人在雾钟码头门口目送你离开，你没有回头。",
+      "next": ""
+    },
+    {
+      "id": "sc_b04__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头安静得过分，你听得见自己的心跳。",
+      "choices": [
+        {
+          "id": "intro_case0",
+          "text": "心里那杆秤还在，你朝该站的那一边走去。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": ">=",
+              "value": 25
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_heroic"
+        },
+        {
+          "id": "intro_case1",
+          "text": "别人的规矩是别人的；你只认自己开的价。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": "<=",
+              "value": -25
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_evil"
+        },
+        {
+          "id": "intro_default",
+          "text": "先看清局面，再决定站哪一边。",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": "<=",
+                "value": -25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_default"
+        }
+      ]
+    },
+    {
+      "id": "sc_b04__intro_heroic",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "港务署的人接过账簿",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__intro_evil",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "黑潮帮的钱袋落在你手里",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__intro_default",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "风从雾钟码头穿过，带着潮气和陌生人的低语。",
+      "choices": [
+        {
+          "id": "c_move_on",
+          "text": "拍拍衣襟上的灰，去下一个地方碰运气。",
+          "next": "sc_b04__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b04__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b04_done",
+          "value": true
+        }
+      ],
+      "type": "end",
+      "text": "故事的这一章，暂且停在这里。"
+    }
+  ]
+}

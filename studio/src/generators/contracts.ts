@@ -235,4 +235,6 @@ export interface PipelineResult {
   /** Hand-edited rows carried over from `PipelineOptions.keep` ("table.id"), and edited rows dropped because nothing generates them any more. */
   edits: { kept: string[]; dropped: string[] };
   issues: import("../ir/validate").ValidationReport;
+  /** The outline expanded to its requested playtime (`meta.playtime_minutes`), when one was set. */
+  scale?: import("../core/playtime").ScaleResult;
 }
