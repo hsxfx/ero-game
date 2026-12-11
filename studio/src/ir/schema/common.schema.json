@@ -683,7 +683,12 @@
           "type": "number"
         },
         "edited": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Hand-edited: regeneration keeps this record as is."
+        },
+        "hash": {
+          "type": "string",
+          "description": "Content hash at generation time; a record whose content no longer matches was edited by hand."
         }
       }
     },
@@ -708,10 +713,20 @@
       "description": "Moral and ethical leaning. Companions may be heroic, grey (neutral) or evil; lean drives the runtime good_evil value.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["lean"],
+      "required": [
+        "lean"
+      ],
       "properties": {
-        "lean": { "$ref": "#/$defs/path" },
-        "tags": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/alignmentTag" } }
+        "lean": {
+          "$ref": "#/$defs/path"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/alignmentTag"
+          }
+        }
       }
     },
     "moralResult": {

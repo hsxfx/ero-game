@@ -75,7 +75,10 @@ export interface Provenance {
   version?: string;
   seed?: string;
   score?: number;
+  /** Hand-edited: regeneration keeps this record as is. */
   edited?: boolean;
+  /** Content hash at generation time (core/edits.ts); a record that no longer matches it was edited by hand. */
+  hash?: string;
 }
 
 export type BeatKind = "intro" | "hook" | "twist" | "climax" | "resolution" | "side" | "recruit";

@@ -19,13 +19,15 @@ npm test && npm run typecheck && npm run eval
 
 Web UI: `npm run dev`, then open the printed URL. `npm run build` writes a static build to `dist/`.
 
-1. **Source.** Paste or open an outline (`.md`), a beat sheet (`.json`), a pack exported by Studio (`.zip` or folder; Studio reopens it from `_studio/beat_sheet.json` and keeps its `art/art_slots.json`), or a hand-authored `packs/<id>/studio/` tree. Then press **Analyze**.
+1. **Source.** Paste or open an outline (`.md`), a beat sheet (`.json`), a pack exported by Studio (`.zip` or folder; Studio reopens it from `_studio/beat_sheet.json`, keeps its `art/art_slots.json`, and keeps the hand edits in its `_studio/model.json`), or a hand-authored `packs/<id>/studio/` tree. Then press **Analyze**.
 2. **Beats.** Edit, reorder or delete beats. Each beat has editors for its kind, path, summary, checks, adult beats and fights, plus a raw-JSON editor. Any edit marks the pack stale.
-3. **Pack.** **Generate** runs the seeded pipeline and validation. The panel lists errors, warnings and compile notes, a "full player choice" table for every intimate node, and a preview of each file. **Export zip** downloads the pack; **Save beat sheet** downloads the edited sheet, which `npm run pack -- --sheet` also accepts.
+3. **Pack.** **Generate** runs the seeded pipeline and validation. The panel lists errors, warnings and compile notes, a "full player choice" table for every intimate node, and a preview of each file. The **正文** editor edits scene lines, choices and check results in place: the pack recompiles at once, the record is marked hand-edited, and every later **Generate** keeps it (see [Hand edits](#hand-edits)). **Export zip** downloads the pack; **Save beat sheet** downloads the edited sheet, which `npm run pack -- --sheet` also accepts.
 
 CLI:
 
 - `npm run pack -- --outline <file> [--config <json>] [--seed <s>] [--out <dir>] [--zip <file>] [--sheet <beat-sheet.json>]` builds a pack. `--sheet` starts from an edited beat sheet instead of an outline. The command prints compile notes and validation results, and exits 1 on any error. Add `--llm env|<recording.json>` (and `--analyzer llm`) to have a model write it; see [Real AI generation](#real-ai-llm-generation).
+- `npm run pack -- ... --out <dir>` keeps the hand edits in `<dir>/_studio/model.json` and regenerates everything else. `--keep <pack dir>` takes them from another pack; `--fresh` discards them.
+- `npm run pack -- --model <pack dir> [--out <dir>]` recompiles a pack from its edited `_studio/model.json` without regenerating anything.
 - `npm run validate -- <pack dir>` runs the `packs/schema` JSON Schemas, a port of `runtime/scripts/pack/pack_validator.gd`, and the IR validator when `_studio/model.json` exists.
 - `npm run import -- <packs/<id>/studio> [--out sheet.json]` reads a hand-authored `ero-pack` source tree into a beat sheet (see below).
 - `npm run eval` checks the fixtures in `evals/fixtures/` against invariants and snapshots. After an intended output change, run `npm run eval:update`.
@@ -65,6 +67,10 @@ A plain prose outline or a JSON beat sheet also works; the analyzer fills in gap
 - **Flow.** The first scene is `chapter.entry_node`. Every later scene is a map hotspot, unlocked by the previous main beat's flag and gated by path. Scenes end with `next: ""`, which returns the player to the map. The final main scene ends on an `end` node.
 - **Morality.** The `good_evil` and `law_chaos` alignment axes and `rep_<faction>` all run on ±100. Branch choices compile to `exclusive` groups. Moral-die weights compile to named band tables `w{good}_{grey}_{evil}_{die}` in `manifest.moral_tables`, fitted to the runtime's signed die. The runtime adds `trunc(alignment / 25)` to the roll.
 - **Studio state.** `_studio/model.json` holds the editable IR and `_studio/beat_sheet.json` the analyzed outline. The runtime and `validate_pack.py` ignore `_studio/`.
+
+### Hand edits
+
+Edit text in `_studio/model.json` (or in the web UI's **正文** editor), not in `nodes.json`: the runtime files are rebuilt from the model on every export. Every generated record carries `provenance.hash`, a hash of its content. A record whose content no longer matches it, or that has `provenance.edited: true`, counts as hand-edited. The next generate keeps it whole under the same id (scene, check, character, adult beat, location...), marks it `edited: true` for good, and regenerates everything around it. The model is not called again for a kept record. If an outline change means nothing generates that id any more, the CLI warns that the edit was dropped. To recompile right after editing, without touching anything else, use `npm run pack -- --model <pack dir>`.
 - **Art.** `art/art_slots.json` (`ero-game.art_slots/1`) is merged append-only, so artist edits survive regeneration. Slot ids are `<subject>.<type>[.<variant>]`.
 - **Attribution.** `ATTRIBUTION.md` is a copy of the repo-root SRD 5.1 notice. The root file is canonical.
 

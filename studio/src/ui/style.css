@@ -110,3 +110,6 @@ pre.preview { max-height: 320px; overflow: auto; background: #0f0c12; border: 1p
 .toast { position: fixed; bottom: 18px; right: 18px; background: var(--panel-2); border: 1px solid var(--accent); padding: 10px 14px; border-radius: 8px; max-width: 420px; z-index: 10; }
 .grid3 .row { flex-wrap: nowrap; }
 .grid3 .row input { min-width: 0; }
+.prose { display: grid; gap: 6px; max-height: 420px; overflow: auto; margin-top: 6px; }
+.prose-row { display: grid; gap: 2px; }
+.prose-row textarea { width: 100%; resize: vertical; font: inherit; }

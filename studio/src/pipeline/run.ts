@@ -15,6 +15,7 @@ import {
 import { validatePack } from "../ir/validate";
 import { collectSites } from "../ir/walk";
 import { DEFAULT_SCORERS, DEFAULT_WEIGHTS } from "../scoring/scorers";
+import { editedRows, stampHashes } from "../core/edits";
 import { ids, planSlots } from "./plan";
 
 export const STUDIO_VERSION = "0.2.0";
@@ -32,6 +33,11 @@ export interface PipelineOptions {
   /** Omit for byte-identical output across runs. */
   built_at?: string;
   onSlot?: (trace: SlotTrace) => void;
+  /**
+   * Previous Studio model (e.g. `_studio/model.json`). Its hand-edited rows (`provenance.edited`, or
+   * content that no longer matches `provenance.hash`) replace what this run would generate under the same id.
+   */
+  keep?: Pick<Pack, "tables">;
 }
 
 class CanonStore implements Canon {
@@ -150,6 +156,14 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
   });
 
   const trace: SlotTrace[] = [];
+  const edited = opts.keep ? editedRows(opts.keep) : new Map<TableName, Map<string, { id: string }>>();
+  const kept: string[] = [];
+  const put = (table: TableName, row: { id: string; provenance?: unknown }) => {
+    const mine = edited.get(table)?.get(row.id) as { id: string; provenance?: Record<string, unknown> } | undefined;
+    if (!mine) return canon.put(table, row);
+    kept.push(`${table}.${row.id}`);
+    return canon.put(table, { ...mine, provenance: { ...(mine.provenance ?? {}), edited: true } });
+  };
   const recordErrors = (res: SlotResult, slot: SlotSpec): string[] => {
     const errs: string[] = [];
     const table = SLOT_TABLE[slot.kind];
@@ -198,8 +212,10 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
       }
       return out;
     };
-    const gen = registry[slot.kind] as SlotGenerator;
-    let cands = await run(gen, Math.max(1, opts.candidatesByKind?.[slot.kind] ?? nCand), "c");
+    // A hand-edited main record is not rewritten: only the stub runs, for any extras the slot owns.
+    const keepMain = edited.get(SLOT_TABLE[slot.kind])?.has(slot.id) ?? false;
+    const gen = (keepMain ? stubs[slot.kind] : registry[slot.kind]) as SlotGenerator;
+    let cands = await run(gen, keepMain ? 1 : Math.max(1, opts.candidatesByKind?.[slot.kind] ?? nCand), "c");
     let fallback = false;
     if (!cands.some((c) => c.t.valid) && gen !== stubs[slot.kind]) {
       cands = await run(stubs[slot.kind] as SlotGenerator, 1, "fallback");
@@ -210,18 +226,19 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
     const used = fallback ? stubs[slot.kind] : gen;
     const prov = { generator: used.id, version: used.version, seed: `${opts.seed}/${slot.key}/${fallback ? "fallback" : "c"}${best.t.index}`, score: best.t.total };
     const table = SLOT_TABLE[slot.kind];
-    canon.put(table, { ...(best.res.record as unknown as { id: string }), provenance: prov });
+    put(table, { ...(best.res.record as unknown as { id: string }), provenance: prov });
     for (const [t, rows] of Object.entries(best.res.extras ?? {}) as [TableName, { id: string }[]][]) {
-      for (const row of rows) canon.put(t, { ...row, provenance: prov } as { id: string });
+      for (const row of rows) put(t, { ...row, provenance: prov } as { id: string });
     }
+    const record = canon.get(table, slot.id) ?? best.res.record;
     if (slot.kind === "npc" || slot.kind === "companion") {
-      const c = best.res.record as TableRows["npcs"];
+      const c = record as TableRows["npcs"];
       facts.push(`${c.id} (${textOf(c.name)}) is ${c.ancestry}, age ${c.age}${"role" in c ? `, ${c.role}` : ""}.`);
     } else if (slot.kind === "location") {
-      const l = best.res.record as TableRows["locations"];
+      const l = record as TableRows["locations"];
       facts.push(`${l.id} is called ${textOf(l.name)} (${l.kind}).`);
     }
-    const st: SlotTrace = { key: slot.key, kind: slot.kind, id: slot.id, ...(slot.beat_id ? { beat_id: slot.beat_id } : {}), generator: used.id, candidates: cands.map((c) => c.t), chosen: best.t.index, fallback };
+    const st: SlotTrace = { key: slot.key, kind: slot.kind, id: slot.id, ...(slot.beat_id ? { beat_id: slot.beat_id } : {}), generator: used.id, candidates: cands.map((c) => c.t), chosen: best.t.index, fallback, ...(keepMain ? { kept: true } : {}) };
     trace.push(st);
     opts.onSlot?.(st);
   }
@@ -286,5 +303,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
   };
   pack.tables.flags = deriveFlags(pack);
   for (const t of TABLE_NAMES) pack.manifest.files[t].count = pack.tables[t].length;
-  return { pack, trace, issues: validatePack(pack) };
+  stampHashes(pack);
+  const dropped = [...edited].flatMap(([t, rows]) => [...rows.keys()].filter((id) => !canon.has(t, id)).map((id) => `${t}.${id}`));
+  return { pack, trace, edits: { kept, dropped }, issues: validatePack(pack) };
 }

@@ -3,7 +3,7 @@ import { ZH } from "../i18n/strings";
 import type { BeatDraft, CheckRequest, NsfwRequest } from "../analyzer/types";
 import type { BeatKind, Difficulty, NsfwFraming, NsfwMechanicType, Path, Skill } from "../ir/types";
 import {
-  analyze, exportZip, generate, importFiles, intimateRows, moveBeat, newSession, removeBeat, setSheet, unzipText, updateBeat,
+  analyze, editText, exportZip, generate, importFiles, intimateRows, moveBeat, newSession, removeBeat, setSheet, textRows, unzipText, updateBeat,
 } from "./session";
 
 const KINDS: BeatKind[] = ["intro", "hook", "twist", "recruit", "side", "climax", "resolution"];
@@ -27,6 +27,7 @@ const IMPORT_ZH: Record<string, string> = { studio_pack: "Studio 导出包", stu
 const session = newSession("1");
 const open = new Set<string>();
 let preview: string | undefined;
+let textScene: string | undefined;
 
 type Attrs = Record<string, string | boolean | number | EventListener | undefined>;
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: (Node | string | null | undefined | false)[]): HTMLElementTagNameMap[K] {
@@ -362,6 +363,7 @@ function renderPack() {
           ))))
         : h("p", { class: "hint" }, "没有亲密节点。"),
     ),
+    proseEditor(),
     errors.length || warnings.length || exp.notes.length
       ? h("div", { class: "sub" }, h("h4", {}, "校验"), h("ul", { class: "msgs" },
         ...errors.map((e) => h("li", { class: "err" }, e)),
@@ -375,6 +377,35 @@ function renderPack() {
       preview ? h("pre", { class: "preview" }, exp.files[preview]!.slice(0, 20000)) : null,
     ),
   ].filter((x): x is HTMLDivElement => !!x));
+}
+
+/** Hand edits to generated text: kept in _studio/model.json and carried over by every later generate. */
+function proseEditor() {
+  const scenes = session.result?.pack.tables.scenes ?? [];
+  if (!scenes.length) return null;
+  if (!textScene || !scenes.some((s) => s.id === textScene)) textScene = scenes[0]!.id;
+  const lang = session.result!.pack.manifest.language;
+  const titles = Object.fromEntries(scenes.map((s) => [s.id, typeof s.title === "string" ? s.title : s.title?.[lang] ?? s.id]));
+  const rows = textRows(session, textScene);
+  return h("div", { class: "sub" },
+    h("h4", {}, "正文 ", h("span", { class: "hint" }, "改动会标记为手改，重新生成时保留；导出包随之更新。")),
+    select(textScene, scenes.map((s) => s.id), (v) => { textScene = v; renderPack(); }, titles),
+    h("div", { class: "prose" }, ...rows.map((r) => h("label", { class: "prose-row" },
+      h("span", { class: "hint" }, r.label, r.edited ? h("span", { class: "pill warn" }, "已手改") : null),
+      h("textarea", {
+        rows: Math.min(4, Math.max(1, Math.ceil([...r.text].length / 40))),
+        onchange: (e: Event) => {
+          try {
+            editText(session, r.table, r.id, r.path, (e.target as HTMLTextAreaElement).value);
+            renderPack();
+            renderStatus();
+          } catch (err) {
+            toast(`保存失败：${(err as Error).message}`);
+          }
+        },
+      }, r.text),
+    ))),
+  );
 }
 
 shell();

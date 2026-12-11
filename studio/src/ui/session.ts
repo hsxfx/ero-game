@@ -1,8 +1,10 @@
 import { strFromU8, unzipSync } from "fflate";
 import { analyzeOutline, normalizeSheet } from "../analyzer/outline";
 import type { BeatDraft, BeatSheet } from "../analyzer/types";
-import { packToFiles, STUDIO_DIR, zipFiles, type ExportResult } from "../export/pack-files";
-import type { ArtManifest } from "../ir/types";
+import { modelToPack, packToFiles, STUDIO_DIR, zipFiles, type ExportResult, type StudioModel } from "../export/pack-files";
+import type { ArtManifest, Pack, TableName, Text } from "../ir/types";
+import { isEdited, markEdited } from "../core/edits";
+import { textOf } from "../core/ids";
 import { runPipeline } from "../pipeline/run";
 import type { PipelineResult } from "../generators/contracts";
 import type { RuntimePack } from "../runtime/types";
@@ -18,6 +20,8 @@ export interface Session {
   existingArt?: ArtManifest;
   result?: PipelineResult;
   exported?: ExportResult;
+  /** Previous Studio model: its hand-edited records survive the next generate. */
+  keep?: Pick<Pack, "tables">;
   /** The beat sheet changed since the last generate. */
   stale: boolean;
 }
@@ -64,10 +68,65 @@ export function removeBeat(s: Session, id: string): void {
 
 export async function generate(s: Session): Promise<ExportResult> {
   const sheet = sheetOf(s);
-  s.result = await runPipeline(sheet, { seed: s.seed, candidates: s.candidates });
+  s.result = await runPipeline(sheet, { seed: s.seed, candidates: s.candidates, ...(s.keep ? { keep: s.keep } : {}) });
+  s.keep = s.result.pack;
   s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet });
   s.stale = false;
   return s.exported;
+}
+
+/** One editable player-visible text in the generated model. */
+export interface TextRow {
+  table: TableName;
+  id: string;
+  /** Path inside the record, e.g. `nodes[2].choices[0].text`. */
+  path: string;
+  label: string;
+  text: string;
+  edited: boolean;
+}
+
+/** Scene lines, choices and check results of one scene, for the prose editor. */
+export function textRows(s: Session, sceneId: string): TextRow[] {
+  const pack = s.result?.pack;
+  const scene = pack?.tables.scenes.find((x) => x.id === sceneId);
+  if (!pack || !scene) return [];
+  const lang = pack.manifest.language;
+  const rows: TextRow[] = [];
+  const sceneEdited = isEdited(scene);
+  scene.nodes.forEach((n, i) => {
+    if (n.text !== undefined) rows.push({ table: "scenes", id: scene.id, path: `nodes[${i}].text`, label: n.id, text: textOf(n.text, lang), edited: sceneEdited });
+    n.choices?.forEach((c, j) => rows.push({ table: "scenes", id: scene.id, path: `nodes[${i}].choices[${j}].text`, label: `${n.id} › ${c.id}`, text: textOf(c.text, lang), edited: sceneEdited }));
+  });
+  for (const c of pack.tables.checks.filter((x) => scene.nodes.some((n) => n.choices?.some((ch) => ch.check_id === x.id)))) {
+    for (const k of ["success", "failure"] as const) {
+      if (c[k].text !== undefined) rows.push({ table: "checks", id: c.id, path: `${k}.text`, label: `${c.id} › ${k === "success" ? "成功" : "失败"}`, text: textOf(c[k].text, lang), edited: isEdited(c) });
+    }
+  }
+  return rows;
+}
+
+/** Edit one text in the generated model, mark the record hand-edited and recompile the pack (no regeneration). */
+export function editText(s: Session, table: TableName, id: string, path: string, value: string): ExportResult {
+  if (!s.result || !s.sheet) throw new Error("generate the pack first");
+  const row = (s.result.pack.tables[table] as unknown as { id: string; provenance?: import("../ir/types").Provenance }[]).find((r) => r.id === id);
+  if (!row) throw new Error(`unknown ${table}.${id}`);
+  setPath(row, path, value);
+  markEdited(row);
+  s.keep = s.result.pack;
+  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: s.sheet });
+  return s.exported;
+}
+
+function setPath(target: object, path: string, value: Text): void {
+  const keys = path.replace(/\[(\d+)\]/g, ".$1").split(".");
+  let o = target as Record<string, unknown>;
+  for (const k of keys.slice(0, -1)) {
+    const next = o[k];
+    if (!next || typeof next !== "object") throw new Error(`bad path ${path}`);
+    o = next as Record<string, unknown>;
+  }
+  o[keys[keys.length - 1]!] = value;
 }
 
 export function exportZip(s: Session): { name: string; bytes: Uint8Array } {
@@ -87,6 +146,8 @@ export function importFiles(s: Session, files: Record<string, string>): { kind: 
   const art = rel["art/art_slots.json"];
   s.existingArt = art ? (JSON.parse(art) as ArtManifest) : undefined;
   const saved = rel[`${STUDIO_DIR}/beat_sheet.json`];
+  const model = rel[`${STUDIO_DIR}/model.json`];
+  s.keep = model ? modelToPack(JSON.parse(model) as StudioModel, s.existingArt) : undefined;
   if (saved) {
     setSheet(s, JSON.parse(saved));
     return { kind: "studio_pack", warnings: [] };

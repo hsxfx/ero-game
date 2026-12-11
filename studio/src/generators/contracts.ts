@@ -221,10 +221,14 @@ export interface SlotTrace {
   candidates: CandidateTrace[];
   chosen: number;
   fallback: boolean;
+  /** The slot's record was hand-edited in the previous model and kept as is. */
+  kept?: boolean;
 }
 
 export interface PipelineResult {
   pack: Pack;
   trace: SlotTrace[];
+  /** Hand-edited rows carried over from `PipelineOptions.keep` ("table.id"), and edited rows dropped because nothing generates them any more. */
+  edits: { kept: string[]; dropped: string[] };
   issues: import("../ir/validate").ValidationReport;
 }
