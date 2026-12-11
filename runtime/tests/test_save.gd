@@ -116,3 +116,43 @@ func test_sync_accept_pulled() -> void:
 	eq(SyncClient.accept_pulled("slot1", wire).get("error", ""), "存档校验失败（文件被改动）", "tampered pull rejected")
 	ok(SyncClient.accept_pulled("slot1", "nope").has("error"), "garbage rejected")
 	eq(SyncClient.error_text(401), "访问令牌不正确。", "auth error text")
+
+
+func test_risky_nodes() -> void:
+	ok(SceneRunner.is_risky({"type": "check"}), "check")
+	ok(SceneRunner.is_risky({"type": "moral"}), "moral die")
+	ok(SceneRunner.is_risky({"type": "combat"}), "combat")
+	ok(SceneRunner.is_risky({"type": "dialogue", "choices": [{"text": "a"}, {"text": "b", "check": {"skill": "persuasion", "dc": 12}}]}), "dialogue with a checked choice")
+	ok(not SceneRunner.is_risky({"type": "dialogue", "choices": [{"text": "a"}]}), "plain dialogue")
+	ok(not SceneRunner.is_risky({"type": "rest"}), "rest")
+
+
+## The risk save holds the state from before the scene started, written only once it turns risky.
+func test_autosave_before_risky_beat() -> void:
+	_with_tmp_dir(func():
+		var ctx := new_state(1)
+		var g: Node = load("res://scripts/autoload/game.gd").new()
+		g.pack = ctx[0].pack
+		g.new_game(1)
+		g.state.gold = 777
+		var path := SaveManager.slot_path(g.RISK_SLOT)
+		g.runner.start("board")
+		ok(FileAccess.file_exists(path), "risk save written on reaching the check")
+		g.state.gold = 1
+		var s2 := GameState.new(g.pack)
+		ok(SaveManager.load_into(s2, g.RISK_SLOT).ok, "risk save loads")
+		eq(s2.gold, 777, "holds the state from before the scene")
+		var rev := int(SaveManager.read_envelope(g.RISK_SLOT).header.revision)
+		g.runner.start("board")
+		eq(int(SaveManager.read_envelope(g.RISK_SLOT).header.revision), rev + 1, "next risky scene bumps the revision")
+		eq(SaveManager.latest_slot(), g.RISK_SLOT, "newest player slot")
+		g.free())
+
+
+func test_latest_slot_ignores_internal_saves() -> void:
+	_with_tmp_dir(func():
+		eq(SaveManager.latest_slot(), "", "no saves")
+		var s: GameState = new_state(1)[0]
+		SaveManager.save(s, "slot3")
+		SaveManager.save(s, "smoke")
+		eq(SaveManager.latest_slot(), "slot3", "manual slot found, smoke slot ignored"))

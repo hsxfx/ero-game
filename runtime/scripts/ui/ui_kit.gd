@@ -188,6 +188,12 @@ static func rich(min_h: int = 0) -> RichTextLabel:
 	return r
 
 
+## "2026-12-11 20:31" in the device's time zone.
+static func local_time(unix: int) -> String:
+	var t := unix + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+	return Time.get_datetime_string_from_unix_time(t, true).substr(0, 16)
+
+
 static func focus_later(c: Control) -> void:
 	(func():
 		if is_instance_valid(c) and c.is_inside_tree() and c.visible:

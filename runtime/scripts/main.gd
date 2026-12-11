@@ -15,6 +15,7 @@ var wiki_panel: WikiPanel
 var sheet: SheetPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
+var save_panel: SavePanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -55,16 +56,20 @@ func _ready() -> void:
 	root_ui.add_child(sync_panel)
 	audio_panel = AudioPanel.new()
 	root_ui.add_child(audio_panel)
+	save_panel = SavePanel.new()
+	root_ui.add_child(save_panel)
+	save_panel.loaded.connect(_enter_chapter)
+	save_panel.closed.connect(func(): if title != null and title.visible: _show_title())
 	toast = UiKit.label("", 16, UiKit.ACCENT_2)
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel]:
 		p.visible = false
-	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels() + [audio_panel]:
 		p.set_meta("min_top", p.offset_top)
-	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels():
 		p.set_meta("side", p.offset_left)
 		p.set_meta("bottom", p.offset_bottom)
 	for sc in dialogue.find_children("*", "ScrollContainer", true, false):
@@ -76,8 +81,8 @@ func _ready() -> void:
 	_layout_for_size()
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
-	hud.save_pressed.connect(func(): Game.save_game("slot1"))
-	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
+	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
+	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
 	hud.sync_pressed.connect(func(): sync_panel.open())
 	hud.audio_pressed.connect(func(): audio_panel.open())
 	sync_panel.closed.connect(func(): if title != null and title.visible: _show_title())
@@ -107,7 +112,7 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and (title == null or not title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -121,13 +126,17 @@ func _apply_orientation() -> void:
 		win.content_scale_size = want
 
 
+func _panels() -> Array:
+	return [combat, sheet, wiki_panel, sync_panel, save_panel]
+
+
 func is_compact() -> bool:
 	return root_ui.size.x < COMPACT_W
 
 
 func _layout_for_size() -> void:
 	var compact := is_compact()
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in _panels():
 		p.offset_left = 8.0 if compact else float(p.get_meta("side"))
 		p.offset_right = -p.offset_left
 		p.offset_bottom = -8.0 if compact else float(p.get_meta("bottom"))
@@ -181,7 +190,7 @@ func _input(event: InputEvent) -> void:
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
+	for p in _panels() + [audio_panel]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 	_fit_world()
 
@@ -239,12 +248,13 @@ func _show_title() -> void:
 	v.add_child(UiKit.label("内容包版本 %s · 数据格式 %s" % [Game.pack.version, Game.pack.schema_version], 13, UiKit.MUTED, true))
 	v.add_child(UiKit.label("仅限成人。所有角色均已年满 18 岁。", 14, UiKit.MUTED))
 	v.add_child(UiKit.button("新游戏", _new_game))
-	var cont := UiKit.button("继续（自动存档）", func(): if Game.load_game().ok: _enter_chapter())
-	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
+	var latest := SaveManager.latest_slot()
+	var cont := UiKit.button("继续（%s）" % Zh.slot(latest) if latest != "" else "继续", func(): if Game.load_game(latest).ok: _enter_chapter())
+	cont.disabled = latest == ""
 	v.add_child(cont)
-	var load1 := UiKit.button("读取存档位 1", func(): if Game.load_game("slot1").ok: _enter_chapter())
-	load1.disabled = not FileAccess.file_exists(SaveManager.slot_path("slot1"))
-	v.add_child(load1)
+	var load_b := UiKit.button("读取存档", func(): save_panel.open(SavePanel.Mode.LOAD))
+	load_b.disabled = latest == ""
+	v.add_child(load_b)
 	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
 	v.add_child(UiKit.button("云同步", func(): sync_panel.open()))
 	v.add_child(UiKit.button("音频设置", func(): audio_panel.open()))
@@ -283,12 +293,17 @@ func _show_game_over() -> void:
 	var hero := Game.state.pc()
 	v.add_child(UiKit.label("游戏结束", 48, UiKit.ACCENT))
 	v.add_child(UiKit.label("%s 死去了。" % (hero.name if hero else "你"), 20, UiKit.TEXT, true))
+	var buttons: Array[Button] = []
+	if FileAccess.file_exists(SaveManager.slot_path(Game.RISK_SLOT)):
+		buttons.append(UiKit.button("重试这一幕（危险前自动存档）", func(): bg.queue_free(); if Game.load_game(Game.RISK_SLOT).ok: _enter_chapter()))
 	var cont := UiKit.button("读取自动存档", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
 	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
-	v.add_child(cont)
-	v.add_child(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
+	buttons.append(cont)
+	buttons.append(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
+	for b in buttons:
+		v.add_child(b)
 	root_ui.add_child(bg)
-	UiKit.focus_later(cont if not cont.disabled else v.get_child(3) as Button)
+	UiKit.focus_later(buttons.filter(func(b): return not b.disabled)[0])
 
 
 func _new_game() -> void:

@@ -194,6 +194,8 @@ static func mod_amount(m: Dictionary) -> String:
 static func slot(s: String) -> String:
 	if s == "autosave":
 		return "自动存档"
+	if s == "autosave_risk":
+		return "危险前自动存档"
 	if s.begins_with("slot"):
 		return "存档位 " + s.substr(4)
 	return s

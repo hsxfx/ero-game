@@ -10,6 +10,8 @@ signal node_changed(view: Dictionary)
 signal combat_requested(encounter_id: String, node: Dictionary)
 signal ended(reason: String)
 signal lines_emitted(lines: Array)
+## Emitted by start() before the first node is entered.
+signal started(node_id: String)
 
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
@@ -38,7 +40,19 @@ var _switch_depth := 0
 
 func start(node_id: String) -> void:
 	active = true
+	started.emit(node_id)
 	_enter(node_id)
+
+
+## Nodes where a roll or a fight can go badly: checks, the moral die, combat, and dialogue
+## with a check on any choice.
+static func is_risky(n: Dictionary) -> bool:
+	if str(n.get("type", "")) in ["check", "moral", "combat"]:
+		return true
+	for c in n.get("choices", []):
+		if c is Dictionary and c.has("check"):
+			return true
+	return false
 
 
 func _enter(node_id: String) -> void:

@@ -5,8 +5,6 @@ extends PanelContainer
 
 signal closed
 
-const SLOTS := ["slot1", "autosave"]
-
 var _url: LineEdit
 var _token: LineEdit
 var _status: Label
@@ -122,16 +120,19 @@ func refresh() -> void:
 func _describe(h: Dictionary) -> String:
 	if h.is_empty():
 		return "无"
-	var local_t := int(h.get("saved_at", 0)) + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
-	return "第 %d 版 · %s · %s" % [int(h.get("revision", 0)), str(h.get("chapter", "")), Time.get_datetime_string_from_unix_time(local_t, true)]
+	return "第 %d 版 · %s · %s" % [int(h.get("revision", 0)), str(h.get("chapter", "")), UiKit.local_time(int(h.get("saved_at", 0)))]
 
 
 func _render() -> void:
 	UiKit.clear(_slots)
-	for slot in SLOTS:
+	var shown := 0
+	for slot in SaveManager.PLAYER_SLOTS:
 		var local := SaveManager.read_envelope(slot)
 		var lh: Dictionary = local.header if local.ok else {}
 		var rh: Dictionary = _remote.get(slot, {})
+		if lh.is_empty() and rh.is_empty():
+			continue
+		shown += 1
 		var box := UiKit.vbox(4)
 		box.add_child(UiKit.label(Zh.slot(slot), 18, UiKit.ACCENT_2))
 		box.add_child(UiKit.label("本机：" + _describe(lh), 14, UiKit.TEXT, true))
@@ -148,6 +149,8 @@ func _render() -> void:
 			h.add_child(b)
 		box.add_child(h)
 		_slots.add_child(box)
+	if shown == 0:
+		_slots.add_child(UiKit.label("本机和云端都还没有存档。", 15, UiKit.MUTED, true))
 
 
 func _sync(slot: String) -> void:

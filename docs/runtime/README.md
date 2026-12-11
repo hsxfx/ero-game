@@ -81,7 +81,9 @@ You need Godot 4.3 export templates. Android also needs the Android SDK path and
 
 ## Saves and sync
 
-Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. 云同步 (title screen, or 同步 in the top bar) uploads and downloads slots through the single-user server in [`server/`](../../server), which also hosts the web build; contract: [`save-sync-api.md`](save-sync-api.md). Server address and token stay in `user://sync.cfg` on the device. The web build defaults to the page's own origin.
+Local saves are in `user://saves/<slot>.json` with a SHA-256 checksum and a revision counter. Players get six manual slots (`slot1`–`slot6`) through 存档 / 读档 in the top bar; overwriting or deleting a slot takes a second tap to confirm. Two automatic slots sit beside them: `autosave` is written after each scene, and `autosave_risk` (危险前自动存档) holds the state from the start of the current scene and is written as soon as the player reaches a risky beat: a skill check, a moral choice, a fight, or a choice that carries a check (`SceneRunner.is_risky`). On the game-over screen, 重试这一幕 loads it. On the title screen, 继续 loads the most recent player-visible save and 读取存档 lists them all.
+
+云同步 (title screen, or 同步 in the top bar) uploads and downloads slots through the single-user server in [`server/`](../../server), which also hosts the web build; contract: [`save-sync-api.md`](save-sync-api.md). Server address and token stay in `user://sync.cfg` on the device. The web build defaults to the page's own origin.
 
 ## Fonts
 
