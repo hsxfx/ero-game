@@ -50,6 +50,23 @@ func start(node_id: String) -> void:
 	_enter(node_id)
 
 
+## Re-shows the node a save was taken on. Its effects are already in the saved state, so they are
+## not applied again. Returns false (scene not resumed) for unknown or switch nodes.
+func resume(node_id: String) -> bool:
+	var n := state.pack.node(node_id)
+	if n.is_empty() or str(n.get("type", "dialogue")) == "switch":
+		state.node_id = ""
+		return false
+	active = true
+	node = n
+	state.node_id = node_id
+	_read = true
+	node_changed.emit(view())
+	if str(n.get("type", "")) == "combat":
+		combat_requested.emit(str(n.encounter), n)
+	return true
+
+
 ## Nodes where a roll or a fight can go badly: checks, the moral die, combat, and dialogue
 ## with a check on any choice.
 static func is_risky(n: Dictionary) -> bool:

@@ -360,6 +360,14 @@ func _finish() -> void:
 	combat_done.emit(outcome)
 
 
+## Drops the fight without reporting an outcome (a save was loaded over it).
+func abandon() -> void:
+	visible = false
+	if cb != null and cb.changed.is_connected(_refresh):
+		cb.changed.disconnect(_refresh)
+	cb = null
+
+
 ## Test/smoke helper: plays the PC with a simple policy until the fight ends.
 func autoplay(max_turns: int = 200) -> void:
 	var n := 0
