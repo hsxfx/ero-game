@@ -16,7 +16,7 @@
     {
       "id": "q_wren_debt",
       "title": "葳恩的借据",
-      "summary": "葳恩替她弟弟柯林签过一张借据，如今落在了黑布帮手里。",
+      "summary": "葳恩替她哥哥柯林签过一张借据，如今落在了黑布帮手里。",
       "showIf": [{ "seen": "s05_wren:cabin" }],
       "doneIf": [{ "flag": "wren_debt_resolved" }],
       "failedIf": [{ "flag": "wren_left" }],

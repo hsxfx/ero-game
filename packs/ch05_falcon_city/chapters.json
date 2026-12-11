@@ -5,6 +5,446 @@
    "title": "第五章：白隼城",
    "entry_node": "s01_recap__start",
    "ending_flag": "chapter5_ending",
+   "journal": {
+    "quests": [
+     {
+      "id": "q_falcon_city",
+      "title": "白隼城",
+      "summary": "往南七天，芦苇荡深处的白城。塔顶那架弩，能射穿精灵的结界。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter5_ending",
+         "value": ""
+        }
+       }
+      ],
+      "steps": [
+       {
+        "text": "进白隼城的水门",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s02_city__hub"
+         }
+        ]
+       },
+       {
+        "text": "去白隼厅见摄政",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "met_regent"
+         }
+        ]
+       },
+       {
+        "text": "登上隼塔",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s10_tower__approach"
+         }
+        ]
+       },
+       {
+        "text": "等到天亮",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "chapter5_ending",
+           "value": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_regent_job",
+      "title": "摄政的弩",
+      "summary": "罗薇娜要你替她守弩，换河湾那块封地。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "regent_job"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "chapter5_ending",
+          "value": "villain_regent_hand"
+         },
+         {
+          "kind": "flag",
+          "flag": "chapter5_ending",
+          "value": "villain_falcon_throne"
+         }
+        ]
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "chapter5_ending",
+        "value": "villain_city_debt"
+       }
+      ]
+     },
+     {
+      "id": "q_dawn_disc",
+      "title": "晨曦圣盘",
+      "summary": "破界弩的准镜，是十一年前在一夜守夜中失窃的晨曦圣盘。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "knows_disc"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "disc_recovered"
+       }
+      ],
+      "steps": [
+       {
+        "text": "去晨曦堂问清那一夜的事",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "dawnhall_done"
+         }
+        ]
+       },
+       {
+        "text": "把圣盘从弩上撬下来",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "disc_recovered"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_weaver",
+      "title": "织主",
+      "summary": "莫德雷记账，维萨收账。总得有人把账本装订起来。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "weaver_known"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "archive_done"
+       }
+      ],
+      "steps": [
+       {
+        "text": "在档案馆找到织主的账本",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "archive_done"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_envoy",
+      "title": "银枝使节",
+      "summary": "精灵派来谈和的使节，是莉瑞娅从前的队长薇洛。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s05_lyria__envoy_house"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "lyria_arc_done"
+       }
+      ],
+      "steps": [
+       {
+        "text": "了结莉瑞娅和薇洛之间的事",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "lyria_arc_done"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_quarter",
+      "title": "混血巷",
+      "summary": "葳恩长大的巷子：晾衣绳、洗衣盆、门框上的刻痕。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s08_quarter__quarter"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "quarter_done"
+       }
+      ]
+     },
+     {
+      "id": "q_arena",
+      "title": "假面之约",
+      "summary": "斗技场的冠军戴着一张银色的隼面具，赢了五十场。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s04_yard__arena_gate"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "arena_champion"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "seen",
+        "node": "s04_yard__arena_lost"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "wren": [
+      {
+       "kind": "bond",
+       "title": "门框上的铁钩",
+       "line": "老大，我跟着你，不是因为这条巷子没了，也不是因为我哥。是因为我自己想。这个你得知道。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "quarter_done"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "wren_left"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "路费",
+       "line": "路费。不是债。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_corin",
+         "value": "cut"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "记在我名下",
+       "line": "最后一次。我说最后一次——我替你记账，老大。这一笔，我记在我自己的名下。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_corin",
+         "value": "paid"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "做工",
+       "line": "……谢谢你，老大。我是说真的。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_corin",
+         "value": "worked"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "这一笔",
+       "line": "可他是我哥。这一笔，你记着。我也记着。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_corin",
+         "value": "used"
+        }
+       ]
+      }
+     ],
+     "aldina": [
+      {
+       "kind": "oath",
+       "title": "那一夜",
+       "line": "十一年前那一夜，我以为我欠晨曦堂一个守夜。现在我知道了，我不欠。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_truth"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_fallen"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left_ch5"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "晨曦堂的灯",
+       "line": "今晚我想换一换：你守夜，我睡。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_lover5",
+         "value": "dawn"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "石台底下",
+       "line": "……别骗我说这是对的。我知道这不对。我只是不想再一个人跪在这儿了。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_lover5",
+         "value": "fallen"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "剑往哪儿指",
+       "line": "从今往后，这把剑往哪儿指，你说了算。至少你不会在我的茶里放东西——你会当着我的面说。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_bound"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "誓约不替侵略者守弩",
+       "line": "你点了那片河湾。我的誓约，不替侵略者守弩。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_left_ch5"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_fallen"
+        }
+       ]
+      }
+     ],
+     "lyria": [
+      {
+       "kind": "bond",
+       "title": "弓",
+       "line": "她没说原谅。我也没说。……可她把弓还我了。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "willow_truce"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "两清",
+       "line": "现在我们两清了，队长。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "lyria_bitter"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "屋顶",
+       "line": "……你还要我。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "lyria_rejoined"
+        }
+       ]
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "hero_barrier_saved",
+      "path": "hero",
+      "title": "结界无恙",
+      "line": "破界弩的弦断了。结界还在，银枝林还在，混血巷的晾衣绳又拉了起来。"
+     },
+     {
+      "value": "hero_weaver_fled",
+      "path": "hero",
+      "title": "弩哑了，人跑了",
+      "line": "弩哑了，可织主跑了。他的账本还在，只是换了一个地方装订。"
+     },
+     {
+      "value": "hero_city_lost",
+      "path": "hero",
+      "title": "一道裂缝",
+      "line": "那一箭射出去了。结界没塌，可裂了。裂缝总有人要去补。"
+     },
+     {
+      "value": "villain_regent_hand",
+      "path": "villain",
+      "title": "摄政之手",
+      "line": "那一箭射穿了结界。河湾那块地写上了你的名字，罗薇娜在每一份文书上都叫你「我的手」。"
+     },
+     {
+      "value": "villain_falcon_throne",
+      "path": "villain",
+      "title": "白隼之座",
+      "line": "白隼城换了主人。墙上的石隼还朝着北边，弩上的箭还没射。什么时候射，你说了算。"
+     },
+     {
+      "value": "villain_city_debt",
+      "path": "villain",
+      "title": "通敌之名",
+      "line": "你从白隼城走的时候，背上多了两个字。莫德雷、维萨、钟母、罗薇娜——账一本比一本厚。"
+     }
+    ]
+   },
    "map": {
     "size": [
      1280,
