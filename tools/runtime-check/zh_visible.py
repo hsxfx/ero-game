@@ -19,7 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "runtime"
 DEV_ONLY = {"scripts/pack/pack_validator.gd", "scripts/pack/pack_loader.gd", "scripts/pack/art_resolver.gd",
-            "scripts/pack/audio_resolver.gd"}
+            "scripts/pack/audio_resolver.gd", "scripts/dev/campaign_smoke.gd"}
 VISIBLE_KEYS = {"text", "name", "title", "label", "description", "body", "bio", "lean_label", "bark", "intro_bark",
                 "locked_text", "roll_text", "reason", "summary", "notes_visible"}
 JSON_SCOPES = ["data/srd/rules_wiki.json", "data/srd/spells.json", "data/classes.json", "data/creation.json", "packs/placeholder"]

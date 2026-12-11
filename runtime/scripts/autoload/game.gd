@@ -89,7 +89,54 @@ func save_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
 	return r
 
 
+## Directories of the chapters that continue the current pack (empty at the end of the campaign).
+func next_pack_paths() -> Array[String]:
+	return PackLoader.next_packs(pack.id, pack_path) if pack != null else [] as Array[String]
+
+
+## Moves the run into a following chapter's pack (default: the first of next_pack_paths()),
+## carrying state over (GameState.carry_from). Returns {"ok", "error"?, "dropped_items",
+## "dropped_party"}; the new chapter starts on its map.
+func continue_campaign(path: String = "") -> Dictionary:
+	if path == "":
+		var nexts := next_pack_paths()
+		path = nexts[0] if not nexts.is_empty() else ""
+	if path == "" or state == null:
+		return {"ok": false, "error": "没有下一章的内容包"}
+	var prev := state
+	if not boot_pack(path):
+		return {"ok": false, "error": "下一章内容包载入失败"}
+	state = GameState.new(pack)
+	state.new_game()
+	var r := state.carry_from(prev)
+	r.ok = true
+	dice = Dice.new(-1)
+	runner = SceneRunner.new(state, dice)
+	_watch_risk(runner)
+	game_started.emit()
+	toast.emit("进入%s" % pack.title)
+	return r
+
+
+## A save from another chapter of the campaign switches to that chapter's pack first.
+func _boot_pack_for(slot: String) -> String:
+	var env := SaveManager.read_envelope(slot)
+	if not env.get("ok", false) or pack == null:
+		return ""
+	var pid := str(env.header.get("pack_id", ""))
+	if pid == pack.id:
+		return ""
+	var path := PackLoader.find_pack(pid, pack_path)
+	if path == "":
+		return "该存档属于未安装的内容包（%s）" % pid
+	return "" if boot_pack(path) else "内容包 %s 载入失败" % pid
+
+
 func load_game(slot: String = AUTOSAVE_SLOT) -> Dictionary:
+	var err := _boot_pack_for(slot)
+	if err != "":
+		toast.emit("读取失败：%s" % err)
+		return {"ok": false, "error": err}
 	var s := GameState.new(pack)
 	var r := SaveManager.load_into(s, slot)
 	if not r.ok:

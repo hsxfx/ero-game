@@ -1,0 +1,83 @@
+name: release
+
+# Publishes the exports of every green `runtime` run on main as the rolling `main-latest`
+# GitHub release (stable download links, replaced on each run) and as 90-day artifacts.
+# The exports themselves are built and checked by runtime.yml's export job.
+on:
+  workflow_run:
+    workflows: [runtime]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Pick the runtime run
+        id: run
+        run: |
+          if [ -n "${{ github.event.workflow_run.id }}" ]; then
+            id="${{ github.event.workflow_run.id }}"; sha="${{ github.event.workflow_run.head_sha }}"
+          else
+            read -r id sha < <(gh run list --workflow runtime.yml --branch main --event push --status success --limit 1 --json databaseId,headSha -q '.[0] | "\(.databaseId) \(.headSha)"')
+          fi
+          test -n "$id" || { echo "::error::no successful runtime run on main"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "short=${sha:0:10}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+          pattern: ero-game-*
+          path: exports
+
+      - name: Package
+        run: |
+          set -e
+          mkdir dist
+          for d in web linux-x86_64 windows-x86_64; do
+            test -d "exports/ero-game-$d" || { echo "::error::missing export ero-game-$d"; exit 1; }
+            (cd "exports/ero-game-$d" && zip -qr9 "$GITHUB_WORKSPACE/dist/ero-game-$d.zip" .)
+          done
+          cp exports/ero-game-android-debug-apk/ero-game-debug.apk dist/ero-game-android-debug.apk
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          ls -la dist | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ero-game-release-${{ steps.run.outputs.short }}
+          path: dist/
+          retention-days: 90
+
+      - name: Publish the main-latest release
+        run: |
+          sha="${{ steps.run.outputs.sha }}"
+          notes="Built from main at ${sha} by runtime run ${{ github.server_url }}/${GH_REPO}/actions/runs/${{ steps.run.outputs.id }}.
+
+          - ero-game-web.zip: unzip and serve the folder over HTTP (or let the sync server in server/ host it)
+          - ero-game-linux-x86_64.zip: ero-game.x86_64
+          - ero-game-windows-x86_64.zip: ero-game.exe
+          - ero-game-android-debug.apk: debug-signed, arm64; sideload with adb install or allow unknown sources
+          - SHA256SUMS.txt"
+          gh release delete main-latest --cleanup-tag --yes 2>/dev/null || true
+          # The repo uses sha256 object ids; if the API won't take one as a target, tag main's head.
+          gh release create main-latest dist/* --target "$sha" --prerelease \
+            --title "ero-game main (${sha:0:10})" --notes "$notes" \
+          || gh release create main-latest dist/* --target main --prerelease \
+            --title "ero-game main (${sha:0:10})" --notes "$notes"
+          echo "Release: ${{ github.server_url }}/${GH_REPO}/releases/tag/main-latest" >> "$GITHUB_STEP_SUMMARY"

@@ -90,6 +90,22 @@ static func _chain_chapters(pack_dir: String, manifest: Dictionary, depth: int =
 	return out
 
 
+## Item definitions of every pack this one continues, nearest first, so items carried across
+## a chapter boundary still have names, icons and effects.
+static func _parent_items(pack_dir: String, manifest: Dictionary, depth: int = 0) -> Array:
+	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
+	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
+	if from_pack == "" or depth >= 8 or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+		return []
+	var pm := manifest_at(parent_dir)
+	var out: Array = pm.get("items", []).duplicate()
+	for f in pm.get("content", []):
+		var doc = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join(str(f))))
+		if doc is Dictionary and doc.get("items") is Array:
+			out.append_array(doc.items)
+	return out + _parent_items(parent_dir, pm, depth + 1)
+
+
 static func from_documents(manifest: Dictionary, docs: Array, source_path: String = "") -> Dictionary:
 	var merged := {}
 	for k in COLLECTIONS:
@@ -132,6 +148,11 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 		p.encounters[e.id] = e
 	for i in merged.items:
 		p.items[i.id] = i
+	if source_path != "":
+		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
+		for i in _parent_items(pack_dir, manifest):
+			if not p.items.has(i.id):
+				p.items[i.id] = i
 	for r in merged.rules_entries:
 		p.rules_entries[r.id] = r
 	p.art = art
@@ -197,6 +218,48 @@ static func _pack_dirs(root: String, include_zips: bool) -> Array[String]:
 		for f in files:
 			if f.get_extension() == "zip":
 				out.append(root.path_join(f))
+	return out
+
+
+## Pack directories to search for chapters of a campaign: the folder holding `near` first,
+## then every place candidate_paths() looks.
+static func _campaign_dirs(near: String) -> Array[String]:
+	var out: Array[String] = []
+	if near != "" and DirAccess.dir_exists_absolute(near):
+		out.append_array(_pack_dirs(near.get_base_dir(), false))
+	out.append_array(_pack_dirs("user://packs", false))
+	out.append_array(_pack_dirs("res://packs", false))
+	if not OS.has_feature("template"):
+		out.append_array(_pack_dirs(ProjectSettings.globalize_path("res://").path_join("../packs"), false))
+	return out
+
+
+static func manifest_at(dir: String) -> Dictionary:
+	var m = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("manifest.json")))
+	return m if m is Dictionary else {}
+
+
+## Directory of the pack with this id ("" if none is installed).
+static func find_pack(pack_id: String, near: String = "") -> String:
+	for d in _campaign_dirs(near):
+		if str(manifest_at(d).get("id", "")) == pack_id:
+			return d
+	return ""
+
+
+## Directories of the packs that continue `pack_id` (manifest `start.carry.from_pack`), one per
+## pack id, sorted by id: the main line (`chNN_…`) sorts before side stories.
+static func next_packs(pack_id: String, near: String = "") -> Array[String]:
+	var by_id := {}
+	for d in _campaign_dirs(near):
+		var m := manifest_at(d)
+		if str(m.get("start", {}).get("carry", {}).get("from_pack", "")) == pack_id and not by_id.has(str(m.get("id", ""))):
+			by_id[str(m.get("id", ""))] = d
+	var ids := by_id.keys()
+	ids.sort()
+	var out: Array[String] = []
+	for i in ids:
+		out.append(by_id[i])
 	return out
 
 

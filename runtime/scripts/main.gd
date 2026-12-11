@@ -2,7 +2,8 @@ extends Node
 ## Boot: load the best available content pack, show the title screen, then run the chapter:
 ## exploration map -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
 ##
-## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK".
+## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK";
+## `-- --campaign-smoke` plays every chained chapter from the booted pack on and prints "CAMPAIGN OK".
 ## `-- --demo` plays a paced, visible tour of the placeholder chapter for screen captures.
 
 var world: ChapterWorld
@@ -19,6 +20,7 @@ var sync_panel: SyncPanel
 var audio_panel: AudioPanel
 var save_panel: SavePanel
 var creation: CreationPanel
+var _campaign: CampaignSmoke
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -102,12 +104,16 @@ func _ready() -> void:
 	Game.toast.connect(_toast)
 	Game.sync.completed.connect(func(op, okk, code, _b): if op != "list": _toast("同步%s：%s（%d）" % [str({"push": "上传", "pull": "下载", "delete": "删除"}.get(op, op)), "成功" if okk else "失败", code]))
 
+	Game.pack_loaded.connect(func(p: ContentPack): AudioBus.bind(p.audio))
 	if not Game.boot_pack():
 		_show_error()
 		return
-	AudioBus.bind(Game.pack.audio)
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_smoke_test.call_deferred()
+		return
+	if "--campaign-smoke" in OS.get_cmdline_user_args():
+		_campaign = CampaignSmoke.new(self)
+		_campaign.run.call_deferred()
 		return
 	_show_title()
 	print("startup: title after %d ms" % Time.get_ticks_msec())
@@ -427,7 +433,48 @@ func _on_scene_ended(reason: String) -> void:
 	AudioBus.on_map(Game.state.chapter_id)
 	Game.save_game(Game.AUTOSAVE_SLOT)
 	if reason == "chapter_end":
+		_show_chapter_complete()
+
+
+## Offers the next chapter when a pack continuing this one is installed.
+func _show_chapter_complete() -> void:
+	var nexts := Game.next_pack_paths()
+	if nexts.is_empty():
 		_toast("本章完成！（下一章将在内容包提供后载入）")
+		return
+	var bg := PanelContainer.new()
+	bg.name = "ChapterComplete"
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.add_theme_stylebox_override("panel", UiKit.style(Color(UiKit.BG, 0.92), 0))
+	var center := CenterContainer.new()
+	bg.add_child(center)
+	var v := UiKit.vbox(14)
+	v.custom_minimum_size.x = minf(520, root_ui.size.x - 32)
+	center.add_child(v)
+	v.add_child(UiKit.label("本章完成", 40, UiKit.ACCENT))
+	v.add_child(UiKit.label("进度已存入自动存档。接下来会沿用你的旗标、金币、经验、物品、职业技能、同伴和好感。", 16, UiKit.TEXT, true))
+	var go: Button = null
+	for path in nexts:
+		var b := UiKit.button("进入：%s" % str(PackLoader.manifest_at(path).get("title", path.get_file())), func(): bg.queue_free(); _continue_campaign(path))
+		v.add_child(b)
+		if go == null:
+			go = b
+	v.add_child(UiKit.button("留在本章地图", func(): bg.queue_free()))
+	root_ui.add_child(bg)
+	UiKit.focus_later(go)
+
+
+func _continue_campaign(path: String = "") -> Dictionary:
+	var r := Game.continue_campaign(path)
+	if not r.ok:
+		_toast(r.error)
+		return r
+	_enter_chapter()
+	Game.save_game(Game.AUTOSAVE_SLOT)
+	var entry := str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", ""))
+	if entry != "":
+		Game.runner.start(entry)
+	return r
 
 
 # --- CI smoke test -------------------------------------------------------------
@@ -610,18 +657,63 @@ func _demo_next_hotspot() -> Dictionary:
 func _smoke_walk() -> void:
 	SaveManager.save_dir = "user://smoke_saves"
 	Game.new_game(42)
+	var err := _smoke_create()
+	if err != "":
+		print("SMOKE FAILED: " + err)
+		get_tree().quit(1)
+		return
+	_enter_chapter()
+	var r := _smoke_play_chapter()
+	if r.has("error"):
+		print("SMOKE FAILED: " + r.error)
+		get_tree().quit(1)
+		return
+	sheet.open(Game.state)
+	sheet.open(Game.state, "class")
+	sheet.show_tab("stats")
+	for t in JournalPanel.TABS:
+		journal.open(Game.state, t[0])
+	await get_tree().process_frame
+	journal.visible = false
+	wiki_panel.open()
+	audio_panel.open()
+	audio_panel.close()
+	var audio_ok := _smoke_audio(r.fights)
+	var game_over: bool = r.reason == "game_over"
+	var sr := Game.save_game("smoke") if not game_over else {"ok": true}
+	var lr := Game.load_game("smoke") if not game_over else {"ok": true}
+	_clear_saves()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	print("smoke walk: nodes:%d/%d fights:%d trades:%d steps:%d map:%d end:%s save:%s load:%s" % [r.visited, Game.pack.nodes.size(), r.fights, r.trades, r.steps, r.map, r.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	var ok: bool = audio_ok and sr.ok and lr.ok and r.visited >= mini(3, Game.pack.nodes.size()) and r.reason in ["chapter_end", "game_over"]
+	print("SMOKE OK" if ok else "SMOKE FAILED")
+	get_tree().quit(0 if ok else 1)
+
+
+## Runs the character-creation screen with a non-default origin; returns "" or the error.
+func _smoke_create() -> String:
 	creation.open(Game.pack, Game.state.pc_id())
 	creation.select_origin("tiefling_bloodline")
 	for i in CreationPanel.STEPS.size() - 1:
 		creation._go_next()
 	if creation.step != CreationPanel.STEPS.size() - 1 or creation.step_block() != "":
-		print("SMOKE FAILED: creation stuck at step %d: %s" % [creation.step, creation.step_block()])  # zh-ok: smoke-test log
-		get_tree().quit(1)
-		return
+		return "creation stuck at step %d: %s" % [creation.step, creation.step_block()]  # zh-ok: smoke-test log
 	creation.visible = false
 	_apply_creation(creation.choices)
 	print("smoke creation: %s %s/%s hp:%d ac:%d" % [Game.state.pc().name, Game.state.pc().data.get("ancestry", ""), Game.state.pc().current_class, Game.state.pc().max_hp, Game.state.pc().ac()])  # zh-ok: smoke-test log
-	_enter_chapter()
+	return ""
+
+
+func _clear_saves() -> void:
+	if DirAccess.dir_exists_absolute(SaveManager.save_dir):
+		for f in DirAccess.get_files_at(SaveManager.save_dir):
+			DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
+
+
+## Plays the current chapter from its entry node until it ends (see _smoke_walk).
+## Returns {reason, visited, fights, steps, map} or {error}.
+func _smoke_play_chapter() -> Dictionary:
 	var last := {"reason": ""}
 	Game.runner.ended.connect(func(reason): last.reason = reason)
 	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
@@ -662,32 +754,9 @@ func _smoke_walk() -> void:
 		if pick >= 0 and choices[pick].kind == "shop":
 			traded_at[str(Game.runner.node.get("id", ""))] = true
 		if pick < 0:
-			print("SMOKE FAILED: no enabled choice at node %s" % Game.runner.node.get("id", "?"))
-			get_tree().quit(1)
-			return
+			return {"error": "no enabled choice at node %s" % Game.runner.node.get("id", "?")}  # zh-ok: smoke-test log
 		Game.runner.choose(pick)
-	sheet.open(Game.state)
-	sheet.open(Game.state, "class")
-	sheet.show_tab("stats")
-	for t in JournalPanel.TABS:
-		journal.open(Game.state, t[0])
-	await get_tree().process_frame
-	journal.visible = false
-	wiki_panel.open()
-	audio_panel.open()
-	audio_panel.close()
-	var audio_ok := _smoke_audio(fights)
-	var game_over: bool = last.reason == "game_over"
-	var sr := Game.save_game("smoke") if not game_over else {"ok": true}
-	var lr := Game.load_game("smoke") if not game_over else {"ok": true}
-	for f in DirAccess.get_files_at(SaveManager.save_dir):
-		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
-	await get_tree().process_frame
-	await get_tree().process_frame
-	print("smoke walk: nodes:%d/%d fights:%d trades:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, trades, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
-	var ok: bool = audio_ok and sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
-	print("SMOKE OK" if ok else "SMOKE FAILED")
-	get_tree().quit(0 if ok else 1)
+	return {"reason": last.reason, "visited": visited.size(), "fights": fights, "trades": trades, "steps": steps, "map": map_visits}
 
 
 ## Buys and sells one of whatever the open shop allows; returns the number of trades made.

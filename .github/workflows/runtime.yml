@@ -105,6 +105,29 @@ jobs:
             if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot ($args)"; exit 1; fi
           done
 
+      # From every first chapter (a pack others continue but that continues nothing) through the
+      # last chained one: save/load round trip at each boundary, and the next chapter must start
+      # with the carried flags, gold, XP, items, party, levels, class skills and relationships.
+      - name: Full campaign (chained chapters, carryover)
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          roots=$(python3 -c "
+          import json, glob, os
+          m = {os.path.dirname(p): json.load(open(p)) for p in glob.glob('../packs/*/manifest.json')}
+          parents = {x.get('start', {}).get('carry', {}).get('from_pack') for x in m.values()}
+          print(' '.join(d for d, x in sorted(m.items()) if x['id'] in parents and not x.get('start', {}).get('carry', {}).get('from_pack')))
+          ")
+          test -n "$roots" || { echo "::error::no chained packs found"; exit 1; }
+          for p in $roots; do
+            echo "::group::campaign from $p"
+            ~/godot/godot --headless --path . -- --campaign-smoke --pack=$p 2>&1 | tee ../campaign.log
+            echo "::endgroup::"
+            grep "^campaign" ../campaign.log >> "$GITHUB_STEP_SUMMARY"
+            grep -q "CAMPAIGN OK" ../campaign.log || { grep "CARRY PROBLEM" ../campaign.log | sed 's/^/::error::/'; exit 1; }
+            if grep -q "SCRIPT ERROR" ../campaign.log; then echo "::error::GDScript errors during the campaign ($p)"; exit 1; fi
+          done
+
       # Top bar at desktop..phone widths with 0-3 companions: nothing off screen, no overlapping buttons.
       - name: HUD responsive layout
         working-directory: runtime
@@ -287,6 +310,13 @@ jobs:
           set -o pipefail
           ./build/linux/ero-game.x86_64 --headless -- --smoke-test 2>&1 | tee smoke-export.log
           grep -q "SMOKE OK" smoke-export.log
+
+      # Bundled packs (res://packs) must find each other too: ch01 boots first and chains on.
+      - name: Exported Linux build plays the full campaign
+        run: |
+          set -o pipefail
+          ./build/linux/ero-game.x86_64 --headless -- --campaign-smoke 2>&1 | tee campaign-export.log
+          grep -q "CAMPAIGN OK" campaign-export.log
 
       - uses: actions/setup-node@v4
         with:
