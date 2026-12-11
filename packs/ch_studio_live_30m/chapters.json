@@ -1,0 +1,168 @@
+{
+  "chapters": [
+    {
+      "id": "ch04",
+      "title": "雾钟支线：沉船上的账簿（实时生成）",
+      "entry_node": "sc_b01__intro",
+      "map": {
+        "size": [
+          1280,
+          720
+        ],
+        "spawn": [
+          640,
+          600
+        ],
+        "background": "bell_docks.scene_bg",
+        "background_color": "#2b2230",
+        "hotspots": [
+          {
+            "id": "hs_sc_side_01",
+            "label": "「秤砣」哈尔的私事",
+            "rect": [
+              40,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_side_01__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "side_01_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_side_01__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b02",
+            "label": "潜入白鸥号",
+            "rect": [
+              350,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b02__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b02_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b02__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_side_02",
+            "label": "白鸥号残骸夜里的动静",
+            "rect": [
+              660,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_side_02__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "side_02_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_side_02__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b03",
+            "label": "账簿上的名字",
+            "rect": [
+              970,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b03__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b03__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b04",
+            "label": "雾散之前",
+            "rect": [
+              40,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b04__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b04_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b04__intro"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

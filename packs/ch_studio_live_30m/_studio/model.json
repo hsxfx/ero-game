@@ -1,0 +1,5277 @@
+{
+  "format": "ero-studio.model/1",
+  "manifest": {
+    "format": "ero-pack",
+    "schema_version": 1,
+    "pack_id": "ch_studio_live_30m",
+    "version": "0.1.0",
+    "title": "雾钟支线：沉船上的账簿（实时生成）",
+    "language": "zh-CN",
+    "content": {
+      "rating": "adult",
+      "all_characters_adult": true,
+      "themes": [
+        "旧账",
+        "抉择"
+      ]
+    },
+    "chapter": {
+      "index": 4,
+      "title": "雾钟支线：沉船上的账簿（实时生成）",
+      "level_range": [
+        3,
+        4
+      ]
+    },
+    "entry": {
+      "scene": "sc_b01",
+      "location": "bell_docks"
+    },
+    "protagonist": {
+      "allowed_ancestries": [
+        "human",
+        "tiefling_bloodline"
+      ],
+      "appearance": "human",
+      "default_ancestry": "human",
+      "name": "旅人",
+      "start_level": 3
+    },
+    "stat_defs": [
+      {
+        "id": "charm",
+        "name": {
+          "en": "Charm",
+          "zh": "魅力"
+        },
+        "description": {
+          "en": "Social allure built through adult encounters. Adds to Charisma social skills.",
+          "zh": "通过成人向互动累积的吸引力，加成魅力类社交检定。"
+        },
+        "min": 0,
+        "max": 20,
+        "default": 0,
+        "kind": "score",
+        "roll_bonus": {
+          "applies_to": [
+            "skill:persuasion",
+            "skill:deception",
+            "skill:performance"
+          ],
+          "pivot": 0,
+          "step": 5,
+          "max_bonus": 3
+        }
+      },
+      {
+        "id": "stamina",
+        "name": {
+          "en": "Stamina",
+          "zh": "体力"
+        },
+        "description": {
+          "en": "Spent on demanding activities; refills on a long rest.",
+          "zh": "进行高强度活动时消耗，长休后回满。"
+        },
+        "min": 0,
+        "max": 10,
+        "default": 6,
+        "kind": "resource",
+        "recovers_on": "long_rest"
+      },
+      {
+        "id": "good_evil",
+        "name": {
+          "en": "Good / Evil",
+          "zh": "善恶"
+        },
+        "description": {
+          "en": "Runtime alignment axis: heroic (positive) to evil (negative); every 25 points shifts the moral die by 1.",
+          "zh": "运行时阵营轴：正值为善、负值为恶；每 25 点使道德骰偏移 1。"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "alignment"
+      },
+      {
+        "id": "law_chaos",
+        "name": {
+          "en": "Law / Chaos",
+          "zh": "守序混乱"
+        },
+        "description": {
+          "en": "Runtime alignment axis: lawful (positive) to chaotic (negative).",
+          "zh": "运行时阵营轴：正值守序、负值混乱。"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "alignment"
+      },
+      {
+        "id": "rep_harbor_office",
+        "name": {
+          "en": "Reputation: 港务署"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "reputation",
+        "faction": "harbor_office"
+      },
+      {
+        "id": "rep_black_tide",
+        "name": {
+          "en": "Reputation: 黑潮帮"
+        },
+        "min": -100,
+        "max": 100,
+        "default": 0,
+        "kind": "reputation",
+        "faction": "black_tide"
+      }
+    ],
+    "factions": [
+      {
+        "id": "harbor_office",
+        "name": "港务署",
+        "reputation_stat": "rep_harbor_office",
+        "hostile_below": -60
+      },
+      {
+        "id": "black_tide",
+        "name": "黑潮帮",
+        "reputation_stat": "rep_black_tide",
+        "hostile_below": -60
+      }
+    ],
+    "morality": {
+      "axis_stat": "good_evil",
+      "heroic_at": 25,
+      "evil_at": -25
+    },
+    "moral_die": {
+      "die": "d6",
+      "alignment_bias": {
+        "step": 25,
+        "max_shift": 4
+      }
+    },
+    "files": {
+      "beats": {
+        "path": "beats.json",
+        "count": 6
+      },
+      "locations": {
+        "path": "locations.json",
+        "count": 2
+      },
+      "npcs": {
+        "path": "npcs.json",
+        "count": 1
+      },
+      "companions": {
+        "path": "companions.json",
+        "count": 6
+      },
+      "checks": {
+        "path": "checks.json",
+        "count": 10
+      },
+      "encounters": {
+        "path": "encounters.json",
+        "count": 2
+      },
+      "flags": {
+        "path": "flags.json",
+        "count": 90
+      },
+      "relationships": {
+        "path": "relationships.json",
+        "count": 7
+      },
+      "nsfw_beats": {
+        "path": "nsfw_beats.json",
+        "count": 1
+      },
+      "art_slots": {
+        "path": "art/art_slots.json",
+        "count": 26
+      },
+      "scenes": {
+        "path": "scenes.json",
+        "count": 6
+      },
+      "bestiary": {
+        "path": "bestiary.json",
+        "count": 1
+      },
+      "branches": {
+        "path": "branches.json",
+        "count": 2
+      }
+    },
+    "assets_dir": "art",
+    "attribution": "ATTRIBUTION.md",
+    "continues": {
+      "from_pack": "ch03_saltmist_harbor",
+      "characters": [
+        "pc_default",
+        "wren",
+        "lyria",
+        "brom",
+        "aldina",
+        "nyx",
+        "ivette"
+      ],
+      "flags": [
+        {
+          "id": "path",
+          "default": "undecided"
+        },
+        {
+          "id": "chapter1_ending",
+          "default": ""
+        },
+        {
+          "id": "chapter2_ending",
+          "default": ""
+        },
+        {
+          "id": "companion_chosen",
+          "default": ""
+        },
+        {
+          "id": "lyria_betrayed",
+          "default": false
+        },
+        {
+          "id": "aldina_sworn",
+          "default": false
+        },
+        {
+          "id": "nyx_pact",
+          "default": false
+        },
+        {
+          "id": "brom_lover",
+          "default": false
+        },
+        {
+          "id": "ivette_joined",
+          "default": false
+        },
+        {
+          "id": "ivette_lover",
+          "default": false
+        },
+        {
+          "id": "wren_bonded",
+          "default": false
+        },
+        {
+          "id": "wren_left",
+          "default": false
+        },
+        {
+          "id": "natalia_partner",
+          "default": false
+        },
+        {
+          "id": "owes_mordrey",
+          "default": false
+        },
+        {
+          "id": "owes_natalia",
+          "default": false
+        },
+        {
+          "id": "aldina_lover",
+          "default": false
+        },
+        {
+          "id": "aldina_beat2",
+          "default": ""
+        },
+        {
+          "id": "aldina_met_road",
+          "default": false
+        },
+        {
+          "id": "ch02_imported",
+          "default": false
+        },
+        {
+          "id": "chapter3_result",
+          "default": ""
+        },
+        {
+          "id": "chapter3_ending",
+          "default": ""
+        },
+        {
+          "id": "mordrey_jailed",
+          "default": false
+        },
+        {
+          "id": "counted_lookouts",
+          "default": false
+        },
+        {
+          "id": "met_vessa",
+          "default": false
+        },
+        {
+          "id": "vessa_hostile",
+          "default": false
+        },
+        {
+          "id": "vessa_job",
+          "default": false
+        },
+        {
+          "id": "knows_ship_hold",
+          "default": false
+        },
+        {
+          "id": "brom_found",
+          "default": false
+        },
+        {
+          "id": "brom_declined",
+          "default": false
+        },
+        {
+          "id": "brom_arc_done",
+          "default": false
+        },
+        {
+          "id": "brom_arc_good",
+          "default": false
+        },
+        {
+          "id": "brom_arc_dark",
+          "default": false
+        },
+        {
+          "id": "brom_took_money",
+          "default": false
+        },
+        {
+          "id": "karan_at_ship",
+          "default": false
+        },
+        {
+          "id": "karan_fate",
+          "default": ""
+        },
+        {
+          "id": "brom_night_done",
+          "default": false
+        },
+        {
+          "id": "brom_asked_no",
+          "default": false
+        },
+        {
+          "id": "brom_turned_down",
+          "default": false
+        },
+        {
+          "id": "selin_met",
+          "default": false
+        },
+        {
+          "id": "selin_ally",
+          "default": false
+        },
+        {
+          "id": "selin_flirted",
+          "default": false
+        },
+        {
+          "id": "lamp_dark",
+          "default": false
+        },
+        {
+          "id": "watch_alerted",
+          "default": false
+        },
+        {
+          "id": "selin_night_done",
+          "default": false
+        },
+        {
+          "id": "selin_lover",
+          "default": false
+        },
+        {
+          "id": "selin_asked_no",
+          "default": false
+        },
+        {
+          "id": "selin_turned_down",
+          "default": false
+        },
+        {
+          "id": "knows_selin_brother",
+          "default": false
+        },
+        {
+          "id": "vessa_night_done",
+          "default": false
+        },
+        {
+          "id": "vessa_lover",
+          "default": false
+        },
+        {
+          "id": "vessa_fifth",
+          "default": false
+        },
+        {
+          "id": "vessa_partner",
+          "default": false
+        },
+        {
+          "id": "vessa_spurned",
+          "default": false
+        },
+        {
+          "id": "anchor_fate",
+          "default": ""
+        },
+        {
+          "id": "selin_fate",
+          "default": ""
+        },
+        {
+          "id": "ship_burned",
+          "default": false
+        },
+        {
+          "id": "ship_damaged",
+          "default": false
+        },
+        {
+          "id": "vessa_deposed",
+          "default": false
+        },
+        {
+          "id": "vessa_suspicious",
+          "default": false
+        },
+        {
+          "id": "owes_vessa",
+          "default": false
+        },
+        {
+          "id": "aldina_left_ch3",
+          "default": false
+        },
+        {
+          "id": "vessa_table_done",
+          "default": false
+        },
+        {
+          "id": "bought_sharkskin",
+          "default": false
+        },
+        {
+          "id": "bought_hull_tip",
+          "default": false
+        },
+        {
+          "id": "m3_haggled",
+          "default": false
+        },
+        {
+          "id": "m3_job_done",
+          "default": false
+        },
+        {
+          "id": "aldina_beat3",
+          "default": ""
+        },
+        {
+          "id": "bloodline_hidden_infernal",
+          "default": false
+        }
+      ],
+      "party": [
+        "wren"
+      ],
+      "inherited": [
+        {
+          "id": "pc_default",
+          "kind": "pc",
+          "name": "旅人",
+          "age": 27,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "fighter",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 16,
+            "dex": 13,
+            "con": 15,
+            "int": 9,
+            "wis": 11,
+            "cha": 14
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "persuasion",
+              "insight",
+              "perception"
+            ],
+            "saves": [
+              "str",
+              "con"
+            ]
+          },
+          "ac": 16,
+          "hp": 12,
+          "attacks": [
+            {
+              "id": "pc_default_melee_1",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+5",
+              "damage_type": "piercing",
+              "range": 5
+            },
+            {
+              "id": "pc_default_ranged_2",
+              "name": "标枪",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "features": [
+            {
+              "id": "second_wind",
+              "name": "复苏之风",
+              "type": "heal",
+              "action": "bonus",
+              "heal": "1d10+level",
+              "uses": 1,
+              "recharge": "short_rest",
+              "target": "self"
+            }
+          ],
+          "resources": {
+            "charm": 10,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "bio": "二十七岁左右的成年人类男性。深棕色短发略乱，琥珀色眼睛，淡淡胡茬。绿色兜帽旅行斗篷、棕色皮背心、米白衬衫，腰挎短剑；背心下藏着一件链衫，盾牌战斗时才从背上卸下。在精灵眼里是典型的「短命种」。\n\n由玩家决定：本章可走正义英雄线或掠食/犯罪恶徒线。默认台词风格：冷静、带一点自嘲的短命种幽默。",
+          "bloodline": {
+            "id": "hidden_infernal",
+            "flag": "bloodline_hidden_infernal",
+            "appearance": "human",
+            "grants": [
+              "外观完全人类：圆耳、无角、无尾、人类肤色与眼睛；仅情绪激动时琥珀色瞳孔深处闪一下余烬色（叙事用，不影响检定）",
+              "对话中解锁 [血统] 选项（条件 {bloodline: hidden_infernal}）",
+              "火焰伤害抗性（SRD tiefling Hellish Resistance 改写为血统被动）",
+              "解锁「余烬之梦」NSFW 场景"
+            ]
+          }
+        },
+        {
+          "id": "wren",
+          "kind": "companion",
+          "name": "葳恩",
+          "age": 23,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "rogue",
+          "level": 1,
+          "hp_per_level": 5,
+          "alignment_track": "pc",
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 10,
+            "dex": 16,
+            "con": 12,
+            "int": 11,
+            "wis": 12,
+            "cha": 13
+          },
+          "proficiencies": {
+            "skills": [
+              "stealth",
+              "acrobatics",
+              "perception",
+              "sleight_of_hand",
+              "insight"
+            ],
+            "saves": [
+              "dex",
+              "int"
+            ]
+          },
+          "ac": 14,
+          "hp": 9,
+          "attacks": [
+            {
+              "id": "wren_melee_1",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 5
+            },
+            {
+              "id": "wren_ranged_2",
+              "name": "手弩",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 0,
+            "law_chaos": 1
+          },
+          "bio": "成年人类女性，主角的贴身侍从，外表二十三岁上下。娇小，栗色短发编着一条细辫，榛色大眼睛，鼻梁上一片雀斑。皮甲外套印着主角家徽的短罩衫，腰间两把短剑，背一把手弩。笑起来露出一颗小虎牙。\n\n三年前自己找上门、立下侍从约的平民姑娘：管行李、管钱袋、管你的背后。侍从约是她自己选的，随时可以解除——她从没想过解除。忠心、嘴甜、记仇（替你记），对你的每一个决定都会说出自己的看法，但最后总会跟你走。"
+        },
+        {
+          "id": "lyria",
+          "kind": "companion",
+          "name": "莉瑞娅",
+          "age": 128,
+          "ancestry": "wood_elf",
+          "appearance": "wood_elf",
+          "class": "ranger",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 10,
+            "dex": 17,
+            "con": 13,
+            "int": 10,
+            "wis": 14,
+            "cha": 13
+          },
+          "proficiencies": {
+            "skills": [
+              "perception",
+              "stealth",
+              "survival",
+              "performance",
+              "insight"
+            ],
+            "saves": [
+              "str",
+              "dex"
+            ]
+          },
+          "ac": 15,
+          "hp": 11,
+          "attacks": [
+            {
+              "id": "lyria_ranged_1",
+              "name": "长弓",
+              "to_hit": 5,
+              "damage": "1d8+3",
+              "damage_type": "piercing",
+              "range": 150
+            },
+            {
+              "id": "lyria_melee_2",
+              "name": "短剑",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 5
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 1
+          },
+          "bio": "成年精灵女性，外表约二十八岁。银金色长发编成侧辫，绿眼睛，尖耳。绿/米色束腰长裙外套皮质胸衣背心和短披肩，过膝长靴；背上一把鲁特琴、一张长弓。左臂有新愈的箭伤，用缎带缠着。\n\n被边境巡林队除名的前巡林员，如今在银枝酒馆驻唱换食宿——因为三年前她放走了一个偷越结界、快冻死的人类孩子。表面上嘴甜爱笑、拿歌词调戏客人；骨子里骄傲、讨厌被同情、对守约的人极忠诚。对短命种那种「急着活」的热度有说不出口的好奇。正义感很强：恶徒线上她会离队，或被你骗着同行。"
+        },
+        {
+          "id": "brom",
+          "kind": "companion",
+          "name": "布洛姆·霍尔特",
+          "age": 38,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "fighter",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 17,
+            "dex": 12,
+            "con": 16,
+            "int": 9,
+            "wis": 11,
+            "cha": 10
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "intimidation"
+            ],
+            "saves": [
+              "str",
+              "con"
+            ]
+          },
+          "ac": 16,
+          "hp": 13,
+          "attacks": [
+            {
+              "id": "brom_melee_1",
+              "name": "巨斧",
+              "to_hit": 5,
+              "damage": "1d12+3",
+              "damage_type": "slashing",
+              "range": 5
+            },
+            {
+              "id": "brom_ranged_2",
+              "name": "手斧（投掷）",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "slashing",
+              "range": 20
+            }
+          ],
+          "features": [
+            {
+              "id": "second_wind",
+              "name": "复苏之风",
+              "type": "heal",
+              "action": "bonus",
+              "heal": "1d10+level",
+              "uses": 1,
+              "recharge": "short_rest",
+              "target": "self"
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": -1,
+            "law_chaos": -1
+          },
+          "bio": "成年人类男佣兵，银枝酒馆的看场人，外表三十八岁上下。肌肉结实，灰白相间的络腮胡，眉骨上一道旧疤，左肩一块钢制护肩，腰间系红腰带，背一柄双手巨斧。笑起来很大声。\n\n他原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩他一个。佣兵脾气：先谈价钱，再谈对错；对敌人从不手软，对讨价还价的雇主更没耐心。他会跟着英雄线走，但会嘲笑「免费的善心」；在恶徒线他如鱼得水。豪爽、贪酒、对喜欢的人毫不掩饰。"
+        },
+        {
+          "id": "aldina",
+          "kind": "companion",
+          "name": "阿尔蒂娜",
+          "age": 30,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "paladin",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 16,
+            "dex": 10,
+            "con": 14,
+            "int": 10,
+            "wis": 12,
+            "cha": 15
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "persuasion",
+              "insight",
+              "religion"
+            ],
+            "saves": [
+              "wis",
+              "cha"
+            ]
+          },
+          "ac": 18,
+          "hp": 12,
+          "attacks": [
+            {
+              "id": "aldina_melee_1",
+              "name": "长剑",
+              "to_hit": 5,
+              "damage": "1d8+3",
+              "damage_type": "slashing",
+              "range": 5
+            },
+            {
+              "id": "aldina_ranged_2",
+              "name": "标枪",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 30
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "tank",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": 1,
+            "law_chaos": 1
+          },
+          "bio": "成年人类女性，晨曦誓约的圣武士，外表三十岁上下。金色高马尾，蓝眼睛，银色板甲外罩无字的旭日罩袍，蓝色披风，旭日纹圆盾。\n\n从南边一路追圣物走私贩子追到精灵边境。正直到近乎固执，但不迂腐：她相信誓言，更相信肯为誓言流血的人。只会和英雄线的主角同行。"
+        },
+        {
+          "id": "nyx",
+          "kind": "companion",
+          "name": "妮克丝",
+          "age": 30,
+          "ancestry": "tiefling",
+          "appearance": "tiefling",
+          "class": "sorcerer",
+          "level": 1,
+          "hp_per_level": 5,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 8,
+            "dex": 14,
+            "con": 13,
+            "int": 12,
+            "wis": 10,
+            "cha": 17
+          },
+          "proficiencies": {
+            "skills": [
+              "deception",
+              "arcana",
+              "intimidation",
+              "persuasion"
+            ],
+            "saves": [
+              "con",
+              "cha"
+            ]
+          },
+          "ac": 12,
+          "hp": 8,
+          "attacks": [
+            {
+              "id": "nyx_ranged_1",
+              "name": "火焰箭",
+              "to_hit": 5,
+              "damage": "1d10",
+              "damage_type": "fire",
+              "range": 120
+            },
+            {
+              "id": "nyx_melee_2",
+              "name": "匕首",
+              "to_hit": 4,
+              "damage": "1d4+2",
+              "damage_type": "piercing",
+              "range": 5
+            }
+          ],
+          "resources": {
+            "charm": 0,
+            "stamina": 10,
+            "stamina_max": 10
+          },
+          "combat_role": "damage",
+          "default_mode": "follow",
+          "values": {
+            "good_evil": -1,
+            "law_chaos": -1
+          },
+          "bio": "成年提夫林女性，林中古神教团的术士，外表三十岁上下。淡紫色皮肤，弯曲的黑角，铲形尾尖，深紫色波浪长发，金色眼睛，黑红两色长袍，掌心常燃着一簇紫焰。\n\n林中古神教团派来收灯芯石的「手」。愉快、残忍、坦率得吓人：她从不假装自己是好人，也从不强迫谁——她喜欢别人自己点头。只会和恶徒线的主角同行。"
+        },
+        {
+          "id": "ivette",
+          "kind": "companion",
+          "name": "伊薇特·罗安",
+          "age": 31,
+          "ancestry": "human",
+          "appearance": "human",
+          "class": "ranger",
+          "level": 1,
+          "hp_per_level": 6,
+          "proficiency_bonus": 2,
+          "abilities": {
+            "str": 12,
+            "dex": 16,
+            "con": 13,
+            "int": 10,
+            "wis": 14,
+            "cha": 11
+          },
+          "proficiencies": {
+            "skills": [
+              "athletics",
+              "survival",
+              "perception"
+            ],
+            "saves": [
+              "str",
+              "dex"
+            ]
+          },
+          "ac": 14,
+          "hp": 11,
+          "attacks": [
+            {
+              "id": "ivette_ranged_1",
+              "name": "短弓",
+              "to_hit": 5,
+              "damage": "1d6+3",
+              "damage_type": "piercing",
+              "range": 80
+            },
+            {
+              "id": "ivette_melee_2",
+              "name": "剥皮刀",
+              "to_hit": 5,
+              "damage": "1d4+3",
+              "damage_type": "slashing",
+              "range": 5
+            }
+          ],
+          "combat_role": "damage",
+          "default_mode": "attack",
+          "values": {
+            "good_evil": 1,
+            "law_chaos": -1
+          },
+          "bio": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。\n\n嘴硬心软，记仇也记恩。黑布帮烧过她父亲的船，她这辈子不会替他们运一箱货。喜欢胆子大、手脚稳的人，讨厌说大话的人。"
+        }
+      ]
+    },
+    "playtime": {
+      "target_minutes": 30,
+      "estimated_minutes": 40.5
+    },
+    "build": {
+      "tool": "ero-studio",
+      "tool_version": "0.2.0",
+      "seed": "1",
+      "generators": {
+        "location": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.location@0.1.0",
+        "npc": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.npc@0.1.0",
+        "companion": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion@0.1.0",
+        "branch": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.branch@0.1.0",
+        "creature": "stub.creature@0.1.0",
+        "check": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check@0.1.0",
+        "encounter": "stub.encounter@0.1.0",
+        "nsfw_beat": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.nsfw_beat@0.1.0",
+        "scene": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene@0.1.0",
+        "art_slot": "stub.art_slot@0.1.0"
+      }
+    }
+  },
+  "branch_groups": [
+    {
+      "id": "bg_b01_0",
+      "beat_id": "b01",
+      "title": "账簿归谁",
+      "flag": "bg_b01_0",
+      "exclusive": true
+    }
+  ],
+  "art_style": "docs/art-bible.md",
+  "tables": {
+    "beats": [
+      {
+        "id": "b01",
+        "order": 0,
+        "kind": "hook",
+        "title": "码头上的旧账",
+        "summary": "雾钟码头「秤砣」哈尔\n葳恩\n \n哈尔说沉船「白鸥号」里藏着一本账簿，上面记着半个港口的把柄。他要你替他捞上来，价钱好商量。",
+        "optional": false,
+        "location_ids": [
+          "bell_docks"
+        ],
+        "npc_ids": [
+          "hal"
+        ],
+        "companion_ids": [
+          "wren"
+        ],
+        "check_ids": [
+          "chk_b01_0"
+        ],
+        "scene_ids": [
+          "sc_b01"
+        ],
+        "branch_group_ids": [
+          "bg_b01_0"
+        ],
+        "sets_flags": [
+          "b01_done"
+        ]
+      },
+      {
+        "id": "side_01",
+        "order": 1,
+        "kind": "side",
+        "title": "「秤砣」哈尔的私事",
+        "summary": "「秤砣」哈尔在雾钟码头拦住你，压低声音说有件事只能托付给外人：一批货在半路上不见了。答不答应、怎么查、查到之后怎么办，全看你。",
+        "optional": true,
+        "location_ids": [
+          "bell_docks"
+        ],
+        "npc_ids": [
+          "hal"
+        ],
+        "check_ids": [
+          "chk_side_01_0",
+          "chk_side_01_1"
+        ],
+        "scene_ids": [
+          "sc_side_01"
+        ],
+        "sets_flags": [
+          "side_01_done"
+        ],
+        "notes": "由目标时长自动补充的支线"
+      },
+      {
+        "id": "b02",
+        "order": 2,
+        "kind": "side",
+        "title": "潜入白鸥号",
+        "summary": "白鸥号残骸\n潮水退了一半，残骸里还有人先到一步。",
+        "optional": true,
+        "location_ids": [
+          "wreck"
+        ],
+        "check_ids": [
+          "chk_b02_0"
+        ],
+        "encounter_ids": [
+          "enc_b02_0"
+        ],
+        "scene_ids": [
+          "sc_b02"
+        ],
+        "sets_flags": [
+          "b02_done"
+        ]
+      },
+      {
+        "id": "side_02",
+        "order": 3,
+        "kind": "side",
+        "title": "白鸥号残骸夜里的动静",
+        "summary": "「秤砣」哈尔在白鸥号残骸拦住你，压低声音说有件事只能托付给外人：有人在夜里撬过后门。答不答应、怎么查、查到之后怎么办，全看你。",
+        "optional": true,
+        "location_ids": [
+          "wreck"
+        ],
+        "npc_ids": [
+          "hal"
+        ],
+        "check_ids": [
+          "chk_side_02_0",
+          "chk_side_02_1"
+        ],
+        "encounter_ids": [
+          "enc_side_02_0"
+        ],
+        "scene_ids": [
+          "sc_side_02"
+        ],
+        "sets_flags": [
+          "side_02_done"
+        ],
+        "notes": "由目标时长自动补充的支线"
+      },
+      {
+        "id": "b03",
+        "order": 4,
+        "kind": "twist",
+        "title": "账簿上的名字",
+        "summary": "雾钟码头\n「秤砣」哈尔\n账簿最后一页写着哈尔自己的名字——他欠的债比谁都多。",
+        "optional": false,
+        "location_ids": [
+          "bell_docks"
+        ],
+        "npc_ids": [
+          "hal"
+        ],
+        "check_ids": [
+          "chk_b03_0"
+        ],
+        "nsfw_beat_ids": [
+          "nsfw_b03_0"
+        ],
+        "scene_ids": [
+          "sc_b03"
+        ],
+        "moral_die": {
+          "die": "d6",
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "moral": "good",
+              "text": "你守了约，码头上的酒客们私下里多了句「那人靠得住」。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": 5
+                }
+              ],
+              "goto": {
+                "scene": "sc_b03",
+                "node": "moral_good"
+              }
+            },
+            {
+              "moral": "grey",
+              "text": "你与哈尔无声对视，彼此都明白今晚的话不会再提。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 15
+                }
+              ],
+              "goto": {
+                "scene": "sc_b03",
+                "node": "moral_grey"
+              }
+            },
+            {
+              "moral": "evil",
+              "text": "你故意在门外丢下一句风声，让旁人以为消息是别人泄的。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 45
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_black_tide",
+                  "delta": 5
+                }
+              ],
+              "goto": {
+                "scene": "sc_b03",
+                "node": "moral_evil"
+              }
+            }
+          ]
+        },
+        "sets_flags": [
+          "b03_done"
+        ]
+      },
+      {
+        "id": "b04",
+        "order": 5,
+        "kind": "resolution",
+        "title": "雾散之前",
+        "summary": "雾钟码头",
+        "optional": false,
+        "location_ids": [
+          "bell_docks"
+        ],
+        "scene_ids": [
+          "sc_b04"
+        ],
+        "variants": [
+          {
+            "path": "heroic",
+            "summary": "港务署的人接过账簿"
+          },
+          {
+            "path": "evil",
+            "summary": "黑潮帮的钱袋落在你手里"
+          }
+        ],
+        "sets_flags": [
+          "b04_done"
+        ]
+      }
+    ],
+    "bestiary": [
+      {
+        "id": "cr_thug",
+        "name": "收税打手",
+        "size": "medium",
+        "type": "humanoid",
+        "cr": "1/2",
+        "xp": 100,
+        "ac": 11,
+        "hp": 32,
+        "hp_dice": "5d8+10",
+        "speed": 30,
+        "abilities": {
+          "str": 15,
+          "dex": 11,
+          "con": 14,
+          "int": 10,
+          "wis": 10,
+          "cha": 11
+        },
+        "attacks": [
+          {
+            "id": "mace",
+            "name": "钉锤",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d6+2",
+            "damage_type": "bludgeoning",
+            "reach_ft": 5
+          }
+        ],
+        "multiattack": 2,
+        "skills": {
+          "perception": 0
+        },
+        "srd_source": "Thug",
+        "art_slot_ids": [],
+        "provenance": {
+          "generator": "stub.creature",
+          "version": "0.1.0",
+          "seed": "1/creature:cr_thug/c0",
+          "score": 1,
+          "hash": "9bd8a46b081dc89e"
+        }
+      }
+    ],
+    "branches": [
+      {
+        "id": "br_b01_0_heroic",
+        "group_id": "bg_b01_0",
+        "path": "heroic",
+        "alignment": [
+          "lawful"
+        ],
+        "title": "把账簿送去港务署",
+        "summary": "你点头答应，把白鸥号的账簿交给港务署——善意的第一步已在雾钟码头投下。",
+        "on_commit": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "good_evil",
+            "delta": 20
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "law_chaos",
+            "delta": 10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_harbor_office",
+            "delta": 10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_black_tide",
+            "delta": -10
+          }
+        ],
+        "companion_reactions": [
+          {
+            "companion": "wren",
+            "delta": 1,
+            "line": "葳恩用指尖敲了敲船栏，雨水顺着铁钩子滴到甲板：「换我也会这么做。」"
+          },
+          {
+            "companion": "lyria",
+            "delta": 1,
+            "line": "莉瑞娅把长耳贴在雾里，听见远处港务署的钟声：「换我也会这么做。」"
+          },
+          {
+            "companion": "brom",
+            "delta": 1,
+            "line": "布洛姆·霍尔特把烟斗扣在手心，火星子啪地熄灭：「换我也会这么做。」"
+          },
+          {
+            "companion": "aldina",
+            "delta": 1,
+            "line": "阿尔蒂娜把袖口里的短刀推回皮鞘，刀柄上的铜环响了一声：「换我也会这么做。」"
+          },
+          {
+            "companion": "nyx",
+            "delta": 1,
+            "line": "妮克丝把尾巴卷在靴边，尖端轻轻戳了你一下：「换我也会这么做。」"
+          },
+          {
+            "companion": "ivette",
+            "delta": 1,
+            "line": "伊薇特·罗安把披风上的雨珠抖到栏杆上，水珠砸得铁栏叮当作响：「换我也会这么做。」"
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.branch",
+          "version": "0.1.0",
+          "seed": "1/branch:br_b01_0_heroic/c1",
+          "score": 1,
+          "hash": "371bb5d279a0562e"
+        }
+      },
+      {
+        "id": "br_b01_0_evil",
+        "group_id": "bg_b01_0",
+        "path": "evil",
+        "alignment": [
+          "chaotic"
+        ],
+        "title": "把白鸥号的账本卖给黑潮帮",
+        "summary": "你告诉哈尔，这本账不交港口办公室，直接给黑潮帮换一笔更大的钱。",
+        "on_commit": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "good_evil",
+            "delta": -12
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "law_chaos",
+            "delta": -10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_harbor_office",
+            "delta": -10
+          },
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "rep_black_tide",
+            "delta": 10
+          }
+        ],
+        "companion_reactions": [
+          {
+            "companion": "wren",
+            "delta": -1,
+            "line": "葳恩冷笑一声，靴底碾了碾雾钟码头的青石：「那就别怪我日后收账。」"
+          },
+          {
+            "companion": "lyria",
+            "delta": -1,
+            "line": "莉瑞娅拄着杖，雾气沾湿了她的斗篷下摆：「我记下这一刻。」"
+          },
+          {
+            "companion": "brom",
+            "delta": -1,
+            "line": "布洛姆·霍尔特把烟斗狠狠磕在船桩上：「恶事传千里，小心被海水还回来。」"
+          },
+          {
+            "companion": "aldina",
+            "delta": -1,
+            "line": "阿尔蒂娜把袖子挽到肘弯，鱼腥味随风飘过：「回头我得重新算计一下谁才配和我共事。」"
+          },
+          {
+            "companion": "nyx",
+            "delta": -1,
+            "line": "妮克丝尾尖扫过湿木，火红的眼睛眯成一线：「记住，你先开的这道口子。」"
+          },
+          {
+            "companion": "ivette",
+            "delta": -1,
+            "line": "伊薇特·罗安把金币袋子甩回哈尔脚边，金属落地声脆：「这钱你拿去买棺材也够。」"
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.branch",
+          "version": "0.1.0",
+          "seed": "1/branch:br_b01_0_evil/c0",
+          "score": 0.992,
+          "hash": "eb84941c20686349"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "chk_b01_0",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "「秤砣」哈尔把铁钩挂在栏杆上，钩尖刮出细微的铁锈味。「看看我到底在怕什么，」他低声一笑，声音混在雾钟码头的浪声里。",
+        "success": {
+          "text": "哈尔的指尖在酒杯沿上敲出两下，眼神松动。他把账簿藏在左手袖口，往前倾身：「看来你可以先听听价钱。」",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "哈尔冷笑一声，把杯子猛地扣在桌上，酒沫溅到你袖口。「心神不宁」让你接下来的每句话都显得多余。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_b01_0_rattled",
+              "target": "pc",
+              "key": "skill:insight",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "b01",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "你把三成酬金让给了救过你一命的码头女工。哈尔目光从你的手停在她的肩上，微微点头。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "你只说了该说的，剩下的字一个没漏。哈尔把酒杯推到你面前，香气混着海藻味。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 15
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "你让旁人以为是另一位老水手走漏了消息。哈尔嘴角一动，目光落在你身后那盏摇晃的油灯上。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 45
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_black_tide",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "你两手空空离开，左肩被铁钩划出一道新口子，血渗进布料。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "哈尔没给你台阶，你自己借雾气转过身，脚步声很快被浪声吞没。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "你低声威胁后，哈尔把杯子推到桌沿，杯底与木头摩擦出刺耳的细响。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b01_0/c0",
+          "score": 1,
+          "hash": "48f16241554ed205"
+        }
+      },
+      {
+        "id": "chk_side_01_0",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 13,
+        "roller": "pc",
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "never",
+        "label": "笑着拍拍他的肩头，暗示愿意听听。",
+        "success": {
+          "text": "「秤砣」哈尔嘴角抽了抽，把半截烟蒂弹进夜潮里。他低声把沉船里那本账簿的去处告诉了你，随手把一枚油渍斑斑的铜钥匙塞进你掌心。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            },
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_hal",
+              "delta": 2
+            }
+          ]
+        },
+        "failure": {
+          "text": "「秤砣」哈尔闷哼一声，后退两步，把烟头踩灭在木板上；雾气里只剩下一个模糊的轮廓，钥匙声再没响起。",
+          "effects": [
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_hal",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "side_01",
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_01_0/c1",
+          "score": 0.997,
+          "hash": "6922c31ec0254705"
+        }
+      },
+      {
+        "id": "chk_side_01_1",
+        "kind": "skill",
+        "ability": "dex",
+        "skill": "stealth",
+        "dc": 10,
+        "roller": "pc",
+        "retry": "never",
+        "label": "压低身形，悄悄摸过去",
+        "success": {
+          "text": "你从码头湿木桩后绕到哈尔身后，衣角扫过盐渍斑斑的铁秤砣，撞得轻微的金属声被潮水声盖过。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "你脚下一滑，踢翻了半桶臭鱼腥水，哈尔猛地转头，雾钟码头的巡夜灯晃过他的眼睛。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "side_01",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "哈尔把一小袋冷硬的银币塞到你掌心，铜锈味混着海腥，雾钟码头巡查队把守住的铁门为你开了半扇。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "你接过三枚打磨过的银币，掌心贴到哈尔汗湿的袖口，钟楼敲了第三下，你转身走向雾钟码头那条最黑的巷子。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 15
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "哈尔在废账本上写下「欠人情一桩」，墨汁未干就折好塞进你胸前的皮袋，夜风卷来腐烂的海草味。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 45
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_black_tide",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "哈尔拍了拍你的肩，湿冷的掌印留在布料上，雾钟码头灯火的倒影在海面上散开一片。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "哈尔把门重重扣上，门环撞击声在雾里闷闷回荡，你一人站在盐渍斑驳的台阶上，膝盖酸痛。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "哈尔把记账的跑腿小子推到你面前，小子眼里的恨意像海潮里浸过的铁钉，你只好把臭水泼到自己靴上遮掩。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_stealth",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_01_1/c2",
+          "score": 0.996,
+          "hash": "9674488bd9ff5ed3"
+        }
+      },
+      {
+        "id": "chk_b02_0",
+        "kind": "skill",
+        "ability": "str",
+        "skill": "athletics",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "顶着暗流游进船舱",
+        "success": {
+          "text": "潮水在残破的船肋间拉出长长的回声，你屏住气把身子挤过一道裂口，右手摸到一截仍带着海藻腥味的木柱。呼出的气泡顺着脸颊向上窜，黑暗里亮起两点油灯的光——有人比你先一步。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "手指猛地一滑，匕首坠入船底，金属碰撞木板发出清脆的“叮”声，在空荡的船舱里传得老远。手臂酸麻，你退回裂口，胸口剧烈起伏，只能眼睁睁看着那点灯光灭了。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b02",
+        "srd_rule": "skill_athletics",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b02_0/c1",
+          "score": 0.999,
+          "hash": "b5bda2f9405dd65e"
+        }
+      },
+      {
+        "id": "chk_side_02_0",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "不动声色地察言观色",
+        "success": {
+          "text": "哈尔喉结滚了滚，灰蓝外套下那只原本握紧的拳头松开半分，潮湿风从裂开的船板缝里钻进来，他向你低了半寸肩。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "哈尔的嘴角猛地扯起一道冷笑，灰暗的灯光在他左颧骨投下阴影，他忽然咳了一声，把刚才话里的尾巴全咽回去。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_side_02_0_rattled",
+              "target": "pc",
+              "key": "skill:insight",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "side_02",
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_02_0/c1",
+          "score": 0.998,
+          "hash": "88e1d1a7353d65a1"
+        }
+      },
+      {
+        "id": "chk_side_02_1",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "perception",
+        "dc": 10,
+        "roller": "pc",
+        "retry": "never",
+        "label": "眯起眼，细看周遭动静",
+        "success": {
+          "text": "「秤砣」哈尔把一串湿漉漉的钥匙塞进你掌心，自己先往残骸阴影里退了两步。夜潮冲刷着船骨，发出黏湿的呼呼声；你听出两段脚步声在交错而过，其中一段明显放轻了重量。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "你拉住「秤砣」哈尔的袖口，却因手心打滑而抓空。低潮的木板吱呀一声，他的身影转瞬间没入雾里。你呼吸发紧，耳中余留的只能是水声与自己紊乱的心跳，接下来再想探听动静，每一次都比刚才更迟半拍。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_side_02_1_rattled",
+              "target": "pc",
+              "key": "skill:perception",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "side_02",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "「秤砣」哈尔把酒瓶往你手里一推，干瘪的嘴唇扯出笑，走了两步又回头点头示意，雾钟码头的夜色里谁也没再开口。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "「秤砣」哈尔把两枚沾血的铜币拍在船肋上，转身消失在雾里，只剩潮水冲刷时一阵零星的脆响。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 15
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "「秤砣」哈尔把耳语转手卖给了黑潮的人，换来一小袋压得沉的硬币；码头灯柱下，有人用帽檐遮住眼睛，不再靠近。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 45
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_black_tide",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "「秤砣」哈尔冷眼把你从头到脚打量一遍，随后在残骸旁墙根抹掉鞋底泥，路过时低声说了一句「行」字，没再多留。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "「秤砣」哈尔把湿透的布条扔进潮水里，叹口气，脚印在沙上拖出一道长痕，随即被浪头抹平。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "「秤砣」哈尔被你吼得后退一步，鼻翼抽动；白鸥号残骸上的锈钉反射着碎光，旁边刚好有两名水手探出头，目光在你和哈尔之间来回。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_perception",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_side_02_1/c0",
+          "score": 0.996,
+          "hash": "7614367a51093bcd"
+        }
+      },
+      {
+        "id": "chk_b03_0",
+        "kind": "skill",
+        "ability": "int",
+        "skill": "investigation",
+        "dc": 13,
+        "roller": "pc",
+        "retry": "never",
+        "label": "翻查线索，找出破绽",
+        "success": {
+          "text": "苔痕浸透了破木板，你膝盖跪得发麻，账簿最后一页在指尖泛黄。哈尔的名字像盐粒一样刺着皮肤。",
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 30
+            }
+          ]
+        },
+        "failure": {
+          "text": "指尖一滑，残书砸在船肋上，清脆的回响惊飞了两只水耗子。之后每一页都像长了眼睛。",
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "chk_b03_0_rattled",
+              "target": "pc",
+              "key": "skill:investigation",
+              "delta": -1,
+              "duration": "scene",
+              "label": "心神不宁"
+            }
+          ]
+        },
+        "beat_id": "b03",
+        "moral_die": {
+          "die": "d6",
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "check": "success",
+              "moral": "good",
+              "text": "你把一张沾水的布巾递给颤颤的拾荒妇，她没敢抬头就走了。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "grey",
+              "text": "布洛姆递来一个结实的油布包，里面是三枚还温的硬币。",
+              "effects": [
+                {
+                  "op": "gold",
+                  "delta": 15
+                }
+              ]
+            },
+            {
+              "check": "success",
+              "moral": "evil",
+              "text": "哈尔在雾钟码头的人堆里被你盯得低下了头，那一幕被不少眼睛看见。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -5
+                },
+                {
+                  "op": "gold",
+                  "delta": 45
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_black_tide",
+                  "delta": 5
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "good",
+              "text": "你摇头不接他半句客套，话虽冰，却句句都是实情。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "grey",
+              "text": "失足踩碎一板朽木，你默不作声地拍掉衣角，落荒而走。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "check": "failure",
+              "moral": "evil",
+              "text": "你把「秤砣」两个字咬得生响，码头的人都记住了这张脸。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "rep_harbor_office",
+                  "delta": -5
+                }
+              ]
+            }
+          ]
+        },
+        "srd_rule": "skill_investigation",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.check",
+          "version": "0.1.0",
+          "seed": "1/check:chk_b03_0/c0",
+          "score": 0.996,
+          "hash": "cdd7ef0e7779ff6b"
+        }
+      },
+      {
+        "id": "chk_nsfw_b03_0_a",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "persuasion",
+        "dc": 10,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b03",
+        "srd_rule": "skill_persuasion",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b03_0/c1",
+          "score": 0.956,
+          "hash": "9110ce2e5b17a2ab"
+        }
+      },
+      {
+        "id": "chk_nsfw_b03_0_b",
+        "kind": "skill",
+        "ability": "cha",
+        "skill": "deception",
+        "dc": 12,
+        "stat_bonus": [
+          "charm"
+        ],
+        "retry": "after_rest",
+        "success": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "charm",
+              "delta": 1
+            }
+          ]
+        },
+        "failure": {
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ]
+        },
+        "beat_id": "b03",
+        "srd_rule": "skill_deception",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b03_0/c1",
+          "score": 0.956,
+          "hash": "2629a88cd84f8f6c"
+        }
+      },
+      {
+        "id": "chk_nsfw_b03_0_alt",
+        "kind": "skill",
+        "ability": "wis",
+        "skill": "insight",
+        "dc": 9,
+        "retry": "after_rest",
+        "success": {
+          "effects": []
+        },
+        "failure": {
+          "effects": []
+        },
+        "beat_id": "b03",
+        "srd_rule": "skill_insight",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b03_0/c1",
+          "score": 0.956,
+          "hash": "d509def57385a69c"
+        }
+      }
+    ],
+    "companions": [
+      {
+        "id": "wren",
+        "name": "葳恩",
+        "ancestry": "human",
+        "adult": true,
+        "age": 23,
+        "apparent_age": 23,
+        "class": "rogue",
+        "background": "urchin",
+        "level": 3,
+        "abilities": {
+          "str": 8,
+          "dex": 15,
+          "con": 14,
+          "int": 12,
+          "wis": 13,
+          "cha": 10
+        },
+        "hp_max": 24,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "shortsword",
+            "name": "短剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d6+2",
+            "damage_type": "piercing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "dex",
+          "int"
+        ],
+        "skills": [
+          "stealth",
+          "sleight_of_hand",
+          "perception",
+          "deception"
+        ],
+        "combat_role": [
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "lowest_hp",
+            "nearest"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "dry_wit",
+          "sample_lines": [
+            "「油灯那点光都骗不了我，何况是你的眼睛。」",
+            "「我只要铜板，不收眼泪。」",
+            "「别用那种眼神看我，秤砣可是会收费的。」"
+          ]
+        },
+        "motivation": "想从雾钟码头偷走最后一本哈儿的手账，好拿到黑潮赏金换取离开港口的船票，却不愿把你卷进来。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "「灯一灭，刀先动。」"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "「咳……血腥味比咸水还冲，别让我白流。」"
+          },
+          {
+            "trigger": "victory",
+            "line": "「又一次，我们活着，他们沉了。」"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "「你要是再碰我，我就把这把匕首当枕头。」"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "chaotic"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_wren",
+        "art_slot_ids": [
+          "wren.portrait",
+          "wren.bust",
+          "wren.full"
+        ],
+        "nsfw_prefs": [
+          "temptation"
+        ],
+        "pronouns": "she/her",
+        "bio": "她十三岁起便在白鸥号的货舱缝隙里讨生活，如今仍是那个能把身子缩进半桶咸水的女孩，只不过手里多了一把淬过松脂的匕首。哈尔知道她的底细，却留她一命，因为她肯帮他对来往商船做账外眼。夜里她把赚到的每一枚银子藏进左靴，只为攒够与潮水一起离开的路费。",
+        "appearance": "Slight 23-year-old woman with sun-browned skin, a faint scar along her left jaw, dark wet hair tied back with frayed cord, wearing a patched leather vest over a salt-stained linen shirt and fingerless gloves.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:wren/c0",
+          "score": 1,
+          "hash": "470eeabfb99aae6b"
+        }
+      },
+      {
+        "id": "lyria",
+        "name": "莉瑞娅",
+        "ancestry": "wood_elf",
+        "adult": true,
+        "age": 128,
+        "apparent_age": 28,
+        "class": "ranger",
+        "background": "outlander",
+        "level": 3,
+        "abilities": {
+          "str": 15,
+          "dex": 14,
+          "con": 13,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp_max": 25,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longbow",
+            "name": "长弓",
+            "kind": "ranged",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "piercing",
+            "range_ft": [
+              150,
+              600
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "dex"
+        ],
+        "skills": [
+          "perception",
+          "stealth",
+          "survival",
+          "athletics"
+        ],
+        "combat_role": [
+          "tank",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "dry_wit",
+          "sample_lines": [
+            "「雾里船铃响得再急，也挡不住刀锋的声音。」",
+            "「你若真打算跟秤砣打交道，就别把背脊留给我看。」",
+            "「苦酒入口三分，玩笑也得七分真。」"
+          ]
+        },
+        "motivation": "以「白鸥号残骸」里那块黑潮信物，换取在雾钟码头的栖身之所；若代价是与主角同流或相背，她都会衡量。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "「别让我挡刀，你自己也记得喘口气。」"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "「这点伤……比雾更凉。」"
+          },
+          {
+            "trigger": "victory",
+            "line": "「血洗甲板，接下来轮到数筹码。」"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "「别急着谢我；要谢，给我个不带刀的拥抱。」"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "chaotic"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_lyria",
+        "art_slot_ids": [
+          "lyria.portrait",
+          "lyria.bust",
+          "lyria.full"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "she/her",
+        "bio": "莉瑞娅在雾钟码头已藏身二十年，靠猎杀越过暗礁的走私船维生。她与「秤砣」哈尔素有交易，却在一次走私血战里失手，让哈尔扣下了她唯一的护身信物。她清楚主角也在觊觎那枚黑潮信物，因此既想借力夺回，又不愿把整条命押在陌生人的船上。",
+        "appearance": "Lithe wood elf ranger, 128 but looks early 20s, sharp green eyes and wind-tangled auburn hair; sun-browned skin, faint salt scars along collarbones, wearing salt-stained leathers and a frayed green cloak; carries a recurved bow and twin daggers.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:lyria/c0",
+          "score": 0.993,
+          "hash": "1ebbc8797ffc7e32"
+        }
+      },
+      {
+        "id": "brom",
+        "name": "布洛姆·霍尔特",
+        "ancestry": "human",
+        "adult": true,
+        "age": 38,
+        "apparent_age": 38,
+        "class": "fighter",
+        "background": "soldier",
+        "level": 3,
+        "abilities": {
+          "str": 15,
+          "dex": 14,
+          "con": 13,
+          "int": 10,
+          "wis": 12,
+          "cha": 8
+        },
+        "hp_max": 25,
+        "ac": 16,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longsword",
+            "name": "长剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "slashing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "con"
+        ],
+        "skills": [
+          "athletics",
+          "intimidation",
+          "perception",
+          "survival"
+        ],
+        "combat_role": [
+          "controller",
+          "tank",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "blunt",
+          "sample_lines": [
+            "「钱拿到，活儿做了，别问我剩下的事。」",
+            "「白鸥号底下那片水，比你想象的要浅，也比你想象的要深。」",
+            "「走不走，我数到三。」"
+          ]
+        },
+        "motivation": "用薪资和信誉换取自由，摆脱黑潮帮欠下的血债，不想再被过去束缚。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "「别挡我刀口。」"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "「疼归疼，账不能不清。」"
+          },
+          {
+            "trigger": "victory",
+            "line": "「收钱办事，完活。」"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "「今晚的酒钱算你的，明天别找我。」"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "lawful"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_brom",
+        "art_slot_ids": [
+          "brom.portrait",
+          "brom.bust",
+          "brom.full"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "he/him",
+        "bio": "布洛姆·霍尔特曾在雾钟码头私军里当了十二年刀锋，左臂被黑潮帮的铁钩割下三根指骨后退役，如今靠替港口办公室运送‘不方便公开’的货物维持生计。他表面上只谈价钱，实则暗中调查当年出卖他的人是否还藏在白鸥号残骸里。",
+        "appearance": "Broad-shouldered human male in his late thirties, heavy black stubble, scarred left forearm wrapped in salt-stained leather, dark oilskin coat unbuttoned over a sweat-darkened tunic, eyes the color of low-tide mud.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:brom/c0",
+          "score": 0.994,
+          "hash": "9de87edf165b1267"
+        }
+      },
+      {
+        "id": "aldina",
+        "name": "阿尔蒂娜",
+        "ancestry": "human",
+        "adult": true,
+        "age": 30,
+        "apparent_age": 28,
+        "class": "paladin",
+        "background": "noble",
+        "level": 3,
+        "abilities": {
+          "str": 15,
+          "dex": 8,
+          "con": 14,
+          "int": 10,
+          "wis": 13,
+          "cha": 12
+        },
+        "hp_max": 28,
+        "ac": 16,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longsword",
+            "name": "长剑",
+            "kind": "melee",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "slashing",
+            "reach_ft": 5
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "wis",
+          "cha"
+        ],
+        "skills": [
+          "athletics",
+          "intimidation",
+          "persuasion",
+          "religion"
+        ],
+        "combat_role": [
+          "controller",
+          "tank",
+          "support"
+        ],
+        "ai": {
+          "default_stance": "defend",
+          "target_priority": [
+            "attacking_pc",
+            "nearest"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "melancholic",
+          "sample_lines": [
+            "这块铁十字架曾经是海鸥号的桅灯……如今只剩下星光照亮伤口。",
+            "我把誓约系在刀柄上，却让它在盐风里生锈。",
+            "如果你也想把心埋进泥沙，就别指望我替你挖出来。"
+          ]
+        },
+        "motivation": "她渴望赎清海盗生涯的血债，却不愿让复仇火焰再吞噬新伙伴；你的正义之路若与她和解，她就会随你踏上救赎，却可能因此失去黑潮暗线里的庇护。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "刀光起时，别让血溅到白鸥号的名字上。"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "我还能握紧誓约……至少这一次。"
+          },
+          {
+            "trigger": "victory",
+            "line": "海水又吞下一把刀，却吐不出旧日的罪。"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "今夜潮声会替我们守口如瓶，只要你不后悔。"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "lawful",
+            "good"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_aldina",
+        "art_slot_ids": [
+          "aldina.portrait",
+          "aldina.bust",
+          "aldina.full"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "she/her",
+        "bio": "阿尔蒂娜曾在雾钟码头私运军械，亲手送走三条走私船，却也亲眼目睹船上俘虏溺亡。三十岁的她戴着破誓者的铁十字架，意图以圣洁之名庇护码头的流民，却因黑潮余党的威胁而迟疑不前。",
+        "appearance": "A tall, broad-shouldered woman of thirty with a sun-browned complexion, dark auburn hair bound in a salt-stiff braid, and a jagged iron cross resting against her breastplate; her eyes are storm-grey and bear a constant trace of salt wind.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:aldina/c2",
+          "score": 0.994,
+          "hash": "47cff5a76c97003b"
+        }
+      },
+      {
+        "id": "nyx",
+        "name": "妮克丝",
+        "ancestry": "tiefling",
+        "adult": true,
+        "age": 30,
+        "apparent_age": 30,
+        "class": "sorcerer",
+        "background": "charlatan",
+        "level": 3,
+        "abilities": {
+          "str": 8,
+          "dex": 14,
+          "con": 13,
+          "int": 12,
+          "wis": 10,
+          "cha": 15
+        },
+        "hp_max": 17,
+        "ac": 12,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "fire_bolt",
+            "name": "火焰箭",
+            "kind": "spell",
+            "to_hit": 4,
+            "damage": "1d10",
+            "damage_type": "fire",
+            "range_ft": [
+              120,
+              120
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "con",
+          "cha"
+        ],
+        "skills": [
+          "arcana",
+          "deception",
+          "persuasion",
+          "sleight_of_hand"
+        ],
+        "spells": [
+          {
+            "id": "fire_bolt",
+            "level": 0
+          },
+          {
+            "id": "magic_missile",
+            "level": 1,
+            "slots_per_long_rest": 3
+          },
+          {
+            "id": "charm_person",
+            "level": 1,
+            "slots_per_long_rest": 3
+          }
+        ],
+        "combat_role": [
+          "striker",
+          "controller"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "caster",
+            "highest_threat"
+          ],
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "dry_wit",
+          "sample_lines": [
+            "「货真价实的烈焰，可不只是用来照明的，亲爱的。」",
+            "「我能让你活，也能让你活得更贵。」",
+            "「别眨眼，不然你会错过我最漂亮的一手。」"
+          ]
+        },
+        "motivation": "在雾钟码头夜色中赌出一条能通往黑潮会的新身份，必要时不惜用主角做筹码。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "「小心，别让我的火沾到你——除非你想尝尝。」"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "「……别让我在这儿化成灰烬。」"
+          },
+          {
+            "trigger": "victory",
+            "line": "「烟散得真快，留下的只有灰和钱。」"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "「皮肤烫得像刚出炉的铜币……想再来一次吗？」"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "chaotic"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_nyx",
+        "art_slot_ids": [
+          "nyx.portrait",
+          "nyx.bust",
+          "nyx.full"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "she/her",
+        "bio": "妮克丝自称来自旧日船难的幸存者，其实她早已把身世换了三遍。三十年来她用火焰和谎言在黑白之间讨生活，只在港口酒馆里留下一个讳莫如深的微笑。",
+        "appearance": "Adult tiefling woman, 30, lithe and scarred, dusky skin, curling obsidian horns and a restless ember tail; violet eyes half-hidden by wind-tousled black hair, wearing a soot-stained crimson coat and dark leather corset.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:nyx/c2",
+          "score": 0.994,
+          "hash": "c2e857d3ecbd0d6e"
+        }
+      },
+      {
+        "id": "ivette",
+        "name": "伊薇特·罗安",
+        "ancestry": "human",
+        "adult": true,
+        "age": 31,
+        "apparent_age": 29,
+        "class": "ranger",
+        "background": "sailor",
+        "level": 3,
+        "abilities": {
+          "str": 12,
+          "dex": 15,
+          "con": 14,
+          "int": 10,
+          "wis": 13,
+          "cha": 8
+        },
+        "hp_max": 28,
+        "ac": 14,
+        "proficiency_bonus": 2,
+        "attacks": [
+          {
+            "id": "longbow",
+            "name": "长弓",
+            "kind": "ranged",
+            "to_hit": 4,
+            "damage": "1d8+2",
+            "damage_type": "piercing",
+            "range_ft": [
+              150,
+              600
+            ]
+          }
+        ],
+        "speed": 30,
+        "saving_throws": [
+          "str",
+          "dex"
+        ],
+        "skills": [
+          "perception",
+          "stealth",
+          "survival",
+          "insight"
+        ],
+        "combat_role": [
+          "support",
+          "striker"
+        ],
+        "ai": {
+          "default_stance": "attack",
+          "target_priority": [
+            "lowest_hp",
+            "nearest"
+          ],
+          "heal_threshold": 0.4,
+          "retreat_threshold": 0.2
+        },
+        "voice": {
+          "style": "dry_wit",
+          "sample_lines": [
+            "「雾气比你还爱遮遮掩掩。」",
+            "「再不走，我可真把你当货物卖了。」",
+            "「我这把弓只射想射的人。」"
+          ]
+        },
+        "motivation": "她想逃离黑潮，把兄弟的尸骨从白鸥号残骸里带回，却不愿靠任何帮派。",
+        "banter": [
+          {
+            "trigger": "combat_start",
+            "line": "「别挡我箭。」"
+          },
+          {
+            "trigger": "low_hp",
+            "line": "「你要是敢走，我就把你留在这儿喂鱼。」"
+          },
+          {
+            "trigger": "victory",
+            "line": "「又欠我一次。」"
+          },
+          {
+            "trigger": "nsfw_after",
+            "line": "「别把喘息当承诺。」"
+          }
+        ],
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "chaotic"
+          ]
+        },
+        "recruit": {
+          "beat_id": "b01",
+          "carried": true
+        },
+        "relationship_id": "rel_pc_ivette",
+        "art_slot_ids": [
+          "ivette.portrait",
+          "ivette.bust",
+          "ivette.full"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "she/her",
+        "bio": "伊薇特·罗安在雾钟码头以走私小生意糊口。雾季里，她必须在码头官署和黑潮之间走钢丝，才能保住兄弟未被发现的墓地。",
+        "appearance": "A weathered 31-year-old woman with sun-darkened skin, short-cropped black hair, and a lean, wiry frame; her sea-green eyes are half-lidded and her mouth carries a constant half-smile; leather brigandine under a salt-stained cloak, a short recurve bow slung across her back.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:ivette/c0",
+          "score": 0.991,
+          "hash": "8d5b99b46f025c25"
+        }
+      }
+    ],
+    "encounters": [
+      {
+        "id": "enc_b02_0",
+        "name": "收税打手",
+        "beat_id": "b02",
+        "location_id": "wreck",
+        "difficulty": "medium",
+        "party": {
+          "size": 2,
+          "level": 3
+        },
+        "budget": {
+          "threshold_xp": 300,
+          "adjusted_xp": 150,
+          "raw_xp": 100,
+          "multiplier": 1.5,
+          "simulated_win": 0.965
+        },
+        "enemies": [
+          {
+            "creature_id": "cr_thug",
+            "count": 1
+          }
+        ],
+        "terrain": [
+          "open_ground",
+          "trees_half_cover"
+        ],
+        "surprise": "none",
+        "can_flee": true,
+        "on_victory": {
+          "goto": {
+            "scene": "sc_b02",
+            "node": "enc_b02_0_won"
+          },
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 100
+            },
+            {
+              "op": "gold",
+              "delta": 15
+            }
+          ]
+        },
+        "on_defeat": {
+          "goto": {
+            "scene": "sc_b02",
+            "node": "enc_b02_0_lost"
+          },
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -2
+            }
+          ]
+        },
+        "provenance": {
+          "generator": "stub.encounter",
+          "version": "0.1.0",
+          "seed": "1/encounter:enc_b02_0/c0",
+          "score": 0.972,
+          "hash": "a394112d2b1ef711"
+        }
+      },
+      {
+        "id": "enc_side_02_0",
+        "name": "收税打手",
+        "beat_id": "side_02",
+        "location_id": "wreck",
+        "difficulty": "medium",
+        "party": {
+          "size": 2,
+          "level": 3
+        },
+        "budget": {
+          "threshold_xp": 300,
+          "adjusted_xp": 150,
+          "raw_xp": 100,
+          "multiplier": 1.5,
+          "simulated_win": 0.964
+        },
+        "enemies": [
+          {
+            "creature_id": "cr_thug",
+            "count": 1
+          }
+        ],
+        "terrain": [
+          "open_ground",
+          "trees_half_cover"
+        ],
+        "surprise": "none",
+        "can_flee": true,
+        "on_victory": {
+          "goto": {
+            "scene": "sc_side_02",
+            "node": "enc_side_02_0_won"
+          },
+          "effects": [
+            {
+              "op": "xp",
+              "amount": 100
+            },
+            {
+              "op": "gold",
+              "delta": 15
+            }
+          ]
+        },
+        "on_defeat": {
+          "goto": {
+            "scene": "sc_side_02",
+            "node": "enc_side_02_0_lost"
+          },
+          "effects": [
+            {
+              "op": "stat",
+              "target": "pc",
+              "stat": "stamina",
+              "delta": -2
+            }
+          ]
+        },
+        "provenance": {
+          "generator": "stub.encounter",
+          "version": "0.1.0",
+          "seed": "1/encounter:enc_side_02_0/c0",
+          "score": 0.847,
+          "hash": "be40528fb5946a22"
+        }
+      }
+    ],
+    "flags": [
+      {
+        "id": "aldina_beat2",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_beat3",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_left_ch3",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_met_road",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "aldina_sworn",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "anchor_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "b01_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b02_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b03_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "b04_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "bg_b01_0",
+        "type": "string",
+        "default": "",
+        "scope": "chapter"
+      },
+      {
+        "id": "bloodline_hidden_infernal",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "bought_hull_tip",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "bought_sharkskin",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_arc_dark",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_arc_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_arc_good",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_asked_no",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_declined",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_found",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_night_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_took_money",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "brom_turned_down",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ch02_imported",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter1_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter2_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter3_ending",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "chapter3_result",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "companion_chosen",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "counted_lookouts",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ivette_joined",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ivette_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "karan_at_ship",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "karan_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "knows_selin_brother",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "knows_ship_hold",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "lamp_dark",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "lyria_betrayed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "m3_haggled",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "m3_job_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "met_hal",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "met_vessa",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "mordrey_jailed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "natalia_partner",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "nyx_pact",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_mordrey",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_natalia",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "owes_vessa",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "path",
+        "type": "string",
+        "default": "undecided",
+        "scope": "campaign"
+      },
+      {
+        "id": "rel_pc_aldina_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_aldina_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_brom_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_brom_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_hal_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_hal_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ivette_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_ivette_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_lyria_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_lyria_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_nyx_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_nyx_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_wren_intimate",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "rel_pc_wren_warm",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "selin_ally",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_asked_no",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_fate",
+        "type": "string",
+        "default": "",
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_flirted",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_met",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_night_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "selin_turned_down",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ship_burned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "ship_damaged",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "side_01_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "side_02_done",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "vessa_deposed",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_fifth",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_hostile",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_job",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_lover",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_night_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_partner",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_spurned",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_suspicious",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "vessa_table_done",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "watch_alerted",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_bonded",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      },
+      {
+        "id": "wren_left",
+        "type": "bool",
+        "default": false,
+        "scope": "campaign"
+      }
+    ],
+    "locations": [
+      {
+        "id": "bell_docks",
+        "name": "雾钟码头",
+        "description": "雾气裹着咸味，像块湿布把石板压得乌沉。卸货的绳索在守卫靴边刮出一声闷响。",
+        "kind": "exterior",
+        "exits": [
+          {
+            "to": "wreck",
+            "label": "走近白鸥号残骸"
+          }
+        ],
+        "ambient_tags": [
+          "night_air",
+          "music"
+        ],
+        "rest": "none",
+        "bg_art_slot": "bell_docks.scene_bg",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.location",
+          "version": "0.1.0",
+          "seed": "1/location:bell_docks/c0",
+          "score": 1,
+          "hash": "6f5ceac7a4d0ed79"
+        }
+      },
+      {
+        "id": "wreck",
+        "name": "白鸥号残骸",
+        "description": "夜里，船壳缝隙漏进的海风把火把吹得歪歪扭扭，阴影把断桅投成一张张扭曲的嘴脸。水珠从顶板裂缝坠落，砸在你靴底，像在数着心跳。",
+        "kind": "dungeon",
+        "parent_id": "bell_docks",
+        "exits": [
+          {
+            "to": "bell_docks",
+            "label": "前往雾钟码头"
+          }
+        ],
+        "ambient_tags": [
+          "night_air",
+          "rain"
+        ],
+        "rest": "none",
+        "bg_art_slot": "wreck.scene_bg",
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.location",
+          "version": "0.1.0",
+          "seed": "1/location:wreck/c1",
+          "score": 0.993,
+          "hash": "afbd580e3b66880b"
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "hal",
+        "name": "「秤砣」哈尔",
+        "ancestry": "human",
+        "adult": true,
+        "age": 46,
+        "apparent_age": 46,
+        "role": "中间人",
+        "motivation": "想在雾钟码头的灰色链条中成为唯一能把黑潮走私货送到港务官面前的人，从而同时收割双方的报酬。",
+        "secret": "哈尔实际上是黑潮在港务官内部安插的耳目，若玩家揭穿此点，他会把黑潮给他的酬劳再转手卖给港务官，以此换取更深的信任。",
+        "voice": {
+          "style": "dry_wit",
+          "sample_lines": [
+            "一枚金币买你今天不问来路，再加一枚买我闭嘴。",
+            "白鸥号沉得够深了，可它上面的东西还漂着呢。",
+            "我只管把东西送到你手里，至于你要不要沾血，那是你自己的事。"
+          ]
+        },
+        "home_location_id": "bell_docks",
+        "attitude": "indifferent",
+        "art_slot_ids": [
+          "hal.portrait",
+          "hal.bust"
+        ],
+        "nsfw_prefs": [],
+        "pronouns": "he/him",
+        "alignment": {
+          "lean": "neutral",
+          "tags": [
+            "chaotic",
+            "evil"
+          ]
+        },
+        "bio": "「秤砣」哈尔在雾钟码头二十年，从不亲自下水，却能把任何能装进木桶的东西漂上岸。他双手沾满柏油与廉价朗姆酒的味道，却笑得像一个只卖秤的人。港务官给他船期，黑潮给他消息，他把两者都称过一遍，再卖出最高的那份。",
+        "appearance": "A 46-year-old sun-baked human man, stocky, with oil-stained knuckles and a crooked grin; wearing a salt-stiff canvas coat, a dented brass scale dangling from his belt.",
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.npc",
+          "version": "0.1.0",
+          "seed": "1/npc:hal/c0",
+          "score": 1,
+          "hash": "8ae52976a2f4b78b"
+        }
+      }
+    ],
+    "nsfw_beats": [
+      {
+        "id": "nsfw_b03_0",
+        "beat_id": "b03",
+        "scene_id": "sc_b03",
+        "location_id": "bell_docks",
+        "title": "接下葳恩递来的那杯酒",
+        "summary": "雾钟码头酒馆里，葳恩把杯沿碰上你的指节，等着你喝下去——那目光里藏着今晚的赌注，只等你给个准信。",
+        "participants": [
+          "wren"
+        ],
+        "consent": true,
+        "framing": "warm",
+        "tags": [
+          "temptation",
+          "tease"
+        ],
+        "intensity": 2,
+        "mechanic": {
+          "type": "choice",
+          "approaches": [
+            {
+              "id": "nsfw_b03_0_a",
+              "label": "放慢节奏，先陪葳恩说说心里话",
+              "check_id": "chk_nsfw_b03_0_a",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            {
+              "id": "nsfw_b03_0_b",
+              "label": "欲擒故纵，偏不让葳恩如愿",
+              "check_id": "chk_nsfw_b03_0_b",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            }
+          ]
+        },
+        "costs": [
+          {
+            "op": "stat",
+            "target": "pc",
+            "stat": "stamina",
+            "delta": -1
+          }
+        ],
+        "outcomes": {
+          "success": {
+            "text": "酒馆后窗半掩，外面海风吹过松油味。葳恩把掌心覆在你手背上，指腹慢慢摩挲那道旧刀疤，等着你先开口。你手指反握住她的手腕，拇指按在脉搏处，感受到她心跳突然急了半拍。葳恩笑了一声，把脸埋进你肩窝，鼻息烫得像新斟的麦酒。「你先点头，我就把窗帘放下来。」",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "charm",
+                "delta": 1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b03_0_afterglow",
+                "target": "pc",
+                "key": "skill:persuasion",
+                "delta": 1,
+                "duration": "long_rest",
+                "label": "余韵"
+              },
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_wren",
+                "delta": 3
+              }
+            ]
+          },
+          "failure": {
+            "text": "葳恩把你的手轻轻放回自己膝盖，掌心还留着一点酒的暖意。她拍了拍你手背：「下回吧，明天码头还得早起。」",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              },
+              {
+                "op": "modifier",
+                "id": "nsfw_b03_0_flustered",
+                "target": "pc",
+                "key": "skill:insight",
+                "delta": -1,
+                "duration": "scene",
+                "label": "面红耳赤"
+              }
+            ]
+          }
+        },
+        "refusal": {
+          "label": "退到门边，对葳恩说你今晚只想一个人待着",
+          "text": "门闩“吱”了一声，葳恩没追过来，只是把杯里的酒一口饮尽：「随你，雾钟码头从来不缺愿意陪酒的人。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "relationship": "rel_pc_wren",
+              "delta": -1
+            }
+          ]
+        },
+        "alternate": {
+          "label": "推开窗，让夜风把这股热劲吹散，再和葳恩聊下去",
+          "check_id": "chk_nsfw_b03_0_alt",
+          "success": {
+            "text": "冷风灌进窗缝，带着咸味的海藻。你把两只空杯并排摆到窗台，葳恩先开口把「秤砣」哈尔的名字列了一遍，语气比刚才清醒多了。",
+            "effects": [
+              {
+                "op": "relationship",
+                "relationship": "rel_pc_wren",
+                "delta": 2
+              },
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ]
+          },
+          "failure": {
+            "text": "风把桌上账本吹翻了一页，葳恩把杯子推到一边，笑得有些疲惫：「今晚不说了，明天再谈。」",
+            "effects": [
+              {
+                "op": "stat",
+                "target": "pc",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ]
+          }
+        },
+        "repeatable": "once",
+        "moral_die": {
+          "weights": {
+            "good": 2,
+            "grey": 2,
+            "evil": 2
+          },
+          "table": [
+            {
+              "moral": "good",
+              "text": "葳恩睡着后，你把她滑落的斗篷重新盖到肩头，自己倚在门框守到天明。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "grey",
+              "text": "两人半靠在椅背上笑着把酒瓶见底，像两个只偷了半日清闲的码头闲汉。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "stamina",
+                  "delta": 1
+                }
+              ]
+            },
+            {
+              "moral": "evil",
+              "text": "她睡得沉时，你把她藏在靴子里的信封翻出来看了几行，重新塞回原处。",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "good_evil",
+                  "delta": -3
+                },
+                {
+                  "op": "stat",
+                  "target": "pc",
+                  "stat": "charm",
+                  "delta": 2
+                }
+              ]
+            }
+          ]
+        },
+        "art_slot_ids": [
+          "nsfw_b03_0.cg"
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.nsfw_beat",
+          "version": "0.1.0",
+          "seed": "1/nsfw_beat:nsfw_b03_0/c1",
+          "score": 0.956,
+          "hash": "2ae58505691d8bfb"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel_pc_hal",
+        "a": "pc",
+        "b": "hal",
+        "kind": "affinity",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_hal_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_hal_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.npc",
+          "version": "0.1.0",
+          "seed": "1/npc:hal/c0",
+          "score": 1,
+          "hash": "7234a7a8b2f82b7d"
+        }
+      },
+      {
+        "id": "rel_pc_wren",
+        "a": "pc",
+        "b": "wren",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_wren_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_wren_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:wren/c0",
+          "score": 1,
+          "hash": "3a73cd5f1cdee6e6"
+        }
+      },
+      {
+        "id": "rel_pc_lyria",
+        "a": "pc",
+        "b": "lyria",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_lyria_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_lyria_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:lyria/c0",
+          "score": 0.993,
+          "hash": "fbff74287e5a1d14"
+        }
+      },
+      {
+        "id": "rel_pc_brom",
+        "a": "pc",
+        "b": "brom",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_brom_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_brom_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:brom/c0",
+          "score": 0.994,
+          "hash": "8ea4cdb462bc7272"
+        }
+      },
+      {
+        "id": "rel_pc_aldina",
+        "a": "pc",
+        "b": "aldina",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_aldina_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_aldina_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:aldina/c2",
+          "score": 0.994,
+          "hash": "b15b53928a91f83a"
+        }
+      },
+      {
+        "id": "rel_pc_nyx",
+        "a": "pc",
+        "b": "nyx",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_nyx_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_nyx_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:nyx/c2",
+          "score": 0.994,
+          "hash": "94f6fdc965d12bcc"
+        }
+      },
+      {
+        "id": "rel_pc_ivette",
+        "a": "pc",
+        "b": "ivette",
+        "kind": "romance",
+        "initial": 0,
+        "min": -10,
+        "max": 20,
+        "thresholds": [
+          {
+            "value": 5,
+            "label": {
+              "en": "Warm",
+              "zh": "亲近"
+            },
+            "sets_flag": "rel_pc_ivette_warm"
+          },
+          {
+            "value": 12,
+            "label": {
+              "en": "Intimate",
+              "zh": "亲密"
+            },
+            "sets_flag": "rel_pc_ivette_intimate"
+          }
+        ],
+        "provenance": {
+          "generator": "character.recorded:openai-compatible:grok-4-1-fast-non-reasoning.companion",
+          "version": "0.1.0",
+          "seed": "1/companion:ivette/c0",
+          "score": 0.991,
+          "hash": "95d69918bb455536"
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "id": "sc_b01",
+        "title": "码头上的旧账",
+        "beat_id": "b01",
+        "location_id": "bell_docks",
+        "trigger": {
+          "type": "manual"
+        },
+        "bg_art_slot": "bell_docks.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾气拂过雾钟码头的铁栏，锈味混着咸风。哈尔把一块裹了油布的木盒推到你手边，目光在盒沿停留片刻，像在计算哪句话能换来更多的沉默。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "hal",
+            "portrait_slot": "hal.portrait",
+            "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔的声音压得很低，杯沿的酒痕还没干。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_hal",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "哈尔抱着胳膊等你开口，码头嘈杂像被一根绳子勒紧了，只剩海浪拍击木桩的闷响。",
+            "choices": [
+              {
+                "id": "c_br_b01_0_heroic",
+                "text": "把账簿送去港务署",
+                "path": "heroic",
+                "alignment": [
+                  "lawful"
+                ],
+                "requires": {
+                  "branch_group": "bg_b01_0",
+                  "decided": false
+                },
+                "effects": [
+                  {
+                    "op": "branch",
+                    "branch": "br_b01_0_heroic"
+                  }
+                ],
+                "goto": {
+                  "node": "br_b01_0_heroic_commit"
+                }
+              },
+              {
+                "id": "c_br_b01_0_evil",
+                "text": "把白鸥号的账本卖给黑潮帮",
+                "path": "evil",
+                "alignment": [
+                  "chaotic"
+                ],
+                "requires": {
+                  "branch_group": "bg_b01_0",
+                  "decided": false
+                },
+                "effects": [
+                  {
+                    "op": "branch",
+                    "branch": "br_b01_0_evil"
+                  }
+                ],
+                "goto": {
+                  "node": "br_b01_0_evil_commit"
+                }
+              },
+              {
+                "id": "c_chk_b01_0",
+                "text": "[洞悉·难度13·道德骰] 接过铁钩，看看他到底在怕什么",
+                "once": true,
+                "check_id": "chk_b01_0",
+                "on_success": {
+                  "node": "chk_b01_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b01_0_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "朝哈尔点点头，起身离开雾钟码头",
+                "requires": {
+                  "branch_group": "bg_b01_0",
+                  "decided": true
+                },
+                "show_locked": true,
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "br_b01_0_heroic_commit",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩指尖敲了敲船栏，雨水沿着铁钩滴到甲板，发出一下一下清脆的脆响。「换我也会这么做。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "br_b01_0_evil_commit",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩冷笑一声，靴底碾了碾青石地上的雨水。「那就别怪我日后收账。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b01_0_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "哈尔指尖在酒杯沿上敲了两下，眼神稍稍松动。他把账簿往左袖一藏，身体往前倾：「看来你可以先听听价钱。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b01_0_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "哈尔冷笑一声，把杯子猛扣在桌上，酒沫溅到你袖口，湿凉的痕迹立刻渗进布料。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头在你身后合上门，夜色才刚刚开始。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b01_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b01/c1",
+          "score": 0.969,
+          "hash": "731f3f69023329f4"
+        }
+      },
+      {
+        "id": "sc_side_01",
+        "title": "「秤砣」哈尔的私事",
+        "beat_id": "side_01",
+        "location_id": "bell_docks",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "side_01_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "bell_docks.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头木桩沾满腥咸，哈尔站在灯影里，把一枚铜板扔进你脚边，叮的一声让海鸥都侧头。「秤砣」哈尔压低嗓音说：有批货在半路不见了，这事只能托外人。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "hal",
+            "portrait_slot": "hal.portrait",
+            "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔把指节放在烟管上，烟灰随风刮进夜潮。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_hal",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "哈尔的目光落在你身上，像把旧铁秤砣压在湿木上，没有催促，也没移开。",
+            "choices": [
+              {
+                "id": "c_chk_side_01_0",
+                "text": "[说服·难度13] 笑着拍拍他的肩头",
+                "once": true,
+                "check_id": "chk_side_01_0",
+                "on_success": {
+                  "node": "chk_side_01_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_01_0_fail"
+                }
+              },
+              {
+                "id": "c_chk_side_01_1",
+                "text": "[隐匿·难度10·道德骰] 压低身形悄悄靠近",
+                "once": true,
+                "check_id": "chk_side_01_1",
+                "on_success": {
+                  "node": "chk_side_01_1_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_01_1_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "把话记下，转身离开",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_side_01_0_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "哈尔嘴角抽动，把烟蒂弹进黑水。他把沉船里那本账簿的位置低声告诉你，油渍铜钥匙塞进你掌心，钥匙柄还带着他的体温。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_0_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "哈尔闷哼一声，后退两步踩灭烟头。雾气里只剩他的靴跟叩在木板上的两声，钥匙再没响起。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_1_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "你从湿木桩后绕到哈尔身后，衣角扫过铁秤砣，金属轻碰的声音被潮水吞没。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_01_1_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "你脚下一滑，翻了半桶臭鱼腥水，哈尔猛转头，巡夜灯晃过他瞳孔，像两道碎光。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头湿木上留下一道浅痕，潮水推上来时，盐晶很快把痕迹盖住。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "side_01_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_side_01/c1",
+          "score": 0.994,
+          "hash": "d2c66b5c30c81be0"
+        }
+      },
+      {
+        "id": "sc_b02",
+        "title": "潜入白鸥号",
+        "beat_id": "b02",
+        "location_id": "wreck",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "b02_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "wreck.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾气在裂开的甲板上慢慢拉开，半退的潮水把贝壳和烂木碴推到你脚边。残骸里已有灯光在晃，说明别人也盯上了这艘船。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "残骸安静得只剩你自己的呼吸声，靴底踩过海水和铁锈混在一起的味道。",
+            "choices": [
+              {
+                "id": "c_chk_b02_0",
+                "text": "[运动·难度13] 顺着暗流潜进船舱",
+                "once": true,
+                "check_id": "chk_b02_0",
+                "on_success": {
+                  "node": "chk_b02_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b02_0_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "握住兵刃，等待对方露头",
+                "goto": {
+                  "node": "fight_enc_b02_0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_b02_0_ok",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你屏住气，把身子挤过一道被浪拍开的裂口，指尖摸到一段还挂着海藻的木柱。呼出的气泡顺着脸颊向上浮动，黑暗里忽然亮起两盏油灯——有人已经先到了。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b02_0_fail",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "匕首从指缝滑落，砸在船底发出清脆的一声响。灯光瞬间熄灭，你只能任由海水倒灌进肺里，胸口一阵刺痛。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "fight_enc_b02_0",
+            "kind": "encounter",
+            "encounter_id": "enc_b02_0"
+          },
+          {
+            "id": "enc_b02_0_won",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "最后一人倒在水里，油灯摇晃两下，火焰重新亮起。空气里混着血腥和咸味，你伸手把那本账簿从浮木里捞了出来。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "enc_b02_0_lost",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你醒来时胸口被绑着麻布，血腥味混着药草。脸上的伤口疼得发麻，港口的人都会知道你栽在白鸥号残骸里。",
+            "effects": [
+              {
+                "op": "hp",
+                "target": "party",
+                "amount": "1d8",
+                "kind": "heal"
+              }
+            ],
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "潮水重新涌进裂口，把血迹冲淡。白鸥号残骸不会再给你第二次机会——港口的暗巷里已经有人在传你的名字。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b02_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b02/c2",
+          "score": 0.974,
+          "hash": "921750a90a8ba7c7"
+        }
+      },
+      {
+        "id": "sc_side_02",
+        "title": "白鸥号残骸夜里的动静",
+        "beat_id": "side_02",
+        "location_id": "wreck",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "side_02_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "wreck.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "海水退至半丈，断裂的船舷在雾里露出油腻的残桩。「秤砣」哈尔从柱后闪出，靴底踩过一滩混着松油与血腥的积水，把声音压到风也听不清：「今夜有人撬了后门，我要你替我盯死。」",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "hal",
+            "portrait_slot": "hal.portrait",
+            "text": "「秤砣」哈尔把一枚金币敲在湿木上，另一枚则捏在指尖：「一枚买你今天不问来路，再加一枚买我闭嘴。」",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_hal",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "「秤砣」哈尔把杯子往你面前推了推：「说吧，你想要什么？」",
+            "choices": [
+              {
+                "id": "c_chk_side_02_0",
+                "text": "[洞悉·难度13] 不动声色地打量他眼底",
+                "once": true,
+                "check_id": "chk_side_02_0",
+                "on_success": {
+                  "node": "chk_side_02_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_02_0_fail"
+                }
+              },
+              {
+                "id": "c_chk_side_02_1",
+                "text": "[察觉·难度10·道德骰] 眯眼搜寻周围破口",
+                "once": true,
+                "check_id": "chk_side_02_1",
+                "on_success": {
+                  "node": "chk_side_02_1_ok"
+                },
+                "on_failure": {
+                  "node": "chk_side_02_1_fail"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "拔出刀子，直接动手",
+                "goto": {
+                  "node": "fight_enc_side_02_0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_side_02_0_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "「秤砣」哈尔喉结滚动，握紧的拳头在灰蓝外套下松开半寸。潮湿风从裂开的船板缝里钻进来，他向你低了半寸肩，掌心朝上摊开，露出一枚沾满铁锈的钥匙。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_02_0_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "「秤砣」哈尔嘴角猛地扯起冷笑，灰暗灯光在他左颧骨投下阴影。他忽然咳了一声，把刚才话里的尾巴全咽回去，肩膀重新绷直。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_02_1_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "「秤砣」哈尔把一串湿漉漉的钥匙塞进你掌心，自己先往残骸阴影里退了两步。夜潮冲刷船骨，发出黏湿的呼呼声；你听出两段脚步在交错而过，其中一段明显放轻了重量。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_side_02_1_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "你拉住「秤砣」哈尔的袖口，却因手心打滑抓空。低潮的木板吱呀一声，他的身影转瞬间没入雾里。海水溅湿你靴底，潮味混着松脂与铁锈的味道，每一次呼吸都比刚才更迟半拍。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "fight_enc_side_02_0",
+            "kind": "encounter",
+            "encounter_id": "enc_side_02_0"
+          },
+          {
+            "id": "enc_side_02_0_won",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "最后一个身影倒在木板上，血迹沿裂缝向下淌，滴进下层舱室。夜潮声重新把四周包裹，像是把刚才的打斗全吞回海里。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "enc_side_02_0_lost",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你醒来时左臂麻木，太阳穴还带着被钝器敲过的钝痛；雾已经散开，残骸里只剩你一人，脸上淤青把雾钟码头的人都引来围观。",
+            "effects": [
+              {
+                "op": "hp",
+                "target": "party",
+                "amount": "1d8",
+                "kind": "heal"
+              }
+            ],
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "残骸被夜潮洗刷干净，钥匙已在你掌心留下锈痕。雾钟码头今晚不再传出金属撞击声，至少表面如此。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "side_02_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_side_02/c0",
+          "score": 0.893,
+          "hash": "32d8be6e498a55a5"
+        }
+      },
+      {
+        "id": "sc_b03",
+        "title": "账簿上的名字",
+        "beat_id": "b03",
+        "location_id": "bell_docks",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b01_done",
+                "eq": true
+              },
+              {
+                "flag": "b03_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "bell_docks.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头夜潮退尽，船底淤泥带着腥气。最后一页纸被灯芯照得半透，哈尔的名字赫然在目，字迹歪斜，像一根钉子扎进掌心。",
+            "next": {
+              "node": "greet"
+            }
+          },
+          {
+            "id": "greet",
+            "kind": "line",
+            "speaker": "hal",
+            "portrait_slot": "hal.portrait",
+            "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔的声音压在喉咙里，雾钟码头嘈杂如潮，却没人听见这句话。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "met_hal",
+                "value": true
+              }
+            ],
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "哈尔双臂抱在胸前，青灰色的粗布衫被雾气打湿一片，眼神像浸过盐水的刀。",
+            "choices": [
+              {
+                "id": "c_chk_b03_0",
+                "text": "[调查·难度13·道德骰] 搜寻破绽，逼问实情",
+                "once": true,
+                "check_id": "chk_b03_0",
+                "on_success": {
+                  "node": "chk_b03_0_ok"
+                },
+                "on_failure": {
+                  "node": "chk_b03_0_fail"
+                }
+              },
+              {
+                "id": "c_nsfw_b03_0",
+                "text": "接过葳恩递来的那杯酒",
+                "once": true,
+                "goto": {
+                  "node": "nsfw_b03_0_play"
+                }
+              },
+              {
+                "id": "c_move_on",
+                "text": "不等哈尔再开口，径直走向门边",
+                "goto": {
+                  "node": "moral_roll"
+                }
+              }
+            ]
+          },
+          {
+            "id": "chk_b03_0_ok",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "苔痕渗进破裂的木板，膝盖跪得发麻。最后一页在指尖泛黄，哈尔的名字像盐粒一样刺在皮肤上。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "chk_b03_0_fail",
+            "kind": "line",
+            "speaker": "hal",
+            "text": "残书从指尖滑落，砸在船肋上回荡一声脆响。两只水耗子尖叫着逃入阴影，书页仿佛长了眼睛。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b03_0_play",
+            "kind": "nsfw",
+            "nsfw_beat_id": "nsfw_b03_0",
+            "on_success": {
+              "node": "nsfw_b03_0_ok"
+            },
+            "on_failure": {
+              "node": "nsfw_b03_0_fail"
+            },
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b03_0_ok",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "酒馆后窗半掩，海风夹着松油味灌进来。葳恩把掌心覆在你手背，拇指缓缓摩挲那道旧刀疤。她等你先开口。你反握住她的手腕，感觉到脉搏猛地跳了一下。她笑了一声，额头贴上你的肩，鼻息烫得像刚斟的麦酒。「你先点头，我就把窗帘放下来。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "nsfw_b03_0_fail",
+            "kind": "line",
+            "speaker": "wren",
+            "text": "葳恩把你的手轻轻放回她膝盖，掌心还留着酒的余温。她拍了拍你手背：「下回吧，明天码头还得早起。」",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "moral_roll",
+            "kind": "moral",
+            "text": "哈尔的眼神沉在阴影里，等你决定把这件事往哪条路推。",
+            "moral_die": {
+              "die": "d6",
+              "weights": {
+                "good": 2,
+                "grey": 2,
+                "evil": 2
+              },
+              "table": [
+                {
+                  "moral": "good",
+                  "text": "你守了约，码头上的酒客们私下里多了句「那人靠得住」。",
+                  "effects": [
+                    {
+                      "op": "stat",
+                      "target": "pc",
+                      "stat": "good_evil",
+                      "delta": 5
+                    },
+                    {
+                      "op": "stat",
+                      "target": "pc",
+                      "stat": "rep_harbor_office",
+                      "delta": 5
+                    }
+                  ],
+                  "goto": {
+                    "scene": "sc_b03",
+                    "node": "moral_good"
+                  }
+                },
+                {
+                  "moral": "grey",
+                  "text": "你与哈尔无声对视，彼此都明白今晚的话不会再提。",
+                  "effects": [
+                    {
+                      "op": "gold",
+                      "delta": 15
+                    }
+                  ],
+                  "goto": {
+                    "scene": "sc_b03",
+                    "node": "moral_grey"
+                  }
+                },
+                {
+                  "moral": "evil",
+                  "text": "你故意在门外丢下一句风声，让旁人以为消息是别人泄的。",
+                  "effects": [
+                    {
+                      "op": "stat",
+                      "target": "pc",
+                      "stat": "good_evil",
+                      "delta": -5
+                    },
+                    {
+                      "op": "gold",
+                      "delta": 45
+                    },
+                    {
+                      "op": "stat",
+                      "target": "pc",
+                      "stat": "rep_harbor_office",
+                      "delta": -5
+                    },
+                    {
+                      "op": "stat",
+                      "target": "pc",
+                      "stat": "rep_black_tide",
+                      "delta": 5
+                    }
+                  ],
+                  "goto": {
+                    "scene": "sc_b03",
+                    "node": "moral_evil"
+                  }
+                }
+              ]
+            },
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "moral_good",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你守了约，码头上的酒客们私下里多了句「那人靠得住」。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "moral_grey",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你与哈尔无声对视，彼此都明白今晚的话不会再提。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "moral_evil",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "你故意在门外丢下一句风声，让旁人以为消息是别人泄的。",
+            "next": {
+              "node": "outro"
+            }
+          },
+          {
+            "id": "outro",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头门口的油灯摇曳，你背影拉长，没人再多问一句话。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b03_done",
+                "value": true
+              }
+            ],
+            "next": {
+              "end": true
+            }
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b03/c0",
+          "score": 0.932,
+          "hash": "9bb148d105502fb3"
+        }
+      },
+      {
+        "id": "sc_b04",
+        "title": "雾散之前",
+        "beat_id": "b04",
+        "location_id": "bell_docks",
+        "trigger": {
+          "type": "enter",
+          "requires": {
+            "all": [
+              {
+                "flag": "b03_done",
+                "eq": true
+              },
+              {
+                "flag": "b04_done",
+                "eq": false
+              }
+            ]
+          },
+          "once": true
+        },
+        "bg_art_slot": "bell_docks.scene_bg",
+        "entry": "intro",
+        "nodes": [
+          {
+            "id": "intro",
+            "kind": "switch",
+            "text": "雾钟码头的木桩被潮水反复摩擦，发出黏乎乎的吱呀声，混着咸腥味飘进你的鼻腔。",
+            "cases": [
+              {
+                "when": {
+                  "path": "heroic"
+                },
+                "goto": {
+                  "node": "intro_heroic"
+                },
+                "label": "心里那杆秤还在，你朝该站的那一边走去。"
+              },
+              {
+                "when": {
+                  "path": "evil"
+                },
+                "goto": {
+                  "node": "intro_evil"
+                },
+                "label": "别人的规矩是别人的；你只认自己开的价。"
+              }
+            ],
+            "next": {
+              "node": "intro_default"
+            },
+            "default_label": "先看清局面，再决定站哪一边。"
+          },
+          {
+            "id": "intro_heroic",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "胖官员把账簿捏在指间，油污的指肚在最后一页哈尔的名字上重重一按，角角落落全都抹上了港务署的印泥。「多谢你，」他把一张印着红章的报酬单塞到你手心，上面列着十枚金币的退税份额，哈尔的名字被划去一半。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "intro_evil",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "蒙面的掮客把麻袋甩在你脚边的缆桩上，里面传出沉甸甸的金币撞击声。「秤砣」哈尔的名字已经被一笔勾销。袋口半开，露出半截漆黑的账簿页角，上面盖着黑潮帮的紫色蜡印。报酬多了一倍，港务署的通缉令却多了一行你的名字。",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "intro_default",
+            "kind": "line",
+            "speaker": "narrator",
+            "text": "雾钟码头",
+            "next": {
+              "node": "hub"
+            }
+          },
+          {
+            "id": "hub",
+            "kind": "choice",
+            "speaker": "narrator",
+            "text": "潮水又一次涌来，冲刷着缆桩上的血迹，浪沫飞溅到你的靴面上。",
+            "choices": [
+              {
+                "id": "c_move_on",
+                "text": "拍拍衣襟上的灰，去下一个地方碰运气。",
+                "goto": {
+                  "node": "outro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "outro",
+            "kind": "end",
+            "text": "故事的这一章，暂且停在这里。",
+            "effects": [
+              {
+                "op": "flag",
+                "flag": "b04_done",
+                "value": true
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "generator": "writer.recorded:openai-compatible:grok-4-1-fast-non-reasoning.scene",
+          "version": "0.1.0",
+          "seed": "1/scene:sc_b04/c1",
+          "score": 0.755,
+          "hash": "1567f128b6428c4d"
+        }
+      }
+    ]
+  }
+}
