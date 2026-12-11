@@ -127,6 +127,62 @@
    }
   },
   {
+   "id": "bathhouse.scene_bgm",
+   "subject": "bathhouse",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "温泉浴房·水汽",
+   "volume_db": -4,
+   "brief": {
+    "mood": "半埋地下的温泉石室，温热、松弛、水汽氤氲",
+    "instruments": "温暖弦乐垫音、竖琴泛音、水滴与水流",
+    "tempo_bpm": 64,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 174.61,
+    "mode": "major",
+    "progression": [
+     1,
+     4,
+     1,
+     5
+    ],
+    "seconds": 12,
+    "bed": "drip",
+    "bed_level": 0.3
+   }
+  },
+  {
+   "id": "ember_dream.scene_bgm",
+   "subject": "ember_dream",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "余烬之梦",
+   "volume_db": -4,
+   "brief": {
+    "mood": "没有墙的梦中房间，暧昧、灼热、隐隐不安",
+    "instruments": "低音长音、失真钟片、余烬噼啪",
+    "tempo_bpm": 56,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 77.78,
+    "tension": 1,
+    "seconds": 12,
+    "bed": "fire",
+    "bed_level": 0.35
+   }
+  },
+  {
    "id": "cellar_ambush.combat_bgm",
    "subject": "cellar_ambush",
    "type": "combat_bgm",
@@ -361,6 +417,16 @@
    "on": "background",
    "background": "old_tunnel.scene_bg",
    "slot": "tavern_cellar.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "bathhouse.scene_bg",
+   "slot": "bathhouse.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "ember_dream.scene_bg",
+   "slot": "ember_dream.scene_bgm"
   },
   {
    "on": "combat",

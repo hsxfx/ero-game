@@ -17,6 +17,8 @@
 | `silverbranch_tavern.scene_bgm.night` | 银枝酒馆·炉火夜曲 | 场景音乐 | lute + fire |
 | `thornveil_streets.scene_bgm` | 荆幕镇·边门晨风 | 场景音乐 | pad + wind |
 | `tavern_cellar.scene_bgm` | 酒窖·暗处低鸣 | 场景音乐 | drone + drip |
+| `bathhouse.scene_bgm` | 温泉浴房·水汽 | 场景音乐 | pad + drip |
+| `ember_dream.scene_bgm` | 余烬之梦 | 场景音乐 | drone + fire |
 | `cellar_ambush.combat_bgm` | 地窖伏击 | 战斗音乐 | pulse |
 | `skirmish.combat_bgm` | 遭遇战 | 战斗音乐 | pulse |
 | `candlelight.intimate_ambience` | 烛光低语 | 亲密氛围 | warm_bed + fire |

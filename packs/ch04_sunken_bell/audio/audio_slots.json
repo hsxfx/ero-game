@@ -144,6 +144,144 @@
    }
   },
   {
+   "id": "tideline.scene_bgm",
+   "subject": "tideline",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "潮线·水底钟鸣",
+   "volume_db": -4,
+   "brief": {
+    "mood": "夜里的潮线，恍惚、被召唤般的不安",
+    "instruments": "水下低音钟、弦乐长音、潮水",
+    "tempo_bpm": 52,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 65.41,
+    "tension": 1,
+    "seconds": 12,
+    "bed": "surf",
+    "bed_level": 0.5
+   }
+  },
+  {
+   "id": "nyx_room.scene_bgm",
+   "subject": "nyx_room",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "妮克丝的屋子·紫火",
+   "volume_db": -4,
+   "brief": {
+    "mood": "没点灯的屋子里浮着紫火字，诱惑、危险、契约感",
+    "instruments": "低音单簧管、拨弦、微弱火光声",
+    "tempo_bpm": 66,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 146.83,
+    "mode": "minor",
+    "progression": [
+     1,
+     7,
+     6,
+     7
+    ],
+    "seconds": 12,
+    "bed": "fire",
+    "bed_level": 0.2
+   }
+  },
+  {
+   "id": "isle_lodging.scene_bgm",
+   "subject": "isle_lodging",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "网角村住处·夜窗",
+   "volume_db": -4,
+   "brief": {
+    "mood": "村里借住的小屋，夜风、窗边心事",
+    "instruments": "木吉他慢分解、长笛低音、夜风",
+    "tempo_bpm": 64,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 196.0,
+    "mode": "minor",
+    "bpm": 64,
+    "progression": [
+     1,
+     6,
+     4,
+     5
+    ],
+    "seconds": 15,
+    "bed": "wind",
+    "bed_level": 0.2
+   }
+  },
+  {
+   "id": "sea_cave.scene_bgm",
+   "subject": "sea_cave",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "崖下岩洞",
+   "volume_db": -4,
+   "brief": {
+    "mood": "退潮后露出的藏身岩洞，干燥、隐秘、屏息",
+    "instruments": "低音长音、水滴回声",
+    "tempo_bpm": 58,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 87.31,
+    "tension": 0,
+    "seconds": 12,
+    "bed": "drip",
+    "bed_level": 0.4
+   }
+  },
+  {
+   "id": "stone_hut.scene_bgm",
+   "subject": "stone_hut",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "庙下石屋",
+   "volume_db": -4,
+   "brief": {
+    "mood": "关押祭品的石屋，压抑、冷硬、罪责感",
+    "instruments": "不协和弦乐长音、远处风声",
+    "tempo_bpm": 50,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 69.3,
+    "tension": 2,
+    "seconds": 12,
+    "bed": "wind",
+    "bed_level": 0.3
+   }
+  },
+  {
    "id": "bell_temple.combat_bgm",
    "subject": "bell_temple",
    "type": "combat_bgm",
@@ -239,6 +377,36 @@
    "on": "background",
    "background": "drowned_nave.scene_bg",
    "slot": "drowned_nave.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "tideline.scene_bg",
+   "slot": "tideline.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "nyx_room.scene_bg",
+   "slot": "nyx_room.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "isle_lodging.scene_bg",
+   "slot": "isle_lodging.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "sea_cave.scene_bg",
+   "slot": "sea_cave.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "stone_hut.scene_bg",
+   "slot": "stone_hut.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "temple_steps.scene_bg",
+   "slot": "cliff_temple.scene_bgm"
   },
   {
    "on": "node",

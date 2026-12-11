@@ -18,5 +18,10 @@
 | `cliff_temple.scene_bgm` | 崖顶神殿 | 场景音乐 | drone + wind |
 | `net_village.scene_bgm` | 网村·渔歌 | 场景音乐 | lute + surf |
 | `drowned_nave.scene_bgm` | 沉没的中殿 | 场景音乐 | drone + drip |
+| `tideline.scene_bgm` | 潮线·水底钟鸣 | 场景音乐 | drone + surf |
+| `nyx_room.scene_bgm` | 妮克丝的屋子·紫火 | 场景音乐 | pad + fire |
+| `isle_lodging.scene_bgm` | 网角村住处·夜窗 | 场景音乐 | lute + wind |
+| `sea_cave.scene_bgm` | 崖下岩洞 | 场景音乐 | drone + drip |
+| `stone_hut.scene_bgm` | 庙下石屋 | 场景音乐 | drone + wind |
 | `bell_temple.combat_bgm` | 沉钟殿之战 | 战斗音乐 | pulse |
 | `tide_bell.intimate_ambience` | 潮汐钟语 | 亲密氛围 | bells + surf |

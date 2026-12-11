@@ -210,3 +210,9 @@ func test_ch04_hooks_and_inherited_default_combat() -> void:
 	eq(a.combat_music("enc_bell_temple"), "bell_temple.combat_bgm", "own combat")
 	eq(a.combat_music("enc_village_militia"), "skirmish.combat_bgm", "default combat inherited from ch01")
 	eq(a.node_ambience("s06_night__nyx_contract__6", "intimate"), "tide_bell.intimate_ambience", "ch04 intimate")
+	eq(a.node_music("s06_night__wren_tide", "tideline.scene_bg"), "tideline.scene_bgm", "tideline has its own music")
+	eq(a.node_music("s06_night__nyx_contract", "nyx_room.scene_bg"), "nyx_room.scene_bgm", "nyx room")
+	eq(a.node_music("x", "temple_steps.scene_bg"), "cliff_temple.scene_bgm", "temple steps share the temple music")
+	var c1 := _load("ch01_elven_border_tavern").audio
+	eq(c1.node_music("s05_nsfw_beats__dream_start", "ember_dream.scene_bg"), "ember_dream.scene_bgm", "ch01 dream")
+	eq(c1.node_music("s05_nsfw_beats__massage_start", "bathhouse.scene_bg"), "bathhouse.scene_bgm", "ch01 bathhouse")
