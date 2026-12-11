@@ -1,0 +1,60 @@
+{
+  "id": "tamsin",
+  "kind": "npc",
+  "name": "塔姆辛",
+  "nameEn": "Tamsin",
+  "age": 26,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "银枝酒馆的女侍，成年人类女性。红褐色头发扎成蓬松的马尾，鼻梁上有雀斑，围裙口袋里永远塞着记账的炭笔。个子不高，嗓门很大。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "auburn_ponytail",
+      "freckles",
+      "barmaid"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 12,
+    "wis": 11,
+    "cha": 14
+  },
+  "ac": 10,
+  "hp": 8,
+  "skills": [
+    "insight",
+    "persuasion"
+  ],
+  "personality": "镇上另一个人类。她哥哥欠了走私团伙的钱后跑了，戈里克的人就每周来酒馆找她「收利息」。她不哭，只记账——记着每一笔，等哪天能还回去。",
+  "voice": {
+    "style": "快嘴、直、带点乡下口音。",
+    "samples": [
+      "又是你们？这周的我已经给了！",
+      "你……你干嘛帮我？你们短命种也不该在这儿管闲事。……谢谢。"
+    ]
+  },
+  "desires": [
+    "被保护后主动回报",
+    "平等相处",
+    "热烈直接"
+  ],
+  "artSlots": [
+    "tamsin.portrait"
+  ],
+  "tags": [
+    "victim_of_extortion",
+    "hero_reward",
+    "nsfw_partner"
+  ],
+  "values": {
+    "good_evil": 1
+  },
+  "faction": "thornveil"
+}

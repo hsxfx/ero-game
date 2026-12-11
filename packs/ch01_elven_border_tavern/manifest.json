@@ -1,0 +1,133 @@
+{
+ "schema_version": "0.1.0",
+ "id": "ch01_elven_border_tavern",
+ "version": "0.1.0",
+ "title": "第一章：银枝酒馆",
+ "description": "精灵边陲小镇荆幕镇。人类（或人类外观的混血提夫林）旅人登场，在银枝酒馆以道德骰为支点走向正义英雄线或掠食/犯罪恶徒线，结识伙伴，围绕被盗的结界灯芯石打完引导战。成人向，所有角色均为成年人。",
+ "adult_only": true,
+ "language": "zh-CN",
+ "authors": [
+  "ero-game chapter 1 (Studio export)"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "ch01"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [],
+  "inventory": {},
+  "gold": 15,
+  "flags": {
+   "suspects_deputy": false,
+   "bloodline_stirred": false,
+   "gate_hostile": false,
+   "ilvaine_contact": false,
+   "ninaril_trust": false,
+   "tamsin_saved": false,
+   "gorrick_alerted": false,
+   "tamsin_fears_pc": false,
+   "smuggler_friend": false,
+   "tamsin_ignored": false,
+   "path": "undecided",
+   "hero_motive": "",
+   "villain_motive": "",
+   "knows_lantern_theft": false,
+   "ninaril_flirted": false,
+   "met_lyria": false,
+   "met_mara": false,
+   "lyria_wound_known": false,
+   "companion_chosen": "",
+   "lyria_deceived": false,
+   "lyria_refused": false,
+   "mara_wager_invited": false,
+   "done_massage": false,
+   "done_dance": false,
+   "done_wager": false,
+   "done_spar": false,
+   "talked_companion": false,
+   "done_tamsin": false,
+   "done_honey": false,
+   "ilvaine_briefed": false,
+   "lyria_promise": false,
+   "mara_honor": false,
+   "bounty_on_faelan": false,
+   "knows_gorrick_knee": false,
+   "vesna_lover": false,
+   "smuggler_password": false,
+   "seliel_lover": false,
+   "wager_score": 0,
+   "mara_owes_night": false,
+   "mara_tender": false,
+   "mara_claimed_pc": false,
+   "lyria_suspect_named": false,
+   "lyria_lover": false,
+   "infernal_pact_mark": false,
+   "robbed_aerendil": false,
+   "knows_buyer": false,
+   "tamsin_lover": false,
+   "ambush_spotted": false,
+   "gorrick_fate": "",
+   "knows_ilvaine_buyer": false,
+   "faelan_witness": false,
+   "lyria_suspects": false,
+   "faelan_fate": "",
+   "lyria_betrayed": false,
+   "owes_ilvaine": false,
+   "lantern_restored": false,
+   "ward_bonded": false,
+   "chapter1_ending": "",
+   "lantern_sold": false,
+   "ninaril_hostile": false,
+   "ilvaine_lover": false,
+   "bloodline_hidden_infernal": false
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "thornveil",
+   "name": "荆幕镇",
+   "initial": 0,
+   "description": "精灵边陲小镇的守灯人、门卫队与镇民。英雄线的「声望」。"
+  },
+  {
+   "id": "black_cloth",
+   "name": "黑布帮",
+   "initial": 0,
+   "description": "借地道走私的团伙与他们的靠山。恶徒线的「恶名」。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json",
+  "rules.json"
+ ]
+}

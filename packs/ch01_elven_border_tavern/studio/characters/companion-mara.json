@@ -1,0 +1,119 @@
+{
+  "id": "mara",
+  "kind": "companion",
+  "name": "玛拉·霍尔特",
+  "nameEn": "Mara Holt",
+  "age": 29,
+  "ancestry": "half_orc",
+  "appearance": {
+    "summary": "成年半兽人女佣兵，银枝酒馆的看场人。高大结实，灰绿色皮肤，下獠牙小巧，黑发剃短一侧。肩膀上纹着一圈已经褪色的佣兵团徽，笑起来很大声。",
+    "humanLooking": false,
+    "tags": [
+      "half_orc",
+      "adult",
+      "muscular",
+      "undercut",
+      "barbarian",
+      "greataxe"
+    ]
+  },
+  "class": {
+    "id": "barbarian",
+    "level": 1,
+    "features": [
+      "Rage (2/长休, +2 近战伤害, 钝/穿/砍抗性)",
+      "Unarmored Defense",
+      "Relentless Endurance (半兽人)"
+    ]
+  },
+  "role": "tank",
+  "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 16,
+    "int": 8,
+    "wis": 11,
+    "cha": 10
+  },
+  "proficiencyBonus": 2,
+  "ac": 14,
+  "hp": 15,
+  "speed": 30,
+  "saves": [
+    "str",
+    "con"
+  ],
+  "skills": [
+    "athletics",
+    "intimidation"
+  ],
+  "attacks": [
+    {
+      "name": "巨斧",
+      "toHit": 5,
+      "damage": "1d12+3",
+      "damageType": "slashing",
+      "notes": "狂暴时 +2 伤害"
+    },
+    {
+      "name": "手斧（投掷）",
+      "toHit": 5,
+      "damage": "1d6+3",
+      "damageType": "slashing",
+      "range": "20/60",
+      "ranged": true
+    }
+  ],
+  "combat": {
+    "ai": "companion",
+    "preferRanged": false,
+    "targeting": "threat",
+    "rage": {
+      "uses": 2,
+      "damageBonus": 2,
+      "resist": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    },
+    "relentlessEndurance": true,
+    "orders": [
+      "follow",
+      "attack",
+      "defend"
+    ]
+  },
+  "resources": {
+    "stamina": 10,
+    "staminaMax": 10
+  },
+  "personality": "她原来的佣兵团在边境被精灵巡林队「误伤」到只剩她一个。她留在精灵镇当看场人，是为了等一个能让她名正言顺进林子讨说法的理由。豪爽、贪酒、对喜欢的人毫不掩饰。",
+  "voice": {
+    "style": "大嗓门、粗口、爱打赌；认真时声音会突然压低。",
+    "samples": [
+      "打赌？好啊。输的人今晚别想穿着衣服睡。",
+      "精灵的酒跟精灵一样，好看，没劲。",
+      "站我身后。……不是因为你弱，是因为我想让你看着。"
+    ]
+  },
+  "desires": [
+    "力量对抗",
+    "赌注与输赢",
+    "被温柔对待时的反差",
+    "公开的宣示"
+  ],
+  "artSlots": [
+    "mara.portrait",
+    "mara.bust",
+    "mara.full"
+  ],
+  "tags": [
+    "recruitable",
+    "bouncer",
+    "frontline"
+  ],
+  "values": {
+    "law_chaos": -1
+  }
+}

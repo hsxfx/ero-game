@@ -1,0 +1,93 @@
+{
+  "attribution": "Entries marked srd-5.1 paraphrase the System Reference Document 5.1 by Wizards of the Coast LLC, licensed under CC-BY-4.0 (see ATTRIBUTION.md). Entries marked pack are original to this pack.",
+  "entries": [
+    {
+      "id": "initiative",
+      "source": "srd-5.1",
+      "title": "先攻",
+      "text": "战斗开始时，每个参战者进行一次敏捷检定（d20 + 敏捷调整值），按结果从高到低决定行动顺序，整场战斗保持不变。",
+      "runtime": true
+    },
+    {
+      "id": "attack_rolls",
+      "source": "srd-5.1",
+      "title": "攻击检定",
+      "text": "攻击时掷 d20，加上属性调整值与熟练加值（若熟练该武器）。结果大于等于目标护甲等级（AC）即命中。掷出 20 为重击：伤害骰数量加倍；掷出 1 必定未命中。",
+      "runtime": true
+    },
+    {
+      "id": "advantage_disadvantage",
+      "source": "srd-5.1",
+      "title": "优势与劣势",
+      "text": "有优势时掷两个 d20 取高，有劣势时取低。同时有优势和劣势则互相抵消，只掷一个。群体战术（Pack Tactics）让身旁有同伴的敌人攻击时获得优势。",
+      "runtime": true
+    },
+    {
+      "id": "dropping_to_0_hp",
+      "source": "srd-5.1",
+      "title": "生命值与死亡豁免",
+      "text": "生命值降至 0 时倒地昏迷。昏迷者每回合开始掷 d20：10 以上为成功，以下为失败；三次成功则稳定，三次失败则死亡；掷出 20 立刻恢复 1 点生命值并苏醒。受到伤害会计为一次失败。",
+      "runtime": true
+    },
+    {
+      "id": "conditions",
+      "source": "srd-5.1",
+      "title": "状态",
+      "text": "倒地（Prone）：近战攻击你具有优势。昏迷（Unconscious）：无法行动，倒地，近距离被命中视为重击。力竭（Exhaustion）1 级：能力检定劣势。",
+      "runtime": true
+    },
+    {
+      "id": "ch01_cover",
+      "source": "srd-5.1",
+      "title": "掩护",
+      "text": "半身掩护（如矮墙、酒桶）为 AC 与敏捷豁免 +2；四分之三掩护 +5。"
+    },
+    {
+      "id": "resting",
+      "source": "srd-5.1",
+      "title": "短休",
+      "text": "短休至少一小时：可消耗生命骰回复生命值，战士的复苏之风等「每短休」能力恢复。长休 8 小时：生命值与体力回满。",
+      "runtime": true
+    },
+    {
+      "id": "house_companion_modes",
+      "source": "pack",
+      "title": "伙伴指令",
+      "text": "你只操控主角。伙伴由 AI 行动，可随时下达三种指令：跟随（与你保持距离，自由攻击）、进攻（优先攻击你标记的目标）、防守（站在你身前，吸引更多攻击）。",
+      "runtime": true
+    },
+    {
+      "id": "house_charm",
+      "source": "pack",
+      "title": "魅力值与体力",
+      "text": "魅力值（0 起）：每 20 点让所有魅力检定 +1（最多 +3），不影响攻击和豁免。体力（默认 10/10）：亲密场景与部分剧情选项会消耗；降到 0 进入「脱力」，力量/敏捷/体质检定劣势；长休回满。",
+      "runtime": true
+    },
+    {
+      "id": "ch01_modifiers",
+      "source": "pack",
+      "title": "剧情补正",
+      "text": "剧情里的按摩、舞蹈、赌约、比试、仪式等会给出补正（modifier），写明作用对象（攻击/AC/先攻/某项技能/豁免）与持续时间（1 场战斗/场景/短休/长休）。同名补正刷新时长，不同名补正叠加。"
+    },
+    {
+      "id": "house_moral_die",
+      "source": "pack",
+      "title": "道德骰",
+      "text": "关键检定与关键选择在 d20 之外再掷道德骰：1d6 映射为 -2、-1、0、0、+1、+2，加上善恶轴每 25 点 ±1、选项本身的倾向（lean）、道德补正，以及好感 5 以上且价值观鲜明的同行伙伴（每人 ±1，最多 ±2）。总值 ≤-3 走恶，-2…+2 为灰，≥+3 走善。本章约定：检定成功时兑现偏向（灰则按选项倾向）；失败时善恶都滑向灰色，灰则滑向倾向的反面；纯选择（不掷 d20）直接按掷出的偏向走。你过去的选择会让骰子越来越像你。",
+      "runtime": true
+    },
+    {
+      "id": "house_reputation",
+      "source": "pack",
+      "title": "声望与恶名",
+      "text": "本章两个阵营：荆幕镇（英雄线的声望）与黑布帮（恶徒线的恶名；黑布帮每涨 2 点，荆幕镇降 1 点）。黑布帮声望达到 25，守灯人不再对你开口；荆幕镇声望达到 25，伊尔薇恩副官不会冒险接近你。两条线互斥。",
+      "runtime": true
+    },
+    {
+      "id": "ch01_ward_lanterns",
+      "source": "pack",
+      "title": "结界灯",
+      "text": "精灵在边境林中立起的青色灯盏，全部连接镇中心的母灯，隔开森林深处的「里面的东西」。母灯由守灯人看护；每枚灯芯石都无法再造。"
+    }
+  ]
+}

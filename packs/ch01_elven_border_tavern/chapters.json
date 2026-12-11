@@ -1,0 +1,47 @@
+{
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "第一章：银枝酒馆",
+   "entry_node": "s01_border_gate__start",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "tavern_interior.scene_bg.night",
+    "background_color": "#2a1f1a",
+    "hotspots": [
+     {
+      "id": "evening_hub",
+      "label": "银枝酒馆·入夜",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s04_evening__hub",
+      "kind": "object",
+      "color": "#c98f52",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s04_evening__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter1_ending",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

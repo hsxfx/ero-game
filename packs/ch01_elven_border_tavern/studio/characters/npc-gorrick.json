@@ -1,0 +1,52 @@
+{
+  "id": "gorrick",
+  "kind": "npc",
+  "name": "「铁颚」戈里克",
+  "nameEn": "Gorrick Iron-Jaw",
+  "age": 41,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "走私团伙的打手头目，成年人类男性，下巴装着一块铁护板（旧伤），光头，满臂刀疤，穿带铆钉的皮甲。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "bald",
+      "scarred",
+      "iron_jaw",
+      "thug"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 15,
+    "dex": 11,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 11
+  },
+  "ac": 11,
+  "hp": 32,
+  "skills": [
+    "intimidation"
+  ],
+  "personality": "粗暴但不蠢：受了重伤会投降并开口卖上家，这是引导战的情报出口。",
+  "voice": {
+    "style": "金属护颚让他说话嗡嗡响。",
+    "samples": [
+      "短命种帮精灵出头？你图什么，图她们活得比你久？"
+    ]
+  },
+  "artSlots": [
+    "gorrick.portrait"
+  ],
+  "tags": [
+    "antagonist",
+    "tutorial_boss"
+  ],
+  "values": {
+    "good_evil": -1
+  },
+  "faction": "black_cloth"
+}

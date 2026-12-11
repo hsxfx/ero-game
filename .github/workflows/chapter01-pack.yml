@@ -1,0 +1,43 @@
+name: chapter01-pack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "packs/ch01_elven_border_tavern/**"
+      - "tools/**"
+      - ".github/workflows/chapter01-pack.yml"
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout@v4 can't fetch 64-char SHA-256 object ids, so fetch manually.
+      - name: Checkout (sha256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Lint studio sources
+        run: node tools/pack-lint/lint.mjs packs/ch01_elven_border_tavern/studio
+      - name: Runtime export is up to date
+        run: node tools/pack-export/export.mjs packs/ch01_elven_border_tavern/studio --check
+      - name: Balancer gates
+        run: node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate against runtime schema
+        run: |
+          pip install jsonschema
+          python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
