@@ -1,0 +1,969 @@
+{
+  "id": "s07_aftermath",
+  "title": "银枝酒馆·黎明前",
+  "location": "silverbough_common",
+  "art": "tavern_interior.scene_bg.night",
+  "nodes": [
+    {
+      "id": "hero_return",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 10
+        },
+        {
+          "op": "stat",
+          "target": "gold",
+          "delta": 20
+        },
+        {
+          "op": "relationship",
+          "npc": "ninaril",
+          "delta": 10
+        },
+        {
+          "op": "flag",
+          "id": "lantern_restored",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "妮娜瑞尔把灯芯石捧在手心，手腕上的符文刺青一道一道亮起来。镇中心传来一声低沉的嗡鸣——母灯重新亮了。窗外的结界灯一盏接一盏，由凉转暖。"
+        },
+        {
+          "speaker": "妮娜瑞尔",
+          "portrait": "ninaril.portrait",
+          "text": "三千年来，第一次有短命种替守灯人把灯点回去。……镇上会记住你的名字。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "hero_motive",
+              "eq": "mercenary"
+            }
+          ],
+          "text": "她把二十金推给你，又多推了五金：「你先要了定金，我就猜你是个实在人。实在人值得多给一点。」"
+        },
+        {
+          "requires": [
+            {
+              "flag": "hero_motive",
+              "eq": "infiltrator"
+            }
+          ],
+          "text": "你把伊尔薇恩给你的黑布放在吧台上。妮娜瑞尔看了很久：「你骗了那条毒蛇？……天亮之前，你得离二楼包厢远一点。」"
+        },
+        {
+          "requires": [
+            {
+              "flag": "knows_ilvaine_buyer",
+              "eq": true
+            }
+          ],
+          "text": "【第二章钩子】副官伊尔薇恩与巡林队长法伦——灯芯石的买家，还在林子里。"
+        },
+        {
+          "text": "【结算】声望 +10，金币 +20，妮娜瑞尔好感 +10。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hero_rite",
+          "text": "[守灯人之礼] 「你说过的『怎么还』……」",
+          "requires": [
+            {
+              "relationship": "ninaril",
+              "gte": 15
+            }
+          ],
+          "goto": "ward_rite"
+        },
+        {
+          "id": "hero_night_lyria",
+          "text": "莉瑞娅在楼梯口等你，没说话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 10
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_lyria"
+        },
+        {
+          "id": "hero_night_mara",
+          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "requires": [
+            {
+              "companion": "mara"
+            },
+            {
+              "relationship": "mara",
+              "gte": 10
+            }
+          ],
+          "hidden": true,
+          "goto": "night_mara"
+        },
+        {
+          "id": "hero_end_choice",
+          "text": "回房间睡到中午。",
+          "goto": "hero_end"
+        }
+      ]
+    },
+    {
+      "id": "ward_rite",
+      "art": "tavern_private_room.scene_bg.night",
+      "lines": [
+        {
+          "text": "妮娜瑞尔带你走进树心深处的一间圆室。墙上爬满发光的根须，正中一池温水，水底沉着细碎的结界石屑。"
+        },
+        {
+          "speaker": "妮娜瑞尔",
+          "portrait": "ninaril.portrait",
+          "text": "守灯人把结界的余温分给信得过的人。很热，很慢，你得一直撑着，不能先松开。……愿意吗？你随时可以喊停。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rite_yes",
+          "text": "「愿意。」",
+          "check": {
+            "id": "chk_ward_rite",
+            "save": "con",
+            "dc": 12,
+            "success": {
+              "goto": "ward_rite_done",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "lust",
+                  "delta": -100
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -25
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 5
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ninaril",
+                  "delta": 15
+                },
+                {
+                  "op": "modifier",
+                  "id": "ward_kissed",
+                  "label": "结界之吻",
+                  "applies": "ac",
+                  "value": 1,
+                  "duration": {
+                    "unit": "chapter"
+                  }
+                },
+                {
+                  "op": "flag",
+                  "id": "ward_bonded",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ward_rite_overwhelmed",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "lust",
+                  "delta": -100
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -40
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 3
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ninaril",
+                  "delta": 10
+                },
+                {
+                  "op": "modifier",
+                  "id": "ward_warmth",
+                  "label": "结界余温",
+                  "applies": "temp_hp",
+                  "value": 3,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rite_no",
+          "text": "「……下次吧。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ninaril",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "hero_end"
+        }
+      ]
+    },
+    {
+      "id": "ward_rite_done",
+      "nsfw": {
+        "beat": "nsfw_ward_rite",
+        "tags": [
+          "ritual",
+          "tantric",
+          "magic",
+          "older_partner",
+          "endurance"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她褪下衣裙，把你也剥得干干净净，牵着你走进池水。她的手掌贴在你心口，符文从她的手腕爬到你的皮肤上，烫得像灯芯。"
+        },
+        {
+          "text": "她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。"
+        },
+        {
+          "speaker": "妮娜瑞尔",
+          "portrait": "ninaril.portrait",
+          "text": "……三百年里，你是撑得最久的那个。"
+        },
+        {
+          "text": "【结算】欲火清零，体力 -25，魅力 +5，妮娜瑞尔好感 +15；获得「结界之吻」：AC +1（本章，延续至第二章开场）。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rite_night_lyria",
+          "text": "莉瑞娅在楼梯口等你，没说话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 10
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_lyria"
+        },
+        {
+          "id": "rite_night_mara",
+          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "requires": [
+            {
+              "companion": "mara"
+            },
+            {
+              "relationship": "mara",
+              "gte": 10
+            }
+          ],
+          "hidden": true,
+          "goto": "night_mara"
+        },
+        {
+          "id": "rite_end",
+          "text": "在她身边睡去。",
+          "goto": "hero_end"
+        }
+      ]
+    },
+    {
+      "id": "ward_rite_overwhelmed",
+      "nsfw": {
+        "beat": "nsfw_ward_rite",
+        "tags": [
+          "ritual",
+          "overwhelm",
+          "magic"
+        ]
+      },
+      "lines": [
+        {
+          "text": "光太多了。你先松开了——整个人像被灌满的灯，在池水里抖得停不下来。她抱住你，笑着替你把多余的光一点点吸回去。"
+        },
+        {
+          "text": "【结算】欲火清零，体力 -40，魅力 +3，妮娜瑞尔好感 +10；获得「结界余温」：下一场战斗临时生命 +3。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "overwhelm_night_lyria",
+          "text": "莉瑞娅在楼梯口等你，没说话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 10
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_lyria"
+        },
+        {
+          "id": "overwhelm_night_mara",
+          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "requires": [
+            {
+              "companion": "mara"
+            },
+            {
+              "relationship": "mara",
+              "gte": 10
+            }
+          ],
+          "hidden": true,
+          "goto": "night_mara"
+        },
+        {
+          "id": "overwhelm_end",
+          "text": "昏睡过去。",
+          "goto": "hero_end"
+        }
+      ]
+    },
+    {
+      "id": "hero_pyrrhic",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        },
+        {
+          "op": "flag",
+          "id": "lantern_restored",
+          "value": false
+        }
+      ],
+      "lines": [
+        {
+          "text": "母灯只亮回了一半。妮娜瑞尔没有怪你，可她手腕上的符文一直在发烫。"
+        },
+        {
+          "text": "【第二章钩子】去林子里，把剩下的灯芯石追回来。"
+        }
+      ],
+      "next": "hero_end_pyrrhic"
+    },
+    {
+      "id": "hero_end",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter1_ending",
+          "value": "hero_lantern_restored"
+        }
+      ],
+      "lines": [
+        {
+          "text": "第一章完。荆幕镇的结界灯重新亮起，而你——一个人类——的名字第一次被精灵们记进了歌里。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "hero_end_pyrrhic",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter1_ending",
+          "value": "hero_pyrrhic"
+        }
+      ],
+      "lines": [
+        {
+          "text": "第一章完。你输了一场仗，但还没输掉这片林子。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "villain_deliver",
+      "art": "tavern_private_room.scene_bg.night",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "gold",
+          "delta": 40
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 5
+        },
+        {
+          "op": "relationship",
+          "npc": "ilvaine",
+          "delta": 10
+        },
+        {
+          "op": "flag",
+          "id": "lantern_sold",
+          "value": true
+        },
+        {
+          "op": "flag",
+          "id": "ninaril_hostile",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "包厢的帘子拉得严严实实。伊尔薇恩把一袋金币扔到你怀里，沉得让你手腕一沉。"
+        },
+        {
+          "speaker": "伊尔薇恩副官",
+          "portrait": "ilvaine.portrait",
+          "text": "石头进林子了。母灯撑不过下个月圆。到时候，林子里的东西会来，镇子会乱，乱了才有钱赚。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "faelan_fate",
+              "eq": "dead"
+            },
+            {
+              "flag": "bounty_on_faelan",
+              "eq": true
+            }
+          ],
+          "text": "她又扔来一小袋：「费兰的。说好的十金。」"
+        },
+        {
+          "requires": [
+            {
+              "flag": "villain_motive",
+              "eq": "double_agent"
+            }
+          ],
+          "text": "楼下传来妮娜瑞尔压抑的哭声。她今晚还给你免了房钱。"
+        },
+        {
+          "text": "窗外，一盏结界灯闪了闪，熄了。【结算】金币 +40，恶名 +5；妮娜瑞尔从此敌视你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "villain_pact",
+          "text": "[共谋] 把金币袋扔到一边，扯开她领口的系带。",
+          "goto": "villain_pact_offer"
+        },
+        {
+          "id": "villain_night_lyria",
+          "text": "莉瑞娅在楼梯口等你，没说话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 10
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_lyria"
+        },
+        {
+          "id": "villain_night_mara",
+          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "requires": [
+            {
+              "companion": "mara"
+            },
+            {
+              "relationship": "mara",
+              "gte": 10
+            }
+          ],
+          "hidden": true,
+          "goto": "night_mara"
+        },
+        {
+          "id": "villain_lyria_leaves",
+          "text": "莉瑞娅站在门外，鲁特琴的弦断了一根。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "lyria_deceived",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_leaves"
+        },
+        {
+          "id": "villain_end_choice",
+          "text": "揣好金币，回房间。",
+          "goto": "villain_end"
+        }
+      ]
+    },
+    {
+      "id": "villain_pact_offer",
+      "lines": [
+        {
+          "speaker": "伊尔薇恩副官",
+          "portrait": "ilvaine.portrait",
+          "text": "终于。我还以为你只对钱有兴趣。"
+        },
+        {
+          "text": "她握住你的手腕，没推开，也没拉近——等你自己决定。"
+        },
+        {
+          "speaker": "伊尔薇恩副官",
+          "portrait": "ilvaine.portrait",
+          "text": "我要的是同伙，不是玩具。你要是想要我，就拿出抢东西时的那股劲来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pact_take",
+          "text": "「我要。」",
+          "goto": "villain_pact"
+        },
+        {
+          "id": "pact_tease",
+          "text": "「先说清楚：你下一个要卖的，不会是我吧？」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "lust",
+              "delta": 20
+            },
+            {
+              "op": "relationship",
+              "npc": "ilvaine",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -1
+            }
+          ],
+          "goto": "villain_pact_tease"
+        }
+      ]
+    },
+    {
+      "id": "villain_pact",
+      "nsfw": {
+        "beat": "nsfw_villain_pact",
+        "tags": [
+          "criminal_lovers",
+          "power_play",
+          "rough",
+          "elf_partner",
+          "mutual_dominance"
+        ]
+      },
+      "lines": [
+        {
+          "text": "金币撒了一地。她把你按在软榻上，你又把她翻过来压在金币上，硬币硌得她笑出声，笑声又变成了别的声音。"
+        },
+        {
+          "text": "你们像在分赃——谁也不让谁，谁都想多拿一点。她咬你，你掐着她的腰让她别动；她骂你，你用吻堵她的嘴。匕首一直挂在她大腿上，冰凉地贴着你，提醒你这是一个随时可能捅你一刀的女人。这让一切都更烫了。"
+        },
+        {
+          "speaker": "伊尔薇恩副官",
+          "portrait": "ilvaine.portrait",
+          "text": "……好。你是我的了。我也是你的。在我们其中一个卖掉另一个之前。"
+        },
+        {
+          "text": "【结算】欲火清零，体力 -20，魅力 +4，道德 -5，伊尔薇恩好感 +15；获得「共犯」：欺瞒与巧手检定 +2（本章）。【互斥】守灯人之礼永久关闭。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pact_night_lyria",
+          "text": "莉瑞娅在楼梯口等你，没说话。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 10
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "night_lyria"
+        },
+        {
+          "id": "pact_night_mara",
+          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "requires": [
+            {
+              "companion": "mara"
+            },
+            {
+              "relationship": "mara",
+              "gte": 10
+            }
+          ],
+          "hidden": true,
+          "goto": "night_mara"
+        },
+        {
+          "id": "pact_end",
+          "text": "在金币堆里睡去。",
+          "goto": "villain_end"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "lust",
+          "delta": -100
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -20
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 4
+        },
+        {
+          "op": "stat",
+          "target": "morality",
+          "delta": -5
+        },
+        {
+          "op": "relationship",
+          "npc": "ilvaine",
+          "delta": 15
+        },
+        {
+          "op": "modifier",
+          "id": "partner_in_crime",
+          "label": "共犯",
+          "applies": "skill:deception",
+          "value": 2,
+          "duration": {
+            "unit": "chapter"
+          }
+        },
+        {
+          "op": "modifier",
+          "id": "partner_in_crime_sleight",
+          "label": "共犯",
+          "applies": "skill:sleight_of_hand",
+          "value": 2,
+          "duration": {
+            "unit": "chapter"
+          }
+        },
+        {
+          "op": "flag",
+          "id": "ilvaine_lover",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "villain_pact_tease",
+      "lines": [
+        {
+          "speaker": "伊尔薇恩副官",
+          "portrait": "ilvaine.portrait",
+          "text": "会。但不是今晚。"
+        },
+        {
+          "text": "她把一枚金币塞进你嘴里，舔掉你嘴角的血，然后把你推出了门。「等你想好了再来。」（欲火 +20）"
+        }
+      ],
+      "next": "villain_end"
+    },
+    {
+      "id": "lyria_leaves",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "lyria_betrayed",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "lyria",
+          "delta": -40
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "我听见了。石头，林子，月圆。……三年前我放走一个人类孩子，被赶出巡林队。我以为你们人类都像他一样，只是想活下去。"
+        },
+        {
+          "text": "她把那根断弦扯下来，扔在你脚边。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "下次在林子里见面，我会用弓。"
+        },
+        {
+          "text": "【互斥】莉瑞娅离队，第二章将作为敌人出现。"
+        }
+      ],
+      "next": "villain_end"
+    },
+    {
+      "id": "villain_end",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter1_ending",
+          "value": "villain_stone_sold"
+        }
+      ],
+      "lines": [
+        {
+          "text": "第一章完。荆幕镇的一盏结界灯熄了，而你的钱袋从来没有这么沉过。林子里的东西在等月圆——你也是。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "villain_caught",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter1_ending",
+          "value": "villain_caught"
+        }
+      ],
+      "lines": [
+        {
+          "text": "第一章完。你欠了一条毒蛇一个人情。精灵的人情比金子保值——毒蛇的人情比命贵。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "night_lyria",
+      "nsfw": {
+        "beat": "nsfw_companion_night",
+        "tags": [
+          "romance",
+          "companion",
+          "song",
+          "elf_partner"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "relationship",
+          "npc": "lyria",
+          "delta": 15
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -30
+        },
+        {
+          "op": "stat",
+          "target": "lust",
+          "delta": -100
+        },
+        {
+          "op": "modifier",
+          "id": "afterglow",
+          "label": "余韵",
+          "applies": "check:all",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "text": "她抱着鲁特琴坐在你床边，弹了一首没有词的曲子。弹到一半，琴被放到了地上。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.blush",
+          "text": "别笑。……我写歌写了一百年，从来没写过这种的。你得帮我找节奏。"
+        },
+        {
+          "text": "她的侧辫散了，银金色的头发铺满你的枕头。她嘴硬到最后一刻，然后在你耳边用精灵语唱了一句什么，声音碎得不成调。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "lyria_deceived",
+              "eq": true
+            }
+          ],
+          "text": "她睡着时还握着你的手。你看着她，第一次觉得那袋金币有点沉。"
+        },
+        {
+          "text": "【结算】莉瑞娅好感 +15，体力 -30，欲火清零；获得「余韵」：所有检定 +1（直到长休）。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "night_mara",
+      "nsfw": {
+        "beat": "nsfw_companion_night",
+        "tags": [
+          "companion",
+          "size_difference",
+          "playful",
+          "loud"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "relationship",
+          "npc": "mara",
+          "delta": 15
+        },
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -30
+        },
+        {
+          "op": "stat",
+          "target": "lust",
+          "delta": -100
+        },
+        {
+          "op": "modifier",
+          "id": "afterglow",
+          "label": "余韵",
+          "applies": "check:all",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "text": "她把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "别管床。妮娜瑞尔会记账的。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "mara_tender",
+              "eq": true
+            }
+          ],
+          "text": "可等她真的压住你，动作却慢了下来，慢得笨拙，像在搬一件易碎的东西。「……温柔点的那种，我不太会。你教我。」"
+        },
+        {
+          "text": "她很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，她蜷在你身边，用獠牙轻轻蹭你的肩膀。"
+        },
+        {
+          "text": "【结算】玛拉好感 +15，体力 -30，欲火清零；获得「余韵」：所有检定 +1（直到长休）。"
+        }
+      ],
+      "next": "night_end"
+    },
+    {
+      "id": "night_end",
+      "choices": [
+        {
+          "id": "night_end_hero",
+          "text": "天亮了。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_end"
+        },
+        {
+          "id": "night_end_villain",
+          "text": "天亮了。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_end"
+        }
+      ]
+    }
+  ]
+}
