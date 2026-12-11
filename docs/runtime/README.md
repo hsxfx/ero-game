@@ -43,9 +43,34 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 
 ## Rules coverage (SRD 5.1)
 
-Ability checks and skills with proficiency/expertise, advantage/disadvantage stacking, saving throws (including auto-fail while unconscious), contests, group checks, passive scores, typical DCs. Combat: initiative, action + bonus action economy, attack rolls (natural 1/20), critical hits (doubled dice, auto-crit on helpless targets in melee), Dodge, the Protection reaction, spell save DCs, healing, potions, dropping to 0 HP, instant death from massive damage, death saving throws. XP and levelling.
+Ability checks and skills with proficiency/expertise, advantage/disadvantage stacking, saving throws, contests, group checks, passive scores, typical DCs.
+
+Combat: initiative; action, bonus action and one reaction per round; attack rolls (natural 1/20); critical hits (doubled dice; auto-crit on paralyzed/unconscious targets in melee); Multiattack and Extra Attack; damage resistance, vulnerability and immunity; Dodge, Disengage, Help, Shove, Withdraw; the Protection reaction; potions; dropping to 0 HP, massive damage, death saving throws; XP and levelling.
+
+Conditions follow the SRD (blinded, frightened, grappled, incapacitated, invisible, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious): they change attack advantage, saving throws (auto-fail STR/DEX, disadvantage on DEX while restrained), whether a creature can act, and movement (prone creatures stand at the start of their turn for half movement; grappled/restrained creatures can't withdraw). Conditions can repeat a save at the end of each turn or last a number of rounds. Attacks can inflict conditions on hit (e.g. the wolf's knock-prone bite). Condition immunities are honoured.
+
+Spells: SRD spells live in `data/srd/spells.json` (Sacred Flame, Fire Bolt, Ray of Frost, Magic Missile, Guiding Bolt, Burning Hands, Cure Wounds, Healing Word, Bless, Shield of Faith, Hold Person). A character lists `spells` and `spellcasting_ability`; each spell becomes a feature. Leveled spells spend the lowest free slot or a chosen higher slot (upcasting adds dice, darts or targets); cantrips scale at levels 5/11/17. Concentration ends on a new concentration spell, when the caster drops, or on a failed CON save (DC 10 or half the damage).
+
+Positioning is gridless. A melee attack *engages* attacker and target; moving away (Withdraw, or switching to a melee target you aren't engaged with) provokes opportunity attacks from everyone you leave unless you took Disengage; ranged attacks while engaged have disadvantage.
+
+Companions spend spell slots on damage only in Attack mode; Follow and Defend keep slots for healing and open with a concentration buff such as Bless.
 
 House rules (charm, stamina, intimate scenes, morality, reputation, moral die, companion modes, defeat handling) are documented in [`rules-house.md`](rules-house.md) and labelled as house rules in the in-game wiki.
+
+## Exports
+
+`runtime/export_presets.cfg` has **Web** (no threads, so it runs on plain static hosting), **Linux**, **Windows** (single-file binaries with embedded pck) and **Android** (arm64 APK, no Gradle build). Exports include `*.json` so packs and SRD data ship inside the pck.
+
+```bash
+runtime/tools/sync_packs.sh            # copy packs/<id>/ (with manifest.json) into runtime/packs/ for bundling
+godot --headless --path runtime --import
+godot --headless --path runtime --export-release "Web" ../build/web/index.html
+godot --headless --path runtime --export-release "Linux" ../build/linux/ero-game.x86_64
+godot --headless --path runtime --export-release "Windows" ../build/windows/ero-game.exe
+godot --headless --path runtime --export-debug "Android" ../build/android/ero-game-debug.apk
+```
+
+You need Godot 4.3 export templates. Android also needs the Android SDK path and a JDK 17+ in editor settings, plus a keystore via `GODOT_ANDROID_KEYSTORE_DEBUG_PATH/USER/PASSWORD` (CI generates a throwaway debug keystore). The CI `export` job builds all four after the tests pass, boots the exported Linux binary with `--smoke-test`, and uploads the builds as the `ero-game-builds` artifact. Release signing for Android is not set up yet.
 
 ## Saves and sync
 
