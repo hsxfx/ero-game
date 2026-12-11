@@ -659,7 +659,8 @@
           ],
           "goto": "wc_used"
         }
-      ]
+      ],
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "wc_her_choice",
@@ -701,7 +702,8 @@
           "text": "路费。不是债。"
         }
       ],
-      "next": "wren_after"
+      "next": "wren_after",
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "wc_paid",
@@ -718,7 +720,8 @@
           "text": "柯林抱着她哭了。她拍着他的背，眼睛一直看着墙上那块搓衣板。"
         }
       ],
-      "next": "wren_after"
+      "next": "wren_after",
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "wc_worked",
@@ -732,7 +735,8 @@
           "text": "……谢谢你，老大。我是说真的。"
         }
       ],
-      "next": "wren_after"
+      "next": "wren_after",
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "wc_used",
@@ -754,7 +758,8 @@
           "text": "她把叠好的衣裳放在洗衣台上，放得方方正正，然后走到你身后，站在她一直站的那个位置。"
         }
       ],
-      "next": "wren_after"
+      "next": "wren_after",
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "wren_after",
@@ -773,7 +778,8 @@
           "text": "老大，我跟着你，不是因为这条巷子没了，也不是因为我哥。是因为我自己想。这个你得知道。"
         }
       ],
-      "next": "quarter_end"
+      "next": "quarter_end",
+      "art": "halfblood_laundry.scene_bg"
     },
     {
       "id": "quarter_end",

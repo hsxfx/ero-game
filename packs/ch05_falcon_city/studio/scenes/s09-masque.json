@@ -529,7 +529,8 @@
           "goto": "cassian_no",
           "role": "refuse"
         }
-      ]
+      ],
+      "art": "regent_balcony.scene_bg.night"
     },
     {
       "id": "cassian_kiss",
@@ -564,7 +565,8 @@
           "text": "他从阳台翻了下去，落在花园里，冲你鞠了一躬。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "regent_balcony.scene_bg.night"
     },
     {
       "id": "cassian_drink",
@@ -585,7 +587,8 @@
           "text": "……谢谢你没急着走，观众。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "regent_balcony.scene_bg.night"
     },
     {
       "id": "cassian_no",
@@ -609,7 +612,8 @@
           "text": "他把面具拉回脸上，回到了舞池里。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "regent_balcony.scene_bg.night"
     },
     {
       "id": "rowena_study",
@@ -756,7 +760,8 @@
           "goto": "rowena_no",
           "role": "refuse"
         }
-      ]
+      ],
+      "art": "rowena_study.scene_bg.night"
     },
     {
       "id": "rowena_night",
@@ -791,7 +796,8 @@
           "text": "她在那张地图上，把河湾的圈画大了一点。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "rowena_study.scene_bg.night"
     },
     {
       "id": "rowena_business",
@@ -815,7 +821,8 @@
           "text": "你听不出来这是夸还是骂。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "rowena_study.scene_bg.night"
     },
     {
       "id": "rowena_no",
@@ -839,7 +846,8 @@
           "text": "她把白隼重新架回手套上。从这一刻起，她看你的眼神，和看一架弩没什么两样。"
         }
       ],
-      "next": "ball"
+      "next": "ball",
+      "art": "rowena_study.scene_bg.night"
     },
     {
       "id": "rowena_dance",

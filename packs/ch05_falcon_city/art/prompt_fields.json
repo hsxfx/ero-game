@@ -1,0 +1,202 @@
+{
+  "schema": "ero-game.art_prompt_fields/1",
+  "defaults": {
+    "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+  },
+  "expressions": {
+    "neutral": "calm neutral, relaxed mouth",
+    "smile": "warm smile, eyes slightly crinkled",
+    "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
+    "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
+    "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
+    "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth",
+    "determined": "determined, steady focused gaze, jaw set, slight frown of resolve",
+    "smirk": "sly confident smirk, one corner of the mouth raised, eyes half-lidded",
+    "worried": "worried, brows knitted up, lips slightly parted, eyes searching"
+  },
+  "times": {
+    "default": {
+      "time_of_day": "overcast late morning",
+      "lighting": "soft silver sea light through drifting salt mist, pale sun haze"
+    },
+    "night": {
+      "time_of_day": "night",
+      "lighting": "deep blue foggy night, warm dock lanterns, a sweeping lighthouse beam cutting through the mist"
+    },
+    "dawn": {
+      "time_of_day": "early dawn at low tide",
+      "lighting": "pale gold sunrise behind thin sea mist, cool blue shadows, wet sand gleaming"
+    }
+  },
+  "note": "Chapter 5 template fields. Characters from earlier chapters keep their own packs' fields.",
+  "subjects": {
+    "rowena": {
+      "gender": "woman",
+      "age": 44,
+      "adult_cues": "mature, handsome face of a 44-year-old woman with fine lines at the eyes, high cheekbones, tall and straight-backed",
+      "hair": "Jet-black hair in a severe, perfectly smooth bun at the back of the head, two streaks of silver-white at the temples",
+      "eyes": "cool dark-grey eyes, a composed, measuring gaze",
+      "outfit": "signature silhouette and colors ivory, black and silver (the chapter's antagonist): an ivory-white regent's gown with a tall stiff stand-up collar that fans out behind her head like folded falcon wings, long fitted sleeves, a short ivory shoulder cape with black lining, black silk inner panels on the skirt, a silver brooch shaped like a white falcon at the shoulder, a thin silver chain belt; a black leather falconer's gauntlet always on her left hand",
+      "outfit_collar": "tall stiff ivory stand-up collar, silver white-falcon brooch at the shoulder",
+      "props": "a white falcon perched on her black-gloved left fist"
+    },
+    "hesse": {
+      "gender": "man",
+      "age": 66,
+      "adult_cues": "elderly man of 66 with a slight stoop, wrinkled kind face",
+      "hair": "Short white hair and a neatly trimmed snow-white short beard",
+      "eyes": "small warm brown eyes behind round wire-rimmed spectacles",
+      "outfit": "a brown scholar's robe with frayed cuffs, ink-stained fingers, a ring of brass keys hanging at his waist",
+      "outfit_collar": "brown scholar's robe collar, round spectacles"
+    },
+    "willow": {
+      "gender": "woman",
+      "age": 140,
+      "species_traits": "Long pointed elf ears",
+      "adult_cues": "mature elf woman with a handsome mature face of about forty with faint fine lines at the eyes, defined cheekbones, calm seasoned expression, tall and lean",
+      "hair": "Long silver-grey hair in a single braid coiled at the nape of her neck",
+      "eyes": "clear green eyes",
+      "outfit": "a dark green ranger's cloak over grey-green leathers, a leaf-shaped silver cuff on one pointed ear, a short bow always at her hip",
+      "outfit_collar": "dark green cloak clasp, leaf-shaped silver ear cuff"
+    },
+    "cassian": {
+      "gender": "man",
+      "age": 32,
+      "adult_cues": "adult man of 32, broad shoulders and narrow waist, athletic fighter's build",
+      "hair": "Dark brown curly hair",
+      "eyes": "eyes hidden behind a silver falcon half-mask that covers the upper half of his face, a grinning mouth and a faint scar on his chin",
+      "outfit": "bare-chested arena champion with bronze skin, a red silk sash wound at the waist, loose dark trousers, leather wrist wraps",
+      "outfit_collar": "bare shoulders, silver falcon half-mask",
+      "props": "a pair of curved scimitars, one in each hand"
+    },
+    "sebald": {
+      "gender": "man",
+      "age": 62,
+      "adult_cues": "gaunt man of 62 with hollow cheeks and deep lines",
+      "hair": "Short silver-white hair",
+      "eyes": "tired pale eyes",
+      "outfit": "a white priest's robe washed to a dull grey, a golden rising-sun pendant on his chest that his right hand always rests on, a slight limp in the left leg",
+      "outfit_collar": "grey-white robe collar, gold rising-sun pendant"
+    },
+    "river_delta": {
+      "setting": "exterior",
+      "time_of_day": "early morning",
+      "lighting": "soft pale morning mist",
+      "location_description": "A narrow channel through a vast reed marsh, a small single-masted boat on the water, a blindingly white walled city far in the distance"
+    },
+    "falcon_city": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "bright clear daylight",
+      "location_description": "A canal city of white walls and white roofs, a row of north-facing stone falcon statues along the city wall, a tall tower in the distance with a huge ballista covered by oilcloth on top"
+    },
+    "falcon_hall": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "cool light from tall windows",
+      "location_description": "An ivory-white great hall with tall windows, walls covered in maps, a long table, at its far end a white falcon perched on an iron stand"
+    },
+    "feather_yard": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "harsh noon sun",
+      "location_description": "A round sand arena with packed stands, in one corner a weathered stone oath altar with a crack running through it"
+    },
+    "envoy_house": {
+      "setting": "exterior",
+      "time_of_day": "night",
+      "lighting": "moonlight and lamplit windows",
+      "location_description": "A three-storey canal-side townhouse with leaf-shaped silver bells hanging from the eaves, rooftops joined to the neighbours"
+    },
+    "archive": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "dusty light beams from a round window",
+      "location_description": "Towering wooden bookshelves, ink bottles, stacks of ledgers, dust floating in the light from a round window"
+    },
+    "dawn_hall": {
+      "setting": "interior",
+      "time_of_day": "night",
+      "lighting": "a single oil lamp, deep shadows",
+      "location_description": "A small chapel with a white stone dome, an empty stone altar at its centre with one oil lamp on it, nine lines of an oath carved on the wall (illegible carving, no readable text)"
+    },
+    "halfblood_lane": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "diffuse daylight between buildings",
+      "location_description": "A narrow alley with criss-crossing washing lines full of bedsheets overhead, a row of wooden wash tubs along the wall, an iron hook nailed to a door frame"
+    },
+    "regent_ballroom": {
+      "setting": "interior",
+      "time_of_day": "night",
+      "lighting": "warm candlelight",
+      "location_description": "A ballroom draped in white gauze, silver falcons fixed to the pillars, masked guests, a gallery balustrade on the upper floor"
+    },
+    "falcon_tower": {
+      "setting": "exterior",
+      "time_of_day": "night",
+      "lighting": "cold moonlight",
+      "location_description": "The ballista platform atop a high tower, a huge black ballista with a silver disc engraved with a rising sun set as its sight, a forest far to the north"
+    },
+    "falcon_market": {
+      "setting": "exterior",
+      "time_of_day": "day",
+      "lighting": "bright clear daylight on white walls, sparkling canal water",
+      "location_description": "A long canal-side market in a white-walled human city: rows of stalls all painted white under white awnings, potion bottles, knives and rolled maps on display, a stone canal with moored skiffs, a white falcon banner on a pole"
+    },
+    "fish_alley": {
+      "setting": "exterior",
+      "time_of_day": "dusk",
+      "lighting": "dim orange dusk light at the alley mouth, deep shadows",
+      "location_description": "The dead end of a back alley behind a fish market in a white canal city: grimy whitewashed walls, stacked fish baskets, one overturned basket used as a seat, a black steelyard scale on the cobbles, puddles and drying nets"
+    },
+    "falcon_inn_room": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "soft daylight through a tall window, dust motes",
+      "location_description": "A modest inn room in a white canal city: whitewashed walls, a narrow bed with a grey blanket, a deep window seat with an unstrung longbow on the sill, a canal and white roofs seen outside, a wooden chest and a water jug"
+    },
+    "falcon_rooftops": {
+      "setting": "exterior",
+      "time_of_day": "dusk",
+      "lighting": "warm sunset glow, long violet shadows, first lamps lighting below",
+      "location_description": "White tiled rooftops of a canal city seen from rooftop level: sloped white roofs, chimneys, a narrow ridge to stand on, laundry lines, a distant tower with a covered ballista, canals glinting between buildings"
+    },
+    "archive_vault": {
+      "setting": "interior",
+      "time_of_day": "night",
+      "lighting": "a single lantern on the floor, warm pool of light, deep darkness around",
+      "location_description": "A stone cellar beneath a city archive: shelves of bound ledgers, a small iron-banded door with three heavy locks plugged with wax, crates of paper, a camphor-wood chest, cobwebs"
+    },
+    "halfblood_laundry": {
+      "setting": "interior",
+      "time_of_day": "day",
+      "lighting": "grey light through steam, wet glints",
+      "location_description": "A cramped laundry house at the end of a poor half-elf quarter alley: wooden washtubs, one tipped over with water across the floor, drying racks hung with sheets, a copper boiler steaming, a low back door"
+    },
+    "regent_balcony": {
+      "setting": "exterior",
+      "time_of_day": "night",
+      "lighting": "silver moonlight, warm candlelight spilling from the ballroom doors behind",
+      "location_description": "A marble balcony off a regent's masquerade ballroom: white stone balustrade, tall glass doors glowing with candlelight, potted white roses, a discarded masquerade mask on the railing, a night view over a white canal city"
+    },
+    "rowena_study": {
+      "setting": "interior",
+      "time_of_day": "night",
+      "lighting": "warm candelabra light, deep shadows, cool moonlight at the window",
+      "location_description": "A severe regent's study: walls covered entirely in maps, no decorative books, a dark wooden desk with neat documents and a quill, a falcon perch with an empty leather hood, a black falconer's gauntlet on the desk, ivory curtains"
+    },
+    "tower_armory": {
+      "setting": "interior",
+      "time_of_day": "night",
+      "lighting": "warm golden glow of stacked coin and a hanging lantern",
+      "location_description": "A small armory room inside a stone siege tower: rows of iron-bound pay chests branded with a white falcon crest, bolt racks, a heavy door with a complex brass lock wrapped in fine copper wire, ledgers on a crate"
+    },
+    "water_gate": {
+      "setting": "exterior",
+      "time_of_day": "dawn",
+      "lighting": "pale gold sunrise, mist on the water, cool blue shadows",
+      "location_description": "A great canal water gate leading out of a white-walled city: raised iron portcullis over the canal, stone falcon statues on either side, a small boat dock, open river beyond, the white city behind"
+    }
+  }
+}

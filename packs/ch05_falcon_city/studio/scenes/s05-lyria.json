@@ -170,7 +170,8 @@
           ],
           "goto": "lyria_sold_n"
         }
-      ]
+      ],
+      "art": "falcon_inn_room.scene_bg"
     },
     {
       "id": "envoy_house",
@@ -395,7 +396,8 @@
           "text": "窗外，北风吹过来一点树叶的味道，她把窗关上了。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_inn_room.scene_bg"
     },
     {
       "id": "lyria_turned_n",
@@ -412,7 +414,8 @@
           "text": "她没回头。你知道下一次见到她，她会站在银枝林那边，手里拉着弓。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_inn_room.scene_bg"
     },
     {
       "id": "lyria_sold_n",
@@ -689,7 +692,8 @@
           ],
           "goto": "roof_escaped"
         }
-      ]
+      ],
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_joined",
@@ -706,7 +710,8 @@
           "text": "她把弓弦重新上紧，拨了一下。嗡。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_info",
@@ -720,7 +725,8 @@
           "text": "她说完就翻过了屋脊，没跟你道别。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_captured",
@@ -737,7 +743,8 @@
           "text": "摄政府的书记官在楼下数给你四十金。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_escaped",
@@ -749,7 +756,8 @@
           "text": "你在瓦片上捡到一根掉落的箭，箭羽是银枝林的绿。今夜她会站在精灵那边。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_wounded",
@@ -761,7 +769,8 @@
           "text": "她跑了。她会带着这道伤，站在精灵那边。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "roof_killed",
@@ -776,7 +785,8 @@
           "text": "风从北边吹过来，带着一点树叶的味道。"
         }
       ],
-      "next": "lyria_done"
+      "next": "lyria_done",
+      "art": "falcon_rooftops.scene_bg.dusk"
     },
     {
       "id": "lyria_done",

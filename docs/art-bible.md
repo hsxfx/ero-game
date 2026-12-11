@@ -123,6 +123,7 @@ plain silhouette, few accessories. Leads get the full expression set
 | `ivette` | Red + ochre | Streaming bandana tails, tall ferry pole | Red ferry lantern, rope coil |
 | `selin` | Navy + cream + lantern gold | Long open oilskin storm coat, tall collar | Glowing brass storm lantern |
 | `marta` (antagonist) | Bone-white + faded sea-blue + brass | Mantle flaring like an inverted bell, long trailing blue finger strips | Raised brass handbell, votive bells on the mantle |
+| `rowena` (antagonist, romanceable) | Ivory + black + silver | Tall stiff collar fanning behind her head like folded falcon wings, short ivory shoulder cape | White falcon on a black falconer's gauntlet (left hand), silver falcon brooch |
 
 ### Scene coverage
 
@@ -237,6 +238,24 @@ live in [`packs/ch04_sunken_bell/art/art_slots.json`](../packs/ch04_sunken_bell/
 | `cliff_temple`, `cliff_edge`, `temple_steps` | Scenes | Idol-less temple with the hanging bell mould and worn cushions; cliff edge over the sunken roof; candle-lined stone steps at dusk |
 | `net_village`, `isle_lodging`, `nyx_room` | Scenes | Net drying ground; plain lodging room with an open window; Nyx's dark room lit by floating violet fire script |
 | `drowned_nave`, `tideline`, `sea_cave`, `stone_hut` | Scenes | Knee-deep nave with the barnacled bell and candle ring; moonlit black-sand tideline; seaweed-curtained cave; damp stone cell |
+
+### Chapter 5 cast and locations (Falcon City 白隼城)
+
+Chapter 5 inherits chapters 1–4 (Aldina, Wren, Lyria, Nyx, Brom and Ivette come
+from their own chapters); new slots live in
+[`packs/ch05_falcon_city/art/art_slots.json`](../packs/ch05_falcon_city/art/art_slots.json).
+
+| Id | Role | Look anchors |
+| --- | --- | --- |
+| `rowena` | Regent of Falcon City, chapter antagonist (human), romanceable | Adult woman 44, jet-black severe bun with silver temple streaks, dark-grey measuring eyes; ivory regent's gown with a falcon-wing stand-up collar, short ivory cape lined black, black silk skirt panels, silver falcon brooch, black falconer's gauntlet on the left hand with a white falcon |
+| `cassian` | Masked arena champion (human), romanceable | Adult man 32, dark curly hair, silver falcon half-mask, chin scar, bare-chested with bronze skin, red silk sash, twin scimitars |
+| `willow` | Silverbough envoy, Lyria's old captain (elf) | Mature elf woman (looks ~40), silver-grey braid coiled at the nape, green eyes, leaf cuff on a pointed ear, dark green ranger's cloak, short bow |
+| `hesse` | Archivist (human) | Elderly man 66, short white hair and beard, round wire spectacles, frayed brown scholar's robe, brass key ring |
+| `sebald` | Dawn Hall priest, Aldina's mentor (human) | Gaunt man 62, short silver-white hair, robe washed to grey, gold rising-sun pendant under his right hand, limp |
+| `falcon_city` (+ `.dawn`) | Scene | White canal city of white walls and roofs, north-facing stone falcons on the wall, the tower with the covered ballista |
+| `river_delta`, `envoy_house`, `falcon_hall`, `feather_yard` | Scenes | Delta approach by boat; Silverbough envoy house on a canal; the regent's white audience hall; the arena yard |
+| `archive`, `dawn_hall` (+ `.night`), `halfblood_lane`, `regent_ballroom`, `falcon_tower` (+ `.night`) | Scenes | Ledger archive; the paladin hall with the empty stone altar; the half-blood quarter's laundry-strung lane; masquerade ballroom; the siege tower and its ballista platform |
+| `falcon_market`, `fish_alley` (`.dusk`), `falcon_inn_room`, `falcon_rooftops` (`.dusk`), `archive_vault`, `halfblood_laundry`, `regent_balcony` (`.night`), `rowena_study` (`.night`), `tower_armory`, `water_gate` (`.dawn`) | Scenes (coverage) | Canal market of white stalls; fish-market back alley; inn room with Lyria's bow on the sill; white rooftops; archive cellar with the triple-locked door; laundry house; ballroom balcony; map-walled study with the falcon perch; tower pay-chest armory; the canal water gate out of the city |
 
 ## 6. Event CGs
 

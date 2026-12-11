@@ -974,7 +974,8 @@
           "goto": "confess_no",
           "role": "refuse"
         }
-      ]
+      ],
+      "art": "dawn_hall.scene_bg.night"
     },
     {
       "id": "confess_night",
@@ -1078,7 +1079,8 @@
           ],
           "goto": "hall_end"
         }
-      ]
+      ],
+      "art": "dawn_hall.scene_bg.night"
     },
     {
       "id": "confess_no",
@@ -1112,7 +1114,8 @@
           ],
           "goto": "hall_end"
         }
-      ]
+      ],
+      "art": "dawn_hall.scene_bg.night"
     },
     {
       "id": "fall",
