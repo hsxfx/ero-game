@@ -32,6 +32,8 @@ const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
 const classCatalog = JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/classes.json'), 'utf8')).classes;
 const classIds = new Set(classCatalog.map((c) => c.id));
 const classSkillIds = new Set(classCatalog.flatMap((c) => c.skills.map((s) => s.id)));
+const spellIds = new Set(JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/srd/spells.json'), 'utf8')).spells.map((s) => s.id));
+const ZH = /[\u4e00-\u9fff]/;
 const check = (rel, def, value) => {
   if (value == null) return;
   for (const e of validate(schema, { $ref: `#/$defs/${def}` }, value)) errors.push(`${rel} ${e}`);
@@ -362,6 +364,48 @@ function crossCheck(pack) {
   for (const enc of encounters.values()) {
     for (const en of enc.enemies) if (!monsters.has(en.monster)) errors.push(`encounter ${enc.id}: unknown monster ${en.monster}`);
     for (const step of enc.tutorialSteps ?? []) if (step.codex && !codex.has(step.codex)) errors.push(`encounter ${enc.id}: unknown codex ${step.codex}`);
+    battlefieldCheck(`encounter ${enc.id}`, enc.boss, enc.terrain, enc.enemies, enc.surrender);
+    for (const v of enc.variants ?? []) if (v.boss || v.terrain) battlefieldCheck(`encounter ${enc.id} variant ${v.id}`, v.boss ?? enc.boss, v.terrain ?? enc.terrain, v.enemies ?? enc.enemies, v.surrender ?? enc.surrender);
+  }
+  for (const m of pack.monsters?.monsters ?? []) {
+    for (const sp of m.spells ?? []) if (!spellIds.has(sp)) errors.push(`monster ${m.id}: unknown spell ${sp} (see runtime/data/srd/spells.json)`);
+    if (m.spells?.length && !m.spellcastingAbility) errors.push(`monster ${m.id}: spells need spellcastingAbility`);
+  }
+  function battlefieldCheck(where, boss, terrain = [], enemies = [], surrender) {
+    const hazards = new Set();
+    for (const t of terrain ?? []) {
+      if (!t.kind) continue;
+      hazards.add(t.id);
+      if (!t.name || !ZH.test(t.name)) errors.push(`${where}: terrain ${t.id} needs a zh-CN name`);
+      if (t.kind === 'fire' && (!t.damage || t.dc == null)) errors.push(`${where}: fire ${t.id} needs damage and dc`);
+      if (t.kind === 'deep_water' && t.dc == null) errors.push(`${where}: deep_water ${t.id} needs a dc`);
+    }
+    if (!boss) return;
+    const mon = (pack.monsters?.monsters ?? []).find((m) => m.id === boss.monster);
+    if (!mon) errors.push(`${where}: boss monster ${boss.monster} unknown`);
+    if (!enemies.some((e) => e.monster === boss.monster)) errors.push(`${where}: boss ${boss.monster} is not in the roster`);
+    if (boss.introBark && !ZH.test(boss.introBark)) errors.push(`${where}: introBark must be zh-CN`);
+    const floor = surrender?.monster === boss.monster ? surrender.hpFraction : 0;
+    for (const ph of boss.phases ?? []) {
+      const pw = `${where} phase ${ph.id}`;
+      if (!ph.bark || !ZH.test(ph.bark)) errors.push(`${pw}: needs a zh-CN bark`);
+      if (('atHpFraction' in ph) === ('atRound' in ph)) errors.push(`${pw}: set exactly one of atHpFraction or atRound`);
+      if ('atHpFraction' in ph && (ph.atHpFraction <= floor || ph.atHpFraction >= 1)) errors.push(`${pw}: atHpFraction must be below 1 and above the surrender hpFraction ${floor}`);
+      for (const fx of ph.effects ?? []) {
+        if (fx.kind === 'summon' && !monsters.has(fx.monster)) errors.push(`${pw}: summon monster ${fx.monster} unknown`);
+        if (fx.kind === 'hazard' && !hazards.has(fx.hazard)) errors.push(`${pw}: hazard ${fx.hazard} is not a terrain feature with a kind`);
+        if (fx.kind === 'modifier' && !fx.key) errors.push(`${pw}: modifier needs a key`);
+      }
+    }
+    for (const group of ['legendary', 'lair']) {
+      for (const act of boss[group]?.actions ?? []) {
+        const aw = `${where} ${group} ${act.id}`;
+        if (!ZH.test(act.name)) errors.push(`${aw}: name must be zh-CN`);
+        if (act.attack && mon && !mon.attacks.some((x) => x.name === act.attack)) errors.push(`${aw}: attack "${act.attack}" is not in ${mon.id}'s attacks`);
+        if (!act.attack && !act.save && !act.kind && !act.hazard) errors.push(`${aw}: needs attack, save, kind or hazard`);
+        if (act.hazard && !hazards.has(act.hazard)) errors.push(`${aw}: hazard ${act.hazard} is not a terrain feature with a kind`);
+      }
+    }
   }
   for (const [id, b] of nsfwBeats) {
     if (!scenes.has(b.scene)) errors.push(`nsfw beat ${id}: unknown scene ${b.scene}`);

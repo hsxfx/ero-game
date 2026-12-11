@@ -4,11 +4,11 @@ import { textOf } from "../core/ids";
 import { isZh, strings, type Strings } from "../i18n/strings";
 import { bandsForWeights, sides, tableName, toBranch } from "../core/moral-die";
 import type {
-  Attack, Check, Choice, Companion, Condition, Creature, DieSize, Effect, Goto, MoralDie, MoralRow,
+  Attack, BossAction, Check, Choice, Companion, Condition, Creature, DieSize, Effect, EncounterBoss, Goto, MoralDie, MoralRow,
   Npc, NsfwBeat, Pack, Scene, SceneNode, SrdClass, StatDef, Text,
 } from "../ir/types";
 import type {
-  Axis, Branch, RtAttack, RtBand, RtChapter, RtCharacter, RtCheck, RtChoice, RtEffect,
+  Axis, Branch, RtAttack, RtBand, RtBoss, RtBossAction, RtChapter, RtCharacter, RtCheck, RtChoice, RtEffect,
   RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RuntimePack,
 } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
@@ -250,7 +250,34 @@ class Compiler {
       hp: c.hp,
       xp: c.xp,
       attacks: c.attacks.map((a) => this.attack(a)),
+      ...(c.spells?.length ? { spells: c.spells, spell_slots: c.spell_slots ?? {}, ...(c.spellcasting_ability ? { spellcasting_ability: c.spellcasting_ability } : {}) } : {}),
+      ...(c.condition_immunities?.length ? { condition_immunities: c.condition_immunities } : {}),
       ...(c.srd_source ? { srd: c.srd_source } : {}),
+    };
+  }
+
+  private bossAction(a: BossAction): RtBossAction {
+    const { name, bark, ...rest } = a;
+    return { ...rest, name: this.text(name), ...(bark ? { bark: this.text(bark) } : {}) };
+  }
+
+  private boss(b: EncounterBoss): RtBoss {
+    return {
+      ref: b.creature_id,
+      ...(b.intro_bark ? { intro_bark: this.text(b.intro_bark) } : {}),
+      ...(b.phases?.length
+        ? {
+            phases: b.phases.map((ph) => ({
+              id: ph.id,
+              ...(ph.name ? { name: this.text(ph.name) } : {}),
+              ...(ph.at_hp_fraction !== undefined ? { at_hp_fraction: ph.at_hp_fraction } : { at_round: ph.at_round }),
+              bark: this.text(ph.bark),
+              effects: (ph.effects ?? []).map(({ creature_id, label, ...fx }) => ({ ...fx, ...(creature_id ? { ref: creature_id } : {}), ...(label ? { label: this.text(label) } : {}) })),
+            })),
+          }
+        : {}),
+      ...(b.legendary ? { legendary: { per_round: b.legendary.per_round, actions: b.legendary.actions.map((a) => this.bossAction(a)) } } : {}),
+      ...(b.lair ? { lair: { actions: b.lair.actions.map((a) => this.bossAction(a)) } } : {}),
     };
   }
 
@@ -314,6 +341,8 @@ class Compiler {
       monsters: e.enemies.map((x) => ({ ref: x.creature_id, count: x.count })),
       ...(rewards.length ? { rewards } : {}),
       rules_refs: ["combat_turns", "encounter_difficulty"],
+      ...(e.boss ? { boss: this.boss(e.boss) } : {}),
+      ...(e.terrain_features?.length ? { terrain: e.terrain_features.map((t) => ({ ...t, name: this.text(t.name) })) } : {}),
     };
   }
 

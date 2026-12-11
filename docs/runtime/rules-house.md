@@ -118,6 +118,16 @@ Encounters (and staged variants) may carry a `boss` block and a `terrain` list. 
 
 Hostile casters heal an ally under 40% HP, open with a concentration buff in rounds 1–2 when they have allies, and cast condition spells at the foe with the best threat × chance to fail the save. They skip immune or already-affected targets and favour concentrating casters. They target concentrating foes first with damage too, and don't spend leveled slots on a target their weapon is likely to finish.
 
+### Authoring in chapter studio sources
+
+Chapter sources (`packs/chXX/studio`) use the same blocks in camelCase, checked by `tools/pack-lint` and mapped by `tools/pack-export/export.mjs`:
+
+- In encounter files, `boss` takes `monster`, `introBark`, and `phases[]` with `atHpFraction` or `atRound`, plus `bark` and `effects`. A summon effect names its `monster`. `legendary` takes `perRound` and `actions`, and `lair` takes `actions`. An action's `attack` is the attack **name** from the monster's `attacks` list; the exporter turns it into the runtime attack id. Other action fields are `damageType`, `halfOnSave` and so on. Variants may override `boss` and `terrain`.
+- `terrain` entries with a `kind` (`fire`, `deep_water`, `cover`) are exported as mechanics. Entries with only `text` stay design notes.
+- In `monsters/srd-monsters.json`, `spells` (ids from `runtime/data/srd/spells.json`), `spellSlots`, `spellcastingAbility`, `saves`, `conditionImmunities` and `creatureType` give a monster runtime spellcasting.
+- `tools/balancer/simulate.mjs` models all of it: phases, legendary and lair actions, fire, shoves into water or fire, cover, monster spells and their conditions. Rebalance with `--report balance/REPORT.md` after adding a boss.
+- The Studio IR has the same blocks in snake_case: `encounters[].boss` with `creature_id`, `encounters[].terrain_features`, and `bestiary[].spells`. `studio/src/runtime/compile.ts` maps them.
+
 ## Defeat
 
 A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.

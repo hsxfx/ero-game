@@ -172,6 +172,10 @@ export interface RtCharacter {
   art?: Record<string, string>;
   bio?: string;
   srd?: string;
+  spells?: string[];
+  spell_slots?: Record<string, number>;
+  spellcasting_ability?: string;
+  condition_immunities?: string[];
 }
 
 export interface RtHotspot {
@@ -207,6 +211,51 @@ export interface RtEncounter {
   monsters: { ref: string; count?: number }[];
   rewards?: RtEffect[];
   rules_refs?: string[];
+  boss?: RtBoss;
+  terrain?: RtTerrain[];
+}
+
+/** packs/schema/content-pack.schema.json $defs/terrain items. */
+export interface RtTerrain {
+  id: string;
+  kind: "fire" | "deep_water" | "cover";
+  name: string;
+  active?: boolean;
+  damage?: string;
+  damage_type?: string;
+  save?: string;
+  dc?: number;
+  grade?: "half" | "three_quarters";
+  side?: "party" | "hostile" | "both";
+}
+
+export interface RtBossAction {
+  id: string;
+  name: string;
+  bark?: string;
+  cost?: number;
+  attack?: string;
+  save?: string;
+  dc?: number;
+  damage?: string;
+  damage_type?: string;
+  half_on_save?: boolean;
+  condition?: string;
+  rounds?: number;
+  targets?: number | "all";
+  kind?: "heal" | "withdraw";
+  amount?: string;
+  hazard?: string;
+  active?: boolean;
+}
+
+/** packs/schema/content-pack.schema.json $defs/boss. */
+export interface RtBoss {
+  ref: string;
+  intro_bark?: string;
+  phases?: { id: string; name?: string; at_hp_fraction?: number; at_round?: number; bark: string; effects?: Record<string, unknown>[] }[];
+  legendary?: { per_round: number; actions: RtBossAction[] };
+  lair?: { actions: RtBossAction[] };
 }
 
 export interface RtItem {

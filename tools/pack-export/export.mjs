@@ -402,6 +402,10 @@ const monstersOut = monsters.map((m) => {
   const feats = (m.traits ?? []).map((t) => ({ id: t, name: TRAIT_NAMES[t] ?? t, type: 'passive' }));
   if (feats.length) out.features = feats;
   if (m.multiattack) out.multiattack = m.multiattack;
+  if (m.spells?.length) Object.assign(out, { spells: m.spells, spell_slots: m.spellSlots ?? {}, spellcasting_ability: m.spellcastingAbility });
+  if (m.saves?.length) out.proficiencies = { skills: [], saves: m.saves };
+  if (m.conditionImmunities?.length) out.condition_immunities = m.conditionImmunities;
+  if (m.creatureType) out.creature_type = m.creatureType;
   out.srd = `${m.srdName} (SRD 5.1)`;
   const artOf = m.character ?? (charIds.has(m.id) ? m.id : null);
   if (m.character && !charIds.has(m.character)) throw new Error(`monster ${m.id}: character "${m.character}" is not a pack character`);
@@ -413,6 +417,47 @@ const monstersOut = monsters.map((m) => {
 const refs0 = new Set();
 const mapEnemies = (list) => list.map((en) => ({ ref: monsterId.get(en.monster), count: en.count, ...(en.arrivesRound ? { arrives_round: en.arrivesRound } : {}) }));
 const mapSurrender = (sceneId, s) => s && { ref: monsterId.get(s.monster), hp_fraction: s.hpFraction, next: target(sceneId, s.goto) };
+// Boss and terrain blocks: camelCase studio fields -> the runtime's $defs/boss and $defs/terrain.
+const snake = (k) => k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+const ACTION_KEYS = ['id', 'name', 'bark', 'cost', 'save', 'dc', 'damage', 'damageType', 'halfOnSave', 'condition', 'rounds', 'targets', 'kind', 'amount', 'hazard', 'active'];
+function mapBossAction(a, mon) {
+  const out = {};
+  for (const k of ACTION_KEYS) if (a[k] !== undefined) out[snake(k)] = a[k];
+  if (a.attack) {
+    const i = mon.attacks.findIndex((x) => x.name === a.attack);
+    if (i < 0) throw new Error(`boss action ${a.id}: attack "${a.attack}" not in ${mon.id}`);
+    out.attack = mapAttacks(mon.attacks, monsterId.get(mon.id))[i].id;
+  }
+  return out;
+}
+function mapBoss(b) {
+  if (!b) return undefined;
+  const mon = monsters.find((m) => m.id === b.monster);
+  if (!mon) throw new Error(`boss monster ${b.monster} unknown`);
+  const out = { ref: monsterId.get(b.monster) };
+  if (b.introBark) out.intro_bark = b.introBark;
+  if (b.phases?.length) {
+    out.phases = b.phases.map((ph) => ({
+      id: ph.id,
+      ...(ph.name ? { name: ph.name } : {}),
+      ...(ph.atHpFraction !== undefined ? { at_hp_fraction: ph.atHpFraction } : { at_round: ph.atRound }),
+      bark: ph.bark,
+      effects: (ph.effects ?? []).map((fx) => {
+        const o = {};
+        for (const [k, v] of Object.entries(fx)) o[k === 'monster' ? 'ref' : snake(k)] = k === 'monster' ? monsterId.get(v) : v;
+        return o;
+      }),
+    }));
+  }
+  if (b.legendary) out.legendary = { per_round: b.legendary.perRound, actions: b.legendary.actions.map((a) => mapBossAction(a, mon)) };
+  if (b.lair) out.lair = { actions: b.lair.actions.map((a) => mapBossAction(a, mon)) };
+  return out;
+}
+const TERRAIN_KEYS = ['id', 'kind', 'name', 'active', 'damage', 'damageType', 'save', 'dc', 'grade', 'side'];
+function mapTerrain(list) {
+  const out = (list ?? []).filter((t) => t.kind).map((t) => Object.fromEntries(TERRAIN_KEYS.filter((k) => t[k] !== undefined).map((k) => [snake(k), t[k]])));
+  return out.length ? out : undefined;
+}
 const encounterScene = new Map(scenes.flatMap((s) => s.nodes.filter((n) => n.encounter).map((n) => [n.encounter.id, s.id])));
 const encountersOut = encounters.map((e) => {
   const sceneId = encounterScene.get(e.id);
@@ -430,8 +475,12 @@ const encountersOut = encounters.map((e) => {
   out.staged = {
     monsters: mapEnemies(e.enemies),
     ...(e.surrender ? { surrender: mapSurrender(sceneId, e.surrender) } : {}),
-    ...(e.variants?.length ? { variants: e.variants.map((v) => ({ id: v.id, requires: mapConditions(v.when), monsters: mapEnemies(v.enemies), ...(v.surrender ? { surrender: mapSurrender(sceneId, v.surrender) } : {}) })) } : {}),
+    ...(e.variants?.length ? { variants: e.variants.map((v) => ({ id: v.id, requires: mapConditions(v.when), monsters: mapEnemies(v.enemies ?? e.enemies), ...(v.surrender ? { surrender: mapSurrender(sceneId, v.surrender) } : {}), ...(v.boss ? { boss: mapBoss(v.boss) } : {}), ...(v.terrain ? { terrain: mapTerrain(v.terrain) ?? [] } : {}) })) } : {}),
   };
+  const boss = mapBoss(e.boss);
+  const terrain = mapTerrain(e.terrain);
+  if (boss) out.boss = boss;
+  if (terrain) out.terrain = terrain;
   return out;
 });
 
@@ -576,7 +625,7 @@ if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
 for (const n of journalSeen) if (!nodeIds.has(n)) errors.push(`journal: seen node ${n} does not exist`);
 
 // Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
-const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text']);
+const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text', 'bark', 'intro_bark']);
 const latin = (s) => (s.match(/[A-Za-z0-9]+/g) ?? []).filter((w) => /[A-Za-z]/.test(w) && !/^\d*d\d+$/i.test(w));
 const scanVisible = (where, o) => {
   if (Array.isArray(o)) return o.forEach((v, i) => scanVisible(`${where}[${i}]`, v));
