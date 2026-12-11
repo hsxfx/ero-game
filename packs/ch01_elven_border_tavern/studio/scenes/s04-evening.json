@@ -196,6 +196,97 @@
           "goto": "rhaedric_brief"
         },
         {
+          "id": "hub_aldina",
+          "text": "门口来了个披蓝披风的圣武士，盾上有一轮旭日。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "met_aldina",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:aldina_intro"
+        },
+        {
+          "id": "hub_nyx",
+          "text": "楼梯的阴影里，一个长角的女人冲你晃了晃酒杯。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "met_nyx",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:nyx_intro"
+        },
+        {
+          "id": "hub_ledger",
+          "text": "壁炉边的奥斯温冲你晃了晃一本皮面账簿。",
+          "requires": [
+            {
+              "flag": "done_ledger",
+              "eq": false
+            },
+            {
+              "flag": "robbed_oswin",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:ledger_offer"
+        },
+        {
+          "id": "hub_refugees",
+          "text": "边门那边传来争吵声。",
+          "requires": [
+            {
+              "flag": "done_refugees",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:refugees"
+        },
+        {
+          "id": "hub_maelis",
+          "text": "吧台后的梅莉丝在擦杯子，眼睛却一直看着门。",
+          "requires": [
+            {
+              "flag": "done_maelis_talk",
+              "eq": false
+            },
+            {
+              "flag": "maelis_hostile",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:maelis_talk"
+        },
+        {
+          "id": "hub_wren",
+          "text": "回房间看看。葳恩在整理行李。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_room_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:wren_room"
+        },
+        {
           "id": "hub_rest",
           "text": "回房间躺一会儿，等午夜。",
           "goto": "rest"

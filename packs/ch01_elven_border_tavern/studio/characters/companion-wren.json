@@ -1,0 +1,122 @@
+{
+  "id": "wren",
+  "kind": "companion",
+  "name": "葳恩",
+  "nameEn": "Wren",
+  "age": 23,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "成年人类女性，主角的贴身侍从，外表二十三岁上下。娇小，栗色短发编着一条细辫，榛色大眼睛，鼻梁上一片雀斑。皮甲外套印着主角家徽的短罩衫，腰间两把短剑，背一把手弩。笑起来露出一颗小虎牙。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "petite",
+      "chestnut_bob",
+      "freckles",
+      "hazel_eyes",
+      "leather_armor",
+      "twin_shortswords",
+      "hand_crossbow",
+      "retainer"
+    ]
+  },
+  "class": {
+    "id": "rogue",
+    "level": 1,
+    "features": [
+      "Sneak Attack 1d6（运行时暂未实现）",
+      "Expertise: stealth, acrobatics",
+      "Thieves' Cant"
+    ]
+  },
+  "role": "dps",
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 11,
+    "wis": 12,
+    "cha": 13
+  },
+  "proficiencyBonus": 2,
+  "ac": 14,
+  "hp": 9,
+  "speed": 30,
+  "saves": [
+    "dex",
+    "int"
+  ],
+  "skills": [
+    "stealth",
+    "acrobatics",
+    "perception",
+    "sleight_of_hand",
+    "insight"
+  ],
+  "attacks": [
+    {
+      "name": "短剑",
+      "toHit": 5,
+      "damage": "1d6+3",
+      "damageType": "piercing"
+    },
+    {
+      "name": "手弩",
+      "toHit": 5,
+      "damage": "1d6+3",
+      "damageType": "piercing",
+      "range": "30/120",
+      "ranged": true
+    }
+  ],
+  "combat": {
+    "ai": "companion",
+    "preferRanged": false,
+    "targeting": "lowest_hp",
+    "orders": [
+      "follow",
+      "attack",
+      "defend"
+    ],
+    "equipment": [
+      "leather (AC 11 + Dex 3)",
+      "shortsword ×2",
+      "hand_crossbow"
+    ]
+  },
+  "resources": {
+    "stamina": 10,
+    "staminaMax": 10
+  },
+  "startsInParty": true,
+  "personality": "三年前自己找上门、立下侍从约的平民姑娘：管行李、管钱袋、管你的背后。侍从约是她自己选的，随时可以解除——她从没想过解除。忠心、嘴甜、记仇（替你记），对你的每一个决定都会说出自己的看法，但最后总会跟你走。",
+  "voice": {
+    "style": "轻快、絮叨、称呼主角「主人」时带一点玩笑的味道；认真时会直呼名字。",
+    "samples": [
+      "主人，钱袋我替你看着，你只管去惹麻烦。",
+      "侍从约是我自己签的。这件事……也是我自己想的。",
+      "你要是走那条路，我也跟着。可我会一路念叨你。"
+    ]
+  },
+  "desires": [
+    "被需要",
+    "被看见",
+    "侍奉与回报的游戏（双方自愿）"
+  ],
+  "artSlots": [
+    "wren.portrait",
+    "wren.full"
+  ],
+  "tags": [
+    "starting",
+    "retainer",
+    "loyal",
+    "skirmisher"
+  ],
+  "values": {
+    "good_evil": 0,
+    "law_chaos": 1
+  }
+}

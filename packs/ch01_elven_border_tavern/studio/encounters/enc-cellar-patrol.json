@@ -11,15 +11,21 @@
       "label": "荆幕卫兵"
     },
     {
+      "monster": "guard",
+      "count": 1,
+      "label": "荆幕卫兵（从楼梯赶来）",
+      "arrivesRound": 2
+    },
+    {
       "monster": "faelan",
       "count": 1,
       "label": "费兰军士",
-      "arrivesRound": 4
+      "arrivesRound": 3
     }
   ],
   "budget": {
     "partyLevel": 1,
-    "partySize": 2,
+    "partySize": 3,
     "target": "medium"
   },
   "tutorialSteps": [
@@ -78,12 +84,18 @@
           "companion": "lyria"
         }
       ],
-      "note": "被骗来的莉瑞娅不肯对卫兵下死手：另一名卫兵被她「劝」走了（叙事），只剩 1 名卫兵 + 费兰第 3 轮赶到。",
+      "note": "被骗来的莉瑞娅不肯对卫兵下死手：第三名卫兵被她「劝」走了（叙事），剩 2 名卫兵 + 费兰第 3 轮赶到。",
       "enemies": [
         {
           "monster": "guard",
           "count": 1,
           "label": "荆幕卫兵"
+        },
+        {
+          "monster": "guard",
+          "count": 1,
+          "label": "荆幕卫兵（从楼梯赶来）",
+          "arrivesRound": 2
         },
         {
           "monster": "faelan",
@@ -125,7 +137,7 @@
     "enemies": [
       {
         "monster": "guard",
-        "count": 1,
+        "count": 2,
         "label": "门卫"
       },
       {
@@ -134,7 +146,7 @@
         "label": "费兰军士"
       }
     ],
-    "note": "当前运行时没有分波、投降与伙伴变体：2 卫兵 + 费兰同时出场胜率 64–76%，运行时版本减为 1 卫兵 + 费兰。",
+    "note": "当前运行时没有分波、投降与伙伴变体：三人小队对 2 卫兵 + 费兰同时出场。",
     "balanceTargets": {
       "winRateMin": 0.9,
       "pcDownRateMax": 0.15,

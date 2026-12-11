@@ -203,6 +203,7 @@ function mapCheck(c) {
   if (c.save) Object.assign(out, { save: c.save, ability: c.save });
   if (c.mode === 'advantage') out.advantage = true;
   if (c.mode === 'disadvantage') out.disadvantage = true;
+  if (c.target) out.target = c.target;
   return out;
 }
 function mapChoice(sceneId, ch, refs) {
@@ -318,6 +319,12 @@ function compileNode(scene, node) {
 for (const scene of scenes) for (const node of scene.nodes) compileNode(scene, node);
 
 // ---------- characters ----------
+const TRAIT_NAMES = {
+  pack_tactics: '群体战术',
+  keen_smell: '敏锐嗅觉',
+  surrenders_at_half_hp: '半血求饶',
+  surrenders_at_quarter_hp: '残血求饶',
+};
 const ROLE = { tank: 'tank', dps: 'damage', support: 'support', control: 'control', none: '' };
 const HP_PER_LEVEL = { fighter: 6, ranger: 6, barbarian: 7, rogue: 5, cleric: 5, bard: 5, wizard: 4, paladin: 6 };
 const DEFAULT_MODE = { lyria: 'follow', mara: 'attack' };
@@ -365,7 +372,7 @@ const charsOut = characters.map((c) => {
 const monsterId = new Map(monsters.map((m) => [m.id, charIds.has(m.id) ? `${m.id}_foe` : m.id]));
 const monstersOut = monsters.map((m) => {
   const out = { id: monsterId.get(m.id), kind: 'monster', name: m.name, level: 1, proficiency_bonus: 2, xp: m.xp, abilities: m.abilities, ac: m.ac, hp: m.hp, attacks: mapAttacks(m.attacks, monsterId.get(m.id)) };
-  const feats = (m.traits ?? []).map((t) => ({ id: t, name: t, type: 'passive' }));
+  const feats = (m.traits ?? []).map((t) => ({ id: t, name: TRAIT_NAMES[t] ?? t, type: 'passive' }));
   if (feats.length) out.features = feats;
   if (m.multiattack) out.multiattack = m.multiattack;
   out.srd = `${m.srdName} (SRD 5.1)`;
@@ -433,7 +440,7 @@ const manifest = {
   authors: ['ero-game chapter 1 (Studio export)'],
   license: { content: 'pack', srd: 'CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md' },
   entry: { chapter: chapter.id },
-  start: { pc: pcChar.id, party: [], inventory: {}, gold: pcChar.resources?.gold ?? 0, flags: startFlags, alignment: { good_evil: 0, law_chaos: 0 } },
+  start: { pc: pcChar.id, party: characters.filter((c) => c.startsInParty).map((c) => c.id), inventory: {}, gold: pcChar.resources?.gold ?? 0, flags: startFlags, alignment: { good_evil: 0, law_chaos: 0 } },
   moral_die: '1d6',
   moral_tables: { default: moralSpec.table },
   factions: [

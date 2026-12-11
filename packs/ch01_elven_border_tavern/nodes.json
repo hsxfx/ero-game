@@ -49,7 +49,16 @@
    "id": "s01_border_gate__start__3",
    "type": "dialogue",
    "background": "thornveil_gate.scene_bg",
-   "text": "荆幕镇的边门开在两株合抱的银皮树之间。门前排着三个商队，门后传来竖琴声、烤果木的香，还有一种你说不上来的、温热的花香。\n你是这一队里唯一的人类。前面的精灵商人回头看了你一眼，礼貌地，往旁边挪了半步。",
+   "text": "荆幕镇的边门开在两株合抱的银皮树之间。门前排着三个商队，门后传来竖琴声、烤果木的香，还有一种你说不上来的、温热的花香。\n你和葳恩是这一队里仅有的两个人类。前面的精灵商人回头看了你们一眼，礼貌地，往旁边挪了半步。",
+   "next": "s01_border_gate__start__4"
+  },
+  {
+   "id": "s01_border_gate__start__4",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "thornveil_gate.scene_bg",
+   "text": "葳恩背着两人份的行李，凑到你耳边：「主人，他们的耳朵真的会动诶。……我是说，我们小心点。」",
    "next": "s01_border_gate__captain"
   },
   {
@@ -568,8 +577,8 @@
   {
    "id": "s02_common_room__arrive",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg",
-   "text": "银枝酒馆是一棵活树。树干被掏空成两层，活木柱子撑着弧形吧台，石砌壁炉里烧着果木，圆窗外是渐暗的松林。\n大堂里大多是精灵，也有几个矮人商贩、一桌喝得满脸通红的人类车夫。小舞台上，一个耳尖缀铃的精灵青年正伴着竖琴舒展腰身，薄纱下的线条随灯光起伏。\n门边坐着一个银金色侧辫的精灵女人，鲁特琴抱在怀里，长弓靠在腿边，眼睛一直盯着门。吧台尽头，一个满脸胡茬、肩膀宽得像门板的人类男人正单手把一个醉汉拎起来，扔出了侧门，引来一片掌声。\n壁炉边，一个穿梅子色长外套、戴满戒指的人类掮客懒洋洋地靠着软垫，膝头摊着一本皮面账簿，钱袋鼓得像要裂开，正冲每一个经过的人抛媚眼。",
+   "background": "arrival.cg",
+   "text": "银枝酒馆是一棵活树。树干被掏空成两层，活木柱子撑着弧形吧台，石砌壁炉里烧着果木，圆窗外是渐暗的松林。\n大堂里大多是精灵，也有几个矮人商贩、一桌喝得满脸通红的人类车夫。小舞台上，一个铜红短发、脚踝系铃的半精灵姑娘正伴着竖琴旋身，金镯叮当，裙摆随灯光起伏。\n门边坐着一个银金色侧辫的精灵女人，鲁特琴抱在怀里，长弓靠在腿边，眼睛一直盯着门。吧台尽头，一个满脸胡茬、肩膀宽得像门板的人类男人正单手把一个醉汉拎起来，扔出了侧门，引来一片掌声。\n壁炉边，一个穿梅子色长外套、戴满戒指的人类掮客懒洋洋地靠着软垫，膝头摊着一本皮面账簿，钱袋鼓得像要裂开，正冲每一个经过的人抛媚眼。",
    "next": "s02_common_room__barkeep",
    "rules_refs": [
     "house_moral_die"
@@ -3670,6 +3679,100 @@
      "next": "s04_evening__rhaedric_brief"
     },
     {
+     "id": "hub_aldina",
+     "text": "门口来了个披蓝披风的圣武士，盾上有一轮旭日。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "met_aldina"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_intro"
+    },
+    {
+     "id": "hub_nyx",
+     "text": "楼梯的阴影里，一个长角的女人冲你晃了晃酒杯。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "met_nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro"
+    },
+    {
+     "id": "hub_ledger",
+     "text": "壁炉边的奥斯温冲你晃了晃一本皮面账簿。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "done_ledger"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "robbed_oswin"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_offer"
+    },
+    {
+     "id": "hub_refugees",
+     "text": "边门那边传来争吵声。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "done_refugees"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__refugees"
+    },
+    {
+     "id": "hub_maelis",
+     "text": "吧台后的梅莉丝在擦杯子，眼睛却一直看着门。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "done_maelis_talk"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "maelis_hostile"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__maelis_talk"
+    },
+    {
+     "id": "hub_wren",
+     "text": "回房间看看。葳恩在整理行李。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "wren_room_done"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__wren_room"
+    },
+    {
      "id": "hub_rest",
      "text": "回房间躺一会儿，等午夜。",
      "next": "s04_evening__rest"
@@ -4347,7 +4450,7 @@
   {
    "id": "s05_nsfw_beats__dance_win",
    "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_dance.cg",
    "text": "一开始是她在领。她的腰贴着你的腰，手指顺着你的脊柱往下滑，在全场的口哨声里带你转圈。\n然后你找到了节奏，反过来扣住她的手腕，把她转进怀里。她的铃铛乱响了一阵，呼吸撞在你颈窝里，又烫又急。台下爆发出欢呼。",
    "next": "s05_nsfw_beats__dance_win__2",
    "effects": [
@@ -4388,14 +4491,14 @@
    "type": "dialogue",
    "speaker": "sera",
    "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_dance.cg",
    "text": "……铃响三声，就该换人领舞了。你学得真快。",
    "next": "s05_nsfw_beats__dance_win__3"
   },
   {
    "id": "s05_nsfw_beats__dance_win__3",
    "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_dance.cg",
    "text": "她贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。",
    "next": "s05_nsfw_beats__dance_win__4"
   },
@@ -4404,7 +4507,7 @@
    "type": "intimate",
    "speaker": "sera",
    "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_dance.cg",
    "text": "演出结束后来后台找我。我还有别的想教你。",
    "choices": [
     {
@@ -4429,6 +4532,18 @@
     {
      "id": "dance_leave",
      "text": "朝她眨眨眼，回到大堂。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "sera",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "sera_turned_down",
+       "value": true
+      }
+     ],
      "next": "s04_evening__hub",
      "role": "refuse"
     }
@@ -4449,7 +4564,7 @@
   {
    "id": "s05_nsfw_beats__dance_backstage",
    "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_backroom.cg",
    "text": "后台很窄，挂满薄纱和铃铛。瑟拉解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。",
    "next": "s05_nsfw_beats__dance_backstage__2",
    "effects": [
@@ -4502,14 +4617,14 @@
    "type": "dialogue",
    "speaker": "sera",
    "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_backroom.cg",
    "text": "台上你领。台下……轮到我了。",
    "next": "s05_nsfw_beats__dance_backstage__3"
   },
   {
    "id": "s05_nsfw_beats__dance_backstage__3",
    "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
+   "background": "sera_backroom.cg",
    "text": "她不急。她用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求她的时候停下来，笑着看你。铃铛一直在响，响到你分不清是她的还是你的。\n最后她终于解开银链，被你按进那堆柔软的薄纱里。",
    "next": "s04_evening__hub"
   },
@@ -4555,10 +4670,83 @@
   },
   {
    "id": "s05_nsfw_beats__dance_watch",
-   "type": "dialogue",
+   "type": "intimate",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她接住银币，含在唇间，然后为你一个人跳完了剩下的半首——近得你能数清她睫毛上的汗珠。",
-   "next": "s04_evening__hub",
+   "choices": [
+    {
+     "id": "dance_ask",
+     "text": "[说服] 曲子结束时，冲她勾勾手指：「后台方便吗？」",
+     "check": {
+      "id": "chk_dance_ask",
+      "dc": 13,
+      "skill": "persuasion",
+      "target": "sera"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "sera",
+        "delta": 3
+       }
+      ],
+      "next": "s05_nsfw_beats__dance_backstage"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "sera",
+        "delta": 1
+       },
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       }
+      ],
+      "next": "s05_nsfw_beats__dance_ask_refused"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "dance_watch_talk",
+     "text": "请她下台喝一杯，只聊聊舞。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "sera",
+       "delta": 2
+      }
+     ],
+     "next": "s05_nsfw_beats__dance_talk",
+     "role": "alternate"
+    },
+    {
+     "id": "dance_watch_leave",
+     "text": "鼓掌，回到大堂。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "sera",
+       "delta": -1
+      }
+     ],
+     "next": "s04_evening__hub",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "sera"
+   ],
+   "tags": [
+    "voyeur",
+    "dance"
+   ],
+   "beat": "nsfw_sera_dance",
    "effects": [
     {
      "kind": "stat",
@@ -4598,6 +4786,36 @@
      "id": "wager_accept",
      "text": "坐下，卷起袖子。",
      "next": "s05_nsfw_beats__wager_arm"
+    },
+    {
+     "id": "wager_direct",
+     "text": "[说服] 「不用赌。我就直接问：今晚，要不要一起？」",
+     "check": {
+      "id": "chk_wager_direct",
+      "dc": 14,
+      "skill": "persuasion",
+      "target": "brom"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 6
+       }
+      ],
+      "next": "s05_nsfw_beats__brom_direct"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 2
+       }
+      ],
+      "next": "s05_nsfw_beats__brom_direct_refused"
+     }
     },
     {
      "id": "wager_decline",
@@ -4994,6 +5212,11 @@
      "text": "「赌账一笔勾销。今晚各睡各的。」",
      "effects": [
       {
+       "kind": "relationship",
+       "npc": "brom",
+       "delta": 2
+      },
+      {
        "kind": "flag",
        "flag": "brom_wager_waived",
        "value": true
@@ -5236,6 +5459,48 @@
      },
      "on_failure": {
       "next": "s05_nsfw_beats__spar_lose"
+     }
+    },
+    {
+     "id": "spar_ask",
+     "text": "[说服] 放下木棍：「不比了。我想吻你——可以吗？」",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "lyria_ask_tried"
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_spar_ask",
+      "dc": 15,
+      "skill": "persuasion",
+      "target": "lyria"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 8
+       }
+      ],
+      "next": "s05_nsfw_beats__lyria_direct_kiss"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 1
+       },
+       {
+        "kind": "flag",
+        "flag": "lyria_ask_tried",
+        "value": true
+       }
+      ],
+      "next": "s05_nsfw_beats__lyria_ask_refused"
      }
     }
    ]
@@ -5594,6 +5859,129 @@
      "next": "s05_nsfw_beats__dream_yielded"
     },
     {
+     "id": "dream_terms",
+     "text": "[魅力·道德骰↓恶] 「可以。但按我的规矩来。」",
+     "check": {
+      "id": "chk_dream_terms",
+      "dc": 13,
+      "ability": "cha",
+      "target": "ember_whisper",
+      "moral": {
+       "axis": "good_evil",
+       "lean": -1,
+       "lean_label": "恶念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 3
+         },
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 1
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_scorned"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 6
+         },
+         {
+          "kind": "flag",
+          "flag": "bloodline_stirred",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "infernal_pact_mark",
+          "value": true
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_terms_night"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 6
+         },
+         {
+          "kind": "flag",
+          "flag": "bloodline_stirred",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "infernal_pact_mark",
+          "value": true
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_terms_night"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 3
+         },
+         {
+          "kind": "flag",
+          "flag": "bloodline_stirred",
+          "value": true
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_bargain"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 3
+         },
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 1
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_scorned"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "stat",
+          "stat": "charm",
+          "delta": 3
+         },
+         {
+          "kind": "flag",
+          "flag": "bloodline_stirred",
+          "value": true
+         }
+        ],
+        "next": "s05_nsfw_beats__dream_bargain"
+       }
+      }
+     }
+    },
+    {
      "id": "dream_resist",
      "text": "[感知豁免] 摇头，并把它彻底赶出你的梦。",
      "check": {
@@ -5775,7 +6163,14 @@
    "speaker": "oswin",
    "portrait": "oswin.portrait",
    "background": "tavern_interior.scene_bg",
-   "text": "我在楼上有个房间。比这儿暖和。……你想看看我的收藏吗？",
+   "text": "我在楼上有个房间。比这儿暖和。……你想看看我的收藏吗？\n别误会，我没喝多——我清醒得很，也想得很。我想要你，就今晚。你要是也想，就跟我上楼；不想，我照样请你喝这杯。",
+   "next": "s05_nsfw_beats__honey_start__4"
+  },
+  {
+   "id": "s05_nsfw_beats__honey_start__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg",
+   "text": "他说得明明白白，眼睛也清清楚楚。他想要的，是你这个人。至于你想要的是什么——他没问。",
    "choices": [
     {
      "id": "honey_go",
@@ -5937,7 +6332,7 @@
    "id": "s05_nsfw_beats__honey_evil",
    "type": "dialogue",
    "background": "tavern_private_room.scene_bg.night",
-   "text": "他的房间铺满丝绸。他喜欢被追求，于是你就追：慢慢地解开他的长外套，一枚一枚摘掉他的戒指，每摘一枚就吻一下那根手指。他笑得像个被宠坏的孩子，热情又毫无防备——他想要你，从头到尾都想要。\n你让他尽兴。你让他精疲力竭。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。\n钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交雷德里克。」\n你吻了一下他的额头，关门时连门轴都没响。",
+   "text": "他的房间铺满丝绸。进门前他又问了一遍「你确定？」，你说确定，他便笑着把你拉了进去。他喜欢被追求，于是你就追：慢慢地解开他的长外套，一枚一枚摘掉他的戒指，每摘一枚就吻一下那根手指。他热情又毫无防备——他想要你，从头到尾都想要，也从头到尾都说得出口。\n你们都尽了兴。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。\n钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交雷德里克。」\n你吻了一下他的额头，关门时连门轴都没响。",
    "next": "s05_nsfw_beats__honey_exit",
    "effects": [
     {
@@ -6310,6 +6705,200 @@
    "background": "tavern_backyard.scene_bg.night",
    "text": "她转身回了酒馆，背影绷得很直。你知道她其实有点在意。",
    "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_ask_refused",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她笑着把银币从唇间取下来，弹回你的杯子里。",
+   "next": "s05_nsfw_beats__dance_ask_refused__2"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_ask_refused__2",
+   "type": "dialogue",
+   "speaker": "sera",
+   "portrait": "sera.portrait.smile",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "今晚的舞台已经够热了，短命种。想进后台？下次上台跳赢我。",
+   "next": "s05_nsfw_beats__dance_ask_refused__3"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_ask_refused__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她转身回到灯光里，铃铛响了一路。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "布洛姆愣了一下，然后笑得拍桌子，拍得酒杯都跳了起来。",
+   "next": "s05_nsfw_beats__brom_direct__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "brom_lover",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct__2",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "直接问？行！我就喜欢不绕弯子的。走，楼上。——你要是中途想停，喊一声，我听得见。",
+   "next": "s05_nsfw_beats__brom_direct__3"
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "他做事跟他打架一样：直接、用力，而且吵得隔壁的矮人敲了两次墙。每换一次姿势，他都喘着气问一句「还行？」。\n最后他四仰八叉地躺着，胡子上全是汗：「赌局省了。下次还是赌吧——赢了你更带劲。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct_refused",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "布洛姆哈哈大笑，一巴掌拍在桌上。",
+   "next": "s05_nsfw_beats__brom_direct_refused__2"
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct_refused__2",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "想睡我？先赢我。我只跟打得过我、或者喝得过我的人上楼。",
+   "next": "s05_nsfw_beats__brom_direct_refused__3"
+  },
+  {
+   "id": "s05_nsfw_beats__brom_direct_refused__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "他把一杯酒推到你面前，挑了挑眉。",
+   "choices": [
+    {
+     "id": "brom_refused_wager",
+     "text": "坐下，卷起袖子。",
+     "next": "s05_nsfw_beats__wager_arm"
+    },
+    {
+     "id": "brom_refused_leave",
+     "text": "「那改天。」",
+     "next": "s04_evening__hub"
+    }
+   ]
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_direct_kiss",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她盯着你看了很久，久到你以为要挨一棍子。然后她把自己的木棍也扔了。",
+   "next": "s05_nsfw_beats__lyria_direct_kiss__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "flag",
+     "flag": "lyria_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "in_sync",
+      "key": "attack",
+      "label": "默契",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_direct_kiss__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.blush",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "……可以。但只有这一次是你先问的。下一次轮到我。",
+   "next": "s05_nsfw_beats__lyria_direct_kiss__3"
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_direct_kiss__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她吻你的时候很用力，像在比试。你们靠着那棵树，一直吻到有人在中庭咳嗽。\n她推开你，耳尖红透了，捡起木棍就走：「明天还比。不许让我。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_ask_refused",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她用木棍轻轻敲了一下你的脑袋。",
+   "next": "s05_nsfw_beats__lyria_ask_refused__2"
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_ask_refused__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.annoyed",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "想得美。先赢了我再问。",
+   "next": "s05_nsfw_beats__lyria_ask_refused__3"
+  },
+  {
+   "id": "s05_nsfw_beats__lyria_ask_refused__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她退后两步，摆好架势。",
+   "next": "s05_nsfw_beats__spar_start"
+  },
+  {
+   "id": "s05_nsfw_beats__dream_terms_night",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "它笑了，笑声像炭火炸开。「有意思。好，你的规矩。」\n这一次是你领着火走。它每一次想要更多，你就停下来，等它开口求你。它求了——在梦里，余烬之声第一次求一个短命种。\n醒来时，你掌心多了一个很淡的印记，像一枚被你亲手按下的火漆。",
+   "next": "s06_cellar_fight__descend",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    }
+   ]
+  },
+  {
+   "id": "s05_nsfw_beats__dream_bargain",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "它歪着头想了想。「那就换个价钱：不要你的身体，要你一段记忆。」\n你给了它一段童年的夏天。它把那段记忆含在嘴里，像含着一颗糖，满意地散成了火星。\n醒来时你想不起来那年夏天的河是什么颜色了。可你的血是暖的。",
+   "next": "s06_cellar_fight__descend"
+  },
+  {
+   "id": "s05_nsfw_beats__dream_scorned",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "它的笑声冷了下来。「规矩？你在跟谁讲规矩？」\n火星散了。它走之前，在你耳边留下一句：「等你想通了，再来求我。」\n你醒来，满身冷汗，但心里出奇地清醒。",
+   "next": "s06_cellar_fight__descend"
   },
   {
    "id": "s06_cellar_fight__descend",
@@ -7167,7 +7756,7 @@
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
    "text": "你倒在酒桶之间，视野发黑。最后听见的是箱子被拖走的声音，和梅莉丝的尖叫。\n你在吧台后面醒来。薇丝娜在给你包扎，梅莉丝脸色惨白：走私者带着灯芯石跑了，但费兰军士在地道口截下了一半人。",
-   "next": "s07_aftermath__hero_pyrrhic",
+   "next": "s08_side_quests__hero_chase",
    "effects": [
     {
      "kind": "reputation",
@@ -7824,7 +8413,7 @@
    "type": "dialogue",
    "background": "tavern_cellar.scene_bg",
    "text": "你倒下了。醒来时手腕上是卫队的镣铐，费兰站在牢门外，一言不发。\n天亮前，雷德里克来了。他用钥匙打开牢门，弯腰在你耳边说：「你欠我一次。我会慢慢收。」",
-   "next": "s07_aftermath__villain_caught",
+   "next": "s08_side_quests__villain_jail",
    "effects": [
     {
      "kind": "reputation",
@@ -8085,7 +8674,34 @@
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "大堂里有人先鼓起了掌，然后是所有人。",
+   "next": "s07_aftermath__hero_night_hub"
+  },
+  {
+   "id": "s07_aftermath__hero_night_hub",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "夜还很长。\n你想怎么度过它？",
    "choices": [
+    {
+     "id": "hn_aldina",
+     "text": "阿尔蒂娜在门外等你，盾牌靠在墙上。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "aldina_ally"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "aldina_doubts"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "aldina_met_dawn"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_oath"
+    },
     {
      "id": "hero_rite",
      "text": "[守灯人之礼] 「你说过的『怎么还』……」",
@@ -8138,6 +8754,100 @@
      ],
      "hidden_if_locked": true,
      "next": "s07_aftermath__night_brom"
+    },
+    {
+     "id": "hero_ask_lyria",
+     "text": "[说服] 敲开莉瑞娅的门：「今晚……能陪我吗？」",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "op": ">=",
+       "value": 5
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_betrayed"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_lover"
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_hero_ask_lyria",
+      "dc": 12,
+      "skill": "persuasion",
+      "target": "lyria"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 4
+       }
+      ],
+      "next": "s07_aftermath__night_lyria"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 1
+       }
+      ],
+      "next": "s07_aftermath__night_lyria_refused"
+     }
+    },
+    {
+     "id": "hero_ask_brom",
+     "text": "[说服] 拎着两杯酒去敲布洛姆的门。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "op": ">=",
+       "value": 5
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_hero_ask_brom",
+      "dc": 10,
+      "skill": "persuasion",
+      "target": "brom"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 4
+       }
+      ],
+      "next": "s07_aftermath__night_brom"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 1
+       }
+      ],
+      "next": "s07_aftermath__night_brom_refused"
+     }
     },
     {
      "id": "hero_end_choice",
@@ -8206,8 +8916,8 @@
   {
    "id": "s07_aftermath__ward_rite_done",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
-   "text": "她褪下衣裙，把你也剥得干干净净，牵着你走进池水。她的手掌贴在你心口，符文从她的手腕爬到你的皮肤上，烫得像灯芯。\n她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。",
+   "background": "maelis_after_hours.cg",
+   "text": "她褪下衣裙，把你也剥得干干净净，牵着你走进池水。她的手掌贴在你心口，符文从她的手腕爬到你的皮肤上，烫得像灯芯。",
    "next": "s07_aftermath__ward_rite_done__2",
    "effects": [
     {
@@ -8240,10 +8950,26 @@
   },
   {
    "id": "s07_aftermath__ward_rite_done__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "maelis_after_hours.cg",
+   "text": "最后问你一次：这是我想要的，也得是你想要的。想停，随时说。",
+   "next": "s07_aftermath__ward_rite_done__3"
+  },
+  {
+   "id": "s07_aftermath__ward_rite_done__3",
+   "type": "dialogue",
+   "background": "maelis_after_hours.cg",
+   "text": "你说「我想要」。她笑了，眼角的细纹在光里很好看。\n她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。",
+   "next": "s07_aftermath__ward_rite_done__4"
+  },
+  {
+   "id": "s07_aftermath__ward_rite_done__4",
    "type": "intimate",
    "speaker": "maelis",
    "portrait": "maelis.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "maelis_after_hours.cg",
    "text": "……三百年里，你是撑得最久的那个。",
    "choices": [
     {
@@ -8309,6 +9035,18 @@
     {
      "id": "rite_end",
      "text": "在她身边睡去。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "maelis",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "rite_slept_beside",
+       "value": true
+      }
+     ],
      "next": "s07_aftermath__hero_end",
      "role": "refuse"
     }
@@ -8330,9 +9068,48 @@
   },
   {
    "id": "s07_aftermath__ward_rite_overwhelmed",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "光太多了。你的手开始发抖，梅莉丝立刻停了下来，捧住你的脸。",
+   "next": "s07_aftermath__ward_rite_overwhelmed__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -4
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "relationship",
+     "npc": "maelis",
+     "delta": 10
+    },
+    {
+     "kind": "stat",
+     "stat": "temp_hp",
+     "delta": 3,
+     "target": "pc"
+    }
+   ]
+  },
+  {
+   "id": "s07_aftermath__ward_rite_overwhelmed__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "太满了？我们可以就停在这里。……还是你想继续，只是慢一点？",
+   "next": "s07_aftermath__ward_rite_overwhelmed__3"
+  },
+  {
+   "id": "s07_aftermath__ward_rite_overwhelmed__3",
    "type": "intimate",
    "background": "tavern_interior.scene_bg.night",
-   "text": "光太多了。你先松开了——整个人像被灌满的灯，在池水里抖得停不下来。她抱住你，笑着替你把多余的光一点点吸回去。",
+   "text": "你说想继续。她便放得更慢，陪着你一起数呼吸。最后还是你先松开了——整个人像被灌满的灯，在池水里抖得停不下来。她抱住你，笑着替你把多余的光一点点吸回去。",
    "choices": [
     {
      "id": "overwhelm_night_lyria",
@@ -8392,6 +9169,18 @@
     {
      "id": "overwhelm_end",
      "text": "昏睡过去。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "maelis",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "rite_slept_beside",
+       "value": true
+      }
+     ],
      "next": "s07_aftermath__hero_end",
      "role": "refuse"
     }
@@ -8403,34 +9192,12 @@
    ],
    "tags": [
     "ritual",
-    "overwhelm",
+    "intensity",
     "magic",
+    "aftercare",
     "path_hero"
    ],
-   "beat": "nsfw_ward_rite",
-   "effects": [
-    {
-     "kind": "stat",
-     "stat": "stamina",
-     "delta": -4
-    },
-    {
-     "kind": "stat",
-     "stat": "charm",
-     "delta": 3
-    },
-    {
-     "kind": "relationship",
-     "npc": "maelis",
-     "delta": 10
-    },
-    {
-     "kind": "stat",
-     "stat": "temp_hp",
-     "delta": 3,
-     "target": "pc"
-    }
-   ]
+   "beat": "nsfw_ward_rite"
   },
   {
    "id": "s07_aftermath__hero_pyrrhic",
@@ -8486,7 +9253,7 @@
   {
    "id": "s07_aftermath__villain_deliver",
    "type": "dialogue",
-   "background": "tavern_private_room.scene_bg.night",
+   "background": "evil_bargain.cg",
    "text": "包厢的帘子拉得严严实实。雷德里克把一袋金币扔到你怀里，沉得让你手腕一沉。",
    "next": "s07_aftermath__villain_deliver__2",
    "effects": [
@@ -8526,7 +9293,7 @@
    "type": "dialogue",
    "speaker": "rhaedric",
    "portrait": "rhaedric.portrait",
-   "background": "tavern_private_room.scene_bg.night",
+   "background": "evil_bargain.cg",
    "text": "石头进林子了。母灯撑不过下个月圆。到时候，林子里的东西会来，镇子会乱，乱了才有钱赚。",
    "choices": [
     {
@@ -8620,7 +9387,7 @@
   {
    "id": "s07_aftermath__villain_deliver__3",
    "type": "dialogue",
-   "background": "tavern_private_room.scene_bg.night",
+   "background": "evil_bargain.cg",
    "text": "他又扔来一小袋：「费兰的。说好的十金。」",
    "choices": [
     {
@@ -8657,16 +9424,47 @@
   {
    "id": "s07_aftermath__villain_deliver__4",
    "type": "dialogue",
-   "background": "tavern_private_room.scene_bg.night",
+   "background": "evil_bargain.cg",
    "text": "楼下传来梅莉丝压抑的哭声。她今晚还给你免了房钱。",
    "next": "s07_aftermath__villain_deliver__5"
   },
   {
    "id": "s07_aftermath__villain_deliver__5",
    "type": "dialogue",
-   "background": "tavern_private_room.scene_bg.night",
-   "text": "窗外，一盏结界灯闪了闪，熄了。【结算】金币 +40，恶名 +5；梅莉丝从此敌视你。",
+   "background": "evil_bargain.cg",
+   "text": "窗外，一盏结界灯闪了闪，熄了。从今往后，梅莉丝不会再给你倒酒。",
+   "next": "s07_aftermath__villain_night_hub"
+  },
+  {
+   "id": "s07_aftermath__villain_night_hub",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "夜还很长。\n你想怎么度过它？",
    "choices": [
+    {
+     "id": "vn_nyx",
+     "text": "窗台上坐着一个长角的身影，尾巴尖一晃一晃。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "met_nyx"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "nyx_wary"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "nyx_pact"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "nyx_spurned"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_bargain"
+    },
     {
      "id": "villain_pact",
      "text": "[共谋] 把金币袋扔到一边：「金币以外，我还想要别的。」",
@@ -8727,6 +9525,100 @@
      ],
      "hidden_if_locked": true,
      "next": "s07_aftermath__lyria_leaves"
+    },
+    {
+     "id": "villain_ask_lyria",
+     "text": "[说服] 敲开莉瑞娅的门：「今晚……能陪我吗？」",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "op": ">=",
+       "value": 5
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_betrayed"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_lover"
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_villain_ask_lyria",
+      "dc": 12,
+      "skill": "persuasion",
+      "target": "lyria"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 4
+       }
+      ],
+      "next": "s07_aftermath__night_lyria"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "lyria",
+        "delta": 1
+       }
+      ],
+      "next": "s07_aftermath__night_lyria_refused"
+     }
+    },
+    {
+     "id": "villain_ask_brom",
+     "text": "[说服] 拎着两杯酒去敲布洛姆的门。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "op": ">=",
+       "value": 5
+      }
+     ],
+     "hidden_if_locked": true,
+     "check": {
+      "id": "chk_villain_ask_brom",
+      "dc": 10,
+      "skill": "persuasion",
+      "target": "brom"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 4
+       }
+      ],
+      "next": "s07_aftermath__night_brom"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "brom",
+        "delta": 1
+       }
+      ],
+      "next": "s07_aftermath__night_brom_refused"
+     }
     },
     {
      "id": "villain_end_choice",
@@ -8909,6 +9801,18 @@
     {
      "id": "pact_end",
      "text": "在金币堆里睡去。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "rhaedric",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "pact_slept_on_gold",
+       "value": true
+      }
+     ],
      "next": "s07_aftermath__villain_end",
      "role": "refuse"
     }
@@ -9033,7 +9937,7 @@
   {
    "id": "s07_aftermath__night_lyria",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "lyria_campfire.cg",
    "text": "她抱着鲁特琴坐在你床边，弹了一首没有词的曲子。弹到一半，琴被放到了地上。",
    "next": "s07_aftermath__night_lyria__2",
    "effects": [
@@ -9065,14 +9969,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait.blush",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "lyria_campfire.cg",
    "text": "别笑。……我写歌写了一百年，从来没写过这种的。你得帮我找节奏。",
    "next": "s07_aftermath__night_lyria__3"
   },
   {
    "id": "s07_aftermath__night_lyria__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "lyria_campfire.cg",
    "text": "她的侧辫散了，银金色的头发铺满你的枕头。她嘴硬到最后一刻，然后在你耳边用精灵语唱了一句什么，声音碎得不成调。",
    "choices": [
     {
@@ -9107,14 +10011,14 @@
   {
    "id": "s07_aftermath__night_lyria__4",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "lyria_campfire.cg",
    "text": "她睡着时还握着你的手。你看着她，第一次觉得那袋金币有点沉。",
    "next": "s07_aftermath__night_lyria__5"
   },
   {
    "id": "s07_aftermath__night_lyria__5",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "lyria_campfire.cg",
    "text": "窗外的结界灯，一夜都没有暗。",
    "next": "s07_aftermath__night_end"
   },
@@ -9232,6 +10136,3912 @@
      "next": "s07_aftermath__villain_end"
     }
    ]
+  },
+  {
+   "id": "s07_aftermath__night_lyria_refused",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "门开了一条缝。",
+   "next": "s07_aftermath__night_lyria_refused__2"
+  },
+  {
+   "id": "s07_aftermath__night_lyria_refused__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "今晚不行。我得先想清楚——想清楚你到底是什么人。……别这样看我，我没说「永远不行」。",
+   "next": "s07_aftermath__night_lyria_refused__3"
+  },
+  {
+   "id": "s07_aftermath__night_lyria_refused__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "门轻轻关上了。",
+   "choices": [
+    {
+     "id": "night_lyria_refused_hero",
+     "text": "回到楼下。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__hero_night_hub"
+    },
+    {
+     "id": "night_lyria_refused_villain",
+     "text": "回到楼下。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__villain_night_hub"
+    }
+   ]
+  },
+  {
+   "id": "s07_aftermath__night_brom_refused",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "门开了一条缝。",
+   "next": "s07_aftermath__night_brom_refused__2"
+  },
+  {
+   "id": "s07_aftermath__night_brom_refused__2",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "酒我收下了，人就算了。今晚我只想睡觉——砍了一晚上，胳膊都抬不起来。明天，明天你再来敲。",
+   "next": "s07_aftermath__night_brom_refused__3"
+  },
+  {
+   "id": "s07_aftermath__night_brom_refused__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "门轻轻关上了。",
+   "choices": [
+    {
+     "id": "night_brom_refused_hero",
+     "text": "回到楼下。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__hero_night_hub"
+    },
+    {
+     "id": "night_brom_refused_villain",
+     "text": "回到楼下。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__villain_night_hub"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_intro",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她推门进来时，大堂安静了一瞬。金色高马尾，银甲，蓝披风，圆盾上一轮旭日——不是精灵的东西。她径直走到你桌前，把盾靠在桌腿上。",
+   "next": "s08_side_quests__aldina_intro__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "met_aldina",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_intro__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你就是今天差点被边门扣下的那个人类？我叫阿尔蒂娜，晨曦誓约的圣武士。从南边一路追一伙偷圣物的走私贩子，追到了这里。\n有人说你接了守灯人的活。我想知道：你为什么要替精灵卖命？你图什么？",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_intro__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_intro__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_intro__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "葳恩在桌下踢了踢你的靴子，用口型说：「她好凶。也好好看。」",
+   "next": "s08_side_quests__aldina_intro__4"
+  },
+  {
+   "id": "s08_side_quests__aldina_intro__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她等着你的回答，手没有离开剑柄。",
+   "choices": [
+    {
+     "id": "aldina_truth",
+     "text": "[说服·道德骰↑善] 「灯灭了，林子里的东西会出来。精灵也好人类也好，都得死。」",
+     "check": {
+      "id": "chk_aldina_truth",
+      "dc": 12,
+      "skill": "persuasion",
+      "target": "aldina",
+      "moral": {
+       "axis": "good_evil",
+       "lean": 2,
+       "lean_label": "善念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": 8
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 4
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_ally",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_ally"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": 8
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 4
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_ally",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_ally"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": -3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -2
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_doubts",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_doubt"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": 3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 1
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_ally",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_wary"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": -3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -2
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_doubts",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_doubt"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "relationship",
+          "npc": "aldina",
+          "delta": 3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 1
+         },
+         {
+          "kind": "flag",
+          "flag": "aldina_ally",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__aldina_wary"
+       }
+      }
+     }
+    },
+    {
+     "id": "aldina_coin",
+     "text": "「图钱。四十金。你要分一份吗？」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_ally",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__aldina_merc"
+    },
+    {
+     "id": "aldina_read",
+     "text": "[洞察] 「你追的不只是走私贩子。你在追谁？」",
+     "check": {
+      "id": "chk_aldina_insight",
+      "dc": 13,
+      "skill": "insight"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 4
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_ally",
+        "value": true
+       },
+       {
+        "kind": "flag",
+        "flag": "knows_nyx",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__aldina_secret"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "aldina_ally",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__aldina_wary"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_ally",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她盯着你看了很久，然后松开剑柄，朝你伸出手。她的手掌全是茧。",
+   "next": "s08_side_quests__aldina_ally__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_ally__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "午夜我守在地窖外的巷子里。跑出来的，一个也走不了。",
+   "next": "s08_side_quests__aldina_ally__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_ally__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【伙伴线索】阿尔蒂娜愿意与你并肩——只要你还站在光这一边。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_wary",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她点点头，算是收下了这个答案，但没有全信。",
+   "next": "s08_side_quests__aldina_wary__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_wary__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "我会盯着地窖，也会盯着你，人类。别让我后悔。",
+   "next": "s08_side_quests__aldina_wary__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_wary__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她拿起盾，走到门边的角落坐下，背对着墙。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_merc",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她皱起眉。",
+   "next": "s08_side_quests__aldina_merc__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_merc__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "钱我不要。可至少你没骗我。……做好事收钱，不算罪。只是别让钱替你做决定。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_merc__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "brom"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_merc__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_merc__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "布洛姆在吧台那头哈哈大笑：「这姑娘我喜欢！说得好像钱会自己做决定似的。」",
+   "next": "s08_side_quests__aldina_merc__4"
+  },
+  {
+   "id": "s08_side_quests__aldina_merc__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她转身走开，却在门边停了一下，像是记住了你的脸。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_doubt",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她的眼神冷了下来。",
+   "next": "s08_side_quests__aldina_doubt__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_doubt__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你说话的样子，像我一路追来的那些人。……愿晨光照清你的路，人类。照不清的话，我会。",
+   "next": "s08_side_quests__aldina_doubt__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_doubt__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她拿起盾走了。今晚之后，她不会再站在你这边。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_secret",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她压低声音，把椅子拉近了一点。",
+   "next": "s08_side_quests__aldina_secret__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_secret__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "买家不是走私贩子。是一个长角的女人——南边的教团叫她妮克丝。她要灯芯石去喂林子底下的东西。",
+   "next": "s08_side_quests__aldina_secret__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_secret__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【线索】买家背后还有人：提夫林术士妮克丝。\n她把一枚旭日纹的铜章推到你面前：「如果你看见她，别跟她做任何交易。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_oath",
+   "type": "dialogue",
+   "background": "heroic_oath.cg",
+   "text": "天快亮了。阿尔蒂娜在酒馆门外等你，盾牌靠在墙上，晨光刚好落在那轮旭日上。",
+   "next": "s08_side_quests__aldina_oath__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "aldina_met_dawn",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_oath__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "heroic_oath.cg",
+   "text": "晨曦誓约收人不看出身，只看你肯为什么流血。今晚你为一座不属于你的镇子流了血。\n跟我立誓吗？守住这条边境，直到灯不再需要人守。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_oath__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__aldina_oath__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_oath__3",
+   "type": "dialogue",
+   "background": "heroic_oath.cg",
+   "text": "葳恩在你身后小声说：「主人立誓的话，我也跟着立。……我早就立过一次了嘛。」",
+   "next": "s08_side_quests__aldina_oath__4"
+  },
+  {
+   "id": "s08_side_quests__aldina_oath__4",
+   "type": "dialogue",
+   "background": "heroic_oath.cg",
+   "text": "她单膝跪下，把剑横在膝上，等你。",
+   "choices": [
+    {
+     "id": "oath_swear",
+     "text": "「我立誓。」把手按在她的盾上。",
+     "effects": [
+      {
+       "kind": "recruit",
+       "companion": "aldina"
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 6
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 4
+      },
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 10
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_sworn",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__aldina_after_oath"
+    },
+    {
+     "id": "oath_terms",
+     "text": "[道德骰] 「我跟你走。但誓言我只立给活着的人，不立给神。」",
+     "moral": {
+      "axis": "good_evil",
+      "lean": 0
+     },
+     "moral_branches": {
+      "heroic": {
+       "effects": [
+        {
+         "kind": "recruit",
+         "companion": "aldina"
+        },
+        {
+         "kind": "relationship",
+         "npc": "aldina",
+         "delta": 6
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 2
+        },
+        {
+         "kind": "flag",
+         "flag": "aldina_sworn",
+         "value": true
+        }
+       ],
+       "next": "s08_side_quests__aldina_after_oath"
+      },
+      "grey": {
+       "effects": [
+        {
+         "kind": "recruit",
+         "companion": "aldina"
+        },
+        {
+         "kind": "relationship",
+         "npc": "aldina",
+         "delta": 3
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 1
+        }
+       ],
+       "next": "s08_side_quests__aldina_after_oath"
+      },
+      "evil": {
+       "effects": [
+        {
+         "kind": "relationship",
+         "npc": "aldina",
+         "delta": -5
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": -2
+        },
+        {
+         "kind": "flag",
+         "flag": "aldina_left",
+         "value": true
+        }
+       ],
+       "next": "s08_side_quests__aldina_parts"
+      }
+     }
+    },
+    {
+     "id": "oath_decline",
+     "text": "「我的路不在南边。」",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "aldina_left",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__aldina_parts"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_parts",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她站起来，收剑入鞘，没有失望，也没有勉强。",
+   "next": "s08_side_quests__aldina_parts__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_parts__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "那就愿晨光照你的路。如果哪天你想立誓了，往南走，问晨曦誓约的营地。",
+   "next": "s08_side_quests__aldina_parts__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_parts__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她扛起盾，沿着林间小路走远了。",
+   "next": "s07_aftermath__hero_night_hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_after_oath",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "誓言立完，她没有立刻松开你的手。你看见她的耳根一点点红了。",
+   "next": "s08_side_quests__aldina_after_oath__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_after_oath__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.blush",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "……按规矩，新立誓的人要陪守一夜。我守，你陪。你要是累了，也可以不陪——誓言不会因为这个作废。",
+   "next": "s08_side_quests__aldina_after_oath__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_after_oath__3",
+   "type": "intimate",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她低头看着你们交握的手，像是在等你说点别的。",
+   "choices": [
+    {
+     "id": "vigil_ask",
+     "text": "[说服] 「守夜可以。守完以后……我想留在你身边，不只是守夜。」",
+     "check": {
+      "id": "chk_aldina_vigil",
+      "dc": 12,
+      "skill": "persuasion",
+      "target": "aldina"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 10
+       }
+      ],
+      "next": "s08_side_quests__aldina_vigil_night"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_slow_burn",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__aldina_vigil_slow"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "vigil_keep",
+     "text": "陪她守夜，只是守夜。肩并肩坐到太阳完全升起。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 6
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 1
+      }
+     ],
+     "next": "s08_side_quests__aldina_vigil_watch",
+     "role": "alternate"
+    },
+    {
+     "id": "vigil_refuse",
+     "text": "「今晚我得睡一觉。明天见。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_vigil_declined",
+       "value": true
+      }
+     ],
+     "next": "s07_aftermath__hero_night_hub",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "aldina"
+   ],
+   "tags": [
+    "devotion",
+    "vigil",
+    "oath",
+    "tender",
+    "path_hero"
+   ],
+   "beat": "nsfw_aldina_vigil"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_night",
+   "type": "dialogue",
+   "background": "aldina_vigil_night.cg",
+   "text": "她答应得很轻，轻到你差点没听见。\n守夜的营火烧到一半，她卸下了板甲，一件一件，像在拆一座城墙。每卸一件，她都看你一眼，确认你还在、你还想要。",
+   "next": "s08_side_quests__aldina_vigil_night__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "aldina_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "dawn_blessing",
+      "key": "save.wis",
+      "label": "晨曦祝福",
+      "duration": "long_rest",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_night__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.blush",
+   "background": "aldina_vigil_night.cg",
+   "text": "……我没做过这种事。不是没做过——是没在立誓之后做过。你慢一点。",
+   "next": "s08_side_quests__aldina_vigil_night__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_night__3",
+   "type": "dialogue",
+   "background": "aldina_vigil_night.cg",
+   "text": "你很慢。她也终于不再背誓词了。火光把她的金发染成了晨曦的颜色。\n天亮时她靠在你肩上睡着了，手还握着你的手，像握着剑柄。",
+   "next": "s07_aftermath__hero_end"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_slow",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她握紧了你的手，又松开，笑得有点不好意思。",
+   "next": "s08_side_quests__aldina_vigil_slow__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_slow__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "誓言刚立，我想先把它守稳。……下次问我，好吗？我会好好回答。",
+   "next": "s08_side_quests__aldina_vigil_slow__3"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_slow__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把披风分了你一半。你们背靠背坐着，等太阳出来。",
+   "next": "s07_aftermath__hero_night_hub"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_watch",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你们并肩坐在门槛上，看着结界灯一盏一盏在晨光里淡下去。\n她给你讲南边的誓约营地，讲她第一次立誓时手抖得握不住剑。你给她讲人类的城，讲你为什么会走到精灵的边境。",
+   "next": "s08_side_quests__aldina_vigil_watch__2"
+  },
+  {
+   "id": "s08_side_quests__aldina_vigil_watch__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "谢谢你陪我守。……这比什么都好。",
+   "next": "s07_aftermath__hero_end"
+  },
+  {
+   "id": "s08_side_quests__nyx_intro",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "楼梯的阴影里坐着一个女人。淡紫色的皮肤，弯曲的黑角，铲形的尾尖在台阶上一下一下地敲。她掌心托着一簇紫色的火，用它点燃了你的烟斗——你根本没掏出烟斗。",
+   "next": "s08_side_quests__nyx_intro__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "met_nyx",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_intro__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "雷德里克的新玩具？别紧张，我是买家。……准确地说，是买家的手。叫我妮克丝。\n石头进了林子，我的主人会很高兴。你帮我做一件小事，我也让你高兴。",
+   "next": "s08_side_quests__nyx_intro__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_intro__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把一只封着蜡的黑色小瓶放在台阶上：「午夜，倒在石头上。然后别回头看。」",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "brom"
+       }
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "brom"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro__6"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_intro__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "布洛姆在你身后哼了一声：「教团的钱也是钱。问问她给多少。」",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_intro__6"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_intro__5",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "葳恩攥住了你的袖子，小声说：「主人，她身上有烧焦的味道。」",
+   "next": "s08_side_quests__nyx_intro__6"
+  },
+  {
+   "id": "s08_side_quests__nyx_intro__6",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "妮克丝歪着头等你，尾尖停在半空。",
+   "choices": [
+    {
+     "id": "nyx_take",
+     "text": "拿起小瓶：「多少钱？」",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 5
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 3
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -2
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -3
+      },
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 5
+      },
+      {
+       "kind": "flag",
+       "flag": "nyx_job",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__nyx_job_taken"
+    },
+    {
+     "id": "nyx_haggle",
+     "text": "[欺瞒·道德骰↓恶] 「五金太少。你主人要的东西，我要先知道它是什么。」",
+     "check": {
+      "id": "chk_nyx_haggle",
+      "dc": 14,
+      "skill": "deception",
+      "target": "nyx",
+      "moral": {
+       "axis": "good_evil",
+       "lean": -2,
+       "lean_label": "恶念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 2
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": -3
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_wary",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_suspicious"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": 10
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 8
+         },
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -1
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_job",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "knows_entity",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_impressed"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": 10
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 8
+         },
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -1
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_job",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "knows_entity",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_impressed"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": 5
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 3
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_job",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_job_taken"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 2
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": -3
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_wary",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_suspicious"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": 5
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 3
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_job",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_job_taken"
+       }
+      }
+     }
+    },
+    {
+     "id": "nyx_decline",
+     "text": "「我只干雷德里克付钱的活。」",
+     "next": "s08_side_quests__nyx_shrug"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_job_taken",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她用尾尖勾起你的下巴，轻轻一点，又收了回去。",
+   "next": "s08_side_quests__nyx_job_taken__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_job_taken__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "乖。倒在石头上，然后什么都别问。问题是要另外收钱的。",
+   "next": "s08_side_quests__nyx_job_taken__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_job_taken__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她消失在楼梯的阴影里，只留下一点紫色的火星。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_impressed",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她笑出了声，笑得角尖都在抖。",
+   "next": "s08_side_quests__nyx_impressed__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_impressed__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "会咬人的。好。……林子底下睡着一个很老、很饿的东西。结界灯是它的笼子，灯芯石是笼子的锁。我的主人想让它醒过来。",
+   "next": "s08_side_quests__nyx_impressed__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_impressed__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她又往你手里放了十金：「多出来的，是封口费。我喜欢先付。」\n【线索】教团想用灯芯石唤醒林底的古老存在。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_suspicious",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她眯起金色的眼睛，掌心的火暗了一下。",
+   "next": "s08_side_quests__nyx_suspicious__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_suspicious__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你问得太多了，小东西。问太多的人，通常是来抓我的。",
+   "next": "s08_side_quests__nyx_suspicious__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_suspicious__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她收回小瓶，起身走上楼梯。「下次见面，希望你学乖了。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_shrug",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她耸耸肩，一点都不恼。",
+   "next": "s08_side_quests__nyx_shrug__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_shrug__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "忠心的狗。也好，狗比狼好养。……改主意了，就对着火说我的名字。",
+   "next": "s08_side_quests__nyx_shrug__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_shrug__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "紫色的火星在台阶上烧了一会儿，才慢慢熄灭。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_bargain",
+   "type": "dialogue",
+   "background": "nyx_pact.cg",
+   "text": "窗台上坐着一个长角的身影，尾巴尖一晃一晃。紫色的火照亮了她的半张脸。",
+   "next": "s08_side_quests__nyx_bargain__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_bargain__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "nyx_pact.cg",
+   "text": "石头的味道我闻到了。你干得漂亮。",
+   "next": "s08_side_quests__nyx_bargain__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_bargain__3",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait",
+   "background": "nyx_pact.cg",
+   "text": "跟我走吧。雷德里克是条狗，给骨头就摇尾巴。你不一样——你会咬人。我的主人需要会咬人的手。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_bargain__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__nyx_bargain__5"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_bargain__4",
+   "type": "dialogue",
+   "background": "nyx_pact.cg",
+   "text": "葳恩挡在你身前半步，手按在短剑上，又回头看你：「主人说了算。」",
+   "next": "s08_side_quests__nyx_bargain__5"
+  },
+  {
+   "id": "s08_side_quests__nyx_bargain__5",
+   "type": "dialogue",
+   "background": "nyx_pact.cg",
+   "text": "她伸出手，掌心的火安静地烧着，等你握住。",
+   "choices": [
+    {
+     "id": "nyx_join",
+     "text": "握住她的手。火焰顺着你的指缝爬上来，不烫。",
+     "effects": [
+      {
+       "kind": "recruit",
+       "companion": "nyx"
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -6
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 4
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -2
+      },
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 10
+      },
+      {
+       "kind": "flag",
+       "flag": "nyx_pact",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__nyx_after_pact"
+    },
+    {
+     "id": "nyx_terms",
+     "text": "[说服·道德骰↓恶] 「我跟你走。但我是合伙人，不是你主人的狗。」",
+     "check": {
+      "id": "chk_nyx_terms",
+      "dc": 13,
+      "skill": "persuasion",
+      "target": "nyx",
+      "moral": {
+       "axis": "good_evil",
+       "lean": -1,
+       "lean_label": "恶念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 3
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_spurned",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_parts"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "recruit",
+          "companion": "nyx"
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 12
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_pact",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_partner",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_after_pact"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "recruit",
+          "companion": "nyx"
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 12
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_pact",
+          "value": true
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_partner",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_after_pact"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "recruit",
+          "companion": "nyx"
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 6
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -2
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_pact",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_after_pact"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 3
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": -4
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_spurned",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_parts"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "recruit",
+          "companion": "nyx"
+         },
+         {
+          "kind": "relationship",
+          "npc": "nyx",
+          "delta": 6
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -2
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_pact",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__nyx_after_pact"
+       }
+      }
+     }
+    },
+    {
+     "id": "nyx_refuse_pact",
+     "text": "「我跟钱走，不跟神走。」",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "nyx_spurned",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__nyx_parts"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_parts",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她大笑，笑声像炭火炸开。",
+   "next": "s08_side_quests__nyx_parts__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_parts__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "月圆那天你会想起我的，小东西。到时候价钱就不一样了。",
+   "next": "s08_side_quests__nyx_parts__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_parts__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "一阵紫色的火光，窗台上只剩下一点焦痕。",
+   "next": "s07_aftermath__villain_night_hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_after_pact",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "契约的火在你掌心慢慢熄成一枚紫色的印。妮克丝没有松手，反而把你拉近，金色的眼睛里全是笑意。",
+   "next": "s08_side_quests__nyx_after_pact__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_after_pact__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.blush",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "契约要盖章。我的盖法……比较私人。我来领，你只需要说「是」——或者「不」。说「不」也不扣你什么，合伙人。",
+   "next": "s08_side_quests__nyx_after_pact__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_after_pact__3",
+   "type": "intimate",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她的尾尖绕上你的手腕，松松的，你一抽就能抽开。",
+   "choices": [
+    {
+     "id": "nyx_yes",
+     "text": "「是。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 6
+      }
+     ],
+     "next": "s08_side_quests__nyx_sealed",
+     "role": "accept"
+    },
+    {
+     "id": "nyx_lead",
+     "text": "[说服] 「换一下。今晚我领。」",
+     "check": {
+      "id": "chk_nyx_lead",
+      "dc": 15,
+      "skill": "persuasion",
+      "target": "nyx"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "nyx",
+        "delta": 8
+       }
+      ],
+      "next": "s08_side_quests__nyx_sealed_switch"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "nyx",
+        "delta": 1
+       }
+      ],
+      "next": "s08_side_quests__nyx_counter"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "nyx_brand",
+     "text": "「印我认了。别的……先不用。」只让她用指尖的火在你锁骨上烙下契约纹。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 3
+      },
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      }
+     ],
+     "next": "s08_side_quests__nyx_brand_only",
+     "role": "alternate"
+    },
+    {
+     "id": "nyx_no",
+     "text": "「不。今晚不。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": -1
+      }
+     ],
+     "next": "s08_side_quests__nyx_no_tonight",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "nyx"
+   ],
+   "tags": [
+    "pact",
+    "power_play",
+    "nyx_dominant",
+    "infernal",
+    "path_villain"
+   ],
+   "beat": "nsfw_nyx_pact"
+  },
+  {
+   "id": "s08_side_quests__nyx_counter",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她用指尖点住你的嘴唇，笑着摇头。",
+   "next": "s08_side_quests__nyx_counter__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_counter__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "不行。我的契约，我领。要么现在说「是」，要么改天再谈——我不着急。",
+   "next": "s08_side_quests__nyx_counter__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_counter__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "尾尖从你手腕上滑开，把选择留给你。",
+   "choices": [
+    {
+     "id": "nyx_counter_yes",
+     "text": "「……是。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 4
+      }
+     ],
+     "next": "s08_side_quests__nyx_sealed"
+    },
+    {
+     "id": "nyx_counter_later",
+     "text": "「改天。」",
+     "next": "s07_aftermath__villain_night_hub"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed",
+   "type": "dialogue",
+   "background": "nyx_pact_sealed.cg",
+   "text": "她领得很慢，也很清楚：每一步之前都先告诉你她要做什么，然后等你点头。",
+   "next": "s08_side_quests__nyx_sealed__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 4
+    },
+    {
+     "kind": "flag",
+     "flag": "nyx_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "pact_flame",
+      "key": "damage",
+      "label": "契约之焰",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.blush",
+   "background": "nyx_pact_sealed.cg",
+   "text": "我们定个词。你说「灯」，我就停。不管我在做什么。",
+   "next": "s08_side_quests__nyx_sealed__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed__3",
+   "type": "dialogue",
+   "background": "nyx_pact_sealed.cg",
+   "text": "那个词你一整夜都没用上。紫色的火在床幔上烧出一圈圈不烫的纹路，她的尾巴、她的角、她的笑声，把你一点点逼到边缘，又在你开口之前把你拉回来。\n天快亮时，她枕着你的胸口，用指甲描你锁骨上的契约印：「合伙愉快。」",
+   "next": "s07_aftermath__villain_end"
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed_switch",
+   "type": "dialogue",
+   "background": "nyx_pact_sealed.cg",
+   "text": "她愣了一下，然后笑得前仰后合，干脆张开手臂躺了下去。",
+   "next": "s08_side_quests__nyx_sealed_switch__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 5
+    },
+    {
+     "kind": "flag",
+     "flag": "nyx_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "pact_flame",
+      "key": "damage",
+      "label": "契约之焰",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed_switch__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.blush",
+   "background": "nyx_pact_sealed.cg",
+   "text": "好啊，合伙人。让我看看你会怎么领。……我说「灯」，你也得停。",
+   "next": "s08_side_quests__nyx_sealed_switch__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_sealed_switch__3",
+   "type": "dialogue",
+   "background": "nyx_pact_sealed.cg",
+   "text": "你领。她一边喘一边点评，点评到后来就只剩下喘了。紫色的火烧得很乱，把床幔烧出一个小洞。\n天快亮时她踢了你一脚：「下次我领。」——可她的尾巴一直缠在你手腕上没松开。",
+   "next": "s07_aftermath__villain_end"
+  },
+  {
+   "id": "s08_side_quests__nyx_brand_only",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她挑了挑眉，没有坚持，只是用指尖在你锁骨上慢慢画了一个符号。紫焰渗进皮肤，凉凉的，像薄荷。",
+   "next": "s08_side_quests__nyx_brand_only__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_brand_only__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "只盖章，不庆祝？……行吧，合伙人。我记账。",
+   "next": "s08_side_quests__nyx_brand_only__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_brand_only__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她从窗口翻了出去，尾巴尖在窗框上敲了两下，算是道别。",
+   "next": "s07_aftermath__villain_night_hub"
+  },
+  {
+   "id": "s08_side_quests__nyx_no_tonight",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她松开尾巴，耸耸肩。",
+   "next": "s08_side_quests__nyx_no_tonight__2"
+  },
+  {
+   "id": "s08_side_quests__nyx_no_tonight__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "随你。契约照旧，庆祝改天。",
+   "next": "s08_side_quests__nyx_no_tonight__3"
+  },
+  {
+   "id": "s08_side_quests__nyx_no_tonight__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她从窗口翻了出去。",
+   "next": "s07_aftermath__villain_night_hub"
+  },
+  {
+   "id": "s08_side_quests__wren_room",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "房间里，葳恩已经把行李摊了一床，正对着烛光一枚一枚数你的钱。看见你进来，她把钱袋往身后一藏，笑出一颗小虎牙。",
+   "next": "s08_side_quests__wren_room__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "wren_room_done",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__wren_room__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "主人回来啦。钱一个子儿没少，我发誓。……你今天在边门那副样子，我在后面看得心都要跳出来了。",
+   "next": "s08_side_quests__wren_room__3"
+  },
+  {
+   "id": "s08_side_quests__wren_room__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把床上的东西推到一边，拍了拍空出来的地方。",
+   "next": "s08_side_quests__wren_room__4"
+  },
+  {
+   "id": "s08_side_quests__wren_room__4",
+   "type": "intimate",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "侍从约上写着：管行李，管钱袋，管你的背。没写管别的。……可我想管。你愿意的话。不愿意，我就接着数钱。",
+   "choices": [
+    {
+     "id": "wren_ask",
+     "text": "[说服] 坐到她身边：「侍从约外面的事——我也想要。但我要听你亲口说。」",
+     "check": {
+      "id": "chk_wren_ask",
+      "dc": 8,
+      "skill": "persuasion",
+      "target": "wren"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "wren",
+        "delta": 10
+       }
+      ],
+      "next": "s08_side_quests__wren_night"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "wren",
+        "delta": 4
+       }
+      ],
+      "next": "s08_side_quests__wren_shy"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "wren_play",
+     "text": "「那今晚换我侍奉你。」把她按在床沿，替她解开靴带。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 12
+      }
+     ],
+     "next": "s08_side_quests__wren_night_turn",
+     "role": "accept"
+    },
+    {
+     "id": "wren_talk",
+     "text": "在她身边坐下，帮她数钱，听她讲今天的事。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 5
+      },
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      }
+     ],
+     "next": "s08_side_quests__wren_talk_only",
+     "role": "alternate"
+    },
+    {
+     "id": "wren_no",
+     "text": "揉揉她的头发：「今晚不了。早点睡。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": -1
+      }
+     ],
+     "next": "s08_side_quests__wren_goodnight",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "wren"
+   ],
+   "tags": [
+    "retainer",
+    "devotion",
+    "service_play",
+    "voluntary"
+   ],
+   "beat": "nsfw_wren_bond"
+  },
+  {
+   "id": "s08_side_quests__wren_night",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她的脸一下子红到了耳根，却没有躲开你的眼睛。",
+   "next": "s08_side_quests__wren_night__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "wren_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "devoted",
+      "key": "attack",
+      "label": "忠心",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__wren_night__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "我说：我要。侍从约是我自己签的，这件事也是我自己选的。……你可别后悔。",
+   "next": "s08_side_quests__wren_night__3"
+  },
+  {
+   "id": "s08_side_quests__wren_night__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她笨手笨脚地解你的扣子，解到一半就笑场了。你们笑着滚进那堆还没收好的行李里，钱袋掉在地上，银币滚了一地，谁也没去捡。\n后来她蜷在你怀里，小声问：「明天……我还是你的侍从吧？」你说是。她满意地睡着了。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__wren_night_turn",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她愣住了，手里的银币掉回钱袋里。",
+   "next": "s08_side_quests__wren_night_turn__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "wren_lover",
+     "value": true
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "devoted",
+      "key": "attack",
+      "label": "忠心",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__wren_night_turn__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "主、主人？……这不合规矩。——好吧。好吧！侍从约里也没写不行。",
+   "next": "s08_side_quests__wren_night_turn__3"
+  },
+  {
+   "id": "s08_side_quests__wren_night_turn__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你替她解靴带、解皮甲、解开那条细辫，一样一样，像她每天替你做的那样。她一开始紧张得一直道谢，后来就顾不上道谢了。\n最后她把脸埋在枕头里，闷闷地说：「……被侍奉原来是这种感觉。我以后要更用心侍奉你。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__wren_shy",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她张了张嘴，又闭上，脸红得说不出话。",
+   "next": "s08_side_quests__wren_shy__2"
+  },
+  {
+   "id": "s08_side_quests__wren_shy__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "我……我想的。可是被你这么认真地问，我反而……让我缓一缓，好不好？明天，明天我一定说。",
+   "next": "s08_side_quests__wren_shy__3"
+  },
+  {
+   "id": "s08_side_quests__wren_shy__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把脸埋进你的外衣里，过了很久才抬起头，冲你笑了笑。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__wren_talk_only",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你们一边数钱一边聊。她把今天每个精灵的白眼都学了一遍，学得惟妙惟肖，你笑得肚子疼。",
+   "next": "s08_side_quests__wren_talk_only__2"
+  },
+  {
+   "id": "s08_side_quests__wren_talk_only__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "能跟着主人真好。……这句不许告诉别人。",
+   "next": "s08_side_quests__wren_talk_only__3"
+  },
+  {
+   "id": "s08_side_quests__wren_talk_only__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "钱数完了，一个子儿没少。她满意地把钱袋塞到你枕头底下。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__wren_goodnight",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她鼓了鼓腮帮子，又笑了。",
+   "next": "s08_side_quests__wren_goodnight__2"
+  },
+  {
+   "id": "s08_side_quests__wren_goodnight__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "好嘛。那我接着数钱。主人晚安。",
+   "next": "s08_side_quests__wren_goodnight__3"
+  },
+  {
+   "id": "s08_side_quests__wren_goodnight__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "烛光下，她数钱的声音像雨，你听着听着就困了。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_offer",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "奥斯温冲你晃了晃那本皮面账簿，戒指在烛光下一闪一闪。",
+   "next": "s08_side_quests__ledger_offer__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "done_ledger",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_offer__2",
+   "type": "dialogue",
+   "speaker": "oswin",
+   "portrait": "oswin.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "荆幕镇每个人欠谁多少、睡过谁、收过谁的钱——都在这儿。十金，它就是你的。\n想想看：萨洛林队长的赌债，费兰军士的高利贷，连老板娘每个月往林子里送什么，我都记着。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_offer__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_offer__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_offer__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "葳恩在你耳边嘀咕：「主人，这种东西买了要倒霉的。……不过我可以帮你偷。」",
+   "next": "s08_side_quests__ledger_offer__4"
+  },
+  {
+   "id": "s08_side_quests__ledger_offer__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "他把账簿放在膝头，手指在封皮上轻轻敲着。",
+   "choices": [
+    {
+     "id": "ledger_buy",
+     "text": "付十金。",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 10
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -10
+      },
+      {
+       "kind": "item",
+       "item": "oswin_ledger",
+       "count": 1
+      }
+     ],
+     "next": "s08_side_quests__ledger_owned"
+    },
+    {
+     "id": "ledger_steal",
+     "text": "[巧手] 趁他转头叫酒，把账簿换成你的旅行日志。",
+     "check": {
+      "id": "chk_ledger_steal",
+      "dc": 14,
+      "skill": "sleight_of_hand"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "item",
+        "item": "oswin_ledger",
+        "count": 1
+       },
+       {
+        "kind": "reputation",
+        "faction": "black_cloth",
+        "delta": 2
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": -1
+       },
+       {
+        "kind": "alignment",
+        "axis": "good_evil",
+        "delta": -2
+       },
+       {
+        "kind": "flag",
+        "flag": "stole_ledger",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__ledger_owned"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "oswin",
+        "delta": -8
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": -2
+       },
+       {
+        "kind": "reputation",
+        "faction": "black_cloth",
+        "delta": 1
+       },
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": -1
+       }
+      ],
+      "next": "s08_side_quests__ledger_caught"
+     }
+    },
+    {
+     "id": "ledger_charm",
+     "text": "[说服] 「十金太贵。给我讲讲里面最贵的那一页，我请你喝一晚上。」",
+     "check": {
+      "id": "chk_ledger_charm",
+      "dc": 13,
+      "skill": "persuasion",
+      "target": "oswin"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": -2
+       },
+       {
+        "kind": "relationship",
+        "npc": "oswin",
+        "delta": 4
+       },
+       {
+        "kind": "flag",
+        "flag": "knows_thalorin_debt",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__ledger_gossip"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": -2
+       }
+      ],
+      "next": "s08_side_quests__ledger_pass"
+     }
+    },
+    {
+     "id": "ledger_leave",
+     "text": "「不感兴趣。」",
+     "next": "s04_evening__hub"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_owned",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "账簿比看上去沉。你翻了几页：萨洛林队长欠黑布帮三十金；费兰为儿子的病借过高利贷，月息三成；还有一页只写着「雷德里克——别碰」。\n这东西能救人，也能毁人。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_owned__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "brom"
+       }
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_owned__3"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "brom"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_owned__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_owned__2",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "布洛姆凑过来看了一眼：「卖回给他，或者卖给队长本人。别跟钱过不去。」",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_owned__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__ledger_owned__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_owned__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "葳恩小声说：「烧了吧，主人。这种东西留着会咬人。」",
+   "next": "s08_side_quests__ledger_owned__4"
+  },
+  {
+   "id": "s08_side_quests__ledger_owned__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你合上账簿，想好怎么处置它。",
+   "choices": [
+    {
+     "id": "ledger_burn",
+     "text": "扔进壁炉，看它烧完。",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 5
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 2
+      }
+     ],
+     "next": "s08_side_quests__ledger_burned"
+    },
+    {
+     "id": "ledger_faelan",
+     "text": "撕下费兰那一页，悄悄塞进他的岗哨。剩下的烧掉。",
+     "effects": [
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 4
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 3
+      },
+      {
+       "kind": "flag",
+       "flag": "faelan_debt_cleared",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "faelan",
+       "delta": 6
+      }
+     ],
+     "next": "s08_side_quests__ledger_faelan_page"
+    },
+    {
+     "id": "ledger_squeeze",
+     "text": "[掠食] 去找萨洛林队长「谈谈」他的赌债。",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 15
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 5
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -3
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -6
+      },
+      {
+       "kind": "flag",
+       "flag": "blackmailed_thalorin",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": -2
+      }
+     ],
+     "next": "s08_side_quests__ledger_blackmail"
+    },
+    {
+     "id": "ledger_fate",
+     "text": "[道德骰] 你也拿不定主意。让本心决定。",
+     "moral": {
+      "axis": "good_evil",
+      "lean": 0
+     },
+     "moral_branches": {
+      "heroic": {
+       "effects": [
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": 5
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornveil",
+         "delta": 2
+        }
+       ],
+       "next": "s08_side_quests__ledger_burned"
+      },
+      "grey": {
+       "effects": [
+        {
+         "kind": "stat",
+         "stat": "charm",
+         "delta": 1
+        },
+        {
+         "kind": "flag",
+         "flag": "has_leverage",
+         "value": true
+        }
+       ],
+       "next": "s08_side_quests__ledger_kept"
+      },
+      "evil": {
+       "effects": [
+        {
+         "kind": "gold",
+         "delta": 15
+        },
+        {
+         "kind": "reputation",
+         "faction": "black_cloth",
+         "delta": 5
+        },
+        {
+         "kind": "reputation",
+         "faction": "thornveil",
+         "delta": -3
+        },
+        {
+         "kind": "alignment",
+         "axis": "good_evil",
+         "delta": -6
+        },
+        {
+         "kind": "flag",
+         "flag": "blackmailed_thalorin",
+         "value": true
+        }
+       ],
+       "next": "s08_side_quests__ledger_blackmail"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__ledger_burned",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "火舌一页一页舔过那些名字。有人欠的钱，有人睡过的人，有人收过的贿——都变成了灰。\n梅莉丝在吧台后看见了，什么都没说，只是给你续了一杯。\n【支线完成】奥斯温的账簿：烧毁。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_faelan_page",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "费兰的岗哨空着。你把那一页压在他的头盔底下，然后把剩下的账簿扔进壁炉。\n明天早上，费兰会发现他欠的债没人能再拿来要挟他了。他不会知道是谁做的。\n【支线完成】奥斯温的账簿：救了费兰。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_blackmail",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "萨洛林队长在后巷听完你的话，脸色从白变青，从青变灰。",
+   "next": "s08_side_quests__ledger_blackmail__2"
+  },
+  {
+   "id": "s08_side_quests__ledger_blackmail__2",
+   "type": "dialogue",
+   "speaker": "thalorin",
+   "portrait": "thalorin.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "……十五金。拿了就滚。以后在边门，我没见过你。",
+   "next": "s08_side_quests__ledger_blackmail__3"
+  },
+  {
+   "id": "s08_side_quests__ledger_blackmail__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你掂了掂钱袋。账簿还在你怀里——它还能再用很多次。\n【支线完成】奥斯温的账簿：敲诈。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_kept",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你把账簿塞进行李最底层。现在用不上——但总有一天用得上。\n【支线完成】奥斯温的账簿：留作把柄。\n奥斯温在壁炉边冲你举杯，好像早就猜到了。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_caught",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "奥斯温的手比你快。他按住你的手腕，笑容没变，声音却冷了。",
+   "next": "s08_side_quests__ledger_caught__2"
+  },
+  {
+   "id": "s08_side_quests__ledger_caught__2",
+   "type": "dialogue",
+   "speaker": "oswin",
+   "portrait": "oswin.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "短命种，手脚这么不干净？……滚吧。明天全镇都会知道这件事。",
+   "next": "s08_side_quests__ledger_caught__3"
+  },
+  {
+   "id": "s08_side_quests__ledger_caught__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "几个精灵客人转过头来看你。你在一片窃窃私语里回到座位上。\n【支线完成】奥斯温的账簿：失手（声望受损）。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_gossip",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "两杯下肚，奥斯温的嘴就松了。",
+   "next": "s08_side_quests__ledger_gossip__2"
+  },
+  {
+   "id": "s08_side_quests__ledger_gossip__2",
+   "type": "dialogue",
+   "speaker": "oswin",
+   "portrait": "oswin.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "萨洛林欠黑布帮三十金。他每次放走私货进门，黑布帮就划掉一金。……你说他这个队长，是给谁当的？",
+   "next": "s08_side_quests__ledger_gossip__3"
+  },
+  {
+   "id": "s08_side_quests__ledger_gossip__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【线索】萨洛林队长被黑布帮的赌债拴着。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__ledger_pass",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "奥斯温喝光了你请的酒，笑眯眯地拍拍账簿。",
+   "next": "s08_side_quests__ledger_pass__2"
+  },
+  {
+   "id": "s08_side_quests__ledger_pass__2",
+   "type": "dialogue",
+   "speaker": "oswin",
+   "portrait": "oswin.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "想知道最贵的那一页？十金。一个子儿都不能少。",
+   "next": "s08_side_quests__ledger_pass__3"
+  },
+  {
+   "id": "s08_side_quests__ledger_pass__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你白请了两杯。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__refugees",
+   "type": "dialogue",
+   "background": "thornveil_gate.scene_bg",
+   "text": "边门外，一对头发花白的人类夫妻被卫兵拦着。老头背上背着一卷被褥，老太太怀里抱着一只装着全部家当的陶罐。\n老妇人：南边的村子……被烧了。我们只想进去歇一晚。我们付不起八银的过门费。\n卫兵别过脸去。不远处，一个系着黑布的男人倚在树下，冲老夫妻勾了勾手指——黑布帮的蛇头，专做「偷渡」生意。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__refugees__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__refugees__3"
+    }
+   ],
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "done_refugees",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__refugees__2",
+   "type": "dialogue",
+   "background": "thornveil_gate.scene_bg",
+   "text": "葳恩拉了拉你的袖子：「主人……」她没说下去，但眼睛一直看着那只陶罐。",
+   "next": "s08_side_quests__refugees__3"
+  },
+  {
+   "id": "s08_side_quests__refugees__3",
+   "type": "dialogue",
+   "background": "thornveil_gate.scene_bg",
+   "text": "卫兵、老夫妻和蛇头都在看你。",
+   "choices": [
+    {
+     "id": "ref_pay",
+     "text": "替他们付过门费。（5 金，连带一顿热饭）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 5
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -5
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 5
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 3
+      },
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 3
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "delta": -1
+      }
+     ],
+     "next": "s08_side_quests__refugees_paid"
+    },
+    {
+     "id": "ref_argue",
+     "text": "[说服·道德骰↑善] 跟卫兵讲道理：「两个老人能偷什么？你们的灯吗？」",
+     "check": {
+      "id": "chk_refugees_argue",
+      "dc": 14,
+      "skill": "persuasion",
+      "target": "thalorin",
+      "moral": {
+       "axis": "good_evil",
+       "lean": 1,
+       "lean_label": "善念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 4
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": 4
+         }
+        ],
+        "next": "s08_side_quests__refugees_talked"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 4
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": 4
+         }
+        ],
+        "next": "s08_side_quests__refugees_talked"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -3
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -2
+         }
+        ],
+        "next": "s08_side_quests__refugees_turned"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": -2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": 1
+         }
+        ],
+        "next": "s08_side_quests__refugees_coin"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -3
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -2
+         }
+        ],
+        "next": "s08_side_quests__refugees_turned"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "gold",
+          "delta": -2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": 1
+         }
+        ],
+        "next": "s08_side_quests__refugees_coin"
+       }
+      }
+     }
+    },
+    {
+     "id": "ref_sell",
+     "text": "[掠食] 把他们指给蛇头：「他们有没有值钱的东西，你们自己看。」",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": 6
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 6
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -3
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -8
+      },
+      {
+       "kind": "flag",
+       "flag": "sold_refugees",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": -6
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "delta": 1
+      }
+     ],
+     "next": "s08_side_quests__refugees_sold"
+    },
+    {
+     "id": "ref_leave",
+     "text": "不关你的事。回酒馆。",
+     "next": "s04_evening__hub"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__refugees_paid",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你把钱拍在卫兵手里。老头要给你跪下，被你一把拉住。\n你带他们去了银枝酒馆的后厨，塔姆辛给他们端了两碗热汤。老太太从陶罐里摸出一枚磨得发亮的护身符，硬塞进你手里。\n【支线完成】边门的难民：你付了钱，也付了一顿饭。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__refugees_talked",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "卫兵被你说得哑口无言，左右看了看，侧身让开了门。\n荆幕卫兵：……别跟队长说是我放的。\n老夫妻一边道谢一边进了门。蛇头冲你啐了一口，消失在树影里。\n【支线完成】边门的难民：你说服了卫兵。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__refugees_coin",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "卫兵听你讲完，伸出了手。你叹了口气，往他手里放了两金。\n门开了。老夫妻进去了。这世道，讲道理也得先付钱。\n【支线完成】边门的难民：讲道理，也付了钱。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__refugees_turned",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你张了张嘴，最后只是耸耸肩。卫兵冷笑一声，把门关上了。\n老夫妻站在门外，看着你走回镇子里。蛇头朝他们走了过去。\n【支线完成】边门的难民：你没管。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__refugees_sold",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "蛇头笑着拍了拍你的肩膀，扔给你六金。他的人围住了老夫妻，那只陶罐被抢了过去。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__refugees_sold__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__refugees_sold__3"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__refugees_sold__2",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "葳恩一路没说话。回到酒馆门口，她才小声说：「……主人，下次别让我看。」",
+   "next": "s08_side_quests__refugees_sold__3"
+  },
+  {
+   "id": "s08_side_quests__refugees_sold__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【支线完成】边门的难民：卖给了黑布帮。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__maelis_talk",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "梅莉丝在擦一只早就擦干净的杯子，眼睛一直看着门。",
+   "next": "s08_side_quests__maelis_talk__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "done_maelis_talk",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__maelis_talk__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "三百年了，我还是不习惯等。精灵本该最会等的。",
+   "next": "s08_side_quests__maelis_talk__3"
+  },
+  {
+   "id": "s08_side_quests__maelis_talk__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把杯子放下，给你倒了一杯不收钱的酒。",
+   "choices": [
+    {
+     "id": "maelis_lantern",
+     "text": "[奥秘] 「母灯到底是怎么运作的？石头丢了，灯还能撑多久？」",
+     "check": {
+      "id": "chk_maelis_lantern",
+      "dc": 12,
+      "skill": "arcana"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "maelis",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "knows_lantern_weakness",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__maelis_lore"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "maelis",
+        "delta": 1
+       }
+      ],
+      "next": "s08_side_quests__maelis_lore_vague"
+     }
+    },
+    {
+     "id": "maelis_flirt",
+     "text": "[说服] 「三百年都在等，不如今晚别等了。」",
+     "check": {
+      "id": "chk_maelis_flirt",
+      "dc": 14,
+      "skill": "persuasion",
+      "target": "maelis"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "maelis",
+        "delta": 6
+       },
+       {
+        "kind": "flag",
+        "flag": "maelis_flirted",
+        "value": true
+       }
+      ],
+      "next": "s08_side_quests__maelis_warm"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "maelis",
+        "delta": 1
+       }
+      ],
+      "next": "s08_side_quests__maelis_not_tonight"
+     }
+    },
+    {
+     "id": "maelis_comfort",
+     "text": "「灯会回来的。我替你把它拿回来。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "maelis",
+       "delta": 4
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": 1
+      }
+     ],
+     "next": "s08_side_quests__maelis_touched"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__maelis_lore",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "灯芯石是结界的心。母灯离了它，一夜暗一成。十夜之后，林子就不再怕我们了。\n可它也有弱点：石头离母灯越远，越容易被「唤醒」。走私的人要是把它送进林子深处……",
+   "next": "s08_side_quests__maelis_lore__2"
+  },
+  {
+   "id": "s08_side_quests__maelis_lore__2",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【线索】灯芯石离母灯越远越危险——必须今晚追回。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__maelis_lore_vague",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她摇摇头，笑得有点疲惫。",
+   "next": "s08_side_quests__maelis_lore_vague__2"
+  },
+  {
+   "id": "s08_side_quests__maelis_lore_vague__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "说了你也听不懂，短命种。你只要知道：今晚之前，它得回来。",
+   "next": "s08_side_quests__maelis_lore_vague__3"
+  },
+  {
+   "id": "s08_side_quests__maelis_lore_vague__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把空杯子收走了。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__maelis_warm",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她愣了一下，然后笑了——是你进门以来第一次见她真心地笑。",
+   "next": "s08_side_quests__maelis_warm__2"
+  },
+  {
+   "id": "s08_side_quests__maelis_warm__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "胆子真大。……先把石头拿回来。拿回来以后，我们再谈「等」的事。",
+   "next": "s08_side_quests__maelis_warm__3"
+  },
+  {
+   "id": "s08_side_quests__maelis_warm__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她在你手背上轻轻拍了一下，指尖的符文刺青微微发亮。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__maelis_not_tonight",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她挑了挑眉，把你的酒杯往回推了推。",
+   "next": "s08_side_quests__maelis_not_tonight__2"
+  },
+  {
+   "id": "s08_side_quests__maelis_not_tonight__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "今晚不行，短命种。今晚我只有一件心事。",
+   "next": "s08_side_quests__maelis_not_tonight__3"
+  },
+  {
+   "id": "s08_side_quests__maelis_not_tonight__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "可她转身的时候，你看见她嘴角弯了一下。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__maelis_touched",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她看着你，很久没说话。",
+   "next": "s08_side_quests__maelis_touched__2"
+  },
+  {
+   "id": "s08_side_quests__maelis_touched__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "……三百年里，说这句话的人不少。真去做的，没几个。",
+   "next": "s08_side_quests__maelis_touched__3"
+  },
+  {
+   "id": "s08_side_quests__maelis_touched__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把那杯酒推得更近了些：「喝吧。今晚记我账上。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s08_side_quests__hero_chase",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "黑暗。然后是冷。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__hero_chase__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__hero_chase__3"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__hero_chase__2",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你被冷水泼醒。葳恩跪在你身边，眼睛通红，手里还攥着一只空水桶。",
+   "next": "s08_side_quests__hero_chase__3"
+  },
+  {
+   "id": "s08_side_quests__hero_chase__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "地窖里一片狼藉。灯芯石的箱子空了，地道口的泥地上留着新鲜的脚印和一道拖痕。\n梅莉丝站在楼梯口，手腕上的符文烫得发红：「他们走不快。石头很沉，地道很窄。」\n你摸了摸身上的伤。还能走。",
+   "choices": [
+    {
+     "id": "chase_track",
+     "text": "[生存] 顺着拖痕追进地道。",
+     "check": {
+      "id": "chk_hero_chase",
+      "dc": 13,
+      "skill": "survival"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": 3
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -1
+       }
+      ],
+      "next": "s08_side_quests__hero_chase_won"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "reputation",
+        "faction": "thornveil",
+        "delta": -2
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -1
+       }
+      ],
+      "next": "s08_side_quests__hero_chase_lost"
+     }
+    },
+    {
+     "id": "chase_aldina",
+     "text": "阿尔蒂娜说过，她守在巷子里。去找她。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "aldina_ally"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "aldina_doubts"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 4
+      }
+     ],
+     "next": "s08_side_quests__hero_chase_aldina"
+    },
+    {
+     "id": "chase_give_up",
+     "text": "你追不上了。认了。",
+     "effects": [
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -2
+      }
+     ],
+     "next": "s08_side_quests__hero_chase_lost"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__hero_chase_won",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "地道的岔口，一个走私喽啰被箱子压得直喘气。他看见你，扔下箱子就跑。\n你把灯芯石扛回了酒馆。天还没亮——还来得及。\n【软失败】你输了地窖那一仗，但赢回了石头。",
+   "next": "s07_aftermath__hero_return"
+  },
+  {
+   "id": "s08_side_quests__hero_chase_aldina",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "巷子里，阿尔蒂娜正用盾牌把最后一个走私贩子按在墙上。灯芯石的箱子就在她脚边。",
+   "next": "s08_side_quests__hero_chase_aldina__2"
+  },
+  {
+   "id": "s08_side_quests__hero_chase_aldina__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "跑出来的，一个也没走。我说过的。",
+   "next": "s08_side_quests__hero_chase_aldina__3"
+  },
+  {
+   "id": "s08_side_quests__hero_chase_aldina__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【软失败】你倒下了，但你的盟友没有。",
+   "next": "s07_aftermath__hero_return"
+  },
+  {
+   "id": "s08_side_quests__hero_chase_lost",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "拖痕在地道岔口消失了。你在黑暗里站了很久，最后一个人爬了回去。\n天亮后，镇上的人看你的眼神变了：那个夸下海口的人类，连一块石头都没守住。\n【软失败】石头没追回来——目标推迟到第二章。",
+   "next": "s07_aftermath__hero_pyrrhic"
+  },
+  {
+   "id": "s08_side_quests__villain_jail",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "雷德里克倚在牢门外，转着钥匙，一点都不着急。",
+   "next": "s08_side_quests__villain_jail__2"
+  },
+  {
+   "id": "s08_side_quests__villain_jail__2",
+   "type": "dialogue",
+   "speaker": "rhaedric",
+   "portrait": "rhaedric.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "石头还在箱子里，费兰的人一个时辰后来提审你。我可以开门——也可以不开。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "met_nyx"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "nyx_wary"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__villain_jail__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "met_nyx"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_flag",
+          "flag": "nyx_wary"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s08_side_quests__villain_jail__4"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__villain_jail__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "牢房的窗口闪过一点紫色的火星。",
+   "next": "s08_side_quests__villain_jail__4"
+  },
+  {
+   "id": "s08_side_quests__villain_jail__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "钥匙在他指间转了一圈，又一圈。",
+   "choices": [
+    {
+     "id": "jail_owe",
+     "text": "「开门。我欠你。」",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "owes_rhaedric",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "rhaedric",
+       "delta": 2
+      }
+     ],
+     "next": "s07_aftermath__villain_caught"
+    },
+    {
+     "id": "jail_bluff",
+     "text": "[欺瞒·道德骰↓恶] 「费兰收了黑布帮的钱——我有证据。放我出去，我替你把他钉死。」",
+     "check": {
+      "id": "chk_villain_jail",
+      "dc": 14,
+      "skill": "deception",
+      "target": "rhaedric",
+      "moral": {
+       "axis": "good_evil",
+       "lean": -1,
+       "lean_label": "恶念"
+      }
+     },
+     "on_success": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 2
+         },
+         {
+          "kind": "flag",
+          "flag": "owes_rhaedric",
+          "value": true
+         }
+        ],
+        "next": "s07_aftermath__villain_caught"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 6
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -6
+         },
+         {
+          "kind": "flag",
+          "flag": "framed_faelan",
+          "value": true
+         },
+         {
+          "kind": "relationship",
+          "npc": "rhaedric",
+          "delta": 6
+         }
+        ],
+        "next": "s08_side_quests__villain_jail_framed"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 6
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -3
+         },
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": -6
+         },
+         {
+          "kind": "flag",
+          "flag": "framed_faelan",
+          "value": true
+         },
+         {
+          "kind": "relationship",
+          "npc": "rhaedric",
+          "delta": 6
+         }
+        ],
+        "next": "s08_side_quests__villain_jail_framed"
+       }
+      }
+     },
+     "on_failure": {
+      "moral_branches": {
+       "heroic": {
+        "effects": [
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -1
+         },
+         {
+          "kind": "flag",
+          "flag": "owes_rhaedric",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__villain_jail_late"
+       },
+       "grey": {
+        "effects": [
+         {
+          "kind": "alignment",
+          "axis": "good_evil",
+          "delta": 2
+         },
+         {
+          "kind": "flag",
+          "flag": "owes_rhaedric",
+          "value": true
+         }
+        ],
+        "next": "s07_aftermath__villain_caught"
+       },
+       "evil": {
+        "effects": [
+         {
+          "kind": "reputation",
+          "faction": "black_cloth",
+          "delta": 2
+         },
+         {
+          "kind": "reputation",
+          "faction": "thornveil",
+          "delta": -1
+         },
+         {
+          "kind": "flag",
+          "flag": "owes_rhaedric",
+          "value": true
+         }
+        ],
+        "next": "s08_side_quests__villain_jail_late"
+       }
+      }
+     }
+    },
+    {
+     "id": "jail_nyx",
+     "text": "对着窗口那点火星，低声念出「妮克丝」。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "met_nyx"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "nyx_wary"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "nyx",
+       "delta": 4
+      },
+      {
+       "kind": "flag",
+       "flag": "owes_nyx",
+       "value": true
+      }
+     ],
+     "next": "s08_side_quests__villain_jail_nyx"
+    }
+   ]
+  },
+  {
+   "id": "s08_side_quests__villain_jail_late",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "雷德里克想了想，开了门。",
+   "next": "s08_side_quests__villain_jail_late__2"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_late__2",
+   "type": "dialogue",
+   "speaker": "rhaedric",
+   "portrait": "rhaedric.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "石头我替你送进林子了。钱少一半——剩下一半，算你的学费。",
+   "next": "s08_side_quests__villain_jail_late__3"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_late__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "【软失败】你被抓了，但活儿还是办成了（打了折扣）。",
+   "next": "s07_aftermath__villain_deliver"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_framed",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "雷德里克的眼睛亮了。",
+   "next": "s08_side_quests__villain_jail_framed__2"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_framed__2",
+   "type": "dialogue",
+   "speaker": "rhaedric",
+   "portrait": "rhaedric.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "费兰……好。我喜欢。",
+   "next": "s08_side_quests__villain_jail_framed__3"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_framed__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "天亮时，被押进这间牢房的是费兰军士。你从他身边走过，他一句话都没说。\n【软失败】你被抓了——然后让别人替你坐了牢。",
+   "next": "s07_aftermath__villain_deliver"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_nyx",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "牢房的锁从里面烧化了，铁水滴在稻草上，嗤嗤作响。",
+   "next": "s08_side_quests__villain_jail_nyx__2"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_nyx__2",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait.smile",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "欠我一次，小东西。我记账，雷德里克不用知道。",
+   "next": "s08_side_quests__villain_jail_nyx__3"
+  },
+  {
+   "id": "s08_side_quests__villain_jail_nyx__3",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "你从窗口翻了出去，箱子就在巷子里——她替你把它也弄了出来。\n【软失败】你被抓了，但有人更想要你自由。",
+   "next": "s07_aftermath__villain_deliver"
   }
  ]
 }

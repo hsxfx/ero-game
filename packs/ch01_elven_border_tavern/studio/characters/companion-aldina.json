@@ -1,0 +1,118 @@
+{
+  "id": "aldina",
+  "kind": "companion",
+  "name": "阿尔蒂娜",
+  "nameEn": "Aldina",
+  "age": 30,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "成年人类女性，晨曦誓约的圣武士，外表三十岁上下。金色高马尾，蓝眼睛，银色板甲外罩无字的旭日罩袍，蓝色披风，旭日纹圆盾。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "golden_ponytail",
+      "blue_eyes",
+      "silver_plate",
+      "sun_tabard",
+      "blue_cape",
+      "sunburst_shield",
+      "paladin"
+    ]
+  },
+  "class": {
+    "id": "paladin",
+    "level": 1,
+    "features": [
+      "Divine Sense",
+      "Lay on Hands (5)"
+    ]
+  },
+  "role": "tank",
+  "abilities": {
+    "str": 16,
+    "dex": 10,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 15
+  },
+  "proficiencyBonus": 2,
+  "ac": 18,
+  "hp": 12,
+  "speed": 30,
+  "saves": [
+    "wis",
+    "cha"
+  ],
+  "skills": [
+    "athletics",
+    "persuasion",
+    "insight",
+    "religion"
+  ],
+  "attacks": [
+    {
+      "name": "长剑",
+      "toHit": 5,
+      "damage": "1d8+3",
+      "damageType": "slashing"
+    },
+    {
+      "name": "标枪",
+      "toHit": 5,
+      "damage": "1d6+3",
+      "damageType": "piercing",
+      "range": "30/120",
+      "ranged": true
+    }
+  ],
+  "combat": {
+    "ai": "companion",
+    "preferRanged": false,
+    "targeting": "threat",
+    "orders": [
+      "follow",
+      "attack",
+      "defend"
+    ],
+    "equipment": [
+      "chain_mail (AC 16)",
+      "shield (+2)",
+      "longsword",
+      "javelins"
+    ]
+  },
+  "resources": {
+    "stamina": 10,
+    "staminaMax": 10
+  },
+  "personality": "从南边一路追圣物走私贩子追到精灵边境。正直到近乎固执，但不迂腐：她相信誓言，更相信肯为誓言流血的人。只会和英雄线的主角同行。",
+  "voice": {
+    "style": "简短、坦率，紧张时会背誓词。",
+    "samples": [
+      "晨曦誓约收人不看出身，只看你肯为什么流血。",
+      "我守夜。你睡。……好吧，你也可以陪我守。"
+    ]
+  },
+  "desires": [
+    "誓约与奉献",
+    "守夜时的亲密",
+    "被信任"
+  ],
+  "artSlots": [
+    "aldina.portrait",
+    "aldina.full"
+  ],
+  "tags": [
+    "recruitable",
+    "hero_exclusive",
+    "paladin",
+    "romanceable"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 1
+  }
+}

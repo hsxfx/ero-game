@@ -200,11 +200,18 @@ function pickPartyTarget(enemies, round) {
   return up.reduce((a, b) => (b.hp < a.hp ? b : a));
 }
 
+function startingParty(scenario) {
+  if (scenario.retainers === false) return [];
+  return Object.values(characters).filter((c) => c.startsInParty && c.id !== scenario.companion).map((c) => c.id);
+}
+
 function runFight(enc, scenario, settings) {
   const rt = !!settings.runtime;
   const party = [fromCharacter(Object.values(characters).find((c) => c.kind === 'pc'), scenario, 'pc', rt)];
-  if (scenario.companion) party.push(fromCharacter(characters[scenario.companion], scenario, 'companion', rt));
-  if (scenario.companionOrder === 'defend' && party[1]) party[1].defending = true;
+  let comp = null;
+  if (scenario.companion) party.push((comp = fromCharacter(characters[scenario.companion], scenario, 'companion', rt)));
+  if (scenario.companionOrder === 'defend' && comp) comp.defending = true;
+  for (const id of startingParty(scenario)) party.push(fromCharacter(characters[id], scenario, 'retainer', rt));
   const enemies = enc.enemies.flatMap((e) => Array.from({ length: e.count }, () => fromMonster(monsters[e.monster], e.label, rt ? 1 : e.arrivesRound, rt)));
   const surrender = !rt && enc.surrender ? { id: enc.surrender.monster, frac: enc.surrender.hpFraction } : null;
 
@@ -278,7 +285,6 @@ function runFight(enc, scenario, settings) {
     if (!enemiesLeft || !partyLeft) break;
   }
   const pc = party[0];
-  const comp = party[1];
   const win = standing(enemies).length === 0 && standing(party).length > 0;
   return {
     win,
@@ -354,7 +360,7 @@ for (const scenario of scenarioFile.scenarios) {
   const enc = resolveEncounter(encounters[scenario.encounter], scenario);
   const settings = { ...settingsBase, ...enc.simulation, ...scenario.settings, ...(scenario.runtime ? { runtime: true } : {}) };
   const stats = simulate(enc, scenario, settings);
-  const partySize = scenario.companion ? 2 : 1;
+  const partySize = 1 + (scenario.companion ? 1 : 0) + startingParty(scenario).length;
   const budget = xpBudget(enc, partySize);
   const fails = scenario.gate ? evaluate(stats, enc.balanceTargets ?? {}, scenario.targetOverride) : [];
   if (fails.length) failed += 1;

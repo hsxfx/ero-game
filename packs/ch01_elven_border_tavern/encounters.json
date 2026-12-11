@@ -8,7 +8,7 @@
    "monsters": [
     {
      "ref": "bandit",
-     "count": 1
+     "count": 2
     },
     {
      "ref": "gorrick_foe",
@@ -42,9 +42,14 @@
       "count": 2
      },
      {
+      "ref": "bandit",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
       "ref": "gorrick_foe",
       "count": 1,
-      "arrives_round": 5
+      "arrives_round": 4
      }
     ],
     "surrender": {
@@ -72,6 +77,11 @@
         "arrives_round": 2
        },
        {
+        "ref": "bandit",
+        "count": 1,
+        "arrives_round": 3
+       },
+       {
         "ref": "gorrick_foe",
         "count": 1,
         "arrives_round": 5
@@ -94,7 +104,7 @@
    "monsters": [
     {
      "ref": "guard",
-     "count": 1
+     "count": 2
     },
     {
      "ref": "faelan_foe",
@@ -127,9 +137,14 @@
       "count": 2
      },
      {
+      "ref": "guard",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
       "ref": "faelan_foe",
       "count": 1,
-      "arrives_round": 4
+      "arrives_round": 3
      }
     ],
     "surrender": {
@@ -150,6 +165,11 @@
        {
         "ref": "guard",
         "count": 1
+       },
+       {
+        "ref": "guard",
+        "count": 1,
+        "arrives_round": 2
        },
        {
         "ref": "faelan_foe",

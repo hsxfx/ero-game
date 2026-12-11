@@ -1,0 +1,118 @@
+{
+  "id": "nyx",
+  "kind": "companion",
+  "name": "妮克丝",
+  "nameEn": "Nyx",
+  "age": 30,
+  "ancestry": "tiefling",
+  "appearance": {
+    "summary": "成年提夫林女性，林中古神教团的术士，外表三十岁上下。淡紫色皮肤，弯曲的黑角，铲形尾尖，深紫色波浪长发，金色眼睛，黑红两色长袍，掌心常燃着一簇紫焰。",
+    "humanLooking": false,
+    "tags": [
+      "tiefling",
+      "adult",
+      "female",
+      "lavender_skin",
+      "black_horns",
+      "spaded_tail",
+      "purple_waves",
+      "gold_eyes",
+      "black_crimson_robe",
+      "violet_flame",
+      "sorcerer"
+    ]
+  },
+  "class": {
+    "id": "sorcerer",
+    "level": 1,
+    "features": [
+      "Infernal Heritage（叙事）",
+      "Cantrips: fire_bolt, minor_illusion"
+    ]
+  },
+  "role": "dps",
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 13,
+    "int": 12,
+    "wis": 10,
+    "cha": 17
+  },
+  "proficiencyBonus": 2,
+  "ac": 12,
+  "hp": 8,
+  "speed": 30,
+  "saves": [
+    "con",
+    "cha"
+  ],
+  "skills": [
+    "deception",
+    "arcana",
+    "intimidation",
+    "persuasion"
+  ],
+  "attacks": [
+    {
+      "name": "火焰箭",
+      "toHit": 5,
+      "damage": "1d10",
+      "damageType": "fire",
+      "range": "120",
+      "ranged": true
+    },
+    {
+      "name": "匕首",
+      "toHit": 4,
+      "damage": "1d4+2",
+      "damageType": "piercing"
+    }
+  ],
+  "combat": {
+    "ai": "companion",
+    "preferRanged": true,
+    "targeting": "lowest_hp",
+    "orders": [
+      "follow",
+      "attack",
+      "defend"
+    ],
+    "equipment": [
+      "dagger",
+      "arcane_focus"
+    ]
+  },
+  "resources": {
+    "stamina": 10,
+    "staminaMax": 10
+  },
+  "personality": "林中古神教团派来收灯芯石的「手」。愉快、残忍、坦率得吓人：她从不假装自己是好人，也从不强迫谁——她喜欢别人自己点头。只会和恶徒线的主角同行。",
+  "voice": {
+    "style": "慵懒、带笑，喜欢用「小东西」「合伙人」称呼人。",
+    "samples": [
+      "我从不抢。我只开价。",
+      "说『是』，或者说『不』。两个答案我都喜欢。"
+    ]
+  },
+  "desires": [
+    "契约",
+    "权力游戏（她领，双方自愿）",
+    "看人自己做出选择"
+  ],
+  "artSlots": [
+    "nyx.portrait",
+    "nyx.full"
+  ],
+  "tags": [
+    "recruitable",
+    "villain_exclusive",
+    "sorcerer",
+    "romanceable",
+    "morally_dark"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": -1
+  }
+}

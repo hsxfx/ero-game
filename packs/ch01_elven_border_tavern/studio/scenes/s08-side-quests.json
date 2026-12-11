@@ -1,0 +1,2931 @@
+{
+  "id": "s08_side_quests",
+  "title": "银枝酒馆·支线与余波",
+  "location": "silverbough_common",
+  "art": "tavern_interior.scene_bg.night",
+  "nodes": [
+    {
+      "id": "aldina_intro",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "met_aldina",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她推门进来时，大堂安静了一瞬。金色高马尾，银甲，蓝披风，圆盾上一轮旭日——不是精灵的东西。她径直走到你桌前，把盾靠在桌腿上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你就是今天差点被边门扣下的那个人类？我叫阿尔蒂娜，晨曦誓约的圣武士。从南边一路追一伙偷圣物的走私贩子，追到了这里。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "有人说你接了守灯人的活。我想知道：你为什么要替精灵卖命？你图什么？"
+        },
+        {
+          "text": "葳恩在桌下踢了踢你的靴子，用口型说：「她好凶。也好好看。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "她等着你的回答，手没有离开剑柄。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aldina_truth",
+          "text": "[说服·道德骰↑善] 「灯灭了，林子里的东西会出来。精灵也好人类也好，都得死。」",
+          "check": {
+            "id": "chk_aldina_truth",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "moralDie": {
+              "weight": 2,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "aldina_ally",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 4
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_ally",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "aldina_wary",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_ally",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "aldina_doubt",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": -3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_doubts",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "aldina_coin",
+          "text": "「图钱。四十金。你要分一份吗？」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_ally",
+              "value": true
+            }
+          ],
+          "goto": "aldina_merc"
+        },
+        {
+          "id": "aldina_read",
+          "text": "[洞察] 「你追的不只是走私贩子。你在追谁？」",
+          "check": {
+            "id": "chk_aldina_insight",
+            "skill": "insight",
+            "dc": 13,
+            "success": {
+              "goto": "aldina_secret",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 4
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_ally",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_nyx",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "aldina_wary",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "aldina_ally",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aldina_ally",
+      "lines": [
+        {
+          "text": "她盯着你看了很久，然后松开剑柄，朝你伸出手。她的手掌全是茧。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.smile",
+          "text": "午夜我守在地窖外的巷子里。跑出来的，一个也走不了。"
+        },
+        {
+          "text": "【伙伴线索】阿尔蒂娜愿意与你并肩——只要你还站在光这一边。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "aldina_wary",
+      "lines": [
+        {
+          "text": "她点点头，算是收下了这个答案，但没有全信。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我会盯着地窖，也会盯着你，人类。别让我后悔。"
+        },
+        {
+          "text": "她拿起盾，走到门边的角落坐下，背对着墙。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "aldina_merc",
+      "lines": [
+        {
+          "text": "她皱起眉。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "钱我不要。可至少你没骗我。……做好事收钱，不算罪。只是别让钱替你做决定。"
+        },
+        {
+          "text": "布洛姆在吧台那头哈哈大笑：「这姑娘我喜欢！说得好像钱会自己做决定似的。」",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "她转身走开，却在门边停了一下，像是记住了你的脸。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "aldina_doubt",
+      "lines": [
+        {
+          "text": "她的眼神冷了下来。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你说话的样子，像我一路追来的那些人。……愿晨光照清你的路，人类。照不清的话，我会。"
+        },
+        {
+          "text": "她拿起盾走了。今晚之后，她不会再站在你这边。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "aldina_secret",
+      "lines": [
+        {
+          "text": "她压低声音，把椅子拉近了一点。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "买家不是走私贩子。是一个长角的女人——南边的教团叫她妮克丝。她要灯芯石去喂林子底下的东西。"
+        },
+        {
+          "text": "【线索】买家背后还有人：提夫林术士妮克丝。"
+        },
+        {
+          "text": "她把一枚旭日纹的铜章推到你面前：「如果你看见她，别跟她做任何交易。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "aldina_oath",
+      "art": "heroic_oath.cg",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "aldina_met_dawn",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "天快亮了。阿尔蒂娜在酒馆门外等你，盾牌靠在墙上，晨光刚好落在那轮旭日上。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "晨曦誓约收人不看出身，只看你肯为什么流血。今晚你为一座不属于你的镇子流了血。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "跟我立誓吗？守住这条边境，直到灯不再需要人守。"
+        },
+        {
+          "text": "葳恩在你身后小声说：「主人立誓的话，我也跟着立。……我早就立过一次了嘛。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "她单膝跪下，把剑横在膝上，等你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "oath_swear",
+          "text": "「我立誓。」把手按在她的盾上。",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 4
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 10
+            },
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            }
+          ],
+          "goto": "aldina_after_oath"
+        },
+        {
+          "id": "oath_terms",
+          "text": "[道德骰] 「我跟你走。但誓言我只立给活着的人，不立给神。」",
+          "check": {
+            "id": "chk_aldina_oath",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 0,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "aldina_after_oath",
+                "effects": [
+                  {
+                    "op": "recruit",
+                    "companion": "aldina"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_sworn",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "aldina_after_oath",
+                "effects": [
+                  {
+                    "op": "recruit",
+                    "companion": "aldina"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "aldina_parts",
+                "effects": [
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": -5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "aldina_left",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "oath_decline",
+          "text": "「我的路不在南边。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_left",
+              "value": true
+            }
+          ],
+          "goto": "aldina_parts"
+        }
+      ]
+    },
+    {
+      "id": "aldina_parts",
+      "lines": [
+        {
+          "text": "她站起来，收剑入鞘，没有失望，也没有勉强。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那就愿晨光照你的路。如果哪天你想立誓了，往南走，问晨曦誓约的营地。"
+        },
+        {
+          "text": "她扛起盾，沿着林间小路走远了。"
+        }
+      ],
+      "next": "s07_aftermath:hero_night_hub"
+    },
+    {
+      "id": "aldina_after_oath",
+      "nsfw": {
+        "beat": "nsfw_aldina_vigil",
+        "tags": [
+          "devotion",
+          "vigil",
+          "oath",
+          "tender"
+        ]
+      },
+      "lines": [
+        {
+          "text": "誓言立完，她没有立刻松开你的手。你看见她的耳根一点点红了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.blush",
+          "text": "……按规矩，新立誓的人要陪守一夜。我守，你陪。你要是累了，也可以不陪——誓言不会因为这个作废。"
+        },
+        {
+          "text": "她低头看着你们交握的手，像是在等你说点别的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vigil_ask",
+          "text": "[说服] 「守夜可以。守完以后……我想留在你身边，不只是守夜。」",
+          "check": {
+            "id": "chk_aldina_vigil",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "aldina",
+            "success": {
+              "goto": "aldina_vigil_night",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 10
+                }
+              ]
+            },
+            "failure": {
+              "goto": "aldina_vigil_slow",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "aldina",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "aldina_slow_burn",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "vigil_keep",
+          "text": "陪她守夜，只是守夜。肩并肩坐到太阳完全升起。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "aldina_vigil_watch",
+          "role": "alternate"
+        },
+        {
+          "id": "vigil_refuse",
+          "text": "「今晚我得睡一觉。明天见。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "aldina_vigil_declined",
+              "value": true
+            }
+          ],
+          "goto": "s07_aftermath:hero_night_hub",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "aldina_vigil_night",
+      "art": "aldina_vigil_night.cg",
+      "nsfw": {
+        "beat": "nsfw_aldina_vigil",
+        "tags": [
+          "devotion",
+          "tender",
+          "first_time_after_oath",
+          "campfire"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 3
+        },
+        {
+          "op": "flag",
+          "id": "aldina_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "dawn_blessing",
+          "label": "晨曦祝福",
+          "applies": "save:wis",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest",
+            "count": 1
+          },
+          "note": "pc and aldina"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她答应得很轻，轻到你差点没听见。"
+        },
+        {
+          "text": "守夜的营火烧到一半，她卸下了板甲，一件一件，像在拆一座城墙。每卸一件，她都看你一眼，确认你还在、你还想要。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.blush",
+          "text": "……我没做过这种事。不是没做过——是没在立誓之后做过。你慢一点。"
+        },
+        {
+          "text": "你很慢。她也终于不再背誓词了。火光把她的金发染成了晨曦的颜色。"
+        },
+        {
+          "text": "天亮时她靠在你肩上睡着了，手还握着你的手，像握着剑柄。"
+        }
+      ],
+      "next": "s07_aftermath:hero_end"
+    },
+    {
+      "id": "aldina_vigil_slow",
+      "lines": [
+        {
+          "text": "她握紧了你的手，又松开，笑得有点不好意思。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.smile",
+          "text": "誓言刚立，我想先把它守稳。……下次问我，好吗？我会好好回答。"
+        },
+        {
+          "text": "她把披风分了你一半。你们背靠背坐着，等太阳出来。"
+        }
+      ],
+      "next": "s07_aftermath:hero_night_hub"
+    },
+    {
+      "id": "aldina_vigil_watch",
+      "lines": [
+        {
+          "text": "你们并肩坐在门槛上，看着结界灯一盏一盏在晨光里淡下去。"
+        },
+        {
+          "text": "她给你讲南边的誓约营地，讲她第一次立誓时手抖得握不住剑。你给她讲人类的城，讲你为什么会走到精灵的边境。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.smile",
+          "text": "谢谢你陪我守。……这比什么都好。"
+        }
+      ],
+      "next": "s07_aftermath:hero_end"
+    },
+    {
+      "id": "nyx_intro",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "met_nyx",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "楼梯的阴影里坐着一个女人。淡紫色的皮肤，弯曲的黑角，铲形的尾尖在台阶上一下一下地敲。她掌心托着一簇紫色的火，用它点燃了你的烟斗——你根本没掏出烟斗。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "雷德里克的新玩具？别紧张，我是买家。……准确地说，是买家的手。叫我妮克丝。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "石头进了林子，我的主人会很高兴。你帮我做一件小事，我也让你高兴。"
+        },
+        {
+          "text": "她把一只封着蜡的黑色小瓶放在台阶上：「午夜，倒在石头上。然后别回头看。」"
+        },
+        {
+          "text": "布洛姆在你身后哼了一声：「教团的钱也是钱。问问她给多少。」",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "葳恩攥住了你的袖子，小声说：「主人，她身上有烧焦的味道。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "妮克丝歪着头等你，尾尖停在半空。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_take",
+          "text": "拿起小瓶：「多少钱？」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "nyx_job",
+              "value": true
+            }
+          ],
+          "goto": "nyx_job_taken"
+        },
+        {
+          "id": "nyx_haggle",
+          "text": "[欺瞒·道德骰↓恶] 「五金太少。你主人要的东西，我要先知道它是什么。」",
+          "check": {
+            "id": "chk_nyx_haggle",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "nyx",
+            "moralDie": {
+              "weight": 2,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "nyx_suspicious",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": -3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_wary",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "nyx_job_taken",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 5
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_job",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "nyx_impressed",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 10
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -4
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_job",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_entity",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "nyx_decline",
+          "text": "「我只干雷德里克付钱的活。」",
+          "goto": "nyx_shrug"
+        }
+      ]
+    },
+    {
+      "id": "nyx_job_taken",
+      "lines": [
+        {
+          "text": "她用尾尖勾起你的下巴，轻轻一点，又收了回去。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "乖。倒在石头上，然后什么都别问。问题是要另外收钱的。"
+        },
+        {
+          "text": "她消失在楼梯的阴影里，只留下一点紫色的火星。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "nyx_impressed",
+      "lines": [
+        {
+          "text": "她笑出了声，笑得角尖都在抖。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "会咬人的。好。……林子底下睡着一个很老、很饿的东西。结界灯是它的笼子，灯芯石是笼子的锁。我的主人想让它醒过来。"
+        },
+        {
+          "text": "她又往你手里放了十金：「多出来的，是封口费。我喜欢先付。」"
+        },
+        {
+          "text": "【线索】教团想用灯芯石唤醒林底的古老存在。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "nyx_suspicious",
+      "lines": [
+        {
+          "text": "她眯起金色的眼睛，掌心的火暗了一下。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你问得太多了，小东西。问太多的人，通常是来抓我的。"
+        },
+        {
+          "text": "她收回小瓶，起身走上楼梯。「下次见面，希望你学乖了。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "nyx_shrug",
+      "lines": [
+        {
+          "text": "她耸耸肩，一点都不恼。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "忠心的狗。也好，狗比狼好养。……改主意了，就对着火说我的名字。"
+        },
+        {
+          "text": "紫色的火星在台阶上烧了一会儿，才慢慢熄灭。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "nyx_bargain",
+      "art": "nyx_pact.cg",
+      "lines": [
+        {
+          "text": "窗台上坐着一个长角的身影，尾巴尖一晃一晃。紫色的火照亮了她的半张脸。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "石头的味道我闻到了。你干得漂亮。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "跟我走吧。雷德里克是条狗，给骨头就摇尾巴。你不一样——你会咬人。我的主人需要会咬人的手。"
+        },
+        {
+          "text": "葳恩挡在你身前半步，手按在短剑上，又回头看你：「主人说了算。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "她伸出手，掌心的火安静地烧着，等你握住。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_join",
+          "text": "握住她的手。火焰顺着你的指缝爬上来，不烫。",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 10
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            }
+          ],
+          "goto": "nyx_after_pact"
+        },
+        {
+          "id": "nyx_terms",
+          "text": "[说服·道德骰↓恶] 「我跟你走。但我是合伙人，不是你主人的狗。」",
+          "check": {
+            "id": "chk_nyx_terms",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "nyx",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "nyx_parts",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": -4
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_spurned",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "nyx_after_pact",
+                "effects": [
+                  {
+                    "op": "recruit",
+                    "companion": "nyx"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_pact",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "nyx_after_pact",
+                "effects": [
+                  {
+                    "op": "recruit",
+                    "companion": "nyx"
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 12
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -4
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_pact",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_partner",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "nyx_refuse_pact",
+          "text": "「我跟钱走，不跟神走。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_spurned",
+              "value": true
+            }
+          ],
+          "goto": "nyx_parts"
+        }
+      ]
+    },
+    {
+      "id": "nyx_parts",
+      "lines": [
+        {
+          "text": "她大笑，笑声像炭火炸开。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "月圆那天你会想起我的，小东西。到时候价钱就不一样了。"
+        },
+        {
+          "text": "一阵紫色的火光，窗台上只剩下一点焦痕。"
+        }
+      ],
+      "next": "s07_aftermath:villain_night_hub"
+    },
+    {
+      "id": "nyx_after_pact",
+      "nsfw": {
+        "beat": "nsfw_nyx_pact",
+        "tags": [
+          "pact",
+          "power_play",
+          "nyx_dominant",
+          "infernal"
+        ]
+      },
+      "lines": [
+        {
+          "text": "契约的火在你掌心慢慢熄成一枚紫色的印。妮克丝没有松手，反而把你拉近，金色的眼睛里全是笑意。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.blush",
+          "text": "契约要盖章。我的盖法……比较私人。我来领，你只需要说「是」——或者「不」。说「不」也不扣你什么，合伙人。"
+        },
+        {
+          "text": "她的尾尖绕上你的手腕，松松的，你一抽就能抽开。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_yes",
+          "text": "「是。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 6
+            }
+          ],
+          "goto": "nyx_sealed",
+          "role": "accept"
+        },
+        {
+          "id": "nyx_lead",
+          "text": "[说服] 「换一下。今晚我领。」",
+          "check": {
+            "id": "chk_nyx_lead",
+            "skill": "persuasion",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "nyx_sealed_switch",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 8
+                }
+              ]
+            },
+            "failure": {
+              "goto": "nyx_counter",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "nyx_brand",
+          "text": "「印我认了。别的……先不用。」只让她用指尖的火在你锁骨上烙下契约纹。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 2
+            }
+          ],
+          "goto": "nyx_brand_only",
+          "role": "alternate"
+        },
+        {
+          "id": "nyx_no",
+          "text": "「不。今晚不。」",
+          "goto": "nyx_no_tonight",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nyx_counter",
+      "lines": [
+        {
+          "text": "她用指尖点住你的嘴唇，笑着摇头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "不行。我的契约，我领。要么现在说「是」，要么改天再谈——我不着急。"
+        },
+        {
+          "text": "尾尖从你手腕上滑开，把选择留给你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_counter_yes",
+          "text": "「……是。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 4
+            }
+          ],
+          "goto": "nyx_sealed"
+        },
+        {
+          "id": "nyx_counter_later",
+          "text": "「改天。」",
+          "goto": "s07_aftermath:villain_night_hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_sealed",
+      "art": "nyx_pact_sealed.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_pact",
+        "tags": [
+          "power_play",
+          "nyx_dominant",
+          "safeword",
+          "infernal"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 4
+        },
+        {
+          "op": "flag",
+          "id": "nyx_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "pact_flame",
+          "label": "契约之焰",
+          "applies": "damage",
+          "value": 1,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "pc only"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她领得很慢，也很清楚：每一步之前都先告诉你她要做什么，然后等你点头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.blush",
+          "text": "我们定个词。你说「灯」，我就停。不管我在做什么。"
+        },
+        {
+          "text": "那个词你一整夜都没用上。紫色的火在床幔上烧出一圈圈不烫的纹路，她的尾巴、她的角、她的笑声，把你一点点逼到边缘，又在你开口之前把你拉回来。"
+        },
+        {
+          "text": "天快亮时，她枕着你的胸口，用指甲描你锁骨上的契约印：「合伙愉快。」"
+        }
+      ],
+      "next": "s07_aftermath:villain_end"
+    },
+    {
+      "id": "nyx_sealed_switch",
+      "art": "nyx_pact_sealed.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_pact",
+        "tags": [
+          "power_play",
+          "pc_leads",
+          "role_reversal",
+          "infernal"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 5
+        },
+        {
+          "op": "flag",
+          "id": "nyx_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "pact_flame",
+          "label": "契约之焰",
+          "applies": "damage",
+          "value": 1,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "pc only"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她愣了一下，然后笑得前仰后合，干脆张开手臂躺了下去。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.blush",
+          "text": "好啊，合伙人。让我看看你会怎么领。……我说「灯」，你也得停。"
+        },
+        {
+          "text": "你领。她一边喘一边点评，点评到后来就只剩下喘了。紫色的火烧得很乱，把床幔烧出一个小洞。"
+        },
+        {
+          "text": "天快亮时她踢了你一脚：「下次我领。」——可她的尾巴一直缠在你手腕上没松开。"
+        }
+      ],
+      "next": "s07_aftermath:villain_end"
+    },
+    {
+      "id": "nyx_brand_only",
+      "lines": [
+        {
+          "text": "她挑了挑眉，没有坚持，只是用指尖在你锁骨上慢慢画了一个符号。紫焰渗进皮肤，凉凉的，像薄荷。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "只盖章，不庆祝？……行吧，合伙人。我记账。"
+        },
+        {
+          "text": "她从窗口翻了出去，尾巴尖在窗框上敲了两下，算是道别。"
+        }
+      ],
+      "next": "s07_aftermath:villain_night_hub"
+    },
+    {
+      "id": "nyx_no_tonight",
+      "lines": [
+        {
+          "text": "她松开尾巴，耸耸肩。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "随你。契约照旧，庆祝改天。"
+        },
+        {
+          "text": "她从窗口翻了出去。"
+        }
+      ],
+      "next": "s07_aftermath:villain_night_hub"
+    },
+    {
+      "id": "wren_room",
+      "nsfw": {
+        "beat": "nsfw_wren_bond",
+        "tags": [
+          "retainer",
+          "devotion",
+          "service_play",
+          "voluntary"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wren_room_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "房间里，葳恩已经把行李摊了一床，正对着烛光一枚一枚数你的钱。看见你进来，她把钱袋往身后一藏，笑出一颗小虎牙。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "主人回来啦。钱一个子儿没少，我发誓。……你今天在边门那副样子，我在后面看得心都要跳出来了。"
+        },
+        {
+          "text": "她把床上的东西推到一边，拍了拍空出来的地方。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "侍从约上写着：管行李，管钱袋，管你的背。没写管别的。……可我想管。你愿意的话。不愿意，我就接着数钱。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wren_ask",
+          "text": "[说服] 坐到她身边：「侍从约外面的事——我也想要。但我要听你亲口说。」",
+          "check": {
+            "id": "chk_wren_ask",
+            "skill": "persuasion",
+            "dc": 8,
+            "charmApplies": true,
+            "target": "wren",
+            "success": {
+              "goto": "wren_night",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 10
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wren_shy",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 4
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "wren_play",
+          "text": "「那今晚换我侍奉你。」把她按在床沿，替她解开靴带。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 12
+            }
+          ],
+          "goto": "wren_night_turn",
+          "role": "accept"
+        },
+        {
+          "id": "wren_talk",
+          "text": "在她身边坐下，帮她数钱，听她讲今天的事。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": 1
+            }
+          ],
+          "goto": "wren_talk_only",
+          "role": "alternate"
+        },
+        {
+          "id": "wren_no",
+          "text": "揉揉她的头发：「今晚不了。早点睡。」",
+          "goto": "wren_goodnight",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wren_night",
+      "nsfw": {
+        "beat": "nsfw_wren_bond",
+        "tags": [
+          "retainer",
+          "tender",
+          "playful",
+          "voluntary"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 3
+        },
+        {
+          "op": "flag",
+          "id": "wren_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "devoted",
+          "label": "忠心",
+          "applies": "attack",
+          "value": 1,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "wren only"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她的脸一下子红到了耳根，却没有躲开你的眼睛。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我说：我要。侍从约是我自己签的，这件事也是我自己选的。……你可别后悔。"
+        },
+        {
+          "text": "她笨手笨脚地解你的扣子，解到一半就笑场了。你们笑着滚进那堆还没收好的行李里，钱袋掉在地上，银币滚了一地，谁也没去捡。"
+        },
+        {
+          "text": "后来她蜷在你怀里，小声问：「明天……我还是你的侍从吧？」你说是。她满意地睡着了。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wren_night_turn",
+      "nsfw": {
+        "beat": "nsfw_wren_bond",
+        "tags": [
+          "retainer",
+          "role_reversal",
+          "service_play",
+          "voluntary"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 3
+        },
+        {
+          "op": "flag",
+          "id": "wren_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "devoted",
+          "label": "忠心",
+          "applies": "attack",
+          "value": 1,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "wren only"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她愣住了，手里的银币掉回钱袋里。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "主、主人？……这不合规矩。——好吧。好吧！侍从约里也没写不行。"
+        },
+        {
+          "text": "你替她解靴带、解皮甲、解开那条细辫，一样一样，像她每天替你做的那样。她一开始紧张得一直道谢，后来就顾不上道谢了。"
+        },
+        {
+          "text": "最后她把脸埋在枕头里，闷闷地说：「……被侍奉原来是这种感觉。我以后要更用心侍奉你。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wren_shy",
+      "lines": [
+        {
+          "text": "她张了张嘴，又闭上，脸红得说不出话。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我……我想的。可是被你这么认真地问，我反而……让我缓一缓，好不好？明天，明天我一定说。"
+        },
+        {
+          "text": "她把脸埋进你的外衣里，过了很久才抬起头，冲你笑了笑。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wren_talk_only",
+      "lines": [
+        {
+          "text": "你们一边数钱一边聊。她把今天每个精灵的白眼都学了一遍，学得惟妙惟肖，你笑得肚子疼。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "能跟着主人真好。……这句不许告诉别人。"
+        },
+        {
+          "text": "钱数完了，一个子儿没少。她满意地把钱袋塞到你枕头底下。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wren_goodnight",
+      "lines": [
+        {
+          "text": "她鼓了鼓腮帮子，又笑了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "好嘛。那我接着数钱。主人晚安。"
+        },
+        {
+          "text": "烛光下，她数钱的声音像雨，你听着听着就困了。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_offer",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "done_ledger",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "奥斯温冲你晃了晃那本皮面账簿，戒指在烛光下一闪一闪。"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "荆幕镇每个人欠谁多少、睡过谁、收过谁的钱——都在这儿。十金，它就是你的。"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "想想看：萨洛林队长的赌债，费兰军士的高利贷，连老板娘每个月往林子里送什么，我都记着。"
+        },
+        {
+          "text": "葳恩在你耳边嘀咕：「主人，这种东西买了要倒霉的。……不过我可以帮你偷。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "他把账簿放在膝头，手指在封皮上轻轻敲着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ledger_buy",
+          "text": "付十金。",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 10
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -10
+            },
+            {
+              "op": "item",
+              "id": "oswin_ledger",
+              "qty": 1
+            }
+          ],
+          "goto": "ledger_owned"
+        },
+        {
+          "id": "ledger_steal",
+          "text": "[巧手] 趁他转头叫酒，把账簿换成你的旅行日志。",
+          "check": {
+            "id": "chk_ledger_steal",
+            "skill": "sleight_of_hand",
+            "dc": 14,
+            "success": {
+              "goto": "ledger_owned",
+              "effects": [
+                {
+                  "op": "item",
+                  "id": "oswin_ledger",
+                  "qty": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "stole_ledger",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ledger_caught",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "oswin",
+                  "delta": -8
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ledger_charm",
+          "text": "[说服] 「十金太贵。给我讲讲里面最贵的那一页，我请你喝一晚上。」",
+          "check": {
+            "id": "chk_ledger_charm",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "oswin",
+            "success": {
+              "goto": "ledger_gossip",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": -2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "oswin",
+                  "delta": 4
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_thalorin_debt",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ledger_pass",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ledger_leave",
+          "text": "「不感兴趣。」",
+          "goto": "s04_evening:hub"
+        }
+      ]
+    },
+    {
+      "id": "ledger_owned",
+      "lines": [
+        {
+          "text": "账簿比看上去沉。你翻了几页：萨洛林队长欠黑布帮三十金；费兰为儿子的病借过高利贷，月息三成；还有一页只写着「雷德里克——别碰」。"
+        },
+        {
+          "text": "这东西能救人，也能毁人。"
+        },
+        {
+          "text": "布洛姆凑过来看了一眼：「卖回给他，或者卖给队长本人。别跟钱过不去。」",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "葳恩小声说：「烧了吧，主人。这种东西留着会咬人。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "你合上账簿，想好怎么处置它。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ledger_burn",
+          "text": "扔进壁炉，看它烧完。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 2
+            }
+          ],
+          "goto": "ledger_burned"
+        },
+        {
+          "id": "ledger_faelan",
+          "text": "撕下费兰那一页，悄悄塞进他的岗哨。剩下的烧掉。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "faelan_debt_cleared",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "faelan",
+              "delta": 6
+            }
+          ],
+          "goto": "ledger_faelan_page"
+        },
+        {
+          "id": "ledger_squeeze",
+          "text": "[掠食] 去找萨洛林队长「谈谈」他的赌债。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 15
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "flag",
+              "id": "blackmailed_thalorin",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 2
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            }
+          ],
+          "goto": "ledger_blackmail"
+        },
+        {
+          "id": "ledger_fate",
+          "text": "[道德骰] 你也拿不定主意。让本心决定。",
+          "check": {
+            "id": "chk_ledger_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 0,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "ledger_burned",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "ledger_kept",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "has_leverage",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "ledger_blackmail",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 15
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "flag",
+                    "id": "blackmailed_thalorin",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ledger_burned",
+      "lines": [
+        {
+          "text": "火舌一页一页舔过那些名字。有人欠的钱，有人睡过的人，有人收过的贿——都变成了灰。"
+        },
+        {
+          "text": "梅莉丝在吧台后看见了，什么都没说，只是给你续了一杯。"
+        },
+        {
+          "text": "【支线完成】奥斯温的账簿：烧毁。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_faelan_page",
+      "lines": [
+        {
+          "text": "费兰的岗哨空着。你把那一页压在他的头盔底下，然后把剩下的账簿扔进壁炉。"
+        },
+        {
+          "text": "明天早上，费兰会发现他欠的债没人能再拿来要挟他了。他不会知道是谁做的。"
+        },
+        {
+          "text": "【支线完成】奥斯温的账簿：救了费兰。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_blackmail",
+      "lines": [
+        {
+          "text": "萨洛林队长在后巷听完你的话，脸色从白变青，从青变灰。"
+        },
+        {
+          "speaker": "萨洛林队长",
+          "portrait": "thalorin.portrait",
+          "text": "……十五金。拿了就滚。以后在边门，我没见过你。"
+        },
+        {
+          "text": "你掂了掂钱袋。账簿还在你怀里——它还能再用很多次。"
+        },
+        {
+          "text": "【支线完成】奥斯温的账簿：敲诈。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_kept",
+      "lines": [
+        {
+          "text": "你把账簿塞进行李最底层。现在用不上——但总有一天用得上。"
+        },
+        {
+          "text": "【支线完成】奥斯温的账簿：留作把柄。"
+        },
+        {
+          "text": "奥斯温在壁炉边冲你举杯，好像早就猜到了。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_caught",
+      "lines": [
+        {
+          "text": "奥斯温的手比你快。他按住你的手腕，笑容没变，声音却冷了。"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "短命种，手脚这么不干净？……滚吧。明天全镇都会知道这件事。"
+        },
+        {
+          "text": "几个精灵客人转过头来看你。你在一片窃窃私语里回到座位上。"
+        },
+        {
+          "text": "【支线完成】奥斯温的账簿：失手（声望受损）。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_gossip",
+      "lines": [
+        {
+          "text": "两杯下肚，奥斯温的嘴就松了。"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "萨洛林欠黑布帮三十金。他每次放走私货进门，黑布帮就划掉一金。……你说他这个队长，是给谁当的？"
+        },
+        {
+          "text": "【线索】萨洛林队长被黑布帮的赌债拴着。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "ledger_pass",
+      "lines": [
+        {
+          "text": "奥斯温喝光了你请的酒，笑眯眯地拍拍账簿。"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "想知道最贵的那一页？十金。一个子儿都不能少。"
+        },
+        {
+          "text": "你白请了两杯。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "refugees",
+      "art": "thornveil_gate.scene_bg",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "done_refugees",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "边门外，一对头发花白的人类夫妻被卫兵拦着。老头背上背着一卷被褥，老太太怀里抱着一只装着全部家当的陶罐。"
+        },
+        {
+          "speaker": "老妇人",
+          "text": "南边的村子……被烧了。我们只想进去歇一晚。我们付不起八银的过门费。"
+        },
+        {
+          "text": "卫兵别过脸去。不远处，一个系着黑布的男人倚在树下，冲老夫妻勾了勾手指——黑布帮的蛇头，专做「偷渡」生意。"
+        },
+        {
+          "text": "葳恩拉了拉你的袖子：「主人……」她没说下去，但眼睛一直看着那只陶罐。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "卫兵、老夫妻和蛇头都在看你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ref_pay",
+          "text": "替他们付过门费。（5 金，连带一顿热饭）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": -1
+            }
+          ],
+          "goto": "refugees_paid"
+        },
+        {
+          "id": "ref_argue",
+          "text": "[说服·道德骰↑善] 跟卫兵讲道理：「两个老人能偷什么？你们的灯吗？」",
+          "check": {
+            "id": "chk_refugees_argue",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "thalorin",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "refugees_talked",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 4
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 4
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "refugees_coin",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "refugees_turned",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ref_sell",
+          "text": "[掠食] 把他们指给蛇头：「他们有没有值钱的东西，你们自己看。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "flag",
+              "id": "sold_refugees",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -6
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 1
+            }
+          ],
+          "goto": "refugees_sold"
+        },
+        {
+          "id": "ref_leave",
+          "text": "不关你的事。回酒馆。",
+          "goto": "s04_evening:hub"
+        }
+      ]
+    },
+    {
+      "id": "refugees_paid",
+      "lines": [
+        {
+          "text": "你把钱拍在卫兵手里。老头要给你跪下，被你一把拉住。"
+        },
+        {
+          "text": "你带他们去了银枝酒馆的后厨，塔姆辛给他们端了两碗热汤。老太太从陶罐里摸出一枚磨得发亮的护身符，硬塞进你手里。"
+        },
+        {
+          "text": "【支线完成】边门的难民：你付了钱，也付了一顿饭。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "refugees_talked",
+      "lines": [
+        {
+          "text": "卫兵被你说得哑口无言，左右看了看，侧身让开了门。"
+        },
+        {
+          "speaker": "荆幕卫兵",
+          "text": "……别跟队长说是我放的。"
+        },
+        {
+          "text": "老夫妻一边道谢一边进了门。蛇头冲你啐了一口，消失在树影里。"
+        },
+        {
+          "text": "【支线完成】边门的难民：你说服了卫兵。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "refugees_coin",
+      "lines": [
+        {
+          "text": "卫兵听你讲完，伸出了手。你叹了口气，往他手里放了两金。"
+        },
+        {
+          "text": "门开了。老夫妻进去了。这世道，讲道理也得先付钱。"
+        },
+        {
+          "text": "【支线完成】边门的难民：讲道理，也付了钱。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "refugees_turned",
+      "lines": [
+        {
+          "text": "你张了张嘴，最后只是耸耸肩。卫兵冷笑一声，把门关上了。"
+        },
+        {
+          "text": "老夫妻站在门外，看着你走回镇子里。蛇头朝他们走了过去。"
+        },
+        {
+          "text": "【支线完成】边门的难民：你没管。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "refugees_sold",
+      "lines": [
+        {
+          "text": "蛇头笑着拍了拍你的肩膀，扔给你六金。他的人围住了老夫妻，那只陶罐被抢了过去。"
+        },
+        {
+          "text": "葳恩一路没说话。回到酒馆门口，她才小声说：「……主人，下次别让我看。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "【支线完成】边门的难民：卖给了黑布帮。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "maelis_talk",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "done_maelis_talk",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "梅莉丝在擦一只早就擦干净的杯子，眼睛一直看着门。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "三百年了，我还是不习惯等。精灵本该最会等的。"
+        },
+        {
+          "text": "她把杯子放下，给你倒了一杯不收钱的酒。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "maelis_lantern",
+          "text": "[奥秘] 「母灯到底是怎么运作的？石头丢了，灯还能撑多久？」",
+          "check": {
+            "id": "chk_maelis_lantern",
+            "skill": "arcana",
+            "dc": 12,
+            "success": {
+              "goto": "maelis_lore",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "maelis",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_lantern_weakness",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "maelis_lore_vague",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "maelis",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "maelis_flirt",
+          "text": "[说服] 「三百年都在等，不如今晚别等了。」",
+          "check": {
+            "id": "chk_maelis_flirt",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "maelis",
+            "success": {
+              "goto": "maelis_warm",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "maelis",
+                  "delta": 6
+                },
+                {
+                  "op": "flag",
+                  "id": "maelis_flirted",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "maelis_not_tonight",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "maelis",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "maelis_comfort",
+          "text": "「灯会回来的。我替你把它拿回来。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "maelis",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "maelis_touched"
+        }
+      ]
+    },
+    {
+      "id": "maelis_lore",
+      "lines": [
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "灯芯石是结界的心。母灯离了它，一夜暗一成。十夜之后，林子就不再怕我们了。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "可它也有弱点：石头离母灯越远，越容易被「唤醒」。走私的人要是把它送进林子深处……"
+        },
+        {
+          "text": "【线索】灯芯石离母灯越远越危险——必须今晚追回。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "maelis_lore_vague",
+      "lines": [
+        {
+          "text": "她摇摇头，笑得有点疲惫。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "说了你也听不懂，短命种。你只要知道：今晚之前，它得回来。"
+        },
+        {
+          "text": "她把空杯子收走了。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "maelis_warm",
+      "lines": [
+        {
+          "text": "她愣了一下，然后笑了——是你进门以来第一次见她真心地笑。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait.smile",
+          "text": "胆子真大。……先把石头拿回来。拿回来以后，我们再谈「等」的事。"
+        },
+        {
+          "text": "她在你手背上轻轻拍了一下，指尖的符文刺青微微发亮。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "maelis_not_tonight",
+      "lines": [
+        {
+          "text": "她挑了挑眉，把你的酒杯往回推了推。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "今晚不行，短命种。今晚我只有一件心事。"
+        },
+        {
+          "text": "可她转身的时候，你看见她嘴角弯了一下。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "maelis_touched",
+      "lines": [
+        {
+          "text": "她看着你，很久没说话。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "……三百年里，说这句话的人不少。真去做的，没几个。"
+        },
+        {
+          "text": "她把那杯酒推得更近了些：「喝吧。今晚记我账上。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "hero_chase",
+      "lines": [
+        {
+          "text": "黑暗。然后是冷。"
+        },
+        {
+          "text": "你被冷水泼醒。葳恩跪在你身边，眼睛通红，手里还攥着一只空水桶。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "地窖里一片狼藉。灯芯石的箱子空了，地道口的泥地上留着新鲜的脚印和一道拖痕。"
+        },
+        {
+          "text": "梅莉丝站在楼梯口，手腕上的符文烫得发红：「他们走不快。石头很沉，地道很窄。」"
+        },
+        {
+          "text": "你摸了摸身上的伤。还能走。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "chase_track",
+          "text": "[生存] 顺着拖痕追进地道。",
+          "check": {
+            "id": "chk_hero_chase",
+            "skill": "survival",
+            "dc": 13,
+            "success": {
+              "goto": "hero_chase_won",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_chase_lost",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "chase_aldina",
+          "text": "阿尔蒂娜说过，她守在巷子里。去找她。",
+          "requires": [
+            {
+              "flag": "aldina_ally",
+              "eq": true
+            },
+            {
+              "flag": "aldina_doubts",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 4
+            }
+          ],
+          "goto": "hero_chase_aldina"
+        },
+        {
+          "id": "chase_give_up",
+          "text": "你追不上了。认了。",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -2
+            }
+          ],
+          "goto": "hero_chase_lost"
+        }
+      ]
+    },
+    {
+      "id": "hero_chase_won",
+      "lines": [
+        {
+          "text": "地道的岔口，一个走私喽啰被箱子压得直喘气。他看见你，扔下箱子就跑。"
+        },
+        {
+          "text": "你把灯芯石扛回了酒馆。天还没亮——还来得及。"
+        },
+        {
+          "text": "【软失败】你输了地窖那一仗，但赢回了石头。"
+        }
+      ],
+      "next": "s07_aftermath:hero_return"
+    },
+    {
+      "id": "hero_chase_aldina",
+      "lines": [
+        {
+          "text": "巷子里，阿尔蒂娜正用盾牌把最后一个走私贩子按在墙上。灯芯石的箱子就在她脚边。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait.smile",
+          "text": "跑出来的，一个也没走。我说过的。"
+        },
+        {
+          "text": "【软失败】你倒下了，但你的盟友没有。"
+        }
+      ],
+      "next": "s07_aftermath:hero_return"
+    },
+    {
+      "id": "hero_chase_lost",
+      "lines": [
+        {
+          "text": "拖痕在地道岔口消失了。你在黑暗里站了很久，最后一个人爬了回去。"
+        },
+        {
+          "text": "天亮后，镇上的人看你的眼神变了：那个夸下海口的人类，连一块石头都没守住。"
+        },
+        {
+          "text": "【软失败】石头没追回来——目标推迟到第二章。"
+        }
+      ],
+      "next": "s07_aftermath:hero_pyrrhic"
+    },
+    {
+      "id": "villain_jail",
+      "lines": [
+        {
+          "text": "雷德里克倚在牢门外，转着钥匙，一点都不着急。"
+        },
+        {
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
+          "text": "石头还在箱子里，费兰的人一个时辰后来提审你。我可以开门——也可以不开。"
+        },
+        {
+          "text": "牢房的窗口闪过一点紫色的火星。",
+          "requires": [
+            {
+              "flag": "met_nyx",
+              "eq": true
+            },
+            {
+              "flag": "nyx_wary",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "钥匙在他指间转了一圈，又一圈。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "jail_owe",
+          "text": "「开门。我欠你。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "owes_rhaedric",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "rhaedric",
+              "delta": 2
+            }
+          ],
+          "goto": "s07_aftermath:villain_caught"
+        },
+        {
+          "id": "jail_bluff",
+          "text": "[欺瞒·道德骰↓恶] 「费兰收了黑布帮的钱——我有证据。放我出去，我替你把他钉死。」",
+          "check": {
+            "id": "chk_villain_jail",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "rhaedric",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "s07_aftermath:villain_caught",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "owes_rhaedric",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "villain_jail_late",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "owes_rhaedric",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "villain_jail_framed",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "flag",
+                    "id": "framed_faelan",
+                    "value": true
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "rhaedric",
+                    "delta": 6
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "jail_nyx",
+          "text": "对着窗口那点火星，低声念出「妮克丝」。",
+          "requires": [
+            {
+              "flag": "met_nyx",
+              "eq": true
+            },
+            {
+              "flag": "nyx_wary",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "owes_nyx",
+              "value": true
+            }
+          ],
+          "goto": "villain_jail_nyx"
+        }
+      ]
+    },
+    {
+      "id": "villain_jail_late",
+      "lines": [
+        {
+          "text": "雷德里克想了想，开了门。"
+        },
+        {
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
+          "text": "石头我替你送进林子了。钱少一半——剩下一半，算你的学费。"
+        },
+        {
+          "text": "【软失败】你被抓了，但活儿还是办成了（打了折扣）。"
+        }
+      ],
+      "next": "s07_aftermath:villain_deliver"
+    },
+    {
+      "id": "villain_jail_framed",
+      "lines": [
+        {
+          "text": "雷德里克的眼睛亮了。"
+        },
+        {
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
+          "text": "费兰……好。我喜欢。"
+        },
+        {
+          "text": "天亮时，被押进这间牢房的是费兰军士。你从他身边走过，他一句话都没说。"
+        },
+        {
+          "text": "【软失败】你被抓了——然后让别人替你坐了牢。"
+        }
+      ],
+      "next": "s07_aftermath:villain_deliver"
+    },
+    {
+      "id": "villain_jail_nyx",
+      "lines": [
+        {
+          "text": "牢房的锁从里面烧化了，铁水滴在稻草上，嗤嗤作响。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait.smile",
+          "text": "欠我一次，小东西。我记账，雷德里克不用知道。"
+        },
+        {
+          "text": "你从窗口翻了出去，箱子就在巷子里——她替你把它也弄了出来。"
+        },
+        {
+          "text": "【软失败】你被抓了，但有人更想要你自由。"
+        }
+      ],
+      "next": "s07_aftermath:villain_deliver"
+    }
+  ]
+}

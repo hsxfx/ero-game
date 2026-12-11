@@ -68,7 +68,39 @@
           "text": "大堂里有人先鼓起了掌，然后是所有人。"
         }
       ],
+      "next": "hero_night_hub"
+    },
+    {
+      "id": "hero_night_hub",
+      "lines": [
+        {
+          "text": "夜还很长。"
+        },
+        {
+          "text": "你想怎么度过它？"
+        }
+      ],
       "choices": [
+        {
+          "id": "hn_aldina",
+          "text": "阿尔蒂娜在门外等你，盾牌靠在墙上。",
+          "requires": [
+            {
+              "flag": "aldina_ally",
+              "eq": true
+            },
+            {
+              "flag": "aldina_doubts",
+              "eq": false
+            },
+            {
+              "flag": "aldina_met_dawn",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:aldina_oath"
+        },
         {
           "id": "hero_rite",
           "text": "[守灯人之礼] 「你说过的『怎么还』……」",
@@ -113,6 +145,96 @@
           ],
           "hidden": true,
           "goto": "night_brom"
+        },
+        {
+          "id": "hero_ask_lyria",
+          "text": "[说服] 敲开莉瑞娅的门：「今晚……能陪我吗？」",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 5
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            },
+            {
+              "flag": "lyria_lover",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_hero_ask_lyria",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "night_lyria",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "night_lyria_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hero_ask_brom",
+          "text": "[说服] 拎着两杯酒去敲布洛姆的门。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "relationship": "brom",
+              "gte": 5
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_hero_ask_brom",
+            "skill": "persuasion",
+            "dc": 10,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "night_brom",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "night_brom_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 1
+                }
+              ]
+            }
+          }
         },
         {
           "id": "hero_end_choice",
@@ -194,6 +316,14 @@
           "text": "她褪下衣裙，把你也剥得干干净净，牵着你走进池水。她的手掌贴在你心口，符文从她的手腕爬到你的皮肤上，烫得像灯芯。"
         },
         {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "最后问你一次：这是我想要的，也得是你想要的。想停，随时说。"
+        },
+        {
+          "text": "你说「我想要」。她笑了，眼角的细纹在光里很好看。"
+        },
+        {
           "text": "她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。"
         },
         {
@@ -261,7 +391,19 @@
           "id": "rite_end",
           "text": "在她身边睡去。",
           "goto": "hero_end",
-          "role": "refuse"
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "maelis",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "rite_slept_beside",
+              "value": true
+            }
+          ]
         }
       ],
       "onEnter": [
@@ -290,7 +432,8 @@
             "unit": "long_rest"
           }
         }
-      ]
+      ],
+      "art": "maelis_after_hours.cg"
     },
     {
       "id": "ward_rite_overwhelmed",
@@ -298,13 +441,22 @@
         "beat": "nsfw_ward_rite",
         "tags": [
           "ritual",
-          "overwhelm",
-          "magic"
+          "intensity",
+          "magic",
+          "aftercare"
         ]
       },
       "lines": [
         {
-          "text": "光太多了。你先松开了——整个人像被灌满的灯，在池水里抖得停不下来。她抱住你，笑着替你把多余的光一点点吸回去。"
+          "text": "光太多了。你的手开始发抖，梅莉丝立刻停了下来，捧住你的脸。"
+        },
+        {
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "太满了？我们可以就停在这里。……还是你想继续，只是慢一点？"
+        },
+        {
+          "text": "你说想继续。她便放得更慢，陪着你一起数呼吸。最后还是你先松开了——整个人像被灌满的灯，在池水里抖得停不下来。她抱住你，笑着替你把多余的光一点点吸回去。"
         }
       ],
       "choices": [
@@ -361,7 +513,19 @@
           "id": "overwhelm_end",
           "text": "昏睡过去。",
           "goto": "hero_end",
-          "role": "refuse"
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "maelis",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "rite_slept_beside",
+              "value": true
+            }
+          ]
         }
       ],
       "onEnter": [
@@ -451,7 +615,7 @@
     },
     {
       "id": "villain_deliver",
-      "art": "tavern_private_room.scene_bg.night",
+      "art": "evil_bargain.cg",
       "onEnter": [
         {
           "op": "stat",
@@ -511,10 +675,46 @@
           "text": "楼下传来梅莉丝压抑的哭声。她今晚还给你免了房钱。"
         },
         {
-          "text": "窗外，一盏结界灯闪了闪，熄了。【结算】金币 +40，恶名 +5；梅莉丝从此敌视你。"
+          "text": "窗外，一盏结界灯闪了闪，熄了。从今往后，梅莉丝不会再给你倒酒。"
+        }
+      ],
+      "next": "villain_night_hub"
+    },
+    {
+      "id": "villain_night_hub",
+      "lines": [
+        {
+          "text": "夜还很长。"
+        },
+        {
+          "text": "你想怎么度过它？"
         }
       ],
       "choices": [
+        {
+          "id": "vn_nyx",
+          "text": "窗台上坐着一个长角的身影，尾巴尖一晃一晃。",
+          "requires": [
+            {
+              "flag": "met_nyx",
+              "eq": true
+            },
+            {
+              "flag": "nyx_wary",
+              "eq": false
+            },
+            {
+              "flag": "nyx_pact",
+              "eq": false
+            },
+            {
+              "flag": "nyx_spurned",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s08_side_quests:nyx_bargain"
+        },
         {
           "id": "villain_pact",
           "text": "[共谋] 把金币袋扔到一边：「金币以外，我还想要别的。」",
@@ -568,6 +768,96 @@
           ],
           "hidden": true,
           "goto": "lyria_leaves"
+        },
+        {
+          "id": "villain_ask_lyria",
+          "text": "[说服] 敲开莉瑞娅的门：「今晚……能陪我吗？」",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "relationship": "lyria",
+              "gte": 5
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            },
+            {
+              "flag": "lyria_lover",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_villain_ask_lyria",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "night_lyria",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "night_lyria_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "villain_ask_brom",
+          "text": "[说服] 拎着两杯酒去敲布洛姆的门。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "relationship": "brom",
+              "gte": 5
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_villain_ask_brom",
+            "skill": "persuasion",
+            "dc": 10,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "night_brom",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "night_brom_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 1
+                }
+              ]
+            }
+          }
         },
         {
           "id": "villain_end_choice",
@@ -702,7 +992,19 @@
           "id": "pact_end",
           "text": "在金币堆里睡去。",
           "goto": "villain_end",
-          "role": "refuse"
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "rhaedric",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "pact_slept_on_gold",
+              "value": true
+            }
+          ]
         }
       ],
       "onEnter": [
@@ -896,7 +1198,8 @@
           "text": "窗外的结界灯，一夜都没有暗。"
         }
       ],
-      "next": "night_end"
+      "next": "night_end",
+      "art": "lyria_campfire.cg"
     },
     {
       "id": "night_brom",
@@ -984,6 +1287,90 @@
         }
       ],
       "lines": []
+    },
+    {
+      "id": "night_lyria_refused",
+      "lines": [
+        {
+          "text": "门开了一条缝。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "今晚不行。我得先想清楚——想清楚你到底是什么人。……别这样看我，我没说「永远不行」。"
+        },
+        {
+          "text": "门轻轻关上了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "night_lyria_refused_hero",
+          "text": "回到楼下。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_night_hub"
+        },
+        {
+          "id": "night_lyria_refused_villain",
+          "text": "回到楼下。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_night_hub"
+        }
+      ]
+    },
+    {
+      "id": "night_brom_refused",
+      "lines": [
+        {
+          "text": "门开了一条缝。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "酒我收下了，人就算了。今晚我只想睡觉——砍了一晚上，胳膊都抬不起来。明天，明天你再来敲。"
+        },
+        {
+          "text": "门轻轻关上了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "night_brom_refused_hero",
+          "text": "回到楼下。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_night_hub"
+        },
+        {
+          "id": "night_brom_refused_villain",
+          "text": "回到楼下。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_night_hub"
+        }
+      ]
     }
   ]
 }

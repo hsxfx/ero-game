@@ -528,6 +528,10 @@
               "$ref": "#/$defs/outcome"
             }
           }
+        },
+        "target": {
+          "type": "string",
+          "description": "NPC the check is aimed at; the runtime applies their values and affinity bonuses."
         }
       },
       "description": "Either success+failure (plain 5e) or moralDie+branches (moral_die pivot; dc+skill optional when moralOnly)."
@@ -966,6 +970,10 @@
             "type": "string"
           },
           "description": "Other speaker labels used in scene lines for this character."
+        },
+        "startsInParty": {
+          "type": "boolean",
+          "description": "Companion that is in the party from the start (exported to manifest start.party)."
         }
       }
     },
@@ -1785,6 +1793,45 @@
               "consent": {
                 "type": "string",
                 "description": "How consent is established; required because villain beats are transactional/deceptive."
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Player-facing choices for this beat (scene:node#choice). ask = the player proposes, and the NPC's answer comes from a check, the moral die or their reaction; accept = the player agrees to an NPC's explicit proposal; refuse and alternate as on proposal nodes.",
+                "properties": {
+                  "ask": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+:[a-z0-9_]+#[a-z0-9_]+$"
+                    }
+                  },
+                  "accept": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+:[a-z0-9_]+#[a-z0-9_]+$"
+                    }
+                  },
+                  "refuse": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+:[a-z0-9_]+#[a-z0-9_]+$"
+                    }
+                  },
+                  "alternate": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+:[a-z0-9_]+#[a-z0-9_]+$"
+                    }
+                  }
+                }
+              },
+              "gate": {
+                "type": "string",
+                "description": "How the beat is gated beyond its path (e.g. a hidden bloodline)."
               }
             }
           }
@@ -1830,6 +1877,26 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            }
+          }
+        },
+        "companion_roles": {
+          "type": "object",
+          "description": "Companion id -> role and short look for art/writers. characters/*.json stays authoritative.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "role",
+              "look"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "look": {
+                "type": "string"
               }
             }
           }
@@ -1924,7 +1991,7 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+                "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|cg|ui|icon)(\\.[a-z0-9_]+)?$"
               },
               "subject": {
                 "type": "string"
@@ -1964,7 +2031,7 @@
     },
     "artId": {
       "type": "string",
-      "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+      "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|cg|ui|icon)(\\.[a-z0-9_]+)?$"
     },
     "items": {
       "type": "object",

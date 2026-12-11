@@ -440,9 +440,22 @@
           "id": "dance_leave",
           "text": "朝她眨眨眼，回到大堂。",
           "goto": "s04_evening:hub",
-          "role": "refuse"
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "sera",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "sera_turned_down",
+              "value": true
+            }
+          ]
         }
-      ]
+      ],
+      "art": "sera_dance.cg"
     },
     {
       "id": "dance_backstage",
@@ -512,7 +525,8 @@
           "value": true
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "sera_backroom.cg"
     },
     {
       "id": "dance_lose",
@@ -585,7 +599,71 @@
           "delta": 2
         }
       ],
-      "next": "s04_evening:hub"
+      "choices": [
+        {
+          "id": "dance_ask",
+          "text": "[说服] 曲子结束时，冲她勾勾手指：「后台方便吗？」",
+          "check": {
+            "id": "chk_dance_ask",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "sera",
+            "success": {
+              "goto": "dance_backstage",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "sera",
+                  "delta": 3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "dance_ask_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "sera",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "dance_watch_talk",
+          "text": "请她下台喝一杯，只聊聊舞。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "sera",
+              "delta": 2
+            }
+          ],
+          "goto": "dance_talk",
+          "role": "alternate"
+        },
+        {
+          "id": "dance_watch_leave",
+          "text": "鼓掌，回到大堂。",
+          "goto": "s04_evening:hub",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "sera",
+              "delta": -1
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "wager_start",
@@ -617,6 +695,37 @@
           "id": "wager_accept",
           "text": "坐下，卷起袖子。",
           "goto": "wager_arm"
+        },
+        {
+          "id": "wager_direct",
+          "text": "[说服] 「不用赌。我就直接问：今晚，要不要一起？」",
+          "check": {
+            "id": "chk_wager_direct",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "brom_direct",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 6
+                }
+              ]
+            },
+            "failure": {
+              "goto": "brom_direct_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 2
+                }
+              ]
+            }
+          }
         },
         {
           "id": "wager_decline",
@@ -926,6 +1035,11 @@
           "role": "refuse",
           "effects": [
             {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 2
+            },
+            {
               "op": "flag",
               "id": "brom_wager_waived",
               "value": true
@@ -1193,6 +1307,49 @@
             },
             "failure": {
               "goto": "spar_lose"
+            }
+          }
+        },
+        {
+          "id": "spar_ask",
+          "text": "[说服] 放下木棍：「不比了。我想吻你——可以吗？」",
+          "requires": [
+            {
+              "flag": "lyria_ask_tried",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_spar_ask",
+            "skill": "persuasion",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "lyria_direct_kiss",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 8
+                }
+              ]
+            },
+            "failure": {
+              "goto": "lyria_ask_refused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_ask_tried",
+                  "value": true
+                }
+              ]
             }
           }
         }
@@ -1546,6 +1703,73 @@
           "goto": "dream_yielded"
         },
         {
+          "id": "dream_terms",
+          "text": "[魅力·道德骰↓恶] 「可以。但按我的规矩来。」",
+          "check": {
+            "id": "chk_dream_terms",
+            "ability": "cha",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "ember_whisper",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "dream_scorned",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dream_bargain",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "bloodline_stirred",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dream_terms_night",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 6
+                  },
+                  {
+                    "op": "flag",
+                    "id": "bloodline_stirred",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "infernal_pact_mark",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
           "id": "dream_resist",
           "text": "[感知豁免] 摇头，并把它彻底赶出你的梦。",
           "check": {
@@ -1625,9 +1849,9 @@
         "beat": "nsfw_bloodline_dream",
         "tags": [
           "dream",
-          "demonic",
-          "surrender",
-          "bargain"
+          "infernal_bloodline",
+          "bargain",
+          "sensual"
         ]
       },
       "lines": [
@@ -1712,6 +1936,14 @@
           "speaker": "奥斯温",
           "portrait": "oswin.portrait",
           "text": "我在楼上有个房间。比这儿暖和。……你想看看我的收藏吗？"
+        },
+        {
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
+          "text": "别误会，我没喝多——我清醒得很，也想得很。我想要你，就今晚。你要是也想，就跟我上楼；不想，我照样请你喝这杯。"
+        },
+        {
+          "text": "他说得明明白白，眼睛也清清楚楚。他想要的，是你这个人。至于你想要的是什么——他没问。"
         }
       ],
       "choices": [
@@ -1806,19 +2038,18 @@
       "nsfw": {
         "beat": "nsfw_honey_trap",
         "tags": [
-          "honey_trap",
-          "deception",
-          "theft",
-          "male_partner",
-          "predatory"
+          "seduction",
+          "ulterior_motive",
+          "theft_after",
+          "male_partner"
         ]
       },
       "lines": [
         {
-          "text": "他的房间铺满丝绸。他喜欢被追求，于是你就追：慢慢地解开他的长外套，一枚一枚摘掉他的戒指，每摘一枚就吻一下那根手指。他笑得像个被宠坏的孩子，热情又毫无防备——他想要你，从头到尾都想要。"
+          "text": "他的房间铺满丝绸。进门前他又问了一遍「你确定？」，你说确定，他便笑着把你拉了进去。他喜欢被追求，于是你就追：慢慢地解开他的长外套，一枚一枚摘掉他的戒指，每摘一枚就吻一下那根手指。他热情又毫无防备——他想要你，从头到尾都想要，也从头到尾都说得出口。"
         },
         {
-          "text": "你让他尽兴。你让他精疲力竭。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。"
+          "text": "你们都尽了兴。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。"
         },
         {
           "text": "钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交雷德里克。」"
@@ -2206,6 +2437,226 @@
         }
       ],
       "next": "s04_evening:hub"
+    },
+    {
+      "id": "dance_ask_refused",
+      "lines": [
+        {
+          "text": "她笑着把银币从唇间取下来，弹回你的杯子里。"
+        },
+        {
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait.smile",
+          "text": "今晚的舞台已经够热了，短命种。想进后台？下次上台跳赢我。"
+        },
+        {
+          "text": "她转身回到灯光里，铃铛响了一路。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "brom_direct",
+      "nsfw": {
+        "beat": "nsfw_brom_wager",
+        "tags": [
+          "direct_ask",
+          "loud",
+          "size_difference"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "charm",
+          "delta": 3
+        },
+        {
+          "op": "flag",
+          "id": "brom_lover",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "布洛姆愣了一下，然后笑得拍桌子，拍得酒杯都跳了起来。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "直接问？行！我就喜欢不绕弯子的。走，楼上。——你要是中途想停，喊一声，我听得见。"
+        },
+        {
+          "text": "他做事跟他打架一样：直接、用力，而且吵得隔壁的矮人敲了两次墙。每换一次姿势，他都喘着气问一句「还行？」。"
+        },
+        {
+          "text": "最后他四仰八叉地躺着，胡子上全是汗：「赌局省了。下次还是赌吧——赢了你更带劲。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "brom_direct_refused",
+      "lines": [
+        {
+          "text": "布洛姆哈哈大笑，一巴掌拍在桌上。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "想睡我？先赢我。我只跟打得过我、或者喝得过我的人上楼。"
+        },
+        {
+          "text": "他把一杯酒推到你面前，挑了挑眉。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "brom_refused_wager",
+          "text": "坐下，卷起袖子。",
+          "goto": "wager_arm"
+        },
+        {
+          "id": "brom_refused_leave",
+          "text": "「那改天。」",
+          "goto": "s04_evening:hub"
+        }
+      ]
+    },
+    {
+      "id": "lyria_direct_kiss",
+      "nsfw": {
+        "beat": "nsfw_lyria_spar",
+        "tags": [
+          "direct_ask",
+          "kiss",
+          "outdoors"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        },
+        {
+          "op": "flag",
+          "id": "lyria_lover",
+          "value": true
+        },
+        {
+          "op": "modifier",
+          "id": "in_sync",
+          "label": "默契",
+          "applies": "attack",
+          "value": 1,
+          "duration": {
+            "unit": "encounter",
+            "count": 1
+          },
+          "note": "pc and lyria"
+        }
+      ],
+      "lines": [
+        {
+          "text": "她盯着你看了很久，久到你以为要挨一棍子。然后她把自己的木棍也扔了。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.blush",
+          "text": "……可以。但只有这一次是你先问的。下一次轮到我。"
+        },
+        {
+          "text": "她吻你的时候很用力，像在比试。你们靠着那棵树，一直吻到有人在中庭咳嗽。"
+        },
+        {
+          "text": "她推开你，耳尖红透了，捡起木棍就走：「明天还比。不许让我。」"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "lyria_ask_refused",
+      "lines": [
+        {
+          "text": "她用木棍轻轻敲了一下你的脑袋。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.annoyed",
+          "text": "想得美。先赢了我再问。"
+        },
+        {
+          "text": "她退后两步，摆好架势。"
+        }
+      ],
+      "next": "spar_start"
+    },
+    {
+      "id": "dream_terms_night",
+      "nsfw": {
+        "beat": "nsfw_bloodline_dream",
+        "tags": [
+          "dream",
+          "infernal_bloodline",
+          "pc_leads",
+          "bargain"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -1
+        }
+      ],
+      "lines": [
+        {
+          "text": "它笑了，笑声像炭火炸开。「有意思。好，你的规矩。」"
+        },
+        {
+          "text": "这一次是你领着火走。它每一次想要更多，你就停下来，等它开口求你。它求了——在梦里，余烬之声第一次求一个短命种。"
+        },
+        {
+          "text": "醒来时，你掌心多了一个很淡的印记，像一枚被你亲手按下的火漆。"
+        }
+      ],
+      "next": "s06_cellar_fight:descend"
+    },
+    {
+      "id": "dream_bargain",
+      "lines": [
+        {
+          "text": "它歪着头想了想。「那就换个价钱：不要你的身体，要你一段记忆。」"
+        },
+        {
+          "text": "你给了它一段童年的夏天。它把那段记忆含在嘴里，像含着一颗糖，满意地散成了火星。"
+        },
+        {
+          "text": "醒来时你想不起来那年夏天的河是什么颜色了。可你的血是暖的。"
+        }
+      ],
+      "next": "s06_cellar_fight:descend"
+    },
+    {
+      "id": "dream_scorned",
+      "lines": [
+        {
+          "text": "它的笑声冷了下来。「规矩？你在跟谁讲规矩？」"
+        },
+        {
+          "text": "火星散了。它走之前，在你耳边留下一句：「等你想通了，再来求我。」"
+        },
+        {
+          "text": "你醒来，满身冷汗，但心里出奇地清醒。"
+        }
+      ],
+      "next": "s06_cellar_fight:descend"
     }
   ]
 }

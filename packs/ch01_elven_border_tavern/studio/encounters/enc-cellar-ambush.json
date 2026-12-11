@@ -10,10 +10,16 @@
       "label": "走私喽啰"
     },
     {
+      "monster": "bandit",
+      "count": 1,
+      "label": "走私喽啰（从酒桶后冲出）",
+      "arrivesRound": 2
+    },
+    {
       "monster": "gorrick",
       "count": 1,
       "label": "「铁颚」戈里克",
-      "arrivesRound": 5
+      "arrivesRound": 4
     }
   ],
   "variants": [
@@ -24,7 +30,7 @@
           "companion": "lyria"
         }
       ],
-      "note": "莉瑞娅是远程输出、没有坦克手段：喽啰分两波，戈里克第 5 轮才从楼上下来，且怕精灵弓手（75% 血就投降）。",
+      "note": "莉瑞娅是远程输出、没有坦克手段：喽啰分三波，戈里克第 5 轮才从楼上下来，且怕精灵弓手（75% 血就投降）。葳恩在前排帮着挡。",
       "enemies": [
         {
           "monster": "bandit",
@@ -36,6 +42,12 @@
           "count": 1,
           "label": "走私喽啰（从酒桶后冲出）",
           "arrivesRound": 2
+        },
+        {
+          "monster": "bandit",
+          "count": 1,
+          "label": "走私喽啰（从楼梯上跳下）",
+          "arrivesRound": 3
         },
         {
           "monster": "gorrick",
@@ -53,7 +65,7 @@
   ],
   "budget": {
     "partyLevel": 1,
-    "partySize": 2,
+    "partySize": 3,
     "target": "medium"
   },
   "tutorialSteps": [
@@ -135,7 +147,7 @@
     "enemies": [
       {
         "monster": "bandit",
-        "count": 1,
+        "count": 2,
         "label": "走私喽啰"
       },
       {
@@ -144,7 +156,7 @@
         "label": "「铁颚」戈里克"
       }
     ],
-    "note": "当前运行时没有分波、投降与伙伴变体：所有敌人第 1 轮同时出场、打到 0 HP。2 喽啰 + 戈里克同时出场胜率只有 51–65%，故运行时版本减为 1 喽啰 + 戈里克。",
+    "note": "当前运行时没有分波、投降与伙伴变体：所有敌人第 1 轮同时出场、打到 0 HP。三人小队（主角 + 葳恩 + 伙伴）对 2 喽啰 + 戈里克。",
     "balanceTargets": {
       "winRateMin": 0.85,
       "pcDownRateMax": 0.22,

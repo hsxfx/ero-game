@@ -208,6 +208,7 @@ function crossCheck(pack) {
             if (!ROLES.includes(ch.role)) return errors.push(`${ctx}: proposal choices need role accept/refuse/alternate`);
             roles.add(ch.role);
             if (ch.role !== 'refuse') return;
+            if (!ch.effects?.length) errors.push(`${ctx}: refuse needs a consequence (relationship, flag or reputation effect)`);
             if (ch.requires?.length) errors.push(`${ctx}: refuse must always be available (no requires)`);
             if (ch.check) errors.push(`${ctx}: refuse must not depend on a roll`);
             if (ch.effects?.some((e) => e.op === 'stat' && e.target === 'stamina' && e.delta < 0)) errors.push(`${ctx}: refuse must not cost stamina`);
@@ -251,6 +252,32 @@ function crossCheck(pack) {
     return scenes.get(s).nodes.find((x) => x.id === n).end === 'chapter_complete';
   });
   if (endings.length === 0) errors.push('no reachable chapter_complete ending');
+
+  // Locked rule: only PC death ends the game. Endings are chapter_complete (story continues) or death,
+  // and a lost fight must reach a real choice (soft failure) before any ending.
+  const nodeAt = (k) => {
+    const [s, n] = k.split(':');
+    return scenes.get(s)?.nodes.find((x) => x.id === n);
+  };
+  for (const scene of scenes.values()) {
+    for (const node of scene.nodes) {
+      const where = `scene ${scene.id}:${node.id}`;
+      if (node.end && !['chapter_complete', 'death'].includes(node.end)) errors.push(`${where}: end "${node.end}" is not allowed (only chapter_complete or death)`);
+      if (!node.encounter) continue;
+      const seen = new Set();
+      for (let cur = edges.get(`${scene.id}:${node.id}`)?.find((k) => k === (node.encounter.defeat.goto.includes(':') ? node.encounter.defeat.goto : `${scene.id}:${node.encounter.defeat.goto}`)); cur && !seen.has(cur); ) {
+        seen.add(cur);
+        const n = nodeAt(cur);
+        if (n?.end) {
+          errors.push(`${where}: defeat runs straight into ending ${cur}; author a soft-failure choice first`);
+          break;
+        }
+        const outs = edges.get(cur) ?? [];
+        if (outs.length !== 1) break;
+        cur = outs[0];
+      }
+    }
+  }
 
   // Beats table <-> pack consistency.
   for (const b of beats.beats ?? []) if (!scenes.has(b.scene)) errors.push(`beat ${b.id}: unknown scene ${b.scene}`);
@@ -329,7 +356,34 @@ function crossCheck(pack) {
     if (!commits.has(p)) errors.push(`no effect commits path="${p}"`);
     if (!endingsByPath.has(p)) errors.push(`no reachable chapter_complete ending tagged chapter1_ending=${p}_*`);
   }
+  const DARK_TAGS = new Set(['demonic', 'predatory', 'surrender', 'overwhelm', 'humiliation', 'corruption']);
+  const choiceAt = (ref) => {
+    const [k, cid] = ref.split('#');
+    const node = nodeAt(k);
+    return node && { node, key: k, choice: (node.choices ?? []).find((c) => c.id === cid) };
+  };
   for (const [id, b] of nsfwBeats) {
+    const o = b.options ?? {};
+    if (!o.ask?.length && !(o.accept?.length && o.refuse?.length)) errors.push(`nsfw beat ${id}: options need a player ask, or accept + refuse when the NPC asks first`);
+    if (!o.refuse?.length) errors.push(`nsfw beat ${id}: options need a refuse path`);
+    for (const [kind, refs] of Object.entries(o)) {
+      for (const ref of refs) {
+        const hit = choiceAt(ref);
+        if (!hit?.choice) {
+          errors.push(`nsfw beat ${id}: ${kind} ${ref} does not resolve`);
+          continue;
+        }
+        if (kind !== 'ask') continue;
+        const c = hit.choice.check;
+        if (c) {
+          const targets = new Set(checkOutcomes(c).map((x) => x.goto));
+          if (targets.size < 2) errors.push(`nsfw beat ${id}: ask ${ref} must let the NPC say no (outcomes lead to one node)`);
+        } else if (nodeAt(hit.choice.goto.includes(':') ? hit.choice.goto : `${hit.key.split(':')[0]}:${hit.choice.goto}`)?.nsfw && (nodeAt(hit.choice.goto.includes(':') ? hit.choice.goto : `${hit.key.split(':')[0]}:${hit.choice.goto}`).choices?.length ?? 0) < 2) {
+          errors.push(`nsfw beat ${id}: ask ${ref} jumps straight into a scene; route it through a check or an NPC answer`);
+        }
+      }
+    }
+    if (b.path === 'any' && b.tags.some((t) => DARK_TAGS.has(t)) && !b.gate) errors.push(`nsfw beat ${id}: dark tags on path "any" need a gate`);
     if (b.path === 'villain' && !/consent|自愿|同意/i.test(b.consent)) errors.push(`nsfw beat ${id}: villain beat must state how adult consent is established`);
   }
   for (const kind of ['hero', 'villain']) {

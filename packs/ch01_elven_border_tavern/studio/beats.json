@@ -194,7 +194,7 @@
       "order": 50,
       "kind": "recruit",
       "title": "招募伙伴",
-      "summary": "莉瑞娅（精灵吟游游侠，远程）或布洛姆（半兽人野蛮人，前排）二选一。恶徒线上莉瑞娅须被欺瞒（DC14），失败则本章锁定；布洛姆两线都会来。",
+      "summary": "莉瑞娅（精灵吟游游侠，远程）或布洛姆（人类战士佣兵，灰色地带，前排）二选一。恶徒线上莉瑞娅须被欺瞒（DC14），失败则本章锁定；布洛姆两线都会来。",
       "scene": "s03_companions",
       "required": true,
       "path": "any"
@@ -298,6 +298,66 @@
       "scene": "s07_aftermath",
       "required": true,
       "path": "villain"
+    },
+    {
+      "id": "b00_retainer",
+      "order": 5,
+      "kind": "recruit",
+      "title": "贴身侍从葳恩",
+      "summary": "主角带着自愿立下侍从约的人类女侍从葳恩出场；她全程同行、参战，会对主角的选择发表看法。",
+      "scene": "s01_border_gate",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b11a_side_ledger",
+      "order": 61,
+      "kind": "side",
+      "title": "支线：奥斯温的账簿",
+      "summary": "买/偷/套话；之后烧毁、救费兰、敲诈萨洛林或交给道德骰。",
+      "scene": "s08_side_quests",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b11b_side_refugees",
+      "order": 62,
+      "kind": "side",
+      "title": "支线：边门的难民",
+      "summary": "付钱、讲理（道德骰）、卖给黑布帮或不管。",
+      "scene": "s08_side_quests",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b11c_aldina",
+      "order": 63,
+      "kind": "recruit",
+      "title": "阿尔蒂娜（英雄线限定）",
+      "summary": "晨曦誓约圣武士；入夜结识，黎明立誓入队（heroic_oath），守夜亲密为可选。",
+      "scene": "s08_side_quests",
+      "required": false,
+      "path": "hero"
+    },
+    {
+      "id": "b11d_nyx",
+      "order": 64,
+      "kind": "recruit",
+      "title": "妮克丝（恶徒线限定）",
+      "summary": "教团术士、灯芯石真正的买家；入夜接活，交货后立约入队（nyx_pact），契约之夜为可选。",
+      "scene": "s08_side_quests",
+      "required": false,
+      "path": "villain"
+    },
+    {
+      "id": "b13a_soft_fail",
+      "order": 72,
+      "kind": "side",
+      "title": "软失败：输掉地窖战",
+      "summary": "英雄线追踪石头（生存检定/阿尔蒂娜救场）；恶徒线牢中诈术（道德骰）/欠人情/妮克丝劫狱。只有死亡才会结束游戏。",
+      "scene": "s08_side_quests",
+      "required": false,
+      "path": "any"
     }
   ],
   "locations": [
@@ -339,8 +399,11 @@
     "ember_whisper"
   ],
   "companions": [
+    "wren",
     "lyria",
-    "brom"
+    "brom",
+    "aldina",
+    "nyx"
   ],
   "checks": [
     {
@@ -612,6 +675,202 @@
       "dc": 12,
       "scene": "s07_aftermath",
       "stakes": "「愿意。」"
+    },
+    {
+      "id": "chk_aldina_truth",
+      "scene": "s08_side_quests",
+      "stakes": "[说服·道德骰↑善] 说服阿尔蒂娜你帮守灯人的理由",
+      "skill": "persuasion",
+      "dc": 12,
+      "moral_die": {
+        "weight": 2,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_aldina_insight",
+      "scene": "s08_side_quests",
+      "stakes": "[洞察] 看穿阿尔蒂娜真正追的人",
+      "skill": "insight",
+      "dc": 13
+    },
+    {
+      "id": "chk_aldina_oath",
+      "scene": "s08_side_quests",
+      "stakes": "[道德骰] 只向活人立誓",
+      "moral_die": {
+        "weight": 0,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_aldina_vigil",
+      "scene": "s08_side_quests",
+      "stakes": "[说服] 守夜之后，请阿尔蒂娜留下",
+      "skill": "persuasion",
+      "dc": 12
+    },
+    {
+      "id": "chk_nyx_haggle",
+      "scene": "s08_side_quests",
+      "stakes": "[欺瞒·道德骰↓恶] 跟妮克丝讨价还价，套出她主人的底细",
+      "skill": "deception",
+      "dc": 14,
+      "moral_die": {
+        "weight": 2,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_nyx_terms",
+      "scene": "s08_side_quests",
+      "stakes": "[说服·道德骰↓恶] 以合伙人身份加入妮克丝",
+      "skill": "persuasion",
+      "dc": 13,
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_nyx_lead",
+      "scene": "s08_side_quests",
+      "stakes": "[说服] 契约之夜换你来领",
+      "skill": "persuasion",
+      "dc": 15
+    },
+    {
+      "id": "chk_wren_ask",
+      "scene": "s08_side_quests",
+      "stakes": "[说服] 请葳恩亲口说出想要",
+      "skill": "persuasion",
+      "dc": 8
+    },
+    {
+      "id": "chk_ledger_steal",
+      "scene": "s08_side_quests",
+      "stakes": "[巧手] 偷换奥斯温的账簿",
+      "skill": "sleight_of_hand",
+      "dc": 14
+    },
+    {
+      "id": "chk_ledger_charm",
+      "scene": "s08_side_quests",
+      "stakes": "[说服] 用酒换账簿里最贵的一页",
+      "skill": "persuasion",
+      "dc": 13
+    },
+    {
+      "id": "chk_ledger_fate",
+      "scene": "s08_side_quests",
+      "stakes": "[道德骰] 账簿的处置交给本心",
+      "moral_die": {
+        "weight": 0,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_refugees_argue",
+      "scene": "s08_side_quests",
+      "stakes": "[说服·道德骰↑善] 替难民跟卫兵讲道理",
+      "skill": "persuasion",
+      "dc": 14,
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_maelis_lantern",
+      "scene": "s08_side_quests",
+      "stakes": "[奥秘] 向梅莉丝请教母灯的原理",
+      "skill": "arcana",
+      "dc": 12
+    },
+    {
+      "id": "chk_maelis_flirt",
+      "scene": "s08_side_quests",
+      "stakes": "[说服] 跟梅莉丝调情",
+      "skill": "persuasion",
+      "dc": 14
+    },
+    {
+      "id": "chk_hero_chase",
+      "scene": "s08_side_quests",
+      "stakes": "[生存] 输掉地窖战后追踪石头",
+      "skill": "survival",
+      "dc": 13
+    },
+    {
+      "id": "chk_villain_jail",
+      "scene": "s08_side_quests",
+      "stakes": "[欺瞒·道德骰↓恶] 在牢里诈雷德里克",
+      "skill": "deception",
+      "dc": 14,
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_dance_ask",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s05_nsfw_beats",
+      "stakes": "[说服] 看完舞，问瑟拉后台方不方便"
+    },
+    {
+      "id": "chk_wager_direct",
+      "skill": "persuasion",
+      "dc": 14,
+      "scene": "s05_nsfw_beats",
+      "stakes": "[说服] 不赌，直接问布洛姆"
+    },
+    {
+      "id": "chk_spar_ask",
+      "skill": "persuasion",
+      "dc": 15,
+      "scene": "s05_nsfw_beats",
+      "stakes": "[说服] 不比了，请求吻莉瑞娅"
+    },
+    {
+      "id": "chk_hero_ask_lyria",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s07_aftermath",
+      "stakes": "[说服] 敲莉瑞娅的门（英雄线）"
+    },
+    {
+      "id": "chk_hero_ask_brom",
+      "skill": "persuasion",
+      "dc": 10,
+      "scene": "s07_aftermath",
+      "stakes": "[说服] 敲布洛姆的门（英雄线）"
+    },
+    {
+      "id": "chk_villain_ask_lyria",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s07_aftermath",
+      "stakes": "[说服] 敲莉瑞娅的门（恶徒线）"
+    },
+    {
+      "id": "chk_villain_ask_brom",
+      "skill": "persuasion",
+      "dc": 10,
+      "scene": "s07_aftermath",
+      "stakes": "[说服] 敲布洛姆的门（恶徒线）"
+    },
+    {
+      "id": "chk_dream_terms",
+      "ability": "cha",
+      "dc": 13,
+      "scene": "s05_nsfw_beats",
+      "stakes": "[魅力·道德骰↓恶] 「可以。但按我的规矩来。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
     }
   ],
   "encounters": [
@@ -941,6 +1200,191 @@
       "id": "knows_cellar_count",
       "default": false,
       "meaning": "瑟拉透露：今晚地窖里有四个走私贩子"
+    },
+    {
+      "id": "met_aldina",
+      "default": false,
+      "meaning": "见过阿尔蒂娜"
+    },
+    {
+      "id": "aldina_ally",
+      "default": false,
+      "meaning": "阿尔蒂娜愿意并肩"
+    },
+    {
+      "id": "aldina_doubts",
+      "default": false,
+      "meaning": "阿尔蒂娜不信任你"
+    },
+    {
+      "id": "knows_nyx",
+      "default": false,
+      "meaning": "知道买家背后是妮克丝"
+    },
+    {
+      "id": "aldina_met_dawn",
+      "default": false,
+      "meaning": "黎明时见过阿尔蒂娜"
+    },
+    {
+      "id": "aldina_sworn",
+      "default": false,
+      "meaning": "与阿尔蒂娜立下晨曦誓约"
+    },
+    {
+      "id": "aldina_left",
+      "default": false,
+      "meaning": "阿尔蒂娜独自离开"
+    },
+    {
+      "id": "aldina_slow_burn",
+      "default": false,
+      "meaning": "阿尔蒂娜想慢慢来"
+    },
+    {
+      "id": "aldina_vigil_declined",
+      "default": false,
+      "meaning": "没有陪阿尔蒂娜守夜"
+    },
+    {
+      "id": "aldina_lover",
+      "default": false,
+      "meaning": "与阿尔蒂娜共度守夜之后"
+    },
+    {
+      "id": "met_nyx",
+      "default": false,
+      "meaning": "见过妮克丝"
+    },
+    {
+      "id": "nyx_job",
+      "default": false,
+      "meaning": "接了妮克丝的小瓶"
+    },
+    {
+      "id": "nyx_wary",
+      "default": false,
+      "meaning": "妮克丝对你起了疑心"
+    },
+    {
+      "id": "knows_entity",
+      "default": false,
+      "meaning": "知道教团想唤醒林底的存在"
+    },
+    {
+      "id": "nyx_pact",
+      "default": false,
+      "meaning": "与妮克丝立约"
+    },
+    {
+      "id": "nyx_partner",
+      "default": false,
+      "meaning": "以合伙人身份立约"
+    },
+    {
+      "id": "nyx_spurned",
+      "default": false,
+      "meaning": "拒绝了妮克丝"
+    },
+    {
+      "id": "nyx_lover",
+      "default": false,
+      "meaning": "与妮克丝盖过「章」"
+    },
+    {
+      "id": "owes_nyx",
+      "default": false,
+      "meaning": "欠妮克丝一次"
+    },
+    {
+      "id": "wren_room_done",
+      "default": false,
+      "meaning": "晚上回过房间"
+    },
+    {
+      "id": "wren_lover",
+      "default": false,
+      "meaning": "与葳恩越过侍从约"
+    },
+    {
+      "id": "done_ledger",
+      "default": false,
+      "meaning": "处理过奥斯温的账簿"
+    },
+    {
+      "id": "stole_ledger",
+      "default": false,
+      "meaning": "偷了账簿"
+    },
+    {
+      "id": "knows_thalorin_debt",
+      "default": false,
+      "meaning": "知道萨洛林欠黑布帮赌债"
+    },
+    {
+      "id": "faelan_debt_cleared",
+      "default": false,
+      "meaning": "替费兰销了债"
+    },
+    {
+      "id": "blackmailed_thalorin",
+      "default": false,
+      "meaning": "敲诈了萨洛林"
+    },
+    {
+      "id": "has_leverage",
+      "default": false,
+      "meaning": "留着账簿当把柄"
+    },
+    {
+      "id": "done_refugees",
+      "default": false,
+      "meaning": "遇到过边门难民"
+    },
+    {
+      "id": "sold_refugees",
+      "default": false,
+      "meaning": "把难民卖给了黑布帮"
+    },
+    {
+      "id": "done_maelis_talk",
+      "default": false,
+      "meaning": "和梅莉丝深聊过"
+    },
+    {
+      "id": "knows_lantern_weakness",
+      "default": false,
+      "meaning": "知道灯芯石离母灯越远越危险"
+    },
+    {
+      "id": "lyria_ask_tried",
+      "default": false,
+      "meaning": "向莉瑞娅开口被拒过"
+    },
+    {
+      "id": "brom_lover",
+      "default": false,
+      "meaning": "与布洛姆直接上过楼"
+    },
+    {
+      "id": "framed_faelan",
+      "default": false,
+      "meaning": "让费兰替你坐牢"
+    },
+    {
+      "id": "sera_turned_down",
+      "default": false,
+      "meaning": "演出后没去后台"
+    },
+    {
+      "id": "rite_slept_beside",
+      "default": false,
+      "meaning": "仪式后在梅莉丝身边睡去"
+    },
+    {
+      "id": "pact_slept_on_gold",
+      "default": false,
+      "meaning": "在金币堆里睡去"
     }
   ],
   "relationships": [
@@ -1013,6 +1457,27 @@
       "npc": "faelan",
       "start": 0,
       "thresholds": {}
+    },
+    {
+      "npc": "wren",
+      "start": 10,
+      "thresholds": {
+        "10": "越过侍从约"
+      }
+    },
+    {
+      "npc": "aldina",
+      "start": 0,
+      "thresholds": {
+        "10": "守夜之后"
+      }
+    },
+    {
+      "npc": "nyx",
+      "start": 0,
+      "thresholds": {
+        "10": "契约庆祝"
+      }
     }
   ],
   "nsfw_beats": [
@@ -1039,7 +1504,18 @@
         "lust 清零或 +20",
         "charm +4",
         "save:con +1（长休）"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:massage_start#massage_more"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:massage_start#massage_relax"
+        ],
+        "alternate": [
+          "s05_nsfw_beats:massage_start#massage_talk"
+        ]
+      }
     },
     {
       "id": "nsfw_sera_dance",
@@ -1066,7 +1542,21 @@
         "initiative +2（1场战斗）",
         "skill:performance/deception +2（长休）",
         "stamina -20"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:dance_watch#dance_ask"
+        ],
+        "accept": [
+          "s05_nsfw_beats:dance_win#dance_backstage"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:dance_win#dance_leave"
+        ],
+        "alternate": [
+          "s05_nsfw_beats:dance_win#dance_talk"
+        ]
+      }
     },
     {
       "id": "nsfw_brom_wager",
@@ -1095,7 +1585,21 @@
         "intimidation +2（本章）",
         "brom attack +1（1场战斗）",
         "ability:int/wis -1（短休）"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:wager_start#wager_direct"
+        ],
+        "accept": [
+          "s05_nsfw_beats:wager_won#wager_won_claim"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:wager_won#wager_won_waive"
+        ],
+        "alternate": [
+          "s05_nsfw_beats:wager_won#wager_won_gentle"
+        ]
+      }
     },
     {
       "id": "nsfw_lyria_spar",
@@ -1122,7 +1626,21 @@
         "relationship lyria +2~15",
         "lust 清零或 +15~25",
         "stamina -15~-20"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:spar_start#spar_ask"
+        ],
+        "accept": [
+          "s05_nsfw_beats:spar_win#spar_win_ask_want"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:spar_win#spar_win_part"
+        ],
+        "alternate": [
+          "s05_nsfw_beats:spar_win#spar_win_ask_arrow"
+        ]
+      }
     },
     {
       "id": "nsfw_bloodline_dream",
@@ -1132,23 +1650,33 @@
       ],
       "tags": [
         "dream",
-        "demonic",
-        "temptation",
-        "edging",
-        "surrender",
+        "infernal_bloodline",
         "bargain",
-        "solo"
+        "sensual",
+        "pc_leads"
       ],
       "scene": "s05_nsfw_beats",
       "path": "any",
-      "consent": "梦中的血统回声先询问、等主角点头才开始；拒绝（无论感知豁免成败）都会被尊重，只有「点头」进入亲密场景。",
+      "consent": "梦中的血统回声先询问、等主角点头才开始；摇头（无论豁免成败）都会被尊重；主角也可以要求「按我的规矩来」（道德骰）。",
       "mechanic": "感知豁免 DC12；抵抗得优势补正，放手得魅力与契约印。",
       "numericHooks": [
-        "charm +5~10",
-        "save:wis advantage（本章）",
-        "skill:persuasion +1 / save:wis -1（本章）",
-        "lust +20~30"
-      ]
+        "charm +3~10",
+        "save:wis advantage",
+        "skill:persuasion +1 / save:wis -1",
+        "stamina -1"
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:dream_start#dream_terms"
+        ],
+        "accept": [
+          "s05_nsfw_beats:dream_start#dream_accept"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:dream_start#dream_resist"
+        ]
+      },
+      "gate": "仅限隐性炼狱血统（bloodline hidden_infernal 开启）的主角：入口 rest_dream 需要该血统；默认主角不会触发。"
     },
     {
       "id": "nsfw_tamsin_gratitude",
@@ -1176,7 +1704,15 @@
         "renown +3 / persuasion +1（婉拒）",
         "charm +3",
         "stamina -15"
-      ]
+      ],
+      "options": {
+        "accept": [
+          "s05_nsfw_beats:tamsin_start#tamsin_accept"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:tamsin_start#tamsin_decline"
+        ]
+      }
     },
     {
       "id": "nsfw_honey_trap",
@@ -1185,10 +1721,9 @@
         "oswin"
       ],
       "tags": [
-        "honey_trap",
-        "deception",
-        "theft",
-        "predatory",
+        "seduction",
+        "ulterior_motive",
+        "theft_after",
         "male_partner",
         "casual",
         "pillow_talk",
@@ -1199,16 +1734,24 @@
       "exclusiveWith": [
         "nsfw_tamsin_gratitude"
       ],
-      "consent": "奥斯温是主动求欢的成年人，对性行为完全自愿；他被欺骗的是主角的动机（为了钱袋），而非性本身。",
+      "consent": "奥斯温是清醒、主动求欢的成年人，进门前两次明确说「想要」，对性行为本身完全知情且自愿；主角隐瞒的只是动机（钱袋），恶分支的偷窃发生在事后，按犯罪处理（恶名、道德）。",
       "mechanic": "欺瞒 DC13（魅力适用）+ 道德骰↓恶；恶=抢劫得手，灰=真心一夜，善=只套情报。",
       "numericHooks": [
         "gold +30",
         "infamy +8",
         "morality -12~+4",
         "charm +3~5",
-        "skill:deception +2（本章）",
-        "stamina -10~-15"
-      ]
+        "skill:deception +2",
+        "stamina -1~-2"
+      ],
+      "options": {
+        "ask": [
+          "s05_nsfw_beats:honey_start#honey_go"
+        ],
+        "refuse": [
+          "s05_nsfw_beats:honey_start#honey_back"
+        ]
+      }
     },
     {
       "id": "nsfw_ward_rite",
@@ -1222,21 +1765,33 @@
         "magic",
         "older_partner",
         "endurance",
-        "overwhelm"
+        "intensity",
+        "aftercare"
       ],
       "scene": "s07_aftermath",
       "path": "hero",
       "exclusiveWith": [
         "nsfw_villain_pact"
       ],
-      "consent": "梅莉丝事先说明并强调「随时可以喊停」，主角明确答应。",
+      "consent": "梅莉丝事先说明、强调「随时可以喊停」，入池前再问一次；主角明确说「我想要」。光太满时她主动停下询问，继续与否由主角决定。",
       "mechanic": "英雄线、梅莉丝好感≥15；体质豁免 DC12 撑住仪式。",
       "numericHooks": [
-        "ac +1（本章）或 temp_hp +3",
+        "ac +1 或 temp_hp +3",
         "charm +3~5",
-        "stamina -25~-40",
+        "stamina -3~-4",
         "relationship maelis +10~15"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s07_aftermath:hero_night_hub#hero_rite"
+        ],
+        "accept": [
+          "s07_aftermath:ward_rite#rite_yes"
+        ],
+        "refuse": [
+          "s07_aftermath:ward_rite#rite_no"
+        ]
+      }
     },
     {
       "id": "nsfw_villain_pact",
@@ -1263,7 +1818,21 @@
         "morality -5",
         "charm +4",
         "stamina -20"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s07_aftermath:villain_night_hub#villain_pact"
+        ],
+        "accept": [
+          "s07_aftermath:villain_pact_offer#pact_take"
+        ],
+        "refuse": [
+          "s07_aftermath:villain_night_hub#villain_end_choice"
+        ],
+        "alternate": [
+          "s07_aftermath:villain_pact_offer#pact_tease"
+        ]
+      }
     },
     {
       "id": "nsfw_companion_night",
@@ -1289,32 +1858,166 @@
         "relationship +15",
         "stamina -30",
         "lust 清零"
-      ]
+      ],
+      "options": {
+        "ask": [
+          "s07_aftermath:hero_night_hub#hero_ask_lyria",
+          "s07_aftermath:hero_night_hub#hero_ask_brom",
+          "s07_aftermath:villain_night_hub#villain_ask_lyria",
+          "s07_aftermath:villain_night_hub#villain_ask_brom"
+        ],
+        "accept": [
+          "s07_aftermath:hero_night_hub#hero_night_lyria"
+        ],
+        "refuse": [
+          "s07_aftermath:hero_night_hub#hero_end_choice"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_aldina_vigil",
+      "title": "晨曦守夜",
+      "partners": [
+        "aldina"
+      ],
+      "tags": [
+        "devotion",
+        "vigil",
+        "tender",
+        "oath",
+        "campfire"
+      ],
+      "scene": "s08_side_quests",
+      "path": "hero",
+      "consent": "阿尔蒂娜立誓后邀请主角陪守；更进一步需要主角开口（说服 DC12），她明确答应后才发生，失败为「下次再问」。",
+      "mechanic": "守夜之后：魅力 +3、体力 -2、感知豁免 +1（长休）。",
+      "numericHooks": [
+        "charm +3",
+        "stamina -2",
+        "save:wis +1"
+      ],
+      "options": {
+        "ask": [
+          "s08_side_quests:aldina_after_oath#vigil_ask"
+        ],
+        "refuse": [
+          "s08_side_quests:aldina_after_oath#vigil_refuse"
+        ],
+        "alternate": [
+          "s08_side_quests:aldina_after_oath#vigil_keep"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_nyx_pact",
+      "title": "契约之夜",
+      "partners": [
+        "nyx"
+      ],
+      "tags": [
+        "pact",
+        "power_play",
+        "nyx_dominant",
+        "safeword",
+        "infernal"
+      ],
+      "scene": "s08_side_quests",
+      "path": "villain",
+      "consent": "成年人之间自愿的权力游戏：妮克丝领，但每一步先说明、等主角点头，并约定停止词「灯」；主角可说「不」而无惩罚，也可要求换自己领（说服 DC15）。",
+      "mechanic": "立约后可选：魅力 +4/+5、体力 -2、下场战斗伤害 +1。",
+      "numericHooks": [
+        "charm +4~5",
+        "stamina -2",
+        "damage +1"
+      ],
+      "options": {
+        "ask": [
+          "s08_side_quests:nyx_after_pact#nyx_lead"
+        ],
+        "accept": [
+          "s08_side_quests:nyx_after_pact#nyx_yes"
+        ],
+        "refuse": [
+          "s08_side_quests:nyx_after_pact#nyx_no"
+        ],
+        "alternate": [
+          "s08_side_quests:nyx_after_pact#nyx_brand"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_wren_bond",
+      "title": "侍从约之外",
+      "partners": [
+        "wren"
+      ],
+      "tags": [
+        "retainer",
+        "devotion",
+        "service_play",
+        "voluntary",
+        "role_reversal"
+      ],
+      "scene": "s08_side_quests",
+      "path": "any",
+      "consent": "葳恩是自愿立下、随时可解除的侍从约的成年人；她主动表白并等主角回答，主角也可以先开口请她亲口说「要」。主仆是双方自愿的角色游戏，不构成强迫。",
+      "mechanic": "魅力 +3、体力 -1、葳恩下场战斗命中 +1。",
+      "numericHooks": [
+        "charm +3",
+        "stamina -1",
+        "wren attack +1"
+      ],
+      "options": {
+        "ask": [
+          "s08_side_quests:wren_room#wren_ask"
+        ],
+        "accept": [
+          "s08_side_quests:wren_room#wren_play"
+        ],
+        "refuse": [
+          "s08_side_quests:wren_room#wren_no"
+        ],
+        "alternate": [
+          "s08_side_quests:wren_room#wren_talk"
+        ]
+      }
     }
   ],
   "art_slots": [
-    "oswin.portrait",
+    "aldina.portrait",
+    "aldina_vigil_night.cg",
+    "arrival.cg",
     "bathhouse.scene_bg",
+    "brom.bust",
+    "brom.full",
+    "brom.portrait",
     "ember_dream.scene_bg",
+    "evil_bargain.cg",
     "faelan.portrait",
     "gorrick.portrait",
-    "rhaedric.bust",
-    "rhaedric.portrait",
+    "heroic_oath.cg",
     "lyria.bust",
     "lyria.full",
     "lyria.portrait.blush",
     "lyria.portrait.smile",
-    "brom.bust",
-    "brom.full",
-    "brom.portrait",
+    "lyria_campfire.cg",
     "maelis.bust",
     "maelis.portrait",
+    "maelis_after_hours.cg",
+    "nyx.portrait",
+    "nyx_pact.cg",
+    "nyx_pact_sealed.cg",
+    "oswin.portrait",
     "pc_default.bust",
     "pc_default.full",
     "pc_default.portrait",
     "pc_default.portrait.smile",
+    "rhaedric.bust",
+    "rhaedric.portrait",
     "sera.bust",
     "sera.portrait",
+    "sera_backroom.cg",
+    "sera_dance.cg",
     "tamsin.portrait",
     "tavern_backyard.scene_bg.night",
     "tavern_cellar.scene_bg",
@@ -1325,6 +2028,29 @@
     "thalorin.portrait",
     "thornveil_gate.scene_bg",
     "vesna.bust",
-    "vesna.portrait"
-  ]
+    "vesna.portrait",
+    "wren.portrait"
+  ],
+  "companion_roles": {
+    "wren": {
+      "role": "初始忠诚侍从（startsInParty）：自愿、可解除的侍从约，忠心可爱的游荡者；成年人类女性 23 岁",
+      "look": "娇小，栗色短发细辫，榛色眼，雀斑，小虎牙；皮甲加主角家徽短罩衫，双短剑，手弩"
+    },
+    "brom": {
+      "role": "灰色佣兵（morally_grey）：只认钱和交情，会帮主角干脏活；成年人类男性 38 岁，战士",
+      "look": "肌肉结实，灰白络腮胡，眉骨旧疤，钢护肩，红腰带，双手巨斧"
+    },
+    "nyx": {
+      "role": "恶徒线专属、倾向邪恶的同伴（villain_exclusive, morally_dark）：契约术士；成年提夫林女性 30 岁",
+      "look": "淡紫皮肤，弯曲黑角，铲形尾尖，深紫波浪长发，金眼，黑红长袍，掌心紫焰"
+    },
+    "aldina": {
+      "role": "英雄线专属圣武士（hero_exclusive）；成年人类女性 30 岁",
+      "look": "金色高马尾，蓝眼，银板甲加旭日罩袍，蓝披风，旭日纹圆盾"
+    },
+    "lyria": {
+      "role": "游侠同伴，可攻略；成年精灵女性，外表约二十八岁",
+      "look": "银金色长发侧辫，绿眼，尖耳，绿米色束腰长裙配胸衣马甲，长弓"
+    }
+  }
 }
