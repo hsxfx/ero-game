@@ -14,6 +14,7 @@ var _text: RichTextLabel
 var _results: RichTextLabel
 var _choices: VBoxContainer
 var _pending_lines: Array = []
+var _plate: MarginContainer
 
 
 func _init() -> void:
@@ -23,6 +24,7 @@ func _init() -> void:
 	offset_left = 16
 	offset_right = -16
 	offset_bottom = -16
+	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var h := UiKit.hbox(16)
 	add_child(h)
 	_portrait_box = UiKit.vbox()
@@ -30,13 +32,15 @@ func _init() -> void:
 	var v := UiKit.vbox(6)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
+	_plate = MarginContainer.new()
 	var top := UiKit.hbox()
+	_plate.add_child(top)
 	_speaker = UiKit.label("", 20, UiKit.ACCENT_2)
 	top.add_child(_speaker)
 	_tags = UiKit.label("", 14, UiKit.ACCENT)
 	_tags.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_tags)
-	v.add_child(top)
+	v.add_child(_plate)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -89,13 +93,26 @@ func _render(v: Dictionary) -> void:
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	_tags.text = ("  ♥ " + " · ".join(v.tags)) if intimate else ""
-	add_theme_stylebox_override("panel", UiKit.style(Color("#3a1d36") if intimate else UiKit.PANEL, 14, UiKit.ACCENT if intimate else Color("#4a3560")))
-	var res := ""
-	for l in _pending_lines:
-		res += _fmt_line(str(l)) + "\n"
+	var sb := UiKit.dialogue_style(pack, intimate)
+	add_theme_stylebox_override("panel", sb)
+	# With the framed kit, lift the speaker row onto the frame's name plate.
+	var lift := int(sb.content_margin_top * 0.85) if sb is StyleBoxTexture and _speaker.text != "" else 0
+	_plate.add_theme_constant_override("margin_top", -lift)
+	_plate.add_theme_constant_override("margin_bottom", maxi(lift - 24, 0))
+	_plate.add_theme_constant_override("margin_left", 14 if lift > 0 else 0)
+	_plate.visible = _speaker.text != "" or _tags.text != ""
+	_results.clear()
+	var d20 := UiKit.icon_texture(pack, "d20")
+	var mdie := UiKit.icon_texture(pack, "moral_die")
+	for i in _pending_lines.size():
+		var l := str(_pending_lines[i])
+		var ic: Texture2D = mdie if l.begins_with("Moral:") else (d20 if l.contains(" -> SUCCESS") or l.contains(" -> FAILURE") else null)
+		if ic != null:
+			_results.add_image(ic, 20, 20)
+			_results.append_text(" ")
+		_results.append_text(_fmt_line(l) + ("\n" if i < _pending_lines.size() - 1 else ""))
+	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
-	_results.text = res.strip_edges()
-	_results.visible = res != ""
 	_text.text = str(v.text)
 	UiKit.clear(_choices)
 	for c in v.choices:
@@ -104,6 +121,12 @@ func _render(v: Dictionary) -> void:
 		if not c.enabled:
 			label += "  — " + str(c.reason)
 		var b := UiKit.button(label, func(): _choose(v.choices.find(c)))
+		var kind := str(c.get("kind", ""))
+		var ic: Texture2D = UiKit.icon_texture(pack, "moral_die" if kind == "moral" else "d20") if kind != "" else null
+		if ic != null:
+			b.icon = ic
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 26)
 		b.disabled = not c.enabled
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.clip_text = false

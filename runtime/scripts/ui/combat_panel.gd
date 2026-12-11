@@ -96,7 +96,9 @@ func _render_roster() -> void:
 	for cid in cb.order:
 		var c := cb.by_id(cid)
 		var row := UiKit.hbox(8)
-		var mark := "▶ " if cur == c and cb.outcome == "" else "   "
+		var is_cur := cur == c and cb.outcome == ""
+		row.add_child(UiKit.token(state.pack, c.id.split("#")[0], 44, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious()))
+		var mark := "▶ " if is_cur else ""
 		var status := ""
 		if c.dead:
 			status = " ✝"
@@ -184,6 +186,11 @@ func _render_actions() -> void:
 		var def := state.pack.item(item_id)
 		if def.has("use") and int(state.inventory[item_id]) > 0:
 			var ib := UiKit.button("%s ×%d" % [def.get("name", item_id), state.inventory[item_id]], func(): cb.act_item(pc, item_id); _refresh())
+			var it := UiKit.art_icon(state.pack, item_id)
+			if it != null:
+				ib.icon = it
+				ib.expand_icon = true
+				ib.add_theme_constant_override("icon_max_width", 24)
 			ib.disabled = not cb.can_act(str(def.use.get("action", "action")))
 			_actions.add_child(ib)
 	_add(UiKit.button("Yield", func(): cb.act_yield(); _refresh()), true)

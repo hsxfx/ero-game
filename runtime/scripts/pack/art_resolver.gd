@@ -138,6 +138,15 @@ func _hit(out: Dictionary, s: Dictionary, how: String) -> Dictionary:
 	return out
 
 
+## Player-visible zh-CN name of a slot (art-bible hard rule 6: players see the label, never the id).
+## Falls back to the slot actually resolved (e.g. the portrait behind a missing token), else "".
+func label(slot_id: String) -> String:
+	var own := str(slots.get(slot_id, {}).get("label", ""))
+	if own != "":
+		return own
+	return str(resolve(slot_id).slot.get("label", ""))
+
+
 ## Convenience: id for a subject's slot, optional variant.
 static func slot_id(subject: String, type: String, variant: String = "") -> String:
 	return "%s.%s%s" % [subject, type, ("." + variant) if variant != "" else ""]

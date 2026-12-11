@@ -253,6 +253,10 @@ static func art_warnings(m: Dictionary, art: ArtResolver) -> Array[String]:
 		var declared := art.slots.values().any(func(s): return str(s.get("subject", "")) == id.subject and str(s.get("type", "")) == id.type)
 		if not art.slots.has(r[1]) and not declared:
 			out.append("%s: art slot %s not declared in art_slots.json" % r)
+	for sid in art.slots:
+		var s: Dictionary = art.slots[sid]
+		if str(s.get("status", "needed")) == "selected" and str(s.get("label", "")) == "":
+			out.append("art_slots.json: %s is selected but has no zh-CN label" % sid)
 	return out
 
 

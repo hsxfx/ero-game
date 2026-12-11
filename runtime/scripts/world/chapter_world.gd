@@ -165,7 +165,12 @@ func _draw() -> void:
 		var is_near: bool = not nearest.is_empty() and nearest.id == h.id
 		draw_rect(r, Color(col, 0.55 if not is_near else 0.85))
 		draw_rect(r, Color(col.lightened(0.3), 1.0), false, 3.0 if is_near else 1.5)
-		draw_string(font, r.position + Vector2(8, 24), str(h.get("label", h.id)), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 12, 15, Color.WHITE)
+		var marker := UiKit.art_icon(state.pack, "hotspot_" + ("hostile" if h.get("hostile", false) else str(h.get("kind", "object"))))
+		var tx := 8.0
+		if marker != null:
+			draw_texture_rect(marker, Rect2(r.position + Vector2(6, 6), Vector2(26, 26)), false)
+			tx = 36.0
+		draw_string(font, r.position + Vector2(tx, 24), str(h.get("label", h.id)), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - tx - 4, 15, Color.WHITE)
 		if is_near:
 			draw_string(font, r.position + Vector2(8, r.size.y - 10), "[E] / tap", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe0f0"))
 	for c in state.companions():

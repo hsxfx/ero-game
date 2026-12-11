@@ -10,7 +10,7 @@ signal sync_pressed
 signal menu_pressed
 
 var state: GameState
-var _status: Label
+var _status: HBoxContainer
 var _party: HBoxContainer
 
 
@@ -22,8 +22,7 @@ func _init() -> void:
 	add_theme_stylebox_override("panel", UiKit.style(Color("#2b1d38e0"), 10, Color("#4a3560"), 8))
 	var h := UiKit.hbox(12)
 	add_child(h)
-	_status = UiKit.label("", 15)
-	_status.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_status = UiKit.hbox(12)
 	h.add_child(_status)
 	_party = UiKit.hbox(4)
 	_party.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,7 +44,19 @@ func refresh() -> void:
 	if state == null:
 		return
 	var pc := state.pc()
-	_status.text = "%s  HP %d/%d  ♥Charm %d  ⚡Stamina %d/%d  %s  %dg" % [pc.name, pc.hp, pc.max_hp, pc.charm, pc.stamina, pc.stamina_max, state.alignment_name(), state.gold]
+	var pk := state.pack
+	UiKit.clear(_status)
+	_status.add_child(UiKit.label(pc.name, 15, UiKit.ACCENT_2))
+	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "Hit points"))
+	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "Charm (+%d to Charisma checks)" % pc.charm_bonus()))
+	_status.add_child(UiKit.stat_chip(pk, "stamina", "%d/%d" % [pc.stamina, pc.stamina_max], UiKit.TEXT, "Stamina"))
+	_status.add_child(UiKit.stat_chip(pk, "moral_die", state.alignment_name(), UiKit.MUTED, "Alignment (shifts the moral die)"))
+	var reps: Array = []
+	for f in state.reputation:
+		reps.append("%s %+d" % [str(pk.factions.get(f, {}).get("name", f)), int(state.reputation[f])])
+	if not reps.is_empty():
+		_status.add_child(UiKit.stat_chip(pk, "reputation", str(reps.size()), UiKit.TEXT, "Reputation: " + ", ".join(reps)))
+	_status.add_child(UiKit.stat_chip(pk, "gold", str(state.gold), UiKit.HEROIC, "Gold"))
 	UiKit.clear(_party)
 	for c in state.companions():
 		_party.add_child(UiKit.label(" %s:" % c.name.split(" ")[0], 14, UiKit.ACCENT_2))

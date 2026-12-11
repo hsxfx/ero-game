@@ -97,13 +97,30 @@ func _show_title() -> void:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0))
+	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0, Color.TRANSPARENT, 0))
 	title = bg
-	var center := CenterContainer.new()
+	var art := UiKit.ui_texture(Game.pack, "title_screen")
+	if art != null:
+		var tr := TextureRect.new()
+		tr.texture = art
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg.add_child(tr)
+		var shade := ColorRect.new()
+		shade.color = Color(0.07, 0.04, 0.1, 0.35)
+		bg.add_child(shade)
+	var center := MarginContainer.new()
+	center.add_theme_constant_override("margin_left", 80)
+	center.add_theme_constant_override("margin_top", 60)
 	bg.add_child(center)
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	card.add_theme_stylebox_override("panel", UiKit.style(Color(0.11, 0.07, 0.15, 0.82), 16, Color("#4a3560"), 24))
+	center.add_child(card)
 	var v := UiKit.vbox(14)
 	v.custom_minimum_size.x = 520
-	center.add_child(v)
+	card.add_child(v)
 	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))
 	v.add_child(UiKit.label(Game.pack.title, 24, UiKit.TEXT, true))
 	v.add_child(UiKit.label("Pack %s v%s · schema %s\n%s" % [Game.pack.id, Game.pack.version, Game.pack.schema_version, Game.pack_path], 13, UiKit.MUTED, true))
@@ -280,6 +297,9 @@ func _demo_fight(turn_pause: float) -> void:
 
 func _demo() -> void:
 	SaveManager.save_dir = "user://demo_saves"
+	if Game.pack.id != "placeholder-chapter":
+		await _demo_tour()
+		return
 	await _wait(2.5)
 	Game.new_game(7)
 	_enter_chapter()
@@ -324,6 +344,83 @@ func _demo() -> void:
 	wiki_panel.visible = false
 	await _wait(1.5)
 	get_tree().quit(0)
+
+
+## Pack-agnostic screen-capture tour: title, the entry chapter's opening scenes (rolls preferred,
+## the alternate path on intimate beats), one fight, then sheet and rules wiki.
+func _demo_tour() -> void:
+	await _wait(3.0)
+	Game.new_game(11)
+	_enter_chapter()
+	await _wait(2.0)
+	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
+	await _wait(3.0)
+	var steps := 0
+	var fought := false
+	var after_fight := 0
+	while steps < 60 and after_fight < 6:
+		steps += 1
+		if combat.visible:
+			await _demo_fight(0.8)
+			fought = true
+			continue
+		if not Game.runner.active:
+			var spot := _demo_next_hotspot()
+			if spot.is_empty():
+				break
+			Game.runner.start(str(spot.node))
+			await _wait(2.5)
+			continue
+		var choices: Array = Game.runner.view().choices
+		var pick := -1
+		var intimate := str(Game.runner.node.get("type", "")) == "intimate"
+		for i in choices.size():
+			if not choices[i].enabled:
+				continue
+			if intimate and str(choices[i].get("role", "")) == "alternate":
+				pick = i
+				break
+			if pick < 0 or (not intimate and str(choices[i].get("kind", "")) != "" and str(choices[pick].get("kind", "")) == ""):
+				pick = i
+		if pick < 0:
+			break
+		await _demo_choose(pick, 3.2 if str(choices[pick].get("kind", "")) != "" else 2.4)
+		if fought:
+			after_fight += 1
+		elif steps == 14:
+			var fight := _demo_first_combat()
+			for cid in Game.pack.characters:
+				if str(Game.pack.characters[cid].get("kind", "")) == "companion" and Game.state.party_ids.size() < 3:
+					Effects.apply(Game.state, {"kind": "recruit", "companion": cid}, Game.runner.dice)
+			if fight != "":
+				Game.runner.start(fight)
+				await _wait(1.5)
+	if Game.runner.active:
+		Game.runner._finish("map")
+	dialogue.visible = false
+	await _wait(2.5)
+	sheet.open(Game.state)
+	await _wait(3.5)
+	sheet.visible = false
+	wiki_panel.open("ability_checks")
+	await _wait(3.5)
+	wiki_panel.visible = false
+	await _wait(1.0)
+	get_tree().quit(0)
+
+
+func _demo_first_combat() -> String:
+	for nid in Game.pack.nodes:
+		if str(Game.pack.nodes[nid].get("type", "")) == "combat":
+			return str(nid)
+	return ""
+
+
+func _demo_next_hotspot() -> Dictionary:
+	for h in Game.pack.chapter(Game.state.chapter_id).get("map", {}).get("hotspots", []):
+		if Effects.check_all(Game.state, h.get("requires", [])) and not Game.state.seen_nodes.has(str(h.node)):
+			return h
+	return {}
 
 
 ## Pack-agnostic smoke: walk the entry chapter taking the first enabled choice, autoplay

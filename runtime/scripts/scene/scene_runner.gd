@@ -172,7 +172,11 @@ func view() -> Dictionary:
 			label += "  [moral die]"
 		if cost > 0:
 			label += "  [-%d stamina]" % cost
-		choices.append({"index": i, "text": label, "enabled": enabled, "reason": reason})
+		var kind := "check" if ch.has("check") else ("moral" if ch.has("moral") or ch.has("moral_branches") else "")
+		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
+			kind = "check_moral"
+		choices.append({"index": i, "text": label, "enabled": enabled, "reason": reason, "kind": kind,
+			"check": ch.get("check", {}), "role": str(ch.get("role", ""))})
 		i += 1
 	var speaker := str(node.get("speaker", ""))
 	return {

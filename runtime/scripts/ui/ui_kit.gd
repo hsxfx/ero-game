@@ -11,6 +11,13 @@ const MUTED := Color("#b9a7c4")
 const HEROIC := Color("#f0d070")
 const EVIL := Color("#c04050")
 const GREY := Color("#9a9aa8")
+const PARTY_RING := Color("#5ac08a")
+const FOE_RING := Color("#e05a6a")
+
+## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
+const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "g", "reputation": "★", "hp": "✚"}
+
+static var _token_cache := {}
 
 
 static func style(color: Color, radius: int = 10, border: Color = Color.TRANSPARENT, pad: int = 12) -> StyleBoxFlat:
@@ -125,6 +132,7 @@ static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2
 		tr.custom_minimum_size = size
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.tooltip_text = pack.art.label(sid)
 		return tr
 	var slot := pack.art_slot(sid)
 	var p := PanelContainer.new()
@@ -135,3 +143,147 @@ static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	return p
+
+
+# --- pack UI kit (art slots of type "ui") ------------------------------------------
+
+## Texture for a pack UI slot `<subject>.ui`, or null when the pack has none.
+static func ui_texture(pack: ContentPack, subject: String) -> Texture2D:
+	if pack == null:
+		return null
+	var r := pack.art_slot(subject + ".ui")
+	if r.path == "":
+		return null
+	return pack.art.texture(subject + ".ui")
+
+
+static func icon_texture(pack: ContentPack, name: String) -> Texture2D:
+	return ui_texture(pack, "icon_" + name)
+
+
+## Texture of an `icon` art slot (`<subject>.icon`: items, map hotspot markers), or null.
+static func art_icon(pack: ContentPack, subject: String) -> Texture2D:
+	if pack == null or pack.art_slot(subject + ".icon").path == "":
+		return null
+	return pack.art.texture(subject + ".icon")
+
+
+## Small icon control: the pack's icon art, else a glyph label.
+static func icon(pack: ContentPack, name: String, size: int = 22) -> Control:
+	var tex := icon_texture(pack, name)
+	if tex != null:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.custom_minimum_size = Vector2(size, size)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.tooltip_text = pack.art.label("icon_%s.ui" % name)
+		tr.mouse_filter = Control.MOUSE_FILTER_PASS
+		return tr
+	var l := label(str(ICON_GLYPHS.get(name, "•")), int(size * 0.8), ACCENT)
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	return l
+
+
+## Icon + value pair for status bars.
+static func stat_chip(pack: ContentPack, name: String, text: String, color: Color = TEXT, tip: String = "") -> HBoxContainer:
+	var h := hbox(4)
+	h.add_child(icon(pack, name, 20))
+	var l := label(text, 15, color)
+	h.add_child(l)
+	if tip != "":
+		h.tooltip_text = tip
+		l.tooltip_text = tip
+		l.mouse_filter = Control.MOUSE_FILTER_PASS
+	return h
+
+
+## Dialogue box style: the pack's nine-slice `dialogue_frame.ui` when present, else a flat panel.
+## Intimate scenes tint the frame toward the accent color.
+static func dialogue_style(pack: ContentPack, intimate: bool) -> StyleBox:
+	var tex := ui_texture(pack, "dialogue_frame")
+	if tex == null:
+		return style(Color("#3a1d36") if intimate else PANEL, 14, ACCENT if intimate else Color("#4a3560"))
+	var slot: Dictionary = pack.art_slot("dialogue_frame.ui").slot
+	var m: Array = slot.get("nine_slice", [64, 48, 64, 48])
+	var sb := StyleBoxTexture.new()
+	sb.texture = tex
+	sb.texture_margin_left = float(m[0])
+	sb.texture_margin_top = float(m[1])
+	sb.texture_margin_right = float(m[2])
+	sb.texture_margin_bottom = float(m[3])
+	sb.content_margin_left = float(m[0]) * 0.55
+	sb.content_margin_top = float(m[1]) * 0.6
+	sb.content_margin_right = float(m[2]) * 0.55
+	sb.content_margin_bottom = float(m[3]) * 0.5
+	if intimate:
+		sb.modulate_color = Color("#ffc4dc")
+	return sb
+
+
+## Circular combat token from the character's portrait (cached per pack/char/size), with a
+## ring colored by side; falls back to an initial on a colored disc.
+static func token(pack: ContentPack, char_id: String, size: int, ring: Color, active: bool = false, dim: bool = false) -> Control:
+	var holder := PanelContainer.new()
+	holder.custom_minimum_size = Vector2(size, size)
+	var rs := StyleBoxFlat.new()
+	rs.bg_color = Color("#22182e")
+	rs.set_corner_radius_all(size / 2)
+	rs.set_border_width_all(4 if active else 2)
+	rs.border_color = ACCENT if active else ring
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		rs.set_content_margin(side, 3)
+	holder.add_theme_stylebox_override("panel", rs)
+	var sid := pack.character_art_id(char_id, "token")
+	var art := pack.art_slot(sid)
+	var own_token: bool = str(art.fallback) in ["exact", "default"]
+	holder.tooltip_text = pack.art.label(sid) if pack.art.label(sid) != "" else str(pack.character(char_id).get("name", ""))
+	if own_token:
+		# Pack tokens carry their own party / enemy ring; only the turn highlight is drawn on top.
+		rs.bg_color = Color.TRANSPARENT
+		rs.border_color = ACCENT if active else Color.TRANSPARENT
+	var tex := pack.art.texture(sid) if own_token else _token_texture(pack, char_id, size)
+	if tex != null:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		holder.add_child(tr)
+	else:
+		var l := label(str(pack.character(char_id).get("name", char_id)).substr(0, 1), int(size * 0.45), ring)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		holder.add_child(l)
+	if dim:
+		holder.modulate = Color(0.55, 0.55, 0.6, 0.8)
+	return holder
+
+
+static func _token_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
+	var key := "%s|%s|%d" % [pack.id, char_id, size]
+	if _token_cache.has(key):
+		return _token_cache[key]
+	var src := pack.art.texture(pack.character_art_id(char_id, "portrait"))
+	var out: Texture2D = null
+	if src != null:
+		var img := src.get_image()
+		if img.is_compressed():
+			img.decompress()
+		var side := mini(img.get_width(), img.get_height())
+		# Portraits frame the face in the upper part; crop a top-centred square.
+		img = img.get_region(Rect2i((img.get_width() - side) / 2, 0, side, side))
+		img.resize(size, size, Image.INTERPOLATE_LANCZOS)
+		img.convert(Image.FORMAT_RGBA8)
+		var r := size / 2.0
+		for y in size:
+			for x in size:
+				var d := Vector2(x + 0.5 - r, y + 0.5 - r).length()
+				if d > r:
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
+				elif d > r - 1.0:
+					var c := img.get_pixel(x, y)
+					c.a *= r - d
+					img.set_pixel(x, y, c)
+		out = ImageTexture.create_from_image(img)
+	_token_cache[key] = out
+	return out
