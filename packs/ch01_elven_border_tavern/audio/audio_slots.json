@@ -1,0 +1,372 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "ch01_elven_border_tavern",
+ "notes": "所有槽位当前为 needed：运行时按 placeholder 配方程序生成占位音，不含任何第三方音频。填槽流程见 docs/audio-slots.md。",
+ "slots": [
+  {
+   "id": "silverbranch_tavern.scene_bgm",
+   "subject": "silverbranch_tavern",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "银枝酒馆·午后琴声",
+   "volume_db": -4,
+   "brief": {
+    "mood": "温暖、热闹但不吵，精灵边陲小酒馆的白天",
+    "instruments": "鲁特琴、竖笛、手鼓，远处人声低语",
+    "tempo_bpm": 96,
+    "length_s": [
+     60,
+     150
+    ],
+    "notes": "可无缝循环；开头结尾同调同速"
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 196.0,
+    "mode": "major",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "silverbranch_tavern.scene_bgm.night",
+   "subject": "silverbranch_tavern",
+   "type": "scene_bgm",
+   "variant": "night",
+   "status": "needed",
+   "label": "银枝酒馆·炉火夜曲",
+   "volume_db": -4,
+   "brief": {
+    "mood": "夜晚炉火边，慵懒、暧昧、略带秘密感",
+    "instruments": "低音鲁特琴、大提琴长音、柴火噼啪",
+    "tempo_bpm": 72,
+    "length_s": [
+     60,
+     150
+    ],
+    "notes": "主菜单与第一章地图也用这首"
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 174.61,
+    "mode": "major",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "thornveil_streets.scene_bgm",
+   "subject": "thornveil_streets",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "荆幕镇·边门晨风",
+   "volume_db": -5,
+   "brief": {
+    "mood": "边陲小镇街道与城门，清冷、警觉",
+    "instruments": "木笛、拨弦竖琴、轻风声",
+    "tempo_bpm": 84,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 220.0,
+    "mode": "minor",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "tavern_cellar.scene_bgm",
+   "subject": "tavern_cellar",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "酒窖·暗处低鸣",
+   "volume_db": -5,
+   "brief": {
+    "mood": "地窖与旧地道，压抑、潜伏的危险",
+    "instruments": "低音弦乐长音、滴水声、偶发金属轻响",
+    "tempo_bpm": 60,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 146.83,
+    "mode": "minor",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "cellar_ambush.combat_bgm",
+   "subject": "cellar_ambush",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "地窖伏击",
+   "volume_db": -3,
+   "brief": {
+    "mood": "狭窄空间里的短促混战，紧张、快速",
+    "instruments": "战鼓、低音提琴断奏、金属打击",
+    "tempo_bpm": 132,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 110.0,
+    "mode": "minor",
+    "bpm": 132,
+    "seconds": 8
+   }
+  },
+  {
+   "id": "skirmish.combat_bgm",
+   "subject": "skirmish",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "遭遇战",
+   "volume_db": -3,
+   "brief": {
+    "mood": "通用战斗曲，后续章节没有专属战斗曲时使用",
+    "instruments": "战鼓、弦乐断奏",
+    "tempo_bpm": 120,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 98.0,
+    "mode": "minor",
+    "bpm": 120,
+    "seconds": 8
+   }
+  },
+  {
+   "id": "candlelight.intimate_ambience",
+   "subject": "candlelight",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "烛光低语",
+   "volume_db": -6,
+   "brief": {
+    "mood": "成人亲密场景的氛围底，温柔、私密、缓慢呼吸感；不含人声呻吟",
+    "instruments": "温暖合成垫音、轻柔竖琴、烛火与布料细响",
+    "tempo_bpm": 60,
+    "length_s": [
+     60,
+     180
+    ],
+    "notes": "叠在场景音乐之上播放，场景音乐会自动压低"
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 130.81,
+    "seconds": 8,
+    "heartbeat_bpm": 64
+   }
+  },
+  {
+   "id": "click.ui_sfx",
+   "subject": "click",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "按键轻响",
+   "volume_db": -10,
+   "brief": {
+    "mood": "柔和、短促的木质或水晶点击",
+    "length_s": [
+     0.05,
+     0.15
+    ]
+   },
+   "placeholder": {
+    "preset": "blip",
+    "root_hz": 880.0,
+    "ms": 60
+   }
+  },
+  {
+   "id": "dice.ui_sfx",
+   "subject": "dice",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "掷骰声",
+   "volume_db": -4,
+   "brief": {
+    "mood": "骰子在木桌上滚动并停下",
+    "length_s": [
+     0.3,
+     0.8
+    ]
+   },
+   "placeholder": {
+    "preset": "dice",
+    "clicks": 4,
+    "ms": 380
+   }
+  },
+  {
+   "id": "victory.ui_sfx",
+   "subject": "victory",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "胜利和弦",
+   "volume_db": -4,
+   "brief": {
+    "mood": "简短明亮的胜利小号或竖琴上行",
+    "length_s": [
+     1,
+     3
+    ]
+   },
+   "placeholder": {
+    "preset": "chime",
+    "root_hz": 523.25,
+    "notes": [
+     0,
+     4,
+     7,
+     12
+    ]
+   }
+  },
+  {
+   "id": "defeat.ui_sfx",
+   "subject": "defeat",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "败退",
+   "volume_db": -4,
+   "brief": {
+    "mood": "低沉下行，失落但不绝望",
+    "length_s": [
+     1,
+     3
+    ]
+   },
+   "placeholder": {
+    "preset": "chime",
+    "root_hz": 392.0,
+    "notes": [
+     7,
+     3,
+     0
+    ]
+   }
+  }
+ ],
+ "hooks": [
+  {
+   "on": "title",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "map",
+   "chapter": "ch01",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "tavern_interior.scene_bg",
+   "slot": "silverbranch_tavern.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "tavern_interior.scene_bg.night",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "tavern_private_room.scene_bg",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "tavern_backyard.scene_bg",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "tavern_courtyard.scene_bg",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "inn_room.scene_bg",
+   "slot": "silverbranch_tavern.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "thornveil_gate.scene_bg",
+   "slot": "thornveil_streets.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "thornveil_square.scene_bg",
+   "slot": "thornveil_streets.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "thornveil_jail.scene_bg",
+   "slot": "thornveil_streets.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "tavern_exterior.scene_bg",
+   "slot": "thornveil_streets.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "tavern_cellar.scene_bg",
+   "slot": "tavern_cellar.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "old_tunnel.scene_bg",
+   "slot": "tavern_cellar.scene_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_cellar_ambush",
+   "slot": "cellar_ambush.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_cellar_patrol",
+   "slot": "cellar_ambush.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "slot": "skirmish.combat_bgm"
+  },
+  {
+   "on": "intimate",
+   "slot": "candlelight.intimate_ambience"
+  },
+  {
+   "on": "ui",
+   "event": "click",
+   "slot": "click.ui_sfx"
+  },
+  {
+   "on": "ui",
+   "event": "dice",
+   "slot": "dice.ui_sfx"
+  },
+  {
+   "on": "ui",
+   "event": "victory",
+   "slot": "victory.ui_sfx"
+  },
+  {
+   "on": "ui",
+   "event": "defeat",
+   "slot": "defeat.ui_sfx"
+  }
+ ]
+}

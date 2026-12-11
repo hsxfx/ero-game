@@ -75,6 +75,7 @@ static func label(text: String, size: int = 18, color: Color = TEXT, wrap: bool 
 static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.pressed.connect(func(): ui_sfx("click"))
 	b.pressed.connect(cb)
 	b.focus_mode = Control.FOCUS_ALL
 	if min_w > 0:
@@ -102,6 +103,14 @@ static func text_scale(node: Node) -> float:
 static func rich_font_size(r: RichTextLabel, size: int) -> void:
 	for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
 		r.add_theme_font_size_override(k, size)
+
+
+## Plays a pack UI sound through the AudioBus autoload (absent in headless unit tests).
+static func ui_sfx(event: String) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var bus := tree.root.get_node_or_null("AudioBus") if tree != null else null  # zh-ok: autoload name
+	if bus != null:
+		bus.sfx(event)
 
 
 static func rich(min_h: int = 0) -> RichTextLabel:

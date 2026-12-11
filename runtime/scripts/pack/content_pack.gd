@@ -17,6 +17,7 @@ var encounters := {}
 var items := {}
 var rules_entries := {}
 var art := ArtResolver.new()
+var audio := AudioResolver.new()
 var factions := {}
 ## Class catalog: runtime defaults (res://data/classes.json) with the pack's `classes` merged over them.
 var classes := {}

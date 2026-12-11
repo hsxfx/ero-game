@@ -14,6 +14,7 @@ var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
 var sync_panel: SyncPanel
+var audio_panel: AudioPanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -43,12 +44,14 @@ func _ready() -> void:
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
 	root_ui.add_child(sync_panel)
+	audio_panel = AudioPanel.new()
+	root_ui.add_child(audio_panel)
 	toast = UiKit.label("", 16, UiKit.ACCENT_2)
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel]:
+	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, audio_panel]:
 		p.visible = false
 	for p in [combat, sheet, wiki_panel, sync_panel]:
 		p.set_meta("min_top", p.offset_top)
@@ -58,6 +61,7 @@ func _ready() -> void:
 	hud.save_pressed.connect(func(): Game.save_game("slot1"))
 	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
 	hud.sync_pressed.connect(func(): sync_panel.open())
+	hud.audio_pressed.connect(func(): audio_panel.open())
 	sync_panel.closed.connect(func(): if title != null and title.visible: _show_title())
 	hud.menu_pressed.connect(_show_title)
 	Game.toast.connect(_toast)
@@ -66,6 +70,7 @@ func _ready() -> void:
 	if not Game.boot_pack():
 		_show_error()
 		return
+	AudioBus.bind(Game.pack.audio)
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_smoke_test.call_deferred()
 		return
@@ -80,7 +85,7 @@ func _process(delta: float) -> void:
 		if _toast_t <= 0:
 			toast.text = ""
 	if world != null:
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
 
 
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
@@ -148,11 +153,21 @@ func _show_title() -> void:
 	v.add_child(load1)
 	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
 	v.add_child(UiKit.button("云同步", func(): sync_panel.open()))
+	v.add_child(UiKit.button("音频设置", func(): audio_panel.open()))
 	if Game.state != null:
-		v.add_child(UiKit.button("返回游戏", func(): title.visible = false; hud.visible = true))
+		v.add_child(UiKit.button("返回游戏", _resume_game))
 	root_ui.add_child(bg)
 	root_ui.move_child(bg, 0)
 	UiKit.focus_later(v.get_child(4) as Button)
+	AudioBus.on_title()
+
+
+func _resume_game() -> void:
+	title.visible = false
+	hud.visible = true
+	AudioBus.on_map(Game.state.chapter_id)
+	if Game.runner.active:
+		AudioBus.on_node(Game.runner.view())
 
 
 ## PC death is the only game over. The autosave from before the fatal scene is kept.
@@ -197,6 +212,8 @@ func _enter_chapter() -> void:
 	dialogue.bind(Game.runner, Game.pack)
 	Game.runner.combat_requested.connect(_on_combat_requested)
 	Game.runner.ended.connect(_on_scene_ended)
+	Game.runner.node_changed.connect(AudioBus.on_node)
+	AudioBus.on_map(Game.state.chapter_id)
 	wiki_panel.bind(Game.wiki, Game.state)
 
 
@@ -204,12 +221,14 @@ func _on_hotspot(h: Dictionary) -> void:
 	Game.runner.start(str(h.node))
 
 
-func _on_combat_requested(_eid: String, _node: Dictionary) -> void:
+func _on_combat_requested(eid: String, _node: Dictionary) -> void:
 	dialogue.visible = false
+	AudioBus.on_combat(eid)
 	combat.start(Game.runner.make_combat(), Game.state)
 
 
 func _on_combat_done(outcome: String) -> void:
+	AudioBus.on_combat_end(outcome)
 	Game.runner.resolve_combat(outcome)
 	hud.refresh()
 
@@ -220,6 +239,7 @@ func _on_scene_ended(reason: String) -> void:
 	if reason == "game_over":
 		_show_game_over()
 		return
+	AudioBus.on_map(Game.state.chapter_id)
 	Game.save_game(Game.AUTOSAVE_SLOT)
 	if reason == "chapter_end":
 		_toast("本章完成！（下一章将在内容包提供后载入）")
@@ -442,6 +462,9 @@ func _smoke_walk() -> void:
 	sheet.open(Game.state, "class")
 	sheet.show_tab("stats")
 	wiki_panel.open()
+	audio_panel.open()
+	audio_panel.close()
+	var audio_ok := _smoke_audio(fights)
 	var game_over: bool = last.reason == "game_over"
 	var sr := Game.save_game("smoke") if not game_over else {"ok": true}
 	var lr := Game.load_game("smoke") if not game_over else {"ok": true}
@@ -450,7 +473,7 @@ func _smoke_walk() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	print("smoke walk: nodes:%d/%d fights:%d steps:%d map:%d end:%s save:%s load:%s" % [visited.size(), Game.pack.nodes.size(), fights, steps, map_visits, last.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
-	var ok: bool = sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
+	var ok: bool = audio_ok and sr.ok and lr.ok and visited.size() >= mini(3, Game.pack.nodes.size()) and last.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
 
@@ -463,3 +486,24 @@ func _smoke_hotspot() -> Dictionary:
 				return h
 			open.append(h)
 	return open[Game.state.seen_nodes.size() % open.size()] if not open.is_empty() else {}
+
+
+## Packs with audio slots must have started music, and every slot played must resolve to a file
+## or a placeholder; a pack that fought must have switched to a combat track.
+func _smoke_audio(fights: int) -> bool:
+	var a: AudioResolver = Game.pack.audio
+	var played: Array = AudioBus.history
+	print("smoke audio: %d starts, last music %s, ambience %s" % [played.size(), AudioBus.current.music, AudioBus.current.ambience])  # zh-ok: smoke-test log
+	if not a.has_manifest():
+		return true
+	if played.is_empty():
+		print("SMOKE FAILED: pack declares audio but nothing played")
+		return false
+	for sid in played:
+		if a.resolve(str(sid)).source == "":
+			print("SMOKE FAILED: audio slot %s resolves nowhere" % sid)
+			return false
+	if fights > 0 and not played.any(func(sid): return str(AudioResolver.parse_id(str(sid)).get("type", "")) == "combat_bgm"):
+		print("SMOKE FAILED: fights happened but no combat_bgm played")
+		return false
+	return true

@@ -12,6 +12,7 @@ signal open_wiki
 signal save_pressed
 signal load_pressed
 signal sync_pressed
+signal audio_pressed
 signal menu_pressed
 
 enum Layout { WIDE, MEDIUM, NARROW }
@@ -37,7 +38,7 @@ func _init() -> void:
 	offset_right = -8
 	offset_top = 8
 	add_theme_stylebox_override("panel", UiKit.style(Color("#2b1d38e0"), 10, Color("#4a3560"), 8))
-	_actions = [["角色", open_sheet], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["菜单", menu_pressed]]
+	_actions = [["角色", open_sheet], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["音频", audio_pressed], ["菜单", menu_pressed]]
 	var v := UiKit.vbox(6)
 	add_child(v)
 	_top = UiKit.hbox(SEP)

@@ -1,0 +1,212 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "ch03_saltmist_harbor",
+ "notes": "所有槽位当前为 needed：运行时按 placeholder 配方程序生成占位音，不含任何第三方音频。填槽流程见 docs/audio-slots.md。 未声明的槽位与钩子（界面音效、通用战斗曲）沿第二章、第一章继承。",
+ "slots": [
+  {
+   "id": "saltmist_harbor.scene_bgm",
+   "subject": "saltmist_harbor",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "盐雾港·海雾",
+   "volume_db": -4,
+   "brief": {
+    "mood": "雾气笼罩的港口，咸湿、喧闹中带危险",
+    "instruments": "手风琴、低音鼓、海鸥与浪声",
+    "tempo_bpm": 88,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 155.56,
+    "mode": "minor",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "broken_mast.scene_bgm",
+   "subject": "broken_mast",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "断桅酒馆·水手小调",
+   "volume_db": -4,
+   "brief": {
+    "mood": "粗犷的水手酒馆，拍桌、豪饮、地下拳场",
+    "instruments": "手风琴、小提琴、跺脚节奏",
+    "tempo_bpm": 108,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 207.65,
+    "mode": "major",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "lighthouse.scene_bgm",
+   "subject": "lighthouse",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "灯塔·守夜",
+   "volume_db": -5,
+   "brief": {
+    "mood": "孤独的灯塔，辽阔、宁静、略带神秘",
+    "instruments": "钢片琴、长笛、风声",
+    "tempo_bpm": 70,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 174.61,
+    "mode": "major",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "blacktide.scene_bgm",
+   "subject": "blacktide",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "黑潮号·船舱",
+   "volume_db": -5,
+   "brief": {
+    "mood": "走私船舱，阴谋与交易，木板摇晃",
+    "instruments": "低音单簧管、拨弦、船体吱呀",
+    "tempo_bpm": 76,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 138.59,
+    "mode": "minor",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "blacktide_raid.combat_bgm",
+   "subject": "blacktide_raid",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "黑潮号夜袭",
+   "volume_db": -3,
+   "brief": {
+    "mood": "甲板上的夜战，风浪与刀光",
+    "instruments": "战鼓、铜管断奏、浪声",
+    "tempo_bpm": 144,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 92.5,
+    "mode": "minor",
+    "bpm": 144,
+    "seconds": 8
+   }
+  },
+  {
+   "id": "sea_night.intimate_ambience",
+   "subject": "sea_night",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "海夜潮声",
+   "volume_db": -6,
+   "brief": {
+    "mood": "海边或船舱的亲密场景，潮声起伏、温柔；不含人声呻吟",
+    "instruments": "温暖垫音、远浪、灯火细响",
+    "tempo_bpm": 58,
+    "length_s": [
+     60,
+     180
+    ]
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 123.47,
+    "seconds": 10,
+    "heartbeat_bpm": 58,
+    "breaths": 5
+   }
+  }
+ ],
+ "hooks": [
+  {
+   "on": "title",
+   "slot": "saltmist_harbor.scene_bgm"
+  },
+  {
+   "on": "map",
+   "chapter": "ch03",
+   "slot": "saltmist_harbor.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "saltmist_harbor.scene_bg",
+   "slot": "saltmist_harbor.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "river_mouth.scene_bg",
+   "slot": "saltmist_harbor.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "old_pier.scene_bg",
+   "slot": "saltmist_harbor.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "broken_mast",
+   "slot": "broken_mast.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "lighthouse.scene_bg",
+   "slot": "lighthouse.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "blacktide_cabin.scene_bg",
+   "slot": "blacktide.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "harbor_dungeon.scene_bg",
+   "slot": "blacktide.scene_bgm"
+  },
+  {
+   "on": "node",
+   "prefix": "s07_blacktide__",
+   "slot": "blacktide.scene_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_blacktide_raid",
+   "slot": "blacktide_raid.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_harbor_watch",
+   "slot": "blacktide_raid.combat_bgm"
+  },
+  {
+   "on": "intimate",
+   "slot": "sea_night.intimate_ambience"
+  }
+ ]
+}

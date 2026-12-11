@@ -1,0 +1,353 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/hsxfx/ero-game/packs/schema/audio-slots.schema.json",
+ "title": "ero-game audio slot manifest (ero-game.audio_slots/1)",
+ "description": "Mirrors docs/audio-slots.md. One file per pack at packs/<pack_id>/audio/audio_slots.json: slots (tracks the pack needs) and hooks (which runtime moment plays which slot).",
+ "type": "object",
+ "required": [
+  "schema",
+  "slots"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "ero-game.audio_slots/1"
+  },
+  "pack_id": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "slots": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/slot"
+   }
+  },
+  "hooks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/hook"
+   }
+  }
+ },
+ "$defs": {
+  "slot": {
+   "type": "object",
+   "required": [
+    "id",
+    "subject",
+    "type",
+    "status",
+    "label"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+\\.(scene_bgm|combat_bgm|ui_sfx|intimate_ambience)(\\.[a-z0-9_]+)?$"
+    },
+    "subject": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "type": {
+     "enum": [
+      "scene_bgm",
+      "combat_bgm",
+      "ui_sfx",
+      "intimate_ambience"
+     ]
+    },
+    "variant": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "needed",
+      "candidate",
+      "selected"
+     ],
+     "description": "needed: no file yet, the runtime plays the procedural placeholder. candidate: file under review. selected: final."
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Player-visible zh-CN track name (audio settings panel 'now playing')."
+    },
+    "file": {
+     "type": "string",
+     "pattern": "^[a-z0-9_/]+__v[0-9]+\\.(ogg|mp3)$",
+     "description": "Path under audio/, e.g. bgm/silverbranch_tavern__scene_bgm__night__v1.ogg"
+    },
+    "loop": {
+     "type": "boolean",
+     "description": "Default true for bgm and ambience, false for ui_sfx."
+    },
+    "volume_db": {
+     "type": "number",
+     "minimum": -40,
+     "maximum": 6
+    },
+    "brief": {
+     "type": "object",
+     "description": "Request for the audio worker (zh-CN). Never name a copyrighted track to imitate.",
+     "additionalProperties": false,
+     "properties": {
+      "mood": {
+       "type": "string"
+      },
+      "instruments": {
+       "type": "string"
+      },
+      "tempo_bpm": {
+       "type": "integer",
+       "minimum": 20,
+       "maximum": 240
+      },
+      "length_s": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "notes": {
+       "type": "string"
+      }
+     }
+    },
+    "placeholder": {
+     "$ref": "#/$defs/placeholder"
+    },
+    "license": {
+     "$ref": "#/$defs/license"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "selected"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "file"
+      ]
+     }
+    },
+    {
+     "if": {
+      "required": [
+       "file"
+      ]
+     },
+     "then": {
+      "required": [
+       "license"
+      ]
+     }
+    }
+   ]
+  },
+  "placeholder": {
+   "type": "object",
+   "description": "Procedural stand-in rendered by runtime/scripts/audio/audio_synth.gd while the slot has no file.",
+   "required": [
+    "preset"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "preset": {
+     "enum": [
+      "silence",
+      "pad",
+      "pulse",
+      "noise_bed",
+      "warm_bed",
+      "blip",
+      "dice",
+      "chime"
+     ]
+    },
+    "seconds": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 30
+    },
+    "root_hz": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 4000
+    },
+    "mode": {
+     "enum": [
+      "major",
+      "minor"
+     ]
+    },
+    "bpm": {
+     "type": "integer",
+     "minimum": 40,
+     "maximum": 220
+    },
+    "color": {
+     "enum": [
+      "dark",
+      "bright"
+     ]
+    },
+    "swells": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 16
+    },
+    "breaths": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 16
+    },
+    "heartbeat_bpm": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 140
+    },
+    "ms": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 2000
+    },
+    "clicks": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 1,
+     "maxItems": 8
+    },
+    "gain": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   }
+  },
+  "license": {
+   "type": "object",
+   "description": "Required for every file. Only redistributable licenses; CC-BY family needs author + source_url and is credited in audio/CREDITS.md.",
+   "required": [
+    "spdx",
+    "author"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "spdx": {
+     "enum": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "CC-BY-3.0",
+      "OGA-BY-3.0",
+      "original"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_url": {
+     "type": "string",
+     "pattern": "^https?://"
+    },
+    "modified": {
+     "type": "string",
+     "description": "What was changed from the source (trimmed, looped, re-encoded...)."
+    }
+   },
+   "if": {
+    "properties": {
+     "spdx": {
+      "const": "original"
+     }
+    }
+   },
+   "else": {
+    "required": [
+     "source_url"
+    ]
+   }
+  },
+  "hook": {
+   "type": "object",
+   "required": [
+    "on",
+    "slot"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "on": {
+     "enum": [
+      "title",
+      "map",
+      "node",
+      "background",
+      "combat",
+      "intimate",
+      "ui"
+     ]
+    },
+    "slot": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+\\.(scene_bgm|combat_bgm|ui_sfx|intimate_ambience)(\\.[a-z0-9_]+)?$"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "map: chapter id"
+    },
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "node / intimate: exact node ids"
+    },
+    "prefix": {
+     "type": "string",
+     "description": "node: node id prefix (longest match wins)"
+    },
+    "background": {
+     "type": "string",
+     "description": "background: art slot id prefix of the node background (longest match wins)"
+    },
+    "encounter": {
+     "type": "string",
+     "description": "combat: encounter id; omit for the pack's default combat track"
+    },
+    "event": {
+     "enum": [
+      "click",
+      "dice",
+      "victory",
+      "defeat"
+     ],
+     "description": "ui: event name"
+    }
+   }
+  }
+ }
+}

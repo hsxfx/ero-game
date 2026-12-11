@@ -1,6 +1,6 @@
 # Content pack format v0.1 (provisional)
 
-Shared contract between the Studio exporter and the Godot runtime. JSON Schema: [`content-pack.schema.json`](content-pack.schema.json) (game data) and [`art-slots.schema.json`](art-slots.schema.json) (art, see [`docs/art-slots.md`](../../docs/art-slots.md)). The runtime validator (`runtime/scripts/pack/pack_validator.gd`) adds cross-reference checks and the hard constraints below.
+Shared contract between the Studio exporter and the Godot runtime. JSON Schema: [`content-pack.schema.json`](content-pack.schema.json) (game data), [`art-slots.schema.json`](art-slots.schema.json) (art, see [`docs/art-slots.md`](../../docs/art-slots.md)) and [`audio-slots.schema.json`](audio-slots.schema.json) (audio, see [`docs/audio-slots.md`](../../docs/audio-slots.md)). The runtime validator (`runtime/scripts/pack/pack_validator.gd`) adds cross-reference checks and the hard constraints below.
 
 Validate structure: `python3 packs/schema/validate_pack.py packs runtime/packs`
 
@@ -15,6 +15,7 @@ packs/<pack_id>/
   encounters.json
   items.json
   art/art_slots.json     # art slot manifest + images
+  audio/audio_slots.json # audio slots + scene hooks (docs/audio-slots.md), audio/CREDITS.md, bgm/ ambience/ sfx/
   ATTRIBUTION.md         # copy of the repo-root SRD 5.1 notice (the root file is canonical)
   _studio/               # optional Studio working state; ignored by the runtime and the validator
 ```
@@ -74,3 +75,7 @@ Characters may set `art: {portrait|bust|full: "<slot id>"}`. When it is omitted,
 ## Versioning
 
 `schema_version` is `0.1.x`. The runtime accepts any `0.1.*` and rejects other majors and minors. Additive fields bump the patch; breaking changes bump the minor until 1.0.
+
+## Audio references
+
+Game data never names audio. `audio/audio_slots.json` maps moments to slot ids through `hooks` (`title`, `map`, `node`, `background`, `combat`, `intimate`, `ui`); a node with no matching hook keeps the current music. Files need a redistributable `license` (CC0-1.0, CC-BY-4.0, CC-BY-3.0, OGA-BY-3.0 or original). See [`docs/audio-slots.md`](../../docs/audio-slots.md).

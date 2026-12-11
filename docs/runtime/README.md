@@ -33,7 +33,8 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 | Path | What |
 | --- | --- |
 | `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `game_state.gd`, `rules_wiki.gd` |
-| `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd` |
+| `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd`, `audio_resolver.gd` |
+| `scripts/audio/audio_synth.gd`, `scripts/autoload/audio_bus.gd` | Procedural placeholder audio; the `AudioBus` autoload mixer (Music / Ambience / SFX buses, cross-fades, settings) |
 | `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
 | `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sync with [`server/`](../../server), settings in `user://sync.cfg`) |
 | `scripts/ui/`, `scripts/world/`, `scripts/main.gd` | Code-built UI and the exploration map |
@@ -84,3 +85,7 @@ Every build embeds `runtime/fonts/ui_font.tres`: a Noto Sans SC subset (GB2312 p
 ## Art
 
 Game data references art slot ids (`lyria.portrait.smile`), resolved through `art/art_slots.json` per [`docs/art-slots.md`](../art-slots.md). A bare id means the default variant; missing art falls back to the default variant, then a crop of the subject's `full` image, then a color-block placeholder.
+
+## Audio
+
+Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; 音频设置 (title screen, or 音频 in the top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.

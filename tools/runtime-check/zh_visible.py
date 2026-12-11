@@ -7,7 +7,7 @@ JSON data (SRD wiki, spells, bundled placeholder pack) for Latin words. Dice not
 
 Not scanned (developer-facing): comments, dictionary keys, lowercase identifiers
 (ids, slot ids, paths, modifier keys), print/push_warning/push_error/assert arguments,
-the pack validator/loader/art resolver diagnostics, tests, and lines marked `# zh-ok`.
+the pack validator/loader/art and audio resolver diagnostics, tests, and lines marked `# zh-ok`.
 
 Exit code 1 lists every offending string as file:line.
 """
@@ -18,7 +18,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "runtime"
-DEV_ONLY = {"scripts/pack/pack_validator.gd", "scripts/pack/pack_loader.gd", "scripts/pack/art_resolver.gd"}
+DEV_ONLY = {"scripts/pack/pack_validator.gd", "scripts/pack/pack_loader.gd", "scripts/pack/art_resolver.gd",
+            "scripts/pack/audio_resolver.gd"}
 VISIBLE_KEYS = {"text", "name", "title", "label", "description", "body", "bio", "lean_label",
                 "locked_text", "roll_text", "reason", "summary", "notes_visible"}
 JSON_SCOPES = ["data/srd/rules_wiki.json", "data/srd/spells.json", "data/classes.json", "packs/placeholder"]

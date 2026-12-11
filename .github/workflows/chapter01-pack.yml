@@ -55,6 +55,12 @@ jobs:
           node tools/art-pipeline/art.mjs check packs/ch02_ashen_ford
           node tools/art-pipeline/art.mjs check packs/ch03_saltmist_harbor
           node tools/art-pipeline/art.mjs check packs/ch04_sunken_bell
+      - name: Audio pipeline tests and audio check
+        run: |
+          node --test tools/audio-pipeline/audio.test.mjs
+          node tools/audio-pipeline/audio.mjs check packs/ch01_elven_border_tavern
+          node tools/audio-pipeline/audio.mjs check packs/ch02_ashen_ford
+          node tools/audio-pipeline/audio.mjs check packs/ch03_saltmist_harbor
       - name: Balancer gates
         run: |
           node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000

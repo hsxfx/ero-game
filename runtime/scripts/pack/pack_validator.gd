@@ -261,6 +261,43 @@ static func art_warnings(m: Dictionary, art: ArtResolver) -> Array[String]:
 	return out
 
 
+## Slot types each audio hook may point at.
+const AUDIO_HOOK_TYPES := {"title": ["scene_bgm"], "map": ["scene_bgm"], "node": ["scene_bgm", "combat_bgm"],
+	"background": ["scene_bgm"], "combat": ["combat_bgm"], "intimate": ["intimate_ambience"], "ui": ["ui_sfx"]}
+
+
+static func audio_warnings(m: Dictionary, audio: AudioResolver) -> Array[String]:
+	var out: Array[String] = []
+	if audio.manifest.is_empty():
+		return out
+	var ids := {}
+	for k in ["nodes", "encounters", "chapters"]:
+		ids[k] = {}
+		for x in m.get(k, []):
+			ids[k][str(x.get("id", ""))] = x
+	for h in audio.hooks:
+		var on := str(h.get("on", ""))
+		var sid := str(h.get("slot", ""))
+		var where := "audio_slots.json: %s hook -> %s" % [on, sid]
+		if not audio.declares(sid):
+			out.append("%s: slot not declared" % where)
+		elif not str(AudioResolver.parse_id(sid).get("type", "")) in AUDIO_HOOK_TYPES.get(on, []):
+			out.append("%s: %s hooks take %s slots" % [where, on, AUDIO_HOOK_TYPES.get(on, [])])
+		for nid in h.get("nodes", []):
+			if not ids.nodes.has(str(nid)):
+				out.append("%s: node %s missing" % [where, nid])
+		if h.has("encounter") and not ids.encounters.has(str(h.encounter)):
+			out.append("%s: encounter %s missing" % [where, h.encounter])
+		if h.has("chapter") and not ids.chapters.has(str(h.chapter)):
+			out.append("%s: chapter %s missing" % [where, h.chapter])
+		if h.has("prefix") and not ids.nodes.keys().any(func(n): return str(n).begins_with(str(h.prefix))):
+			out.append("%s: no node id starts with %s" % [where, h.prefix])
+	for sid in audio.slots:
+		if str(audio.slots[sid].get("label", "")) == "":
+			out.append("audio_slots.json: %s has no zh-CN label" % sid)
+	return out
+
+
 static func _next(nx, where: String, nodes: Dictionary, errors: Array[String]) -> void:
 	if str(nx) != "" and not nodes.has(str(nx)):
 		errors.append("%s: next %s missing" % [where, nx])

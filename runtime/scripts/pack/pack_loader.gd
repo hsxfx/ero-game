@@ -53,6 +53,19 @@ static func _load_art(pack_dir: String, manifest: Dictionary, depth: int = 0) ->
 	return art
 
 
+## Audio for a pack plus every pack it continues, nearest first (same chain as art).
+static func _load_audio(pack_dir: String, manifest: Dictionary, depth: int = 0) -> AudioResolver:
+	var audio := AudioResolver.load_dir(pack_dir)
+	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
+	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
+	if from_pack != "" and depth < 8 and FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+		var parent_manifest = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join("manifest.json")))
+		var up := _load_audio(parent_dir, parent_manifest if parent_manifest is Dictionary else {}, depth + 1)
+		if up.has_manifest():
+			audio.parent = up
+	return audio
+
+
 static func from_documents(manifest: Dictionary, docs: Array, source_path: String = "") -> Dictionary:
 	var merged := {}
 	for k in COLLECTIONS:
@@ -62,12 +75,16 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 			if doc.has(k):
 				merged[k].append_array(doc[k])
 	var art := ArtResolver.new()
+	var audio := AudioResolver.new()
 	if source_path != "":
 		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
 		art = _load_art(pack_dir, manifest)
+		audio = _load_audio(pack_dir, manifest)
 	var v := PackValidator.validate(manifest, merged)
 	v.errors.append_array(art.errors)
 	v.warnings.append_array(PackValidator.art_warnings(merged, art))
+	v.errors.append_array(audio.errors)
+	v.warnings.append_array(PackValidator.audio_warnings(merged, audio))
 	if not v.errors.is_empty():
 		return {"pack": null, "errors": v.errors, "warnings": v.warnings}
 	var p := ContentPack.new()
@@ -92,6 +109,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	for r in merged.rules_entries:
 		p.rules_entries[r.id] = r
 	p.art = art
+	p.audio = audio
 	for f in merged.factions:
 		p.factions[f.id] = f
 	p.set_classes(merged.classes)

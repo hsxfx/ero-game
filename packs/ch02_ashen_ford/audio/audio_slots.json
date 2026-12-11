@@ -1,0 +1,185 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "ch02_ashen_ford",
+ "notes": "所有槽位当前为 needed：运行时按 placeholder 配方程序生成占位音，不含任何第三方音频。填槽流程见 docs/audio-slots.md。 未声明的槽位与钩子（界面音效、通用战斗曲）继承第一章。",
+ "slots": [
+  {
+   "id": "ashen_ford.scene_bgm",
+   "subject": "ashen_ford",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "灰烬渡口·河风",
+   "volume_db": -4,
+   "brief": {
+    "mood": "灰蒙蒙的河岸渡口，疲惫、潮湿、暗流涌动",
+    "instruments": "低音提琴、口琴或手风琴、河水声",
+    "tempo_bpm": 80,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 164.81,
+    "mode": "minor",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "ashen_ford.scene_bgm.night",
+   "subject": "ashen_ford",
+   "type": "scene_bgm",
+   "variant": "night",
+   "status": "needed",
+   "label": "灰烬渡口·夜泊",
+   "volume_db": -5,
+   "brief": {
+    "mood": "夜晚码头与船舱，安静、私语、灯火摇晃",
+    "instruments": "竖琴、长笛低音、木船吱呀",
+    "tempo_bpm": 66,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 146.83,
+    "mode": "major",
+    "seconds": 10
+   }
+  },
+  {
+   "id": "toll_house.scene_bgm",
+   "subject": "toll_house",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "收费站·账本与秤",
+   "volume_db": -5,
+   "brief": {
+    "mood": "官僚、算计、表面客气的紧张感",
+    "instruments": "拨弦、木琴、钟摆般的低音",
+    "tempo_bpm": 90,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 185.0,
+    "mode": "minor",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "warehouse_raid.combat_bgm",
+   "subject": "warehouse_raid",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "仓库突袭",
+   "volume_db": -3,
+   "brief": {
+    "mood": "货堆之间的夜战，急促、压迫",
+    "instruments": "战鼓、低音弦乐、铁链撞击",
+    "tempo_bpm": 140,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 103.83,
+    "mode": "minor",
+    "bpm": 140,
+    "seconds": 8
+   }
+  },
+  {
+   "id": "river_night.intimate_ambience",
+   "subject": "river_night",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "河夜微澜",
+   "volume_db": -6,
+   "brief": {
+    "mood": "船上或河边的亲密场景，水声轻拍、温柔；不含人声呻吟",
+    "instruments": "温暖垫音、轻水声、远处虫鸣",
+    "tempo_bpm": 60,
+    "length_s": [
+     60,
+     180
+    ]
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 116.54,
+    "seconds": 8,
+    "heartbeat_bpm": 60,
+    "breaths": 3
+   }
+  }
+ ],
+ "hooks": [
+  {
+   "on": "title",
+   "slot": "ashen_ford.scene_bgm"
+  },
+  {
+   "on": "map",
+   "chapter": "ch02",
+   "slot": "ashen_ford.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "ashen_ford.scene_bg",
+   "slot": "ashen_ford.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "ford_docks.scene_bg",
+   "slot": "ashen_ford.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "river_barge.scene_bg",
+   "slot": "ashen_ford.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "ford_docks.scene_bg.night",
+   "slot": "ashen_ford.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "barge_cabin.scene_bg",
+   "slot": "ashen_ford.scene_bgm.night"
+  },
+  {
+   "on": "background",
+   "background": "toll_house.scene_bg",
+   "slot": "toll_house.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "toll_warehouse.scene_bg",
+   "slot": "toll_house.scene_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_warehouse_raid",
+   "slot": "warehouse_raid.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_warehouse_patrol",
+   "slot": "warehouse_raid.combat_bgm"
+  },
+  {
+   "on": "intimate",
+   "slot": "river_night.intimate_ambience"
+  }
+ ]
+}

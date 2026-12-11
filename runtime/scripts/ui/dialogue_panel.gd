@@ -150,6 +150,8 @@ func _render(v: Dictionary) -> void:
 		var b := UiKit.button(label, func(): _choose(v.choices.find(c)))
 		var kind := str(c.get("kind", ""))
 		var ic: Texture2D = UiKit.icon_texture(pack, "moral_die" if kind == "moral" else "d20") if kind != "" else null
+		if kind != "":
+			b.pressed.connect(func(): UiKit.ui_sfx("dice"))
 		if ic != null:
 			b.icon = ic
 			b.expand_icon = true

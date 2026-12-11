@@ -1,0 +1,152 @@
+extends "res://tests/test_base.gd"
+
+
+func _packs_dir() -> String:
+	return ProjectSettings.globalize_path("res://").path_join("../packs")
+
+
+func _load(pack_id: String) -> ContentPack:
+	var r := PackLoader.load_pack(_packs_dir().path_join(pack_id))
+	if r.pack == null:
+		fail("%s failed: %s" % [pack_id, str(r.errors)])
+	return r.pack
+
+
+func _audio_warnings(pack_id: String) -> Array:
+	var r := PackLoader.load_pack(_packs_dir().path_join(pack_id))
+	return r.warnings.filter(func(w): return str(w).begins_with("audio_slots.json"))
+
+
+func test_packs_declare_audio_cleanly() -> void:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor"]:
+		var p := _load(pid)
+		if p == null:
+			continue
+		ok(p.audio.has_manifest(), "%s has audio_slots.json" % pid)
+		eq(p.audio.errors, [], "%s audio errors" % pid)
+		eq(_audio_warnings(pid), [], "%s audio warnings" % pid)
+
+
+func test_ch01_tavern_combat_map_hooks() -> void:
+	var a := _load("ch01_elven_border_tavern").audio
+	eq(a.title_music(), "silverbranch_tavern.scene_bgm.night", "title")
+	eq(a.map_music("ch01"), "silverbranch_tavern.scene_bgm.night", "ch01 map")
+	eq(a.node_music("s02_common_room__x", "tavern_interior.scene_bg"), "silverbranch_tavern.scene_bgm", "tavern by day")
+	eq(a.node_music("s04_evening__x", "tavern_interior.scene_bg.night"), "silverbranch_tavern.scene_bgm.night", "longest background prefix wins")
+	eq(a.node_music("s06_cellar_fight__x", "tavern_cellar.scene_bg"), "tavern_cellar.scene_bgm", "cellar")
+	eq(a.node_music("x", "arrival.cg"), "", "unhooked background keeps current music")
+	eq(a.combat_music("enc_cellar_ambush"), "cellar_ambush.combat_bgm", "named encounter")
+	eq(a.combat_music("enc_somewhere_else"), "skirmish.combat_bgm", "default combat")
+	eq(a.node_ambience("s05_nsfw_beats__dance_watch", "intimate"), "candlelight.intimate_ambience", "intimate default")
+	eq(a.node_ambience("s02_common_room__x", "dialogue"), "", "no ambience outside intimate nodes")
+	eq(a.ui_sfx("dice"), "dice.ui_sfx", "ui dice")
+	eq(a.label("silverbranch_tavern.scene_bgm.night"), "银枝酒馆·炉火夜曲", "zh label")
+
+
+func test_chained_packs_inherit_audio() -> void:
+	var a := _load("ch03_saltmist_harbor").audio
+	ok(a.parent != null and a.parent.parent != null, "ch03 -> ch02 -> ch01")
+	eq(a.map_music("ch03"), "saltmist_harbor.scene_bgm", "own map")
+	eq(a.combat_music("enc_blacktide_raid"), "blacktide_raid.combat_bgm", "own combat")
+	eq(a.ui_sfx("click"), "click.ui_sfx", "ui inherited from ch01")
+	eq(a.resolve("click.ui_sfx").source, "placeholder", "inherited slot resolves")
+	ok(a.stream("click.ui_sfx") != null, "inherited stream renders")
+	eq(a.node_music("s07_blacktide__x", "blacktide_deck.scene_bg"), "blacktide.scene_bgm", "node prefix hook")
+	eq(a.node_music("s04_brom__x", "broken_mast_pit.scene_bg"), "broken_mast.scene_bgm", "background prefix covers variants")
+
+
+func test_placeholder_streams_loop_seamlessly() -> void:
+	var a := _load("ch01_elven_border_tavern").audio
+	var st := a.stream("silverbranch_tavern.scene_bgm")
+	ok(st is AudioStreamWAV, "placeholder is a WAV stream")
+	if st is AudioStreamWAV:
+		var w := st as AudioStreamWAV
+		eq(w.loop_mode, AudioStreamWAV.LOOP_FORWARD, "bgm loops")
+		eq(w.data.size(), 8 * AudioSynth.RATE * 2, "8 s of 16-bit mono")
+		var first := w.data.decode_s16(0)
+		var last := w.data.decode_s16(w.data.size() - 2)
+		ok(absi(first - last) < 2500, "loop seam is continuous (%d vs %d)" % [first, last])
+		ok(a.stream("silverbranch_tavern.scene_bgm") == st, "cached")
+	var click := a.stream("click.ui_sfx")
+	ok(click is AudioStreamWAV and (click as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_DISABLED, "ui sfx is one-shot")
+
+
+func test_every_preset_renders() -> void:
+	for preset in AudioSynth.PRESETS:
+		var w := AudioSynth.render({"preset": preset, "seconds": 2}, "t")
+		ok(w.data.size() > 0, "%s has samples" % preset)
+		eq(w.loop_mode == AudioStreamWAV.LOOP_FORWARD, preset in AudioSynth.LOOPING, "%s loop mode" % preset)
+	var a := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
+	var b := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
+	eq(a.data, b.data, "deterministic per seed key")
+
+
+func test_license_rules() -> void:
+	var a := AudioResolver.new()
+	a.load_manifest({"schema": AudioResolver.SCHEMA, "slots": [
+		{"id": "x.scene_bgm", "subject": "x", "type": "scene_bgm", "status": "selected", "file": "bgm/x__scene_bgm__v1.ogg", "label": "甲"},
+		{"id": "y.scene_bgm", "subject": "y", "type": "scene_bgm", "status": "candidate", "file": "bgm/y__scene_bgm__v1.ogg", "label": "乙",
+			"license": {"spdx": "unknown", "author": "someone"}},
+		{"id": "z.scene_bgm", "subject": "z", "type": "scene_bgm", "status": "candidate", "file": "bgm/z__scene_bgm__v1.ogg", "label": "丙",
+			"license": {"spdx": "CC-BY-4.0", "author": "someone"}},
+		{"id": "w.scene_bgm", "subject": "w", "type": "scene_bgm", "status": "selected", "file": "bgm/w__scene_bgm__v1.ogg", "label": "丁",
+			"license": {"spdx": "CC0-1.0", "author": "someone", "source_url": "https://example.org/w"}},
+		{"id": "v.ui_sfx", "subject": "v", "type": "scene_bgm", "status": "needed", "label": "戊"},
+	]})
+	var joined := "\n".join(a.errors)
+	ok(joined.contains("x.scene_bgm has a file but no license"), "file without license rejected")
+	ok(joined.contains("y.scene_bgm license unknown"), "non-redistributable license rejected")
+	ok(joined.contains("z.scene_bgm license CC-BY-4.0 needs source_url"), "CC-BY needs source")
+	ok(not joined.contains("w.scene_bgm"), "CC0 with source is fine")
+	ok(joined.contains("v.ui_sfx id does not match type"), "id/type mismatch")
+
+
+func test_missing_file_falls_back_to_placeholder() -> void:
+	var a := AudioResolver.new()
+	a.audio_dir = "res://nowhere"
+	a.load_manifest({"schema": AudioResolver.SCHEMA, "slots": [
+		{"id": "x.combat_bgm", "subject": "x", "type": "combat_bgm", "status": "selected", "file": "bgm/x__combat_bgm__v1.ogg", "label": "甲",
+			"license": {"spdx": "original", "author": "我们"}}]})
+	eq(a.errors, [], "valid manifest")
+	eq(a.resolve("x.combat_bgm").source, "placeholder", "declared but file missing -> placeholder")
+	eq(a.resolve("x.combat_bgm.variant").slot.get("id", ""), "x.combat_bgm", "variant falls back to bare id")
+	eq(a.resolve("nobody.combat_bgm").source, "", "undeclared -> nothing")
+	ok(a.stream("x.combat_bgm") is AudioStreamWAV, "renders the combat placeholder")
+
+
+func test_audio_bus_settings_and_cues() -> void:
+	var bus = load("res://scripts/autoload/audio_bus.gd").new()
+	bus._ready()
+	var path := "user://test_audio_settings.cfg"
+	bus.music_volume = 0.25
+	bus.sfx_volume = 0.0
+	bus.muted = true
+	bus.save_settings(path)
+	bus.music_volume = 1.0
+	bus.muted = false
+	bus.load_settings(path)
+	eq(bus.music_volume, 0.25, "music volume persisted")
+	eq(bus.sfx_volume, 0.0, "sfx volume persisted")
+	eq(bus.muted, true, "mute persisted")
+	ok(AudioServer.is_bus_mute(0), "master muted")
+	ok(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) - linear_to_db(0.25)) < 0.01, "music bus volume")
+	eq(AudioServer.get_bus_send(AudioServer.get_bus_index("Ambience")), &"Music", "ambience follows the music slider")
+	DirAccess.remove_absolute(path)
+	bus.muted = false
+	bus.apply_settings()
+	bus.bind(_load("ch01_elven_border_tavern").audio)
+	bus.on_map("ch01")
+	eq(bus.current.music, "silverbranch_tavern.scene_bgm.night", "map music")
+	bus.on_node({"id": "s06_cellar_fight__a", "type": "dialogue", "background": "tavern_cellar.scene_bg"})
+	eq(bus.current.music, "tavern_cellar.scene_bgm", "cellar music")
+	bus.on_combat("enc_cellar_ambush")
+	eq(bus.current.music, "cellar_ambush.combat_bgm", "combat music")
+	bus.on_node({"id": "s06_cellar_fight__b", "type": "dialogue", "background": "arrival.cg"})
+	eq(bus.current.music, "tavern_cellar.scene_bgm", "back to scene music after combat")
+	bus.on_node({"id": "s05_nsfw_beats__dance_watch", "type": "intimate", "background": "sera_dance.cg"})
+	eq(bus.current.ambience, "candlelight.intimate_ambience", "intimate ambience")
+	ok(bus.now_playing().contains("烛光低语") and bus.now_playing().contains("占位音"), "now playing names the placeholder")
+	bus.on_node({"id": "s05_nsfw_beats__after", "type": "dialogue", "background": "tavern_backyard.scene_bg.night"})
+	eq(bus.current.ambience, "", "ambience stops after the intimate node")
+	bus.stop_all()
+	bus.free()
