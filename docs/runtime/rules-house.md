@@ -1,0 +1,58 @@
+# House rules (not SRD)
+
+ero-game layers these on SRD 5.1. All are data-driven by the pack, and each one has an entry in the in-game wiki marked "house rule".
+
+## Charm and stamina
+
+- **Charm** (0+): every 20 Charm adds +1 to all Charisma checks, max +3. It does not apply to attacks or saves.
+- **Stamina** (default 10/10): spent by intimate-scene options and some story actions. At 0 the character is *Spent*: disadvantage on Strength, Dexterity and Constitution checks. A long rest restores it.
+
+## Intimate scenes
+
+Node `type: "intimate"`, part of the main flow with no toggle. The validator requires:
+
+- `consent: true`, at least 2 `participants`, all of them adult characters (age 18+, never monsters)
+- play-style `tags` (e.g. `playful`, `game`, `power_play`, `corruption`), counted per run in `flags._intimacy_tags` so the Studio can measure variety
+- at least one numeric effect somewhere: stamina cost, charm/stat changes, modifiers, affinity, reputation or alignment
+
+Options may cost `stamina_cost` (the PC pays it, and so does any participating companion), may call for a check, and may branch on the moral die. `afterglow` effects apply after any option. Affinity of 10+ with a partner gives advantage on checks in that scene.
+
+## Morality
+
+- **Alignment axes** `good_evil` and `law_chaos`, each from -100 to 100. At ±25 or beyond, the SRD alignment name shifts (e.g. Neutral Evil). Path label: heroic (≥50), decent, pragmatic, ruthless, villainous (≤-50).
+- **Reputation** per pack faction, from -100 to 100. Tiers: Hated (below -60), Distrusted (below -20), Neutral, Trusted (20+), Revered (60+). Every 20 points is ±1 on Charisma checks with that faction's members (max ±3).
+- **NPC `values`** (e.g. `{"good_evil": 1}`): (alignment × value) / 50 summed over axes, as a ±2 Charisma bonus. This is how a good NPC cools toward an evil PC, and how an evil NPC warms to one.
+- **Mutually exclusive branches:** choices that share an `exclusive` group. Picking one records `exclusive[group] = choice id` and hides or locks the others for the rest of the run. Requirements `exclusive_open` and `exclusive_is` let later content branch on it.
+- **Conditional effects:** `{"kind": "if", "requires": [...], "then": [...], "else": [...]}`, e.g. a lawful companion leaves if she watched you rob the tavern.
+
+Heroic, grey and villainous routes are all fully playable, including their adult content. Every participant is a consenting adult on every route.
+
+## Moral die (locked mechanic)
+
+Rolled alongside the d20 of a check (`check.moral`), or alone on a choice (`choice.moral` / `moral_branches`) or a `type: "moral"` node.
+
+```
+moral total = signed die + alignment/25 + lean + "moral" modifiers + companion pull
+```
+
+| Term | Rule |
+| --- | --- |
+| Signed die | Pack `moral_die` (default `1d6`), mapped around 0. A d6 gives -2, -1, 0, 0, +1, +2 |
+| Alignment | Value on the configured `axis` / 25, truncated toward 0 (-4..+4) |
+| Lean | `moral.lean` on the choice: the player's stated intent (e.g. "Spare her" +2) |
+| Modifiers | Modifier keys `moral` / `moral.<axis>` (e.g. a corruption afterglow −1) |
+| Companion pull | Each party companion with affinity 5+ whose `values` has the axis adds ±1 by its sign (cap ±2) |
+
+The total is looked up in a band table: inline `moral.table`, a named table in manifest `moral_tables`, or the default (≤-3 evil, -2..+2 grey, ≥+3 heroic). The d20 still decides success or failure; the branch decides **how** it plays out. Branch outcomes live in `moral_branches: {heroic, grey, evil}` inside the success/failure outcome (or on the choice), and apply after the base outcome. A branch's `next` overrides the base `next`; a missing branch falls back to `grey`, then to the base outcome alone.
+
+## Companion modes
+
+| Mode | In combat | On the map |
+| --- | --- | --- |
+| follow | Focus-fires the PC's last target; heals any ally under 25% | Trails behind the PC |
+| attack | Hunts the weakest enemy using the highest expected-damage option; heals only downed allies | Ranges ahead toward hostile hotspots |
+| defend | Guards the PC (Protection reaction: disadvantage on the first attack against the PC each round); heals the PC under 50%; strikes whoever hit the PC | Sticks at the PC's side |
+
+## Defeat
+
+A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.

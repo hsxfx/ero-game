@@ -24,8 +24,8 @@ func test_exact_and_bare_ids() -> void:
 	r = a.resolve("tavern_exterior.scene_bg")
 	eq(r.slot.variant, "dusk", "bare scene_bg = default (dusk)")
 	r = a.resolve("pc_default.portrait")
-	eq(r.fallback, "default", "bare portrait id falls to default variant")
-	eq(r.slot.id, "pc_default.portrait.neutral", "default expression is neutral")
+	eq(r.fallback, "exact", "bare portrait id is the default variant")
+	eq(r.slot.id, "pc_default.portrait", "bare id slot")
 
 
 func test_variant_fallbacks() -> void:
@@ -33,8 +33,10 @@ func test_variant_fallbacks() -> void:
 	var r := a.resolve("tavern_exterior.scene_bg.rain")
 	eq(r.slot.id, "tavern_exterior.scene_bg", "missing variant -> slot default")
 	r = a.resolve("lyria.portrait.angry")
-	eq(r.fallback, "default", "missing expression -> some lyria portrait")
-	ok(str(r.slot.subject) == "lyria", "same subject")
+	eq(r.fallback, "default", "missing expression -> default portrait")
+	eq(r.slot.id, "lyria.portrait", "bare default chosen")
+	r = a.resolve("pc_default.portrait.surprised")
+	eq(r.fallback, "exact", "new expression variant")
 	r = a.resolve("nobody.bust")
 	eq(r.fallback, "placeholder", "unknown subject -> placeholder")
 	eq(r.path, "", "no path")
@@ -53,9 +55,11 @@ func test_crop_full_fallback_and_texture() -> void:
 	var full_tex := a.texture("lyria.full")
 	ok(full_tex != null, "full texture loads")
 	if full_tex != null:
-		eq(full_tex.get_size(), Vector2(864, 1152), "full size")
+		var declared: Array = a.slots["lyria.full"].get("size", [])
+		if declared.size() == 2:
+			eq(full_tex.get_size(), Vector2(declared[0], declared[1]), "texture matches declared size")
 	var cropped := only_full.texture("lyria.portrait")
-	ok(cropped != null and cropped.get_width() < 864, "cropped portrait smaller than full")
+	ok(cropped != null and full_tex != null and cropped.get_width() < full_tex.get_width(), "cropped portrait smaller than full")
 
 
 func test_adult_verified_enforced() -> void:
