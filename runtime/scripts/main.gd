@@ -336,6 +336,9 @@ func _show_game_over() -> void:
 
 
 func _new_game() -> void:
+	if not Game.boot_start_pack():
+		_toast("内容包载入失败：%s" % "; ".join(Game.load_errors))
+		return
 	creation.open(Game.pack, Game.pack.default_pc_id())
 
 
