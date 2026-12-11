@@ -1,0 +1,941 @@
+{
+  "id": "s09_masque",
+  "title": "假面舞会",
+  "location": "regent_ballroom",
+  "art": "regent_ballroom.scene_bg",
+  "nodes": [
+    {
+      "id": "ball",
+      "lines": [
+        {
+          "text": "摄政府的舞厅里挂满了白纱，每根柱子上都钉着一只银隼。客人们戴着面具，跳舞的时候不说名字，只说真话——请帖上是这么写的，可没人当真。"
+        },
+        {
+          "text": "门口的侍从托着一盘面具：白隼、黑鸦、银狐。「客人，五金一副。不戴的，只能站在墙边。」"
+        },
+        {
+          "text": "罗薇娜没有戴面具。她站在二楼的栏杆边，左手的鹰猎手套上站着那只白隼，看着楼下的每一个人。"
+        },
+        {
+          "text": "阿尔蒂娜站在你身边，穿着一件借来的深蓝礼服，浑身不自在，一只手一直摸向腰间——那里本该挂着剑。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我替你看着门。你去跳。……跟谁跳都行，我说真的。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "乐声起来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mb_mask",
+          "text": "买一副黑鸦面具戴上。",
+          "price": 5,
+          "requires": [
+            {
+              "flag": "ball_masked_done",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "ball_masked_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "crow_mask",
+              "label": "黑鸦面具",
+              "applies": "skill:deception",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "ball_masked"
+        },
+        {
+          "id": "mb_listen",
+          "text": "[察觉] 贴着柱子，往二楼栏杆底下挪，听罗薇娜和她身边那个老学士在说什么。",
+          "requires": [
+            {
+              "flag": "ball_listened",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_ball_listen",
+            "skill": "perception",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "ball_heard",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ball_listened",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_tower_stair",
+                  "value": true
+                },
+                {
+                  "op": "modifier",
+                  "id": "tower_plan",
+                  "label": "听到了今夜的布防",
+                  "applies": "initiative",
+                  "value": 3,
+                  "duration": {
+                    "unit": "long_rest",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "ball_seen",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ball_listened",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "mb_aldina",
+          "text": "把手伸给阿尔蒂娜：「我不会跳。你也不会。正好。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "ball_aldina_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "aldina_dance"
+        },
+        {
+          "id": "mb_cassian",
+          "text": "舞池那头，一个戴银隼半面具的男人冲你举了举杯。",
+          "requires": [
+            {
+              "flag": "cassian_met",
+              "eq": true
+            },
+            {
+              "flag": "ball_cassian_done",
+              "eq": false
+            },
+            {
+              "relationship": "cassian",
+              "gte": 1
+            }
+          ],
+          "hidden": true,
+          "goto": "cassian_balcony"
+        },
+        {
+          "id": "mb_rowena",
+          "text": "罗薇娜的侍从穿过人群，在你耳边说：「夫人在书房等你。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "regent_job",
+              "eq": true
+            },
+            {
+              "flag": "ball_rowena_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "rowena_study"
+        },
+        {
+          "id": "mb_rowena_hero",
+          "text": "罗薇娜从二楼走了下来。她腰间挂着一串钥匙，其中一把是黑铁的。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "ball_rowena_done",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "rowena_dance"
+        },
+        {
+          "id": "mb_leave",
+          "text": "把面具放回侍从的托盘上。今夜真正要说的话，不在这里说。",
+          "goto": "ball_end"
+        }
+      ]
+    },
+    {
+      "id": "ball_masked",
+      "lines": [
+        {
+          "text": "黑鸦面具的羽毛扎得你脸颊发痒。可戴上它以后，你发现自己说谎的时候，连自己都快信了。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "ball_heard",
+      "lines": [
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "弩机后面留葛文一个人就够了。暗梯从柴房上去，那条路我只告诉过你，学士。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "夫人放心。书上说，知道路的人越少，路越安全。"
+        },
+        {
+          "text": "你把柴房、暗梯、葛文这三个词，一个一个记住了。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "ball_seen",
+      "lines": [
+        {
+          "text": "你挪到第三根柱子的时候，那只白隼忽然转过头，金色的眼睛盯住了你。"
+        },
+        {
+          "text": "罗薇娜顺着隼的目光看下来，冲你举了举杯。你什么都没听见。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "aldina_dance",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_aldina_done",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "aldina",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "text": "她把手搭在你肩上，像搭在盾沿上一样，一板一眼。第一步就踩了你的脚。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……我说过我不会。"
+        },
+        {
+          "text": "第二步她又踩了。第三步，她不看脚了，抬起头看你。从那一步起，她没再踩过。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "晨曦堂的规矩，受封之后不许跳舞。说是心会乱。",
+          "requires": [
+            {
+              "flag": "aldina_lover5",
+              "eq": ""
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "心乱了。……我不在乎了。",
+          "requires": [
+            {
+              "flag": "aldina_lover5",
+              "eq": ""
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我昨晚睡着了。今晚我想跳舞。明天我想把那只盘子从弩上撬下来。……我好像突然什么都想要了。",
+          "requires": [
+            {
+              "flag": "aldina_lover5",
+              "eq": "dawn"
+            }
+          ]
+        },
+        {
+          "text": "门口的葳恩冲你竖了个大拇指，又假装在看天花板。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "一曲终了，她没有松手。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "cassian_balcony",
+      "nsfw": {
+        "beat": "nsfw_cassian_balcony",
+        "tags": [
+          "tease",
+          "kiss",
+          "masquerade",
+          "discreet"
+        ]
+      },
+      "lines": [
+        {
+          "text": "阳台上没有别人。卡西安靠着栏杆，面具推到了额头上，露出一双深褐色的眼睛。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "观众。今晚我没打架，所以你得陪我说点别的。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "你在沙场上看见我的脸了。你知道我像谁。……她就在楼上，看了我一晚上，没认出来。",
+          "requires": [
+            {
+              "flag": "cassian_secret",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "我在这座城里赢了五十场，只为有一天能站到她面前。今天我站了。她问我是哪家的公子。",
+          "requires": [
+            {
+              "flag": "cassian_secret",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "他摘下一边手套——他说真话的时候才这么做——把手放在你手背上。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "我想吻你。只是吻。你可以说不，我照样给你倒酒；你也可以说别的，我听着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cb_yes",
+          "text": "「吻吧。我看你摘那只手套，看了一晚上。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "cassian",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "cassian_kissed",
+              "value": true
+            }
+          ],
+          "goto": "cassian_kiss",
+          "role": "accept"
+        },
+        {
+          "id": "cb_ask",
+          "text": "[说服] 拿走他手里的酒杯：「换我问你：面具底下那张脸，今晚想让谁看见？」",
+          "check": {
+            "id": "chk_cassian_ask",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "cassian",
+            "success": {
+              "goto": "cassian_kiss",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "cassian",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "cassian_kissed",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "cassian_trusts",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "cassian_drink",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "cassian",
+                  "delta": 1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "cb_drink",
+          "text": "「先倒酒。吻的事，等你摘下另一只手套再说。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "cassian",
+              "delta": 2
+            }
+          ],
+          "goto": "cassian_drink",
+          "role": "alternate"
+        },
+        {
+          "id": "cb_no",
+          "text": "「不了。今晚我的心思在塔上。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "cassian",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "cassian_declined",
+              "value": true
+            }
+          ],
+          "goto": "cassian_no",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "cassian_kiss",
+      "nsfw": {
+        "beat": "nsfw_cassian_balcony",
+        "tags": [
+          "kiss",
+          "discreet",
+          "afterglow"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_cassian_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "他吻得很慢，像在沙场上绕着对手走圈，一步一步试探你的底。楼下的乐声换了一支曲子，他没停。"
+        },
+        {
+          "text": "分开的时候，他把面具摘下来，扣在你脸上。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "借你。今晚有人问你是谁，你就说是假面。"
+        },
+        {
+          "text": "他从阳台翻了下去，落在花园里，冲你鞠了一躬。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "cassian_drink",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_cassian_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "他大笑，给你倒了满满一杯。你们靠着栏杆，看楼下的人跳舞，他一个一个给你讲他们的丑事，讲得你差点把酒喷出来。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "……谢谢你没急着走，观众。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "cassian_no",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_cassian_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "他把手套戴了回去，耸耸肩。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "塔上。好。那我替你在这儿多喝一杯。"
+        },
+        {
+          "text": "他把面具拉回脸上，回到了舞池里。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_study",
+      "nsfw": {
+        "beat": "nsfw_rowena_study",
+        "tags": [
+          "power_play",
+          "bargain",
+          "discreet"
+        ]
+      },
+      "lines": [
+        {
+          "text": "罗薇娜的书房没有一本闲书，墙上全是地图。她把那只白隼放回架子上，摘下了鹰猎手套——你第一次看见她的左手，手背上有一道很旧的刀疤。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人。封地的事，我们谈得太快了。今晚我想谈慢一点。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "我要一个不会背叛我的人。床上和账上，我都要确认。你愿意，就把门关上；你想停，说「封账」，我就停。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "不愿意也行。门开着，我们谈今夜的布防——账照样算，地照样分。"
+        },
+        {
+          "text": "她把一杯酒推到桌沿，正好在那张画着河湾的地图上。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rs_yes",
+          "text": "把门关上：「那就确认。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "rowena_lover",
+              "value": true
+            }
+          ],
+          "goto": "rowena_night",
+          "role": "accept"
+        },
+        {
+          "id": "rs_lever",
+          "text": "[欺瞒] 「确认之前，先把河湾那块地改成整条河。」",
+          "check": {
+            "id": "chk_rowena_lever",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "rowena",
+            "success": {
+              "goto": "rowena_night",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "rowena",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -3
+                },
+                {
+                  "op": "flag",
+                  "id": "rowena_lover",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "rowena_river",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 50
+                }
+              ]
+            },
+            "failure": {
+              "goto": "rowena_business",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "rowena",
+                  "delta": -1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "rs_business",
+          "text": "让门开着，在地图前坐下：「谈布防。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "knows_tower_stair",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 1
+            }
+          ],
+          "goto": "rowena_business",
+          "role": "alternate"
+        },
+        {
+          "id": "rs_no",
+          "text": "「我替你守弩。别的，不在账上。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "rowena_cool",
+              "value": true
+            }
+          ],
+          "goto": "rowena_no",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "rowena_night",
+      "nsfw": {
+        "beat": "nsfw_rowena_study",
+        "tags": [
+          "power_play",
+          "discreet",
+          "afterglow"
+        ]
+      },
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她连这件事都像签字：先问，再落笔，每一笔都看着你的眼睛。"
+        },
+        {
+          "text": "烛台烧短了一截。后来她坐在桌沿，把手套重新戴上，手指一根一根扣好。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "确认了。……很久没有人让我想多留一刻了。"
+        },
+        {
+          "text": "她在那张地图上，把河湾的圈画大了一点。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_business",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她把那杯酒收了回去，铺开一张隼塔的剖面图，一层一层讲给你听：哪里放人，哪里放弩，哪里有一条暗梯。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "你是我见过最省事的客人。"
+        },
+        {
+          "text": "你听不出来这是夸还是骂。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_no",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她点点头，好像早就算到了。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "不在账上。好。"
+        },
+        {
+          "text": "她把白隼重新架回手套上。从这一刻起，她看你的眼神，和看一架弩没什么两样。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_dance",
+      "lines": [
+        {
+          "text": "你在楼梯口截住了她：「夫人，跳一支？」"
+        },
+        {
+          "text": "她看了你一眼，把白隼交给侍从，搭上了你的手。她跳得很好，每一步都像算过。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人，你在我的地图上按过一只手。我记得那只手。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rd_pick",
+          "text": "[巧手] 转第三个圈的时候，手指勾向她腰间那把黑铁钥匙。",
+          "check": {
+            "id": "chk_rowena_pick",
+            "skill": "sleight_of_hand",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "rowena",
+            "success": {
+              "goto": "rowena_picked",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "knows_tower_stair",
+                  "value": true
+                },
+                {
+                  "op": "item",
+                  "id": "tower_key",
+                  "qty": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "rowena_caught",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "tower_alerted",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rd_talk",
+          "text": "「夫人。那一箭射出去，你在账上怎么写死掉的人？」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": -1
+            }
+          ],
+          "goto": "rowena_talked"
+        }
+      ]
+    },
+    {
+      "id": "rowena_picked",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "一曲终了，她松开你的手。你的另一只手里，多了一把带着她体温的黑铁钥匙。"
+        },
+        {
+          "text": "她没有发现。或者她发现了，只是想看看你能走多远。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_caught",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "text": "她的手先你一步按住了钥匙。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人。我的时间按刻算，我的钥匙按命算。"
+        },
+        {
+          "text": "她松开你，冲楼上的侍卫打了个手势。今夜塔上会多一个人。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "rowena_talked",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "ball_rowena_done",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "写成「代价」。一笔，不分人头。"
+        },
+        {
+          "text": "她松开你的手，回到了楼上。"
+        },
+        {
+          "text": "你在楼梯底下站了一会儿。"
+        }
+      ],
+      "next": "ball"
+    },
+    {
+      "id": "ball_end",
+      "lines": [
+        {
+          "text": "舞厅里的乐声还在响。塔顶那架弩的影子落在白纱上，一动不动。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ball_back",
+          "text": "走出摄政府。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "masque_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

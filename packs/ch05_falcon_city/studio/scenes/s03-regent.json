@@ -1,0 +1,586 @@
+{
+  "id": "s03_regent",
+  "title": "白隼厅",
+  "location": "falcon_hall",
+  "art": "falcon_hall.scene_bg",
+  "nodes": [
+    {
+      "id": "audience",
+      "lines": [
+        {
+          "text": "白隼厅里没有王座，只有一张很长的黑木桌，桌上摊着一张巨大的地图——银枝林被人用红墨水圈了起来。"
+        },
+        {
+          "text": "桌子尽头坐着一个女人，黑发盘成一丝不乱的髻，左手戴着一只黑色的鹰猎手套，手套上站着一只真正的白隼。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人。灰烬渡口的结界石，盐雾港的结界石，沉钟岛上那些被献给钟的结界石——最后都到了我这里。你一路上经手的，我都替你记着。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "你砸了沉钟。很好，那口钟浪费了太多石头。",
+          "requires": [
+            {
+              "flag": "chapter4_ending",
+              "eq": "hero_bell_silenced"
+            }
+          ]
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "你替钟母收过钟税。我欣赏会收账的人。",
+          "requires": [
+            {
+              "flag": "chapter4_ending",
+              "eq": "villain_marta_hand"
+            }
+          ]
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "你是沉钟岛的新主人。我们都是替别人管着一块地方的人。",
+          "requires": [
+            {
+              "flag": "chapter4_ending",
+              "eq": "villain_bell_queen"
+            }
+          ]
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "精灵的结界迟早会塌。与其塌在别人手里，不如塌在我手里。破界弩今夜开弦，一箭射穿结界，银枝林以南的土地，就是白隼城的。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "我要一个人替我守住那架弩，直到它开弦。报酬是一块封地，就在结界后面。"
+        },
+        {
+          "text": "莉瑞娅的手按上了弓。她的指节白得像骨头。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "白隼歪着头看你，眼睛是金色的，一眨不眨。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aud_refuse",
+          "text": "把手按在地图上，正好盖住那个红圈：「这一箭，射不出去。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "met_regent",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "regent_hostile",
+              "value": true
+            }
+          ],
+          "goto": "aud_refused"
+        },
+        {
+          "id": "aud_accept",
+          "text": "「封地要靠河。」在地图上结界后面那片河湾，点了一下。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "met_regent",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "regent_job",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": -3
+            }
+          ],
+          "goto": "aud_accepted"
+        },
+        {
+          "id": "aud_balance",
+          "text": "[说服·道德骰] 「摄政，算账的人都知道：一场仗的账，从来不会只有一个人付。」",
+          "check": {
+            "id": "chk_regent_bargain",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "rowena",
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "aud_refused",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "hero"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_regent",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ledger",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "aud_grey",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "met_regent",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ledger",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "aud_accepted",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "villain"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_regent",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "regent_job",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ledger",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "aud_threat",
+          "text": "[威吓] 一把抓住白隼的脚绳：「你的鸟飞不过我的剑。你的弩也一样。」",
+          "check": {
+            "id": "chk_regent_threat",
+            "skill": "intimidation",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "rowena",
+            "success": {
+              "goto": "aud_flinch",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "path",
+                  "value": "hero"
+                },
+                {
+                  "op": "flag",
+                  "id": "met_regent",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "regent_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_tower_stair",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "aud_thrown",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "met_regent",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "regent_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "tower_alerted",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aud_refused",
+      "lines": [
+        {
+          "text": "罗薇娜没有生气。她只是把白隼从手套上放飞，看着它在厅里绕了一圈，落回窗台。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "可惜。你会是个好封臣。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "申时到此为止。客人，出门左转。"
+        },
+        {
+          "text": "你出门的时候，听见她在跟书记官说：「把这个人的名字，记在今夜的值守单上——敌方那一栏。」"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_accepted",
+      "lines": [
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "靠河。好眼光。"
+        },
+        {
+          "text": "她用羽毛笔在地图上那片河湾画了一个小圈，旁边写上了你的名字。字很好看。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "今夜子时，隼塔。别迟到——我按刻算。"
+        },
+        {
+          "text": "莉瑞娅转身走出了白隼厅。她没有摔门，可那扇门关上的声音，比摔还响。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "白隼在窗台上抖了抖羽毛。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_grey",
+      "lines": [
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "说得对。所以我把账算得很细。"
+        },
+        {
+          "text": "她顺手推过来一本账册：灰烬渡口、盐雾港、沉钟岛，每一批结界石的进货价、经手人，最后都汇到同一个签名——一个用墨水画的小小线团。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "卖石头给我的人，叫「织主」。我从没见过他。我只知道，他的价钱一次比一次高。"
+        },
+        {
+          "text": "她合上账册，好像刚才什么也没给你看过。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_flinch",
+      "lines": [
+        {
+          "text": "白隼尖叫着扑腾起来，罗薇娜的手套一紧，硬生生把它按了回去。她第一次抬起眼睛，正眼看你。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "……放手，客人。"
+        },
+        {
+          "text": "你松了手。她身后的侍从吓得碰翻了一卷图纸——隼塔的剖面图，一条暗梯从塔底一直画到弩机下面。你记住了。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_thrown",
+      "lines": [
+        {
+          "text": "你的手刚碰到脚绳，白隼就啄穿了你的手背，两个白隼卫一左一右扭住了你的胳膊。"
+        },
+        {
+          "text": "他们把你拖出白隼厅，扔在台阶底下，当着整条街的人。一个卫兵往你身上啐了一口。"
+        },
+        {
+          "text": "今夜隼塔上会多一个人等你。至少你还活着。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_after",
+      "lines": [
+        {
+          "text": "回到客栈，伙伴们各有各的脸色。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你在那个红圈上按了一下。……谢谢。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "一块封地。啧，我这辈子都没见过封地长什么样。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "射穿结界？那河里的鱼还能往北游吗？",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你点了那片河湾。我的誓约，不替侵略者守弩。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "封地！合伙人，我要一座带塔的。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "regent_job",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，那只白隼看你的样子，和葳……和我看你的样子不一样。它在估价。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "窗外，塔顶的油布被风掀起一角，露出底下黑漆漆的弩臂。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aft_go",
+          "text": "把白隼厅的冷气抖掉，走回白石街上。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_city:hub"
+        },
+        {
+          "id": "aft_go_hero",
+          "text": "冲阿尔蒂娜点点头：「今夜，那架弩开不了弦。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_city:hub"
+        },
+        {
+          "id": "aft_go_aldina_leaves",
+          "text": "看着阿尔蒂娜背起盾，走回她出发的那条街。你没有叫住她。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch5",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -2
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

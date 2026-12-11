@@ -1,0 +1,801 @@
+{
+  "id": "s08_quarter",
+  "title": "混血巷",
+  "location": "halfblood_lane",
+  "art": "halfblood_lane.scene_bg",
+  "nodes": [
+    {
+      "id": "quarter",
+      "lines": [
+        {
+          "text": "混血巷是城西一条窄巷，两边的楼挤得几乎碰头，晾衣绳从这边的窗户拉到那边的窗户，挂满了被单。住在这里的人一半是精灵的血，一半是人类的。"
+        },
+        {
+          "text": "巷口拦着白隼卫。一个军士站在木箱上念告示：「凡银枝之裔，日落前出城。逾时不出者，以敌谍论。」"
+        },
+        {
+          "text": "葳恩在巷口站住了。她抬头看着那些晾衣绳，看了很久。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……老大。我在这条巷子里长大的。我娘给整条巷子洗衣裳。那根晾衣绳上的铁钩，是我十岁那年钉的。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "人群里有人在哭，有人在骂。一个老妇人抱着一块搓衣板坐在台阶上，谁拉她都不走。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "q_smuggle",
+          "text": "[隐匿] 趁白隼卫换岗，从运河边的水门把人一批一批带出去。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_quarter_smuggle",
+            "skill": "stealth",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "q_saved",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "refugees_saved",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": 3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "q_half",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "refugees_saved",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "tower_alerted",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "q_bribe",
+          "text": "把二十金塞进军士的袖子里：「日落还早。你的告示，晚点念完。」",
+          "price": 20,
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -20
+            },
+            {
+              "op": "flag",
+              "id": "refugees_saved",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            }
+          ],
+          "goto": "q_saved"
+        },
+        {
+          "id": "q_rally",
+          "text": "[说服] 跳上另一只木箱：「这条巷子在城墙里站了一百年。今天，它不走。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_quarter_rally",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "q_rallied",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "quarter_rallied",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "q_beaten",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "q_fire",
+          "text": "[道德骰] 摄政需要一个开战的理由。一场「精灵细作放的火」，正好。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_quarter_fire",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "q_no_fire",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 10
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "q_warehouse",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "quarter_scorched",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 20
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "q_burned",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "quarter_burned",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 30
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "rowena",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "q_extort",
+          "text": "[威吓] 「出城要通行条。通行条，我这儿有。一人五金。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_quarter_extort",
+            "skill": "intimidation",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "q_extorted",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 40
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -4
+                }
+              ]
+            },
+            "failure": {
+              "goto": "q_spat",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 10
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "q_list",
+          "text": "从军士手里接过巷子的户籍册：「这份名单，我替摄政府保管。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "item",
+              "id": "quarter_list",
+              "qty": 1
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            }
+          ],
+          "goto": "q_listed"
+        }
+      ]
+    },
+    {
+      "id": "q_saved",
+      "lines": [
+        {
+          "text": "天黑前，最后一船人从水门漂了出去。那个抱搓衣板的老妇人是最后一个上船的，她把搓衣板塞给了你。"
+        },
+        {
+          "text": "搓衣板的背面刻着一道一道的横线，旁边写着名字。最矮的那道线旁边，写着「葳恩，五岁」。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "白隼卫的军士数了数空掉的屋子，往告示上啐了一口。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_half",
+      "lines": [
+        {
+          "text": "第三船人刚出水门，就被巡河的白隼卫看见了。哨子响成一片，你拽着最后几个人跳进了运河。"
+        },
+        {
+          "text": "大部分人出去了。可今夜塔上的人，会知道有人在跟摄政作对。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_rallied",
+      "lines": [
+        {
+          "text": "没有人走。卖鱼的、补鞋的、抱着搓衣板的老妇人，一个一个站到了巷口，站成一堵墙。"
+        },
+        {
+          "text": "军士看着那堵墙，看了很久，把告示卷起来塞进了怀里：「日落前……我会回来的。」"
+        },
+        {
+          "text": "今夜要是你去塔上，这条巷子会替你看着白隼卫的后门。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_beaten",
+      "lines": [
+        {
+          "text": "你的话被一记矛杆打断了。白隼卫冲进人群，几个年轻人被按在地上。"
+        },
+        {
+          "text": "人们还是一个一个出了城。走之前，有人冲你点了点头，有人没有。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_no_fire",
+      "lines": [
+        {
+          "text": "火石擦了三下，你没有点下去。"
+        },
+        {
+          "text": "那个抱搓衣板的老妇人一直看着你。最后你把火石揣回怀里，从军士那儿收了十金的「巡巷费」，走了。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_warehouse",
+      "lines": [
+        {
+          "text": "你烧的是巷尾的空货栈。火光冲天，白隼卫吹着哨子往巷子里冲，人们抱着孩子往外跑。"
+        },
+        {
+          "text": "第二天的告示上写着：「精灵细作纵火」。摄政府给你送来二十金，没有署名。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_burned",
+      "lines": [
+        {
+          "text": "你点的是晾衣绳。火顺着被单从这扇窗烧到那扇窗，一整条巷子，像一根被点着的引线。"
+        },
+        {
+          "text": "天亮的时候，混血巷只剩下一排黑窗框。告示上写着：「精灵细作纵火，焚毁民宅四十间」。全城都在喊开战。"
+        },
+        {
+          "text": "葳恩站在巷口，看着那根她十岁时钉的铁钩，在焦黑的墙上烧得发红。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "灰烬落在你的肩膀上，还是热的。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_extorted",
+      "lines": [
+        {
+          "text": "一人五金。有人掏出了全部家当，有人掏不出来，跪下来求你。你收了钱，也收了他们看你的眼神。"
+        },
+        {
+          "text": "四十金，沉甸甸的，一个子儿都不脏，可你洗了三次手。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_spat",
+      "lines": [
+        {
+          "text": "一个半精灵的铁匠朝你脚边啐了一口：「通行条？我们在这座城里住了三代。」"
+        },
+        {
+          "text": "人群跟着骂起来。你只收到十金，还挨了一筐烂菜叶。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_listed",
+      "lines": [
+        {
+          "text": "户籍册很厚，每一户都写着名字、年纪、血统，还有一栏「可疑」。"
+        },
+        {
+          "text": "有人会为这份名单出钱。摄政府会，鱼市后巷那个半耳也会。"
+        }
+      ],
+      "next": "q_wren_gate"
+    },
+    {
+      "id": "q_wren_gate",
+      "lines": [
+        {
+          "text": "巷子深处有人喊了一声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "qw_corin",
+          "text": "是葳恩的声音。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ],
+          "hidden": true,
+          "goto": "wren_corin"
+        },
+        {
+          "id": "qw_none",
+          "text": "是一只被踩了尾巴的猫。",
+          "requires": [
+            {
+              "companion": "wren",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "quarter_end"
+        }
+      ]
+    },
+    {
+      "id": "wren_corin",
+      "lines": [
+        {
+          "text": "巷子最里头那间洗衣房的门开着，水盆翻了一地。一个瘦高的年轻人缩在晾衣架后面，脸上带着新伤。"
+        },
+        {
+          "speaker": "柯林",
+          "text": "葳恩？！……你怎么在这儿？"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我还想问你呢。哥。你在灰烬渡口发过誓，再也不赌了。"
+        },
+        {
+          "speaker": "柯林",
+          "text": "我没赌！我是……替黑瑟老爷跑腿。送信，送账本。欠他六十金，跑满一年就清了。今天他让我送一桶油进巷子，我……我没送，我把油倒进运河里了。他的人在找我。"
+        },
+        {
+          "text": "葳恩看着他，又看看你。她攥着钱袋，攥了很久，才松开。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。这是我的事。……可我想听你说一句。"
+        },
+        {
+          "text": "洗衣房的墙上挂着一块旧搓衣板，木头被水泡得发白。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wc_her",
+          "text": "「他是你哥。你怎么决定，我都站在你这边。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            }
+          ],
+          "goto": "wc_her_choice"
+        },
+        {
+          "id": "wc_pay",
+          "text": "把六十金拍在洗衣台上：「这笔账，我替他清了。最后一次。」",
+          "price": 60,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "paid"
+            }
+          ],
+          "goto": "wc_paid"
+        },
+        {
+          "id": "wc_work",
+          "text": "「让他替我跑腿，抵债。黑瑟那边，我去说。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "worked"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "wc_worked"
+        },
+        {
+          "id": "wc_use",
+          "text": "「让他接着替黑瑟跑腿。黑瑟每天见谁、收谁的钱，我都要知道。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "wren_corin",
+              "value": "used"
+            },
+            {
+              "op": "flag",
+              "id": "knows_hesse_moves",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            }
+          ],
+          "goto": "wc_used"
+        }
+      ]
+    },
+    {
+      "id": "wc_her_choice",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "wren_corin",
+          "value": "cut"
+        }
+      ],
+      "lines": [
+        {
+          "text": "葳恩愣了一下。然后她笑了，笑得眼眶发红。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你总这样。把最难的那一半还给我。"
+        },
+        {
+          "text": "她转过身，看着柯林。看了很久。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "哥。三年前我找上门签侍从约，头一个月的工钱，全拿去替你还了赌账。我从没跟你说过。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "这一次，我不替你还了。你自己跑出城去，往南，找个不认识黑瑟的地方，洗一辈子衣裳。像娘那样。"
+        },
+        {
+          "text": "柯林张了张嘴，什么都没说出来。葳恩从钱袋里数出五枚银币，塞进他手里，就五枚。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "路费。不是债。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wc_paid",
+      "lines": [
+        {
+          "text": "葳恩看着那堆金币，又看看你，把脸转开了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "最后一次。我说最后一次——我替你记账，老大。这一笔，我记在我自己的名下。"
+        },
+        {
+          "text": "柯林抱着她哭了。她拍着他的背，眼睛一直看着墙上那块搓衣板。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wc_worked",
+      "lines": [
+        {
+          "text": "柯林拼命点头。葳恩戳了戳他的额头：「听见没？跑腿。不是跑路。」"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……谢谢你，老大。我是说真的。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wc_used",
+      "lines": [
+        {
+          "text": "葳恩没说话。她把翻倒的水盆扶起来，又把地上的衣裳一件一件捡起来，叠好。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……行。你要的，我都给。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "可他是我哥。这一笔，你记着。我也记着。"
+        },
+        {
+          "text": "她把叠好的衣裳放在洗衣台上，放得方方正正，然后走到你身后，站在她一直站的那个位置。"
+        }
+      ],
+      "next": "wren_after"
+    },
+    {
+      "id": "wren_after",
+      "lines": [
+        {
+          "text": "走出洗衣房的时候，葳恩伸手摸了摸门框上那根铁钩。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我十岁钉的。钉歪了，我娘骂了我一下午。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，我跟着你，不是因为这条巷子没了，也不是因为我哥。是因为我自己想。这个你得知道。"
+        }
+      ],
+      "next": "quarter_end"
+    },
+    {
+      "id": "quarter_end",
+      "lines": [
+        {
+          "text": "日头偏西了。巷口的告示在风里哗啦啦地响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "quarter_back",
+          "text": "回到白石街上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "quarter_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

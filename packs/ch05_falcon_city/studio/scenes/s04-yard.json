@@ -1,0 +1,529 @@
+{
+  "id": "s04_yard",
+  "title": "隼羽校场",
+  "location": "feather_yard",
+  "art": "feather_yard.scene_bg",
+  "nodes": [
+    {
+      "id": "yard",
+      "lines": [
+        {
+          "text": "隼羽校场的一边是斗技场，看台上挤满了人，喊声一阵高过一阵；另一边是一座塌了半边的石头小堂，门楣上刻着一行旧字：「以剑为誓，以誓为剑」。"
+        },
+        {
+          "text": "老誓堂里只有一个看门的老人，他抬头看了你一眼，又看了看你腰间的剑。"
+        },
+        {
+          "text": "「战士，」他说，「你这一路杀过人，也救过人。剑是一样的剑，誓不一样。你要立哪一种？」"
+        },
+        {
+          "text": "斗技场那边，一个戴银色隼面具的男人跳上了沙场中央，看台上响起一片尖叫：「假面！假面！」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "yard_oath",
+          "text": "[战士·善途] 在老誓堂的石台前跪下：「以剑为誓——守弱者，不负人。」",
+          "requires": [
+            {
+              "class": "fighter"
+            },
+            {
+              "track": "good"
+            }
+          ],
+          "effects": [
+            {
+              "op": "learnSkill",
+              "skill": "fighter_oath_ward"
+            },
+            {
+              "op": "learnSkill",
+              "skill": "fighter_shield_wall"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "oath_taken"
+        },
+        {
+          "id": "yard_black",
+          "text": "[战士·恶途] 把剑插进石台的裂缝里：「以剑为誓——挡我者，跪下。」",
+          "requires": [
+            {
+              "class": "fighter"
+            },
+            {
+              "track": "evil"
+            }
+          ],
+          "effects": [
+            {
+              "op": "learnSkill",
+              "skill": "fighter_reaver_menace"
+            },
+            {
+              "op": "learnSkill",
+              "skill": "fighter_bloodlust"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "black_taken"
+        },
+        {
+          "id": "yard_plain",
+          "text": "「我的剑，不替任何誓说话。」冲老人点点头，转身去看斗技场。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "stayed_fighter",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 1
+            }
+          ],
+          "goto": "arena_gate"
+        },
+        {
+          "id": "yard_arena",
+          "text": "直接去斗技场。假面的比赛要开始了。",
+          "goto": "arena_gate"
+        }
+      ]
+    },
+    {
+      "id": "oath_taken",
+      "lines": [
+        {
+          "text": "老人从石台底下摸出一只旧铜碗，往里面倒了一点清水，让你把剑尖浸进去。"
+        },
+        {
+          "text": "「誓剑，」他说，「你学过的剑术一样不少，只是从今往后，你每一剑都得对得起这句话。」"
+        },
+        {
+          "text": "水面上映出你的脸。你忽然觉得手里的剑轻了一点，又重了一点。"
+        }
+      ],
+      "next": "arena_gate"
+    },
+    {
+      "id": "black_taken",
+      "lines": [
+        {
+          "text": "剑身卡进石缝的那一刻，整座小堂嗡的一声。老人没有拦你，只是叹了口气。"
+        },
+        {
+          "text": "「黑誓，」他说，「你学过的剑术一样不少。只是从今往后，你身边的人会先怕你，再信你——如果还信的话。」"
+        },
+        {
+          "text": "你拔出剑。石台上多了一道新的裂纹。"
+        }
+      ],
+      "next": "arena_gate"
+    },
+    {
+      "id": "arena_gate",
+      "lines": [
+        {
+          "text": "斗技场的铁栅门前，一个独眼的书记官拦住你：「挑战假面？报名费十金，赢了拿一百。输了嘛——」他指了指沙场边上抬下去的担架。"
+        },
+        {
+          "text": "沙场中央，假面冲看台张开双臂，银色面具在太阳底下闪得刺眼。他看见了你，嘴角一勾。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "观众，你要下来吗？下来，我们好好跳一支舞。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "arena_fight",
+          "text": "把十金拍在书记官桌上，跳下沙场：「跳。」",
+          "price": 10,
+          "goto": "arena_in"
+        },
+        {
+          "id": "arena_free",
+          "text": "[运动] 不交钱，直接翻过栅栏跳下去。看台炸了锅。",
+          "check": {
+            "id": "chk_arena_vault",
+            "skill": "athletics",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "arena_in",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "arena_in",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "arena_watch",
+          "text": "在看台上找个位置坐下，看他打。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "yard_done",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "cassian_met",
+              "value": true
+            }
+          ],
+          "goto": "arena_watched"
+        }
+      ]
+    },
+    {
+      "id": "arena_in",
+      "lines": [
+        {
+          "text": "两个角斗士先冲了上来，假面在场边擦着他的弯刀，像在等一场好戏开场。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "arena_go",
+          "text": "拔剑：「谁先上？」",
+          "goto": "arena_battle"
+        }
+      ]
+    },
+    {
+      "id": "arena_battle",
+      "lines": [
+        {
+          "text": "看台上的喊声一阵高过一阵，压得人耳朵发胀。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_arena",
+        "victory": {
+          "goto": "arena_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 100
+            },
+            {
+              "op": "stat",
+              "target": "xp",
+              "delta": 200
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "arena_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cassian_yields",
+      "lines": [
+        {
+          "text": "假面的一把弯刀飞出去，插在看台的木栏上。他单膝跪在沙子里，捂着肩膀，笑了。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "好，好！观众，我认输——第五十一场，我输了。"
+        },
+        {
+          "text": "他伸手去扶面具，又停住了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cass_unmask",
+          "text": "[道德骰] 用剑尖挑住他面具的边缘：「让大家看看你的脸。」",
+          "check": {
+            "id": "chk_cassian_mask",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "arena_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "cassian_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "cassian",
+                    "delta": 3
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "arena_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "cassian_fate",
+                    "value": "unmasked"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "cassian",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "cassian_secret",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "arena_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "cassian_fate",
+                    "value": "shamed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -4
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "cassian",
+                    "delta": -4
+                  },
+                  {
+                    "op": "item",
+                    "id": "cassian_mask",
+                    "qty": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "cass_hand",
+          "text": "把剑收回鞘里，向他伸出手。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "cassian_fate",
+              "value": "spared"
+            },
+            {
+              "op": "relationship",
+              "npc": "cassian",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "arena_won"
+        }
+      ]
+    },
+    {
+      "id": "arena_won",
+      "lines": [
+        {
+          "text": "看台上的人站起来鼓掌，有人往沙场里扔花，有人扔钱袋。"
+        },
+        {
+          "text": "假面被人扶下场的时候，回头冲你比了个手势：今夜，舞会。",
+          "requires": [
+            {
+              "flag": "cassian_fate",
+              "eq": "spared"
+            }
+          ]
+        },
+        {
+          "text": "面具落下的那一刻，看台上一片哗然：那张脸，和白隼厅里那个女人，像得吓人。他捡起面具，头也不回地走了。",
+          "requires": [
+            {
+              "flag": "cassian_fate",
+              "eq": "unmasked"
+            }
+          ]
+        },
+        {
+          "text": "你把他的面具扔给了看台。假面捂着脸逃出了斗技场，背后全是嘘声。",
+          "requires": [
+            {
+              "flag": "cassian_fate",
+              "eq": "shamed"
+            }
+          ]
+        },
+        {
+          "text": "沙子里还留着你的脚印。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_back",
+          "text": "把奖金袋子挂在腰上，走出铁栅门。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "yard_done",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "cassian_met",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "arena_champion",
+              "value": true
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    },
+    {
+      "id": "arena_lost",
+      "lines": [
+        {
+          "text": "一记刀背砸在你膝弯，你跪进了沙子里。看台上的笑声比刚才的喊声还响。"
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "观众，别哭。输给我，不丢人。"
+        },
+        {
+          "text": "他把你从沙子里拽起来，在你耳边低声说了一句：「今夜，舞会。我等你来讨回这一场。」"
+        },
+        {
+          "text": "担架抬你下场的时候，你听见有人在赌你下次能撑几回合。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lost_back",
+          "text": "把嘴里的沙子吐干净，一瘸一拐走出铁栅门。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "yard_done",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "cassian_met",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -2
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    },
+    {
+      "id": "arena_watched",
+      "lines": [
+        {
+          "text": "假面一个人打三个，弯刀转得像风车。最后一个对手倒下的时候，他摘下一边手套，冲你所在的方向抛了过来。"
+        },
+        {
+          "text": "手套里塞着一张纸条：「观众，今夜舞会，我请你跳舞。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "watched_back",
+          "text": "把手套揣进怀里，离开看台。",
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

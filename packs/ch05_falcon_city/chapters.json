@@ -1,0 +1,47 @@
+{
+ "chapters": [
+  {
+   "id": "ch05",
+   "title": "第五章：白隼城",
+   "entry_node": "s01_recap__start",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "falcon_city.scene_bg",
+    "background_color": "#e8e4da",
+    "hotspots": [
+     {
+      "id": "city_hub",
+      "label": "白隼城水门",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s02_city__hub",
+      "kind": "object",
+      "color": "#c9b98a",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s02_city__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter5_ending",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

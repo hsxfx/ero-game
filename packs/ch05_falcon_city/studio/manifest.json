@@ -1,0 +1,165 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch05_falcon_city",
+  "version": "0.1.0",
+  "title": "第五章：白隼城",
+  "description": "承接第四章六种结局。往南七天，芦苇荡深处有一座白得刺眼的城，塔顶架着一架能射穿精灵结界的巨弩，弩上的准镜是阿尔蒂娜追了十一年的晨曦圣盘。砍弦、开弦还是篡位，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_recap",
+    "node": "start"
+  },
+  "authors": [
+    "ero-game chapter 5 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch05",
+    "endingFlag": "chapter5_ending",
+    "requiredBeatKinds": [
+      "debut",
+      "hook",
+      "branch",
+      "nsfw",
+      "climax"
+    ],
+    "factions": [
+      {
+        "id": "falcon_city",
+        "role": "town",
+        "name": "白隼城",
+        "initial": 0,
+        "description": "运河上的白城，混血巷、隼市与晨曦堂。英雄线的「声望」。"
+      },
+      {
+        "id": "black_cloth",
+        "role": "underworld",
+        "name": "黑布帮",
+        "initial": 0,
+        "description": "织主黑瑟装订的账本，一路从灰烬渡口连到白隼城。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "falcon_city.scene_bg",
+      "background_color": "#e8e4da",
+      "hotspots": [
+        {
+          "id": "city_hub",
+          "label": "白隼城水门",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s02_city:hub",
+          "kind": "object",
+          "color": "#c9b98a",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter5_ending",
+              "eq": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "continues": {
+    "pack": "ch04_sunken_bell",
+    "studio": "../../ch04_sunken_bell/studio",
+    "characters": [
+      "pc_default",
+      "wren",
+      "lyria",
+      "brom",
+      "aldina",
+      "nyx",
+      "ivette"
+    ],
+    "flags": [
+      "path",
+      "chapter1_ending",
+      "chapter2_ending",
+      "chapter3_ending",
+      "companion_chosen",
+      "lyria_betrayed",
+      "aldina_sworn",
+      "nyx_pact",
+      "brom_lover",
+      "ivette_joined",
+      "wren_bonded",
+      "wren_left",
+      "owes_mordrey",
+      "brom_found",
+      "brom_declined",
+      "brom_took_money",
+      "karan_fate",
+      "selin_lover",
+      "vessa_lover",
+      "owes_vessa",
+      "vessa_deposed",
+      "aldina_left_ch3",
+      "aldina_lover",
+      "aldina_beat2",
+      "aldina_beat3",
+      "aldina_met_road",
+      "aldina_beat4",
+      "aldina_left_ch4",
+      "chapter4_ending",
+      "lyria_left_ch4",
+      "nyx_coup",
+      "wren_devoted",
+      "wren_freed",
+      "wren_stays_isle",
+      "nyx_arc_done"
+    ]
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "../../ch01_elven_border_tavern/studio/rules/resources.json",
+    "characters": [
+      "characters/npc-rowena.json",
+      "characters/npc-hesse.json",
+      "characters/npc-willow.json",
+      "characters/npc-cassian.json",
+      "characters/npc-sebald.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-arena.json",
+      "encounters/enc-tower-guard.json",
+      "encounters/enc-elven-raid.json"
+    ],
+    "scenes": [
+      "scenes/s01-recap.json",
+      "scenes/s02-city.json",
+      "scenes/s03-regent.json",
+      "scenes/s04-yard.json",
+      "scenes/s05-lyria.json",
+      "scenes/s06-archive.json",
+      "scenes/s07-dawnhall.json",
+      "scenes/s08-quarter.json",
+      "scenes/s09-masque.json",
+      "scenes/s10-tower.json",
+      "scenes/s11-dawn.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "../art/art_slots.json",
+    "moralDie": "../../ch01_elven_border_tavern/studio/rules/moral-die.json",
+    "items": "items.json"
+  },
+  "attribution": "../ATTRIBUTION.md"
+}

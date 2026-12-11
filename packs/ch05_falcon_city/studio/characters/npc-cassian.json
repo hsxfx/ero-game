@@ -1,0 +1,68 @@
+{
+  "id": "cassian",
+  "kind": "npc",
+  "name": "「假面」卡西安",
+  "aliases": [
+    "卡西安",
+    "假面"
+  ],
+  "age": 32,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "白隼城斗技场的冠军，成年人类男性，三十二岁。宽肩窄腰，古铜色皮肤，深褐色卷发，脸上戴着一张只遮住上半张脸的银色隼面具，露出带笑的嘴角和下巴上一道浅疤。赤着上身，腰间缠着红绸，一对弯刀。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "bronze_skin",
+      "curly_hair",
+      "silver_falcon_mask",
+      "bare_chest",
+      "red_sash",
+      "twin_scimitars",
+      "romanceable"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 14,
+    "dex": 16,
+    "con": 14,
+    "int": 12,
+    "wis": 11,
+    "cha": 15
+  },
+  "ac": 14,
+  "hp": 32,
+  "skills": [
+    "acrobatics",
+    "performance",
+    "deception"
+  ],
+  "personality": "没人见过他面具下的脸。其实他是摄政罗薇娜年轻时生下又送走的儿子，她不知道他在城里，他知道她是谁。在斗技场里赢了五十场，只为有一天能站到她面前。灰色的人：恨她，也想被她认出来。",
+  "voice": {
+    "style": "油滑、带笑，叫人「观众」，说真话时会摘下一边手套。",
+    "samples": [
+      "观众，掌声在哪儿？",
+      "面具底下？一张和你一样会疼的脸。"
+    ]
+  },
+  "desires": [
+    "被她认出来",
+    "在被认出来之前，先学会不在乎"
+  ],
+  "artSlots": [
+    "cassian.portrait",
+    "cassian.full"
+  ],
+  "tags": [
+    "romanceable",
+    "nsfw_partner",
+    "morally_grey"
+  ],
+  "values": {
+    "good_evil": 0,
+    "law_chaos": -1
+  }
+}

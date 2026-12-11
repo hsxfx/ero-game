@@ -1,0 +1,804 @@
+{
+  "id": "s05_lyria",
+  "title": "银枝使节",
+  "location": "envoy_house",
+  "art": "envoy_house.scene_bg",
+  "nodes": [
+    {
+      "id": "with_her",
+      "lines": [
+        {
+          "text": "莉瑞娅在客栈窗口站了一整天。窗台上放着她的弓，弦松着。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "薇洛在城里。银枝林派来的使节。……我从前的队长。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "三年前，一个人类小孩从结界的裂缝里钻过来偷苹果。规矩是送回去，交给他们的城卫。我知道城卫会怎么处置偷越结界的人。我把他放了。薇洛当着全队的面，折了我的箭。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "她来谈和。谈不成，银枝林的一百个弓手就在北边的林子里等着。我想去见她。……你陪我吗？"
+        },
+        {
+          "text": "她的手指在弓弦上拨了一下，没有声音。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wh_go",
+          "text": "把她的弓递给她：「陪。弦上好了再去。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "envoy_house"
+        },
+        {
+          "id": "wh_lie",
+          "text": "[欺瞒] 「别去。薇洛不是来谈和的——摄政府的人说，她是来给弓手探路的。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_lyria_lie",
+            "skill": "deception",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "lyria_kept",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_deceived5",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "lyria_turned_n",
+              "effects": [
+                {
+                  "op": "dismiss",
+                  "companion": "lyria"
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_turned",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": -4
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "wh_letgo",
+          "text": "「去吧。她是你的队长，不是我的。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "lyria"
+            },
+            {
+              "op": "flag",
+              "id": "lyria_turned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "lyria_turned_n"
+        },
+        {
+          "id": "wh_sell",
+          "text": "等她出了门，去摄政府递一张纸条：银枝使节今夜在哪儿见什么人。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "lyria"
+            },
+            {
+              "op": "flag",
+              "id": "lyria_captured",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 40
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 2
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": -10
+            }
+          ],
+          "goto": "lyria_sold_n"
+        }
+      ]
+    },
+    {
+      "id": "envoy_house",
+      "lines": [
+        {
+          "text": "银枝馆是城北一座带院子的小楼，院里种着一棵从北边移来的银皮树，叶子被南方的太阳晒得卷了边。"
+        },
+        {
+          "text": "薇洛坐在树下。银灰的辫子盘在颈后，膝上横着一把短弓——不是她自己的。弓臂上缠着一圈褪色的绿绳，莉瑞娅看见那圈绿绳，停住了脚。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "莉瑞娅·银枝。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……队长。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "你的弓，还挂在我屋里。我每年擦一次油。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "人类。摄政的弩今夜开弦。银枝林要么谈成，要么开战。你站在哪边？"
+        },
+        {
+          "text": "银皮树的叶子哗啦响了一阵。莉瑞娅没有看你，可她的肩膀在等你开口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ev_talk",
+          "text": "[说服·道德骰] 「站在她这边。」朝莉瑞娅偏了偏头，「她放走的那个孩子，现在该有十岁了。你折了她的箭，可你留着她的弓。」",
+          "check": {
+            "id": "chk_willow_reconcile",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "willow",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "ev_restored",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "lyria_restored",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "willow_ally",
+                    "value": true
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "lyria",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "ev_truce",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "willow_truce",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "lyria",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "ev_broken",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "lyria_bitter",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "lyria",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ev_step_back",
+          "text": "退到院门口，把树下的位置留给她们两个。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "willow_truce",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 2
+            }
+          ],
+          "goto": "ev_truce"
+        }
+      ]
+    },
+    {
+      "id": "ev_restored",
+      "lines": [
+        {
+          "text": "薇洛沉默了很久，久到一片叶子落在她的弓上。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "……十岁。"
+        },
+        {
+          "text": "她站起来，把那把缠着绿绳的弓递给莉瑞娅。莉瑞娅接过去，手在抖，弓弦上好了，一拨，嗡的一声。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "今夜塔下，银枝林的箭会替你们压住白隼卫的头。只这一夜。"
+        },
+        {
+          "text": "莉瑞娅抱着弓，额头抵着弓臂，好一会儿没抬头。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "ev_truce",
+      "lines": [
+        {
+          "text": "她们说了很久的话，用精灵语，你一句也听不懂。中间有一次莉瑞娅笑了，又有一次薇洛别过了脸。"
+        },
+        {
+          "text": "出来的时候，莉瑞娅背上多了一把缠着绿绳的旧弓。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "她没说原谅。我也没说。……可她把弓还我了。"
+        },
+        {
+          "text": "院子里的银皮树又落了一片叶子。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "ev_broken",
+      "lines": [
+        {
+          "text": "你说的话太狠了。你本意是替莉瑞娅出气，可每一句都扎在薇洛最疼的地方。"
+        },
+        {
+          "text": "薇洛的脸白了。莉瑞娅看着她，忽然一把抢过那把缠着绿绳的弓，在膝盖上折成了两截。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "现在我们两清了，队长。"
+        },
+        {
+          "text": "薇洛什么都没说。你们走出院门的时候，听见身后有人在捡地上的断弓。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "lyria_kept",
+      "lines": [
+        {
+          "text": "她盯着你看了很久，然后慢慢把弓放回了窗台。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……探路。是吗。"
+        },
+        {
+          "text": "她信了。或者说，她想信你。今夜她不会去银枝馆了。"
+        },
+        {
+          "text": "窗外，北风吹过来一点树叶的味道，她把窗关上了。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "lyria_turned_n",
+      "lines": [
+        {
+          "text": "她把弓背上，在门口停了一下。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "我们走到这里了。……保重。"
+        },
+        {
+          "text": "她没回头。你知道下一次见到她，她会站在银枝林那边，手里拉着弓。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "lyria_sold_n",
+      "lines": [
+        {
+          "text": "午夜前，摄政府的人在银枝馆外抓了一个披墨绿斗篷的精灵。不是薇洛——是莉瑞娅。她先到了。"
+        },
+        {
+          "text": "你站在街对面，看着白隼卫把她押上马车。她看见了你。她什么都没喊。"
+        },
+        {
+          "text": "一个书记官把四十金塞进你手里，钱袋上绣着一只白隼。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "rooftop",
+      "lines": [
+        {
+          "text": "客栈对面的屋顶上蹲着一个人，墨绿的斗篷，弓背在身后。你翻上去的时候，她已经知道你来了。"
+        },
+        {
+          "text": "是莉瑞娅。南风把她的银发吹乱了，她瘦了很多。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "我跟着薇洛的使团来的。我没资格进银枝馆，只能在屋顶上看着那座塔。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你和摄政签了约。我在白隼厅的屋顶上，全听见了。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "text": "塔顶的油布被风掀起一角，又落了回去。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rf_join",
+          "text": "「下来吧。今夜那架弩，我们一起去拆。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "lyria_rejoined",
+              "value": true
+            }
+          ],
+          "goto": "roof_joined"
+        },
+        {
+          "id": "rf_info",
+          "text": "「我不拉你下来。告诉我塔上有几个人就行。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "knows_tower_stair",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            }
+          ],
+          "goto": "roof_info"
+        },
+        {
+          "id": "rf_capture",
+          "text": "[运动] 趁她回头看塔，一把扑过去扣住她的手腕。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_roof_capture",
+            "skill": "athletics",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "lyria",
+            "success": {
+              "goto": "roof_captured",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "lyria_captured",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 40
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -4
+                },
+                {
+                  "op": "relationship",
+                  "npc": "rowena",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "roof_escaped",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "lyria_turned",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rf_kill",
+          "text": "[道德骰] 手按上刀柄。她知道你和摄政的事，她不能活着走下这个屋顶。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_roof_kill",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "roof_escaped",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "lyria_turned",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "roof_wounded",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "lyria_turned",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "lyria_wounded",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "roof_killed",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "lyria_dead",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 4
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "rf_letgo",
+          "text": "「走吧。今夜别站在塔下。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "lyria_turned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 1
+            }
+          ],
+          "goto": "roof_escaped"
+        }
+      ]
+    },
+    {
+      "id": "roof_joined",
+      "lines": [
+        {
+          "text": "她看了你很久，然后从屋檐上跳下来，落在你身边，靴子在瓦片上一点声音都没有。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……你还要我。"
+        },
+        {
+          "text": "她把弓弦重新上紧，拨了一下。嗡。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "roof_info",
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "塔底四个，楼梯口两个，弩机后面一个队长，叫葛文，左手使刀。暗梯从厨房后面的柴房上去。"
+        },
+        {
+          "text": "她说完就翻过了屋脊，没跟你道别。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "roof_captured",
+      "lines": [
+        {
+          "text": "她的弓掉下了屋顶，摔断在石板街上。你把她的手反扣在背后，她没有挣，只是一直看着那座塔。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你会后悔的。不是因为我。是因为那一箭。"
+        },
+        {
+          "text": "摄政府的书记官在楼下数给你四十金。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "roof_escaped",
+      "lines": [
+        {
+          "text": "她翻过屋脊，像一片被风吹走的叶子。"
+        },
+        {
+          "text": "你在瓦片上捡到一根掉落的箭，箭羽是银枝林的绿。今夜她会站在精灵那边。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "roof_wounded",
+      "lines": [
+        {
+          "text": "刀锋划开了她的斗篷和斗篷底下的皮肉。她捂着胳膊翻过了屋脊，血一路滴在瓦片上。"
+        },
+        {
+          "text": "她跑了。她会带着这道伤，站在精灵那边。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "roof_killed",
+      "lines": [
+        {
+          "text": "她没来得及拉弓。"
+        },
+        {
+          "text": "你在屋顶上坐了一会儿，等手不抖了，才把她的斗篷盖在她脸上。屋顶下面，白石街上的人来来往往，没有人抬头。"
+        },
+        {
+          "text": "风从北边吹过来，带着一点树叶的味道。"
+        }
+      ],
+      "next": "lyria_done"
+    },
+    {
+      "id": "lyria_done",
+      "lines": [
+        {
+          "text": "塔顶那架弩又往北转了一点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_back",
+          "text": "回到白石街上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "lyria_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

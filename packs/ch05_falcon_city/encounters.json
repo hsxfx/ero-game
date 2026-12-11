@@ -1,0 +1,206 @@
+{
+ "encounters": [
+  {
+   "id": "enc_arena",
+   "name": "斗技场：假面之约",
+   "difficulty": "hard",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "pit_fighter",
+     "count": 3
+    },
+    {
+     "ref": "cassian_champion",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 10
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "pit_fighter",
+      "count": 2
+     },
+     {
+      "ref": "pit_fighter",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
+      "ref": "cassian_champion",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "cassian_champion",
+     "hp_fraction": 0.5,
+     "next": "s04_yard__cassian_yields"
+    }
+   }
+  },
+  {
+   "id": "enc_tower_guard",
+   "name": "隼塔：破界弩（英雄线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "falcon_guard",
+     "count": 2
+    },
+    {
+     "ref": "falcon_captain",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 15
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "falcon_guard",
+      "count": 1
+     },
+     {
+      "ref": "falcon_guard",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
+      "ref": "falcon_captain",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "falcon_captain",
+     "hp_fraction": 0.5,
+     "next": "s10_tower__captain_yields"
+    },
+    "variants": [
+     {
+      "id": "tower_alerted",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "tower_alerted"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "falcon_guard",
+        "count": 1
+       },
+       {
+        "ref": "falcon_guard",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "falcon_guard",
+        "count": 1,
+        "arrives_round": 3
+       },
+       {
+        "ref": "falcon_captain",
+        "count": 1,
+        "arrives_round": 5
+       }
+      ],
+      "surrender": {
+       "ref": "falcon_captain",
+       "hp_fraction": 0.5,
+       "next": "s10_tower__captain_yields"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_elven_raid",
+   "name": "隼塔：精灵夜袭（恶徒线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "silver_ranger",
+     "count": 2
+    },
+    {
+     "ref": "willow_envoy",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 20
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "silver_ranger",
+      "count": 2
+     },
+     {
+      "ref": "willow_envoy",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "willow_envoy",
+     "hp_fraction": 0.5,
+     "next": "s10_tower__willow_yields"
+    },
+    "variants": [
+     {
+      "id": "lyria_turned",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "lyria_turned"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "silver_ranger",
+        "count": 2
+       },
+       {
+        "ref": "lyria_foe",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "willow_envoy",
+        "count": 1,
+        "arrives_round": 5
+       }
+      ],
+      "surrender": {
+       "ref": "willow_envoy",
+       "hp_fraction": 0.5,
+       "next": "s10_tower__willow_yields"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

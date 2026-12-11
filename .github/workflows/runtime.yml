@@ -46,6 +46,7 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch04_sunken_bell
           python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_30m
           python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_ch04_side
+          python3 packs/schema/validate_pack.py packs/ch05_falcon_city
 
       # Locked rule: player-visible text is Simplified Chinese; dice notation is the only Latin allowed
       # (same rule as the pack exporter's zh-CN guard).
@@ -143,12 +144,12 @@ jobs:
             if grep -q "SCRIPT ERROR" ../walk.log; then echo "::error::GDScript errors during walk ($p)"; exit 1; fi
           done
 
-      # Each chapter must reach its own ending flag (ch02–ch04 start from a recap of the previous chapter's endings).
+      # Each chapter must reach its own ending flag (ch02–ch05 start from a recap of the previous chapter's endings).
       - name: Chapter ending coverage
         working-directory: runtime
         run: |
           set -o pipefail
-          for pair in ch01_elven_border_tavern:chapter1_ending ch02_ashen_ford:chapter2_ending ch03_saltmist_harbor:chapter3_ending ch04_sunken_bell:chapter4_ending; do
+          for pair in ch01_elven_border_tavern:chapter1_ending ch02_ashen_ford:chapter2_ending ch03_saltmist_harbor:chapter3_ending ch04_sunken_bell:chapter4_ending ch05_falcon_city:chapter5_ending; do
             p=../packs/${pair%%:*}
             [ -f "$p/manifest.json" ] || continue
             ~/godot/godot --headless --path . -s res://tests/pack_walk.gd -- --pack=$p --walks=300 --ending-flag=${pair##*:} 2>&1 | grep -v "^  warn " | tee ../ending.log
