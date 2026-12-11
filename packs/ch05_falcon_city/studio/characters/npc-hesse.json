@@ -1,0 +1,66 @@
+{
+  "id": "hesse",
+  "kind": "npc",
+  "name": "「老学士」黑瑟",
+  "aliases": [
+    "黑瑟",
+    "织主"
+  ],
+  "age": 66,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "白隼城档案馆的馆长，成年人类男性，六十六岁。微驼，雪白的短胡子修得很整齐，圆框眼镜，十根手指常年染着墨，褐色学士袍的袖口磨出了毛边，腰间挂着一串黄铜钥匙。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "white_beard",
+      "round_glasses",
+      "ink_stained",
+      "scholar_robe",
+      "keys"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 11,
+    "int": 18,
+    "wis": 16,
+    "cha": 14
+  },
+  "ac": 10,
+  "hp": 18,
+  "skills": [
+    "history",
+    "investigation",
+    "deception",
+    "insight"
+  ],
+  "personality": "全城最和气的老人，给孤儿上课，替寡妇写信。也是黑布帮的「织主」：灰烬渡口的莫德雷、盐雾港的维萨，账本最后都汇到他的案头。结界石是他卖给摄政的，战争是他想要的——打起来的仗，总要有人借钱、有人卖粮、有人记账。",
+  "voice": {
+    "style": "温和、慢条斯理，叫人「年轻人」，爱引书。",
+    "samples": [
+      "年轻人，书上说，账本比剑活得久。",
+      "莫德雷记账，维萨收账。我嘛，只是把账本装订起来。"
+    ]
+  },
+  "desires": [
+    "一场打得够久的仗",
+    "账本永远比人活得久"
+  ],
+  "artSlots": [
+    "hesse.portrait"
+  ],
+  "tags": [
+    "antagonist",
+    "black_cloth",
+    "hidden_villain"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "willow",
+  "kind": "npc",
+  "name": "「银枝使节」薇洛",
+  "aliases": [
+    "薇洛"
+  ],
+  "age": 140,
+  "ancestry": "elf",
+  "appearance": {
+    "summary": "银枝林派来白隼城的使节，莉瑞娅从前的巡林队长，成年精灵女性，外表四十岁上下。银灰长发编成一根辫子盘在颈后，尖耳上戴着一枚树叶形的银扣，墨绿色的斗篷，腰间一把从不离身的短弓。",
+    "humanLooking": false,
+    "tags": [
+      "elf",
+      "adult",
+      "female",
+      "silver_braid",
+      "leaf_earcuff",
+      "green_cloak",
+      "shortbow",
+      "envoy"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 14,
+    "wis": 16,
+    "cha": 13
+  },
+  "ac": 14,
+  "hp": 16,
+  "skills": [
+    "perception",
+    "survival",
+    "insight"
+  ],
+  "personality": "三年前亲手把莉瑞娅从巡林队除名，因为她放走了一个偷越结界的人类孩子。她不后悔，可她把莉瑞娅的弓一直挂在自己屋里。来白隼城是为了谈和；谈不成，她身后有一百个弓手。",
+  "voice": {
+    "style": "冷、短、一字一顿，叫莉瑞娅的全名。",
+    "samples": [
+      "规矩不是为了你方便才立的。",
+      "莉瑞娅·银枝。你的弓，还挂在我屋里。"
+    ]
+  },
+  "desires": [
+    "结界不倒",
+    "不必再除名第二个学生"
+  ],
+  "artSlots": [
+    "willow.portrait"
+  ],
+  "tags": [
+    "elf",
+    "envoy",
+    "lyria_arc"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 1
+  }
+}

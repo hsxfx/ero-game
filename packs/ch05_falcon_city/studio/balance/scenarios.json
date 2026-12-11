@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "maxRounds": 20,
+    "packTacticsUptime": 0.6,
+    "rangedTargetWeight": 0.5,
+    "defendTargetWeight": 1.6
+  },
+  "scenarios": [
+    {
+      "id": "arena_lyria",
+      "label": "斗技场高难悬赏（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_arena",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "arena_aldina",
+      "label": "斗技场高难悬赏（主角 + 葳恩 + 阿尔蒂娜）",
+      "encounter": "enc_arena",
+      "companion": "aldina",
+      "gate": true
+    },
+    {
+      "id": "tower_aldina",
+      "label": "英雄线攻塔（主角 + 葳恩 + 阿尔蒂娜）",
+      "encounter": "enc_tower_guard",
+      "companion": "aldina",
+      "gate": true
+    },
+    {
+      "id": "tower_lyria",
+      "label": "英雄线攻塔（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_tower_guard",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "tower_brom",
+      "label": "英雄线攻塔（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_tower_guard",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "tower_alerted_ivette",
+      "label": "英雄线：塔上得了风声（伊薇特）",
+      "encounter": "enc_tower_guard",
+      "companion": "ivette",
+      "flags": {
+        "tower_alerted": true
+      },
+      "gate": true
+    },
+    {
+      "id": "raid_nyx",
+      "label": "恶徒线守塔（主角 + 葳恩 + 妮克丝）",
+      "encounter": "enc_elven_raid",
+      "companion": "nyx",
+      "gate": true
+    },
+    {
+      "id": "raid_lyria_turned_aldina",
+      "label": "恶徒线：莉瑞娅倒戈上塔（阿尔蒂娜）",
+      "encounter": "enc_elven_raid",
+      "companion": "aldina",
+      "flags": {
+        "lyria_turned": true
+      },
+      "gate": true
+    },
+    {
+      "id": "raid_aldina",
+      "label": "恶徒线守塔（主角 + 葳恩 + 阿尔蒂娜）",
+      "encounter": "enc_elven_raid",
+      "companion": "aldina",
+      "gate": true
+    },
+    {
+      "id": "tower_alone",
+      "label": "葳恩离队、无伙伴攻塔（压力测试）",
+      "encounter": "enc_tower_guard",
+      "retainers": false
+    },
+    {
+      "id": "runtime_tower_brom",
+      "label": "当前运行时规则：攻塔（布洛姆）",
+      "encounter": "enc_tower_guard",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_raid_nyx",
+      "label": "当前运行时规则：守塔（妮克丝）",
+      "encounter": "enc_elven_raid",
+      "companion": "nyx",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_arena_lyria",
+      "label": "当前运行时规则：斗技场（莉瑞娅）",
+      "encounter": "enc_arena",
+      "companion": "lyria",
+      "runtime": true,
+      "gate": true
+    }
+  ]
+}

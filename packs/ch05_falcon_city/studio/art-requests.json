@@ -1,0 +1,185 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch05_falcon_city",
+  "note": "第五章引用、但 art/art_slots.json 尚未提供的美术槽。前几章角色的美术从前几章继承（见 manifest.continues）。",
+  "slots": [
+    {
+      "id": "rowena.portrait",
+      "subject": "rowena",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "白隼城的摄政，成年人类女性，四十四岁。高挑，黑发在脑后盘成一丝不乱的髻，鬓角两缕银白。象牙白的高领礼服，肩上别着一枚白隼形状的银针，左手永远戴着一只黑色的鹰猎手套。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "rowena.full",
+      "subject": "rowena",
+      "type": "full",
+      "status": "needed",
+      "prompt_template": "character_full",
+      "description": "白隼城的摄政，成年人类女性，四十四岁。高挑，黑发在脑后盘成一丝不乱的髻，鬓角两缕银白。象牙白的高领礼服，肩上别着一枚白隼形状的银针，左手永远戴着一只黑色的鹰猎手套。 全身立绘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "hesse.portrait",
+      "subject": "hesse",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "白隼城档案馆的馆长，成年人类男性，六十六岁。微驼，雪白的短胡子修得很整齐，圆框眼镜，十根手指常年染着墨，褐色学士袍的袖口磨出了毛边，腰间挂着一串黄铜钥匙。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "willow.portrait",
+      "subject": "willow",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "银枝林派来白隼城的使节，莉瑞娅从前的巡林队长，成年精灵女性，外表四十岁上下。银灰长发编成一根辫子盘在颈后，尖耳上戴着一枚树叶形的银扣，墨绿色的斗篷，腰间一把从不离身的短弓。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "cassian.portrait",
+      "subject": "cassian",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "白隼城斗技场的冠军，成年人类男性，三十二岁。宽肩窄腰，古铜色皮肤，深褐色卷发，脸上戴着一张只遮住上半张脸的银色隼面具，露出带笑的嘴角和下巴上一道浅疤。赤着上身，腰间缠着红绸，一对弯刀。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "cassian.full",
+      "subject": "cassian",
+      "type": "full",
+      "status": "needed",
+      "prompt_template": "character_full",
+      "description": "白隼城斗技场的冠军，成年人类男性，三十二岁。宽肩窄腰，古铜色皮肤，深褐色卷发，脸上戴着一张只遮住上半张脸的银色隼面具，露出带笑的嘴角和下巴上一道浅疤。赤着上身，腰间缠着红绸，一对弯刀。 全身立绘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "sebald.portrait",
+      "subject": "sebald",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "白隼城晨曦堂的堂主，如今兼任摄政府的随堂神官。成年人类男性，六十二岁。银白短发，脸颊消瘦，白袍洗得发灰，胸前挂一枚金色旭日。左腿微跛，走路时总用右手按着那枚旭日。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "river_delta.scene_bg",
+      "subject": "river_delta",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "芦苇荡里一条窄河道，单桅船，远处一座白得刺眼的城，清晨薄雾。"
+    },
+    {
+      "id": "falcon_city.scene_bg",
+      "subject": "falcon_city",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "白墙白顶的运河城市，城墙上一排朝北的石隼雕像，远处一座高塔，塔顶盖着油布的巨弩，白天。"
+    },
+    {
+      "id": "falcon_hall.scene_bg",
+      "subject": "falcon_hall",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "象牙白的大厅，高窗，墙上挂满地图，长桌尽头一只白隼站在铁架上。"
+    },
+    {
+      "id": "feather_yard.scene_bg",
+      "subject": "feather_yard",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "圆形沙地斗技场，看台挤满人，角落一座风化的石台誓堂，石台上有一道裂缝。"
+    },
+    {
+      "id": "envoy_house.scene_bg",
+      "subject": "envoy_house",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "运河边的三层小楼，屋檐挂着树叶形的银铃，屋顶相连，夜晚。"
+    },
+    {
+      "id": "archive.scene_bg",
+      "subject": "archive",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "高耸的木书架，墨水瓶，成摞的账本，圆窗透进的光里浮着灰尘。"
+    },
+    {
+      "id": "dawn_hall.scene_bg",
+      "subject": "dawn_hall",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "小教堂，白石穹顶，正中一座空石台，台上一盏油灯，墙上刻着九行誓词，夜晚。"
+    },
+    {
+      "id": "halfblood_lane.scene_bg",
+      "subject": "halfblood_lane",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "窄巷，头顶交错的晾衣绳挂满床单，墙根一排木洗衣盆，门框上钉着一只铁钩。"
+    },
+    {
+      "id": "regent_ballroom.scene_bg",
+      "subject": "regent_ballroom",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "挂满白纱的舞厅，柱子上钉着银隼，戴面具的宾客，二楼栏杆，烛光。"
+    },
+    {
+      "id": "falcon_tower.scene_bg",
+      "subject": "falcon_tower",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "高塔顶的弩台，一架黑色巨弩，弩前嵌着一块刻旭日的银盘，月光，北方远处的林子。"
+    },
+    {
+      "id": "falcon_city.scene_bg.dawn",
+      "subject": "falcon_city",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同白隼城，清晨，城墙上的石隼被晨光照成金色，运河上的船开出水门。"
+    },
+    {
+      "id": "aldina_dawn_night.cg",
+      "subject": "aldina",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "cg_intimate",
+      "description": "晨曦堂夜里，空石台上一盏油灯，卸了甲的阿尔蒂娜靠在主角肩上，盾放在台阶边，两人的影子投在刻着誓词的墙上。含蓄构图，成年人。",
+      "adult_verified": false,
+      "notes": "Optional CG; adult characters only; discreet framing per art bible."
+    },
+    {
+      "id": "aldina_fall_night.cg",
+      "subject": "aldina",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "cg_intimate",
+      "description": "晨曦堂石台底下，阿尔蒂娜胸前没有旭日，额头抵着主角的肩，手里攥着一枚铜扣，灯被风吹得斜向一边。含蓄构图，成年人。",
+      "adult_verified": false,
+      "notes": "Optional CG; adult characters only; discreet framing per art bible."
+    }
+  ]
+}

@@ -264,8 +264,7 @@ pose don't carry over.
 | `r21_marta_full_c2` | **Selected** | Inverted-bell mantle with votive bells, trailing blue finger strips, raised handbell |
 | `r21_marta_{portrait,bust}_c1`, `r21_marta_{smile,annoyed,sad,surprised,determined,smirk,worried}` | **Selected** | Portrait, bust and seven expressions (no `blush` for the antagonist) |
 
-The superseded v1/v2 files are removed. CGs that show these heroines still use
-the earlier designs.
+The superseded v1/v2 files are removed. Their CGs are redrawn in round 23.
 
 ## Round 22 — Aldina, main heroine (romance lead, #54)
 
@@ -288,3 +287,27 @@ cape; a perfectly round sunburst shield as her prop.
 | `r22_aldina_kiss_cg_c1` | **Selected** | ch04 `aldina_cliff_kiss.cg` (al4_kiss_n): mutual cliff-top kiss, dropped gauntlet; suggestive, clothed |
 
 The new ch02–ch04 CGs are wired to their nodes once #54 lands.
+
+## Round 23 — CG redraws for the redesigned heroines
+
+Every CG that shows Wren, Nyx, Maelis, Sera, Ivette or Selin is redrawn with
+her identity redesign (rounds 17–21). Beats, cast, ratings and composition stay
+the same. References: the heroine's new full, the PC full and the location's
+`scene_bg`. Marta has no CGs. Explicit fallbacks follow their base CG.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `r23_arrival_cg_c1` | **Selected** | Maelis in burgundy velvet greets the rain-soaked PC with her wine tray |
+| `r23_sera_dance_cg_c1` | Rejected | Added a seated man; the slot's cast is Sera alone |
+| `r23_sera_dance_cg_c2` | **Selected** | Mid-turn, veils flaring, tambourine, wink |
+| `r23_nyx_pact_cg_c1`, `r23_nyx_pact_sealed_cg_c1` | Rejected | Gold-ringed horns lost in the dark |
+| `r23_nyx_pact_cg_c2`, `r23_nyx_pact_sealed_cg_c2` | **Selected** | Throne, violet sigil, horns visible; sealed is consensual power play, both smiling |
+| `r23_sera_backroom_cg_c1` | **Selected** | Cellar, coin brow chain and veils |
+| `r23_maelis_after_hours_cg_c1` | **Selected** | Pouring wine, silver branch hairpin |
+| `r23_wren_cabin_night_cg_c1` | **Selected** | Barge cabin; scarlet scarf, oak-leaf clip, green half-cape |
+| `r23_ivette_river_night_cg_c1` | **Selected** | Deck bench, red bandana tails, ochre sash, red lantern |
+| `r23_selin_lighthouse_night_cg_c1` | **Selected** | Lamp room; navy storm coat, brass lantern |
+| `r23_wren_oath_night_cg_c1` | **Selected** | Moonlit tideline vow |
+| `r23_nyx_contract_night_cg_c1` | **Selected** | Glowing contract scroll, fire-script; both smiling |
+
+All are clothed; suggestive ones are mutual and consensual; all cast are adults.

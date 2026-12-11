@@ -603,7 +603,7 @@
         "char/selin/selin__portrait__v1.jpg"
       ],
       "at": "2026-12-11T12:13:38.297Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "vessa_cabin_night.cg",
@@ -820,6 +820,24 @@
       "references": [],
       "note": "round 22 main-heroine romance CG",
       "at": "2026-12-11T13:21:27.141Z",
+      "status": "picked"
+    },
+    {
+      "id": "selin_lighthouse_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_selin_lighthouse_night_cg_c1.jpg",
+      "sha256": "1cd4f8d3a428377c54d1671846548655d52088905acf19d447122a5d98b2952c",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/selin/selin__full__v2.jpg",
+        "char/selin/selin__portrait__v2.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:34:38.621Z",
       "status": "picked"
     }
   ]

@@ -1,0 +1,716 @@
+{
+  "id": "s02_city",
+  "title": "白隼城",
+  "location": "falcon_city",
+  "art": "falcon_city.scene_bg",
+  "nodes": [
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "text": "水门前排着一长串船。白隼卫穿着白漆胸甲，挨船翻货，翻得很仔细——他们在找石头。"
+        },
+        {
+          "text": "一个白隼卫用矛尖挑开你的行李，看见了里面的东西，眉毛一挑。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，他们问我们从哪儿来。我说沉钟岛，他的脸就白了。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……城墙上的隼，全朝着北边。全朝着我的林子。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "白漆胸甲。擦得这么亮，一看就没上过战场。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "水门的闸是新换的。这城在备战。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我从这座城出发的。那时候，墙上的隼还朝着南边。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "整座城都闻起来像墨水和钢。我喜欢墨水。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "那个白隼卫用矛杆敲了敲船帮：「进城税，五金。或者，你有别的理由让我放你过去。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gate_pay",
+          "text": "把五枚金币拍进他手心：「理由在这儿。」",
+          "price": 5,
+          "goto": "hub"
+        },
+        {
+          "id": "gate_oath",
+          "text": "[庇护誓言] 解下佩剑，横托在掌心：「以我的誓，这船上没有你要找的东西。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_oath_ward"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "gate_saluted"
+        },
+        {
+          "id": "gate_dread",
+          "text": "[掠夺凶威] 什么都不说，只是看着他，直到他自己把矛收回去。",
+          "requires": [
+            {
+              "learnedSkill": "fighter_reaver_menace"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "gate_cowed"
+        },
+        {
+          "id": "gate_bluff",
+          "text": "[欺瞒] 「我是来见摄政的。耽误了她的时间，你猜她会按刻扣谁的薪水？」",
+          "check": {
+            "id": "chk_gate_bluff",
+            "skill": "deception",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "gate_bluffed",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "gate_searched",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "gate_insight",
+          "text": "[洞察] 看他翻货的手——他到底在找什么？",
+          "check": {
+            "id": "chk_gate_insight",
+            "skill": "insight",
+            "dc": 11,
+            "charmApplies": true,
+            "success": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "knows_stone_hunt",
+                  "value": true
+                },
+                {
+                  "op": "modifier",
+                  "id": "city_wary",
+                  "label": "看穿了水门",
+                  "applies": "skill:insight",
+                  "value": 1,
+                  "duration": {
+                    "unit": "scene",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "gate_searched",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gate_saluted",
+      "lines": [
+        {
+          "text": "白隼卫愣了一下，然后——他竟然收矛立正，冲你行了一个旧式的骑士礼。"
+        },
+        {
+          "text": "「誓剑。」他压低声音，「城里已经很久没人这么起誓了。进去吧。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "gate_cowed",
+      "lines": [
+        {
+          "text": "他的矛尖抖了一下，慢慢垂了下去。"
+        },
+        {
+          "text": "你从他身边走过的时候，听见他咽了一口唾沫。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "gate_searched",
+      "lines": [
+        {
+          "text": "他们把你的行李翻了个底朝天，最后在你的靴筒里摸走了两枚金币，算是「检查费」。"
+        },
+        {
+          "text": "白隼城给你的第一印象：干净，有礼，手伸得很长。"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "hub",
+      "lines": [
+        {
+          "text": "白隼城的街道铺着白石，干净得能照出人影。可每个路口都站着白隼卫，每面墙上都贴着同一张告示：「凡私藏结界石者，交摄政府，赏十金；匿而不报者，斩。」"
+        },
+        {
+          "text": "塔顶上那架盖着油布的东西，从城里任何一个角落都看得见。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "塔顶上那架东西有名字了：破界弩。全城都在等它开弦。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "风从北边吹过来，带着一点树叶的味道。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub_regent",
+          "text": "摄政府的请帖已经送到了你住的客栈：「客人，今日申时，白隼厅。」",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": false
+            }
+          ],
+          "goto": "s03_regent:audience"
+        },
+        {
+          "id": "hub_yard",
+          "text": "城东的隼羽校场里传来刀剑声和喝彩声——斗技场今天开赛，旁边的老誓堂也开着门。",
+          "requires": [
+            {
+              "flag": "yard_done",
+              "eq": false
+            }
+          ],
+          "goto": "s04_yard:yard"
+        },
+        {
+          "id": "hub_dawnhall_with",
+          "text": "阿尔蒂娜在晨曦堂的台阶底下站住了，站了很久，没有往上走。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "dawnhall_done",
+              "eq": false
+            },
+            {
+              "companion": "aldina"
+            }
+          ],
+          "hidden": true,
+          "goto": "s07_dawnhall:hall"
+        },
+        {
+          "id": "hub_dawnhall",
+          "text": "城南有一座白石小堂，屋顶上立着一轮铜铸的旭日。门口那面盾，你认得。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "dawnhall_done",
+              "eq": false
+            },
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s07_dawnhall:hall"
+        },
+        {
+          "id": "hub_lyria_with",
+          "text": "莉瑞娅一整天都没开口。她在客栈窗口站着，看着北边。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "lyria_arc_done",
+              "eq": false
+            },
+            {
+              "companion": "lyria"
+            }
+          ],
+          "hidden": true,
+          "goto": "s05_lyria:with_her"
+        },
+        {
+          "id": "hub_lyria_roof",
+          "text": "客栈对面的屋顶上，有个披墨绿斗篷的人影，一整天都在看那座塔。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "lyria_arc_done",
+              "eq": false
+            },
+            {
+              "companion": "lyria",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s05_lyria:rooftop"
+        },
+        {
+          "id": "hub_archive",
+          "text": "档案馆的老学士托人捎话：他那里有一份关于结界石的旧账，你可能想看。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "archive_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_archive:archive"
+        },
+        {
+          "id": "hub_quarter",
+          "text": "城西的混血巷今天被白隼卫围了起来。听说摄政要在开战前把那里清空。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "quarter_done",
+              "eq": false
+            }
+          ],
+          "goto": "s08_quarter:quarter"
+        },
+        {
+          "id": "hub_masque",
+          "text": "今夜摄政府办假面舞会。请帖上只写了一行字：「戴上面具，说真话。」",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "lyria_arc_done",
+              "eq": true
+            },
+            {
+              "flag": "masque_done",
+              "eq": false
+            }
+          ],
+          "goto": "s09_masque:ball"
+        },
+        {
+          "id": "hub_tower",
+          "text": "破界弩开弦就在今夜。系紧护腕，去隼塔。",
+          "requires": [
+            {
+              "flag": "met_regent",
+              "eq": true
+            },
+            {
+              "flag": "lyria_arc_done",
+              "eq": true
+            },
+            {
+              "flag": "archive_done",
+              "eq": true
+            },
+            {
+              "flag": "dawnhall_done",
+              "eq": true
+            }
+          ],
+          "goto": "s10_tower:approach"
+        },
+        {
+          "id": "hub_market",
+          "text": "去隼市。白隼城什么都卖，只是价钱按刻涨。",
+          "goto": "market_shop"
+        },
+        {
+          "id": "hub_fence",
+          "text": "鱼市后巷有个收东西不问来路的人。",
+          "requires": [
+            {
+              "flag": "fence_done",
+              "eq": false
+            }
+          ],
+          "goto": "fence"
+        }
+      ]
+    },
+    {
+      "id": "market_shop",
+      "lines": [
+        {
+          "text": "隼市沿着运河摆了半里地。卖药的、卖刀的、卖地图的，摊子一律刷成白色，摊主一律不讲价——白隼城的规矩。"
+        },
+        {
+          "speaker": "奥莉",
+          "text": "客人要什么？药剂按瓶，刀油按刃，消息按句。护心镜嘛……按命。"
+        },
+        {
+          "text": "银秤铺的老板娘奥莉把一杆银秤推到你面前，秤盘里压着一枚白隼徽。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "market_potion",
+          "text": "「隼羽药剂，来一瓶。」",
+          "price": 9,
+          "effects": [
+            {
+              "op": "item",
+              "id": "potion_healing",
+              "qty": 1
+            }
+          ],
+          "goto": "market_shop"
+        },
+        {
+          "id": "market_oil",
+          "text": "「破甲油。今夜要砍的人，穿的都是白漆胸甲。」",
+          "price": 7,
+          "effects": [
+            {
+              "op": "item",
+              "id": "pierce_oil",
+              "qty": 1
+            }
+          ],
+          "goto": "market_shop"
+        },
+        {
+          "id": "market_plate",
+          "text": "「那面白漆护心镜，我要了。」",
+          "price": 30,
+          "requires": [
+            {
+              "flag": "bought_falcon_plate",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "falcon_plate",
+              "label": "白漆护心镜",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_falcon_plate",
+              "value": true
+            }
+          ],
+          "goto": "market_shop"
+        },
+        {
+          "id": "market_stair",
+          "text": "「隼塔的剖面图，你这儿有吧？」",
+          "price": 15,
+          "requires": [
+            {
+              "flag": "bought_tower_map",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "knows_tower_stair",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "bought_tower_map",
+              "value": true
+            }
+          ],
+          "goto": "market_shop"
+        },
+        {
+          "id": "market_squeeze",
+          "text": "[威吓] 把秤盘里的白隼徽拨到地上：「今晚之后，这座城谁说了算还不一定。打个折。」",
+          "requires": [
+            {
+              "flag": "market_squeezed",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_market_squeeze",
+            "skill": "intimidation",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "market_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "market_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "item",
+                  "id": "potion_healing",
+                  "qty": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "market_shop",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "market_squeezed",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "market_leave",
+          "text": "「先不买了。我按刻算，你也按刻算。」",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "lines": [
+        {
+          "text": "鱼市后巷的尽头，一个缺了半只耳朵的男人坐在一只倒扣的鱼篓上，脚边摆着一杆黑秤。"
+        },
+        {
+          "speaker": "半耳",
+          "text": "我不问东西哪儿来的，你也别问它要去哪儿。"
+        },
+        {
+          "text": "他的黑秤比奥莉那杆银秤短一截，秤星却多一倍。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fence_mask",
+          "text": "把那张银色的隼面具拍在他的鱼篓上。",
+          "requires": [
+            {
+              "item": "cassian_mask"
+            }
+          ],
+          "effects": [
+            {
+              "op": "item",
+              "id": "cassian_mask",
+              "qty": -1
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 40
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "fence_done",
+              "value": true
+            }
+          ],
+          "goto": "fence_sold"
+        },
+        {
+          "id": "fence_list",
+          "text": "把混血巷的名单递过去：「摄政府出多少，你出多少？」",
+          "requires": [
+            {
+              "item": "quarter_list"
+            }
+          ],
+          "effects": [
+            {
+              "op": "item",
+              "id": "quarter_list",
+              "qty": -1
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 50
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -4
+            },
+            {
+              "op": "flag",
+              "id": "fence_done",
+              "value": true
+            }
+          ],
+          "goto": "fence_sold"
+        },
+        {
+          "id": "fence_none",
+          "text": "「今天没东西卖。我只是来认认路。」",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "fence_sold",
+      "lines": [
+        {
+          "text": "他把东西翻来覆去看了三遍，往你手里数了钱，数得飞快，一个子儿都没多给。"
+        },
+        {
+          "text": "后巷的风里全是鱼鳞。"
+        }
+      ],
+      "next": "hub"
+    }
+  ]
+}

@@ -1,0 +1,1634 @@
+{
+  "id": "s10_tower",
+  "title": "隼塔",
+  "location": "falcon_tower",
+  "art": "falcon_tower.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "子时。隼塔比白天看起来更高，塔顶那架破界弩的油布已经揭开了，弩臂黑得像一对收拢的翅膀。"
+        },
+        {
+          "text": "弩机正前方嵌着一块银盘，巴掌大，刻着旭日。月光照上去，整座塔顶都亮了一下。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……是它。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "北边的林子里，有什么东西在动。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ap_stair",
+          "text": "从厨房后面的柴房摸进暗梯。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "knows_tower_stair",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "tower_stair",
+              "label": "暗梯奇袭",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "ap_key",
+          "text": "用那把黑铁钥匙打开塔底的侧门。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "item": "tower_key"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "tower_key_in",
+              "label": "侧门奇袭",
+              "applies": "initiative",
+              "value": 4,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "ap_elves",
+          "text": "朝北边的林子举起手。三支带绿羽的箭钉在了塔门的白隼卫脚边。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "willow_ally",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "elf_cover",
+              "label": "银枝林的箭",
+              "applies": "attack",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "ap_lane",
+          "text": "混血巷的人在塔后的巷子里敲起了洗衣盆，白隼卫的后门乱成一团。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "quarter_rallied",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "lane_noise",
+              "label": "巷子里的锣声",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "ap_storm",
+          "text": "拔剑，从正门冲上去。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_prep"
+        },
+        {
+          "id": "ap_villain",
+          "text": "从正门走进去。白隼卫冲你行礼——今夜你是摄政的人。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_prep"
+        }
+      ]
+    },
+    {
+      "id": "hero_prep",
+      "lines": [
+        {
+          "text": "塔里的楼梯是螺旋的，一圈一圈往上，每一圈都有一扇窗，每一扇窗都朝着北边。"
+        },
+        {
+          "text": "阿尔蒂娜走在你前面半步，盾举在胸前。上到第三圈的时候，她回头看了你一眼，什么都没说，又转了回去。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "葳恩跟在你身后，一路数着台阶，数到一百二十七，小声说：「老大，你身后，我管着。」",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "莉瑞娅背着那把缠绿绳的旧弓，脚步轻得听不见。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "楼梯口站着两个白隼卫，看见你，喊了一声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hp_go",
+          "text": "「让开。今夜这一箭，射不出去。」",
+          "goto": "hero_battle"
+        }
+      ]
+    },
+    {
+      "id": "hero_battle",
+      "lines": [
+        {
+          "text": "白漆胸甲在火把底下亮成一片。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_tower_guard",
+        "victory": {
+          "goto": "hero_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "hero_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "captain_yields",
+      "lines": [
+        {
+          "text": "葛文的刀掉在地上，他捂着肋下靠在弩机的木架上，铁羽盔歪到了一边。"
+        },
+        {
+          "speaker": "葛文",
+          "text": "……夫人说，今夜之后，白隼城就不用再怕精灵了。我信了她六年。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cy_spare",
+          "text": "把他的刀踢远：「坐着。等天亮，你自己去问她信得对不对。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "captain_fate",
+              "value": "spared"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            },
+            {
+              "op": "item",
+              "id": "iron_feather",
+              "qty": 1
+            }
+          ],
+          "goto": "vault"
+        },
+        {
+          "id": "cy_bind",
+          "text": "用他自己的腰带把他捆在弩架上，摘下他腰间的钥匙。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "captain_fate",
+              "value": "bound"
+            },
+            {
+              "op": "item",
+              "id": "iron_feather",
+              "qty": 1
+            }
+          ],
+          "goto": "vault"
+        },
+        {
+          "id": "cy_kill",
+          "text": "他看见了你的脸。不能留。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "captain_fate",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "item",
+              "id": "iron_feather",
+              "qty": 1
+            }
+          ],
+          "goto": "vault"
+        }
+      ]
+    },
+    {
+      "id": "hero_won",
+      "lines": [
+        {
+          "text": "最后一个白隼卫滚下了楼梯。塔顶的风灌进来，吹得火把东倒西歪。"
+        }
+      ],
+      "next": "vault"
+    },
+    {
+      "id": "villain_prep",
+      "lines": [
+        {
+          "text": "塔顶站满了白隼卫。罗薇娜站在弩机旁边，白隼在她手套上不安地扑腾。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人，你准时。精灵今夜会来，我的探子说的。"
+        },
+        {
+          "text": "妮克丝坐在弩臂上晃着腿，掌心的紫火照着北边的林子：「合伙人，有一百个尖耳朵在往这边爬。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜站在你身边，胸前空荡荡的，没有旭日。她看着弩机上那块银盘，一句话都没说。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜站在塔顶的另一头，没有看你。塞巴德死了，她追了十一年的东西就在弩上，她今夜是来拿它的。",
+          "requires": [
+            {
+              "flag": "aldina_at_tower",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "一支带绿羽的箭钉在了你脚边的木板上。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vp_go",
+          "text": "拔出武器：「让他们上来。」",
+          "goto": "villain_battle"
+        }
+      ]
+    },
+    {
+      "id": "villain_battle",
+      "lines": [
+        {
+          "text": "精灵从塔外的阴影里翻上来，像一群没有声音的鸟。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_elven_raid",
+        "victory": {
+          "goto": "villain_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "villain_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "willow_yields",
+      "lines": [
+        {
+          "text": "薇洛的短弓断成了两截。她单膝跪在塔顶的木板上，银灰的辫子散了，血从额角流下来。"
+        },
+        {
+          "speaker": "薇洛",
+          "portrait": "willow.portrait",
+          "text": "……我是来谈和的。谈不成，我就来拆弩。两样都没做成。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wy_kill",
+          "text": "让她闭嘴。永远。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "willow_fate",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            }
+          ],
+          "goto": "willow_after"
+        },
+        {
+          "id": "wy_hand",
+          "text": "把她交给罗薇娜：「银枝使节，活的。值多少？」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "willow_fate",
+              "value": "captured"
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 50
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            }
+          ],
+          "goto": "willow_after"
+        },
+        {
+          "id": "wy_free",
+          "text": "割断她手上的绳子：「从排水口下去。别回头。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "willow_fate",
+              "value": "freed"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": -2
+            }
+          ],
+          "goto": "willow_after"
+        }
+      ]
+    },
+    {
+      "id": "willow_after",
+      "lines": [
+        {
+          "text": "塔下的林子里，精灵的哨声一声接一声地退远了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wa_lyria",
+          "text": "莉瑞娅靠在弩架底下，弓已经断了。",
+          "requires": [
+            {
+              "flag": "lyria_turned",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_fate"
+        },
+        {
+          "id": "wa_on",
+          "text": "塔顶只剩下风。",
+          "requires": [
+            {
+              "flag": "lyria_turned",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "vault"
+        }
+      ]
+    },
+    {
+      "id": "villain_won",
+      "lines": [
+        {
+          "text": "最后一个精灵从塔顶摔了下去。北边林子里的哨声乱成一片，然后停了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vw_lyria",
+          "text": "莉瑞娅靠在弩架底下，弓已经断了。",
+          "requires": [
+            {
+              "flag": "lyria_turned",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_fate"
+        },
+        {
+          "id": "vw_on",
+          "text": "塔顶只剩下风。",
+          "requires": [
+            {
+              "flag": "lyria_turned",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "vault"
+        }
+      ]
+    },
+    {
+      "id": "lyria_fate",
+      "lines": [
+        {
+          "text": "她抬头看你，嘴角有血。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……我说过，你会后悔的。是因为那一箭。"
+        },
+        {
+          "text": "她的手还按在断弓上。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lf_spare",
+          "text": "把她的断弓扔下塔：「你输了。走吧。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "lyria_fate5",
+              "value": "spared"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            }
+          ],
+          "goto": "vault"
+        },
+        {
+          "id": "lf_bind",
+          "text": "把她捆起来，交给白隼卫：「银枝林会想把她赎回去。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "lyria_fate5",
+              "value": "captured"
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 30
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            }
+          ],
+          "goto": "vault"
+        },
+        {
+          "id": "lf_kill",
+          "text": "你认识她太久了。久到你知道她不会停手。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "lyria_fate5",
+              "value": "dead"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            }
+          ],
+          "goto": "vault"
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "lines": [
+        {
+          "text": "弩机后面有一间小小的军械库，门上挂着一把铁锁。门缝里漏出来的不是兵器的冷光，是金子的黄光——罗薇娜的军饷，全城的税，今夜都在这里。"
+        },
+        {
+          "text": "锁上有三道簧片，锁眼边上缠着一圈细铜丝。碰错一下，整座塔的警铃都会响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vt_key",
+          "text": "用葛文的铁羽钥匙打开那把锁。",
+          "requires": [
+            {
+              "item": "iron_feather"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 150
+            },
+            {
+              "op": "stat",
+              "target": "xp",
+              "delta": 200
+            }
+          ],
+          "goto": "vault_open"
+        },
+        {
+          "id": "vt_pick",
+          "text": "[巧手·高难] 屏住呼吸，绕开铜丝，一片一片拨开簧片。",
+          "check": {
+            "id": "chk_tower_vault",
+            "skill": "sleight_of_hand",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "vault_open",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 150
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 200
+                }
+              ]
+            },
+            "failure": {
+              "goto": "vault_trap",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 20
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vt_skip",
+          "text": "不管金子。弩还在等。",
+          "goto": "top_router"
+        }
+      ]
+    },
+    {
+      "id": "vault_open",
+      "lines": [
+        {
+          "text": "锁开了。里面码着一排一排的钱箱，每只箱子上都烙着白隼徽。你拿走了能拿的：一百五十金，沉得你腰带都往下坠。"
+        },
+        {
+          "text": "箱子底下还压着一摞军饷单，上面记着这一仗打算死多少人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vo_give",
+          "text": "把一百金留在箱子上，在军饷单背面写：「混血巷的房子，拿这个修。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -100
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "vault_given",
+              "value": true
+            }
+          ],
+          "goto": "top_router"
+        },
+        {
+          "id": "vo_keep",
+          "text": "把钱袋系紧。",
+          "goto": "top_router"
+        }
+      ]
+    },
+    {
+      "id": "vault_trap",
+      "lines": [
+        {
+          "text": "第三片簧片底下还藏着一根铜丝。警铃在你头顶炸开，你抓了一把散落的金币就往外跑，手背被锁舌划开一道口子。"
+        }
+      ],
+      "next": "top_router"
+    },
+    {
+      "id": "top_router",
+      "lines": [
+        {
+          "text": "塔顶的风更大了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tr_hero",
+          "text": "走上弩台。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_top"
+        },
+        {
+          "id": "tr_villain",
+          "text": "走上弩台。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_top"
+        }
+      ]
+    },
+    {
+      "id": "hero_top",
+      "lines": [
+        {
+          "text": "罗薇娜站在弩机旁边，手按着扳机。黑瑟站在她身后，抱着一本账，像在等着记下这一箭。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人。你算错了一笔账：结界塌在我手里，至少有人管。塌在别人手里，就只有火。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "年轻人，书上说，账本比剑活得久。我把你这一页也记下来了。",
+          "requires": [
+            {
+              "flag": "weaver_known",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "年轻人，我是织主。莫德雷、维萨的账，都是我装订的。你一路上烧掉的账本，我都有副本。",
+          "requires": [
+            {
+              "flag": "weaver_known",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "弩机前那块银盘在月光下亮得刺眼。阿尔蒂娜盯着它，手指一根一根握紧了剑柄。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "弩弦绷得嗡嗡作响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ht_disc",
+          "text": "「阿尔蒂娜。」——你只说了她的名字。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "disc_recovered",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "disc_freed"
+        },
+        {
+          "id": "ht_talk",
+          "text": "[说服·道德骰] 「罗薇娜。账算到最后，你要算的是你自己。」",
+          "check": {
+            "id": "chk_tower_final",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "rowena",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "res_hero_saved",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "yielded"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "res_hero_weaver_fled",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "res_hero_saved",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "thrown"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ht_oath",
+          "text": "[庇护誓言] 举剑，斩向弩弦：「以剑为誓——守弱者，不负人。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_oath_ward"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rowena_fate",
+              "value": "yielded"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 4
+            }
+          ],
+          "goto": "res_hero_saved"
+        },
+        {
+          "id": "ht_smash",
+          "text": "[运动] 扑上去，用肩膀撞歪整架弩机。",
+          "check": {
+            "id": "chk_tower_smash",
+            "skill": "athletics",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "res_hero_weaver_fled",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "rowena_fate",
+                  "value": "fled"
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "bolt_fired",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "disc_freed",
+      "lines": [
+        {
+          "text": "她冲了上去。罗薇娜的侍卫拦她，她用盾把人撞下了弩台。黑瑟往后退，她看都没看他一眼。"
+        },
+        {
+          "text": "她把剑插进弩机和银盘之间的缝里，一撬。银盘掉进她手心，弩机上的准星一下子暗了。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……十一年。"
+        },
+        {
+          "text": "她把银盘贴在胸口，贴在原本挂着旭日的地方，转过身来看你。"
+        },
+        {
+          "text": "没有准镜的弩，射不穿结界。罗薇娜看着空了的弩机，手从扳机上松了下来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "df_talk",
+          "text": "[说服·道德骰] 「夫人。没有准镜了。你的账，到此为止。」",
+          "check": {
+            "id": "chk_tower_final_disc",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "rowena",
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "res_hero_saved",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "yielded"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 4
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "res_hero_weaver_fled",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "res_hero_saved",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "rowena_fate",
+                    "value": "thrown"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "df_cut",
+          "text": "一剑砍断弩弦。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rowena_fate",
+              "value": "yielded"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 3
+            }
+          ],
+          "goto": "res_hero_saved"
+        }
+      ]
+    },
+    {
+      "id": "bolt_fired",
+      "lines": [
+        {
+          "text": "你撞上去的那一刻，罗薇娜扣下了扳机。"
+        },
+        {
+          "text": "弩弦的声音像一整片天被撕开。那支箭往北飞去，飞过城墙，飞过芦苇荡，扎进了结界——结界亮了一下，裂开一道缝。"
+        },
+        {
+          "text": "混乱里，黑瑟抱着他的账本不见了。"
+        }
+      ],
+      "next": "res_hero_lost"
+    },
+    {
+      "id": "hero_lost",
+      "lines": [
+        {
+          "text": "一记刀背砸在你后颈。你从螺旋楼梯上滚了下去，滚了不知道多少圈。"
+        },
+        {
+          "text": "醒来的时候，你躺在运河边的烂泥里。头顶的天被一支箭撕开了——那一箭，还是射出去了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……你醒了。我把你从水里拖出来的。你得赔我一双鞋。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "北边的天上，结界亮着一道裂缝，像一道还没长好的伤口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hl_climb",
+          "text": "[运动] 撑着站起来：「裂缝还没塌。弩还要上弦。我还能爬。」",
+          "check": {
+            "id": "chk_tower_climb",
+            "skill": "athletics",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "res_hero_weaver_fled",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "rowena_fate",
+                  "value": "fled"
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_hero_lost",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hl_rest",
+          "text": "躺回泥里，看着那道裂缝：「……今夜，我输了。」",
+          "goto": "res_hero_lost"
+        }
+      ]
+    },
+    {
+      "id": "villain_top",
+      "lines": [
+        {
+          "text": "罗薇娜站在弩机旁边，手按着扳机。银盘准镜在月光下亮着，准星稳稳地对着北边。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人。精灵退了。现在，这一箭归我们。"
+        },
+        {
+          "text": "黑瑟抱着账本站在角落里，冲你笑了笑。",
+          "requires": [
+            {
+              "flag": "hesse_owned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜的手按在剑柄上，看着罗薇娜的后颈。她在等你一句话。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "弩弦绷得嗡嗡作响。整座白隼城都在等。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vt_fire",
+          "text": "站到她身边：「开弦。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 100
+            },
+            {
+              "op": "relationship",
+              "npc": "rowena",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            }
+          ],
+          "goto": "res_villain_hand"
+        },
+        {
+          "id": "vt_usurp",
+          "text": "[欺瞒] 替她扶住弩机，另一只手摸向她腰间的摄政印：「夫人，这一箭，换个人扣。」",
+          "check": {
+            "id": "chk_tower_usurp",
+            "skill": "deception",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "rowena",
+            "success": {
+              "goto": "res_villain_throne",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "rowena_fate",
+                  "value": "deposed"
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 6
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -6
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_villain_debt",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "rowena_fate",
+                  "value": "triumphant"
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vt_black",
+          "text": "[掠夺凶威] 把剑架在她的白隼脖子上：「放开扳机。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_reaver_menace"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rowena_fate",
+              "value": "deposed"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -4
+            }
+          ],
+          "goto": "res_villain_throne"
+        },
+        {
+          "id": "vt_hesse",
+          "text": "冲黑瑟抬了抬下巴：「学士，念账。从结界石念起。」",
+          "requires": [
+            {
+              "flag": "hesse_owned",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rowena_fate",
+              "value": "deposed"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            }
+          ],
+          "goto": "res_villain_throne"
+        },
+        {
+          "id": "vt_aldina",
+          "text": "冲阿尔蒂娜点了点头。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rowena_fate",
+              "value": "deposed"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            },
+            {
+              "op": "relationship",
+              "npc": "aldina",
+              "delta": 2
+            }
+          ],
+          "goto": "res_villain_throne"
+        }
+      ]
+    },
+    {
+      "id": "villain_lost",
+      "lines": [
+        {
+          "text": "一支绿羽箭钉穿了你的肩膀。你从弩台上摔下来，摔在一堆散落的弩箭里。"
+        },
+        {
+          "text": "精灵退走的时候，罗薇娜站在你面前，低头看着你。"
+        },
+        {
+          "speaker": "罗薇娜",
+          "portrait": "rowena.portrait",
+          "text": "客人，你没守住。账总得有人付。"
+        },
+        {
+          "text": "第二天的告示上，你的名字写在「通敌」那一栏。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vl_bluff",
+          "text": "[欺瞒] 「夫人，杀了我，精灵会知道你的弩没人守。」",
+          "check": {
+            "id": "chk_tower_bluff",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "res_villain_debt",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_villain_debt",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": -20
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vl_wait",
+          "text": "闭上眼睛。总有人会来收你这笔账。",
+          "goto": "res_villain_debt"
+        }
+      ]
+    },
+    {
+      "id": "res_hero_saved",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "hero_saved"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "弩弦断了。那一声像一根绷了六年的线，终于松开。"
+        },
+        {
+          "text": "罗薇娜把扳机上的手放了下来。她看着北边的林子，看了很久，摘下了鹰猎手套。",
+          "requires": [
+            {
+              "flag": "rowena_fate",
+              "eq": "yielded"
+            }
+          ]
+        },
+        {
+          "text": "罗薇娜从塔顶摔了下去。白隼在她身后叫了一声，绕着塔飞了三圈，往北飞走了。你救下了结界，可你推她的那只手，到天亮都在抖。",
+          "requires": [
+            {
+              "flag": "rowena_fate",
+              "eq": "thrown"
+            }
+          ]
+        },
+        {
+          "text": "黑瑟被你按在弩台上，账本散了一地。",
+          "requires": [
+            {
+              "flag": "weaver_known",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "风从北边吹过来，带着树叶的味道。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    },
+    {
+      "id": "res_hero_weaver_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "hero_weaver_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "弩哑了。可等你回过头，黑瑟不见了——他从弩台背后的绳梯下去了，带着他所有的账本。"
+        },
+        {
+          "text": "罗薇娜也不见了。白隼城今夜没有摄政。"
+        },
+        {
+          "text": "风从北边吹过来，带着树叶的味道，也带着一点墨水的味道。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    },
+    {
+      "id": "res_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "hero_city_lost"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": -3
+        }
+      ],
+      "lines": [
+        {
+          "text": "天亮的时候，北边的结界上多了一道裂缝。白隼城的人站在城墙上看，有人欢呼，有人哭。"
+        },
+        {
+          "text": "你还活着。伙伴们也还在。那一箭射出去了，可结界还没塌——还没有。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    },
+    {
+      "id": "res_villain_hand",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "villain_hand"
+        }
+      ],
+      "lines": [
+        {
+          "text": "弩弦的声音像一整片天被撕开。那支箭往北飞去，扎进了结界。结界亮了一下，裂开一道门那么宽的缝。"
+        },
+        {
+          "text": "罗薇娜在地图上那片河湾旁边，写上了你的名字。"
+        },
+        {
+          "text": "北边的林子里，有一百个人在哭。你听不见。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    },
+    {
+      "id": "res_villain_throne",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "villain_throne"
+        }
+      ],
+      "lines": [
+        {
+          "text": "罗薇娜的摄政印落到了你手里。她看着你，眼神和看一笔坏账一模一样。"
+        },
+        {
+          "text": "阿尔蒂娜的剑尖一直抵在她的后颈上，稳得像钉进去的。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "白隼城今夜换了主人。那架弩还在，弦上的箭还没射——什么时候射，现在由你说了算。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    },
+    {
+      "id": "res_villain_debt",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_result",
+          "value": "villain_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你被扔出了白隼城的水门，身上背着「通敌」两个字。"
+        },
+        {
+          "text": "城墙上的石隼全都朝着北边。没有一只看你。"
+        }
+      ],
+      "next": "s11_dawn:dawn"
+    }
+  ]
+}

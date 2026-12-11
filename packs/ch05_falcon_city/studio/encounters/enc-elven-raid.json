@@ -1,0 +1,105 @@
+{
+  "id": "enc_elven_raid",
+  "title": "隼塔：精灵夜袭（恶徒线）",
+  "location": "falcon_tower",
+  "path": "villain",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "silver_ranger",
+      "count": 2,
+      "label": "银枝游侠"
+    },
+    {
+      "monster": "willow_envoy",
+      "count": 1,
+      "label": "「银枝使节」薇洛",
+      "arrivesRound": 3
+    }
+  ],
+  "surrender": {
+    "monster": "willow_envoy",
+    "hpFraction": 0.5,
+    "goto": "s10_tower:willow_yields"
+  },
+  "variants": [
+    {
+      "id": "lyria_turned",
+      "when": [
+        {
+          "flag": "lyria_turned",
+          "eq": true
+        }
+      ],
+      "note": "莉瑞娅站到了精灵那边：她带着弓，跟着薇洛一起上塔。",
+      "enemies": [
+        {
+          "monster": "silver_ranger",
+          "count": 2,
+          "label": "银枝游侠"
+        },
+        {
+          "monster": "lyria_foe",
+          "count": 1,
+          "label": "莉瑞娅",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "willow_envoy",
+          "count": 1,
+          "label": "「银枝使节」薇洛（在塔下指挥，最后才上来）",
+          "arrivesRound": 5
+        }
+      ],
+      "surrender": {
+        "monster": "willow_envoy",
+        "hpFraction": 0.5,
+        "goto": "s10_tower:willow_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "silver_ranger",
+        "count": 2,
+        "label": "银枝游侠"
+      },
+      {
+        "monster": "willow_envoy",
+        "count": 1,
+        "label": "「银枝使节」薇洛"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 游侠 + 薇洛同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 20
+      }
+    ]
+  }
+}

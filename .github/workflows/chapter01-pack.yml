@@ -9,6 +9,7 @@ on:
       - "packs/ch02_ashen_ford/**"
       - "packs/ch03_saltmist_harbor/**"
       - "packs/ch04_sunken_bell/**"
+      - "packs/ch05_falcon_city/**"
       - "docs/studio-feedback.md"
       - "tools/**"
       - ".github/workflows/chapter01-pack.yml"
@@ -44,14 +45,16 @@ jobs:
         run: |
           node tools/pack-lint/lint.mjs packs/ch03_saltmist_harbor/studio
           node tools/pack-export/export.mjs packs/ch03_saltmist_harbor/studio --check
-      - name: Chapter 4 lint and export
+      - name: Chapter 4 and 5 lint and export
         run: |
           node tools/pack-lint/lint.mjs packs/ch04_sunken_bell/studio
+          node tools/pack-lint/lint.mjs packs/ch05_falcon_city/studio
           node tools/pack-export/export.mjs packs/ch04_sunken_bell/studio --check
+          node tools/pack-export/export.mjs packs/ch05_falcon_city/studio --check
       - name: Intimate prose QA (docs/intimate-modules.md)
         run: |
           node --test tools/prose-qa/intimate.test.mjs
-          for c in ch01_elven_border_tavern ch02_ashen_ford ch03_saltmist_harbor ch04_sunken_bell; do
+          for c in ch01_elven_border_tavern ch02_ashen_ford ch03_saltmist_harbor ch04_sunken_bell ch05_falcon_city; do
             node tools/prose-qa/intimate.mjs packs/$c/studio
           done
       - name: Prose QA (no AI-cavity phrasing in intimate text)
@@ -63,6 +66,7 @@ jobs:
           node tools/art-pipeline/art.mjs check packs/ch02_ashen_ford
           node tools/art-pipeline/art.mjs check packs/ch03_saltmist_harbor
           node tools/art-pipeline/art.mjs check packs/ch04_sunken_bell
+          node tools/art-pipeline/art.mjs check packs/ch05_falcon_city
       - name: Audio pipeline tests and audio check
         run: |
           node --test tools/audio-pipeline/audio.test.mjs
@@ -76,6 +80,7 @@ jobs:
           node tools/balancer/simulate.mjs packs/ch02_ashen_ford/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch03_saltmist_harbor/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch04_sunken_bell/studio --check --trials 4000
+          node tools/balancer/simulate.mjs packs/ch05_falcon_city/studio --check --trials 4000
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -86,3 +91,4 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
           python3 packs/schema/validate_pack.py packs/ch03_saltmist_harbor
           python3 packs/schema/validate_pack.py packs/ch04_sunken_bell
+          python3 packs/schema/validate_pack.py packs/ch05_falcon_city

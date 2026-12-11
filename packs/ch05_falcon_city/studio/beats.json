@@ -1,0 +1,1178 @@
+{
+  "chapter": "ch05_falcon_city",
+  "summary": "承接第四章六种结局，主角往南抵达白隼城。摄政罗薇娜造了一架能射穿精灵结界的破界弩，准镜正是阿尔蒂娜追了十一年的晨曦圣盘；老学士黑瑟是黑布帮的「织主」。女主线在晨曦堂揭开那一夜的真相；葳恩回到她长大的混血巷。英雄线砍断弩弦，恶徒线开弦或篡位。",
+  "paths": [
+    {
+      "id": "hero",
+      "summary": "拒绝摄政，查清档案馆与晨曦堂，打上隼塔砍弦。",
+      "commit": "s01_recap 前情 / s03_regent 拒绝 → flag path=hero",
+      "locks": [
+        "nsfw_rowena_study",
+        "nsfw_aldina_fall",
+        "enc_elven_raid"
+      ],
+      "unlocks": [
+        "nsfw_aldina_dawn",
+        "enc_tower_guard"
+      ]
+    },
+    {
+      "id": "villain",
+      "summary": "替摄政守弩，挡下精灵夜袭；开弦换封地，或篡位夺城。",
+      "commit": "s01_recap 前情 / s03_regent 接受 → flag path=villain",
+      "locks": [
+        "nsfw_aldina_dawn",
+        "enc_tower_guard"
+      ],
+      "unlocks": [
+        "nsfw_rowena_study",
+        "nsfw_aldina_fall",
+        "enc_elven_raid"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "river_delta",
+      "name": "芦苇河口",
+      "summary": "往南第七天，河道窄得能摸到两岸的苇子。",
+      "art": "river_delta.scene_bg"
+    },
+    {
+      "id": "falcon_city",
+      "name": "白隼城",
+      "summary": "运河、白墙、城墙上一排朝北的石隼。",
+      "art": "falcon_city.scene_bg"
+    },
+    {
+      "id": "falcon_hall",
+      "name": "白隼厅",
+      "summary": "摄政府的正厅，墙上全是地图。",
+      "art": "falcon_hall.scene_bg"
+    },
+    {
+      "id": "feather_yard",
+      "name": "隼羽校场",
+      "summary": "斗技场与老誓堂。",
+      "art": "feather_yard.scene_bg"
+    },
+    {
+      "id": "envoy_house",
+      "name": "银枝使节馆",
+      "summary": "精灵使节暂住的小楼与屋顶。",
+      "art": "envoy_house.scene_bg"
+    },
+    {
+      "id": "archive",
+      "name": "档案馆",
+      "summary": "黑瑟的书架、账本与地下金库。",
+      "art": "archive.scene_bg"
+    },
+    {
+      "id": "dawn_hall",
+      "name": "晨曦堂",
+      "summary": "空石台与一盏灯。",
+      "art": "dawn_hall.scene_bg"
+    },
+    {
+      "id": "halfblood_lane",
+      "name": "混血巷",
+      "summary": "晾衣绳、洗衣盆和门框上的刻痕。",
+      "art": "halfblood_lane.scene_bg"
+    },
+    {
+      "id": "regent_ballroom",
+      "name": "摄政府舞厅",
+      "summary": "白纱、银隼与假面。",
+      "art": "regent_ballroom.scene_bg"
+    },
+    {
+      "id": "falcon_tower",
+      "name": "隼塔",
+      "summary": "螺旋楼梯、军饷库与塔顶的破界弩。",
+      "art": "falcon_tower.scene_bg"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_recap",
+      "order": 10,
+      "kind": "debut",
+      "title": "前情：往南",
+      "summary": "读取或回顾第四章六种结局；按旗标重新集结伙伴；回顾阿尔蒂娜在沉钟岛的那半句告白。",
+      "scene": "s01_recap",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b02_city",
+      "order": 20,
+      "kind": "hook",
+      "title": "白隼城",
+      "summary": "水门、隼市、斗技场的告示；塔顶揭开油布的破界弩。中枢：摄政、校场、银枝使节、档案馆、晨曦堂、混血巷、假面舞会、隼塔；隼市商铺与销赃的半耳。",
+      "scene": "s02_city",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b03_regent",
+      "order": 30,
+      "kind": "hook",
+      "title": "白隼夫人",
+      "summary": "罗薇娜开价：替她守弩，换河湾封地。接受进入恶徒线，拒绝进入英雄线。",
+      "scene": "s03_regent",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b04_yard",
+      "order": 35,
+      "kind": "hook",
+      "title": "隼羽校场",
+      "summary": "老誓堂：战士善途立庇护誓言（习得庇护誓言、坚守阵线），战士恶途立掠夺凶威（习得掠夺凶威、嗜血狂攻）；斗技场高难悬赏战（100 金 + 200 经验），输了被抬下场。",
+      "scene": "s04_yard",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b05_lyria",
+      "order": 40,
+      "kind": "branch",
+      "title": "银枝使节",
+      "summary": "莉瑞娅与她从前的队长薇洛：和解、停战或决裂；恶徒线可以骗她、拉她倒戈、把她卖给摄政。屋顶追逐。",
+      "scene": "s05_lyria",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil",
+        "check": "chk_willow_reconcile",
+        "branches": {
+          "good": "师徒和解，薇洛的弓手站到你这边",
+          "grey": "停战，各退一步",
+          "evil": "决裂，莉瑞娅心里留下一根刺"
+        }
+      }
+    },
+    {
+      "id": "b06_archive",
+      "order": 50,
+      "kind": "branch",
+      "title": "档案馆",
+      "summary": "黑瑟的账本：织主现形；大火里救米拉还是救账本；高难金库（90 金 + 150 经验）。",
+      "scene": "s06_archive",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_archive_fire",
+        "branches": {
+          "good": "救下米拉和半架账本",
+          "grey": "账本烧了一半，米拉被烧伤",
+          "evil": "米拉死在火里，账本在你手里"
+        }
+      }
+    },
+    {
+      "id": "b07_dawnhall",
+      "order": 60,
+      "kind": "branch",
+      "title": "晨曦堂",
+      "summary": "女主线核心：十一年前守夜时茶里的两倍缬草根；塞巴德的下场；告白之夜或堕落之夜，均可拒绝、换成守夜或跪着陪她。",
+      "scene": "s07_dawnhall",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil",
+        "check": "chk_sebald_fate",
+        "branches": {
+          "good": "他当众认罪",
+          "grey": "剥去他的旭日，逐出城",
+          "evil": "他死在石台底下"
+        }
+      }
+    },
+    {
+      "id": "b07n_dawn_night",
+      "order": 65,
+      "kind": "nsfw",
+      "title": "晨曦堂之夜",
+      "summary": "阿尔蒂娜的告白（英雄线）或放下誓言（恶徒线，自愿）；每个邀约都可接受、开口、换成不涉性的陪伴或拒绝，拒绝有后果。可选的旁支，不挡主线。",
+      "scene": "s07_dawnhall",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b08_quarter",
+      "order": 70,
+      "kind": "branch",
+      "title": "混血巷",
+      "summary": "葳恩自己的故事：洗衣盆、铁钩、门框上的刻痕；哥哥柯林。英雄线救人、鼓动全巷；恶徒线勒索、烧仓、卖名单。",
+      "scene": "s08_quarter",
+      "required": false,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_quarter_fire",
+        "branches": {
+          "good": "整条巷子的人都跑了出来",
+          "grey": "烧掉半条巷子",
+          "evil": "火是你放的"
+        }
+      }
+    },
+    {
+      "id": "b09_masque",
+      "order": 80,
+      "kind": "nsfw",
+      "title": "假面舞会",
+      "summary": "可选：察觉布防、和阿尔蒂娜跳舞（葳恩在门口竖大拇指）、卡西安阳台上的一个吻、罗薇娜书房的权力游戏或舞池里的扒窃。全部可跳过。",
+      "scene": "s09_masque",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b10_tower",
+      "order": 90,
+      "kind": "climax",
+      "title": "隼塔",
+      "summary": "英雄线：暗梯/钥匙/精灵/巷子助攻，打上塔顶，阿尔蒂娜撬下圣盘，劝降或砍弦；恶徒线：守塔挡精灵，处置薇洛与倒戈的莉瑞娅，开弦或篡位。高难军饷库（150 金 + 200 经验）。输了不结束游戏。",
+      "scene": "s10_tower",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b11_dawn",
+      "order": 100,
+      "kind": "resolution",
+      "title": "天亮",
+      "summary": "伙伴收尾（道德骰，按道路分两枚）；六种结局。",
+      "scene": "s11_dawn",
+      "required": true,
+      "path": "any"
+    }
+  ],
+  "npcs": [
+    "rowena",
+    "hesse",
+    "willow",
+    "cassian",
+    "sebald"
+  ],
+  "companions": [
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+  ],
+  "companion_roles": {
+    "aldina": {
+      "role": "女主线核心：晨曦圣盘与那一夜的真相；英雄线告白，恶徒线自愿放下誓言",
+      "look": "见第一章"
+    },
+    "wren": {
+      "role": "自己的故事：混血巷、洗衣盆、哥哥柯林；永远站在主角这边，用自己的嗓音评论，从不拦路",
+      "look": "见第一章"
+    },
+    "lyria": {
+      "role": "银枝林旧事：她从前的队长薇洛；可和解、停战、决裂或倒戈",
+      "look": "见第一章"
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_gate_bluff",
+      "skill": "deception",
+      "dc": 12,
+      "scene": "s02_city",
+      "stakes": "[欺瞒] 「我是来见摄政的。耽误了她的时间，你猜她会按刻扣谁的薪水？」"
+    },
+    {
+      "id": "chk_gate_insight",
+      "skill": "insight",
+      "dc": 11,
+      "scene": "s02_city",
+      "stakes": "[洞察] 看他翻货的手——他到底在找什么？"
+    },
+    {
+      "id": "chk_market_squeeze",
+      "skill": "intimidation",
+      "dc": 13,
+      "scene": "s02_city",
+      "stakes": "[威吓] 把秤盘里的白隼徽拨到地上：「今晚之后，这座城谁说了算还不一定。打个折。」"
+    },
+    {
+      "id": "chk_regent_bargain",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s03_regent",
+      "stakes": "[说服·道德骰] 「摄政，算账的人都知道：一场仗的账，从来不会只有一个人付。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_regent_threat",
+      "skill": "intimidation",
+      "dc": 15,
+      "scene": "s03_regent",
+      "stakes": "[威吓] 一把抓住白隼的脚绳：「你的鸟飞不过我的剑。你的弩也一样。」"
+    },
+    {
+      "id": "chk_arena_vault",
+      "skill": "athletics",
+      "dc": 12,
+      "scene": "s04_yard",
+      "stakes": "[运动] 不交钱，直接翻过栅栏跳下去。看台炸了锅。"
+    },
+    {
+      "id": "chk_cassian_mask",
+      "scene": "s04_yard",
+      "stakes": "[道德骰] 用剑尖挑住他面具的边缘：「让大家看看你的脸。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_lyria_lie",
+      "skill": "deception",
+      "dc": 13,
+      "scene": "s05_lyria",
+      "stakes": "[欺瞒] 「别去。薇洛不是来谈和的——摄政府的人说，她是来给弓手探路的。」"
+    },
+    {
+      "id": "chk_willow_reconcile",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s05_lyria",
+      "stakes": "[说服·道德骰] 「站在她这边。」朝莉瑞娅偏了偏头，「她放走的那个孩子，现在该有十岁了。你折了她的箭，可你留着她的弓。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_roof_capture",
+      "skill": "athletics",
+      "dc": 13,
+      "scene": "s05_lyria",
+      "stakes": "[运动] 趁她回头看塔，一把扑过去扣住她的手腕。"
+    },
+    {
+      "id": "chk_roof_kill",
+      "scene": "s05_lyria",
+      "stakes": "[道德骰] 手按上刀柄。她知道你和摄政的事，她不能活着走下这个屋顶。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_archive_ledger",
+      "skill": "investigation",
+      "dc": 13,
+      "scene": "s06_archive",
+      "stakes": "[调查] 凑近看那个线团，再看看他染墨的手指。"
+    },
+    {
+      "id": "chk_archive_fire",
+      "scene": "s06_archive",
+      "stakes": "[道德骰] 把书架上的油灯拨倒。账本比剑活得久——那就看看它们比火活得久不久。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_archive_vault",
+      "skill": "sleight_of_hand",
+      "dc": 16,
+      "scene": "s06_archive",
+      "stakes": "[巧手·高难] 用匕首尖把锁眼里的蜡一点点剔出来，再挑开三道锁。"
+    },
+    {
+      "id": "chk_sebald_tea",
+      "skill": "insight",
+      "dc": 13,
+      "scene": "s07_dawnhall",
+      "stakes": "[洞察] 「安神茶？」盯住他按着旭日的那只手。"
+    },
+    {
+      "id": "chk_sebald_fate",
+      "scene": "s07_dawnhall",
+      "stakes": "[道德骰] 站到她身后半步：「阿尔蒂娜。他是你的，不是我的。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_aldina_vow",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s07_dawnhall",
+      "stakes": "[说服] 握住她刻字的那只手：「我想要的不只是今晚。以后每一个夜，都换我守。」"
+    },
+    {
+      "id": "chk_aldina_bind",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_dawnhall",
+      "stakes": "[欺瞒] 捧住她的脸：「你不用再守誓了。从今往后，你只听我的。」——把她要的东西，换成你要的。"
+    },
+    {
+      "id": "chk_quarter_smuggle",
+      "skill": "stealth",
+      "dc": 13,
+      "scene": "s08_quarter",
+      "stakes": "[隐匿] 趁白隼卫换岗，从运河边的水门把人一批一批带出去。"
+    },
+    {
+      "id": "chk_quarter_rally",
+      "skill": "persuasion",
+      "dc": 14,
+      "scene": "s08_quarter",
+      "stakes": "[说服] 跳上另一只木箱：「这条巷子在城墙里站了一百年。今天，它不走。」"
+    },
+    {
+      "id": "chk_quarter_fire",
+      "scene": "s08_quarter",
+      "stakes": "[道德骰] 摄政需要一个开战的理由。一场「精灵细作放的火」，正好。",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_quarter_extort",
+      "skill": "intimidation",
+      "dc": 12,
+      "scene": "s08_quarter",
+      "stakes": "[威吓] 「出城要通行条。通行条，我这儿有。一人五金。」"
+    },
+    {
+      "id": "chk_ball_listen",
+      "skill": "perception",
+      "dc": 13,
+      "scene": "s09_masque",
+      "stakes": "[察觉] 贴着柱子，往二楼栏杆底下挪，听罗薇娜和她身边那个老学士在说什么。"
+    },
+    {
+      "id": "chk_cassian_ask",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s09_masque",
+      "stakes": "[说服] 拿走他手里的酒杯：「换我问你：面具底下那张脸，今晚想让谁看见？」"
+    },
+    {
+      "id": "chk_rowena_lever",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s09_masque",
+      "stakes": "[欺瞒] 「确认之前，先把河湾那块地改成整条河。」"
+    },
+    {
+      "id": "chk_rowena_pick",
+      "skill": "sleight_of_hand",
+      "dc": 14,
+      "scene": "s09_masque",
+      "stakes": "[巧手] 转第三个圈的时候，手指勾向她腰间那把黑铁钥匙。"
+    },
+    {
+      "id": "chk_tower_vault",
+      "skill": "sleight_of_hand",
+      "dc": 16,
+      "scene": "s10_tower",
+      "stakes": "[巧手·高难] 屏住呼吸，绕开铜丝，一片一片拨开簧片。"
+    },
+    {
+      "id": "chk_tower_final",
+      "skill": "persuasion",
+      "dc": 14,
+      "scene": "s10_tower",
+      "stakes": "[说服·道德骰] 「罗薇娜。账算到最后，你要算的是你自己。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_tower_smash",
+      "skill": "athletics",
+      "dc": 15,
+      "scene": "s10_tower",
+      "stakes": "[运动] 扑上去，用肩膀撞歪整架弩机。"
+    },
+    {
+      "id": "chk_tower_final_disc",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s10_tower",
+      "stakes": "[说服·道德骰] 「夫人。没有准镜了。你的账，到此为止。」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_tower_climb",
+      "skill": "athletics",
+      "dc": 12,
+      "scene": "s10_tower",
+      "stakes": "[运动] 撑着站起来：「裂缝还没塌。弩还要上弦。我还能爬。」"
+    },
+    {
+      "id": "chk_tower_usurp",
+      "skill": "deception",
+      "dc": 15,
+      "scene": "s10_tower",
+      "stakes": "[欺瞒] 替她扶住弩机，另一只手摸向她腰间的摄政印：「夫人，这一箭，换个人扣。」"
+    },
+    {
+      "id": "chk_tower_bluff",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s10_tower",
+      "stakes": "[欺瞒] 「夫人，杀了我，精灵会知道你的弩没人守。」"
+    },
+    {
+      "id": "chk_dawn5_party",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s11_dawn",
+      "stakes": "[说服·道德骰] 把伙伴们叫到城墙上：「银枝林还在，路还长。还跟我走吗？」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_dawn5_party_dark",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s11_dawn",
+      "stakes": "[说服·道德骰] 把伙伴们叫到城墙上：「这座城只是开始。谁跟我走？」",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_arena",
+      "target": "hard",
+      "summary": "斗技场：假面之约"
+    },
+    {
+      "id": "enc_tower_guard",
+      "target": "medium",
+      "summary": "隼塔：破界弩（英雄线）"
+    },
+    {
+      "id": "enc_elven_raid",
+      "target": "medium",
+      "summary": "隼塔：精灵夜袭（恶徒线）"
+    }
+  ],
+  "flags": [
+    {
+      "id": "aldina_at_tower",
+      "default": false,
+      "meaning": "阿尔蒂娜独自去了隼塔"
+    },
+    {
+      "id": "aldina_bound",
+      "default": false,
+      "meaning": "女主线·第五章：她把誓换成了听你的（欺瞒）"
+    },
+    {
+      "id": "aldina_fallen",
+      "default": false,
+      "meaning": "女主线·第五章：她放下了誓言（恶徒线，自愿）"
+    },
+    {
+      "id": "aldina_left_ch5",
+      "default": false,
+      "meaning": "阿尔蒂娜在第五章离队"
+    },
+    {
+      "id": "aldina_lover5",
+      "default": "",
+      "meaning": "女主线·第五章：晨曦堂之夜（dawn=告白之夜，fallen=堕落之夜）"
+    },
+    {
+      "id": "aldina_scarred",
+      "default": false,
+      "meaning": "第五章剧情旗标（aldina_scarred）"
+    },
+    {
+      "id": "aldina_shaken",
+      "default": false,
+      "meaning": "第五章剧情旗标（aldina_shaken）"
+    },
+    {
+      "id": "aldina_truth",
+      "default": false,
+      "meaning": "女主线·第五章：在晨曦堂得知那一夜茶里的缬草根"
+    },
+    {
+      "id": "aldina_vow",
+      "default": false,
+      "meaning": "第五章剧情旗标（aldina_vow）"
+    },
+    {
+      "id": "aldina_waits",
+      "default": false,
+      "meaning": "女主线·第五章：你请她今晚别做决定"
+    },
+    {
+      "id": "aldina_watched",
+      "default": false,
+      "meaning": "女主线·第五章：你替她守了一夜"
+    },
+    {
+      "id": "archive_burned",
+      "default": false,
+      "meaning": "第五章剧情旗标（archive_burned）"
+    },
+    {
+      "id": "archive_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（archive_done）"
+    },
+    {
+      "id": "arena_champion",
+      "default": false,
+      "meaning": "第五章剧情旗标（arena_champion）"
+    },
+    {
+      "id": "ball_aldina_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（ball_aldina_done）"
+    },
+    {
+      "id": "ball_cassian_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（ball_cassian_done）"
+    },
+    {
+      "id": "ball_listened",
+      "default": false,
+      "meaning": "第五章剧情旗标（ball_listened）"
+    },
+    {
+      "id": "ball_masked_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（ball_masked_done）"
+    },
+    {
+      "id": "ball_rowena_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（ball_rowena_done）"
+    },
+    {
+      "id": "bought_falcon_plate",
+      "default": false,
+      "meaning": "第五章剧情旗标（bought_falcon_plate）"
+    },
+    {
+      "id": "bought_tower_map",
+      "default": false,
+      "meaning": "第五章剧情旗标（bought_tower_map）"
+    },
+    {
+      "id": "captain_fate",
+      "default": "",
+      "meaning": "葛文的下场：spared / bound / dead"
+    },
+    {
+      "id": "cassian_declined",
+      "default": false,
+      "meaning": "第五章剧情旗标（cassian_declined）"
+    },
+    {
+      "id": "cassian_fate",
+      "default": "",
+      "meaning": "第五章剧情旗标（cassian_fate）"
+    },
+    {
+      "id": "cassian_kissed",
+      "default": false,
+      "meaning": "第五章剧情旗标（cassian_kissed）"
+    },
+    {
+      "id": "cassian_met",
+      "default": false,
+      "meaning": "第五章剧情旗标（cassian_met）"
+    },
+    {
+      "id": "cassian_secret",
+      "default": false,
+      "meaning": "第五章剧情旗标（cassian_secret）"
+    },
+    {
+      "id": "cassian_trusts",
+      "default": false,
+      "meaning": "第五章剧情旗标（cassian_trusts）"
+    },
+    {
+      "id": "ch04_imported",
+      "default": false,
+      "meaning": "由运行时读档写入：已承接第四章存档（为假时进入前情回顾）"
+    },
+    {
+      "id": "chapter5_ending",
+      "default": "",
+      "meaning": "第五章结局 id"
+    },
+    {
+      "id": "chapter5_result",
+      "default": "",
+      "meaning": "隼塔一夜的结果：hero_saved / hero_weaver_fled / hero_city_lost / villain_hand / villain_throne / villain_debt"
+    },
+    {
+      "id": "dawnhall_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（dawnhall_done）"
+    },
+    {
+      "id": "disc_recovered",
+      "default": false,
+      "meaning": "晨曦圣盘从弩机上撬了下来"
+    },
+    {
+      "id": "fence_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（fence_done）"
+    },
+    {
+      "id": "gate_bluffed",
+      "default": false,
+      "meaning": "第五章剧情旗标（gate_bluffed）"
+    },
+    {
+      "id": "hesse_owned",
+      "default": false,
+      "meaning": "第五章剧情旗标（hesse_owned）"
+    },
+    {
+      "id": "knows_disc",
+      "default": false,
+      "meaning": "第五章剧情旗标（knows_disc）"
+    },
+    {
+      "id": "knows_hesse_moves",
+      "default": false,
+      "meaning": "第五章剧情旗标（knows_hesse_moves）"
+    },
+    {
+      "id": "knows_ledger",
+      "default": false,
+      "meaning": "第五章剧情旗标（knows_ledger）"
+    },
+    {
+      "id": "knows_stone_hunt",
+      "default": false,
+      "meaning": "第五章剧情旗标（knows_stone_hunt）"
+    },
+    {
+      "id": "knows_tower_stair",
+      "default": false,
+      "meaning": "第五章剧情旗标（knows_tower_stair）"
+    },
+    {
+      "id": "lyria_arc_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_arc_done）"
+    },
+    {
+      "id": "lyria_bitter",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_bitter）"
+    },
+    {
+      "id": "lyria_captured",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_captured）"
+    },
+    {
+      "id": "lyria_dead",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_dead）"
+    },
+    {
+      "id": "lyria_deceived5",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_deceived5）"
+    },
+    {
+      "id": "lyria_fate5",
+      "default": "",
+      "meaning": "莉瑞娅（倒戈后）的下场：spared / captured / dead"
+    },
+    {
+      "id": "lyria_rejoined",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_rejoined）"
+    },
+    {
+      "id": "lyria_restored",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_restored）"
+    },
+    {
+      "id": "lyria_turned",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_turned）"
+    },
+    {
+      "id": "lyria_wounded",
+      "default": false,
+      "meaning": "第五章剧情旗标（lyria_wounded）"
+    },
+    {
+      "id": "market_squeezed",
+      "default": false,
+      "meaning": "第五章剧情旗标（market_squeezed）"
+    },
+    {
+      "id": "masque_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（masque_done）"
+    },
+    {
+      "id": "met_regent",
+      "default": false,
+      "meaning": "第五章剧情旗标（met_regent）"
+    },
+    {
+      "id": "mira_dead",
+      "default": false,
+      "meaning": "第五章剧情旗标（mira_dead）"
+    },
+    {
+      "id": "quarter_burned",
+      "default": false,
+      "meaning": "第五章剧情旗标（quarter_burned）"
+    },
+    {
+      "id": "quarter_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（quarter_done）"
+    },
+    {
+      "id": "quarter_rallied",
+      "default": false,
+      "meaning": "第五章剧情旗标（quarter_rallied）"
+    },
+    {
+      "id": "quarter_scorched",
+      "default": false,
+      "meaning": "第五章剧情旗标（quarter_scorched）"
+    },
+    {
+      "id": "refugees_saved",
+      "default": false,
+      "meaning": "第五章剧情旗标（refugees_saved）"
+    },
+    {
+      "id": "regent_hostile",
+      "default": false,
+      "meaning": "第五章剧情旗标（regent_hostile）"
+    },
+    {
+      "id": "regent_job",
+      "default": false,
+      "meaning": "第五章剧情旗标（regent_job）"
+    },
+    {
+      "id": "rowena_cool",
+      "default": false,
+      "meaning": "第五章剧情旗标（rowena_cool）"
+    },
+    {
+      "id": "rowena_fate",
+      "default": "",
+      "meaning": "罗薇娜的下场：yielded / fled / thrown / deposed / triumphant"
+    },
+    {
+      "id": "rowena_lover",
+      "default": false,
+      "meaning": "第五章剧情旗标（rowena_lover）"
+    },
+    {
+      "id": "rowena_river",
+      "default": false,
+      "meaning": "第五章剧情旗标（rowena_river）"
+    },
+    {
+      "id": "sebald_fate",
+      "default": "",
+      "meaning": "塞巴德的下场：confessed / stripped / dead / owned / hidden"
+    },
+    {
+      "id": "stayed_fighter",
+      "default": false,
+      "meaning": "第五章剧情旗标（stayed_fighter）"
+    },
+    {
+      "id": "tower_alerted",
+      "default": false,
+      "meaning": "第五章剧情旗标（tower_alerted）"
+    },
+    {
+      "id": "vault_given",
+      "default": false,
+      "meaning": "第五章剧情旗标（vault_given）"
+    },
+    {
+      "id": "weaver_evidence",
+      "default": false,
+      "meaning": "第五章剧情旗标（weaver_evidence）"
+    },
+    {
+      "id": "weaver_known",
+      "default": false,
+      "meaning": "第五章剧情旗标（weaver_known）"
+    },
+    {
+      "id": "willow_ally",
+      "default": false,
+      "meaning": "第五章剧情旗标（willow_ally）"
+    },
+    {
+      "id": "willow_fate",
+      "default": "",
+      "meaning": "薇洛的下场：dead / captured / freed"
+    },
+    {
+      "id": "willow_truce",
+      "default": false,
+      "meaning": "第五章剧情旗标（willow_truce）"
+    },
+    {
+      "id": "wren_corin",
+      "default": "",
+      "meaning": "葳恩与哥哥柯林：cut / paid / worked / used"
+    },
+    {
+      "id": "yard_done",
+      "default": false,
+      "meaning": "第五章剧情旗标（yard_done）"
+    }
+  ],
+  "relationships": [
+    {
+      "npc": "aldina",
+      "start": 4,
+      "thresholds": {
+        "5": "女主线：她开始等你",
+        "8": "女主线：她不再等了"
+      }
+    },
+    {
+      "npc": "wren",
+      "start": 3,
+      "thresholds": {
+        "5": "巷口的刻痕"
+      }
+    },
+    {
+      "npc": "rowena",
+      "start": 0,
+      "thresholds": {
+        "5": "封账",
+        "-5": "一架弩"
+      }
+    },
+    {
+      "npc": "cassian",
+      "start": 0,
+      "thresholds": {
+        "3": "阳台"
+      }
+    },
+    {
+      "npc": "willow",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "hesse",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "sebald",
+      "start": 0,
+      "thresholds": {}
+    }
+  ],
+  "nsfw_beats": [
+    {
+      "id": "nsfw_aldina_dawn",
+      "title": "晨曦堂的灯",
+      "partners": [
+        "aldina"
+      ],
+      "tags": [
+        "romance",
+        "slow_burn_payoff",
+        "tender",
+        "heroine",
+        "afterglow"
+      ],
+      "scene": "s07_dawnhall",
+      "path": "hero",
+      "consent": "阿尔蒂娜得知真相后亲口说出想要什么；她可以说「今晚不」，主角也可以只替她守夜或劝她今晚别做决定。双方都是清醒、自愿的成年人。",
+      "mechanic": "接受（好感+4）/ 说服 DC12 许下以后的每一夜 / 只守夜（好感+3）/ 劝她别在今晚决定（她会等你）。",
+      "numericHooks": [
+        "stamina -1",
+        "relationship aldina +3~5"
+      ],
+      "options": {
+        "ask": [
+          "s07_dawnhall:confess#cf_ask"
+        ],
+        "accept": [
+          "s07_dawnhall:confess#cf_yes"
+        ],
+        "refuse": [
+          "s07_dawnhall:confess#cf_no"
+        ],
+        "alternate": [
+          "s07_dawnhall:confess#cf_watch"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_aldina_fall",
+      "title": "石台底下",
+      "partners": [
+        "aldina"
+      ],
+      "tags": [
+        "corruption",
+        "consensual",
+        "dark_romance",
+        "heroine",
+        "afterglow"
+      ],
+      "scene": "s07_dawnhall",
+      "path": "villain",
+      "consent": "塞巴德死后，阿尔蒂娜自己选择放下誓言、跟你走；她清醒、自愿，随时可以说停。黑暗之处在于主角趁她最脆弱时把她要的东西换成自己要的（欺瞒），而非强迫。",
+      "mechanic": "接受（道德−3，她入队）/ 欺瞒 DC14 把誓换成听你的（失败则她看穿你）/ 只陪她跪着 / 拒绝（她离队北上）。",
+      "numericHooks": [
+        "morality -3~-5",
+        "relationship aldina +3~4"
+      ],
+      "options": {
+        "ask": [
+          "s07_dawnhall:fall#fa_bind"
+        ],
+        "accept": [
+          "s07_dawnhall:fall#fa_yes"
+        ],
+        "refuse": [
+          "s07_dawnhall:fall#fa_no"
+        ],
+        "alternate": [
+          "s07_dawnhall:fall#fa_kneel"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_cassian_balcony",
+      "title": "阳台上的假面",
+      "partners": [
+        "cassian"
+      ],
+      "tags": [
+        "tease",
+        "kiss",
+        "masquerade",
+        "discreet"
+      ],
+      "scene": "s09_masque",
+      "path": "any",
+      "consent": "卡西安先问，只要一个吻，明说可以拒绝；主角也可以反问他、只喝酒或离开。双方都是清醒、自愿的成年人。",
+      "mechanic": "接受（好感+3）/ 说服 DC13 问他面具底下 / 只喝酒 / 拒绝（好感−1）。",
+      "numericHooks": [
+        "relationship cassian -1~+3"
+      ],
+      "options": {
+        "ask": [
+          "s09_masque:cassian_balcony#cb_ask"
+        ],
+        "accept": [
+          "s09_masque:cassian_balcony#cb_yes"
+        ],
+        "refuse": [
+          "s09_masque:cassian_balcony#cb_no"
+        ],
+        "alternate": [
+          "s09_masque:cassian_balcony#cb_drink"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_rowena_study",
+      "title": "封账",
+      "partners": [
+        "rowena"
+      ],
+      "tags": [
+        "power_play",
+        "bargain",
+        "discreet",
+        "afterglow"
+      ],
+      "scene": "s09_masque",
+      "path": "villain",
+      "consent": "罗薇娜把条件摆在明面上，停止词「封账」，门开着也能照谈生意；双方都是清醒、自愿的成年人。黑暗之处在于拿床笫换封地的算计。",
+      "mechanic": "接受（道德−2，好感+4）/ 欺瞒 DC14 把河湾换成整条河 / 只谈布防 / 拒绝（她从此只当你是一架弩）。",
+      "numericHooks": [
+        "morality -2~-3",
+        "gold +50",
+        "relationship rowena -2~+4"
+      ],
+      "options": {
+        "ask": [
+          "s09_masque:rowena_study#rs_lever"
+        ],
+        "accept": [
+          "s09_masque:rowena_study#rs_yes"
+        ],
+        "refuse": [
+          "s09_masque:rowena_study#rs_no"
+        ],
+        "alternate": [
+          "s09_masque:rowena_study#rs_business"
+        ]
+      }
+    }
+  ],
+  "art_slots": [
+    "river_delta.scene_bg",
+    "falcon_city.scene_bg",
+    "falcon_hall.scene_bg",
+    "feather_yard.scene_bg",
+    "envoy_house.scene_bg",
+    "archive.scene_bg",
+    "dawn_hall.scene_bg",
+    "halfblood_lane.scene_bg",
+    "regent_ballroom.scene_bg",
+    "falcon_tower.scene_bg",
+    "falcon_city.scene_bg.dawn",
+    "aldina_dawn_night.cg",
+    "aldina_fall_night.cg"
+  ]
+}

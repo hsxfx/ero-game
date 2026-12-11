@@ -1,0 +1,71 @@
+{
+  "id": "rowena",
+  "kind": "npc",
+  "name": "「白隼夫人」罗薇娜",
+  "aliases": [
+    "罗薇娜",
+    "白隼夫人",
+    "摄政"
+  ],
+  "age": 44,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "白隼城的摄政，成年人类女性，四十四岁。高挑，黑发在脑后盘成一丝不乱的髻，鬓角两缕银白。象牙白的高领礼服，肩上别着一枚白隼形状的银针，左手永远戴着一只黑色的鹰猎手套。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "black_bun",
+      "silver_streaks",
+      "ivory_gown",
+      "falcon_pin",
+      "falconer_glove",
+      "regent",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 17,
+    "wis": 15,
+    "cha": 16
+  },
+  "ac": 12,
+  "hp": 27,
+  "skills": [
+    "insight",
+    "persuasion",
+    "deception",
+    "history"
+  ],
+  "personality": "老国王昏睡了六年，她就替他管了六年的城。她相信精灵的结界迟早会塌，与其等它塌在别人手里，不如自己动手。她买下了这一路上所有被走私的结界石，造了一架能射穿结界的巨弩。冷静、守信、从不说多余的话；对她而言，战争只是一笔先算完的账。",
+  "voice": {
+    "style": "平稳、精确，叫人「客人」，说话像在签字。",
+    "samples": [
+      "战争是一笔账。我只是比别人先算完。",
+      "客人，我的时间按刻算。你还剩半刻。"
+    ]
+  },
+  "desires": [
+    "银枝林以南的整片土地",
+    "一个不会背叛她的人",
+    "在国王醒来之前把账做平"
+  ],
+  "artSlots": [
+    "rowena.portrait",
+    "rowena.full"
+  ],
+  "tags": [
+    "antagonist",
+    "regent",
+    "nsfw_partner"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

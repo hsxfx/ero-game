@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "id": "potion_healing",
+      "name": "隼羽药剂",
+      "description": "隼市白漆摊子上卖的小瓶，瓶塞上插着一根白羽。喝下去像吞了一口薄荷雪。战斗中用附赠动作服下。",
+      "value": 9,
+      "use": {
+        "heal": "2d4+2",
+        "action": "bonus"
+      }
+    },
+    {
+      "id": "pierce_oil",
+      "name": "破甲油",
+      "description": "黑得发亮的油，抹在刃上，砍白漆胸甲像砍湿纸。本场战斗伤害 +2。",
+      "value": 7,
+      "use": {
+        "action": "bonus",
+        "modifiers": [
+          {
+            "id": "pierce_oil_on",
+            "label": "破甲油（伤害 +2）",
+            "applies": "damage",
+            "value": 2,
+            "duration": {
+              "unit": "encounter",
+              "count": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cassian_mask",
+      "name": "银隼半面具",
+      "description": "卡西安在斗技场上戴的面具，内侧刻着一个被刮掉的名字。销赃的半耳出四十金。",
+      "value": 40
+    },
+    {
+      "id": "quarter_list",
+      "name": "混血巷名单",
+      "description": "一张写满名字的纸，每个名字后面标着住址和欠债。半耳出五十金，买主是谁你心里清楚。",
+      "value": 50
+    },
+    {
+      "id": "hesse_ledger",
+      "name": "织主的账本",
+      "description": "黑瑟亲手装订的账本，莫德雷、维萨、钟母的账都在里面。最后一页记着「结界石，三十块，摄政」。",
+      "value": 0
+    },
+    {
+      "id": "iron_feather",
+      "name": "铁羽钥匙",
+      "description": "葛文腰间的钥匙，柄上铸着一根铁羽，开得了隼塔的军饷库。",
+      "value": 0
+    },
+    {
+      "id": "tower_key",
+      "name": "黑铁钥匙",
+      "description": "从罗薇娜腰间摸来的钥匙，还带着她的体温。开得了隼塔底层的侧门。",
+      "value": 0
+    }
+  ]
+}

@@ -474,7 +474,7 @@
       "references": [],
       "note": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
       "at": "2026-12-11T11:38:56.869Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ivette_river_night.cg",
@@ -492,7 +492,7 @@
       ],
       "note": "Suggestive, fully clothed, mutual and consensual; all cast adults (art bible §6).",
       "at": "2026-12-11T11:39:27.205Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "natalia_ledger_night.cg",
@@ -744,6 +744,39 @@
       "references": [],
       "note": "round 22 main-heroine romance CG",
       "at": "2026-12-11T13:20:56.077Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren_cabin_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_wren_cabin_night_cg_c1.jpg",
+      "sha256": "7215255f179960f889387481a4771557adf7f321de9d0b3c1ef778ba5e4ca649",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:33:39.695Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette_river_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_ivette_river_night_cg_c1.jpg",
+      "sha256": "cb6dff50a2ed7da2f31881bc6f51af3657b4bf9bdd5d07620d83b7a871e5d4f3",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/ivette/ivette__full__v2.jpg",
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:34:09.043Z",
       "status": "picked"
     }
   ]

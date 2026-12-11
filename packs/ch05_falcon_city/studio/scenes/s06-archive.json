@@ -1,0 +1,506 @@
+{
+  "id": "s06_archive",
+  "title": "档案馆",
+  "location": "archive",
+  "art": "archive.scene_bg",
+  "nodes": [
+    {
+      "id": "archive",
+      "lines": [
+        {
+          "text": "白隼城档案馆的书架一直顶到穹顶，梯子挂在滑轨上，一推就哗啦啦地滑出去老远。空气里是旧纸和墨的味道。"
+        },
+        {
+          "text": "老学士黑瑟从书堆后面探出头，圆框眼镜滑到了鼻尖上。他的十根手指都染着墨，像刚从墨缸里捞出来。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "年轻人，来得正好。结界石的旧账，我替你找出来了——灰烬渡口，盐雾港，沉钟岛，一笔一笔，都在这儿。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "书上说，账本比剑活得久。你说是不是？"
+        },
+        {
+          "text": "一个红头发的女书记员抱着一摞卷宗从你们身边走过，冲你点了点头。黑瑟叫她米拉。"
+        },
+        {
+          "text": "他把账本摊开，手指按在最后一页的签名栏上。那里画着一个用墨水画的小小线团。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ar_study",
+          "text": "[调查] 凑近看那个线团，再看看他染墨的手指。",
+          "check": {
+            "id": "chk_archive_ledger",
+            "skill": "investigation",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "weaver_reveal",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "weaver_known",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 50
+                }
+              ]
+            },
+            "failure": {
+              "goto": "archive_miss",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ar_ledger",
+          "text": "「摄政的账册上，也有这么一个线团。卖结界石给她的人，叫『织主』。」",
+          "requires": [
+            {
+              "flag": "knows_ledger",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "weaver_known",
+              "value": true
+            }
+          ],
+          "goto": "weaver_reveal"
+        },
+        {
+          "id": "ar_oath",
+          "text": "[庇护誓言] 把剑横放在账本上：「以我的誓，我问你一句：结界石是谁卖的？」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_oath_ward"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "weaver_known",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "weaver_reveal"
+        },
+        {
+          "id": "ar_dread",
+          "text": "[掠夺凶威] 一把揪住他的学士袍领子，把他提离了地面：「线团。是你画的。」",
+          "requires": [
+            {
+              "learnedSkill": "fighter_reaver_menace"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "weaver_known",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "weaver_reveal"
+        },
+        {
+          "id": "ar_polite",
+          "text": "谢过他，把账本合上。有些账，今夜在塔上一起算。",
+          "goto": "archive_miss"
+        }
+      ]
+    },
+    {
+      "id": "weaver_reveal",
+      "lines": [
+        {
+          "text": "黑瑟推了推眼镜，叹了口气，像一个被学生抓住了笔误的老师。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "莫德雷记账，维萨收账。我嘛，只是把账本装订起来。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "结界石是我卖给摄政的。打起来的仗，总要有人借钱、有人卖粮、有人记账。一场打得够久的仗，能养活三代书记员。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "哦，还有一件小东西。晨曦堂那只银盘子——塞巴德堂主十一年前卖给我的，三百金。我转手卖给了摄政。她的工匠说，那是全城唯一一块磨得出准镜的银。"
+        },
+        {
+          "speaker": "黑瑟",
+          "portrait": "hesse.portrait",
+          "text": "现在它装在破界弩上。今夜，它替那一箭瞄准。"
+        },
+        {
+          "text": "他说这些的时候，声音和刚才讲书的时候一模一样。米拉抱着卷宗站在书架尽头，脸色煞白。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wr_seize",
+          "text": "「这些账本，我替城卫收下了。」把整摞账本抱起来。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "weaver_evidence",
+              "value": true
+            },
+            {
+              "op": "item",
+              "id": "hesse_ledger",
+              "qty": 1
+            },
+            {
+              "op": "flag",
+              "id": "knows_disc",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "archive_vault"
+        },
+        {
+          "id": "wr_blackmail",
+          "text": "「三代书记员。不错。那从今天起，你的账本多一个收账的人。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "hesse_owned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "knows_disc",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 60
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            }
+          ],
+          "goto": "archive_vault"
+        },
+        {
+          "id": "wr_burn",
+          "text": "[道德骰] 把书架上的油灯拨倒。账本比剑活得久——那就看看它们比火活得久不久。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_archive_fire",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "fire_saved",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "archive_burned",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_disc",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "fire_scarred",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "archive_burned",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_disc",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "fire_dead",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "archive_burned",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "mira_dead",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_disc",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire_saved",
+      "lines": [
+        {
+          "text": "火舔上书架的那一刻，你听见米拉在火里喊。你冲进去，拽着她的胳膊把她拖了出来，两个人的头发都燎焦了。"
+        },
+        {
+          "text": "档案馆烧了一整夜。黑瑟站在街上，看着他的账本一页一页飞上天，像一群黑色的鸟。"
+        },
+        {
+          "speaker": "米拉",
+          "text": "……你点的火。你又把我拖出来。你到底是什么人？"
+        }
+      ],
+      "next": "archive_vault"
+    },
+    {
+      "id": "fire_scarred",
+      "lines": [
+        {
+          "text": "火烧得比你想的快。米拉从侧门爬了出来，半边脸被燎起了水泡，一路哭着跑远了。"
+        },
+        {
+          "text": "黑瑟站在街上，看着他的账本一页一页飞上天。他没有哭，只是在算——算这场火让他少赚了多少。"
+        }
+      ],
+      "next": "archive_vault"
+    },
+    {
+      "id": "fire_dead",
+      "lines": [
+        {
+          "text": "火烧得比你想的快。书架一排一排倒下来，堵住了侧门。"
+        },
+        {
+          "text": "米拉没有出来。"
+        },
+        {
+          "text": "黑瑟站在街上，看着他的账本一页一页飞上天。他看了你一眼，那一眼里第一次有了点别的东西——是怕。"
+        }
+      ],
+      "next": "archive_vault"
+    },
+    {
+      "id": "archive_vault",
+      "lines": [
+        {
+          "text": "档案馆的地窖里有一扇包铁的小门，门上三道锁，锁眼里塞着蜡——黑瑟的私账和私房钱，都在里面。"
+        },
+        {
+          "text": "门后传来金币压着金币的、很沉的声音。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "av_pick",
+          "text": "[巧手·高难] 用匕首尖把锁眼里的蜡一点点剔出来，再挑开三道锁。",
+          "check": {
+            "id": "chk_archive_vault",
+            "skill": "sleight_of_hand",
+            "dc": 16,
+            "charmApplies": true,
+            "success": {
+              "goto": "vault_rich",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 90
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 150
+                }
+              ]
+            },
+            "failure": {
+              "goto": "vault_alarm",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "tower_alerted",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "av_leave",
+          "text": "不碰那扇门。今夜的事已经够多了。",
+          "goto": "archive_end"
+        }
+      ]
+    },
+    {
+      "id": "vault_rich",
+      "lines": [
+        {
+          "text": "第三道锁弹开的时候，你的手心全是汗。门后是一只樟木箱，装满了金币，每一枚都用油纸包着，包得整整齐齐——黑瑟连私房钱都要装订。"
+        },
+        {
+          "text": "九十金。你把空箱子留给了他。"
+        }
+      ],
+      "next": "archive_end"
+    },
+    {
+      "id": "vault_alarm",
+      "lines": [
+        {
+          "text": "第二道锁里有一根细铜丝。你挑断它的那一刻，整座档案馆的铜铃都响了。"
+        },
+        {
+          "text": "你翻出窗户的时候，白隼卫已经冲进了大门。今夜塔上的人，会知道有人在找他们的麻烦。"
+        }
+      ],
+      "next": "archive_end"
+    },
+    {
+      "id": "archive_miss",
+      "lines": [
+        {
+          "text": "黑瑟笑眯眯地把账本合上，又塞给你一张手抄的城图：「年轻人，书上说，知道路的人才走得远。」"
+        },
+        {
+          "text": "城图上，隼塔那一块被墨水洇掉了。"
+        }
+      ],
+      "next": "archive_end"
+    },
+    {
+      "id": "archive_end",
+      "lines": [
+        {
+          "text": "档案馆的门在你身后关上，旧纸的味道跟了你一路。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "archive_back",
+          "text": "回到白石街上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "archive_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_city:hub"
+        }
+      ]
+    }
+  ]
+}

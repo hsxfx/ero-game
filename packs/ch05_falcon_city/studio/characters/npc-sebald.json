@@ -1,0 +1,63 @@
+{
+  "id": "sebald",
+  "kind": "npc",
+  "name": "「堂主」塞巴德",
+  "aliases": [
+    "塞巴德",
+    "堂主"
+  ],
+  "age": 62,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "白隼城晨曦堂的堂主，如今兼任摄政府的随堂神官。成年人类男性，六十二岁。银白短发，脸颊消瘦，白袍洗得发灰，胸前挂一枚金色旭日。左腿微跛，走路时总用右手按着那枚旭日。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "white_robe",
+      "gold_sunburst",
+      "limp",
+      "priest"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 9,
+    "dex": 9,
+    "con": 10,
+    "int": 14,
+    "wis": 15,
+    "cha": 14
+  },
+  "ac": 10,
+  "hp": 14,
+  "skills": [
+    "religion",
+    "insight",
+    "deception"
+  ],
+  "personality": "阿尔蒂娜母亲赛薇的誓兄。赛薇死在白隼城码头上那年，阿尔蒂娜十二岁，是他把她领进晨曦堂、教她念九句誓词。十一年前孤儿院的屋顶塌了，堂里欠着黑布帮的账，他在阿尔蒂娜守夜那晚的茶里放了两倍的缬草根，把晨曦圣盘卖给了黑瑟。他每天替她点一盏灯，从没写过一封信。",
+  "voice": {
+    "style": "温和、疲倦，叫阿尔蒂娜「孩子」，说到要紧处会停下来摸胸前的旭日。",
+    "samples": [
+      "孩子，那一夜的事不怪你。",
+      "一只盘子而已。……我当时是这么想的。"
+    ]
+  },
+  "desires": [
+    "被原谅",
+    "永远不必被原谅"
+  ],
+  "artSlots": [
+    "sebald.portrait"
+  ],
+  "tags": [
+    "aldina_arc",
+    "fallen_priest"
+  ],
+  "values": {
+    "good_evil": 0,
+    "law_chaos": 1
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "enc_arena",
+  "title": "斗技场：假面之约",
+  "location": "arena",
+  "path": "any",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "pit_fighter",
+      "count": 2,
+      "label": "斗技场角斗士"
+    },
+    {
+      "monster": "pit_fighter",
+      "count": 1,
+      "label": "斗技场角斗士（从铁栅门后冲出来）",
+      "arrivesRound": 2
+    },
+    {
+      "monster": "cassian_champion",
+      "count": 1,
+      "label": "「假面」卡西安",
+      "arrivesRound": 3
+    }
+  ],
+  "surrender": {
+    "monster": "cassian_champion",
+    "hpFraction": 0.5,
+    "goto": "s04_yard:cassian_yields"
+  },
+  "variants": [],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "hard"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.6,
+    "pcDownRateMax": 0.45,
+    "roundsMin": 3,
+    "roundsMax": 9,
+    "pcHpLeftMin": 0.15
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "pit_fighter",
+        "count": 3,
+        "label": "斗技场角斗士"
+      },
+      {
+        "monster": "cassian_champion",
+        "count": 1,
+        "label": "「假面」卡西安"
+      }
+    ],
+    "note": "当前运行时没有分波：3 角斗士 + 卡西安同时出场。高难悬赏战：奖金 100 金 + 200 经验，输了只是被抬下场。",
+    "balanceTargets": {
+      "winRateMin": 0.55,
+      "pcDownRateMax": 0.5,
+      "roundsMin": 2.5,
+      "roundsMax": 9,
+      "pcHpLeftMin": 0.1
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 10
+      }
+    ]
+  }
+}

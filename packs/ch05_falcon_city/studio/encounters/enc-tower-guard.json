@@ -1,0 +1,117 @@
+{
+  "id": "enc_tower_guard",
+  "title": "隼塔：破界弩（英雄线）",
+  "location": "falcon_tower",
+  "path": "hero",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "falcon_guard",
+      "count": 1,
+      "label": "白隼卫"
+    },
+    {
+      "monster": "falcon_guard",
+      "count": 1,
+      "label": "白隼卫（从楼梯口冲上来）",
+      "arrivesRound": 2
+    },
+    {
+      "monster": "falcon_captain",
+      "count": 1,
+      "label": "「铁羽」葛文",
+      "arrivesRound": 4
+    }
+  ],
+  "surrender": {
+    "monster": "falcon_captain",
+    "hpFraction": 0.5,
+    "goto": "s10_tower:captain_yields"
+  },
+  "variants": [
+    {
+      "id": "tower_alerted",
+      "when": [
+        {
+          "flag": "tower_alerted",
+          "eq": true
+        }
+      ],
+      "note": "你在城里闹得太大（混血巷的火、或档案馆的事走漏）：塔上多一名白隼卫，队长守到最后才动。",
+      "enemies": [
+        {
+          "monster": "falcon_guard",
+          "count": 1,
+          "label": "白隼卫"
+        },
+        {
+          "monster": "falcon_guard",
+          "count": 1,
+          "label": "白隼卫（从楼梯口冲上来）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "falcon_guard",
+          "count": 1,
+          "label": "白隼卫（守在弩机后面）",
+          "arrivesRound": 3
+        },
+        {
+          "monster": "falcon_captain",
+          "count": 1,
+          "label": "「铁羽」葛文（守着弩机，最后才动）",
+          "arrivesRound": 5
+        }
+      ],
+      "surrender": {
+        "monster": "falcon_captain",
+        "hpFraction": 0.5,
+        "goto": "s10_tower:captain_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "falcon_guard",
+        "count": 2,
+        "label": "白隼卫"
+      },
+      {
+        "monster": "falcon_captain",
+        "count": 1,
+        "label": "「铁羽」葛文"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 白隼卫 + 葛文同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 15
+      }
+    ]
+  }
+}

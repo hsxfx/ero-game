@@ -35,6 +35,12 @@ export function moralAskZh(s: MoralScene): string[] {
     `事情走到这一步，是讲情义，还是讲好处？`,
     `你想起这一路上见过的那些脸，心里慢慢有了偏向。`,
     `没人看着你。正因为没人看着，这一步才算数。`,
+    `${loc}的门槛上落了一层灰，你站在那儿，迟迟没迈出去。`,
+    `你把手揣进袖子里，攥紧了那枚还没花出去的铜币。`,
+    `${loc}外有人在喊收摊，你却觉得这件事才刚开头。`,
+    `该怎么收场，你心里那本账还没算完。`,
+    `你想起出门前答应过自己的话，不知道今天还作不作数。`,
+    `风把${loc}的旗子吹得啪啪响，你还没拿定主意。`,
   ];
 }
 
@@ -181,7 +187,26 @@ export const NSFW_SUCCESS_ZH = [
   (w: string) => `后半夜下起了雨，${w}蜷在你怀里，睡得比谁都沉。`,
   (w: string) => `${w}的手指沿着你的旧伤一路描过去，像在读一封信。`,
   (w: string) => `天快亮时，${w}还醒着，安安静静地看着你。`,
+  (w: string) => `${w}咬着你的耳垂笑，说这一回是你先认的输。`,
+  (w: string) => `${w}把你的手按在自己心口，让你听那里跳得有多乱。`,
+  (w: string) => `${w}的发带不知什么时候散了，落了你满肩。`,
+  (w: string) => `${w}在你锁骨上留下一个浅浅的牙印，说是记号。`,
+  (w: string) => `${w}一遍遍念你的名字，像是怕念少了一次就会忘。`,
+  (w: string) => `${w}的指尖顺着你的脊背一节节数下去，数到最后自己先笑了。`,
+  (w: string) => `${w}把被子拉过头顶，把你们两个一起裹在里面。`,
+  (w: string) => `${w}贴着你的胸口长长地出了一口气，紧绷了一整天的肩膀终于松下来。`,
 ];
+
+/**
+ * Words that pin a scene's weather, light or hour. Two parts of one passage that both carry the same
+ * marker read as a slip (「雨点敲着屋檐」 then 「后半夜下起了雨」; 「天快亮时」 twice), so the stub never
+ * puts a core line next to a setting or aftermath that already says it.
+ */
+export const SCENE_MARKERS_ZH: RegExp[] = [/雨/, /雪/, /天快亮|天亮|黎明|晨光|清晨/, /后半夜|深夜|半夜/, /窗外/];
+
+export function markerClashZh(a: string, b: string): boolean {
+  return SCENE_MARKERS_ZH.some((m) => m.test(a) && m.test(b));
+}
 
 export const NSFW_FAILURE_ZH = [
   (w: string) => `${w}按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。`,
@@ -192,6 +217,12 @@ export const NSFW_FAILURE_ZH = [
   (w: string) => `${w}叹了口气：「不是你的问题，是今晚不对。」`,
   (w: string) => `${w}把你的手放回你膝上，拍了拍：「下回吧。」`,
   (w: string) => `气氛刚好的时候你说错了一句话，${w}的笑意淡了下去。`,
+  (w: string) => `${w}把你的手指一根根掰开：「今晚我想一个人待着。」`,
+  (w: string) => `${w}听见楼下有人喊自己的名字，匆匆整好衣襟下楼去了。`,
+  (w: string) => `${w}轻轻推了推你的肩：「你身上还有伤，别逞强。」`,
+  (w: string) => `${w}盯着你看了一会儿，摇摇头：「你心里装着别的事。」`,
+  (w: string) => `${w}打了个呵欠，靠着墙就睡着了，留你一个人对着烛火。`,
+  (w: string) => `${w}笑着把你的外衣扔回你怀里：「留着点念想，下回再说。」`,
 ];
 
 export const WARM_MORAL_ZH: Record<"good" | "grey" | "evil", string[]> = {

@@ -5,6 +5,7 @@ import type { ArtManifest, Pack } from "../ir/types";
 import type { RtManifest, RuntimePack } from "../runtime/types";
 import { RUNTIME_COLLECTIONS } from "../runtime/types";
 import type { ChainSource } from "../chain/chain";
+import { priorFromRuntime, type PriorChapter } from "../chain/prior";
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Record<string, unknown>;
 
@@ -35,6 +36,18 @@ export function readChainSource(dir: string): ChainSource | undefined {
   return { pack, ...(art ? { art } : {}) };
 }
 
+/**
+ * A pack and every chapter it continues (its runtime `start.carry.from_pack`, looked up next to it),
+ * oldest first, as cross-chapter variety input.
+ */
+export function readPriorChain(dir: string, depth = 0): PriorChapter[] {
+  const src = readChainSource(dir);
+  if (!src) return [];
+  const from = src.pack.manifest.start?.carry?.from_pack;
+  const up = from && depth < 8 ? readPriorChain(join(dir, "..", from), depth + 1) : [];
+  return [...up, priorFromRuntime(src.pack)];
+}
+
 /** Reopen the Studio model saved next to an exported pack, if there is one. */
 export function readStudioModel(dir: string): Pack | undefined {
   const p = join(dir, STUDIO_DIR, "model.json");
@@ -55,6 +68,11 @@ export function writeFiles(dir: string, files: Record<string, string>): void {
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, text);
   }
+}
+
+/** Every value of a repeatable `--name <value>` flag. */
+export function argAll(name: string): string[] {
+  return process.argv.flatMap((a, i) => (a === `--${name}` && process.argv[i + 1] !== undefined ? [process.argv[i + 1]!] : []));
 }
 
 export function arg(name: string, fallback?: string): string | undefined {

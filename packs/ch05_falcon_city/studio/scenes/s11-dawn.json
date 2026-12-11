@@ -1,0 +1,645 @@
+{
+  "id": "s11_dawn",
+  "title": "天亮",
+  "location": "falcon_city",
+  "art": "falcon_city.scene_bg.dawn",
+  "nodes": [
+    {
+      "id": "dawn",
+      "lines": [
+        {
+          "text": "天亮了。白隼城的钟楼敲了六下，城墙上的石隼被晨光照成了金色。"
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我把圣盘放回了晨曦堂的石台上。尺寸刚好。……然后我在台阶上睡着了。你猜，谁替我守的？",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "disc_recovered",
+              "eq": true
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": "dawn"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "圣盘找回来了。我以为找回来以后，我会想回晨曦堂。可我想的是，下一程你往哪儿走。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "disc_recovered",
+              "eq": true
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": ""
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我把旭日留在了石台上。你说得对，我不必再守夜了。……我只是还不习惯睡得着。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": "fallen"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "剑往哪儿指，你说了算。今天早上，它想指着你的心口，问一句：值得吗？——我没问。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "aldina_bound",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜没有来。有人说，她往北去了，背着一面没有旭日的盾。",
+          "requires": [
+            {
+              "flag": "aldina_left_ch5",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。圣武士姐姐昨晚睡着了，打呼。我替你高兴——真的，别那么看我，我是你的人，又不是你的醋坛子。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "aldina_lover5",
+              "eq": "dawn"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我哥往南走了。他走之前给我洗了一件衣裳，洗得真烂。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_corin",
+              "eq": "cut"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "柯林今天早上又来送信了。他说黑瑟的人在找他。……这笔账，我还记着呢，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_corin",
+              "eq": "used"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "钱袋里多了好多钱，也少了好多钱。我都记着。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，这座城白得刺眼。我们把它染一染？",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……风里有树叶的味道。结界还在。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "卡西安",
+          "portrait": "cassian.portrait",
+          "text": "观众。她今天早上叫了我的名字——不是「假面」，是我娘给我起的那个。",
+          "requires": [
+            {
+              "flag": "cassian_secret",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "text": "运河上的船一条接一条地开出水门。北边的林子很安静。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dawn_talk",
+          "text": "[说服·道德骰] 把伙伴们叫到城墙上：「银枝林还在，路还长。还跟我走吗？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn5_party",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_talk_dark",
+          "text": "[说服·道德骰] 把伙伴们叫到城墙上：「这座城只是开始。谁跟我走？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn5_party_dark",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "aldina",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_go",
+          "text": "什么都不说，把行李扛上船。愿意的人，自然会跟上来。",
+          "goto": "dawn_grey"
+        }
+      ]
+    },
+    {
+      "id": "dawn_good",
+      "lines": [
+        {
+          "text": "你说的是真心话。城墙上的风很大，可他们都听见了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "往哪儿走都行。钱袋我管。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "我守夜。你睡。……好吧，你也可以陪我守。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "石隼的影子在城墙上一点点缩短。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_grey",
+      "lines": [
+        {
+          "text": "没人多说什么。行李一件件搬上了船。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "走吧，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "缆绳解开了。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_evil",
+      "lines": [
+        {
+          "text": "你说的是地盘和账，不是情义。有人眼睛亮了，有人低下了头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这才是我的合伙人。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……走吧。我跟着你。我自己选的。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "城墙上的石隼全都朝着北边。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "ending_hub",
+      "lines": [
+        {
+          "text": "船开出了水门。白隼城在身后慢慢变小，白得像一张写满了字的纸。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "to_hero_saved",
+          "text": "回头看一眼隼塔：那架弩，弦断了。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_saved"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_saved"
+        },
+        {
+          "id": "to_hero_fled",
+          "text": "回头看一眼档案馆的废墟：织主还在某个地方，装订着他的账本。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_weaver_fled"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_fled"
+        },
+        {
+          "id": "to_hero_lost",
+          "text": "回头看一眼北边的天：那道裂缝还在。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "hero_city_lost"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_lost"
+        },
+        {
+          "id": "to_villain_hand",
+          "text": "摸一摸怀里的封地文书：河湾，归你了。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_hand"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_hand"
+        },
+        {
+          "id": "to_villain_throne",
+          "text": "摸一摸腰间的摄政印：这座白城，现在归你。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_throne"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_throne"
+        },
+        {
+          "id": "to_villain_debt",
+          "text": "摸一摸背上「通敌」两个字留下的鞭痕：账，迟早要讨回来。",
+          "requires": [
+            {
+              "flag": "chapter5_result",
+              "eq": "villain_debt"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_debt"
+        }
+      ]
+    },
+    {
+      "id": "end_hero_saved",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "hero_barrier_saved"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "破界弩的弦断了。结界还在，银枝林还在，混血巷的晾衣绳又拉了起来。"
+        },
+        {
+          "text": "晨曦圣盘回到了石台上。守着它的人，第一次在守夜的时候睡了一个整觉。",
+          "requires": [
+            {
+              "flag": "disc_recovered",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第五章 · 完】英雄线：结界无恙。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "hero_weaver_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "弩哑了，可织主跑了。他的账本还在，只是换了一个地方装订。"
+        },
+        {
+          "text": "【第五章 · 完】英雄线：弩哑了，人跑了。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "hero_city_lost"
+        }
+      ],
+      "lines": [
+        {
+          "text": "那一箭射出去了。结界没塌，可裂了。你还活着，伙伴们也还在。裂缝总有人要去补。"
+        },
+        {
+          "text": "【第五章 · 完】英雄线：一道裂缝。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_hand",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "villain_regent_hand"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "那一箭射穿了结界。河湾那块地写上了你的名字，罗薇娜在每一份文书上都叫你「我的手」。"
+        },
+        {
+          "text": "【第五章 · 完】恶徒线：摄政之手。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_throne",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "villain_falcon_throne"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "白隼城换了主人。墙上的石隼还朝着北边，弩上的箭还没射。什么时候射，你说了算。"
+        },
+        {
+          "text": "【第五章 · 完】恶徒线：白隼之座。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_debt",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter5_ending",
+          "value": "villain_city_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你从白隼城走的时候，背上多了两个字。莫德雷、维萨、钟母、罗薇娜——账一本比一本厚。"
+        },
+        {
+          "text": "【第五章 · 完】恶徒线：通敌之名。"
+        }
+      ],
+      "end": "chapter_complete"
+    }
+  ]
+}

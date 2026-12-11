@@ -1,5 +1,6 @@
 import type { BeatDraft, BeatSheet } from "../analyzer/types";
 import type { Rng } from "../core/rng";
+import type { PriorChapter } from "../chain/prior";
 import type {
   ArtKind, ArtSlot, ArtSubjectTable, Branch, Check, Faction, Path, Companion, Creature, Encounter, Location, Manifest, Npc, NsfwBeat,
   Pack, Relationship, Scene, StatDef, TableName, TableRows,
@@ -167,6 +168,8 @@ export interface InjectedContext {
   rng: Rng;
   /** Candidate label within the slot ("c0", "c1", "fallback0"); LLM generators key recordings by it. */
   candidate: string;
+  /** Earlier chapters (the `continues` chain, or packs generated just before): lines, openers and beat shapes to avoid. */
+  prior?: Readonly<PriorChapter>;
 }
 
 /**
@@ -180,6 +183,8 @@ export interface SlotResult<K extends SlotKind = SlotKind> {
   extras?: ExtraRecords;
   /** Generator's own notes for the trace (why it chose something). */
   notes?: string[];
+  /** Writer generators: share of the rewritten prose (by characters) that is a near-copy of the stub draft. */
+  draft_copy?: number;
 }
 
 export interface SlotGenerator<K extends SlotKind = SlotKind> {
@@ -195,15 +200,15 @@ export interface SlotGenerator<K extends SlotKind = SlotKind> {
 
 export type GeneratorRegistry = { [K in SlotKind]: SlotGenerator<K> };
 
-export type ScoreDimension = "coherence" | "playability" | "rules_legal" | "repetition" | "nsfw_diversity" | "language" | "context";
+export type ScoreDimension = "coherence" | "playability" | "rules_legal" | "repetition" | "nsfw_diversity" | "language" | "context" | "novelty";
 
 export interface Scorer {
   readonly id: string;
   readonly dimension: ScoreDimension;
   /** Which slot kinds this scorer applies to; omitted = all. */
   readonly kinds?: readonly SlotKind[];
-  /** Return 0..1. */
-  score(result: SlotResult, ctx: InjectedContext, slot: SlotSpec): number;
+  /** Return 0..1, or undefined when the scorer does not apply to this result. */
+  score(result: SlotResult, ctx: InjectedContext, slot: SlotSpec): number | undefined;
 }
 
 export interface CandidateTrace {
@@ -212,6 +217,8 @@ export interface CandidateTrace {
   errors: string[];
   scores: Partial<Record<ScoreDimension, number>>;
   total: number;
+  /** Prose-screen violations the writer's rewrite rounds fixed for this candidate. */
+  rewrites?: string[];
 }
 
 export interface SlotTrace {
@@ -221,6 +228,8 @@ export interface SlotTrace {
   beat_id?: string;
   generator: string;
   candidates: CandidateTrace[];
+  /** The generator's own candidates when all failed and the stub fallback replaced them. */
+  rejected?: CandidateTrace[];
   chosen: number;
   fallback: boolean;
   /** The slot's record was hand-edited in the previous model and kept as is. */

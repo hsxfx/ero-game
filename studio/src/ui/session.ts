@@ -13,6 +13,7 @@ import type { PipelineResult } from "../generators/contracts";
 import type { RuntimePack } from "../runtime/types";
 import { importStudioSources, isStudioSourceTree, studioContinues } from "../import/studio-sources";
 import { chainSourceFromFiles, joinRel, subtree, type ChainSource } from "../chain/chain";
+import { priorFromRuntime } from "../chain/prior";
 
 /** Browser-side Studio state: everything the UI does goes through here, so it is testable without a DOM. */
 export interface Session {
@@ -81,12 +82,13 @@ export async function generate(s: Session): Promise<ExportResult> {
   const sheet = structuredClone(sheetOf(s));
   if (s.playtime > 0) sheet.meta.playtime_minutes = s.playtime;
   else delete sheet.meta.playtime_minutes;
+  const prior = s.chain && sheet.meta.continues?.from_pack ? [priorFromRuntime(s.chain.pack)] : [];
   s.result = await runPipeline(sheet, {
-    seed: s.seed, candidates: s.candidates, ...(s.keep ? { keep: s.keep } : {}),
+    seed: s.seed, candidates: s.candidates, prior, ...(s.keep ? { keep: s.keep } : {}),
     ...(s.llm ? { generators: createLlmGenerators(s.llm), candidatesByKind: { scene: 2, nsfw_beat: 2, art_slot: 1, encounter: 1, creature: 1 } } : {}),
   });
   s.keep = s.result.pack;
-  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet });
+  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet, trace: s.result.trace, prior });
   s.stale = false;
   return s.exported;
 }
@@ -130,7 +132,7 @@ export function editText(s: Session, table: TableName, id: string, path: string,
   setPath(row, path, value);
   markEdited(row);
   s.keep = s.result.pack;
-  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: s.sheet });
+  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: s.sheet, trace: s.result.trace });
   return s.exported;
 }
 
@@ -180,6 +182,7 @@ export function importFiles(s: Session, files: Record<string, string>): { kind: 
     const parentFiles = cont?.runtime_dir ? subtree(rel, joinRel(prefix, cont.runtime_dir)) : {};
     const parent = parentFiles["manifest.json"] ? chainSourceFromFiles(parentFiles) : undefined;
     const { sheet, warnings } = importStudioSources(sources, { parent });
+    if (parent) s.chain = parent;
     s.sheet = sheet;
     s.stale = true;
     return { kind: "studio_sources", warnings };

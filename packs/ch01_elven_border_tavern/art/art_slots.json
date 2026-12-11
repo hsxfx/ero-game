@@ -568,19 +568,20 @@
       "type": "cg",
       "variant": "default",
       "status": "selected",
-      "file": "cg/arrival__cg__v1.jpg",
+      "file": "cg/arrival__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "neutral",
       "rating": "sfw",
       "cast": [
         "pc_default",
         "maelis"
       ],
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "初到银枝"
     },
     {
@@ -653,19 +654,20 @@
       "type": "cg",
       "variant": "default",
       "status": "selected",
-      "file": "cg/sera_dance__cg__v3.jpg",
+      "file": "cg/sera_dance__cg__v4.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "neutral",
       "rating": "suggestive",
       "cast": [
         "sera"
       ],
       "consent": true,
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "舞台之舞"
     },
     {
@@ -674,19 +676,20 @@
       "type": "cg",
       "variant": "default",
       "status": "selected",
-      "file": "cg/nyx_pact__cg__v1.jpg",
+      "file": "cg/nyx_pact__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "evil",
       "rating": "suggestive",
       "cast": [
         "nyx"
       ],
       "consent": true,
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "余烬契约"
     },
     {
@@ -742,21 +745,21 @@
       "type": "cg",
       "variant": "suggestive",
       "status": "selected",
-      "file": "cg/sera_backroom__cg__v1.jpg",
+      "file": "cg/sera_backroom__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "neutral",
       "rating": "suggestive",
-      "consent": true,
       "cast": [
         "pc_default",
         "sera"
       ],
-      "notes": "Follows sera_dance; playful tease. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "后台"
     },
     {
@@ -776,7 +779,7 @@
       ],
       "notes": "Fallback: shows the suggestive sera_backroom.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
       "label": "后台（完整版）",
-      "file": "cg/sera_backroom__cg__v1.jpg",
+      "file": "cg/sera_backroom__cg__v2.jpg",
       "size": [
         1920,
         1080
@@ -789,21 +792,21 @@
       "type": "cg",
       "variant": "suggestive",
       "status": "selected",
-      "file": "cg/maelis_after_hours__cg__v1.jpg",
+      "file": "cg/maelis_after_hours__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "neutral",
       "rating": "suggestive",
-      "consent": true,
       "cast": [
         "pc_default",
         "maelis"
       ],
-      "notes": "Slow, warm, older-partner romance after closing. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "打烊之后"
     },
     {
@@ -823,7 +826,7 @@
       ],
       "notes": "Fallback: shows the suggestive maelis_after_hours.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
       "label": "打烊之后（完整版）",
-      "file": "cg/maelis_after_hours__cg__v1.jpg",
+      "file": "cg/maelis_after_hours__cg__v2.jpg",
       "size": [
         1920,
         1080
@@ -883,21 +886,21 @@
       "type": "cg",
       "variant": "suggestive",
       "status": "selected",
-      "file": "cg/nyx_pact_sealed__cg__v1.jpg",
+      "file": "cg/nyx_pact_sealed__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "evil",
       "rating": "suggestive",
-      "consent": true,
       "cast": [
         "pc_default",
         "nyx"
       ],
-      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Round 23: redrawn with the heroine's identity redesign; same beat and composition",
       "label": "契约之夜"
     },
     {
@@ -917,7 +920,7 @@
       ],
       "notes": "Fallback: shows the suggestive nyx_pact_sealed.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
       "label": "契约之夜（完整版）",
-      "file": "cg/nyx_pact_sealed__cg__v1.jpg",
+      "file": "cg/nyx_pact_sealed__cg__v2.jpg",
       "size": [
         1920,
         1080
