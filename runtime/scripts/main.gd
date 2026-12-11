@@ -90,7 +90,7 @@ func _ready() -> void:
 	for p in _panels():
 		p.set_meta("side", p.offset_left)
 		p.set_meta("bottom", p.offset_bottom)
-	for sc in dialogue.find_children("*", "ScrollContainer", true, false):
+	for sc in root_ui.find_children("*", "ScrollContainer", true, false):
 		UiKit.drag_scroll(sc)
 	hud.resized.connect(_clear_hud)
 	root_ui.resized.connect(_layout_for_size)
