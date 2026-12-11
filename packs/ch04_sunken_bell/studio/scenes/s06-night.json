@@ -6,6 +6,7 @@
   "nodes": [
     {
       "id": "wren_tide",
+      "art": "tideline.scene_bg",
       "nsfw": {
         "beat": "nsfw_wren_oath",
         "tags": [
@@ -196,6 +197,7 @@
     },
     {
       "id": "wren_yes_node",
+      "art": "tideline.scene_bg",
       "onEnter": [
         {
           "op": "stat",
@@ -289,6 +291,7 @@
     },
     {
       "id": "wren_not_yet",
+      "art": "tideline.scene_bg",
       "lines": [
         {
           "speaker": "葳恩",
@@ -321,6 +324,7 @@
     },
     {
       "id": "wren_oath_node",
+      "art": "tideline.scene_bg",
       "lines": [
         {
           "text": "她看着跪在海水里的你，好一会儿没说话。"
@@ -363,6 +367,7 @@
     },
     {
       "id": "wren_release_node",
+      "art": "tideline.scene_bg",
       "lines": [
         {
           "text": "她的手在你掌心里僵了一下。"
@@ -403,6 +408,7 @@
     },
     {
       "id": "wren_no_node",
+      "art": "tideline.scene_bg",
       "lines": [
         {
           "speaker": "葳恩",
@@ -433,6 +439,7 @@
     },
     {
       "id": "nyx_contract",
+      "art": "nyx_room.scene_bg",
       "nsfw": {
         "beat": "nsfw_nyx_contract",
         "tags": [
@@ -657,6 +664,7 @@
     },
     {
       "id": "nyx_yes_node",
+      "art": "nyx_room.scene_bg",
       "onEnter": [
         {
           "op": "stat",
@@ -803,6 +811,7 @@
     },
     {
       "id": "nyx_counter",
+      "art": "nyx_room.scene_bg",
       "nsfw": {
         "beat": "nsfw_nyx_contract",
         "tags": [
@@ -899,6 +908,7 @@
     },
     {
       "id": "nyx_cards",
+      "art": "nyx_room.scene_bg",
       "lines": [
         {
           "text": "你们赌到后半夜。她出老千，你也出；她发现了，笑得从床上滚下来。"
@@ -934,6 +944,7 @@
     },
     {
       "id": "nyx_not_yet",
+      "art": "nyx_room.scene_bg",
       "lines": [
         {
           "speaker": "妮克丝",
@@ -966,6 +977,7 @@
     },
     {
       "id": "nyx_refused_node",
+      "art": "nyx_room.scene_bg",
       "lines": [
         {
           "speaker": "妮克丝",
@@ -996,6 +1008,7 @@
     },
     {
       "id": "nyx_tempt",
+      "art": "isle_lodging.scene_bg",
       "nsfw": {
         "beat": "nsfw_nyx_tempt",
         "tags": [
@@ -1182,6 +1195,7 @@
     },
     {
       "id": "nyx_tempt_counter",
+      "art": "isle_lodging.scene_bg",
       "nsfw": {
         "beat": "nsfw_nyx_tempt",
         "tags": [
@@ -1431,6 +1445,7 @@
     },
     {
       "id": "nyx_tempt_wine",
+      "art": "isle_lodging.scene_bg",
       "lines": [
         {
           "text": "你们一人一口，把那瓶酒喝到了底。她讲小时候在庙里，七个崽子怎么偷钟母的蜂蜜。讲到第六个的时候，她不讲了。"
@@ -1461,6 +1476,7 @@
     },
     {
       "id": "nyx_tempt_closed",
+      "art": "isle_lodging.scene_bg",
       "lines": [
         {
           "text": "窗关上了。紫火在玻璃外面停了一会儿，然后熄了。"

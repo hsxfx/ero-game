@@ -191,6 +191,25 @@ their own chapters); new slots live in
 | `lighthouse` (+ `.night`) | Scene | Lamp room with the great lens, logbook and crossbow, harbor through tall windows |
 | `old_pier`, `harbor_dungeon` | Scenes | Rotten abandoned pier in fog; salt-frosted harbor-office cell |
 
+### Chapter 4 cast and locations (Sunken Bell Isle)
+
+Chapter 4 inherits chapters 1–3 (Nyx and Wren come from chapter 1); new slots
+live in [`packs/ch04_sunken_bell/art/art_slots.json`](../packs/ch04_sunken_bell/art/art_slots.json).
+
+| Id | Role | Look anchors |
+| --- | --- | --- |
+| `marta` | "Bell Mother", high priestess of the old-god cult (human), antagonist | Adult woman 58, tall and thin, very short cropped silver hair, deep gentle crow's feet, grey-white linen robe, iron waist chain with a brass handbell, every finger wrapped in faded blue cloth |
+| `hedda` | Net Horn village headwoman (human) | Adult woman 61, short and stocky, sea-tanned face, grey hair tied with net twine, dried kelp in the mouth, oilskin apron, left little finger half missing |
+| `ilsa` | Net mender, this year's "bell tithe" (human) | Adult woman 24, about 7 heads, lean, raggedly hacked black hair, shell earplug in the **left** ear, rope-scar knuckles on the right hand, rolled linen sleeves |
+| `bell_warden` | Oren the bell warden (enemy) | Huge bald man, bare chest of bell-shaped brand scars, iron bell clapper |
+| `barto_militia` | Barto, Hedda's son (enemy on the evil path) | Burly man in his thirties, tanned, curly black hair, oilskin vest, harpoon |
+| `bell_cultist`, `net_militia` | Rank-and-file foes | Grey-hooded cultist with wax earplugs; oilskin fisherman with a harpoon |
+| `open_sea` | Scene | Ink-blue sea from a sloop's bow, dead fish in the bow wave, the bell-shaped black island on the horizon |
+| `sunken_bell_isle` (+ `.night`, `.dawn`) | Scene | Keel-rib jetty with a bell on every piling, black cliffs, a plain grey temple on top |
+| `cliff_temple`, `cliff_edge`, `temple_steps` | Scenes | Idol-less temple with the hanging bell mould and worn cushions; cliff edge over the sunken roof; candle-lined stone steps at dusk |
+| `net_village`, `isle_lodging`, `nyx_room` | Scenes | Net drying ground; plain lodging room with an open window; Nyx's dark room lit by floating violet fire script |
+| `drowned_nave`, `tideline`, `sea_cave`, `stone_hut` | Scenes | Knee-deep nave with the barnacled bell and candle ring; moonlit black-sand tideline; seaweed-curtained cave; damp stone cell |
+
 ## 6. NSFW and event CGs
 
 `cg` art (see `art-slots.md`) follows the same style pillars, the same adult

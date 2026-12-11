@@ -3636,7 +3636,7 @@
   {
    "id": "s03_marta__aud_thrown",
    "type": "dialogue",
-   "background": "cliff_temple.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "你的手刚碰到铁链，两个披灰袍的信徒就从柱子后面扑了出来，一左一右架住你。\n他们把你的靴子脱下来扔下悬崖，然后让你光着脚，一级一级走完那三百级石阶。每一级上都跪着一个信徒，每一个都在笑。\n到了崖底，整个网角村都看见了你流血的脚底板。至少你还活着。",
    "next": "s03_marta__aud_after"
   },
@@ -5454,7 +5454,7 @@
   {
    "id": "s04_nyx__pier",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "码头尽头，一个紫皮肤的提夫林坐在系船桩上，黑色的弯角，铲形的尾尖，金色的眼睛。她面前的空气里浮着一行紫火写的字，字还在慢慢烧。",
    "choices": [
     {
@@ -5522,7 +5522,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "又见面了，小东西。荆幕镇那晚，你没选我。没关系，我记仇，但我做生意。",
    "choices": [
     {
@@ -5561,7 +5561,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "你就是戴贝壳戒指的那个？钟母的新羊。啧。",
    "next": "s04_nyx__pier__4"
   },
@@ -5570,7 +5570,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "长话短说。我叫妮克丝，这座岛上那口钟里铸着我的名字。后天大潮，我要把它拿回来。我一个人不够。",
    "choices": [
     {
@@ -5638,7 +5638,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "和我签约。你帮我拿回名字，我帮你掀了钟母的庙——之后，这座岛归我们俩。代价嘛，契约上写着：从今往后，你走的路，得和我走同一条。",
    "choices": [
     {
@@ -5677,14 +5677,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "和我签约。你帮我拿回名字，钟母的庙、她的信徒、她那三十年攒下的供奉，我们对半分。",
    "next": "s04_nyx__pier__7"
   },
   {
    "id": "s04_nyx__pier__7",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她把那行紫火推到你面前。字烫得空气都在扭。",
    "choices": [
     {
@@ -6157,7 +6157,7 @@
   {
    "id": "s04_nyx__pact_signed",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "紫火顺着你的手腕往上爬，爬到小臂内侧停住，烙成一行细小的字。不疼。只是从今往后，你一闭眼就能看见它。",
    "next": "s04_nyx__pact_signed__2"
   },
@@ -6166,14 +6166,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "合伙人。",
    "next": "s04_nyx__pact_signed__3"
   },
   {
    "id": "s04_nyx__pact_signed__3",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她这次叫得很轻，像是怕把这个词吹散。",
    "choices": [
     {
@@ -6309,7 +6309,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "老大……你刚才签了什么？……算了。不管签了什么，钱袋我还是替你看着。",
    "choices": [
     {
@@ -6405,7 +6405,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "你和魔鬼签了约。我不会跟你走那条路。",
    "choices": [
     {
@@ -6466,7 +6466,7 @@
   {
    "id": "s04_nyx__pact_signed__6",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "莉瑞娅收起弓，头也不回地走了。",
    "choices": [
     {
@@ -6503,14 +6503,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "你按下手印的那一刻，我的誓约就断了。愿旭日还照得到你。",
    "next": "s04_nyx__pact_signed__8"
   },
   {
    "id": "s04_nyx__pact_signed__8",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "海风把那行紫火吹灭了，只剩你手臂上那一行字，还在微微发烫。",
    "choices": [
     {
@@ -6973,7 +6973,7 @@
   {
    "id": "s04_nyx__sold_quiet",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "cliff_temple.scene_bg",
    "text": "崖顶的庙里，玛尔塔听你说完，摇了一下手铃。",
    "next": "s04_nyx__sold_quiet__2"
   },
@@ -6982,14 +6982,14 @@
    "type": "dialogue",
    "speaker": "marta",
    "portrait": "marta.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "cliff_temple.scene_bg",
    "text": "小七总是这样。走得再远，也会回来咬人。……谢谢你，小羊。",
    "next": "s04_nyx__sold_quiet__3"
   },
   {
    "id": "s04_nyx__sold_quiet__3",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "cliff_temple.scene_bg",
    "text": "她往你手里放了一只沉甸甸的钱袋，钱袋上绣着一口倒挂的钟。\n你下石阶的时候，没有回头看码头。妮克丝大概还坐在那里，等你回来商量怎么偷钟。",
    "choices": [
     {
@@ -7075,7 +7075,7 @@
   {
    "id": "s04_nyx__free_ally",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "妮克丝愣住了。紫火在她掌心里缩成一颗小小的火星。",
    "next": "s04_nyx__free_ally__2"
   },
@@ -7084,14 +7084,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "……不签约？不要报酬？你图什么？\n算了，别回答。答案我不想听，听了就欠你了。",
    "next": "s04_nyx__free_ally__3"
   },
   {
    "id": "s04_nyx__free_ally__3",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她凑近，告诉你一件事：钟母手铃的铃舌上有一道裂纹，大钟也有。打在同一个地方，钟就会哑。",
    "choices": [
     {
@@ -7106,14 +7106,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "没有契约的帮忙，我不收。不收，就不欠。",
    "next": "s04_nyx__free_token__2"
   },
   {
    "id": "s04_nyx__free_token__2",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她把一枚烧得发黑的铜扣弹给你。",
    "next": "s04_nyx__free_token__3"
   },
@@ -7122,14 +7122,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "拿着。后天要是你改主意了，捏碎它，我就知道。",
    "next": "s04_nyx__free_token__4"
   },
   {
    "id": "s04_nyx__free_token__4",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她跳下系船桩，走进了人群里。",
    "choices": [
     {
@@ -7144,14 +7144,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "魔鬼？哈。",
    "next": "s04_nyx__pier_refused__2"
   },
   {
    "id": "s04_nyx__pier_refused__2",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她把那行紫火一把攥灭，指缝里冒出黑烟。",
    "next": "s04_nyx__pier_refused__3"
   },
@@ -7160,14 +7160,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "那你猜猜，后天钟母会从谁嘴里听说，有个英雄要去砸她的钟？",
    "next": "s04_nyx__pier_refused__4"
   },
   {
    "id": "s04_nyx__pier_refused__4",
    "type": "dialogue",
-   "background": "cliff_edge.scene_bg",
+   "background": "sunken_bell_isle.scene_bg",
    "text": "她冲你飞了个吻，转身走进了码头的雾里。",
    "choices": [
     {
@@ -8093,7 +8093,7 @@
   {
    "id": "s05_village__ilsa_hidden_node",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "sea_cave.scene_bg",
    "text": "退潮的时候，你带着伊尔莎沿着礁石摸到崖下。岩洞口被海草遮着，里面干燥，有一股陈年鱼干的味道。",
    "next": "s05_village__ilsa_hidden_node__2"
   },
@@ -8102,14 +8102,14 @@
    "type": "dialogue",
    "speaker": "ilsa",
    "portrait": "ilsa.portrait",
-   "background": "net_village.scene_bg",
+   "background": "sea_cave.scene_bg",
    "text": "要是钟母找到这儿……\n算了。你要是想骗我，用不着费这么大劲。",
    "next": "s05_village__ilsa_hidden_node__3"
   },
   {
    "id": "s05_village__ilsa_hidden_node__3",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "sea_cave.scene_bg",
    "text": "她把那三十八枚钱塞进你手里：「替我保管。我怕我在洞里数着数着，就数疯了。」",
    "next": "s05_village__vil_after"
   },
@@ -8318,7 +8318,7 @@
   {
    "id": "s05_village__ilsa_dragged",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "你一把攥住伊尔莎的手腕。她挣，咬，用补网的梭子扎你的手背。\n没有人帮她。赫达转过了身，补网的女人们低下了头。\n你把她关进了庙下面的石屋。后天大潮，她会在钟底下。",
    "next": "s05_village__ilsa_dragged__2"
   },
@@ -8327,14 +8327,14 @@
    "type": "dialogue",
    "speaker": "ilsa",
    "portrait": "ilsa.portrait",
-   "background": "net_village.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "说大声点！你说什么？我左边听不见！",
    "next": "s05_village__ilsa_dragged__3"
   },
   {
    "id": "s05_village__ilsa_dragged__3",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "她一直在喊，直到你走远。",
    "next": "s05_village__vil_after"
   },
@@ -11368,7 +11368,7 @@
   {
    "id": "s06_night__wren_tide",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "潮线上，葳恩光着脚站在没过脚踝的海水里，睡衣被浪打湿了半截。她面朝大海，一动不动。\n水底传来一声钟鸣，很低。她的肩膀跟着抖了一下。\n你喊她的名字。喊到第三声，她才回过头，眼神慢慢聚起来。",
    "next": "s06_night__wren_tide__2"
   },
@@ -11377,7 +11377,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……老大？我怎么在这儿。\n我梦见那口钟了。它问我：「你侍奉谁？」我说了你的名字。它又问：「为什么？」……我答不上来。",
    "choices": [
     {
@@ -11450,7 +11450,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "侍从约是我自己签的。今晚，我想自己再签一次——用我的方式。你要是想要我，就说；我说「钱袋」，你就停，你说，我也停。",
    "choices": [
     {
@@ -11491,14 +11491,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……要是不想，就把你的斗篷给我。算你收下了我的誓。",
    "next": "s06_night__wren_tide__5"
   },
   {
    "id": "s06_night__wren_tide__5",
    "type": "intimate",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "又一个浪打上来，打湿了你们两个人的膝盖。",
    "choices": [
     {
@@ -11651,7 +11651,7 @@
   {
    "id": "s06_night__wren_yes_node",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她愣住了，海水从她的发梢滴下来。",
    "next": "s06_night__wren_yes_node__2",
    "effects": [
@@ -11677,14 +11677,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……你问的？你亲口问的？\n好。规矩不变：我说「钱袋」，你就停。",
    "next": "s06_night__wren_yes_node__3"
   },
   {
    "id": "s06_night__wren_yes_node__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她笑了，笑得眼眶发红。",
    "next": "s06_night__wren_night"
   },
@@ -11733,14 +11733,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……不是今晚。\n那口钟还在我脑子里响。我想等它闭嘴了，再听你说这句话。",
    "next": "s06_night__wren_not_yet__2"
   },
   {
    "id": "s06_night__wren_not_yet__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她攥着你的袖子，攥了很久才松开。",
    "choices": [
     {
@@ -11760,7 +11760,7 @@
   {
    "id": "s06_night__wren_oath_node",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她看着跪在海水里的你，好一会儿没说话。",
    "next": "s06_night__wren_oath_node__2"
   },
@@ -11769,14 +11769,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……你这样，钟会吃醋的。",
    "next": "s06_night__wren_oath_node__3"
   },
   {
    "id": "s06_night__wren_oath_node__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她把你的斗篷裹紧，额头抵着你的额头。浪一下一下打上来，你们谁都没动。",
    "choices": [
     {
@@ -11807,7 +11807,7 @@
   {
    "id": "s06_night__wren_release_node",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她的手在你掌心里僵了一下。",
    "next": "s06_night__wren_release_node__2"
   },
@@ -11816,14 +11816,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "……解除？\n你是想让我自由，我知道。可你没问过我，想不想要这种自由。",
    "next": "s06_night__wren_release_node__3"
   },
   {
    "id": "s06_night__wren_release_node__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她把手抽了回去，自己走上了岸。走了几步，又停下来。",
    "next": "s06_night__wren_release_node__4"
   },
@@ -11832,7 +11832,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "我还会跟着你。以我自己的名义。……只是钱袋，你自己管吧。",
    "choices": [
     {
@@ -11854,14 +11854,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "嗯。……也对。",
    "next": "s06_night__wren_no_node__2"
   },
   {
    "id": "s06_night__wren_no_node__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "tideline.scene_bg",
    "text": "她让你替她擦干脚，乖得不像她。\n回去的路上她一直在念叨伊尔莎补网的手艺有多烂，念叨到住处门口，才小声说了一句「谢谢」。",
    "choices": [
     {
@@ -11881,7 +11881,7 @@
   {
    "id": "s06_night__nyx_contract",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "妮克丝住的那间屋子没点灯，只有空气里浮着的一行行紫火字，把墙壁照成淡紫色。她靠在床头，尾巴尖在床单上画圈。",
    "next": "s06_night__nyx_contract__2"
   },
@@ -11890,7 +11890,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "合同。你签过我一份了，今晚这份不一样。",
    "choices": [
     {
@@ -12004,7 +12004,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "条款很简单：今晚我领。你想停，就说「灰烬」，火立刻灭，我也立刻停。",
    "choices": [
     {
@@ -12077,7 +12077,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "不想签这一份，我还有另一份——赌牌，赌秘密，输的人回答一个问题。两份我都喜欢。",
    "choices": [
     {
@@ -12118,14 +12118,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "你要是想要点别的，就自己开口。我听着。",
    "next": "s06_night__nyx_contract__6"
   },
   {
    "id": "s06_night__nyx_contract__6",
    "type": "intimate",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "一行紫火字飘到你面前，停住。最后一行是空的，等着你的名字。",
    "choices": [
     {
@@ -12312,7 +12312,7 @@
   {
    "id": "s06_night__nyx_yes_node",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "她挑起一边眉毛，紫火在她瞳孔里跳了一下。",
    "next": "s06_night__nyx_yes_node__2",
    "effects": [
@@ -12343,14 +12343,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "你开口了。好。\n条款照旧：我领。说「灰烬」，火就灭。",
    "next": "s06_night__nyx_yes_node__3"
   },
   {
    "id": "s06_night__nyx_yes_node__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "她伸出一根手指，在你手背上烫了一个小小的签名。",
    "next": "s06_night__nyx_night"
   },
@@ -12446,14 +12446,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "改合同？在我的火面前？",
    "next": "s06_night__nyx_counter__2"
   },
   {
    "id": "s06_night__nyx_counter__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "她一挥手，你改的那个字就烧没了。",
    "next": "s06_night__nyx_counter__3"
   },
@@ -12462,7 +12462,7 @@
    "type": "intimate",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "我领，或者不签。或者打牌。你挑。",
    "choices": [
     {
@@ -12550,7 +12550,7 @@
   {
    "id": "s06_night__nyx_cards",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "你们赌到后半夜。她出老千，你也出；她发现了，笑得从床上滚下来。\n你赢了一个问题。你问她，那口钟怕什么。",
    "next": "s06_night__nyx_cards__2"
   },
@@ -12559,7 +12559,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "怕裂。钟壁上有一道三十年前铸的时候留下的砂眼，在第七个名字下面。打那儿，钟就哑。\n……我把这个告诉你，合同上可没写。",
    "choices": [
     {
@@ -12581,14 +12581,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "不。\n不是不想。是今晚满脑子都是那口钟，我领不好。我不做领不好的事。",
    "next": "s06_night__nyx_not_yet__2"
   },
   {
    "id": "s06_night__nyx_not_yet__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "她把一行火字塞进你手心：「改天。我欠你一次。」",
    "choices": [
     {
@@ -12610,14 +12610,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "……行。",
    "next": "s06_night__nyx_refused_node__2"
   },
   {
    "id": "s06_night__nyx_refused_node__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "nyx_room.scene_bg",
    "text": "她没再说话。紫火一行一行灭了，屋里黑下来。\n天亮前你听见她出了门，往崖顶的方向去了。回来的时候，她身上有庙里的香灰味——她一个人去探了路，被看见了。",
    "choices": [
     {
@@ -12637,7 +12637,7 @@
   {
    "id": "s06_night__nyx_tempt",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "你推开窗。妮克丝坐在窗台上，背靠着窗框，一条腿曲着，尾巴垂在屋里，尾尖在你的床单上轻轻敲。",
    "next": "s06_night__nyx_tempt__2"
   },
@@ -12646,14 +12646,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "英雄。最后一次开价。\n今晚陪我，明早签约，后天我们一起掀了钟母的庙。你得到一座岛，我得到我的名字。公平。\n不想签，也可以只陪我喝一杯。或者——关窗。你知道关窗意味着什么。",
    "next": "s06_night__nyx_tempt__3"
   },
   {
    "id": "s06_night__nyx_tempt__3",
    "type": "intimate",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "她晃了晃手里的酒瓶。月光照在她的角上，亮得像刀。",
    "choices": [
     {
@@ -12829,14 +12829,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "没有契约，就没有我。",
    "next": "s06_night__nyx_tempt_counter__2"
   },
   {
    "id": "s06_night__nyx_tempt_counter__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "她把酒瓶往你怀里一塞。",
    "next": "s06_night__nyx_tempt_counter__3"
   },
@@ -12845,7 +12845,7 @@
    "type": "intimate",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "签，喝，或者关窗。别的我不卖。",
    "choices": [
     {
@@ -13103,7 +13103,7 @@
   {
    "id": "s06_night__nyx_tempt_wine",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "你们一人一口，把那瓶酒喝到了底。她讲小时候在庙里，七个崽子怎么偷钟母的蜂蜜。讲到第六个的时候，她不讲了。",
    "next": "s06_night__nyx_tempt_wine__2"
   },
@@ -13112,14 +13112,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "钟壁上，第七个名字底下，有一道砂眼。……我就当是酒钱。",
    "next": "s06_night__nyx_tempt_wine__3"
   },
   {
    "id": "s06_night__nyx_tempt_wine__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "她翻出窗台，消失在夜里。",
    "choices": [
     {
@@ -13139,7 +13139,7 @@
   {
    "id": "s06_night__nyx_tempt_closed",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg.night",
+   "background": "isle_lodging.scene_bg",
    "text": "窗关上了。紫火在玻璃外面停了一会儿，然后熄了。\n天亮前，你听见崖顶响了三声手铃。妮克丝说到做到：钟母知道你要来了。",
    "choices": [
     {
@@ -15427,7 +15427,7 @@
   {
    "id": "s07_bell__rite_innocent_node",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "石屋的门轴锈死了，你踹了三脚才踹开。一股潮湿的霉味扑出来。",
    "choices": [
     {
@@ -15488,7 +15488,7 @@
   {
    "id": "s07_bell__rite_innocent_node__2",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "石屋里蹲着一个人，左耳塞着贝壳耳塞，听见门响，把右脸转了过来。",
    "choices": [
     {
@@ -15523,14 +15523,14 @@
   {
    "id": "s07_bell__rite_innocent_node__3",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "伊尔莎早就离岛了。石屋里蹲着的，是被钟母关起来的赫达。",
    "next": "s07_bell__rite_innocent_node__4"
   },
   {
    "id": "s07_bell__rite_innocent_node__4",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "你把人拖到钟底下。妮克丝把那个名字烫进钟壁，烫在原本属于她的位置上。\n钟响了一下。被拖来的人低下了头，眼神空了。妮克丝没有低头。",
    "next": "s07_bell__rite_innocent_node__5"
   },
@@ -15539,14 +15539,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "……谢谢你，合伙人。",
    "next": "s07_bell__rite_innocent_node__6"
   },
   {
    "id": "s07_bell__rite_innocent_node__6",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "stone_hut.scene_bg",
    "text": "她说这句话的时候，没有看那个人。",
    "next": "s07_bell__res_villain_queen"
   },
@@ -15599,7 +15599,7 @@
   {
    "id": "s07_bell__villain_prep",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "石阶上点满了白蜡烛。钟母站在殿门口，摇着手铃。",
    "next": "s07_bell__villain_prep__2"
   },
@@ -15608,7 +15608,7 @@
    "type": "dialogue",
    "speaker": "marta",
    "portrait": "marta.portrait",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "小羊，你守在这里。网角村的人今天会来抢钟税——他们每隔几年就来一次。",
    "choices": [
     {
@@ -15702,7 +15702,7 @@
   {
    "id": "s07_bell__villain_prep__3",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "殿里，伊尔莎被绑在钟底下的石柱上，冲你喊着什么。你听不清。",
    "choices": [
     {
@@ -15763,7 +15763,7 @@
   {
    "id": "s07_bell__villain_prep__4",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "殿里，钟底下跪着一个人，被铁链锁在钟架上——是妮克丝。她一个人来拿名字，被抓住了。",
    "choices": [
     {
@@ -15798,14 +15798,14 @@
   {
    "id": "s07_bell__villain_prep__5",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "殿里，钟底下跪着妮克丝，被铁链锁在钟架上。她抬起头，隔着整座殿看你。你卖了她，她知道。",
    "next": "s07_bell__villain_prep__6"
   },
   {
    "id": "s07_bell__villain_prep__6",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "崖下，一串火把正沿着礁石移过来。",
    "choices": [
     {
@@ -16063,7 +16063,7 @@
   {
    "id": "s07_bell__villain_fight",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "火把爬上了石阶。为首的是一个扛着鱼叉的壮汉，三十多岁，脸晒得和他娘一样黑。\n巴尔托：我叫巴尔托。我娘挑了二十年人。今天，网角村不交了。",
    "choices": [
     {
@@ -16098,14 +16098,14 @@
   {
    "id": "s07_bell__villain_fight__2",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "他身后的渔夫们眼睛通红，有人手里举着烧黑的船板。",
    "next": "s07_bell__villain_fight__3"
   },
   {
    "id": "s07_bell__villain_fight__3",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "风把蜡烛吹得东倒西歪。",
    "choices": [
     {
@@ -16118,7 +16118,7 @@
   {
    "id": "s07_bell__villain_battle",
    "type": "combat",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "民兵们举着鱼叉冲上了石阶。",
    "encounter": "enc_village_militia",
    "on_victory": {
@@ -16150,7 +16150,7 @@
   {
    "id": "s07_bell__barto_yields",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "巴尔托的鱼叉断成了两截。他靠着石阶滑坐下去，捂着肩膀，血从指缝里往外冒。\n巴尔托：……我娘说得对。外乡人，都一样。",
    "choices": [
     {
@@ -16233,7 +16233,7 @@
   {
    "id": "s07_bell__villain_won",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "最后一个渔夫滚下了石阶。钟母摇着手铃走出殿门，在你额头上点了一下。",
    "next": "s07_bell__villain_won__2"
   },
@@ -16242,14 +16242,14 @@
    "type": "dialogue",
    "speaker": "marta",
    "portrait": "marta.portrait",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "好小羊。",
    "next": "s07_bell__villain_won__3"
   },
   {
    "id": "s07_bell__villain_won__3",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "temple_steps.scene_bg",
    "text": "殿里，钟响了。整座岛的人都低下了头。\n她背对着你，往殿里走。手铃在她腰间晃。整座殿里，只有你离她最近。",
    "choices": [
     {
@@ -16339,7 +16339,7 @@
   {
    "id": "s07_bell__villain_lost",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "net_village.scene_bg",
    "text": "一记重击砸在你后脑。你从石阶上滚下去，滚进退潮后的烂泥里。\n等你醒过来，已经被绑在网角村晒网场的木桩上。全村人围着你，往你身上扔鱼内脏和烂海带。\n赫达站在最前面，嚼着海带，一句话也没说。\n潮水又涨回来了。今年的钟，没有响。",
    "choices": [
     {
@@ -16426,14 +16426,14 @@
   {
    "id": "s07_bell__villain_bailed",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "net_village.scene_bg",
    "text": "钟母的信徒把你从木桩上解下来。你欠钟母一条命——她会记得的，钟也会。\n网角村的孩子们跟在你后面扔石子，一直扔到崖下。",
    "next": "s07_bell__res_villain_debt"
   },
   {
    "id": "s07_bell__villain_escaped",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "net_village.scene_bg",
    "text": "那个渔夫犹豫了一下，割断了绳子。你从晒网场跑出去的时候，听见身后有人在骂他。\n可整座岛都看见了你被绑在木桩上的样子。这笔账，岛上的人会记很久。",
    "next": "s07_bell__res_villain_debt"
   },

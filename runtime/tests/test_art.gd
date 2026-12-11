@@ -150,6 +150,13 @@ func test_art_inherits_through_the_whole_chain() -> void:
 	eq(r.pack.character_art_id("karan_boss", "token"), "karan.token", "monster uses its character's token")
 	eq(a.resolve("karan.token").fallback, "exact", "token selected")
 	eq(r.warnings.filter(func(w): return w.contains("not declared")), [], "chain refs count as declared")
+	var r4 := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/ch04_sunken_bell"))
+	ok(r4.pack != null, "ch04 loads: %s" % str(r4.errors))
+	if r4.pack == null:
+		return
+	ok(r4.pack.art.resolve("marta.portrait").path.contains("ch04_sunken_bell"), "own slot from ch04")
+	ok(r4.pack.art.resolve("nyx.portrait").path.contains("ch01_elven_border_tavern"), "ch01 character three levels up")
+	eq(r4.warnings.filter(func(w): return w.contains("not declared")), [], "ch04 refs count as declared")
 
 
 func test_bad_art_refs_warn() -> void:

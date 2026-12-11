@@ -1,0 +1,173 @@
+{
+ "schema": "ero-game.art_prompt_fields/1",
+ "note": "Fields that fill the docs/art-slots.md §4 templates, read by tools/art-pipeline. Look anchors follow docs/art-bible.md §5 (Chapter 4) and studio/characters. Every subject is an adult.",
+ "defaults": {
+  "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+ },
+ "expressions": {
+  "neutral": "calm neutral, relaxed mouth",
+  "smile": "warm smile, eyes slightly crinkled",
+  "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
+  "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
+  "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
+  "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth"
+ },
+ "times": {
+  "default": {
+   "time_of_day": "overcast late morning",
+   "lighting": "soft silver sea light through drifting salt mist, pale sun haze"
+  },
+  "night": {
+   "time_of_day": "night",
+   "lighting": "deep blue foggy night, warm dock lanterns, a sweeping lighthouse beam cutting through the mist"
+  },
+  "dawn": {
+   "time_of_day": "early dawn at low tide",
+   "lighting": "pale gold sunrise behind thin sea mist, cool blue shadows, wet sand gleaming"
+  }
+ },
+ "subjects": {
+  "marta": {
+   "gender": "woman",
+   "age": 58,
+   "adult_cues": "elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin",
+   "hair": "Very short cropped silver-white hair close to the scalp",
+   "eyes": "pale calm grey eyes, a soft unsettling smile",
+   "outfit": "long undyed grey-white linen robe with layered hems, a thin iron chain around the waist with a small brass handbell hanging from it, every finger wrapped in faded blue cloth strips, bare feet",
+   "outfit_collar": "grey-white linen robe collar, thin iron chain",
+   "props": "one blue-wrapped hand resting on the brass handbell"
+  },
+  "hedda": {
+   "gender": "woman",
+   "age": 61,
+   "adult_cues": "weathered 61-year-old face tanned dark brown by the sea, short and stocky",
+   "hair": "Grey hair tied in one bunch with fishing-net twine",
+   "eyes": "narrow shrewd dark eyes, a strip of dried kelp in the corner of her mouth",
+   "outfit": "stained oilskin apron over a rough wool smock, rolled sleeves, thick rope-like fingers, the left little finger missing its top half",
+   "outfit_collar": "oilskin apron straps over a rough wool smock",
+   "props": "chewing a strip of dried kelp"
+  },
+  "ilsa": {
+   "gender": "woman",
+   "age": 24,
+   "adult_cues": "clearly grown 24-year-old woman with a mature adult face, sharp defined cheekbones and jaw, tired adult eyes with faint shadows, tall adult proportions about 7 heads, lean wiry build, adult bust and hips",
+   "hair": "Raggedly hacked short black hair",
+   "eyes": "wary dark eyes, a small shell earplug in her left ear",
+   "outfit": "coarse undyed linen shirt with the sleeves rolled to the elbow, patched brown skirt over trousers, a net-mending shuttle tucked in the belt, bare feet",
+   "outfit_collar": "coarse linen shirt collar, a round white shell earplug clearly visible in her left ear with the hair tucked behind that ear",
+   "props": "holding a wooden net-mending shuttle"
+  },
+  "bell_warden": {
+   "gender": "man",
+   "age": 40,
+   "adult_cues": "huge bald adult man, bare chest covered in raised bell-shaped brand scars",
+   "hair": "Shaved bald head, no beard",
+   "eyes": "fervent pale eyes",
+   "expression": "grim fanatical stare",
+   "outfit": "bare-chested, grey rope belt, ragged grey trousers",
+   "outfit_collar": "bare shoulders and chest with bell-shaped brand scars",
+   "props": "dragging a heavy cast-iron bell clapper"
+  },
+  "bell_cultist": {
+   "gender": "man",
+   "age": 30,
+   "adult_cues": "gaunt adult man",
+   "hair": "Shaved head under a grey hood",
+   "eyes": "hollow eyes, wax plugs in the ears",
+   "expression": "blank hostile stare",
+   "outfit": "hooded grey cult robe, tiny brass bell on a cord",
+   "outfit_collar": "hooded grey cult robe",
+   "props": "a curved short blade"
+  },
+  "net_militia": {
+   "gender": "man",
+   "age": 35,
+   "adult_cues": "weathered adult fisherman, stubble",
+   "hair": "Salt-stiff brown hair",
+   "eyes": "tired angry eyes",
+   "expression": "angry determined glare",
+   "outfit": "oilskin jacket over a wool sweater, fishing-net cord armband",
+   "outfit_collar": "oilskin jacket collar over a wool sweater",
+   "props": "a fishing harpoon"
+  },
+  "barto_militia": {
+   "gender": "man",
+   "age": 34,
+   "adult_cues": "burly adult man in his thirties, face tanned dark brown like his mother's",
+   "hair": "Short curly black hair",
+   "eyes": "fierce dark eyes",
+   "expression": "defiant scowl",
+   "outfit": "sleeveless oilskin vest over bare muscular arms, net-twine wrist wraps",
+   "outfit_collar": "oilskin vest collar, net-twine wraps",
+   "props": "a fishing harpoon over his shoulder"
+  },
+  "open_sea": {
+   "setting": "exterior",
+   "time_of_day": "overcast afternoon",
+   "lighting": "heavy ink-blue sea under a low grey sky, cold pale light",
+   "location_description": "Ink-blue open sea seen from the bow of a single-masted sailboat, the bow wave churning up pale dead fish with white eyes, and far on the horizon a black island shaped like an upturned bell"
+  },
+  "sunken_bell_isle": {
+   "setting": "exterior",
+   "location_description": "Net Horn village dock on Sunken Bell Isle: a jetty built from the keel ribs of wrecked ships, a small bell nailed to every piling, fishing boats, drying nets, black cliffs behind the village and a grey stone temple on the cliff top"
+  },
+  "cliff_temple": {
+   "setting": "interior",
+   "time_of_day": "day",
+   "lighting": "cold grey light through narrow slits, dust in the air, a few candles",
+   "location_description": "Bare grey stone temple on a cliff top: no idol, only a huge empty bronze bell mould hanging upside down from the roof beams, a row of straw kneeling cushions worn shiny by knees, salt-stained walls"
+  },
+  "cliff_edge": {
+   "setting": "exterior",
+   "time_of_day": "afternoon at low tide",
+   "lighting": "wind-swept grey daylight, pale sea glare",
+   "location_description": "A windy cliff edge with sparse grass looking down at low tide, where the barnacle-crusted roof of a sunken temple shows above the water with a round black hole in the middle of the roof"
+  },
+  "net_village": {
+   "setting": "exterior",
+   "location_description": "Net Horn village drying ground: rows of grey fishing nets hanging from poles like sails, wooden fish-drying racks, baskets and shuttles, low stone fishermen's huts, empty stools under the nets"
+  },
+  "drowned_nave": {
+   "setting": "interior",
+   "time_of_day": "low tide",
+   "lighting": "eerie teal water light, a ring of white candles glowing warm under the bell",
+   "location_description": "The drowned nave of a sunken temple at low tide: knee-deep water on the floor, stone pillars hung with seaweed, and in the center a two-person-tall bronze bell crusted with barnacles hanging over a stone dais ringed with white candles"
+  },
+  "tideline": {
+   "setting": "exterior",
+   "time_of_day": "night",
+   "lighting": "moonlit night, silver light on gentle waves, faint teal glow under the water",
+   "location_description": "A quiet black-sand tideline at night below the village, small waves washing in, the wrecked-keel jetty with its bells in the distance, cliffs and the temple silhouette above"
+  },
+  "nyx_room": {
+   "setting": "interior",
+   "time_of_day": "night",
+   "lighting": "no lamps, only floating lines of violet fire writing in the air lighting the walls pale purple",
+   "location_description": "A small rented fisherman's room: a low bed with rumpled sheets, a wooden chair with a black and crimson robe thrown over it, a shuttered window, scattered playing cards and a wine bottle on a crate, lines of glowing violet fire script floating in the air"
+  },
+  "isle_lodging": {
+   "setting": "interior",
+   "time_of_day": "night",
+   "lighting": "moonlight through an open window, a single low candle",
+   "location_description": "A plain lodging room in a fishing village: a narrow bed, a sea chest, a hooded cloak on a peg, an open wooden window frame onto the moonlit sea and cliffs"
+  },
+  "temple_steps": {
+   "setting": "exterior",
+   "time_of_day": "dusk",
+   "lighting": "deep dusk sky, hundreds of white candles glowing on the stone steps",
+   "location_description": "Three hundred worn stone steps climbing the cliff to a grey stone temple, lined on both sides with white candles, the temple door at the top, the sea far below"
+  },
+  "sea_cave": {
+   "setting": "interior",
+   "time_of_day": "low tide",
+   "lighting": "dim green-grey light through a seaweed-curtained mouth",
+   "location_description": "A dry sea cave under the cliffs, its mouth curtained with hanging seaweed, old fish-drying racks and crates inside, sand floor, the low-tide sea glinting outside"
+  },
+  "stone_hut": {
+   "setting": "interior",
+   "time_of_day": "day",
+   "lighting": "thin grey light from a crack in the door, damp gloom",
+   "location_description": "A cramped damp stone hut cell beneath the temple: mouldy stone walls, a rusted iron-bound door, a heap of old nets and straw, a water jug"
+  }
+ }
+}

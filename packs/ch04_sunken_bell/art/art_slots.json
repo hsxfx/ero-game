@@ -1,0 +1,539 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch04_sunken_bell",
+  "style": "docs/art-bible.md",
+  "slots": [
+    {
+      "id": "marta.full",
+      "subject": "marta",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/marta/marta__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Cropped silver hair, grey linen robe, brass handbell on an iron chain, blue-wrapped fingers.",
+      "label": "「钟母」玛尔塔"
+    },
+    {
+      "id": "marta.bust",
+      "subject": "marta",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/marta/marta__bust__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "From the selected full; handbell and blue-wrapped fingers.",
+      "label": "「钟母」玛尔塔"
+    },
+    {
+      "id": "ilsa.full",
+      "subject": "ilsa",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/ilsa/ilsa__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "c1 rejected: face read too young. c2 mirrored so the shell earplug is in her left ear.",
+      "label": "伊尔莎"
+    },
+    {
+      "id": "marta.portrait",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "From the selected full.",
+      "label": "「钟母」玛尔塔"
+    },
+    {
+      "id": "hedda.portrait",
+      "subject": "hedda",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/hedda/hedda__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Grey bunch tied with net twine, dried kelp, oilskin apron.",
+      "label": "「老网」赫达"
+    },
+    {
+      "id": "ilsa.portrait",
+      "subject": "ilsa",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/ilsa/ilsa__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "c1 rejected: earplug hidden. c2 shell earplug in the left ear.",
+      "label": "伊尔莎"
+    },
+    {
+      "id": "bell_warden.portrait",
+      "subject": "bell_warden",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/bell_warden/bell_warden__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Oren the bell warden: bald, bell-shaped brand scars.",
+      "label": "「钟守」欧伦"
+    },
+    {
+      "id": "bell_cultist.portrait",
+      "subject": "bell_cultist",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/bell_cultist/bell_cultist__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Grey-hooded bell cultist.",
+      "label": "钟教信徒"
+    },
+    {
+      "id": "net_militia.portrait",
+      "subject": "net_militia",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/net_militia/net_militia__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Net Horn militia fisherman.",
+      "label": "网角村民兵"
+    },
+    {
+      "id": "barto_militia.portrait",
+      "subject": "barto_militia",
+      "type": "portrait",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/barto_militia/barto_militia__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Barto, Hedda's son: tanned, curly black hair, oilskin vest.",
+      "label": "民兵头子巴尔托"
+    },
+    {
+      "id": "bell_warden.token",
+      "subject": "bell_warden",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/bell_warden/bell_warden__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/bell_warden/bell_warden__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "「钟守」欧伦",
+      "ring": "enemy"
+    },
+    {
+      "id": "bell_cultist.token",
+      "subject": "bell_cultist",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/bell_cultist/bell_cultist__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/bell_cultist/bell_cultist__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "钟教信徒",
+      "ring": "enemy"
+    },
+    {
+      "id": "net_militia.token",
+      "subject": "net_militia",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/net_militia/net_militia__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/net_militia/net_militia__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "网角村民兵",
+      "ring": "enemy"
+    },
+    {
+      "id": "barto_militia.token",
+      "subject": "barto_militia",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/barto_militia/barto_militia__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/barto_militia/barto_militia__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "label": "民兵头子巴尔托",
+      "ring": "enemy"
+    },
+    {
+      "id": "open_sea.scene_bg",
+      "subject": "open_sea",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/open_sea__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "外海"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/sunken_bell_isle__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "c1 rejected: the cliff temple read as a castle. c2 keel-rib jetty with a bell on every piling.",
+      "label": "沉钟岛"
+    },
+    {
+      "id": "cliff_temple.scene_bg",
+      "subject": "cliff_temple",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/cliff_temple__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "崖顶的庙"
+    },
+    {
+      "id": "cliff_edge.scene_bg",
+      "subject": "cliff_edge",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/cliff_edge__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "崖边"
+    },
+    {
+      "id": "net_village.scene_bg",
+      "subject": "net_village",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/net_village__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "网角村"
+    },
+    {
+      "id": "drowned_nave.scene_bg",
+      "subject": "drowned_nave",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/drowned_nave__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "沉钟殿"
+    },
+    {
+      "id": "tideline.scene_bg",
+      "subject": "tideline",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/tideline__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "潮线"
+    },
+    {
+      "id": "nyx_room.scene_bg",
+      "subject": "nyx_room",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/nyx_room__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "妮克丝的屋子"
+    },
+    {
+      "id": "isle_lodging.scene_bg",
+      "subject": "isle_lodging",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/isle_lodging__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "网角村住处"
+    },
+    {
+      "id": "temple_steps.scene_bg",
+      "subject": "temple_steps",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/temple_steps__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "三百级石阶"
+    },
+    {
+      "id": "sea_cave.scene_bg",
+      "subject": "sea_cave",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/sea_cave__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "崖下岩洞"
+    },
+    {
+      "id": "stone_hut.scene_bg",
+      "subject": "stone_hut",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/stone_hut__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 15 atmospheric style, Real-ESRGAN.",
+      "label": "庙下石屋"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg.night",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/sunken_bell_isle__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "c1 rejected: lighthouse beam from the temple. The sunken temple roof stays implied, not drawn.",
+      "label": "沉钟岛（夜）"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg.dawn",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "variant": "dawn",
+      "status": "selected",
+      "file": "bg/sunken_bell_isle__scene_bg__dawn__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "High tide, seabirds on the keel ribs.",
+      "label": "沉钟岛（清晨）"
+    },
+    {
+      "id": "wren_oath_night.cg",
+      "subject": "wren_oath_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/wren_oath_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "wren"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "notes": "c1 rejected: cloak on the PC, Wren read young. Suggestive, fully clothed, mutual and consensual; all cast adults.",
+      "label": "潮线上的誓言"
+    },
+    {
+      "id": "wren_oath_night.cg.explicit",
+      "subject": "wren_oath_night",
+      "type": "cg",
+      "variant": "explicit",
+      "status": "selected",
+      "prompt_template": "cg",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "wren"
+      ],
+      "consent": true,
+      "notes": "Fallback: shows the suggestive wren_oath_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "adult_verified": true,
+      "label": "潮线上的誓言（完整版）",
+      "file": "cg/wren_oath_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "wren_oath_night.cg"
+    },
+    {
+      "id": "nyx_contract_night.cg",
+      "subject": "nyx_contract_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/nyx_contract_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "nyx"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Suggestive, fully clothed, mutual and consensual; all cast adults. Nyx leads (power play).",
+      "label": "紫火合同"
+    },
+    {
+      "id": "nyx_contract_night.cg.explicit",
+      "subject": "nyx_contract_night",
+      "type": "cg",
+      "variant": "explicit",
+      "status": "selected",
+      "prompt_template": "cg",
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "nyx"
+      ],
+      "consent": true,
+      "notes": "Fallback: shows the suggestive nyx_contract_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "adult_verified": true,
+      "label": "紫火合同（完整版）",
+      "file": "cg/nyx_contract_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "nyx_contract_night.cg"
+    }
+  ]
+}

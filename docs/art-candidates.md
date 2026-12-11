@@ -218,3 +218,21 @@ backgrounds and CGs at 2560×1440.
 | 10 base scene backgrounds `c1` | **Selected** (2560×1440) | The eight requested locations plus sub-locations the scenes visit: the fighting pit, the old pier, the tavern roof and the harbor-office dungeon |
 | `saltmist_harbor` night/dawn, `lighthouse` night | **Selected** | Same layout as the base; the dawn variant adds the low-tide flats and the wreck's mast from the request |
 | `{brom_rooftop_night,selin_lighthouse_night,vessa_cabin_night}_cg_c1` | **Selected** (suggestive, consensual, clothed) | Brom checked against his chapter 1 portrait. Their `.cg.explicit` slots stay `needed` |
+
+## Round 15 — Chapter 4 (Sunken Bell Isle)
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `marta_full_c1`, `marta_bust_c1`, `marta_portrait_c1` | **Selected** | Cropped silver hair, grey linen robe, brass handbell on an iron chain, blue-wrapped fingers |
+| `ilsa_full_c1` | Rejected | Face read too young for the adult floor |
+| `ilsa_full_c2` | **Selected, mirrored** | Stronger adult cues; mirrored so the shell earplug sits in her left ear (the story turns her right side to listen) |
+| `ilsa_portrait_c1` | Rejected | Earplug hidden by hair |
+| `ilsa_portrait_c2`, `hedda_portrait_c1` | **Selected** | Hedda: net-twine hair bunch, dried kelp, oilskin apron |
+| `{bell_warden,bell_cultist,net_militia,barto_militia}_portrait_c1` | **Selected** | Foe portraits; enemy-ring tokens built through the pack chain |
+| `sunken_bell_isle_bg_c1` | Rejected | The cliff-top temple read as a castle |
+| `sunken_bell_isle_bg_c2` | **Selected** | Keel-rib jetty with a bell on every piling, plain grey temple |
+| `sunken_bell_isle_night_bg_c1` | Rejected | Lighthouse beam from the temple |
+| `sunken_bell_isle_night_bg_c2`, `sunken_bell_isle_dawn_bg_c1` | **Selected** | Night keeps the sunken temple roof implied rather than drawn; dawn is high tide with seabirds on the keel ribs |
+| 11 other scene backgrounds `c1` | **Selected** (2560×1440) | The requested open_sea, cliff_temple, cliff_edge, net_village and drowned_nave, plus sub-locations the scenes visit: tideline, nyx_room, isle_lodging, temple_steps, sea_cave, stone_hut |
+| `wren_oath_night_cg_c1` | Rejected | Cloak on the PC instead of Wren; Wren read young |
+| `wren_oath_night_cg_c2`, `nyx_contract_night_cg_c1` | **Selected** (suggestive, consensual, clothed) | Their `.cg.explicit` slots stay `needed` |
