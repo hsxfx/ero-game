@@ -50,7 +50,6 @@ Moral die config also takes `alignment_bias: false` (skip alignment/25) and `shi
 
 Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset/false = 0, true = 1; string flags never match). Effect `{kind: "flag", flag, add: n}` uses the flag as a counter.
 
-`manifest.build` (optional, written by the Studio): `{tool, tool_version, seed, generators: {name: version}, source_sha256}`. The runtime ignores it but rejects a malformed block.
 
 ## Effects
 

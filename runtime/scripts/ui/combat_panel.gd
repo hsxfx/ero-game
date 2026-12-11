@@ -199,6 +199,8 @@ func _add(b: Button, enabled: bool) -> void:
 
 func _finish() -> void:
 	visible = false
+	if cb == null:
+		return
 	var outcome := cb.outcome
 	state.mark_rules(cb.rule_refs.keys())
 	cb.changed.disconnect(_refresh)

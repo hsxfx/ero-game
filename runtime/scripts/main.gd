@@ -169,6 +169,10 @@ func _on_scene_ended(reason: String) -> void:
 # --- CI smoke test -------------------------------------------------------------
 
 func _smoke_test() -> void:
+	print("smoke pack: %s (%s)" % [Game.pack.id, Game.pack_path])
+	if Game.pack.id != "placeholder-chapter":
+		await _smoke_walk()
+		return
 	var steps: Array[String] = []
 	SaveManager.save_dir = "user://smoke_saves"
 	Game.new_game(42)
@@ -184,6 +188,10 @@ func _smoke_test() -> void:
 	Game.runner.start("brawl_start")
 	Game.runner.choose(0)
 	steps.append("combat:" + str(combat.visible))
+	if not combat.visible:
+		print("SMOKE FAILED: brawl did not start a fight")
+		get_tree().quit(1)
+		return
 	combat.autoplay()
 	combat._finish()
 	steps.append("after:" + Game.runner.node.get("id", "map"))
@@ -289,3 +297,46 @@ func _demo() -> void:
 	wiki_panel.visible = false
 	await _wait(1.5)
 	get_tree().quit(0)
+
+
+## Pack-agnostic smoke: walk the entry chapter taking the first enabled choice, autoplay
+## every fight through the real UI, then sheet / wiki / save / load.
+func _smoke_walk() -> void:
+	SaveManager.save_dir = "user://smoke_saves"
+	Game.new_game(42)
+	_enter_chapter()
+	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
+	var visited := {}
+	var fights := 0
+	var steps := 0
+	while Game.runner.active and steps < 400:
+		steps += 1
+		visited[str(Game.runner.node.get("id", ""))] = true
+		if combat.visible:
+			fights += 1
+			combat.autoplay()
+			combat._finish()
+			continue
+		var choices: Array = Game.runner.view().choices
+		var pick := -1
+		for i in choices.size():
+			if choices[i].enabled:
+				pick = i
+				break
+		if pick < 0:
+			print("SMOKE FAILED: no enabled choice at node %s" % Game.runner.node.get("id", "?"))
+			get_tree().quit(1)
+			return
+		Game.runner.choose(pick)
+	sheet.open(Game.state)
+	wiki_panel.open()
+	var sr := Game.save_game("smoke")
+	var lr := Game.load_game("smoke")
+	for f in DirAccess.get_files_at(SaveManager.save_dir):
+		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	print("smoke walk: nodes:%d fights:%d steps:%d ended:%s save:%s load:%s" % [visited.size(), fights, steps, not Game.runner.active, sr.ok, lr.ok])
+	var ok: bool = sr.ok and lr.ok and visited.size() >= 3 and not Game.runner.active
+	print("SMOKE OK" if ok else "SMOKE FAILED")
+	get_tree().quit(0 if ok else 1)
