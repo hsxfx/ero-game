@@ -351,7 +351,8 @@ export function checkPack(state) {
       continue;
     }
     const base = s.file.split('/').pop();
-    if (!new RegExp(`^${fileStem(s.id).replace(/[.]/g, '\\.')}__v\\d+\\.(jpg|png)$`).test(base)) warnings.push(`${s.id}: file name ${base} does not follow ${fileStem(s.id)}__v<N>`);
+    if (s.fallback_of && !state.manifest.slots.some((o) => o.id === s.fallback_of && o.file === s.file)) errors.push(`${s.id}: fallback_of ${s.fallback_of} does not share its file`);
+    if (!s.fallback_of && !new RegExp(`^${fileStem(s.id).replace(/[.]/g, '\\.')}__v\\d+\\.(jpg|png)$`).test(base)) warnings.push(`${s.id}: file name ${base} does not follow ${fileStem(s.id)}__v<N>`);
     if (!s.file.startsWith(`${slotDir(s.id)}/`)) warnings.push(`${s.id}: file not under ${slotDir(s.id)}/`);
     try {
       const size = imageSize(readFileSync(p));

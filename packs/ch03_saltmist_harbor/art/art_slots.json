@@ -637,18 +637,24 @@
       "subject": "brom_rooftop_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "cast": [
         "pc_default",
         "brom"
       ],
       "consent": true,
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "adult_verified": false,
-      "label": "屋顶上的两坛酒（完整版）"
+      "notes": "Fallback: shows the suggestive brom_rooftop_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "adult_verified": true,
+      "label": "屋顶上的两坛酒（完整版）",
+      "file": "cg/brom_rooftop_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "brom_rooftop_night.cg"
     },
     {
       "id": "selin_lighthouse_night.cg",
@@ -678,18 +684,24 @@
       "subject": "selin_lighthouse_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "cast": [
         "pc_default",
         "selin"
       ],
       "consent": true,
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "adult_verified": false,
-      "label": "灯室十二息（完整版）"
+      "notes": "Fallback: shows the suggestive selin_lighthouse_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "adult_verified": true,
+      "label": "灯室十二息（完整版）",
+      "file": "cg/selin_lighthouse_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "selin_lighthouse_night.cg"
     },
     {
       "id": "vessa_cabin_night.cg",
@@ -719,18 +731,24 @@
       "subject": "vessa_cabin_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
       "path": "evil",
-      "rating": "explicit",
+      "rating": "suggestive",
       "cast": [
         "pc_default",
         "vessa"
       ],
       "consent": true,
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "adult_verified": false,
-      "label": "潮主的船长室（完整版）"
+      "notes": "Fallback: shows the suggestive vessa_cabin_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "adult_verified": true,
+      "label": "潮主的船长室（完整版）",
+      "file": "cg/vessa_cabin_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "vessa_cabin_night.cg"
     }
   ]
 }

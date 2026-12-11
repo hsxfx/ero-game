@@ -132,3 +132,22 @@ test('CLI: candidate → pick → check round trip on a temp pack', () => {
   assert.deepEqual(checkPack(loadPack(dir, DOCS)).errors, []);
   assert.match(run('check', dir), /ok/);
 });
+
+test('CLI: fallback selects open explicit CGs with their suggestive cut', () => {
+  const dir = tempPack([], [
+    { id: 'kiss.cg', subject: 'kiss', type: 'cg', variant: 'default', status: 'selected', file: 'cg/kiss__cg__v1.png', size: [64, 36], rating: 'suggestive', consent: true, cast: [], adult_verified: true },
+    { id: 'kiss.cg.explicit', subject: 'kiss', type: 'cg', variant: 'explicit', status: 'needed', rating: 'explicit', consent: true, cast: [] },
+  ]);
+  mkdirSync(join(dir, 'art/cg'));
+  writeFileSync(join(dir, 'art/cg/kiss__cg__v1.png'), png(64, 36));
+  assert.match(execFileSync('node', [CLI, 'fallback', dir], { encoding: 'utf8' }), /kiss\.cg\.explicit/);
+  const state = loadPack(dir, DOCS);
+  const slot = slotsById(state).get('kiss.cg.explicit');
+  assert.deepEqual([slot.status, slot.file, slot.rating, slot.fallback_of], ['selected', 'cg/kiss__cg__v1.png', 'suggestive', 'kiss.cg']);
+  const { errors, warnings } = checkPack(state);
+  assert.deepEqual(errors, []);
+  assert.doesNotMatch(warnings.join('\n'), /does not follow/);
+  slotsById(state).get('kiss.cg').file = 'cg/other.png';
+  writeFileSync(join(dir, 'art/cg/other.png'), png(64, 36));
+  assert.match(checkPack(state).errors.join('\n'), /fallback_of kiss\.cg does not share its file/);
+});

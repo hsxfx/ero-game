@@ -7,6 +7,7 @@
 //   node tools/art-pipeline/art.mjs token     <pack> <subject> --ring party|enemy
 //   node tools/art-pipeline/art.mjs labels    <pack>
 //   node tools/art-pipeline/art.mjs sync      <pack>
+//   node tools/art-pipeline/art.mjs fallback  <pack>
 //   node tools/art-pipeline/art.mjs check     <pack>
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -181,6 +182,22 @@ switch (cmd) {
     const dropped = dropSelectedRequests(state);
     save();
     console.log(dropped.length ? `dropped ${dropped.length} fulfilled request(s): ${dropped.join(', ')}` : 'requests already in sync');
+    break;
+  }
+  case 'fallback': {
+    // fallback <pack> : point every open <cg>.explicit slot at its selected suggestive <cg> art.
+    const byId = slotsById(state);
+    const done = [];
+    for (const s of state.manifest.slots) {
+      if (s.type !== 'cg' || s.variant !== 'explicit' || s.status === 'selected') continue;
+      const base = byId.get(s.id.replace(/\.explicit$/, ''));
+      if (base?.status !== 'selected') continue;
+      Object.assign(s, { status: 'selected', file: base.file, size: base.size, rating: base.rating ?? 'suggestive', fallback_of: base.id, adult_verified: true, consent: base.consent ?? s.consent });
+      s.notes = `Fallback: shows the ${base.rating ?? 'suggestive'} ${base.id} art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.`;
+      done.push(s.id);
+    }
+    save();
+    console.log(done.length ? `fallback for ${done.length} slot(s): ${done.join(', ')}` : 'no open explicit slots with a selected base');
     break;
   }
   case 'check': {

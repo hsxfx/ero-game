@@ -560,18 +560,24 @@
       "subject": "wren_cabin_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "wren"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "舱房油灯（完整版）"
+      "notes": "Fallback: shows the suggestive wren_cabin_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "舱房油灯（完整版）",
+      "file": "cg/wren_cabin_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "wren_cabin_night.cg"
     },
     {
       "id": "ivette_river_night.cg",
@@ -601,18 +607,24 @@
       "subject": "ivette_river_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "ivette"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "红灯渡船（完整版）"
+      "notes": "Fallback: shows the suggestive ivette_river_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "红灯渡船（完整版）",
+      "file": "cg/ivette_river_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "ivette_river_night.cg"
     },
     {
       "id": "natalia_ledger_night.cg",
@@ -642,18 +654,24 @@
       "subject": "natalia_ledger_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "evil",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "natalia"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "账房后屋（完整版）"
+      "notes": "Fallback: shows the suggestive natalia_ledger_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "账房后屋（完整版）",
+      "file": "cg/natalia_ledger_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "fallback_of": "natalia_ledger_night.cg"
     }
   ]
 }

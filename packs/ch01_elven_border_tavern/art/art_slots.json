@@ -700,18 +700,24 @@
       "subject": "lyria_campfire",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "lyria"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "营火之夜（完整版）"
+      "notes": "Fallback: shows the suggestive lyria_campfire.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "营火之夜（完整版）",
+      "file": "cg/lyria_campfire__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "fallback_of": "lyria_campfire.cg"
     },
     {
       "id": "sera_backroom.cg",
@@ -741,18 +747,24 @@
       "subject": "sera_backroom",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "sera"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "后台（完整版）"
+      "notes": "Fallback: shows the suggestive sera_backroom.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "后台（完整版）",
+      "file": "cg/sera_backroom__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "fallback_of": "sera_backroom.cg"
     },
     {
       "id": "maelis_after_hours.cg",
@@ -782,18 +794,24 @@
       "subject": "maelis_after_hours",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "neutral",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "maelis"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "打烊之后（完整版）"
+      "notes": "Fallback: shows the suggestive maelis_after_hours.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "打烊之后（完整版）",
+      "file": "cg/maelis_after_hours__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "fallback_of": "maelis_after_hours.cg"
     },
     {
       "id": "aldina_vigil_night.cg",
@@ -823,18 +841,24 @@
       "subject": "aldina_vigil_night",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "heroic",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "aldina"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "晨曦守夜（完整版）"
+      "notes": "Fallback: shows the suggestive aldina_vigil_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "晨曦守夜（完整版）",
+      "file": "cg/aldina_vigil_night__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "fallback_of": "aldina_vigil_night.cg"
     },
     {
       "id": "nyx_pact_sealed.cg",
@@ -864,18 +888,24 @@
       "subject": "nyx_pact_sealed",
       "type": "cg",
       "variant": "explicit",
-      "status": "needed",
+      "status": "selected",
       "prompt_template": "cg",
-      "adult_verified": false,
+      "adult_verified": true,
       "path": "evil",
-      "rating": "explicit",
+      "rating": "suggestive",
       "consent": true,
       "cast": [
         "pc_default",
         "nyx"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
-      "label": "契约之夜（完整版）"
+      "notes": "Fallback: shows the suggestive nyx_pact_sealed.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
+      "label": "契约之夜（完整版）",
+      "file": "cg/nyx_pact_sealed__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "fallback_of": "nyx_pact_sealed.cg"
     },
     {
       "id": "heroic_duel.cg",

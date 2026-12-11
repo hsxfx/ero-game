@@ -117,6 +117,11 @@
      "type": "boolean",
      "description": "cg only: must be true when rating is suggestive or explicit (docs/art-bible.md section 6)"
     },
+    "fallback_of": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+){1,2}$",
+     "description": "Selected stand-in: this slot shows the named slot's file (same file path) until its own art exists; rating describes the shown art"
+    },
     "nine_slice": {
      "type": "array",
      "items": {

@@ -40,7 +40,7 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
 - **只画双方自愿的内容。** 黑暗、操控、诱惑、权力游戏等主题可以有，但不画非自愿的性内容，也不暗示。
 - **恶徒线的恶行不带性内容。**
 - `suggestive`／`explicit` 槽位必须标 `consent: true`。
-- 露骨版本在产出前保持 `needed`，运行时先显示非露骨的默认版。
+- 露骨版本在产出前借用非露骨版图片（`fallback_of`），运行时不会出现空图。
 
 **第一章角色表**见 §5。玩家可见的中文名来自章节数据（`studio/characters`、`studio/items.json` 等），其余（CG 标题、界面）在 `art/labels.json` 中维护。
 
@@ -205,9 +205,11 @@ checklist and the same 6-head floor, with no exceptions. Extra hard rules:
    threats are depicted without sexual content.
 4. Every `suggestive`/`explicit` slot sets `consent: true`, and its review
    checks both rules 1 and 2.
-5. Explicit CGs are declared with `status: needed` until produced. The current
-   image generator only makes `sfw`/`suggestive` art; explicit art comes from
-   another pipeline and passes the same checklist before `selected`.
+5. Until explicit art exists, an explicit CG slot is a selected fallback that
+   reuses its suggestive cut's file (`fallback_of`, `rating: suggestive`; see
+   `docs/art-slots.md` § CG variants). The current image generator only makes
+   `sfw`/`suggestive` art; explicit art comes from another pipeline and passes
+   the same checklist before it replaces the fallback file.
 
 Review add-on for CGs: faces match the selected portraits (no age drift, which
 was seen in `sera_dance` v1/v2), the frame is full 16:9 with no bars, and the

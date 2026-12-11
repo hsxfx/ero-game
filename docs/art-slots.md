@@ -28,7 +28,7 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 
 **缺图回退**：精确变体 → 默认变体 → 头像（仅 `token`）→ 全身图裁切 → 色块占位。运行时不会因缺图崩溃。
 
-**CG 规则**：`suggestive`／`explicit` 必须标 `consent: true`，只画双方自愿的成年人。露骨版本是 `<剧情>.cg.explicit`，产出前保持 `needed`，运行时先显示非露骨版。
+**CG 规则**：`suggestive`／`explicit` 必须标 `consent: true`，只画双方自愿的成年人。露骨版本是 `<剧情>.cg.explicit`。在露骨图通过审核前，它标为 `selected`，借用非露骨版的图片文件（`fallback_of` 指向非露骨版，`rating` 写实际显示的分级）。这样运行时不会出现空图。
 
 **中文别名（`label`）**
 
@@ -46,6 +46,7 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `pick` | 入库：命名、写入清单、移除需求、写入中文名 |
 | `token` | 生成战斗头像 |
 | `labels` | 更新中文名 |
+| `fallback` | 让未完成的露骨 CG 先借用非露骨版图片 |
 | `check` | 校验，CI 运行 |
 
 `key_sheet.py` 负责去掉绿幕并切分图标。
@@ -70,8 +71,12 @@ for map hotspot markers (`npc`, `object`, `door`, plus `hostile`),
 ### CG variants
 
 A romance beat's bare id (`sera_backroom.cg`) is the selected **non-explicit**
-cut (`rating: suggestive`). The explicit cut is `<beat>.cg.explicit` with
-`status: needed`, and the runtime falls back to the bare id until it exists.
+cut (`rating: suggestive`). The explicit cut is `<beat>.cg.explicit`. Until
+explicit art passes the art-bible checklist, that slot is a **selected
+fallback**: `art.mjs fallback <pack>` points it at the bare cut's file, copies
+the bare cut's `rating`, and sets `fallback_of: "<beat>.cg"`. `check` requires a
+fallback slot to share the named slot's file and skips its file-name rule. To
+ship real explicit art, pick a new file into the slot and drop `fallback_of`.
 
 ### `ui` generation
 
@@ -89,6 +94,7 @@ transparent PNGs with a small margin. Ids: `icon_<name>.ui`,
 | `rating` | `sfw` \| `suggestive` \| `explicit` | `suggestive` = clothed, flirtatious; `explicit` = sexual content |
 | `cast` | list of subject ids | Every member must have an `adult_verified` sprite in the pack |
 | `consent` | `true` | **Required** on every `suggestive`/`explicit` CG. See art-bible §6 |
+| `fallback_of` | slot id | Selected stand-in that reuses the named slot's file; `rating` is the shown art's rating |
 
 CG subject ids are beat ids (`heroic_oath`), so slot ids read `heroic_oath.cg`.
 Files go under `art/cg/`. The Studio's beat table should reference CGs by this id.
