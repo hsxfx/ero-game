@@ -2231,6 +2231,21 @@
      "kind": "relationship",
      "npc": "wren",
      "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "standing_discretion",
+     "add": 1,
+     "label": "口风"
+    },
+    {
+     "kind": "journal",
+     "text": "渡口货堆后：葳恩咬着你的衣领数清了三个眼线，没有人看见你们。"
+    },
+    {
+     "kind": "flag",
+     "flag": "talk_ford_cover",
+     "value": 1
     }
    ]
   },
@@ -2301,6 +2316,21 @@
      "kind": "relationship",
      "npc": "wren",
      "delta": 2
+    },
+    {
+     "kind": "flag",
+     "flag": "standing_discretion",
+     "add": -1,
+     "label": "口风"
+    },
+    {
+     "kind": "journal",
+     "text": "渡口货堆后：烤鱼小贩撞见了你们，半个码头都在笑；葳恩趁乱数清了两个眼线。"
+    },
+    {
+     "kind": "flag",
+     "flag": "talk_ford_cover",
+     "value": 1
     }
    ]
   },
@@ -2382,10 +2412,906 @@
         "kind": "not_flag",
         "flag": "met_mordrey"
        }
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
       }
      ],
      "hidden_if_locked": true,
      "next": "s02_ford__hub__3"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__4"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__5"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__6"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_8",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_9",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_10",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_mordrey"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
     }
    ]
   },
@@ -2394,10 +3320,3055 @@
    "type": "dialogue",
    "background": "ashen_ford.scene_bg",
    "text": "黑布帮的灰旗在风里抖。",
-   "next": "s02_ford__hub__3"
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__5"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__6"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_8",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_9",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
   },
   {
    "id": "s02_ford__hub__3",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "葳恩领口里有盐粒，你袖口上也有。我不问。我只是编了首新歌，叫《盐包塌了一寸》。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__6"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_8",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__4",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "葳恩今天走路发飘，还哼小调。你干的？……干得漂亮。下回挑个结实点的货堆。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__6"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__5",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "……葳恩颈侧那个印子，借她一条围巾吧。正事办完了，别的我不管。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__6"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__6",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "你身上一股盐味，还有葳恩的味道。下回带上我——她点头的话，我就在边上看着。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__7"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__7",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "渡口的盐包压塌了是要赔钱的。你那一包，我替你记在账上了。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__8"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__8",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "葳恩隔着人堆听见了，冲这边翻了个白眼，耳朵尖却红了。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_ford_cover",
+     "value": 3
+    }
+   ],
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__9"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_ford_cover",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__9",
+   "type": "dialogue",
+   "background": "ashen_ford.scene_bg",
+   "text": "盐包后面那点事，队伍里已经没人不知道了。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_ford_cover",
+     "value": 3
+    }
+   ],
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_ford_cover",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__10"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_ford_cover",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_ford__hub__11"
+    }
+   ]
+  },
+  {
+   "id": "s02_ford__hub__10",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "ashen_ford.scene_bg",
+   "text": "眼线的账我记好了。还有一笔：老大，你欠我一根发绳。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_ford_cover",
+     "value": 2
+    }
+   ],
+   "next": "s02_ford__hub__11"
+  },
+  {
+   "id": "s02_ford__hub__11",
    "type": "dialogue",
    "background": "ashen_ford.scene_bg",
    "text": "一个半身人小贩把烤鱼递到你鼻子底下：「客官，渡口的规矩，先吃饱再惹事。」",

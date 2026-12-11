@@ -184,6 +184,8 @@ function crossCheck(pack) {
       if (lines.length && (lines[0].requires?.length || lines.at(-1).requires?.length)) errors.push(`${where}: first and last lines must be unconditional (runtime export routes conditional lines between them)`);
       for (const line of lines) {
         condRefs(where, line.requires);
+        effectRefs(where, line.onShow);
+        if (line.onShow?.length && !line.requires?.length) errors.push(`${where}: onShow only belongs on a conditional line`);
         if (line.portrait && !art.has(line.portrait)) errors.push(`${where}: unknown portrait ${line.portrait}`);
       }
       if (node.art && !art.has(node.art)) errors.push(`${where}: unknown art ${node.art}`);
@@ -427,7 +429,8 @@ function crossCheck(pack) {
   for (const kind of ['hero', 'villain']) {
     if (!(beats.nsfw_beats ?? []).some((b) => b.path === kind)) errors.push(`no nsfw beat for path ${kind}`);
   }
-  checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared });
+  const regions = checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared });
+  checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots: pack.manifest.chapter.map.hotspots });
 
   return {
     scenes: scenes.size,
@@ -463,6 +466,7 @@ function choiceTargets(sceneId, ch) {
 }
 
 function checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared }) {
+  const regions = new Map();
   for (const [id, b] of nsfwBeats) {
     const m = b.module;
     if (!m) continue;
@@ -555,6 +559,122 @@ function checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclare
       errors.push(`${where}: ${m.kinds.filter((k) => WATCHED_KINDS.has(k)).join('/')} needs observer_consent stating who agreed to watch or why nobody can see`);
     }
     if (m.kinds.includes('exhibition') && !(m.observers ?? []).length) errors.push(`${where}: exhibition needs at least one consenting observer`);
+    regions.set(id, { m, where, region, start, startKey, hostScene });
+  }
+  return regions;
+}
+
+// Module consequences (docs/intimate-modules.md §7–§9): small, temporary numbers per kind, reaction
+// lines afterwards, and nothing a module changes may ever be what a main-plot choice waits on.
+const MODULE_STATS = { charm: 3, stamina: 3, hp: 3, temp_hp: 3 };
+const MODULE_REL_CAP = 4;
+const MODULE_MOD_CAP = 2;
+const STANDING_FLAGS = { discretion: 'standing_discretion', notoriety: 'standing_notoriety' };
+const lineEffects = (node) => (node.lines ?? []).flatMap((l) => l.onShow ?? []);
+const condFlags = (conds = []) => conds.filter((c) => 'flag' in c).map((c) => c.flag);
+
+function acceptOutcomes(sceneId, proposal) {
+  const out = { success: [], failure: [] };
+  for (const ch of (proposal?.choices ?? []).filter((c) => c.role === 'accept')) {
+    if (ch.check?.success) out.success.push(fullKey(sceneId, ch.check.success.goto));
+    if (ch.check?.failure) out.failure.push(fullKey(sceneId, ch.check.failure.goto));
+    if (!ch.check && ch.goto) out.success.push(fullKey(sceneId, ch.goto));
+  }
+  return out;
+}
+
+function checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots }) {
+  const inModule = new Set([...regions.values()].flatMap((r) => [...r.region]));
+  const relTouched = new Set();
+  const statTouched = new Set();
+  const moduleFlags = new Set(Object.values(STANDING_FLAGS));
+  const carried = new Set([...regions.values()].flatMap((r) => r.m.carries ?? []));
+  const standingUsed = new Set();
+
+  for (const [id, { m, where, region, startKey }] of regions) {
+    // Budget: every number a module moves is small, and nothing outlives a long rest except
+    // affinity, charm and the two standings (which only optional content may read).
+    for (const k of region) {
+      const node = nodeAt(k);
+      for (const e of [...nodeEffects(node), ...lineEffects(node)]) {
+        const ctx = `${where}: node ${k}`;
+        if (e.op === 'flag') {
+          if (!carried.has(e.id)) moduleFlags.add(e.id);
+        } else if (e.op === 'relationship') {
+          relTouched.add(e.npc);
+          if (Math.abs(e.delta) > MODULE_REL_CAP) errors.push(`${ctx}: relationship ${e.npc} ${e.delta} is more than a module may move (±${MODULE_REL_CAP})`);
+        } else if (e.op === 'stat') {
+          if (!(e.target in MODULE_STATS)) errors.push(`${ctx}: modules may not change ${e.target}; keep gold, xp, renown, infamy and morality on the main beats`);
+          else if (Math.abs(e.delta) > MODULE_STATS[e.target]) errors.push(`${ctx}: ${e.target} ${e.delta} is more than a module may move (±${MODULE_STATS[e.target]})`);
+          statTouched.add(e.target);
+        } else if (e.op === 'modifier') {
+          if (e.duration?.unit === 'permanent') errors.push(`${ctx}: modifier ${e.id} is permanent; module buffs and debuffs must wear off`);
+          if (Math.abs(e.value ?? 0) > MODULE_MOD_CAP) errors.push(`${ctx}: modifier ${e.id} ${e.value} is more than a module may grant (±${MODULE_MOD_CAP})`);
+        } else if (e.op === 'standing') {
+          standingUsed.add(STANDING_FLAGS[e.track]);
+        } else if (!['journal', 'codex'].includes(e.op)) {
+          errors.push(`${ctx}: ${e.op} effects are not optional; modules may only move affinity, charm, stamina, hp, temporary modifiers and standing`);
+        }
+      }
+    }
+
+    // Kind signatures: each kind leaves its own mark on the accept routes.
+    const sceneId = startKey.split(':')[0];
+    const { success, failure } = acceptOutcomes(sceneId, nodeAt(startKey));
+    const fxOf = (keys) => keys.map((k) => [k, nodeAt(k) ? nodeEffects(nodeAt(k)) : []]);
+    const has = (keys, pred, what) => {
+      for (const [k, fx] of fxOf(keys)) if (!fx.some(pred)) errors.push(`${where}: ${k} needs ${what}`);
+    };
+    const standing = (track, sign) => (e) => e.op === 'standing' && e.track === track && Math.sign(e.delta) === sign;
+    if (!success.length) errors.push(`${where}: no accept outcome found on ${startKey}`);
+    if (m.kinds.includes('exhibition')) has(success, standing('notoriety', 1), 'a 艳名 (standing notoriety +1) effect: being seen is what exhibition costs and earns');
+    if (m.kinds.includes('discreet')) {
+      has(success, standing('discretion', 1), 'a 口风 (standing discretion +1) effect for getting away with it');
+      has(failure, standing('discretion', -1), 'a 口风 (standing discretion -1) effect for nearly being caught');
+    }
+    if (m.kinds.includes('mid_task')) has(success, (e) => e.op === 'modifier' || (e.op === 'stat' && e.target === 'temp_hp'), 'a temporary modifier or temp_hp: the task went on and you carry it into the next scene');
+    if (m.kinds.includes('quest_tease')) has(success, (e) => e.op === 'modifier', 'a temporary check modifier from the errand she finished with you in her ear');
+    has([...success, ...failure], (e) => e.op === 'journal', 'a journal line so the outcome reads in context later');
+
+    // Reactions: aftertalk 1 -> witness line (sets 2) -> heard line in a later hub (sets 3).
+    const a = m.aftertalk;
+    if (!a) {
+      errors.push(`${where}: needs aftertalk (reaction flag) so witnesses and companions react in the next hubs`);
+      continue;
+    }
+    if (!flagsDeclared.has(a)) errors.push(`${where}: aftertalk ${a} is not declared in beats.flags`);
+    moduleFlags.add(a);
+    has([...success, ...failure], (e) => e.op === 'flag' && e.id === a && e.value === 1, `aftertalk ${a} = 1 on entry`);
+    for (const [stage, next] of [[1, 2], [2, 3]]) {
+      const lines = [...scenes.values()].flatMap((s) => s.nodes.flatMap((n) => (n.lines ?? []).map((l) => ({ l, key: `${s.id}:${n.id}` }))));
+      const shown = lines.filter(({ l }) => (l.requires ?? []).some((c) => c.flag === a && c.eq === stage));
+      if (!shown.length) errors.push(`${where}: no reaction line requires ${a} = ${stage}`);
+      else if (!shown.some(({ l }) => (l.onShow ?? []).some((e) => e.op === 'flag' && e.id === a && e.value === next))) errors.push(`${where}: a ${a} = ${stage} reaction line must set ${a} = ${next} (onShow) so it fires once`);
+      for (const { key } of shown) if (inModule.has(key)) errors.push(`${where}: reaction line in ${key} sits inside a module; put it in a hub the player returns to`);
+    }
+  }
+
+  // Never gates main plot: module-only flags, standings and anything a module moves may only be
+  // read by lines and by other optional 〔附加〕 choices, or by a choice that has an ungated sibling.
+  for (const f of standingUsed) if (!flagsDeclared.has(f)) errors.push(`standing flag ${f} is not declared in beats.flags (declare it once, carry it through continues.flags)`);
+  const touchesModule = (conds = []) =>
+    conds.some((c) => ('flag' in c && moduleFlags.has(c.flag)) || ('relationship' in c && relTouched.has(c.relationship)) || ('stat' in c && statTouched.has(c.stat)));
+  for (const h of hotspots ?? []) if (condFlags(h.requires).some((f) => moduleFlags.has(f))) errors.push(`map hotspot ${h.id}: gated on module-only flag; modules never gate main plot`);
+  for (const scene of scenes.values()) {
+    for (const node of scene.nodes) {
+      const key = `${scene.id}:${node.id}`;
+      if (inModule.has(key)) continue;
+      for (const e of [...nodeEffects(node), ...lineEffects(node)]) if (e.op === 'standing') errors.push(`scene ${key}: standing changes belong inside intimate modules`);
+      const choices = node.choices ?? [];
+      for (const ch of choices) {
+        if (ch.text.startsWith('〔附加')) continue;
+        const gated = condFlags(ch.requires).filter((f) => moduleFlags.has(f));
+        if (gated.length) errors.push(`scene ${key} choice ${ch.id ?? ch.text.slice(0, 12)}: gated on module-only flag ${gated.join(', ')}; only lines and 〔附加〕 choices may read it`);
+        else if (touchesModule(ch.requires) && !choices.some((o) => o !== ch && !touchesModule(o.requires))) {
+          errors.push(`scene ${key} choice ${ch.id ?? ch.text.slice(0, 12)}: needs a sibling not gated on affinity or stats that modules move, so skipping modules never blocks the plot`);
+        }
+      }
+    }
   }
 }
 

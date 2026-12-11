@@ -679,6 +679,16 @@
       "id": "aldina_beat3",
       "default": "",
       "meaning": "女主线·第三章（误会）：cleared / cleared_close / unresolved / stung（同行）；thinks_savable / knows_dark / dark_spark / shared（路遇）"
+    },
+    {
+      "id": "talk_vessa_table",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等目击者开口，2 等同伴听说后开口，3 说完了（docs/intimate-modules.md §8）"
+    },
+    {
+      "id": "talk_lamp_shadow",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等目击者开口，2 等同伴听说后开口，3 说完了（docs/intimate-modules.md §8）"
     }
   ],
   "relationships": [
@@ -882,7 +892,8 @@
           "vessa",
           "karan"
         ],
-        "observer_consent": "桌布挡住了桌下的一切；维萨猜到了，明说同意、不介意，还叫伊薇特别停；卡兰自己把视线移开。没有人被迫观看。"
+        "observer_consent": "桌布挡住了桌下的一切；维萨猜到了，明说同意、不介意，还叫伊薇特别停；卡兰自己把视线移开。没有人被迫观看。",
+        "aftertalk": "talk_vessa_table"
       }
     },
     {
@@ -931,7 +942,8 @@
         "observers": [
           "selin"
         ],
-        "observer_consent": "赛琳在灯室里明说「我会看见，也不介意」；港口和黑潮号上的人隔着雾只看得见灯光投出的影子，看不清人，也看不见细节。"
+        "observer_consent": "赛琳在灯室里明说「我会看见，也不介意」；港口和黑潮号上的人隔着雾只看得见灯光投出的影子，看不清人，也看不见细节。",
+        "aftertalk": "talk_lamp_shadow"
       }
     }
   ],

@@ -763,6 +763,16 @@
       "id": "nyx_nets_done",
       "default": false,
       "meaning": "附加模块：妮克丝在渔网后讲过赫达的事（接受、只聊天或拒绝都算）"
+    },
+    {
+      "id": "talk_aldina_straps",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等目击者开口，2 等同伴听说后开口，3 说完了（docs/intimate-modules.md §8）"
+    },
+    {
+      "id": "talk_nyx_nets",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等目击者开口，2 等同伴听说后开口，3 说完了（docs/intimate-modules.md §8）"
     }
   ],
   "relationships": [
@@ -966,7 +976,8 @@
           "knows_bell_crack"
         ],
         "observers": [],
-        "observer_consent": "屋里只有阿尔蒂娜和主角，门闩着，外面的人看不见。旁观的是玩家：看她念甲带清单的声音怎么一点点乱掉，又怎么守住自己划的线。"
+        "observer_consent": "屋里只有阿尔蒂娜和主角，门闩着，外面的人看不见。旁观的是玩家：看她念甲带清单的声音怎么一点点乱掉，又怎么守住自己划的线。",
+        "aftertalk": "talk_aldina_straps"
       }
     },
     {
@@ -1013,7 +1024,8 @@
           "knows_hedda_secret"
         ],
         "observers": [],
-        "observer_consent": "补网的女人隔着一层层渔网只看得见晃动的网影，看不清人；掀开网角的那一下只看见两双脚和一截尾巴尖，她立刻放下网，梭子声没断。"
+        "observer_consent": "补网的女人隔着一层层渔网只看得见晃动的网影，看不清人；掀开网角的那一下只看见两双脚和一截尾巴尖，她立刻放下网，梭子声没断。",
+        "aftertalk": "talk_nyx_nets"
       }
     }
   ],

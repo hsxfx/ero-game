@@ -553,6 +553,10 @@
        "add": {
         "type": "integer",
         "description": "Add to the flag as a counter (unset = 0); excludes value"
+       },
+       "label": {
+        "type": "string",
+        "description": "With add: a visible counter (e.g. intimate-module standing 口风 / 艳名); the outcome log and journal print 「label ±n（现为 total）」"
        }
       },
       "not": {

@@ -74,6 +74,8 @@ func _enter(node_id: String) -> void:
 	var lines := Effects.apply_all(state, node.get("effects", []), dice)
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
+		for l in lines:
+			state.add_journal(l)
 	match str(node.get("type", "dialogue")):
 		"switch":
 			_switch_depth += 1

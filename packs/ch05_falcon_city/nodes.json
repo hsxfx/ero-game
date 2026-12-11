@@ -1996,10 +1996,616 @@
         "kind": "flag",
         "flag": "met_regent"
        }
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
       }
      ],
      "hidden_if_locked": true,
      "next": "s02_city__hub__4"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__5"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__6"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_8",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_9",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "not_flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
     }
    ]
   },
@@ -2031,10 +2637,574 @@
         "kind": "flag",
         "flag": "met_regent"
        }
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
       }
      ],
      "hidden_if_locked": true,
      "next": "s02_city__hub__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__5"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__6"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_8",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
     }
    ]
   },
@@ -2043,10 +3213,1605 @@
    "type": "dialogue",
    "background": "falcon_city.scene_bg",
    "text": "塔顶上那架东西有名字了：破界弩。全城都在等它开弦。",
-   "next": "s02_city__hub__4"
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__6"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_7",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "brom"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
   },
   {
    "id": "s02_city__hub__4",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "falcon_city.scene_bg",
+   "text": "摄政府的舞会上跳那种舞？满城都在猜那对白隼面具是谁。我押了五个金币，赌是你。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__6"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "lyria"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
+  },
+  {
+   "id": "s02_city__hub__5",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "falcon_city.scene_bg",
+   "text": "白隼面具那一支，城里的乐师已经改成曲子了。副歌是我写的。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "ivette"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__6"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "ivette"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
+  },
+  {
+   "id": "s02_city__hub__6",
+   "type": "dialogue",
+   "speaker": "ivette",
+   "portrait": "ivette.portrait",
+   "background": "falcon_city.scene_bg",
+   "text": "舞会上那对白隼面具，满城都在猜。我猜一个是你，另一个是葳恩——猜错了我请你喝酒。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "nyx"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__7"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "nyx"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
+  },
+  {
+   "id": "s02_city__hub__7",
+   "type": "dialogue",
+   "speaker": "nyx",
+   "portrait": "nyx.portrait",
+   "background": "falcon_city.scene_bg",
+   "text": "卡西安说他看完了整支舞。真不公平。下回也让我看——葳恩点头的话。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__8"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
+  },
+  {
+   "id": "s02_city__hub__8",
+   "type": "dialogue",
+   "background": "falcon_city.scene_bg",
+   "text": "葳恩把那副白隼面具挂在了床头，谁问都不说是哪儿来的。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_wren_masque",
+     "value": 3
+    }
+   ],
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 2
+      },
+      {
+       "kind": "not_in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__9"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 2
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "not_in_party",
+          "companion": "wren"
+         }
+        }
+       ]
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_city__hub__10"
+    }
+   ]
+  },
+  {
+   "id": "s02_city__hub__9",
+   "type": "dialogue",
+   "background": "falcon_city.scene_bg",
+   "text": "白隼面具的事，城里又传了好几天。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_wren_masque",
+     "value": 3
+    }
+   ],
+   "next": "s02_city__hub__10"
+  },
+  {
+   "id": "s02_city__hub__10",
    "type": "dialogue",
    "background": "falcon_city.scene_bg",
    "text": "风从北边吹过来，带着一点树叶的味道。",
@@ -11677,10 +14442,257 @@
         "kind": "in_party",
         "companion": "wren"
        }
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
       }
      ],
      "hidden_if_locked": true,
      "next": "s09_masque__ball__4"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "aldina"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__5"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "aldina"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__6"
+    },
+    {
+     "id": "continue_6",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "aldina"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_wren_masque",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__7"
     }
    ]
   },
@@ -11712,10 +14724,236 @@
         "kind": "in_party",
         "companion": "wren"
        }
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
       }
      ],
      "hidden_if_locked": true,
      "next": "s09_masque__ball__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__5"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__6"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_wren_masque",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__7"
     }
    ]
   },
@@ -11726,10 +14964,396 @@
    "portrait": "wren.portrait",
    "background": "regent_ballroom.scene_bg",
    "text": "老大，我替你看着门。你去跳。……跟谁跳都行，我说真的。",
-   "next": "s09_masque__ball__4"
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__6"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "hero"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_wren_masque",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__7"
+    }
+   ]
   },
   {
    "id": "s09_masque__ball__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "……你们跳得比我好。下一支你得陪我，我还是不会。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__6"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "talk_wren_masque",
+          "value": 1
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "in_party",
+          "companion": "aldina"
+         }
+        },
+        {
+         "kind": "not",
+         "of": {
+          "kind": "flag",
+          "flag": "path",
+          "value": "villain"
+         }
+        }
+       ]
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_wren_masque",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__7"
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__ball__5",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "在摄政的眼皮底下。……你从来不怕被人看见。我以前以为那叫勇气。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "talk_wren_masque",
+       "value": 1
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__6"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "talk_wren_masque",
+        "value": 1
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__ball__7"
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__ball__6",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "面具我留下了。五个金币，老大，记你账上。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "talk_wren_masque",
+     "value": 2
+    }
+   ],
+   "next": "s09_masque__ball__7"
+  },
+  {
+   "id": "s09_masque__ball__7",
    "type": "dialogue",
    "background": "regent_ballroom.scene_bg",
    "text": "乐声起来了。",
@@ -13188,6 +16812,32 @@
      "kind": "relationship",
      "npc": "wren",
      "delta": 3
+    },
+    {
+     "kind": "flag",
+     "flag": "standing_notoriety",
+     "add": 1,
+     "label": "艳名"
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "masque_glow",
+      "key": "check.cha",
+      "label": "满厅面具都看过你",
+      "duration": "long_rest",
+      "value": 1
+     }
+    },
+    {
+     "kind": "journal",
+     "text": "假面舞会：你和葳恩在罗薇娜的栏杆底下跳完了一整支，卡西安鼓了三下掌。柴房、暗梯、葛文。"
+    },
+    {
+     "kind": "flag",
+     "flag": "talk_wren_masque",
+     "value": 1
     }
    ]
   },
@@ -13242,6 +16892,26 @@
      "kind": "relationship",
      "npc": "wren",
      "delta": 2
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "masque_flush",
+      "key": "check.cha",
+      "label": "耳朵还红着",
+      "duration": "scene",
+      "value": -1
+     }
+    },
+    {
+     "kind": "journal",
+     "text": "假面舞会：葳恩踩住裙摆，你们撞翻了一对黑鸦面具。趔趄那一下她听见了：柴房、暗梯、葛文。"
+    },
+    {
+     "kind": "flag",
+     "flag": "talk_wren_masque",
+     "value": 1
     }
    ]
   },
