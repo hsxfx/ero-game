@@ -65,13 +65,19 @@ jobs:
           ~/godot/godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee ../tests.log
           if grep -q "SCRIPT ERROR" ../tests.log; then echo "::error::GDScript errors during tests"; exit 1; fi
 
-      - name: Boot smoke test
+      # Default boot picks the best available pack (chapter 1 once valid); the placeholder run
+      # keeps its scripted route covered. Both must print SMOKE OK, exit 0 and log no script errors.
+      - name: Boot smoke test (default pack + placeholder)
         working-directory: runtime
         run: |
           set -o pipefail
-          ~/godot/godot --headless --path . -- --smoke-test --pack=res://packs/placeholder 2>&1 | tee ../smoke.log
-          grep -q "SMOKE OK" ../smoke.log
-          if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot"; exit 1; fi
+          for args in "" "--pack=res://packs/placeholder"; do
+            echo "::group::smoke-test $args"
+            ~/godot/godot --headless --path . -- --smoke-test $args 2>&1 | tee ../smoke.log
+            echo "::endgroup::"
+            grep -q "SMOKE OK" ../smoke.log || { echo "::error::smoke test failed ($args)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot ($args)"; exit 1; fi
+          done
 
       - name: Chapter 1 pack playthroughs
         if: hashFiles('packs/ch01_elven_border_tavern/manifest.json') != ''
