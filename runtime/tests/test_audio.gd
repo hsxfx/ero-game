@@ -18,7 +18,7 @@ func _audio_warnings(pack_id: String) -> Array:
 
 
 func test_packs_declare_audio_cleanly() -> void:
-	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell"]:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell", "ch05_falcon_city"]:
 		var p := _load(pid)
 		if p == null:
 			continue
@@ -116,7 +116,7 @@ func test_mood_recipes_render_and_differ() -> void:
 
 ## Scenes within a chapter should not all share one placeholder sound.
 func test_scene_placeholders_vary_per_pack() -> void:
-	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell"]:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell", "ch05_falcon_city"]:
 		var p := _load(pid)
 		if p == null:
 			continue
@@ -216,3 +216,21 @@ func test_ch04_hooks_and_inherited_default_combat() -> void:
 	var c1 := _load("ch01_elven_border_tavern").audio
 	eq(c1.node_music("s05_nsfw_beats__dream_start", "ember_dream.scene_bg"), "ember_dream.scene_bgm", "ch01 dream")
 	eq(c1.node_music("s05_nsfw_beats__massage_start", "bathhouse.scene_bg"), "bathhouse.scene_bgm", "ch01 bathhouse")
+
+
+func test_ch05_scenes_encounters_and_sfx() -> void:
+	var a := _load("ch05_falcon_city").audio
+	eq(a.title_music(), "falcon_city.scene_bgm", "ch05 title")
+	eq(a.map_music("ch05"), "falcon_city.scene_bgm", "ch05 map")
+	for bg in ["falcon_city.scene_bg", "falcon_city.scene_bg.dawn", "river_delta.scene_bg", "falcon_hall.scene_bg", "feather_yard.scene_bg",
+			"envoy_house.scene_bg", "archive.scene_bg", "dawn_hall.scene_bg", "halfblood_lane.scene_bg", "regent_ballroom.scene_bg", "falcon_tower.scene_bg"]:
+		var want: String = bg.replace("scene_bg", "scene_bgm")
+		eq(a.node_music("x", bg), want, "ch05 background %s" % bg)
+	eq(a.combat_music("enc_arena"), "arena.combat_bgm", "arena")
+	eq(a.combat_music("enc_tower_guard"), "tower_guard.combat_bgm", "tower guard")
+	eq(a.combat_music("enc_elven_raid"), "elven_raid.combat_bgm", "elven raid")
+	eq(a.node_ambience("s07_dawnhall__x", "intimate"), "dawn_vigil.intimate_ambience", "ch05 intimate")
+	eq(a.ui_sfx("victory"), "falcon_victory.ui_sfx", "own victory sting")
+	eq(a.ui_sfx("click"), "click.ui_sfx", "click inherited from ch01")
+	for id in a.slots:
+		ok(a.stream(id) != null, "%s renders" % id)

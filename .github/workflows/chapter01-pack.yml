@@ -76,6 +76,7 @@ jobs:
           node tools/audio-pipeline/audio.mjs check packs/ch02_ashen_ford
           node tools/audio-pipeline/audio.mjs check packs/ch03_saltmist_harbor
           node tools/audio-pipeline/audio.mjs check packs/ch04_sunken_bell
+          node tools/audio-pipeline/audio.mjs check packs/ch05_falcon_city
       - name: Balancer gates
         run: |
           node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
