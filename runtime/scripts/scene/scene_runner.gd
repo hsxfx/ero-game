@@ -13,6 +13,11 @@ signal lines_emitted(lines: Array)
 
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
+## Run flag for the evil-track 死战令 order (companions never retreat or yield); honoured only
+## while the PC is on an evil track.
+const LAST_STAND_FLAG := "_order_last_stand"
+## Suffixes that tell apart copies of the same monster (强盗甲、强盗乙…).
+const ORDINALS := "甲乙丙丁戊己庚辛壬癸"
 
 var last_plan := {}
 var state: GameState
@@ -403,7 +408,7 @@ static func build_roster(pack: ContentPack, monsters: Array) -> Array:
 			seen[ref] = k + 1
 			if int(totals[ref]) > 1:
 				c.id = "%s#%d" % [base.get("id", ref), k + 1]
-				c.name = "%s %s" % [base.get("name", ref), char(65 + k)]
+				c.name = "%s%s" % [base.get("name", ref), ORDINALS[k] if k < ORDINALS.length() else str(k + 1)]
 			c.faction = "hostile"
 			c.data["_arrives_round"] = maxi(int(m.get("arrives_round", 1)), 1)
 			out.append(c)
@@ -439,6 +444,8 @@ func make_combat() -> Combat:
 			cb.add_reinforcement(c, int(c.data._arrives_round))
 	cb.surrender_rule = last_plan.surrender
 	cb.companion_modes = state.companion_modes
+	cb.evil_track = int(state.alignment.get("good_evil", 0)) <= -Morality.ALIGN_THRESHOLD
+	cb.last_stand = bool(state.flags.get(LAST_STAND_FLAG, false))
 	cb.inventory = state.inventory
 	cb.item_defs = state.pack.items
 	return cb

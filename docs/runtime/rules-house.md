@@ -57,9 +57,34 @@ The total is looked up in a band table: inline `moral.table`, a named table in m
 
 | Mode | In combat | On the map |
 | --- | --- | --- |
-| follow | Focus-fires the PC's last target; heals any ally under 25% | Trails behind the PC |
-| attack | Hunts the weakest enemy using the highest expected-damage option; heals only downed allies | Ranges ahead toward hostile hotspots |
+| follow | Focus-fires the PC's last target; heals allies under the role's threshold (healer 50%, support 35%, others 25%) | Trails behind the PC |
+| attack | Picks targets by role (below) and spends slots on damage; heals only downed allies (healers: under 25%) | Ranges ahead toward hostile hotspots |
 | defend | Guards the PC (Protection reaction: disadvantage on the first attack against the PC each round); heals the PC under 50%; strikes whoever hit the PC | Sticks at the PC's side |
+
+### Combat roles
+
+Each companion plays a role inside its mode. The role is the character's `combat_role` (`tank` / `damage` / `control` / `support`; `dps`, `striker`, `controller` and `healer` are accepted too), else its class (fighter, paladin, barbarian → tank; rogue, ranger, monk, warlock, sorcerer → damage; wizard → control; bard → support; cleric, druid → healer), else its stat block. A support with ally heals plays as a healer.
+
+| Role | Behaviour |
+| --- | --- |
+| tank | Hits whoever is hurting the most wounded ally, else the biggest threat it is engaged with |
+| damage | Takes a secure kill (the most dangerous foe one hit drops), else the weakest foe; spends slots when it has two or more |
+| control | Opens with a concentration condition (Hold Person) on the biggest threat |
+| support | Casts its buff, and uses Help on the PC when its own attack is weak |
+| healer | Heals early and keeps its last slot for healing |
+
+All companions:
+
+- Use self-only heals (Second Wind) at half HP and never on someone else. Without a heal feature they pour a healing potion from the shared inventory into a downed ally, or one under 25% (not in attack mode, which saves potions for downed allies).
+- Never start a second concentration spell over a running one.
+- Take opportunity attacks with their reaction, and don't provoke them: an engaged companion keeps hitting the foes it is engaged with instead of walking to a new melee target.
+- At 25% HP or less (and not the last one standing) they Disengage and step back, keep shooting from range, or Dodge.
+
+### Soft failure and the 死战令
+
+- When the encounter has a surrender rule, companions steer damage onto the surrender foe (attack mode, or when the PC has no target), and a companion's killing blow on that foe is pulled to leave it at 1 HP, so the fight ends in surrender rather than a slaughter.
+- When the PC is down and dying, nobody in the party can heal them, the fight is being lost (expected rounds to win > rounds to lose) and the surrender foe is not one round from giving up, a companion **yields** for the party; the scene takes `on_yield`.
+- A PC on an evil track (good/evil ≤ −25) gets the **死战令** toggle in the combat panel: companions then never retreat, yield or pull blows. The order is a run flag (`_order_last_stand`) and is ignored while the PC is not on an evil track.
 
 ## Defeat
 

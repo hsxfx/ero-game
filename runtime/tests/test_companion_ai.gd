@@ -1,0 +1,417 @@
+extends "res://tests/test_base.gd"
+## Companion AI: roles, healing and potions, concentration, opportunity attacks, soft failure.
+
+const LATIN := "[A-Za-z]"
+
+
+func _brawl(seed_value: int = 1, with_party: bool = true) -> Array:
+	var ctx := new_state(seed_value)
+	var s: GameState = ctx[0]
+	if with_party:
+		s.recruit("lyra")
+		s.recruit("mirelle")
+	var cb := Combat.new(ctx[1])
+	var enemies := SceneRunner.build_enemies(s.pack, s.pack.encounter("tavern_brawl"))
+	cb.setup(s.party(), enemies)
+	cb.companion_modes = s.companion_modes
+	cb.inventory = s.inventory
+	cb.item_defs = s.pack.items
+	cb.round_num = 3
+	return [s, cb, enemies, ctx[1]]
+
+
+func _logged(cb: Combat, needle: String) -> bool:
+	for l in cb.combat_log:
+		if l.contains(needle):
+			return true
+	return false
+
+
+func _fresh_turn(cb: Combat) -> void:
+	cb.action_used = false
+	cb.bonus_used = false
+	cb.moved = false
+
+
+func test_role_from_tag_class_and_stats() -> void:
+	var ctx := _brawl()
+	var s: GameState = ctx[0]
+	eq(CompanionAI.role_of(s.creature("lyra")), "healer", "support with ally heals plays healer")
+	eq(CompanionAI.role_of(s.creature("mirelle")), "tank", "tank tag")
+	eq(CompanionAI.role_of(creature({"combat_role": "dps"})), "damage", "dps alias")
+	eq(CompanionAI.role_of(creature({"combat_role": "controller"})), "control", "controller alias")
+	eq(CompanionAI.role_of(creature({"class": "rogue"})), "damage", "class fallback")
+	eq(CompanionAI.role_of(creature({"class": "cleric"})), "healer", "cleric class fallback")
+	eq(CompanionAI.role_of(creature({"ac": 12, "spells": ["cure_wounds"]})), "healer", "stat fallback: ally heal")
+	eq(CompanionAI.role_of(creature({"ac": 17})), "tank", "stat fallback: heavy armour")
+	eq(CompanionAI.role_of(creature({"ac": 12, "spells": ["hold_person"]})), "control", "stat fallback: control spell")
+	eq(CompanionAI.role_of(creature({"ac": 12, "spells": ["bless"]})), "support", "stat fallback: buff")
+	eq(CompanionAI.role_of(creature({"ac": 12})), "damage", "stat fallback: default")
+
+
+func test_healer_heals_ally_under_half_in_follow() -> void:
+	var ctx := _brawl(3)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var mirelle := s.creature("mirelle")
+	mirelle.hp = 5
+	CompanionAI.take_turn(cb, s.creature("lyra"), "follow")
+	ok(mirelle.hp > 5, "healer tops up a 5/12 ally (old rule waited for 25%)")
+	eq(s.creature("lyra").spell_slots["1"], 1, "one slot spent on healing")
+
+
+func test_healer_keeps_slots_for_healing() -> void:
+	var ctx := _brawl(3)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var lyra := s.creature("lyra")
+	lyra.spell_slots["1"] = 1
+	CompanionAI.take_turn(cb, lyra, "follow")
+	eq(lyra.spell_slots["1"], 1, "no offensive slot spending with nobody hurt")
+	ok(lyra.concentration.is_empty(), "no buff on the last slot")
+
+
+func test_potion_on_downed_pc_and_self_only_heals_stay_self() -> void:
+	var ctx := _brawl(4)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var mirelle := s.creature("mirelle")
+	cb.deal_damage(null, s.pc(), s.pc().hp, "slashing")
+	ok(s.pc().hp == 0 and not s.pc().dead, "PC down")
+	CompanionAI.take_turn(cb, mirelle, "follow")
+	ok(s.pc().hp > 0, "tank pours a healing potion into the downed PC")
+	eq(int(s.inventory.potion_healing), 1, "potion taken from the shared inventory")
+	eq(mirelle.feature_uses.get("second_wind", 0), 1, "Second Wind is never spent on someone else")
+	ok(_logged(cb, "治疗药水"), "zh-CN potion line")
+
+
+func test_second_wind_at_half_hp() -> void:
+	var ctx := _brawl(4)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var mirelle := s.creature("mirelle")
+	mirelle.hp = 6
+	CompanionAI.take_turn(cb, mirelle, "follow")
+	ok(mirelle.hp > 6, "self heal at half HP")
+	eq(mirelle.feature_uses.get("second_wind", 1), 0, "Second Wind spent")
+	ok(cb.action_used, "still attacks with the action")
+
+
+func test_attack_mode_saves_potions() -> void:
+	var ctx := _brawl(4)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	s.pc().hp = 2
+	CompanionAI.take_turn(cb, s.creature("mirelle"), "attack")
+	eq(int(s.inventory.potion_healing), 2, "attack mode: potions only for downed allies")
+
+
+func test_concentration_respected() -> void:
+	var ctx := _brawl(5)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var lyra := s.creature("lyra")
+	cb.round_num = 1
+	CompanionAI.take_turn(cb, lyra, "follow")
+	eq(lyra.concentration.get("spell", ""), "bless", "opens with Bless")
+	_fresh_turn(cb)
+	cb.round_num = 2
+	var slots := int(lyra.spell_slots["1"])
+	CompanionAI.take_turn(cb, lyra, "attack")
+	eq(lyra.concentration.get("spell", ""), "bless", "Bless kept")
+	eq(int(lyra.spell_slots["1"]), slots, "no second concentration spell over Bless")
+
+
+func test_control_role_holds_biggest_threat_once() -> void:
+	var ctx := _brawl(6)
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	var mage := creature({"id": "mage", "kind": "companion", "combat_role": "control", "ac": 12, "hp": 20,
+		"abilities": {"str": 8, "dex": 12, "con": 12, "int": 10, "wis": 16, "cha": 10},
+		"spells": ["hold_person"], "spell_slots": {"2": 2}})
+	mage.faction = "party"
+	cb.combatants.append(mage)
+	enemies[1].attacks[0].damage = "3d6+3"
+	CompanionAI.take_turn(cb, mage, "follow")
+	eq(mage.concentration.get("spell", ""), "hold_person", "control opens with Hold Person")
+	ok(enemies[1].has_condition("paralyzed") or _logged(cb, "被抵抗"), "aimed at the harder hitter")
+	ok(_logged(cb, enemies[1].name), "target is the biggest threat")
+	_fresh_turn(cb)
+	CompanionAI.take_turn(cb, mage, "follow")
+	eq(int(mage.spell_slots["2"]), 1, "no recast while concentrating")
+
+
+func test_companions_take_opportunity_attacks() -> void:
+	var ctx := _brawl(7)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var d: Dice = ctx[3]
+	var enemies: Array = ctx[2]
+	var mirelle := s.creature("mirelle")
+	d.forced_d20 = [15]
+	cb.resolve_attack(mirelle, enemies[0], mirelle.attacks[0])
+	ok(enemies[0] in cb.engaged_with(mirelle), "companion engaged")
+	d.forced_d20 = [12, 12]
+	cb.act_attack(enemies[0], s.pc_id())
+	ok(_logged(cb, "%s 对 %s 发动借机攻击" % [mirelle.name, enemies[0].name]), "companion punishes the foe leaving melee")
+	ok(not cb.reaction_ready.get(mirelle.id, true), "companion reaction spent")
+
+
+func test_companions_take_opportunity_attacks_in_ai_fights() -> void:
+	var seen := false
+	for seed_value in 30:
+		var ctx := _brawl(seed_value)
+		var cb: Combat = ctx[1]
+		cb.round_num = 0
+		cb.start()
+		var guard := 0
+		while cb.outcome == "" and guard < 100:
+			guard += 1
+			cb.run_until_player()
+			if cb.is_player_turn():
+				var foes := cb.opponents_of(cb.current())
+				if not foes.is_empty():
+					cb.act_attack(cb.current(), foes[0].id)
+				cb.end_turn()
+		for l in cb.combat_log:
+			if l.contains("发动借机攻击") and (l.begins_with("莱拉") or l.begins_with("米蕾")):
+				seen = true
+		if seen:
+			break
+	ok(seen, "companions take opportunity attacks in real fights")
+
+
+func test_engaged_companion_does_not_provoke() -> void:
+	var ctx := _brawl(8)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var d: Dice = ctx[3]
+	var enemies: Array = ctx[2]
+	var mirelle := s.creature("mirelle")
+	d.forced_d20 = [2]
+	cb.resolve_attack(enemies[0], mirelle, enemies[0].attacks[0])
+	cb.last_target_of[s.pc_id()] = enemies[1].id
+	eq(CompanionAI.pick_target(cb, mirelle, "follow").id, enemies[0].id, "keeps hitting the engaged foe")
+	eq(CompanionAI.pick_target(cb, s.creature("lyra"), "follow").id, enemies[1].id, "unengaged ally follows the PC's focus")
+
+
+func test_tank_protects_wounded_ally() -> void:
+	var ctx := _brawl(9)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	s.creature("lyra").hp = 3
+	cb.last_attacker_of["lyra"] = enemies[1].id
+	eq(CompanionAI.pick_target(cb, s.creature("mirelle"), "attack").id, enemies[1].id, "tank goes for whoever hurt the healer")
+
+
+func test_damage_role_takes_secure_kill() -> void:
+	var ctx := _brawl(9)
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	var rogue := creature({"id": "rogue", "kind": "companion", "combat_role": "damage", "hp": 12,
+		"attacks": [{"id": "rapier", "ability": "dex", "damage": "1d8", "range": 5}]})
+	rogue.faction = "party"
+	cb.combatants.append(rogue)
+	enemies[0].hp = 2
+	enemies[1].hp = 3
+	enemies[1].attacks[0].damage = "4d6"
+	eq(CompanionAI.pick_target(cb, rogue, "attack").id, enemies[1].id, "of two killable foes, the dangerous one")
+
+
+func test_surrender_rule_steers_targeting() -> void:
+	var ctx := _brawl(10)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	for e in enemies:
+		e.data["id"] = "bandit"
+	enemies[1].data["id"] = "bandit_boss"
+	cb.surrender_rule = {"ref": "bandit_boss", "hp_fraction": 0.5}
+	eq(CompanionAI.pick_target(cb, s.creature("lyra"), "attack").id, enemies[1].id, "attack mode goes for the surrender foe")
+	ok(_logged(cb, "逼其投降"), "zh-CN surrender line")
+	cb.last_target_of[s.pc_id()] = enemies[0].id
+	eq(CompanionAI.pick_target(cb, s.creature("lyra"), "follow").id, enemies[0].id, "follow still obeys the PC's focus")
+	cb.evil_track = true
+	cb.last_stand = true
+	cb.last_target_of.erase(s.pc_id())
+	enemies[0].hp = 1
+	eq(CompanionAI.pick_target(cb, s.creature("lyra"), "attack").id, enemies[0].id, "死战令: no surrender steering")
+
+
+func test_companion_pulls_blow_on_surrender_foe() -> void:
+	var ctx := _brawl(10)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	enemies[1].data["id"] = "bandit_boss"
+	cb.surrender_rule = {"ref": "bandit_boss", "hp_fraction": 0.3}
+	cb.deal_damage(s.creature("mirelle"), enemies[1], 50, "piercing")
+	eq(enemies[1].hp, 1, "knocked down to 1 HP, not killed")
+	eq(cb.outcome, "surrender", "fight ends in surrender")
+	ok(_logged(cb, "收住力道"), "zh-CN pulled-blow line")
+
+
+func test_pc_and_last_stand_do_not_pull_blows() -> void:
+	var ctx := _brawl(10)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	enemies[0].data["id"] = "bandit_boss"
+	enemies[1].data["id"] = "bandit_boss"
+	cb.surrender_rule = {"ref": "bandit_boss", "hp_fraction": 0.3}
+	cb.deal_damage(s.pc(), enemies[0], 50, "slashing")
+	ok(enemies[0].dead, "the PC's blow kills")
+	cb.evil_track = true
+	cb.last_stand = true
+	cb.deal_damage(s.creature("mirelle"), enemies[1], 50, "piercing")
+	ok(enemies[1].dead, "死战令: no quarter")
+
+
+func _hopeless(seed_value: int) -> Array:
+	var ctx := _brawl(seed_value)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	s.inventory.potion_healing = 0
+	s.creature("lyra").spell_slots["1"] = 0
+	s.creature("lyra").hp = 0
+	s.creature("lyra").add_condition("unconscious")
+	for e in enemies:
+		e.hp = 11
+		e.attacks[0].damage = "3d6+3"
+	cb.deal_damage(null, s.pc(), s.pc().hp, "slashing")
+	return ctx
+
+
+func test_yield_instead_of_last_stand() -> void:
+	var ctx := _hopeless(11)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	ok(CompanionAI.outlook(cb) > 1.0, "fight is being lost")
+	CompanionAI.take_turn(cb, s.creature("mirelle"), "follow")
+	eq(cb.outcome, "yield", "companion yields to save the dying PC")
+	ok(_logged(cb, "高声认输"), "zh-CN yield line")
+
+
+func test_no_yield_while_healing_is_possible() -> void:
+	var ctx := _hopeless(12)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	s.inventory.potion_healing = 1
+	CompanionAI.take_turn(cb, s.creature("mirelle"), "follow")
+	ok(cb.outcome == "", "a potion is used instead")
+	ok(s.pc().hp > 0, "PC back up")
+
+
+func test_no_yield_when_surrender_is_close() -> void:
+	var ctx := _hopeless(13)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	enemies[0].data["id"] = "boss"
+	enemies[0].hp = 6
+	cb.surrender_rule = {"ref": "boss", "hp_fraction": 0.5}
+	ok(not CompanionAI.should_yield(cb, s.creature("mirelle")), "one more hit makes the boss surrender")
+
+
+func test_last_stand_order_needs_evil_track() -> void:
+	var ctx := _hopeless(14)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	cb.last_stand = true
+	ok(CompanionAI.should_yield(cb, s.creature("mirelle")), "order ignored for a non-evil PC")
+	cb.evil_track = true
+	ok(not CompanionAI.should_yield(cb, s.creature("mirelle")), "evil-track 死战令 forbids yielding")
+	ok(_logged(cb, "死战令"), "zh-CN order line")
+
+
+func test_scene_runner_sets_evil_track() -> void:
+	var ctx := new_state(2)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	r.start("brawl")
+	s.flags[SceneRunner.LAST_STAND_FLAG] = true
+	ok(not r.make_combat().last_stand_active(), "neutral PC: order inactive")
+	s.alignment.good_evil = -40
+	ok(r.make_combat().last_stand_active(), "evil track: order active")
+
+
+func test_low_hp_companion_retreats_without_provoking() -> void:
+	var ctx := _brawl(15)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var d: Dice = ctx[3]
+	var enemies: Array = ctx[2]
+	var mirelle := s.creature("mirelle")
+	mirelle.feature_uses["second_wind"] = 0
+	s.inventory.potion_healing = 0
+	d.forced_d20 = [2]
+	cb.resolve_attack(enemies[0], mirelle, enemies[0].attacks[0])
+	mirelle.hp = 2
+	CompanionAI.take_turn(cb, mirelle, "follow")
+	ok(not cb.is_engaged(mirelle), "out of melee")
+	ok(not _logged(cb, "借机攻击"), "Disengage first: no opportunity attack")
+	ok(_logged(cb, "撤出前线"), "zh-CN retreat line")
+
+
+func test_last_stand_companion_keeps_fighting() -> void:
+	var ctx := _brawl(15)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var d: Dice = ctx[3]
+	var enemies: Array = ctx[2]
+	var mirelle := s.creature("mirelle")
+	mirelle.feature_uses["second_wind"] = 0
+	s.inventory.potion_healing = 0
+	d.forced_d20 = [2]
+	cb.resolve_attack(enemies[0], mirelle, enemies[0].attacks[0])
+	mirelle.hp = 2
+	cb.evil_track = true
+	cb.last_stand = true
+	CompanionAI.take_turn(cb, mirelle, "follow")
+	ok(cb.is_engaged(mirelle), "stays in melee")
+	ok(_logged(cb, "绝不后退"), "zh-CN last stand line")
+
+
+func test_support_helps_when_its_attack_is_weak() -> void:
+	var ctx := _brawl(16)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var bard := creature({"id": "bard", "kind": "companion", "combat_role": "support", "hp": 12,
+		"attacks": [{"id": "slap", "ability": "str", "damage": "1", "range": 5}]})
+	bard.faction = "party"
+	cb.combatants.append(bard)
+	CompanionAI.take_turn(cb, bard, "follow")
+	ok(s.pc().has_mode(["attack"], "adv"), "PC gets advantage from Help")
+
+
+func test_ai_fights_end_and_log_is_zh() -> void:
+	var wins := 0
+	var latin := RegEx.create_from_string(LATIN)
+	for seed_value in 40:
+		var ctx := _brawl(seed_value)
+		var s: GameState = ctx[0]
+		var cb: Combat = ctx[1]
+		var modes := ["follow", "attack", "defend"]
+		s.companion_modes["lyra"] = modes[seed_value % 3]
+		s.companion_modes["mirelle"] = modes[(seed_value + 1) % 3]
+		cb.round_num = 0
+		cb.start()
+		var guard := 0
+		while cb.outcome == "" and guard < 100:
+			guard += 1
+			cb.run_until_player()
+			if cb.is_player_turn():
+				var foes := cb.opponents_of(cb.current())
+				if not foes.is_empty():
+					cb.act_attack(cb.current(), foes[0].id)
+				cb.end_turn()
+		ok(cb.outcome != "", "seed %d ended" % seed_value)
+		if cb.outcome == "victory":
+			wins += 1
+		for l in cb.combat_log:
+			var stripped := RegEx.create_from_string("\\d*d\\d+").sub(l, "", true)
+			if latin.search(stripped) != null:
+				fail("non-zh combat log line: " + l)
+	ok(wins >= 30, "party in mixed modes beats 2 bandits most of the time (won %d/40)" % wins)

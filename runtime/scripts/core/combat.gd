@@ -44,6 +44,12 @@ var reinforcements: Array = []
 ## {ref, hp_fraction, next}: the fight ends in "surrender" when that foe is bloodied enough.
 var surrender_rule := {}
 var surrendered_id := ""
+## The PC walks an evil track (good_evil at or below the alignment threshold); only then can
+## `last_stand` (the 死战令 order) stop companions from retreating or yielding.
+var evil_track := false
+var last_stand := false
+## Once-per-fight AI remarks already logged, keyed "<creature id>:<topic>".
+var ai_notes := {}
 
 
 func _init(p_dice: Dice) -> void:
@@ -158,6 +164,23 @@ func _say(msg: String, ev: Dictionary = {}) -> void:
 	combat_log.append(msg)
 	if not ev.is_empty():
 		events.append(ev)
+
+
+func last_stand_active() -> bool:
+	return evil_track and last_stand
+
+
+func note(msg: String, ev: Dictionary = {}) -> void:
+	_say(msg, ev)
+
+
+## Logs an AI remark at most once per fight for each creature and topic.
+func ai_say(c: Creature, topic: String, msg: String, ev: Dictionary = {}) -> void:
+	var key := "%s:%s" % [c.id, topic]
+	if ai_notes.has(key):
+		return
+	ai_notes[key] = true
+	_say(msg, ev)
 
 
 func _ref(ids: Array) -> void:
@@ -382,6 +405,9 @@ func deal_damage(src: Creature, t: Creature, amount: int, damage_type: String, c
 		var how := "免疫" if adj == 0 else ("抗性" if adj < amount else "易伤")
 		_say("%s 对%s伤害%s（%d → %d）。" % [t.name, Zh.damage(damage_type), how, amount, adj])
 	var was_up := t.is_conscious()
+	if _pulls_blow(src, t, adj):
+		adj = t.hp + t.temp_hp - 1
+		_say("%s 收住力道，给 %s 留了一条活路。" % [src.name, t.name], {"type": "pulled_blow", "id": t.id})
 	var dealt := t.take_damage(adj, crit)
 	_check_surrender(t)
 	if src != null:
@@ -404,6 +430,19 @@ func deal_damage(src: Creature, t: Creature, amount: int, damage_type: String, c
 			else:
 				_say("%s 维持住专注（体质豁免 %d 对难度 %d）。" % [t.name, sv.total, dc])
 	return dealt
+
+
+## Companions knock the surrender foe down to 1 HP instead of killing it outright (SRD: a melee
+## attacker may knock a creature out rather than kill it), so the fight can end in surrender.
+## The PC decides for themself; the 死战令 order turns this off.
+func _pulls_blow(src: Creature, t: Creature, amount: int) -> bool:
+	if src == null or not src.is_party() or src.kind == "pc" or last_stand_active():
+		return false
+	if surrender_rule.is_empty() or outcome != "" or t.is_party() or t.hp <= 1:
+		return false
+	if str(t.data.get("id", t.id)) != str(surrender_rule.get("ref", "")):
+		return false
+	return amount >= t.hp + t.temp_hp
 
 
 func _start_concentration(a: Creature, f: Dictionary, targets: Array) -> void:
@@ -555,7 +594,7 @@ func _attack_adv(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 		adv.append("攻击者未被察觉")
 	for cond in ["poisoned", "prone", "blinded", "restrained", "frightened"]:
 		if a.has_condition(cond):
-			dis.append(cond.capitalize())
+			dis.append("自身%s" % Zh.condition(cond))
 	if not melee and is_engaged(a):
 		dis.append("5 尺内有敌人")
 	if a.has_mode(["attack"], "adv"):

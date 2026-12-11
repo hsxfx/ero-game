@@ -60,6 +60,8 @@ const TAG := {
 
 const MODE := {"follow": "跟随", "attack": "进攻", "defend": "守护"}
 
+const ROLE := {"tank": "坦克", "damage": "输出", "control": "控场", "support": "辅助", "healer": "治疗"}
+
 const DURATION := {
 	"permanent": "永久", "long_rest": "长休", "short_rest": "短休",
 	"encounter": "本场战斗结束", "scene": "本场景结束",
@@ -125,6 +127,10 @@ static func track(t: String) -> String:
 
 static func mode(m: String) -> String:
 	return str(MODE.get(m, m))
+
+
+static func role(r: String) -> String:
+	return str(ROLE.get(r, r))
 
 
 static func duration(d: String) -> String:

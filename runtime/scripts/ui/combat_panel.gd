@@ -135,6 +135,15 @@ func _render_modes() -> void:
 			b.toggle_mode = true
 			b.button_pressed = state.companion_modes.get(c.id, "follow") == m
 			_modes.add_child(b)
+	if cb.evil_track and not state.companions().is_empty():
+		var ls := UiKit.button("死战令", func():
+			cb.last_stand = not cb.last_stand
+			state.flags[SceneRunner.LAST_STAND_FLAG] = cb.last_stand
+			_refresh(), 96)
+		ls.toggle_mode = true
+		ls.button_pressed = cb.last_stand
+		ls.tooltip_text = "同伴死战到底：不撤退、不认输。"
+		_modes.add_child(ls)
 
 
 func _econ(kind: String) -> String:

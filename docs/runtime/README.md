@@ -54,7 +54,7 @@ Spells: SRD spells live in `data/srd/spells.json` (Sacred Flame, Fire Bolt, Ray 
 
 Positioning is gridless. A melee attack *engages* attacker and target; moving away (Withdraw, or switching to a melee target you aren't engaged with) provokes opportunity attacks from everyone you leave unless you took Disengage; ranged attacks while engaged have disadvantage.
 
-Companions spend spell slots on damage only in Attack mode; Follow and Defend keep slots for healing and open with a concentration buff such as Bless.
+Companions play a combat role (tank / damage / control / support / healer) inside their mode: healers keep slots for healing, damage and control companions spend slots once they have two or more, and everyone uses healing potions on downed allies, respects concentration, takes opportunity attacks and prefers surrender or yielding over a suicidal last stand. See [`rules-house.md`](rules-house.md#combat-roles).
 
 House rules (charm, stamina, intimate scenes, morality, reputation, moral die, companion modes, defeat handling) are documented in [`rules-house.md`](rules-house.md) and labelled as house rules in the in-game wiki.
 
