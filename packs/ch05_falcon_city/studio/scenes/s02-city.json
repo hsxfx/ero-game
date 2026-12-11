@@ -262,6 +262,101 @@
           ]
         },
         {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "摄政府的舞会上跳那种舞？满城都在猜那对白隼面具是谁。我押了五个金币，赌是你。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "白隼面具那一支，城里的乐师已经改成曲子了。副歌是我写的。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "舞会上那对白隼面具，满城都在猜。我猜一个是你，另一个是葳恩——猜错了我请你喝酒。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "卡西安说他看完了整支舞。真不公平。下回也让我看——葳恩点头的话。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "葳恩把那副白隼面具挂在了床头，谁问都不说是哪儿来的。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_wren_masque",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "白隼面具的事，城里又传了好几天。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 2
+            },
+            {
+              "companion": "wren",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_wren_masque",
+              "value": 3
+            }
+          ]
+        },
+        {
           "text": "风从北边吹过来，带着一点树叶的味道。"
         }
       ],

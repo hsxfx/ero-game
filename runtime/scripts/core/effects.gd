@@ -147,6 +147,8 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 		"flag":
 			if e.has("add"):
 				state.flags[str(e.flag)] = flag_number(state, str(e.flag)) + int(e.add)
+				if e.has("label"):
+					return "%s %s（现为 %d）" % [str(e.label), Srd.fmt_mod(int(e.add)), flag_number(state, str(e.flag))]
 			else:
 				state.flags[str(e.flag)] = e.get("value", true)
 			return ""

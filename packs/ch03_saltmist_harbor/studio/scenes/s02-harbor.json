@@ -217,6 +217,246 @@
           ]
         },
         {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "桌布底下的事，伊薇特跟水手吹了一路。……下回晚宴我坐你左手边。右手边那位，我替你记着。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "维萨的饭桌底下？哈！我早说过伊薇特那双手不是只会掌舵的。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "在海盗女王的眼皮底下……你们是真不怕死，还是真不要脸？别回答，两个我都喜欢。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那是维萨的桌子，敌人的桌子。……下一次，别让她看见你分心。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "维萨那只老狐狸看见了都没拆穿？她喜欢你。我也喜欢——下回我坐对面看。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "伊薇特在船舷边擦刀，听见了，头也不抬地哼了一声。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "ivette"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_vessa_table",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "黑潮号那顿晚宴桌布底下的事，码头上已经传出了好几个版本。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 2
+            },
+            {
+              "companion": "ivette",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_vessa_table",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "灯塔上那两个影子，卖牡蛎的老头都在讲。老大，下回我替你们挑个风小的晚上。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "酒馆里有人说灯塔闹鬼，两个影子缠在一起转了一宿。我一听就知道是谁。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……灯塔是给船看路的。不过也好，黑潮号的人今晚没心思出海。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "我在船上都看见了。那么大两个影子，比黑潮号的帆还显眼。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "text": "莉瑞娅在旁边听着，长耳朵尖又红了，下巴倒抬得更高。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_lamp_shadow",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "灯塔上那两个影子，港口里还有人在讲。",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 2
+            },
+            {
+              "companion": "lyria",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_lamp_shadow",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "维萨那张桌子底下，我摸清了两样东西：底舱口，和你。第二样还得再摸摸。",
+          "requires": [
+            {
+              "flag": "talk_vessa_table",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_vessa_table",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "全港口都看见了灯里的影子。……我一点也不后悔。你呢？",
+          "requires": [
+            {
+              "flag": "talk_lamp_shadow",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_lamp_shadow",
+              "value": 2
+            }
+          ]
+        },
+        {
           "text": "风把雾往岸上推，推到哪里，哪里的灯就暗一点。"
         }
       ],

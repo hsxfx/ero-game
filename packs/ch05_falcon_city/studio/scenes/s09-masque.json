@@ -35,6 +35,60 @@
           ]
         },
         {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……你们跳得比我好。下一支你得陪我，我还是不会。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 1
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "在摄政的眼皮底下。……你从来不怕被人看见。我以前以为那叫勇气。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 1
+            },
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "面具我留下了。五个金币，老大，记你账上。",
+          "requires": [
+            {
+              "flag": "talk_wren_masque",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_wren_masque",
+              "value": 2
+            }
+          ]
+        },
+        {
           "text": "乐声起来了。"
         }
       ],
@@ -1097,6 +1151,31 @@
           "op": "relationship",
           "npc": "wren",
           "delta": 3
+        },
+        {
+          "op": "standing",
+          "track": "notoriety",
+          "delta": 1
+        },
+        {
+          "op": "modifier",
+          "id": "masque_glow",
+          "label": "满厅面具都看过你",
+          "applies": "ability:cha",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest",
+            "count": 1
+          }
+        },
+        {
+          "op": "journal",
+          "text": "假面舞会：你和葳恩在罗薇娜的栏杆底下跳完了一整支，卡西安鼓了三下掌。柴房、暗梯、葛文。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_wren_masque",
+          "value": 1
         }
       ],
       "next": "ball"
@@ -1146,6 +1225,26 @@
           "op": "relationship",
           "npc": "wren",
           "delta": 2
+        },
+        {
+          "op": "modifier",
+          "id": "masque_flush",
+          "label": "耳朵还红着",
+          "applies": "ability:cha",
+          "value": -1,
+          "duration": {
+            "unit": "scene",
+            "count": 1
+          }
+        },
+        {
+          "op": "journal",
+          "text": "假面舞会：葳恩踩住裙摆，你们撞翻了一对黑鸦面具。趔趄那一下她听见了：柴房、暗梯、葛文。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_wren_masque",
+          "value": 1
         }
       ],
       "next": "ball"

@@ -25,6 +25,9 @@ func test_flag_add_and_numeric_compare() -> void:
 	ok(Effects.check(s, {"kind": "flag", "flag": "unset", "op": "==", "value": 0}), "unset flag reads 0")
 	s.flags["name"] = "x"
 	ok(not Effects.check(s, {"kind": "flag", "flag": "name", "op": ">=", "value": 0}), "string flags never compare")
+	eq(Effects.apply(s, {"kind": "flag", "flag": "favours", "add": 1}, d), "", "unlabeled counters stay silent")
+	eq(Effects.apply(s, {"kind": "flag", "flag": "standing_notoriety", "add": 1, "label": "艳名"}, d), "艳名 +1（现为 1）", "labeled counter prints for the outcome log")
+	eq(Effects.apply(s, {"kind": "flag", "flag": "standing_notoriety", "add": -1, "label": "艳名"}, d), "艳名 -1（现为 0）", "labeled counter going down")
 
 
 func test_switch_node_routes_without_ui() -> void:

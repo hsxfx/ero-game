@@ -79,6 +79,18 @@ function main() {
     }
   }
 
+  // Module aftermath (packs/ch02_ashen_ford/module-notes.md): reaction lines gated on an aftertalk flag and the journal lines a module
+  // writes are held to the same bar as module prose.
+  const aftertalk = new Set((beats.nsfw_beats ?? []).map((b) => b.module?.aftertalk).filter(Boolean));
+  for (const scene of scenes) {
+    for (const node of scene.nodes) {
+      const reactions = (node.lines ?? []).filter((l) => (l.requires ?? []).some((c) => aftertalk.has(c.flag)));
+      if (reactions.length) targets.set(`${scene.id}:${node.id}#reactions`, { node: { lines: reactions }, strict: true });
+      const journal = [...(node.onEnter ?? []), ...(node.choices ?? []).flatMap((c) => c.effects ?? [])].filter((e) => e.op === 'journal').map((e) => ({ text: e.text, speaker: 'journal' }));
+      if (journal.length && node.nsfw && moduleBeats.has(node.nsfw.beat)) targets.set(`${scene.id}:${node.id}#journal`, { node: { lines: journal }, strict: true });
+    }
+  }
+
   const errors = [];
   const warnings = [];
   const seen = new Map();

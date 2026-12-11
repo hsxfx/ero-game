@@ -474,6 +474,31 @@
             "unit": "encounter",
             "count": 1
           }
+        },
+        {
+          "op": "standing",
+          "track": "notoriety",
+          "delta": 1
+        },
+        {
+          "op": "modifier",
+          "id": "lamp_glow",
+          "label": "灯下的底气",
+          "applies": "ability:cha",
+          "value": 1,
+          "duration": {
+            "unit": "long_rest",
+            "count": 1
+          }
+        },
+        {
+          "op": "journal",
+          "text": "灯塔回廊：你和莉瑞娅的影子在雾里亮了一整圈，赛琳记下了黑潮号上看得最久的四个人。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_lamp_shadow",
+          "value": 1
         }
       ],
       "next": "s02_harbor:hub",
@@ -529,6 +554,15 @@
           "op": "relationship",
           "npc": "selin",
           "delta": 1
+        },
+        {
+          "op": "journal",
+          "text": "灯塔回廊：一阵海风把莉瑞娅的披肩糊在你脸上，全港口看了两个笨蛋抢披肩。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_lamp_shadow",
+          "value": 1
         }
       ],
       "next": "s02_harbor:hub",

@@ -324,6 +324,20 @@
           "op": "relationship",
           "npc": "wren",
           "delta": 3
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": 1
+        },
+        {
+          "op": "journal",
+          "text": "渡口货堆后：葳恩咬着你的衣领数清了三个眼线，没有人看见你们。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_ford_cover",
+          "value": 1
         }
       ],
       "next": "hub"
@@ -377,6 +391,20 @@
           "op": "relationship",
           "npc": "wren",
           "delta": 2
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": -1
+        },
+        {
+          "op": "journal",
+          "text": "渡口货堆后：烤鱼小贩撞见了你们，半个码头都在笑；葳恩趁乱数清了两个眼线。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_ford_cover",
+          "value": 1
         }
       ],
       "next": "hub"
@@ -430,6 +458,133 @@
             {
               "flag": "met_mordrey",
               "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "葳恩领口里有盐粒，你袖口上也有。我不问。我只是编了首新歌，叫《盐包塌了一寸》。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "葳恩今天走路发飘，还哼小调。你干的？……干得漂亮。下回挑个结实点的货堆。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "……葳恩颈侧那个印子，借她一条围巾吧。正事办完了，别的我不管。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你身上一股盐味，还有葳恩的味道。下回带上我——她点头的话，我就在边上看着。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "渡口的盐包压塌了是要赔钱的。你那一包，我替你记在账上了。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "text": "葳恩隔着人堆听见了，冲这边翻了个白眼，耳朵尖却红了。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_ford_cover",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "盐包后面那点事，队伍里已经没人不知道了。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 2
+            },
+            {
+              "companion": "wren",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_ford_cover",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "眼线的账我记好了。还有一笔：老大，你欠我一根发绳。",
+          "requires": [
+            {
+              "flag": "talk_ford_cover",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_ford_cover",
+              "value": 2
             }
           ]
         },

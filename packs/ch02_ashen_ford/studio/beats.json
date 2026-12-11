@@ -641,6 +641,21 @@
       "id": "aldina_met_road",
       "default": false,
       "meaning": "阿尔蒂娜不在队伍里时，在路上和她打过照面"
+    },
+    {
+      "id": "standing_discretion",
+      "default": 0,
+      "meaning": "口风：隐蔽模块里没被发现 +1，差点被撞见 -1。只给台词和〔附加〕选项读，从不卡主线"
+    },
+    {
+      "id": "standing_notoriety",
+      "default": 0,
+      "meaning": "艳名：露出模块里被同意观看的人看见 +1。只给台词和〔附加〕选项读，从不卡主线"
+    },
+    {
+      "id": "talk_ford_cover",
+      "default": 0,
+      "meaning": "亲密附加模块的余波：0 未发生，1 等目击者开口，2 等同伴听说后开口，3 说完了（docs/intimate-modules.md §8）"
     }
   ],
   "relationships": [
@@ -843,7 +858,8 @@
           "spotted_lookouts"
         ],
         "observers": [],
-        "observer_consent": "码头上的眼线和行人只看得见一对搂在一起的人，看不清也听不见；真正的亲热发生在两垛盐包中间，被撞见时小贩只看到两人抱着，立刻走开。"
+        "observer_consent": "码头上的眼线和行人只看得见一对搂在一起的人，看不清也听不见；真正的亲热发生在两垛盐包中间，被撞见时小贩只看到两人抱着，立刻走开。",
+        "aftertalk": "talk_ford_cover"
       }
     }
   ],

@@ -59,6 +59,8 @@
    "wren_freed": false,
    "wren_stays_isle": false,
    "nyx_arc_done": false,
+   "standing_discretion": 0,
+   "standing_notoriety": 0,
    "aldina_at_tower": false,
    "aldina_bound": false,
    "aldina_fallen": false,
@@ -137,6 +139,7 @@
    "wren_corin": "",
    "yard_done": false,
    "ball_wren_done": false,
+   "talk_wren_masque": 0,
    "bloodline_hidden_infernal": false
   },
   "alignment": {
@@ -180,7 +183,9 @@
     "wren_devoted",
     "wren_freed",
     "wren_stays_isle",
-    "nyx_arc_done"
+    "nyx_arc_done",
+    "standing_discretion",
+    "standing_notoriety"
    ],
    "characters": [
     "pc_default",

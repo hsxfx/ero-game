@@ -50,6 +50,8 @@
    "aldina_beat2": "",
    "aldina_beat3": "",
    "aldina_met_road": false,
+   "standing_discretion": 0,
+   "standing_notoriety": 0,
    "ch03_imported": false,
    "chapter4_result": "",
    "chapter4_ending": "",
@@ -108,6 +110,8 @@
    "aldina_beat4": "",
    "aldina_straps_done": false,
    "nyx_nets_done": false,
+   "talk_aldina_straps": 0,
+   "talk_nyx_nets": 0,
    "bloodline_hidden_infernal": false
   },
   "alignment": {
@@ -142,7 +146,9 @@
     "aldina_lover",
     "aldina_beat2",
     "aldina_beat3",
-    "aldina_met_road"
+    "aldina_met_road",
+    "standing_discretion",
+    "standing_notoriety"
    ],
    "characters": [
     "pc_default",

@@ -513,6 +513,15 @@
             "unit": "scene",
             "count": 1
           }
+        },
+        {
+          "op": "journal",
+          "text": "黑潮号晚宴：桌布底下伊薇特没停手，你也没走神；底舱口在鲸油桶后面。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_vessa_table",
+          "value": 1
         }
       ],
       "next": "dinner_table"
@@ -588,6 +597,15 @@
             "unit": "scene",
             "count": 1
           }
+        },
+        {
+          "op": "journal",
+          "text": "黑潮号晚宴：维萨看穿了桌布底下的事，笑着让你们别停；底舱口在鲸油桶后面。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_vessa_table",
+          "value": 1
         }
       ],
       "next": "dinner_table"

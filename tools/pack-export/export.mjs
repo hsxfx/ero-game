@@ -65,6 +65,7 @@ function cmp(c) {
 }
 function mapCondition(c) {
   if ('flag' in c) {
+    if (c.gte !== undefined || c.lte !== undefined) return cmp(c).map((o) => ({ kind: 'flag', flag: c.flag, ...o }));
     if (c.eq === undefined || c.eq === true) return [{ kind: 'flag', flag: c.flag }];
     if (c.eq === false) return [{ kind: 'not_flag', flag: c.flag }];
     return [{ kind: 'flag', flag: c.flag, value: c.eq }];
@@ -104,6 +105,12 @@ const mapConditions = (list = []) => list.flatMap(mapCondition);
 const negate = (reqs) => (reqs.length === 1 ? { kind: 'not', of: reqs[0] } : { kind: 'any', of: reqs.map((r) => ({ kind: 'not', of: r })) });
 
 // ---------- effects ----------
+// Standing tracks from intimate modules (packs/ch02_ashen_ford/module-notes.md): labeled flag counters, so the
+// runtime prints them in the outcome log and journal like any other numeric change.
+const STANDING = {
+  discretion: { flag: 'standing_discretion', label: '口风' },
+  notoriety: { flag: 'standing_notoriety', label: '艳名' },
+};
 const MOD_KEY = (applies) => {
   if (['attack', 'damage', 'ac', 'initiative'].includes(applies)) return applies;
   const [k, v] = applies.split(':');
@@ -157,6 +164,10 @@ function mapEffect(e, refs) {
     }
     case 'flag':
       return [{ kind: 'flag', flag: e.id, value: e.value }];
+    case 'standing':
+      return [{ kind: 'flag', flag: STANDING[e.track].flag, add: e.delta, label: STANDING[e.track].label }];
+    case 'journal':
+      return [{ kind: 'journal', text: e.text }];
     case 'relationship':
       return [{ kind: 'relationship', npc: e.npc, delta: e.delta }];
     case 'recruit':
@@ -262,7 +273,7 @@ function segments(lines) {
     const speaker = speakerOf(line);
     const text = line.speaker && !speaker ? `${line.speaker}：${line.text}` : line.text;
     const reqs = line.requires?.length ? mapConditions(line.requires) : null;
-    const seg = { requires: reqs, speaker, portrait: line.portrait, text };
+    const seg = { requires: reqs, speaker, portrait: line.portrait, text, onShow: line.onShow };
     const last = segs.at(-1);
     if (last && !reqs && !last.requires && segKey(last) === segKey(seg)) last.text += `\n${text}`;
     else segs.push(seg);
@@ -285,6 +296,10 @@ function compileNode(scene, node) {
     if (s.portrait) n.portrait = s.portrait;
     if (background) n.background = background;
     n.text = s.text;
+    if (s.onShow?.length) {
+      if (!s.requires) errors.push(`${base}: onShow only belongs on a conditional line (it fires when that line is shown)`);
+      n.effects = mapEffects(s.onShow, refs);
+    }
     return n;
   });
   // Route between segments: conditional segments are skipped with hidden "continue" choices.
@@ -670,7 +685,8 @@ const files = {
 let stale = 0;
 for (const [name, data] of Object.entries(files)) {
   const p = join(outDir, name);
-  const text = `${JSON.stringify(data, null, 1)}\n`;
+  // nodes.json is the bulk of the Web build's index.pck (40 MiB budget), so it ships unindented.
+  const text = `${JSON.stringify(data, null, name === 'nodes.json' ? undefined : 1)}\n`;
   if (CHECK) {
     if (!existsSync(p) || readFileSync(p, 'utf8') !== text) {
       console.error(`stale: ${relative(process.cwd(), p)} (run node tools/pack-export/export.mjs)`);

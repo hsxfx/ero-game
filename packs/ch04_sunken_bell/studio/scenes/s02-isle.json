@@ -177,6 +177,218 @@
           ]
         },
         {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "阿尔蒂娜大人今早出门，盾带系得比平时紧，脸比平时红。……老大，我的皮带也坏了。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "圣骑士让你替她系盾带？那可比让你进她帐篷还难。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "替一个晨曦骑士系盾带……你知道在她们那儿，这跟求婚差不多吧？",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "盾带系得不赖。下回我的缆绳也交给你打结。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "text": "阿尔蒂娜在门口擦盾，听见了，擦得更用力了。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "aldina"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_aldina_straps",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "系盾带那件事，队伍里没人当面提，背过身去倒是笑了好几回。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 2
+            },
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_aldina_straps",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "晒网场后头那堆网塌了半边，村里人说是风刮的。风可不长尾巴。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 2
+            },
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "妮克丝的尾巴晃了一上午，晃得我眼晕。……老大，你身上一股鱼腥味。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 2
+            },
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "在人家晒网的地方，就为了撬一个寡妇的秘密？……你们俩真般配。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 2
+            },
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "妮克丝蹲在屋檐上晃着尾巴，冲你眨了眨眼。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 2
+            },
+            {
+              "companion": "nyx"
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_nyx_nets",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "text": "晒网场后面塌掉的那堆网，村里一直没人去补。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 2
+            },
+            {
+              "companion": "nyx",
+              "present": false
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_nyx_nets",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "盾带一整天都没松。……晚祷的时候，我念错了一个字。",
+          "requires": [
+            {
+              "flag": "talk_aldina_straps",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_aldina_straps",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "赫达今天看见我就绕道走。网后面那些话，她一个字也没漏，你也没有。",
+          "requires": [
+            {
+              "flag": "talk_nyx_nets",
+              "eq": 1
+            }
+          ],
+          "onShow": [
+            {
+              "op": "flag",
+              "id": "talk_nyx_nets",
+              "value": 2
+            }
+          ]
+        },
+        {
           "text": "潮水在礁石间进进退退，退下去的时候，水底下那座庙的屋顶就多露出一点。"
         }
       ],
@@ -994,6 +1206,21 @@
         {
           "speaker": "阿尔蒂娜",
           "portrait": "aldina.portrait",
+          "text": "还有晒网场后面。村里人说那堆网是风刮塌的，我知道不是。……你挑的路，你挑的人。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "talk_nyx_nets",
+              "gte": 1
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
           "text": "我不想再猜了。跟我走。离开这座岛，我在晨曦堂替你说话——就说你是被逼的。",
           "requires": [
             {
@@ -1370,6 +1597,20 @@
           "op": "relationship",
           "npc": "aldina",
           "delta": 3
+        },
+        {
+          "op": "stat",
+          "target": "temp_hp",
+          "delta": 2
+        },
+        {
+          "op": "journal",
+          "text": "天亮前：你替阿尔蒂娜系好三道盾带，她自己划的线是「到皮带为止」。真钟的砂眼在第七个名字底下。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_aldina_straps",
+          "value": 1
         }
       ],
       "next": "hub"
@@ -1408,6 +1649,15 @@
           "op": "flag",
           "id": "knows_bell_crack",
           "value": true
+        },
+        {
+          "op": "journal",
+          "text": "天亮前：你的手越过了皮带，阿尔蒂娜扣住你的手腕，剩下的盾带她自己系。真钟的砂眼在第七个名字底下。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_aldina_straps",
+          "value": 1
         }
       ],
       "next": "hub"

@@ -1240,6 +1240,31 @@
           "op": "relationship",
           "npc": "nyx",
           "delta": 3
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": 1
+        },
+        {
+          "op": "modifier",
+          "id": "nets_leverage",
+          "label": "捏着赫达的把柄",
+          "applies": "skill:intimidation",
+          "value": 1,
+          "duration": {
+            "unit": "scene",
+            "count": 1
+          }
+        },
+        {
+          "op": "journal",
+          "text": "晒网场网影里：妮克丝一边喘一边讲完了赫达的秘密，网那边的梭子声一直没断。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_nyx_nets",
+          "value": 1
         }
       ],
       "next": "square_look"
@@ -1291,6 +1316,20 @@
           "op": "relationship",
           "npc": "nyx",
           "delta": 2
+        },
+        {
+          "op": "standing",
+          "track": "discretion",
+          "delta": -1
+        },
+        {
+          "op": "journal",
+          "text": "晒网场网影里：补网的女人掀开网角看见了两双脚和一截尾巴，梭子声没断，赫达的秘密妮克丝还是讲完了。"
+        },
+        {
+          "op": "flag",
+          "id": "talk_nyx_nets",
+          "value": 1
         }
       ],
       "next": "square_look"

@@ -414,6 +414,47 @@
             "op"
           ],
           "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "standing"
+            },
+            "track": {
+              "enum": [
+                "discretion",
+                "notoriety"
+              ],
+              "description": "口风 (people trust you to keep it quiet) / 艳名 (people talk about what they saw). Intimate modules only; runtime flag counters standing_<track>, printed in the outcome and journal."
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "op",
+            "track",
+            "delta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "journal"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "op",
+            "text"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -431,6 +472,12 @@
                 "integer",
                 "string"
               ]
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
             }
           },
           "required": [
@@ -772,6 +819,13 @@
           "items": {
             "$ref": "#/$defs/condition"
           }
+        },
+        "onShow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "description": "Effects applied when this (conditional) line is shown; used to make reaction lines fire once."
         }
       }
     },
@@ -2505,6 +2559,10 @@
         "observer_consent": {
           "type": "string",
           "minLength": 1
+        },
+        "aftertalk": {
+          "$ref": "#/$defs/id",
+          "description": "Reaction flag (docs/intimate-modules.md §8): every accept route sets it to 1; a hub line requiring 1 (the witness) moves it to 2, a later hub line requiring 2 (companions who heard) moves it to 3."
         }
       }
     },
