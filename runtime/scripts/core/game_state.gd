@@ -76,7 +76,7 @@ func new_game(pc_id: String = "") -> void:
 
 ## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
 ## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
-## skills), the created PC (pc_build), plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
+## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
 ## playtime. Sets `<previous chapter>_imported` so the recap is skipped. Returns
 ## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
 func carry_from(prev: GameState) -> Dictionary:
@@ -92,6 +92,7 @@ func carry_from(prev: GameState) -> Dictionary:
 	creatures.clear()
 	pack.clear_character_overrides()
 	pc_build = prev.pc_build.duplicate(true)
+	difficulty = prev.difficulty
 	if not pc_build.is_empty():
 		pack.set_character_override(pid, pc_build)
 	for cid in prev.party_ids:

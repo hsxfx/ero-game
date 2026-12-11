@@ -96,6 +96,10 @@ func test_difficulty_saved_with_run() -> void:
 	old.erase("difficulty")
 	t.load_save(old)
 	eq(t.difficulty, "standard", "old saves read as standard")
+	var next := GameState.new(s.pack)
+	next.new_game()
+	next.carry_from(s)
+	eq(next.difficulty, "hard", "carried into the next chapter")
 
 
 func test_view_read_flag() -> void:
