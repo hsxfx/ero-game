@@ -612,7 +612,8 @@
           "text": "「先不买了。我按刻算，你也按刻算。」",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "falcon_market.scene_bg"
     },
     {
       "id": "fence",
@@ -698,7 +699,8 @@
           "text": "「今天没东西卖。我只是来认认路。」",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "fish_alley.scene_bg.dusk"
     },
     {
       "id": "fence_sold",
@@ -710,7 +712,8 @@
           "text": "后巷的风里全是鱼鳞。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "fish_alley.scene_bg.dusk"
     }
   ]
 }

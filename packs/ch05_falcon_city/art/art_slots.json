@@ -1,0 +1,510 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch05_falcon_city",
+  "style": "docs/art-bible.md",
+  "slots": [
+    {
+      "id": "river_delta.scene_bg",
+      "subject": "river_delta",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/river_delta__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "芦苇河口"
+    },
+    {
+      "id": "falcon_city.scene_bg",
+      "subject": "falcon_city",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/falcon_city__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "白隼城"
+    },
+    {
+      "id": "falcon_hall.scene_bg",
+      "subject": "falcon_hall",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/falcon_hall__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "白隼厅"
+    },
+    {
+      "id": "feather_yard.scene_bg",
+      "subject": "feather_yard",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/feather_yard__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "隼羽校场"
+    },
+    {
+      "id": "archive.scene_bg",
+      "subject": "archive",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/archive__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "档案馆"
+    },
+    {
+      "id": "dawn_hall.scene_bg",
+      "subject": "dawn_hall",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/dawn_hall__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "晨曦堂"
+    },
+    {
+      "id": "halfblood_lane.scene_bg",
+      "subject": "halfblood_lane",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/halfblood_lane__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "混血巷"
+    },
+    {
+      "id": "regent_ballroom.scene_bg",
+      "subject": "regent_ballroom",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/regent_ballroom__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24",
+      "label": "摄政府舞厅"
+    },
+    {
+      "id": "envoy_house.scene_bg",
+      "subject": "envoy_house",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/envoy_house__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24: c4 (c1 pagoda roofs, c2 no canal, c3 copied the city's falcon row)",
+      "label": "银枝使节馆"
+    },
+    {
+      "id": "falcon_tower.scene_bg",
+      "subject": "falcon_tower",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/falcon_tower__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 24: c2 (c1 ballista read as a telescope)",
+      "label": "隼塔"
+    },
+    {
+      "id": "falcon_city.scene_bg.dawn",
+      "subject": "falcon_city",
+      "type": "scene_bg",
+      "variant": "dawn",
+      "status": "selected",
+      "file": "bg/falcon_city__scene_bg__dawn__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 24: dawn variant from the selected base",
+      "label": "白隼城（清晨）"
+    },
+    {
+      "id": "rowena.full",
+      "subject": "rowena",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/rowena/rowena__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Round 24: antagonist identity — wing collar, white falcon on the black gauntlet",
+      "label": "「白隼夫人」罗薇娜"
+    },
+    {
+      "id": "rowena.portrait",
+      "subject": "rowena",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/rowena/rowena__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 24",
+      "label": "「白隼夫人」罗薇娜"
+    },
+    {
+      "id": "cassian.full",
+      "subject": "cassian",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/cassian/cassian__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Round 24",
+      "label": "「假面」卡西安"
+    },
+    {
+      "id": "cassian.portrait",
+      "subject": "cassian",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/cassian/cassian__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 24",
+      "label": "「假面」卡西安"
+    },
+    {
+      "id": "hesse.portrait",
+      "subject": "hesse",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/hesse/hesse__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 24",
+      "label": "「老学士」黑瑟"
+    },
+    {
+      "id": "willow.portrait",
+      "subject": "willow",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/willow/willow__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 24: c3 (c1 too young, c2 too old and a circular cutout)",
+      "label": "「银枝使节」薇洛"
+    },
+    {
+      "id": "sebald.portrait",
+      "subject": "sebald",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/sebald/sebald__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 24",
+      "label": "「堂主」塞巴德"
+    },
+    {
+      "id": "aldina_dawn_night.cg",
+      "subject": "aldina_dawn_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/aldina_dawn_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg_intimate",
+      "consent": true,
+      "notes": "Round 24: confess_night — clothed, discreet, mutual and consensual",
+      "label": "晨曦堂的夜",
+      "path": "heroic",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "adult_verified": true
+    },
+    {
+      "id": "aldina_fall_night.cg",
+      "subject": "aldina_fall_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/aldina_fall_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg_intimate",
+      "consent": true,
+      "notes": "Round 24: fall_night — clothed, discreet, mutual and consensual",
+      "label": "石台下的夜",
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "adult_verified": true
+    },
+    {
+      "id": "falcon_market.scene_bg",
+      "subject": "falcon_market",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/falcon_market__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "隼市"
+    },
+    {
+      "id": "fish_alley.scene_bg.dusk",
+      "subject": "fish_alley",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/fish_alley__scene_bg__dusk__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "鱼市后巷（黄昏）"
+    },
+    {
+      "id": "falcon_inn_room.scene_bg",
+      "subject": "falcon_inn_room",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/falcon_inn_room__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "白隼城客栈"
+    },
+    {
+      "id": "falcon_rooftops.scene_bg.dusk",
+      "subject": "falcon_rooftops",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/falcon_rooftops__scene_bg__dusk__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "屋顶（黄昏）"
+    },
+    {
+      "id": "archive_vault.scene_bg",
+      "subject": "archive_vault",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/archive_vault__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "档案馆地窖"
+    },
+    {
+      "id": "dawn_hall.scene_bg.night",
+      "subject": "dawn_hall",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/dawn_hall__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "晨曦堂（夜）"
+    },
+    {
+      "id": "halfblood_laundry.scene_bg",
+      "subject": "halfblood_laundry",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/halfblood_laundry__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "洗衣房"
+    },
+    {
+      "id": "regent_balcony.scene_bg.night",
+      "subject": "regent_balcony",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/regent_balcony__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "舞会阳台（夜）"
+    },
+    {
+      "id": "rowena_study.scene_bg.night",
+      "subject": "rowena_study",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/rowena_study__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "罗薇娜的书房（夜）"
+    },
+    {
+      "id": "tower_armory.scene_bg",
+      "subject": "tower_armory",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/tower_armory__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "塔内军械库"
+    },
+    {
+      "id": "falcon_tower.scene_bg.night",
+      "subject": "falcon_tower",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/falcon_tower__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "隼塔（夜）"
+    },
+    {
+      "id": "water_gate.scene_bg.dawn",
+      "subject": "water_gate",
+      "type": "scene_bg",
+      "variant": "dawn",
+      "status": "selected",
+      "file": "bg/water_gate__scene_bg__dawn__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 27: ch05 scene coverage pass",
+      "label": "水门（清晨）"
+    }
+  ]
+}

@@ -442,7 +442,8 @@
           "text": "不碰那扇门。今夜的事已经够多了。",
           "goto": "archive_end"
         }
-      ]
+      ],
+      "art": "archive_vault.scene_bg"
     },
     {
       "id": "vault_rich",
@@ -454,7 +455,8 @@
           "text": "九十金。你把空箱子留给了他。"
         }
       ],
-      "next": "archive_end"
+      "next": "archive_end",
+      "art": "archive_vault.scene_bg"
     },
     {
       "id": "vault_alarm",
@@ -466,7 +468,8 @@
           "text": "你翻出窗户的时候，白隼卫已经冲进了大门。今夜塔上的人，会知道有人在找他们的麻烦。"
         }
       ],
-      "next": "archive_end"
+      "next": "archive_end",
+      "art": "archive_vault.scene_bg"
     },
     {
       "id": "archive_miss",

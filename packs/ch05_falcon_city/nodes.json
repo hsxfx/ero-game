@@ -2246,7 +2246,7 @@
   {
    "id": "s02_city__market_shop",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg",
+   "background": "falcon_market.scene_bg",
    "text": "隼市沿着运河摆了半里地。卖药的、卖刀的、卖地图的，摊子一律刷成白色，摊主一律不讲价——白隼城的规矩。\n奥莉：客人要什么？药剂按瓶，刀油按刃，消息按句。护心镜嘛……按命。\n银秤铺的老板娘奥莉把一杆银秤推到你面前，秤盘里压着一枚白隼徽。",
    "choices": [
     {
@@ -2399,7 +2399,7 @@
   {
    "id": "s02_city__fence",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg",
+   "background": "fish_alley.scene_bg.dusk",
    "text": "鱼市后巷的尽头，一个缺了半只耳朵的男人坐在一只倒扣的鱼篓上，脚边摆着一杆黑秤。\n半耳：我不问东西哪儿来的，你也别问它要去哪儿。\n他的黑秤比奥莉那杆银秤短一截，秤星却多一倍。",
    "choices": [
     {
@@ -2483,7 +2483,7 @@
   {
    "id": "s02_city__fence_sold",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg",
+   "background": "fish_alley.scene_bg.dusk",
    "text": "他把东西翻来覆去看了三遍，往你手里数了钱，数得飞快，一个子儿都没多给。\n后巷的风里全是鱼鳞。",
    "next": "s02_city__hub"
   },
@@ -5165,7 +5165,7 @@
   {
    "id": "s05_lyria__with_her",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "莉瑞娅在客栈窗口站了一整天。窗台上放着她的弓，弦松着。",
    "next": "s05_lyria__with_her__2"
   },
@@ -5174,14 +5174,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "薇洛在城里。银枝林派来的使节。……我从前的队长。\n三年前，一个人类小孩从结界的裂缝里钻过来偷苹果。规矩是送回去，交给他们的城卫。我知道城卫会怎么处置偷越结界的人。我把他放了。薇洛当着全队的面，折了我的箭。\n她来谈和。谈不成，银枝林的一百个弓手就在北边的林子里等着。我想去见她。……你陪我吗？",
    "next": "s05_lyria__with_her__3"
   },
   {
    "id": "s05_lyria__with_her__3",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "她的手指在弓弦上拨了一下，没有声音。",
    "choices": [
     {
@@ -5643,7 +5643,7 @@
   {
    "id": "s05_lyria__lyria_kept",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "她盯着你看了很久，然后慢慢把弓放回了窗台。",
    "next": "s05_lyria__lyria_kept__2"
   },
@@ -5652,21 +5652,21 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "……探路。是吗。",
    "next": "s05_lyria__lyria_kept__3"
   },
   {
    "id": "s05_lyria__lyria_kept__3",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "她信了。或者说，她想信你。今夜她不会去银枝馆了。\n窗外，北风吹过来一点树叶的味道，她把窗关上了。",
    "next": "s05_lyria__lyria_done"
   },
   {
    "id": "s05_lyria__lyria_turned_n",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "她把弓背上，在门口停了一下。",
    "next": "s05_lyria__lyria_turned_n__2"
   },
@@ -5675,14 +5675,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "我们走到这里了。……保重。",
    "next": "s05_lyria__lyria_turned_n__3"
   },
   {
    "id": "s05_lyria__lyria_turned_n__3",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_inn_room.scene_bg",
    "text": "她没回头。你知道下一次见到她，她会站在银枝林那边，手里拉着弓。",
    "next": "s05_lyria__lyria_done"
   },
@@ -5696,7 +5696,7 @@
   {
    "id": "s05_lyria__rooftop",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "客栈对面的屋顶上蹲着一个人，墨绿的斗篷，弓背在身后。你翻上去的时候，她已经知道你来了。\n是莉瑞娅。南风把她的银发吹乱了，她瘦了很多。",
    "choices": [
     {
@@ -5764,7 +5764,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "我跟着薇洛的使团来的。我没资格进银枝馆，只能在屋顶上看着那座塔。",
    "choices": [
     {
@@ -5803,14 +5803,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "你和摄政签了约。我在白隼厅的屋顶上，全听见了。",
    "next": "s05_lyria__rooftop__4"
   },
   {
    "id": "s05_lyria__rooftop__4",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "塔顶的油布被风掀起一角，又落了回去。",
    "choices": [
     {
@@ -6057,7 +6057,7 @@
   {
    "id": "s05_lyria__roof_joined",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她看了你很久，然后从屋檐上跳下来，落在你身边，靴子在瓦片上一点声音都没有。",
    "next": "s05_lyria__roof_joined__2"
   },
@@ -6066,14 +6066,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "……你还要我。",
    "next": "s05_lyria__roof_joined__3"
   },
   {
    "id": "s05_lyria__roof_joined__3",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她把弓弦重新上紧，拨了一下。嗡。",
    "next": "s05_lyria__lyria_done"
   },
@@ -6082,21 +6082,21 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "塔底四个，楼梯口两个，弩机后面一个队长，叫葛文，左手使刀。暗梯从厨房后面的柴房上去。",
    "next": "s05_lyria__roof_info__2"
   },
   {
    "id": "s05_lyria__roof_info__2",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她说完就翻过了屋脊，没跟你道别。",
    "next": "s05_lyria__lyria_done"
   },
   {
    "id": "s05_lyria__roof_captured",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她的弓掉下了屋顶，摔断在石板街上。你把她的手反扣在背后，她没有挣，只是一直看着那座塔。",
    "next": "s05_lyria__roof_captured__2"
   },
@@ -6105,35 +6105,35 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "你会后悔的。不是因为我。是因为那一箭。",
    "next": "s05_lyria__roof_captured__3"
   },
   {
    "id": "s05_lyria__roof_captured__3",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "摄政府的书记官在楼下数给你四十金。",
    "next": "s05_lyria__lyria_done"
   },
   {
    "id": "s05_lyria__roof_escaped",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她翻过屋脊，像一片被风吹走的叶子。\n你在瓦片上捡到一根掉落的箭，箭羽是银枝林的绿。今夜她会站在精灵那边。",
    "next": "s05_lyria__lyria_done"
   },
   {
    "id": "s05_lyria__roof_wounded",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "刀锋划开了她的斗篷和斗篷底下的皮肉。她捂着胳膊翻过了屋脊，血一路滴在瓦片上。\n她跑了。她会带着这道伤，站在精灵那边。",
    "next": "s05_lyria__lyria_done"
   },
   {
    "id": "s05_lyria__roof_killed",
    "type": "dialogue",
-   "background": "envoy_house.scene_bg",
+   "background": "falcon_rooftops.scene_bg.dusk",
    "text": "她没来得及拉弓。\n你在屋顶上坐了一会儿，等手不抖了，才把她的斗篷盖在她脸上。屋顶下面，白石街上的人来来往往，没有人抬头。\n风从北边吹过来，带着一点树叶的味道。",
    "next": "s05_lyria__lyria_done"
   },
@@ -6530,7 +6530,7 @@
   {
    "id": "s06_archive__archive_vault",
    "type": "dialogue",
-   "background": "archive.scene_bg",
+   "background": "archive_vault.scene_bg",
    "text": "档案馆的地窖里有一扇包铁的小门，门上三道锁，锁眼里塞着蜡——黑瑟的私账和私房钱，都在里面。\n门后传来金币压着金币的、很沉的声音。",
    "choices": [
     {
@@ -6580,14 +6580,14 @@
   {
    "id": "s06_archive__vault_rich",
    "type": "dialogue",
-   "background": "archive.scene_bg",
+   "background": "archive_vault.scene_bg",
    "text": "第三道锁弹开的时候，你的手心全是汗。门后是一只樟木箱，装满了金币，每一枚都用油纸包着，包得整整齐齐——黑瑟连私房钱都要装订。\n九十金。你把空箱子留给了他。",
    "next": "s06_archive__archive_end"
   },
   {
    "id": "s06_archive__vault_alarm",
    "type": "dialogue",
-   "background": "archive.scene_bg",
+   "background": "archive_vault.scene_bg",
    "text": "第二道锁里有一根细铜丝。你挑断它的那一刻，整座档案馆的铜铃都响了。\n你翻出窗户的时候，白隼卫已经冲进了大门。今夜塔上的人，会知道有人在找他们的麻烦。",
    "next": "s06_archive__archive_end"
   },
@@ -9689,7 +9689,7 @@
   {
    "id": "s07_dawnhall__confess",
    "type": "dialogue",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "夜里的晨曦堂只点着一盏灯，就放在那座空石台上。阿尔蒂娜卸了甲，坐在石台的台阶上，膝盖上横着那面盾。\n她用小刀在盾背面第七行誓词的旁边，刻了一个很小的字。你凑过去看：是一个「睡」字。",
    "next": "s07_dawnhall__confess__2"
   },
@@ -9698,7 +9698,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "十一年前那一夜，我以为我欠晨曦堂一个守夜。现在我知道了，我不欠。",
    "choices": [
     {
@@ -9803,7 +9803,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "沉钟岛上那半句话。……我现在站直了。",
    "choices": [
     {
@@ -9871,7 +9871,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "你说过，不是在那口钟底下。这里没有钟。",
    "choices": [
     {
@@ -9910,7 +9910,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "在渡口，你答应过我，不会站到我誓言的对面。你没有。一次都没有。",
    "next": "s07_dawnhall__confess__6"
   },
@@ -9919,14 +9919,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "我偏了。偏得很厉害。从你替我拉盾带那天起，我就没再不偏过。\n今晚我想换一换：你守夜，我睡。……你要是愿意，我不想一个人睡。不愿意，就只守夜。哪一种，我都认。",
    "next": "s07_dawnhall__confess__7"
   },
   {
    "id": "s07_dawnhall__confess__7",
    "type": "intimate",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "灯芯爆了一下。她在等你。",
    "choices": [
     {
@@ -10103,7 +10103,7 @@
   {
    "id": "s07_dawnhall__confess_watch",
    "type": "dialogue",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "她靠着石台睡着了，盾还抱在怀里。你把自己的斗篷盖在她身上，坐在台阶上守着那盏灯。\n她在梦里皱了一次眉，喊了一声「赛薇」。你握住她的手，她就不皱了。\n天亮的时候她醒了，看见你还坐在那里，眼睛红了。",
    "next": "s07_dawnhall__confess_watch__2"
   },
@@ -10112,7 +10112,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "……你还在。",
    "choices": [
     {
@@ -10142,7 +10142,7 @@
   {
    "id": "s07_dawnhall__confess_no",
    "type": "dialogue",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "她看着你，看了很久，然后点了点头。",
    "next": "s07_dawnhall__confess_no__2"
   },
@@ -10151,14 +10151,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "那就等。我等得起。\n……我等过十一年。这一次，等的是我想要的东西，不一样。",
    "next": "s07_dawnhall__confess_no__3"
   },
   {
    "id": "s07_dawnhall__confess_no__3",
    "type": "dialogue",
-   "background": "dawn_hall.scene_bg",
+   "background": "dawn_hall.scene_bg.night",
    "text": "她把灯留给了你，自己去殿后的小屋睡了。你守着那盏灯，坐到了天亮。",
    "choices": [
     {
@@ -11356,7 +11356,7 @@
   {
    "id": "s08_quarter__wren_corin",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "巷子最里头那间洗衣房的门开着，水盆翻了一地。一个瘦高的年轻人缩在晾衣架后面，脸上带着新伤。\n柯林：葳恩？！……你怎么在这儿？",
    "next": "s08_quarter__wren_corin__2"
   },
@@ -11365,14 +11365,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "我还想问你呢。哥。你在灰烬渡口发过誓，再也不赌了。",
    "next": "s08_quarter__wren_corin__3"
   },
   {
    "id": "s08_quarter__wren_corin__3",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "柯林：我没赌！我是……替黑瑟老爷跑腿。送信，送账本。欠他六十金，跑满一年就清了。今天他让我送一桶油进巷子，我……我没送，我把油倒进运河里了。他的人在找我。\n葳恩看着他，又看看你。她攥着钱袋，攥了很久，才松开。",
    "next": "s08_quarter__wren_corin__4"
   },
@@ -11381,14 +11381,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "老大。这是我的事。……可我想听你说一句。",
    "next": "s08_quarter__wren_corin__5"
   },
   {
    "id": "s08_quarter__wren_corin__5",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "洗衣房的墙上挂着一块旧搓衣板，木头被水泡得发白。",
    "choices": [
     {
@@ -11491,7 +11491,7 @@
   {
    "id": "s08_quarter__wc_her_choice",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "葳恩愣了一下。然后她笑了，笑得眼眶发红。",
    "next": "s08_quarter__wc_her_choice__2",
    "effects": [
@@ -11507,14 +11507,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "……你总这样。把最难的那一半还给我。",
    "next": "s08_quarter__wc_her_choice__3"
   },
   {
    "id": "s08_quarter__wc_her_choice__3",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "她转过身，看着柯林。看了很久。",
    "next": "s08_quarter__wc_her_choice__4"
   },
@@ -11523,14 +11523,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "哥。三年前我找上门签侍从约，头一个月的工钱，全拿去替你还了赌账。我从没跟你说过。\n这一次，我不替你还了。你自己跑出城去，往南，找个不认识黑瑟的地方，洗一辈子衣裳。像娘那样。",
    "next": "s08_quarter__wc_her_choice__5"
   },
   {
    "id": "s08_quarter__wc_her_choice__5",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "柯林张了张嘴，什么都没说出来。葳恩从钱袋里数出五枚银币，塞进他手里，就五枚。",
    "next": "s08_quarter__wc_her_choice__6"
   },
@@ -11539,14 +11539,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "路费。不是债。",
    "next": "s08_quarter__wren_after"
   },
   {
    "id": "s08_quarter__wc_paid",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "葳恩看着那堆金币，又看看你，把脸转开了。",
    "next": "s08_quarter__wc_paid__2"
   },
@@ -11555,21 +11555,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "最后一次。我说最后一次——我替你记账，老大。这一笔，我记在我自己的名下。",
    "next": "s08_quarter__wc_paid__3"
   },
   {
    "id": "s08_quarter__wc_paid__3",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "柯林抱着她哭了。她拍着他的背，眼睛一直看着墙上那块搓衣板。",
    "next": "s08_quarter__wren_after"
   },
   {
    "id": "s08_quarter__wc_worked",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "柯林拼命点头。葳恩戳了戳他的额头：「听见没？跑腿。不是跑路。」",
    "next": "s08_quarter__wc_worked__2"
   },
@@ -11578,14 +11578,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "……谢谢你，老大。我是说真的。",
    "next": "s08_quarter__wren_after"
   },
   {
    "id": "s08_quarter__wc_used",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "葳恩没说话。她把翻倒的水盆扶起来，又把地上的衣裳一件一件捡起来，叠好。",
    "next": "s08_quarter__wc_used__2"
   },
@@ -11594,21 +11594,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "……行。你要的，我都给。\n可他是我哥。这一笔，你记着。我也记着。",
    "next": "s08_quarter__wc_used__3"
   },
   {
    "id": "s08_quarter__wc_used__3",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "她把叠好的衣裳放在洗衣台上，放得方方正正，然后走到你身后，站在她一直站的那个位置。",
    "next": "s08_quarter__wren_after"
   },
   {
    "id": "s08_quarter__wren_after",
    "type": "dialogue",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "走出洗衣房的时候，葳恩伸手摸了摸门框上那根铁钩。",
    "next": "s08_quarter__wren_after__2"
   },
@@ -11617,7 +11617,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "halfblood_lane.scene_bg",
+   "background": "halfblood_laundry.scene_bg",
    "text": "我十岁钉的。钉歪了，我娘骂了我一下午。\n老大，我跟着你，不是因为这条巷子没了，也不是因为我哥。是因为我自己想。这个你得知道。",
    "next": "s08_quarter__quarter_end"
   },
@@ -12373,7 +12373,7 @@
   {
    "id": "s09_masque__cassian_balcony",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "阳台上没有别人。卡西安靠着栏杆，面具推到了额头上，露出一双深褐色的眼睛。",
    "next": "s09_masque__cassian_balcony__2"
   },
@@ -12382,7 +12382,7 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "观众。今晚我没打架，所以你得陪我说点别的。",
    "choices": [
     {
@@ -12445,7 +12445,7 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "你在沙场上看见我的脸了。你知道我像谁。……她就在楼上，看了我一晚上，没认出来。",
    "choices": [
     {
@@ -12482,14 +12482,14 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "我在这座城里赢了五十场，只为有一天能站到她面前。今天我站了。她问我是哪家的公子。",
    "next": "s09_masque__cassian_balcony__5"
   },
   {
    "id": "s09_masque__cassian_balcony__5",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他摘下一边手套——他说真话的时候才这么做——把手放在你手背上。",
    "next": "s09_masque__cassian_balcony__6"
   },
@@ -12498,7 +12498,7 @@
    "type": "intimate",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "我想吻你。只是吻。你可以说不，我照样给你倒酒；你也可以说别的，我听着。",
    "choices": [
     {
@@ -12608,7 +12608,7 @@
   {
    "id": "s09_masque__cassian_kiss",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他吻得很慢，像在沙场上绕着对手走圈，一步一步试探你的底。楼下的乐声换了一支曲子，他没停。\n分开的时候，他把面具摘下来，扣在你脸上。",
    "next": "s09_masque__cassian_kiss__2",
    "effects": [
@@ -12624,21 +12624,21 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "借你。今晚有人问你是谁，你就说是假面。",
    "next": "s09_masque__cassian_kiss__3"
   },
   {
    "id": "s09_masque__cassian_kiss__3",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他从阳台翻了下去，落在花园里，冲你鞠了一躬。",
    "next": "s09_masque__ball"
   },
   {
    "id": "s09_masque__cassian_drink",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他大笑，给你倒了满满一杯。你们靠着栏杆，看楼下的人跳舞，他一个一个给你讲他们的丑事，讲得你差点把酒喷出来。",
    "next": "s09_masque__cassian_drink__2",
    "effects": [
@@ -12654,14 +12654,14 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "……谢谢你没急着走，观众。",
    "next": "s09_masque__ball"
   },
   {
    "id": "s09_masque__cassian_no",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他把手套戴了回去，耸耸肩。",
    "next": "s09_masque__cassian_no__2",
    "effects": [
@@ -12677,21 +12677,21 @@
    "type": "dialogue",
    "speaker": "cassian",
    "portrait": "cassian.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "塔上。好。那我替你在这儿多喝一杯。",
    "next": "s09_masque__cassian_no__3"
   },
   {
    "id": "s09_masque__cassian_no__3",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "regent_balcony.scene_bg.night",
    "text": "他把面具拉回脸上，回到了舞池里。",
    "next": "s09_masque__ball"
   },
   {
    "id": "s09_masque__rowena_study",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "罗薇娜的书房没有一本闲书，墙上全是地图。她把那只白隼放回架子上，摘下了鹰猎手套——你第一次看见她的左手，手背上有一道很旧的刀疤。",
    "next": "s09_masque__rowena_study__2"
   },
@@ -12700,14 +12700,14 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "客人。封地的事，我们谈得太快了。今晚我想谈慢一点。\n我要一个不会背叛我的人。床上和账上，我都要确认。你愿意，就把门关上；你想停，说「封账」，我就停。\n不愿意也行。门开着，我们谈今夜的布防——账照样算，地照样分。",
    "next": "s09_masque__rowena_study__3"
   },
   {
    "id": "s09_masque__rowena_study__3",
    "type": "intimate",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她把一杯酒推到桌沿，正好在那张画着河湾的地图上。",
    "choices": [
     {
@@ -12836,7 +12836,7 @@
   {
    "id": "s09_masque__rowena_night",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她连这件事都像签字：先问，再落笔，每一笔都看着你的眼睛。\n烛台烧短了一截。后来她坐在桌沿，把手套重新戴上，手指一根一根扣好。",
    "next": "s09_masque__rowena_night__2",
    "effects": [
@@ -12852,21 +12852,21 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "确认了。……很久没有人让我想多留一刻了。",
    "next": "s09_masque__rowena_night__3"
   },
   {
    "id": "s09_masque__rowena_night__3",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她在那张地图上，把河湾的圈画大了一点。",
    "next": "s09_masque__ball"
   },
   {
    "id": "s09_masque__rowena_business",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她把那杯酒收了回去，铺开一张隼塔的剖面图，一层一层讲给你听：哪里放人，哪里放弩，哪里有一条暗梯。",
    "next": "s09_masque__rowena_business__2",
    "effects": [
@@ -12882,21 +12882,21 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "你是我见过最省事的客人。",
    "next": "s09_masque__rowena_business__3"
   },
   {
    "id": "s09_masque__rowena_business__3",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "你听不出来这是夸还是骂。",
    "next": "s09_masque__ball"
   },
   {
    "id": "s09_masque__rowena_no",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她点点头，好像早就算到了。",
    "next": "s09_masque__rowena_no__2",
    "effects": [
@@ -12912,14 +12912,14 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "不在账上。好。",
    "next": "s09_masque__rowena_no__3"
   },
   {
    "id": "s09_masque__rowena_no__3",
    "type": "dialogue",
-   "background": "regent_ballroom.scene_bg",
+   "background": "rowena_study.scene_bg.night",
    "text": "她把白隼重新架回手套上。从这一刻起，她看你的眼神，和看一架弩没什么两样。",
    "next": "s09_masque__ball"
   },
@@ -14349,7 +14349,7 @@
   {
    "id": "s10_tower__vault",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "tower_armory.scene_bg",
    "text": "弩机后面有一间小小的军械库，门上挂着一把铁锁。门缝里漏出来的不是兵器的冷光，是金子的黄光——罗薇娜的军饷，全城的税，今夜都在这里。\n锁上有三道簧片，锁眼边上缠着一圈细铜丝。碰错一下，整座塔的警铃都会响。",
    "choices": [
     {
@@ -14421,7 +14421,7 @@
   {
    "id": "s10_tower__vault_open",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "tower_armory.scene_bg",
    "text": "锁开了。里面码着一排一排的钱箱，每只箱子上都烙着白隼徽。你拿走了能拿的：一百五十金，沉得你腰带都往下坠。\n箱子底下还压着一摞军饷单，上面记着这一仗打算死多少人。",
    "choices": [
     {
@@ -14468,14 +14468,14 @@
   {
    "id": "s10_tower__vault_trap",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "tower_armory.scene_bg",
    "text": "第三片簧片底下还藏着一根铜丝。警铃在你头顶炸开，你抓了一把散落的金币就往外跑，手背被锁舌划开一道口子。",
    "next": "s10_tower__top_router"
   },
   {
    "id": "s10_tower__top_router",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "塔顶的风更大了。",
    "choices": [
     {
@@ -14509,7 +14509,7 @@
   {
    "id": "s10_tower__hero_top",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "罗薇娜站在弩机旁边，手按着扳机。黑瑟站在她身后，抱着一本账，像在等着记下这一箭。",
    "next": "s10_tower__hero_top__2"
   },
@@ -14518,7 +14518,7 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "客人。你算错了一笔账：结界塌在我手里，至少有人管。塌在别人手里，就只有火。",
    "choices": [
     {
@@ -14614,7 +14614,7 @@
    "type": "dialogue",
    "speaker": "hesse",
    "portrait": "hesse.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "年轻人，书上说，账本比剑活得久。我把你这一页也记下来了。",
    "choices": [
     {
@@ -14677,7 +14677,7 @@
    "type": "dialogue",
    "speaker": "hesse",
    "portrait": "hesse.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "年轻人，我是织主。莫德雷、维萨的账，都是我装订的。你一路上烧掉的账本，我都有副本。",
    "choices": [
     {
@@ -14712,14 +14712,14 @@
   {
    "id": "s10_tower__hero_top__5",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "弩机前那块银盘在月光下亮得刺眼。阿尔蒂娜盯着它，手指一根一根握紧了剑柄。",
    "next": "s10_tower__hero_top__6"
   },
   {
    "id": "s10_tower__hero_top__6",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "弩弦绷得嗡嗡作响。",
    "choices": [
     {
@@ -14951,7 +14951,7 @@
   {
    "id": "s10_tower__disc_freed",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "她冲了上去。罗薇娜的侍卫拦她，她用盾把人撞下了弩台。黑瑟往后退，她看都没看他一眼。\n她把剑插进弩机和银盘之间的缝里，一撬。银盘掉进她手心，弩机上的准星一下子暗了。",
    "next": "s10_tower__disc_freed__2"
   },
@@ -14960,14 +14960,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "……十一年。",
    "next": "s10_tower__disc_freed__3"
   },
   {
    "id": "s10_tower__disc_freed__3",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "她把银盘贴在胸口，贴在原本挂着旭日的地方，转过身来看你。\n没有准镜的弩，射不穿结界。罗薇娜看着空了的弩机，手从扳机上松了下来。",
    "choices": [
     {
@@ -15135,7 +15135,7 @@
   {
    "id": "s10_tower__bolt_fired",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "你撞上去的那一刻，罗薇娜扣下了扳机。\n弩弦的声音像一整片天被撕开。那支箭往北飞去，飞过城墙，飞过芦苇荡，扎进了结界——结界亮了一下，裂开一道缝。\n混乱里，黑瑟抱着他的账本不见了。",
    "next": "s10_tower__res_hero_lost"
   },
@@ -15233,7 +15233,7 @@
   {
    "id": "s10_tower__villain_top",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "罗薇娜站在弩机旁边，手按着扳机。银盘准镜在月光下亮着，准星稳稳地对着北边。",
    "next": "s10_tower__villain_top__2"
   },
@@ -15242,7 +15242,7 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "客人。精灵退了。现在，这一箭归我们。",
    "choices": [
     {
@@ -15303,7 +15303,7 @@
   {
    "id": "s10_tower__villain_top__3",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "黑瑟抱着账本站在角落里，冲你笑了笑。",
    "choices": [
     {
@@ -15338,14 +15338,14 @@
   {
    "id": "s10_tower__villain_top__4",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "阿尔蒂娜的手按在剑柄上，看着罗薇娜的后颈。她在等你一句话。",
    "next": "s10_tower__villain_top__5"
   },
   {
    "id": "s10_tower__villain_top__5",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "弩弦绷得嗡嗡作响。整座白隼城都在等。",
    "choices": [
     {
@@ -15525,7 +15525,7 @@
   {
    "id": "s10_tower__villain_lost",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "一支绿羽箭钉穿了你的肩膀。你从弩台上摔下来，摔在一堆散落的弩箭里。\n精灵退走的时候，罗薇娜站在你面前，低头看着你。",
    "next": "s10_tower__villain_lost__2"
   },
@@ -15534,14 +15534,14 @@
    "type": "dialogue",
    "speaker": "rowena",
    "portrait": "rowena.portrait",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "客人，你没守住。账总得有人付。",
    "next": "s10_tower__villain_lost__3"
   },
   {
    "id": "s10_tower__villain_lost__3",
    "type": "dialogue",
-   "background": "falcon_tower.scene_bg",
+   "background": "falcon_tower.scene_bg.night",
    "text": "第二天的告示上，你的名字写在「通敌」那一栏。",
    "choices": [
     {
@@ -24039,7 +24039,7 @@
   {
    "id": "s11_dawn__ending_hub",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "船开出了水门。白隼城在身后慢慢变小，白得像一张写满了字的纸。",
    "choices": [
     {
@@ -24125,7 +24125,7 @@
   {
    "id": "s11_dawn__end_hero_saved",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "破界弩的弦断了。结界还在，银枝林还在，混血巷的晾衣绳又拉了起来。",
    "choices": [
     {
@@ -24172,14 +24172,14 @@
   {
    "id": "s11_dawn__end_hero_saved__2",
    "type": "dialogue",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "晨曦圣盘回到了石台上。守着它的人，第一次在守夜的时候睡了一个整觉。",
    "next": "s11_dawn__end_hero_saved__3"
   },
   {
    "id": "s11_dawn__end_hero_saved__3",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "【第五章 · 完】英雄线：结界无恙。",
    "tags": [
     "chapter_complete"
@@ -24188,7 +24188,7 @@
   {
    "id": "s11_dawn__end_hero_fled",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "弩哑了，可织主跑了。他的账本还在，只是换了一个地方装订。\n【第五章 · 完】英雄线：弩哑了，人跑了。",
    "tags": [
     "chapter_complete"
@@ -24204,7 +24204,7 @@
   {
    "id": "s11_dawn__end_hero_lost",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "那一箭射出去了。结界没塌，可裂了。你还活着，伙伴们也还在。裂缝总有人要去补。\n【第五章 · 完】英雄线：一道裂缝。",
    "tags": [
     "chapter_complete"
@@ -24220,7 +24220,7 @@
   {
    "id": "s11_dawn__end_villain_hand",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "那一箭射穿了结界。河湾那块地写上了你的名字，罗薇娜在每一份文书上都叫你「我的手」。\n【第五章 · 完】恶徒线：摄政之手。",
    "tags": [
     "chapter_complete"
@@ -24246,7 +24246,7 @@
   {
    "id": "s11_dawn__end_villain_throne",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "白隼城换了主人。墙上的石隼还朝着北边，弩上的箭还没射。什么时候射，你说了算。\n【第五章 · 完】恶徒线：白隼之座。",
    "tags": [
     "chapter_complete"
@@ -24272,7 +24272,7 @@
   {
    "id": "s11_dawn__end_villain_debt",
    "type": "end",
-   "background": "falcon_city.scene_bg.dawn",
+   "background": "water_gate.scene_bg.dawn",
    "text": "你从白隼城走的时候，背上多了两个字。莫德雷、维萨、钟母、罗薇娜——账一本比一本厚。\n【第五章 · 完】恶徒线：通敌之名。",
    "tags": [
     "chapter_complete"
