@@ -1,0 +1,52 @@
+{
+  "encounters": [
+    {
+      "id": "enc_b05_0",
+      "name": "贪腐守卫与黑布帮锁匠",
+      "difficulty": "hard",
+      "xp": 225,
+      "monsters": [
+        {
+          "ref": "cr_guard",
+          "count": 1
+        },
+        {
+          "ref": "cr_creature_18ddb4",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "gold",
+          "delta": 45
+        }
+      ],
+      "rules_refs": [
+        "combat_turns",
+        "encounter_difficulty"
+      ]
+    },
+    {
+      "id": "enc_b08_0",
+      "name": "收税打手",
+      "difficulty": "medium",
+      "xp": 200,
+      "monsters": [
+        {
+          "ref": "cr_thug",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "gold",
+          "delta": 30
+        }
+      ],
+      "rules_refs": [
+        "combat_turns",
+        "encounter_difficulty"
+      ]
+    }
+  ]
+}

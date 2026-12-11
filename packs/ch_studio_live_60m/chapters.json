@@ -1,0 +1,290 @@
+{
+  "chapters": [
+    {
+      "id": "ch05",
+      "title": "白隼城支线：灰烬市集的契约",
+      "entry_node": "sc_b01__intro",
+      "map": {
+        "size": [
+          1280,
+          720
+        ],
+        "spawn": [
+          640,
+          600
+        ],
+        "background": "falcon_city.scene_bg",
+        "background_color": "#2b2230",
+        "hotspots": [
+          {
+            "id": "hs_sc_side_01",
+            "label": "「秤星」米蕾的私事",
+            "rect": [
+              40,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_side_01__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "side_01_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_side_01__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b02",
+            "label": "米蕾的铺子",
+            "rect": [
+              350,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b02__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b02_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b02__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b03",
+            "label": "市集里的眼线",
+            "rect": [
+              660,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b03__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b03_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b03__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b04",
+            "label": "晨曦堂的旧钟楼",
+            "rect": [
+              970,
+              120,
+              280,
+              80
+            ],
+            "node": "sc_b04__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b04_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b04__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b05",
+            "label": "黑布帮的地下金库",
+            "rect": [
+              40,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b05__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b05_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b05__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b06",
+            "label": "契约上的签名",
+            "rect": [
+              350,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b06__intro",
+            "kind": "npc",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b01_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b06_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b06__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b07",
+            "label": "白隼夫人的书房",
+            "rect": [
+              660,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b07__intro",
+            "kind": "npc",
+            "color": "#8a3b4a",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b06_done"
+              },
+              {
+                "kind": "exclusive_is",
+                "group": "bg_b01_0",
+                "choice": "br_b01_0_evil"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b07_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b07__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b08",
+            "label": "熔炉前",
+            "rect": [
+              970,
+              230,
+              280,
+              80
+            ],
+            "node": "sc_b08__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b06_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b08_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b08__intro"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hs_sc_b09",
+            "label": "钟声",
+            "rect": [
+              40,
+              340,
+              280,
+              80
+            ],
+            "node": "sc_b09__intro",
+            "kind": "object",
+            "requires": [
+              {
+                "kind": "flag",
+                "flag": "b08_done"
+              },
+              {
+                "kind": "not_flag",
+                "flag": "b09_done"
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "seen",
+                  "node": "sc_b09__intro"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

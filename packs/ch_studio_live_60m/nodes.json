@@ -1,0 +1,3050 @@
+{
+  "nodes": [
+    {
+      "id": "sc_b01__intro",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "灰烬市集的晨光刚好够把米蕾当铺的木柜照出一条长长的灰线，银圣铃被黑布帮的契约锁在柜底，晨曦堂的烟火味还没散尽。",
+      "next": "sc_b01__greet"
+    },
+    {
+      "id": "sc_b01__greet",
+      "speaker": "mirei",
+      "portrait": "mirei.portrait",
+      "background": "falcon_city.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_mirei",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「秤星」米蕾把两枚金币和三枚金币在掌心掂了掂，声音细得像算盘珠子互相撞击：「两枚还是三枚？我的眼睛可比账簿还准。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__hub",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "白隼城里人来人往，米蕾却只盯着你，像要称出你口袋里到底沉多少分量。",
+      "choices": [
+        {
+          "id": "br_b01_0_heroic",
+          "text": "替晨曦堂赎回圣铃",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 11
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_cloth",
+              "delta": -10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "heroic",
+            "lawful"
+          ],
+          "next": "sc_b01__br_b01_0_heroic_commit"
+        },
+        {
+          "id": "br_b01_0_evil",
+          "text": "把契约卖给黑布帮",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -20
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_cloth",
+              "delta": 10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "evil",
+            "chaotic"
+          ],
+          "next": "sc_b01__br_b01_0_evil_commit"
+        },
+        {
+          "id": "c_chk_b01_0",
+          "text": "[洞悉·难度13·道德骰] 追问米蕾到底替谁说话",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "米蕾的指尖敲在账本上，停顿半拍，抬起眼与你对视。她把笔帽拧回，墨痕留在指腹。「契约在黑布帮手里。」她把那张羊皮纸摊在柜上，油墨味混着烛烟飘过来。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把银币收进腰袋，重量刚好。米蕾把账本阖上，唇角稍动，却没笑出声。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你把赎铃的来龙去脉说了，该留的字一个没多。米蕾点点头，把契约卷轴推回暗格。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把多出来的那袋银锭顺手放进斗篷，布料沉沉地垂下去。米蕾只是把灯光调暗了一格，没出声。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "米蕾没接你的话，反问：「你替晨曦堂还是替自己？」烛芯爆出一小点火星，映得她的瞳仁发亮。你一时无言，目光飘到墙上的赎金牌，上面字迹模糊。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b01_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "那枚该给的银币你多给了，她捏在掌心，火光映亮指节。你输了筹码，却换来一句「下次再来」。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你空手离开，风吹过灰烬市集的残檐，煤灰味钻进鼻腔。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你朝柜台后那名矮个学徒抬手，掌风带翻了墨水瓶。紫黑墨渍溅上他的袖口，他低头不敢看你。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "点点头，径直离开白隼城",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "exclusive_open",
+                "group": "bg_b01_0"
+              }
+            }
+          ],
+          "next": "sc_b01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b01__br_b01_0_heroic_commit",
+      "speaker": "wren",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩拍了拍你的肩，掌心还带着木窗外的寒意：「这才像话。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__br_b01_0_evil_commit",
+      "speaker": "wren",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩把脸转向窗外，晨光在灰烬市集的窗棂上筛下细碎尘屑，他喉结动了动，却始终没把那句话说出口。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_ok",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "米蕾的指尖在账本上轻轻一顿，停了半拍才抬起眼。她把笔帽拧回原位，墨痕留在指腹。「契约在黑布帮手里。」她把羊皮纸摊开，油墨味混着烛烟飘了过来。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_fail",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "米蕾没接你方才的话，反而反问：「你替晨曦堂，还是替自己？」烛芯爆出一小点火星，映得她的瞳仁发亮。你一时说不出话，目光飘到墙上的赎金牌，字迹早已模糊。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__outro",
+      "background": "falcon_city.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "白隼城在你身后合上了门，夜色还长得像一笔没算完的账。",
+      "next": ""
+    },
+    {
+      "id": "sc_side_01__intro",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "雨后的白隼城街角，米蕾忽然挡在你身前，声音压得只有两人能听见：「一批货在路上不见了。这事我只能托外人办，答不答应、怎么查、查完怎么收场，全由你定。」",
+      "next": "sc_side_01__greet"
+    },
+    {
+      "id": "sc_side_01__greet",
+      "speaker": "mirei",
+      "portrait": "mirei.portrait",
+      "background": "falcon_city.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_mirei",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「两枚金币还是三枚？我的眼睛可比账簿还准。」米蕾的指尖敲了敲掌心那把旧天平，秤盘在晨光里晃出一道白线。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__hub",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "她把杯沿往前推了半寸，木纹被酒水洇出一圈深痕：「说吧，你想要什么？」",
+      "choices": [
+        {
+          "id": "c_chk_side_01_0",
+          "text": "[隐匿·难度13] 压低身形，悄悄摸过去",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "stealth",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "白隼城东墙的雨水渠散着腐叶味。你双手撑在湿砖上，膝盖在碎瓦间磨出血痕，却终于把那小包从鼠洞里挖了出来。米蕾在巷口打了个手势，点数后点点头，把一枚半旧银币塞进你掌心：「这份情记下了。」",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_ok"
+          },
+          "on_failure": {
+            "text": "雨水把青苔冲得光滑。你手滑了一下，整个人朝前扑去，包袱被水冲进阴沟，叮当几声沉入暗处。米蕾叹口气，把你从泥里拉起来：「罢了，我自己想办法。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_side_01_1",
+          "text": "[洞悉·难度10·道德骰] 不动声色地察言观色",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "她把拳头松开，又握紧，掌心残留的墨渍印在衣角。微光中你瞥见她指节略显发白。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你替掌柜多添了一句善意的话，米蕾红着眼点点头，掌心又握紧了那一截残契。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你把属于自己的那一小袋银币收入怀里，推开后门，街上焦糖和煤灰的味儿混在一起。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你顺手把另一袋也塞进袖中，没人敢出声。炉火的影子晃了一下，像在替你掩饰。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "她忽然把下巴一抬，目光锐如碎银，原本要说出口的话全被咽了回去。街角的风忽然灌进耳道，明天查事更费神。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_side_01_1_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "那笔货最终没追回来，你只好从自己的行囊里抽出一叠银票塞给米蕾，替她堵上缺口。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "腰包瘪了一圈，你把今天偷懒的教训塞进脑后——下次绝不只靠眼力。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把米蕾的手按回账本，自己拍掉掌心的煤灰，留她一个人在炉火旁喘息。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "把话记在心里，先走一步",
+          "next": "sc_side_01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_ok",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "东墙雨水渠的腐叶味直往鼻腔里钻。你双膝跪在碎瓦上，手指抠开鼠洞，终于把那小包拽出来。米蕾在巷口一抬手，点数完毕后把半枚旧银币拍进你手心：「这份情记下了。」",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_fail",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "青苔被雨水冲得滑如油布。你手下一滑，整个人扑进泥里，包袱顺着水道叮当沉底。米蕾叹了口气，把你从泥地里拽起：「罢了，我自己想办法。」",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_ok",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "米蕾松开拳头，又握紧，指节在灯光下泛白，掌心残留的墨迹把衣角印成一块深色污痕。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_fail",
+      "speaker": "mirei",
+      "background": "falcon_city.scene_bg",
+      "type": "dialogue",
+      "text": "她忽然仰起下巴，目光像两枚碎银子，原本要出口的话全咽了回去。街角冷风灌进耳道，明天要查的事更难办了。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__outro",
+      "background": "falcon_city.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "side_01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "白隼城又恢复成日常的喧嚷，米蕾的身影已经消失在摊位阴影里，好像刚才什么都没发生过。",
+      "next": ""
+    },
+    {
+      "id": "sc_b02__intro",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "推开门帘，米蕾当铺的空气里混着焦木与草药的苦味。半壁货架上摆着烧焦的剑鞘、颜色不对的瓶罐，还有一面只映出背影的铜镜。米蕾坐在柜台后，手指叩着账本，墨绿眼瞳扫过你时微微眯起。",
+      "next": "sc_b02__greet"
+    },
+    {
+      "id": "sc_b02__greet",
+      "speaker": "mirei",
+      "portrait": "mirei.portrait",
+      "background": "mirei_shop.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_mirei",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「两枚金币还是三枚？我的眼睛可比账簿还准。」",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__hub",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "「秤星」米蕾用指节敲了两下桌面，目光直直落过来：「有话直说，我不爱猜。」",
+      "choices": [
+        {
+          "id": "c_chk_b02_0",
+          "text": "[说服·难度13] 跟米蕾砍价",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "「秤星」米蕾把一串烧焦的银链往你面前一推，链环间还沾着烟灰味。「行，这柄剑你要是看得出真伪，我就给你两成折扣。」她笑声短促，墨绿色瞳仁里多了几分热意，腰间的皮囊钥匙微微晃动。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              },
+              {
+                "kind": "relationship",
+                "npc": "mirei",
+                "delta": 2
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_ok"
+          },
+          "on_failure": {
+            "text": "「秤星」米蕾把那串银链重新塞回柜底，链扣撞在木板上「当」的一声。「没眼光的客人，我这儿东西可不随便讲价。」她把双手插进围裙口袋，眼神冷了半度，门帘外透进的晨光在她身后投出一条薄影。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "mirei",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_b02_1",
+          "text": "[调查·难度10] 从假货中挑出真药剂",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "investigation",
+            "dc": 10
+          },
+          "on_success": {
+            "text": "你把那小瓶掂在掌心，琥珀色的药剂在晨光里晃动，米蕾没抬眼，只把左边那串钥匙推近你半寸。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b02__chk_b02_1_ok"
+          },
+          "on_failure": {
+            "text": "你的手肘碰落一只陶罐，碎瓷声在当铺里回荡，米蕾的视线立刻落在你身上。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b02_1_rattled",
+                  "key": "skill.investigation",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b02__chk_b02_1_fail"
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "冲她抬抬下巴，转身离开",
+          "next": "sc_b02__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b02__chk_b02_0_ok",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "「秤星」米蕾把一串烧焦的银链往你面前推来，链环还沾着烟灰。「行，这柄剑你要是看得出真伪，我就给你两成折扣。」她笑得短促，腰间的皮囊钥匙随着动作轻晃。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__chk_b02_0_fail",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "「秤星」米蕾把银链重新塞回柜底，链扣砸得木板「当」地一响。「没眼光的客人，我这儿东西可不随便讲价。」她双手插进围裙口袋，晨光在她身后拉出一道薄影。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__chk_b02_1_ok",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "你把那小瓶掂在掌心，琥珀色的药剂在晨光里晃动。米蕾没抬眼，只把左边那串钥匙推近你半寸。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__chk_b02_1_fail",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "手肘碰落一只陶罐，碎瓷声在当铺里回荡，米蕾的视线立刻落在你身上。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__outro",
+      "background": "mirei_shop.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b02_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "等你再回到米蕾当铺，店里的两个伙计会把货架上的好东西先挪走，米蕾本人则会把钥匙挂在腰带最外侧，随时准备验看你的新身份。",
+      "next": ""
+    },
+    {
+      "id": "sc_b03__intro",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "灰烬市集的棚顶漏着细雨，油布被风吹得啪啪作响。葳恩站在一堆焦木箱后，目光扫过当铺门口。她说，黑布帮的眼线就藏在人群里；只要你肯演一对逛市集的情人，她就能从货摊背后把人头数清。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__hub",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "告示被撕去一半，露出的字迹还沾着雨水，字边模糊成墨痕。",
+      "choices": [
+        {
+          "id": "c_chk_b03_0",
+          "text": "[隐匿·难度13] 不声张地跟在眼线身后",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "stealth",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "你踩着摊布拖地的声响，把自己的脚步藏进油煎豆饼的吱啦里。眼线停在镜摊前，假装挑一面旧镜子，肩胛却僵得太直，像被人从后面拎起。葳恩的手指轻轻捏了捏你手腕，示意她已数清三个人影；她松开时指尖余温还在，很快被市集风卷走。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_ok"
+          },
+          "on_failure": {
+            "text": "你的鞋跟踢到一只弃置的铁桶，桶滚三圈后砸进卖旧靴子的摊位，靴子散了一地。眼线立刻把脸埋进兜帽，迅速拐进人群；葳恩只能低声告诉你今天再也抓不住他的尾巴。你脚腕被桶沿撞得发麻，走回去的路上每一步都像在数自己的失误。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_fail"
+          }
+        },
+        {
+          "id": "c_nsfw_b03_0",
+          "text": "与葳恩躲进一墙之隔的暗处",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0",
+              "value": true
+            }
+          ],
+          "next": "sc_b03__nsfw_b03_0_play"
+        },
+        {
+          "id": "c_move_on",
+          "text": "转过身推开灰烬市集大门",
+          "next": "sc_b03__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b03__chk_b03_0_ok",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "油煎豆饼的焦香混进泥土味，你把脚步踩在摊布拖地的声响里。镜摊前，眼线的肩胛僵直得像被人拎起；葳恩指尖在你手腕上轻轻一捏，示意她已数清三个人影，随后松开，那点余温被市集风吹散。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__chk_b03_0_fail",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "铁桶被踢得骨碌三圈，砸进旧靴摊，靴子散落一地。眼线立刻拉低兜帽，眨眼便消失在人潮；葳恩低声告诉你今天再也抓不住尾巴。脚腕被桶沿磕麻，走回去的每一步都像在数失误。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_play",
+      "background": "nsfw_b03_0.cg",
+      "type": "intimate",
+      "speaker": "wren",
+      "text": "和葳恩躲进一墙之隔的暗处：葳恩凑过来压低声音：正事照办，只是换个办法——外头人来人往，隔着一层帘子、一垛货，谁也看不见。不想就直说，葳恩不会勉强。",
+      "consent": true,
+      "participants": [
+        "pc_default",
+        "wren"
+      ],
+      "tags": [
+        "discreet",
+        "quest_tease",
+        "mod_side",
+        "mod_discreet",
+        "mod_quest_tease"
+      ],
+      "choices": [
+        {
+          "id": "nsfw_b03_0_go",
+          "role": "accept",
+          "text": "压低呼吸，把葳恩拉进暗处",
+          "stamina_cost": 2,
+          "tags": [
+            "discreet",
+            "quest_tease",
+            "mod_side",
+            "mod_discreet",
+            "mod_quest_tease"
+          ],
+          "check": {
+            "skill": "stealth",
+            "dc": 11,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "雨点敲着屋檐，灰烬市集的泥土混着斗篷上湿羊毛的味道。葳恩的手掌贴在你胸口，另一只手把帘子压得更紧。「可以吗？」她小声问，指尖在你腰侧停住，等你点头。帘外人声走近又远去，她把脸埋进你的肩窝，牙齿轻轻咬住布料，呼吸越来越热。你扣住她的手腕，她回握得更用力，掌心微微出汗。雨声里她低低笑了一声，额角抵住你的下巴，汗湿的发丝扫过皮肤。天快亮时，她先醒，赤脚踩在地上去捡掉落的布条，回来时把那块布角塞进你手里：「留作记号。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 3
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 3
+              },
+              {
+                "kind": "flag",
+                "flag": "counted_lookouts",
+                "value": true
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你让这一夜只属于你们两个，不拿它去换任何东西。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你享受这一刻，也没打算把它想得太重。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把这一夜当成筹码，留着以后用。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "帘外脚步忽然停住，葳恩立刻把你按在货堆后，两个人都屏住呼吸，直到那人走远。她额头抵着你的胸口，轻轻呼出一口气，掌心还贴在你腰侧：「今天只能到这儿了。」你身上的布料被她握皱了，上面留下一道浅浅的指印。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              },
+              {
+                "kind": "flag",
+                "flag": "counted_lookouts",
+                "value": true
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_alternate",
+          "role": "alternate",
+          "text": "和葳恩并肩躲着，只盯紧外头的动静",
+          "check": {
+            "skill": "insight",
+            "dc": 9,
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "葳恩把外头眼线的行走路线数得一清二楚。离开前，她用肩膀撞了你一下，笑里带着刚完成任务的轻松：「这笔账先记着。」",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 2
+              },
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": 1
+              },
+              {
+                "kind": "flag",
+                "flag": "counted_lookouts",
+                "value": true
+              }
+            ],
+            "next": "sc_b03__hub"
+          },
+          "on_failure": {
+            "text": "两个人都被外面的脚步声分散了注意力，葳恩数到一半就漏了一条路线，回去的路上她只得低声叹气：「这次算我走神。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              },
+              {
+                "kind": "flag",
+                "flag": "counted_lookouts",
+                "value": true
+              }
+            ],
+            "next": "sc_b03__hub"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_refuse",
+          "role": "refuse",
+          "text": "按住葳恩的手：「先盯梢。」",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "flag",
+              "flag": "counted_lookouts",
+              "value": true
+            },
+            {
+              "kind": "journal",
+              "text": "葳恩耸耸肩，把握住你手腕的那只手松开，目光重新转向外面的摊位。她的呼吸还带着刚才的温度，却已收进平时的冷淡里，正事重新摆在首位。"
+            }
+          ],
+          "next": "sc_b03__hub"
+        }
+      ],
+      "rules_refs": [
+        "house_intimacy"
+      ]
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_ok",
+      "speaker": "wren",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "雨点敲着屋檐，泥土混着湿羊毛的味道。葳恩掌心贴在你胸口，另一只手把帘子压得更紧。「可以吗？」她低声问，指尖停在腰侧系带上，等你点头。帘外脚步走近又远，她把脸埋进肩窝，牙齿轻咬布角，呼吸越来越烫。你扣住她的手腕，她回握更用力，掌心微微出汗；雨声里她低笑一声，额角抵住你下巴，汗湿发丝扫过皮肤。天快亮时，她先醒，赤脚踩凉地捡起掉落的布条，回来时把那块布角塞进你手里：「留作记号。」",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_fail",
+      "speaker": "wren",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "帘外脚步忽然停住，她立刻把你按到货堆后，两个人都屏住呼吸。待那人走远，她额头仍抵着你胸口，轻轻呼出一口气，掌心还贴在腰侧：「今天只能到这儿了。」布料被她握皱，留下一道浅浅指印。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__outro",
+      "background": "ash_market.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b03_done",
+          "value": true
+        },
+        {
+          "kind": "flag",
+          "flag": "counted_lookouts",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "灰烬市集的门在身后吱呀合上，这件事到此为止。",
+      "next": ""
+    },
+    {
+      "id": "sc_b04__intro",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "钟楼下，阿尔蒂娜站在空荡的钟架前，十一年前的守夜痕迹犹在。她悄声说，想让你陪她坐到天亮。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__hub",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "一只猫从梁上跌落，碗碟碎响惊起飞灰。",
+      "choices": [
+        {
+          "id": "c_nsfw_b04_0",
+          "text": "关上门窗，守到天明",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b04_hub_c_nsfw_b04_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b04_hub_c_nsfw_b04_0",
+              "value": true
+            }
+          ],
+          "next": "sc_b04__nsfw_b04_0_play"
+        },
+        {
+          "id": "c_chk_b04_0",
+          "text": "[洞悉·难度13·道德骰] 握住她微凉的手腕",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b04_hub_c_chk_b04_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b04_hub_c_chk_b04_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w3_2_1_d6"
+            }
+          },
+          "on_success": {
+            "text": "阿尔蒂娜转过头，目光在烛影里停留片刻，像终于放下十一年前那晚没说完的话。你从她指间取过那枚旧钥匙，她没再阻拦，肩头却松了一分。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b04__chk_b04_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把钥匙轻放在她手心，阿尔蒂娜握紧了它，轻轻点头表示默契。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你把那袋银币推回她面前，她默不作声收好，两人心照不宣地转开话题。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你笑意半真半假拍了拍阿尔蒂娜的脸颊，她嗔怒地瞪你一眼，但没把那份情分收回。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "阿尔蒂娜只是低声笑笑，把手收回衣袖，目光飘向窗外。她没拒绝也没答应，空气仿佛隔了层薄雾，之后的探查都要多绕一道弯。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b04_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b04__chk_b04_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "钟声敲响时你守了约，阿尔蒂娜回到空钟架前，悄然把那段旧事锁回石墙。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "钥匙落地碎成两半，你没去捡，阿尔蒂娜也没再看你。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你踹翻了石凳，残烛摇晃，阿尔蒂娜沉默着走下钟楼，外人纷纷侧目让路。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "记下四周面孔，留待日后",
+          "next": "sc_b04__moral_roll"
+        }
+      ]
+    },
+    {
+      "id": "sc_b04__chk_b04_0_ok",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "阿尔蒂娜的目光在烛火里略顿。她把那枚生锈的钥匙放在你掌心，肩头仿佛卸下十一年的重量。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__chk_b04_0_fail",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "她把手抽回袖中，靴跟在石板上轻响一声。接下去的探查要多绕一道弯。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__nsfw_b04_0_play",
+      "background": "nsfw_b04_0.cg",
+      "type": "intimate",
+      "speaker": "aldina",
+      "text": "晨曦堂钟楼的夜：河风掠过空钟架，阿尔蒂娜的目光停在你肩头，等你开口。",
+      "consent": true,
+      "participants": [
+        "pc_default",
+        "aldina"
+      ],
+      "tags": [
+        "romance",
+        "slow_burn_payoff"
+      ],
+      "choices": [
+        {
+          "id": "nsfw_b04_0_a",
+          "role": "accept",
+          "text": "替阿尔蒂娜挡住门口的风，顺势把人拉近",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "romance",
+            "slow_burn_payoff"
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "aldina"
+          },
+          "on_success": {
+            "text": "雨点一下一下敲在晨曦堂钟楼的檐角，炉边烘干的斗篷飘出羊毛温味。阿尔蒂娜问你冷不冷，把你的手掌拉进袖管，指尖贴着她掌心微凉的皮肤。她靠过来，额发擦过你的下巴，在你耳边低声说了那句她藏了十一年的话。灯油烧完时，黑暗里只剩下她替你数心跳的呼吸。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 3
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b04_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "aldina",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b04__nsfw_b04_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "对方累得睡着了，你替她掖好被角，守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你没多想，对方也没多问。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你让对方以为离不开你，这正是你要的。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "阿尔蒂娜笑着退开半步，靴跟在石板上发出轻响：「你还没让我想好。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b04_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b04__nsfw_b04_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b04_0_b",
+          "role": "accept",
+          "text": "把憋了一路的话，原原本本说给阿尔蒂娜听",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "romance",
+            "slow_burn_payoff"
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 12,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "aldina"
+          },
+          "on_success": {
+            "text": "雨点一下一下敲在晨曦堂钟楼的檐角，炉边烘干的斗篷飘出羊毛温味。阿尔蒂娜问你冷不冷，把你的手掌拉进袖管，指尖贴着她掌心微凉的皮肤。她靠过来，额发擦过你的下巴，在你耳边低声说了那句她藏了十一年的话。灯油烧完时，黑暗里只剩下她替你数心跳的呼吸。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 3
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b04_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "aldina",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b04__nsfw_b04_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "对方累得睡着了，你替她掖好被角，守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你没多想，对方也没多问。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你让对方以为离不开你，这正是你要的。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "阿尔蒂娜笑着退开半步，靴跟在石板上发出轻响：「你还没让我想好。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b04_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b04__nsfw_b04_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b04_0_alternate",
+          "role": "alternate",
+          "text": "和阿尔蒂娜一起修好那件坏了很久的东西",
+          "check": {
+            "skill": "insight",
+            "dc": 9,
+            "target": "aldina"
+          },
+          "on_success": {
+            "text": "你们忙到半夜，手指沾满锈屑。修好的那一刻，阿尔蒂娜把灯芯拧亮，照见彼此眼里的笑纹。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "aldina",
+                "delta": 2
+              },
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ],
+            "next": "sc_b04__hub"
+          },
+          "on_failure": {
+            "text": "东西没修好，阿尔蒂娜却说「没关系，有你陪着就好」，语气里藏着一点没说出口的落寞。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b04__hub"
+          }
+        },
+        {
+          "id": "nsfw_b04_0_refuse",
+          "role": "refuse",
+          "text": "握住阿尔蒂娜的手，说今晚想让她好好休息",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "kind": "journal",
+              "text": "阿尔蒂娜愣了一下，随即笑出声，目光却像被风吹散的烟缕。"
+            }
+          ],
+          "next": "sc_b04__hub"
+        }
+      ],
+      "rules_refs": [
+        "house_intimacy"
+      ]
+    },
+    {
+      "id": "sc_b04__nsfw_b04_0_ok",
+      "speaker": "aldina",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "雨声敲击檐角，湿羊毛混着烟味在炉边浮动。阿尔蒂娜把你的手掌拉进袖管，指尖贴近她掌心的凉意。她额发滑过你的下巴，吐出一句压了十一年的低语。灯油燃尽前，她替你数脉搏的呼吸一寸一寸沉入黑暗。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__nsfw_b04_0_fail",
+      "speaker": "aldina",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "阿尔蒂娜笑着退半步，靴跟在石板上叩出一声：「你还没让我想好。」",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__moral_roll",
+      "background": "dawn_belfry.scene_bg",
+      "type": "moral",
+      "text": "灯盏逐一熄灭。你还握着那把钥匙，在想晨曦堂的账该如何收场。",
+      "moral": {
+        "axis": "good_evil",
+        "table": "w3_2_1_d6"
+      },
+      "moral_branches": {
+        "heroic": {
+          "text": "你把功劳分给了帮过你的人，对方眼里的敬意多了半分。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 5
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b04__moral_good"
+        },
+        "grey": {
+          "text": "事成之后，沾了灰的手伸进钱袋，别人只会看见亮银。",
+          "effects": [
+            {
+              "kind": "gold",
+              "delta": 15
+            }
+          ],
+          "next": "sc_b04__moral_grey"
+        },
+        "evil": {
+          "text": "你捏着对方把柄把事情办妥，钱袋沉了，名声却沾了黑布帮的灰。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -5
+            },
+            {
+              "kind": "gold",
+              "delta": 45
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": -5
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_cloth",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b04__moral_evil"
+        }
+      },
+      "roll_text": "顺从本心"
+    },
+    {
+      "id": "sc_b04__moral_good",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "你把功劳分给了帮过你的人，对方眼里的敬意多了半分。",
+      "next": "sc_b04__outro"
+    },
+    {
+      "id": "sc_b04__moral_grey",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "事成之后，沾了灰的手伸进钱袋，别人只会看见亮银。",
+      "next": "sc_b04__outro"
+    },
+    {
+      "id": "sc_b04__moral_evil",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "你捏着对方把柄把事情办妥，钱袋沉了，名声却沾了黑布帮的灰。",
+      "next": "sc_b04__outro"
+    },
+    {
+      "id": "sc_b04__outro",
+      "background": "dawn_belfry.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b04_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "钟楼的灯一盏盏灭了，晨曦堂的事今晚暂且算完。",
+      "next": ""
+    },
+    {
+      "id": "sc_b05__intro",
+      "background": "black_vault.scene_bg",
+      "type": "dialogue",
+      "text": "黑布帮金库里，四面石壁渗着潮气，铁柜上覆着旧锈。传闻那张契约就藏在最深的柜格，一袋压了多年的金币陪它一起沉睡。",
+      "next": "sc_b05__hub"
+    },
+    {
+      "id": "sc_b05__hub",
+      "background": "black_vault.scene_bg",
+      "type": "dialogue",
+      "text": "炉膛的炭火猛地噼啪一声，火光映亮三个黑布帮打手的侧脸。他们齐刷刷把目光投向你，手指已搭在刀柄上。",
+      "choices": [
+        {
+          "id": "c_chk_b05_0",
+          "text": "[巧手·难度15] 拆开三重机关锁",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b05_hub_c_chk_b05_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b05_hub_c_chk_b05_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "sleight_of_hand",
+            "dc": 15
+          },
+          "on_success": {
+            "text": "一道铁栅无声滑开，柜门发出细微的齿轮转动声。你手臂上粘了尘土和油渍，鼻端飘来锈铁味。「那袋旧金币还留着。」你听见地下室的回声把话送进更深的走廊。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b05__chk_b05_0_ok"
+          },
+          "on_failure": {
+            "text": "一个警卫的靴声突然停在拐角。你把身子压进阴影，肩膀撞上石壁，肌肉抽紧一瞬。警卫的脚步重新响起，你已无额外力气继续摸索。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b05__chk_b05_0_fail"
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "趁对方合围前冲出去",
+          "next": "sc_b05__fight_enc_b05_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_b05__chk_b05_0_ok",
+      "background": "black_vault.scene_bg",
+      "type": "dialogue",
+      "text": "三道锁舌依次滑开，柜门弹出细小齿轮声。你指尖沾满灰尘与黄油，锈铁味钻进鼻腔。「那袋金币还在。」回音把你的声音送进更深的甬道。",
+      "next": "sc_b05__hub"
+    },
+    {
+      "id": "sc_b05__chk_b05_0_fail",
+      "background": "black_vault.scene_bg",
+      "type": "dialogue",
+      "text": "靴底摩擦声在拐角戛然而止。你猛地把身子挤进石壁阴影，肩胛撞得生疼。警卫迟疑半秒，脚步终于再度响起，你却已没力气再去探那道更深的暗门。",
+      "next": "sc_b05__hub"
+    },
+    {
+      "id": "sc_b05__fight_enc_b05_0",
+      "background": "black_vault.scene_bg",
+      "type": "combat",
+      "text": "贪腐守卫与黑布帮锁匠",
+      "encounter": "enc_b05_0",
+      "on_victory": {
+        "next": "sc_b05__enc_b05_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_b05__enc_b05_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_b05__enc_b05_0_won",
+      "background": "black_vault.scene_bg",
+      "type": "dialogue",
+      "text": "最后一个黑布帮打手双膝一软，匕首叮当落地，再没爬起。",
+      "next": "sc_b05__outro"
+    },
+    {
+      "id": "sc_b05__enc_b05_0_lost",
+      "background": "black_vault.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你从泥泞中挣扎着起身，钱袋已空，左臂还淌着血。",
+      "next": "sc_b05__outro"
+    },
+    {
+      "id": "sc_b05__outro",
+      "background": "black_vault.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b05_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "石壁上留下的血手印和靴印，早晚会被巡夜的人注意到。",
+      "next": ""
+    },
+    {
+      "id": "sc_b06__intro",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "米蕾当铺的木板被昨夜的雨打得发青，柜台边那盏小油灯晃出一圈暗圈。 「秤星」米蕾把契约摊平，指尖停在「担保人」三字上——阿尔蒂娜的名字。",
+      "next": "sc_b06__greet"
+    },
+    {
+      "id": "sc_b06__greet",
+      "speaker": "mirei",
+      "portrait": "mirei.portrait",
+      "background": "mirei_shop.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_mirei",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「你今天脸色真好……看来昨晚没被人敲晕。」",
+      "next": "sc_b06__hub"
+    },
+    {
+      "id": "sc_b06__hub",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "「秤星」米蕾眯起眼看了你一会儿，忽然笑了：「你不是来闲聊的。」",
+      "choices": [
+        {
+          "id": "c_chk_b06_0",
+          "text": "[说服·难度15·道德骰] 追问经手人",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b06_hub_c_chk_b06_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b06_hub_c_chk_b06_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 15,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "米蕾的指尖在契约边缘敲了两下，灯油味里混着旧皮革，她抬眼时嘴角松开一线笑，「看来我找对人了」。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              },
+              {
+                "kind": "relationship",
+                "npc": "mirei",
+                "delta": 2
+              }
+            ],
+            "next": "sc_b06__chk_b06_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把声音压得再低一些，米蕾点点头，半盏茶的工夫就把名字说清，谁也没把话挑明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "米蕾把契约卷回竹筒，拇指在封蜡上留下一道浅痕，她欠你一声「多谢」，却没说出口。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你当着两名伙计的面把名字点破，米蕾的耳朵瞬间涨红，当铺里顿时安静得只剩柜板咯吱。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "米蕾把契约抽回柜台底下，烛火忽然被呼出的气压矮半截，她不再看你，只低声说「够了」。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "mirei",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b06__chk_b06_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把「我也是后来才知道」说完整，米蕾盯了你半晌，末了把一小袋银粉推过来当道歉。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你把契约重新盖上布，米蕾叹口气，起身去后堂搬新货，事情就这么暂时搁置。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把手按在契约上逼她再看一眼，米蕾退开半步，掌心却在桌沿抠出两道浅痕。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "喝干杯子，转身离开",
+          "next": "sc_b06__moral_roll"
+        }
+      ]
+    },
+    {
+      "id": "sc_b06__chk_b06_0_ok",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "她指尖在契约边缘敲了两下，灯油味混着旧皮革。她抬眼时嘴角松开一线：「看来我找对人了。」",
+      "next": "sc_b06__hub"
+    },
+    {
+      "id": "sc_b06__chk_b06_0_fail",
+      "speaker": "mirei",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "米蕾把契约抽回柜台底下，烛火被她的呼吸压矮半截。她低声说：「够了。」",
+      "next": "sc_b06__hub"
+    },
+    {
+      "id": "sc_b06__moral_roll",
+      "background": "mirei_shop.scene_bg",
+      "type": "moral",
+      "text": "「秤星」米蕾看着你，等你给这件事定个调子。",
+      "moral": {
+        "axis": "good_evil",
+        "table": "w2_2_2_d6"
+      },
+      "moral_branches": {
+        "heroic": {
+          "text": "你让对方体面地退了一步，谁也没丢脸。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 5
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b06__moral_good"
+        },
+        "grey": {
+          "text": "事情办得漂亮，可你清楚，这只是因为今天运气站在你这边。",
+          "effects": [
+            {
+              "kind": "gold",
+              "delta": 15
+            }
+          ],
+          "next": "sc_b06__moral_grey"
+        },
+        "evil": {
+          "text": "你拿走了最好的那一份，把剩下的丢给了别人去争。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -5
+            },
+            {
+              "kind": "gold",
+              "delta": 45
+            },
+            {
+              "kind": "reputation",
+              "faction": "falcon_city",
+              "delta": -5
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_cloth",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b06__moral_evil"
+        }
+      },
+      "roll_text": "顺从本心"
+    },
+    {
+      "id": "sc_b06__moral_good",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "柜台对面的气压松开一寸，米蕾把那杯酒又推回你面前，杯沿碰出极轻的一声。「你走吧。」她把契约卷起，放进柜底最深的格子。",
+      "next": "sc_b06__outro"
+    },
+    {
+      "id": "sc_b06__moral_grey",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "你把杯子扣在桌上，酒气在鼻尖散开。米蕾转过身，把门栓拉上，铁链在门环上碰出一声脆响。",
+      "next": "sc_b06__outro"
+    },
+    {
+      "id": "sc_b06__moral_evil",
+      "background": "mirei_shop.scene_bg",
+      "type": "dialogue",
+      "text": "你把契约抄到自己手里，米蕾笑了一声，把剩下的那份文件扔进纸篓。屋外马车碾过，铃声忽远忽近。",
+      "next": "sc_b06__outro"
+    },
+    {
+      "id": "sc_b06__outro",
+      "background": "mirei_shop.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b06_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "一辆空车从米蕾当铺门前碾过，你跟在车辙后面走了一段。",
+      "next": ""
+    },
+    {
+      "id": "sc_b07__intro",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "白隼厅书房的烛台只点亮半边，另一半屋顶隐在暗里。罗薇娜坐在写字桌后，目光落在一沓契约上。她直截了当说，只要你今晚留在这里，圣铃的银就能分她一半，而黑布帮的追债就由她压住。",
+      "next": "sc_b07__greet"
+    },
+    {
+      "id": "sc_b07__greet",
+      "speaker": "npc_1f3891",
+      "portrait": "npc_1f3891.portrait",
+      "background": "regent_study.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_npc_1f3891",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "白隼守护城墙，也守护这道厅门；愿你的脚步配得上它的羽翼。",
+      "next": "sc_b07__hub"
+    },
+    {
+      "id": "sc_b07__hub",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "「白隼夫人」罗薇娜把一枚铜币在指间翻来翻去，等你开价。",
+      "choices": [
+        {
+          "id": "c_nsfw_b07_0",
+          "text": "与「白隼夫人」罗薇娜立下主从之约",
+          "requires": [
+            {
+              "kind": "exclusive_is",
+              "group": "bg_b01_0",
+              "choice": "br_b01_0_evil"
+            },
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b07_hub_c_nsfw_b07_0"
+            }
+          ],
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b07_hub_c_nsfw_b07_0",
+              "value": true
+            }
+          ],
+          "tags": [
+            "evil"
+          ],
+          "next": "sc_b07__nsfw_b07_0_play"
+        },
+        {
+          "id": "c_chk_b07_0",
+          "text": "[调查·难度13·道德骰] 翻查线索，找出破绽",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b07_hub_c_chk_b07_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b07_hub_c_chk_b07_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "investigation",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w1_2_3_d6"
+            }
+          },
+          "on_success": {
+            "text": "书架与窗棂之间，烛光映出白隼夫人罗薇娜指尖的丝线。她把那份契约轻轻推到你手边，火漆纹章裂开一道细痕。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b07__chk_b07_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "桌角的钱袋你原封不动推回去，硬币碰撞声被烛火掩住。罗薇娜看着你片刻，没有多言，只是把窗帘拉得更严实了些。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "金币沉沉落进掌心，掌纹里沾了少许松脂。罗薇娜淡笑着收回目光，目光转回那份半卷的契约。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "她弯腰行礼时，耳坠轻碰发鬓，发出细碎金属声。你收好谢礼，门栓在身后发出清脆的“咔嗒”。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "指尖一滑，桌角的青铜镇纸滚落，撞在黑檀木地板上发出清响。罗薇娜眼角微微一抬，夜风顺着窗缝吹进，空气里立刻飘起墨香和松脂味。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b07_0_rattled",
+                  "key": "skill.investigation",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b07__chk_b07_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "她靠在椅背上，烛光把犄角的阴影拉长。你们彼此无话，却也无人先退一步，夜色从高窗悄然浸进来。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "木椅被你推开，磨出短促的划痕。罗薇娜垂下眼帘，袖口的金丝线在烛光里一闪一灭。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "木屑与碎纸四散，你转身之际听见她缓而低的叹息，窗外灰烬市集的叫卖声被夜风吹散。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "跟「白隼夫人」罗薇娜约好下回见面的暗号，先行告辞",
+          "next": "sc_b07__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b07__chk_b07_0_ok",
+      "speaker": "npc_1f3891",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "书架与窗棂之间，烛光映出白隼夫人罗薇娜指尖的丝线。她把那份契约轻轻推到你手边，火漆纹章裂开一道细痕。",
+      "next": "sc_b07__hub"
+    },
+    {
+      "id": "sc_b07__chk_b07_0_fail",
+      "speaker": "npc_1f3891",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "指尖一滑，桌角的青铜镇纸滚落，撞在黑檀木地板上发出清响。罗薇娜眼角微微一抬，夜风顺着窗缝吹进，空气里立刻飘起墨香和松脂味。",
+      "next": "sc_b07__hub"
+    },
+    {
+      "id": "sc_b07__nsfw_b07_0_play",
+      "background": "nsfw_b07_0.cg",
+      "type": "intimate",
+      "speaker": "npc_1f3891",
+      "text": "与「白隼夫人」罗薇娜立下主从之约：「白隼夫人」罗薇娜把条件摆在你面前——一场约定好的命令与臣服，赌注是真的。两个成年人，各取所需，答不答应全在你。",
+      "consent": true,
+      "participants": [
+        "pc_default",
+        "npc_1f3891"
+      ],
+      "tags": [
+        "power_play",
+        "bargain"
+      ],
+      "choices": [
+        {
+          "id": "nsfw_b07_0_go",
+          "role": "accept",
+          "text": "让「白隼夫人」罗薇娜先坐主位，再把规矩一条条收回来",
+          "stamina_cost": 2,
+          "tags": [
+            "power_play",
+            "bargain"
+          ],
+          "check": {
+            "skill": "intimidation",
+            "dc": 11,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "npc_1f3891"
+          },
+          "on_success": {
+            "text": "雨点敲在白隼厅书房的窗棂上，窗帘下摆拂过羊毛地毯边缘发出细沙般的摩擦声。炉边斗篷已经烘干，羊毛蒸腾起一点暖湿气味。「白隼夫人」罗薇娜指节叩着桌面的字据：「签之前，你还能说不。签了，就别后悔。」她先吻你，唇上有墨水和松木的味道。天快亮时，她裹着你的斗篷睡去，一只手还攥着衣角，呼吸声很轻。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 3
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b07_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "npc_1f3891",
+                "delta": 1
+              },
+              {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "delta": -5
+              },
+              {
+                "kind": "reputation",
+                "faction": "falcon_city",
+                "delta": -5
+              }
+            ],
+            "next": "sc_b07__nsfw_b07_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你看着对方，突然不想赢了。炉火映出罗薇娜的侧脸，她的手指松开字据边缘，松了口气。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -2
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -3
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你没问对方心里怎么想，对方也没问你。字据上的火漆冷却后，留下一个小小的手印。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 30
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -5
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你让对方明白：下次开价的人，是你。罗薇娜低头，嘴角微微上扬，把墨水瓶推回你面前。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -10
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "falcon_city",
+                    "delta": -10
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_cloth",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "modifier",
+                    "modifier": {
+                      "id": "leverage_held",
+                      "key": "skill.intimidation",
+                      "value": 1,
+                      "duration": "long_rest",
+                      "label": "把柄在手"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "「白隼夫人」罗薇娜把脸转开，话题被轻轻岔开，屋里只剩炉火噼啪的声音。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b07_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "npc_1f3891",
+                "delta": -2
+              }
+            ],
+            "next": "sc_b07__nsfw_b07_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b07_0_alternate",
+          "role": "alternate",
+          "text": "把条件写下来，和「白隼夫人」罗薇娜只谈生意",
+          "check": {
+            "skill": "persuasion",
+            "dc": 9,
+            "target": "npc_1f3891"
+          },
+          "on_success": {
+            "text": "白纸黑字的一笔交易，仅此而已——但有利可图。桌上松木墨香仍存，罗薇娜用火漆封好文件，火漆的热味飘过鼻尖。",
+            "effects": [
+              {
+                "kind": "gold",
+                "delta": 30
+              },
+              {
+                "kind": "reputation",
+                "faction": "black_cloth",
+                "delta": 3
+              },
+              {
+                "kind": "relationship",
+                "npc": "npc_1f3891",
+                "delta": 1
+              }
+            ],
+            "next": "sc_b07__hub"
+          },
+          "on_failure": {
+            "text": "「白隼夫人」罗薇娜觉得你无趣，开出了更苛刻的条件，桌上的墨水瓶被她指尖推近了一寸。",
+            "effects": [
+              {
+                "kind": "gold",
+                "delta": -15
+              },
+              {
+                "kind": "relationship",
+                "npc": "npc_1f3891",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b07__hub"
+          }
+        },
+        {
+          "id": "nsfw_b07_0_refuse",
+          "role": "refuse",
+          "text": "把契约推回「白隼夫人」罗薇娜面前：「这笔买卖，我不做。」",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 5
+            },
+            {
+              "kind": "relationship",
+              "npc": "npc_1f3891",
+              "delta": -2
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_cloth",
+              "delta": -5
+            },
+            {
+              "kind": "journal",
+              "text": "「白隼夫人」罗薇娜收起契约，眼神冷下来。消息很快会传到想做成这笔买卖的人耳朵里，书房门缝漏进冷风，吹得烛芯摇晃。"
+            }
+          ],
+          "next": "sc_b07__hub"
+        }
+      ],
+      "rules_refs": [
+        "house_intimacy"
+      ]
+    },
+    {
+      "id": "sc_b07__nsfw_b07_0_ok",
+      "speaker": "npc_1f3891",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "雨点敲在窗棂，窗帘下摆在羊毛地毯上拖出细微摩擦。炉边斗篷烘出的暖湿气味混着松脂。罗薇娜指节叩着字据：「签之前，你还能说不。签了，就别后悔。」她先吻你，唇上有墨水和松木的味道。天亮前，她裹着你的斗篷睡去，手还攥着衣角。",
+      "next": "sc_b07__hub"
+    },
+    {
+      "id": "sc_b07__nsfw_b07_0_fail",
+      "speaker": "npc_1f3891",
+      "background": "regent_study.scene_bg",
+      "type": "dialogue",
+      "text": "「白隼夫人」罗薇娜把脸转开，话题被轻轻岔开，屋里只剩炉火噼啪的声音。",
+      "next": "sc_b07__hub"
+    },
+    {
+      "id": "sc_b07__outro",
+      "background": "regent_study.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b07_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "白隼厅书房恢复了往常的吵闹，好像什么都没发生过。",
+      "next": ""
+    },
+    {
+      "id": "sc_b08__intro",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "灰烬市集的窗纸被夜风扯开一道裂口，油灯摇晃着把影子拉得忽长忽短。",
+      "choices": [
+        {
+          "id": "intro_case0",
+          "text": "想起等你回去的那些人",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": ">=",
+              "value": 25
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b08__intro_heroic"
+        },
+        {
+          "id": "intro_case1",
+          "text": "想起谁欠你谁怕你",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": "<=",
+              "value": -25
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b08__intro_evil"
+        },
+        {
+          "id": "intro_default",
+          "text": "你把这几天听来的消息在心里排了排。",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": "<=",
+                "value": -25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b08__intro_default"
+        }
+      ]
+    },
+    {
+      "id": "sc_b08__intro_heroic",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "吊索在月光下一闪而断，银圣铃猛地往炉台侧滑半尺，砸得铁板嗡鸣。",
+      "next": "sc_b08__hub"
+    },
+    {
+      "id": "sc_b08__intro_evil",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "你掌心贴上拉杆，铁锈与焦味同时渗进指纹。",
+      "next": "sc_b08__hub"
+    },
+    {
+      "id": "sc_b08__intro_default",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "灰烬市集最北端的熔炉前，黑布帮的人把圣铃抬上炉台，炉火映得铃身银光摇晃。",
+      "next": "sc_b08__hub"
+    },
+    {
+      "id": "sc_b08__hub",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "市集另一头有人吹了声口哨，随即被掌声按灭。",
+      "choices": [
+        {
+          "id": "c_chk_b08_0",
+          "text": "[说服·难度13] 劝对方放手",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b08_hub_c_chk_b08_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b08_hub_c_chk_b08_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "她把融银的桨杆往炉口侧了一寸，火星子溅在靴尖。对方把圣铃放回炉台，喉结动了动：「那你说吧，速战速决。」",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b08__chk_b08_0_ok"
+          },
+          "on_failure": {
+            "text": "她把圣铃推得更近了熔炉，火舌舔过银铃底沿。她低笑一声，目光落回你的指尖：「少废话，动手吧。」",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b08_0_rattled",
+                  "key": "skill.persuasion",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b08__chk_b08_0_fail"
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "挡在同伴前先打",
+          "next": "sc_b08__fight_enc_b08_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_b08__chk_b08_0_ok",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "黑布帮头领把融银桨杆往炉口偏了一寸，火星溅在她靴尖。她喉结滚动，盯着你：「快说，速战速决。」",
+      "next": "sc_b08__hub"
+    },
+    {
+      "id": "sc_b08__chk_b08_0_fail",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "她把银铃推得更近炉口，火舌舔过铃底。她低声笑：「少废话，动手。」",
+      "next": "sc_b08__hub"
+    },
+    {
+      "id": "sc_b08__fight_enc_b08_0",
+      "background": "ash_market.scene_bg",
+      "type": "combat",
+      "text": "收税打手",
+      "encounter": "enc_b08_0",
+      "on_victory": {
+        "next": "sc_b08__enc_b08_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_b08__enc_b08_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_b08__enc_b08_0_won",
+      "background": "ash_market.scene_bg",
+      "type": "dialogue",
+      "text": "地上横七竖八躺着黑布帮的人，站着的只剩你和同伴。",
+      "next": "sc_b08__outro"
+    },
+    {
+      "id": "sc_b08__enc_b08_0_lost",
+      "background": "ash_market.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你捂着肋骨撑起身，市集巷口只剩几个看热闹的家伙，远处狗吠两声又沉沉睡去。",
+      "next": "sc_b08__outro"
+    },
+    {
+      "id": "sc_b08__outro",
+      "background": "ash_market.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b08_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "巷口的狗对你吠了两声，随即趴回原地，鼻尖搁在爪子上。",
+      "next": ""
+    },
+    {
+      "id": "sc_b09__intro",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "晨曦堂钟楼的油灯火苗被风吹得歪向一边，影子在墙上拉得又长又晃，像一整晚都没睡的眼皮。",
+      "choices": [
+        {
+          "id": "intro_case0",
+          "text": "你答应过要把事情办干净，今天也一样。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": ">=",
+              "value": 25
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b09__intro_heroic"
+        },
+        {
+          "id": "intro_case1",
+          "text": "你记得自己要的是什么，也记得为此付过的代价。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": "<=",
+              "value": -25
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b09__intro_evil"
+        },
+        {
+          "id": "intro_default",
+          "text": "路还长，你不急着替谁出头。",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": "<=",
+                "value": -25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b09__intro_default"
+        }
+      ]
+    },
+    {
+      "id": "sc_b09__intro_heroic",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "圣铃重归晨曦堂钟楼之上，铜钩扣进旧环，金属碰撞出清亮的回音，阿尔蒂娜握紧了绳子却没拉，她低声说了句「谢」。",
+      "next": "sc_b09__hub"
+    },
+    {
+      "id": "sc_b09__intro_evil",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "银锭在你行囊里发出沉闷的重量，行囊口被你拉得紧紧的，金属温度穿过布料渗到手心，像一座刚被拆掉的旧塔。",
+      "next": "sc_b09__hub"
+    },
+    {
+      "id": "sc_b09__intro_default",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "晨曦堂钟楼",
+      "next": "sc_b09__hub"
+    },
+    {
+      "id": "sc_b09__hub",
+      "background": "dawn_belfry.scene_bg",
+      "type": "dialogue",
+      "text": "晨曦堂钟楼的窗纸裂开一条口，冷风直往里钻，旧木梁被吹得低低作响，像有人在耳边重复一句没说完的话。",
+      "choices": [
+        {
+          "id": "c_move_on",
+          "text": "丢下一枚铜币，头也不回地离开。",
+          "next": "sc_b09__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b09__outro",
+      "background": "dawn_belfry.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b09_done",
+          "value": true
+        }
+      ],
+      "type": "end",
+      "text": "风最后刮过破窗，带着淡淡的铜锈味，钟楼里只剩下半根没点完的蜡烛慢慢自燃至灭。"
+    }
+  ]
+}
