@@ -1,0 +1,70 @@
+{
+ "schema": "ero-game.art_slots/1",
+ "pack_id": "placeholder-chapter",
+ "style": "docs/art-bible.md",
+ "slots": [
+  {
+   "id": "pc_rowan.portrait",
+   "subject": "pc_rowan",
+   "type": "portrait",
+   "variant": "neutral",
+   "status": "needed",
+   "placeholder_color": "#d8a070",
+   "prompt_template": "character_portrait"
+  },
+  {
+   "id": "pc_rowan.full",
+   "subject": "pc_rowan",
+   "type": "full",
+   "variant": "default",
+   "status": "needed",
+   "placeholder_color": "#d8a070",
+   "prompt_template": "character_full"
+  },
+  {
+   "id": "lyra.portrait",
+   "subject": "lyra",
+   "type": "portrait",
+   "variant": "neutral",
+   "status": "needed",
+   "placeholder_color": "#8fd3c7",
+   "prompt_template": "character_portrait"
+  },
+  {
+   "id": "mirelle.portrait",
+   "subject": "mirelle",
+   "type": "portrait",
+   "variant": "neutral",
+   "status": "needed",
+   "placeholder_color": "#9fb46a",
+   "prompt_template": "character_portrait"
+  },
+  {
+   "id": "faelwen.portrait",
+   "subject": "faelwen",
+   "type": "portrait",
+   "variant": "neutral",
+   "status": "needed",
+   "placeholder_color": "#c98f52",
+   "prompt_template": "character_portrait"
+  },
+  {
+   "id": "vessa.portrait",
+   "subject": "vessa",
+   "type": "portrait",
+   "variant": "neutral",
+   "status": "needed",
+   "placeholder_color": "#a04050",
+   "prompt_template": "character_portrait"
+  },
+  {
+   "id": "tavern_interior.scene_bg",
+   "subject": "tavern_interior",
+   "type": "scene_bg",
+   "variant": "evening",
+   "status": "needed",
+   "placeholder_color": "#3b2a24",
+   "prompt_template": "scene_bg"
+  }
+ ]
+}

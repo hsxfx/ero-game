@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/hsxfx/ero-game/packs/schema/content-pack.schema.json",
  "title": "ero-game content pack document (v0.1, provisional)",
- "description": "A pack is a manifest.json plus optional content files. Every file is validated against this schema; a file with schema_version is a manifest. Cross-references and hard constraints are enforced by the runtime validator (runtime/scripts/pack/pack_validator.gd).",
+ "description": "A pack is a manifest.json plus optional content files. Every file is validated against this schema; a file with schema_version is a manifest. Cross-references and hard constraints are enforced by the runtime validator (runtime/scripts/pack/pack_validator.gd). Art is declared separately in art/art_slots.json (art-slots.schema.json); game data references slot ids like lyria.portrait.smile.",
  "type": "object",
  "properties": {
   "characters": {
@@ -39,12 +39,6 @@
    "type": "array",
    "items": {
     "$ref": "#/$defs/rules_entry"
-   }
-  },
-  "art_slots": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/art_slot"
    }
   },
   "factions": {
@@ -2108,42 +2102,6 @@
         "$ref": "#/$defs/modifier"
        }
       }
-     }
-    }
-   }
-  },
-  "art_slot": {
-   "type": "object",
-   "required": [
-    "id",
-    "slot"
-   ],
-   "properties": {
-    "id": {
-     "type": "string",
-     "pattern": "^[a-z0-9_\\-#]+$"
-    },
-    "slot": {
-     "enum": [
-      "portrait",
-      "bust",
-      "full",
-      "scene_bg"
-     ]
-    },
-    "owner": {
-     "type": "string"
-    },
-    "path": {
-     "type": "string"
-    },
-    "placeholder_color": {
-     "type": "string"
-    },
-    "prompt_tags": {
-     "type": "array",
-     "items": {
-      "type": "string"
      }
     }
    }

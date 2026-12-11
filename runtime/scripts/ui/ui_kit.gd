@@ -79,6 +79,12 @@ static func rich(min_h: int = 0) -> RichTextLabel:
 	return r
 
 
+static func focus_later(c: Control) -> void:
+	(func():
+		if is_instance_valid(c) and c.is_inside_tree() and c.visible:
+			c.grab_focus()).call_deferred()
+
+
 static func clear(node: Node) -> void:
 	for c in node.get_children():
 		node.remove_child(c)
@@ -104,24 +110,23 @@ static func branch_color(branch: String) -> Color:
 	return GREY
 
 
-## Colored placeholder portrait (art slot color + initial) until real art lands in the pack.
-static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2(120, 150)) -> Control:
+## Portrait for a character via the pack's art slots; color-block placeholder when art is missing.
+## `slot_id` overrides the character's default portrait (e.g. "lyria.portrait.blush").
+static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2(150, 150), slot_id: String = "") -> Control:
 	var c := pack.character(char_id)
-	var slot_id := str(c.get("art", {}).get("portrait", ""))
-	var slot := pack.art(slot_id)
-	var path := pack.resolve_asset(str(slot.get("path", "")))
-	if path != "":
-		var img := Image.load_from_file(path)
-		if img != null:
-			var tr := TextureRect.new()
-			tr.texture = ImageTexture.create_from_image(img)
-			tr.custom_minimum_size = size
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			return tr
+	var sid := slot_id if slot_id != "" else pack.character_art_id(char_id, "portrait")
+	var tex := pack.art.texture(sid)
+	if tex != null:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.custom_minimum_size = size
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return tr
+	var slot := pack.art_slot(sid)
 	var p := PanelContainer.new()
 	p.custom_minimum_size = size
-	p.add_theme_stylebox_override("panel", style(Color(str(slot.get("placeholder_color", "#6a5a7a"))), 16, Color("#ffffff40")))
+	p.add_theme_stylebox_override("panel", style(Color(str(slot.placeholder_color if slot.placeholder_color != "" else "#6a5a7a")), 16, Color("#ffffff40")))
 	var l := label(str(c.get("name", char_id)).substr(0, 1), 56, Color("#ffffffd0"))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

@@ -6,7 +6,8 @@ extends RefCounted
 ##   - a .zip archive with manifest.json at its root
 ## Content collections are merged in order: manifest inline arrays first, then each file.
 
-const COLLECTIONS := ["characters", "chapters", "nodes", "encounters", "items", "rules_entries", "art_slots", "factions"]
+const PLACEHOLDER_PATH := "res://packs/placeholder"
+const COLLECTIONS := ["characters", "chapters", "nodes", "encounters", "items", "rules_entries", "factions"]
 
 
 static func load_pack(path: String) -> Dictionary:
@@ -49,7 +50,13 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 		for k in COLLECTIONS:
 			if doc.has(k):
 				merged[k].append_array(doc[k])
+	var art := ArtResolver.new()
+	if source_path != "":
+		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
+		art = ArtResolver.load_dir(pack_dir)
 	var v := PackValidator.validate(manifest, merged)
+	v.errors.append_array(art.errors)
+	v.warnings.append_array(PackValidator.art_warnings(merged, art))
 	if not v.errors.is_empty():
 		return {"pack": null, "errors": v.errors, "warnings": v.warnings}
 	var p := ContentPack.new()
@@ -73,8 +80,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 		p.items[i.id] = i
 	for r in merged.rules_entries:
 		p.rules_entries[r.id] = r
-	for a in merged.art_slots:
-		p.art_slots[a.id] = a
+	p.art = art
 	for f in merged.factions:
 		p.factions[f.id] = f
 	return {"pack": p, "errors": [], "warnings": v.warnings}
@@ -95,18 +101,43 @@ static func _fail(msg: String) -> Dictionary:
 	return {"pack": null, "errors": [msg], "warnings": []}
 
 
-## Candidate pack locations in priority order. `--pack=<path>` on the command line wins.
+## Candidate pack locations in priority order:
+##   1. `--pack=<path>` on the command line
+##   2. user://packs/<id>/ (downloaded or synced packs) and user://packs/*.zip
+##   3. res://packs/<id>/ bundled with the build (except the placeholder)
+##   4. in dev runs, the repo's packs/<id>/ folders that have a manifest.json (e.g. ch01_elven_border_tavern)
+##   5. res://packs/placeholder
+## Within a location, folders sort by name so chapter packs (ch01_, ch02_ ...) come in order.
 static func candidate_paths() -> Array[String]:
 	var out: Array[String] = []
 	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():
 		if a.begins_with("--pack="):
 			out.append(a.substr(7))
-	out.append("user://packs/chapter-1")
-	out.append("user://packs/chapter-1.zip")
-	out.append("res://packs/chapter-1")
-	if OS.has_feature("editor") or not OS.has_feature("template"):
-		out.append(ProjectSettings.globalize_path("res://").path_join("../packs/chapter-1"))
-	out.append("res://packs/placeholder")
+	out.append_array(_pack_dirs("user://packs", true))
+	for p in _pack_dirs("res://packs", false):
+		if p != PLACEHOLDER_PATH:
+			out.append(p)
+	if not OS.has_feature("template"):
+		out.append_array(_pack_dirs(ProjectSettings.globalize_path("res://").path_join("../packs"), false))
+	out.append(PLACEHOLDER_PATH)
+	return out
+
+
+static func _pack_dirs(root: String, include_zips: bool) -> Array[String]:
+	var out: Array[String] = []
+	if not DirAccess.dir_exists_absolute(root):
+		return out
+	var dirs := Array(DirAccess.get_directories_at(root))
+	dirs.sort()
+	for d in dirs:
+		if FileAccess.file_exists(root.path_join(d).path_join("manifest.json")):
+			out.append(root.path_join(d))
+	if include_zips:
+		var files := Array(DirAccess.get_files_at(root))
+		files.sort()
+		for f in files:
+			if f.get_extension() == "zip":
+				out.append(root.path_join(f))
 	return out
 
 

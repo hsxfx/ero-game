@@ -143,7 +143,7 @@ func _render_actions() -> void:
 		var txt := "Victory! Continue" if cb.outcome == "victory" else "Defeat… Continue"
 		var b := UiKit.button(txt, _finish, 220)
 		_actions.add_child(b)
-		b.call_deferred("grab_focus")
+		UiKit.focus_later(b)
 		return
 	if not cb.is_player_turn():
 		_actions.add_child(UiKit.label("…", 16, UiKit.MUTED))

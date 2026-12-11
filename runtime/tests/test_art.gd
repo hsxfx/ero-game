@@ -1,0 +1,90 @@
+extends "res://tests/test_base.gd"
+
+const CH01 := "res://../packs/ch01_elven_border_tavern"
+
+
+func _ch01() -> ArtResolver:
+	return ArtResolver.load_dir(ProjectSettings.globalize_path("res://").path_join("../packs/ch01_elven_border_tavern"))
+
+
+func test_ch01_manifest_loads_clean() -> void:
+	var a := _ch01()
+	ok(a.has_manifest(), "ch01 art_slots.json found")
+	eq(a.errors, [], "no errors")
+	ok(a.slots.size() >= 10, "slots indexed")
+
+
+func test_exact_and_bare_ids() -> void:
+	var a := _ch01()
+	var r := a.resolve("lyria.portrait.smile")
+	eq(r.fallback, "exact", "exact variant")
+	ok(r.path.ends_with("char/lyria/lyria__portrait__smile__v2.jpg"), "path")
+	r = a.resolve("lyria.full")
+	eq(r.fallback, "exact", "bare id that exists is the default slot")
+	r = a.resolve("tavern_exterior.scene_bg")
+	eq(r.slot.variant, "dusk", "bare scene_bg = default (dusk)")
+	r = a.resolve("pc_default.portrait")
+	eq(r.fallback, "default", "bare portrait id falls to default variant")
+	eq(r.slot.id, "pc_default.portrait.neutral", "default expression is neutral")
+
+
+func test_variant_fallbacks() -> void:
+	var a := _ch01()
+	var r := a.resolve("tavern_exterior.scene_bg.rain")
+	eq(r.slot.id, "tavern_exterior.scene_bg", "missing variant -> slot default")
+	r = a.resolve("lyria.portrait.angry")
+	eq(r.fallback, "default", "missing expression -> some lyria portrait")
+	ok(str(r.slot.subject) == "lyria", "same subject")
+	r = a.resolve("nobody.bust")
+	eq(r.fallback, "placeholder", "unknown subject -> placeholder")
+	eq(r.path, "", "no path")
+	r = a.resolve("garbage")
+	eq(r.fallback, "placeholder", "malformed id never crashes")
+
+
+func test_crop_full_fallback_and_texture() -> void:
+	var a := _ch01()
+	var only_full := ArtResolver.new()
+	only_full.art_dir = a.art_dir
+	only_full.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [a.slots["lyria.full"]]})
+	var r := only_full.resolve("lyria.bust")
+	eq(r.fallback, "crop_full", "bust from full")
+	ok(r.crop.size != Vector2.ZERO, "crop rect")
+	var full_tex := a.texture("lyria.full")
+	ok(full_tex != null, "full texture loads")
+	if full_tex != null:
+		eq(full_tex.get_size(), Vector2(864, 1152), "full size")
+	var cropped := only_full.texture("lyria.portrait")
+	ok(cropped != null and cropped.get_width() < 864, "cropped portrait smaller than full")
+
+
+func test_adult_verified_enforced() -> void:
+	var a := ArtResolver.new()
+	a.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [
+		{"id": "x.full", "subject": "x", "type": "full", "status": "selected", "file": "x.jpg"},
+		{"id": "bg.scene_bg", "subject": "bg", "type": "scene_bg", "status": "selected", "file": "bg.jpg"},
+		{"id": "y.wing", "subject": "y", "type": "wing", "status": "needed"}]})
+	var joined := " ".join(a.errors)
+	ok(joined.contains("x.full is selected but not adult_verified"), "character art must be adult_verified")
+	ok(not joined.contains("bg.scene_bg is selected"), "backgrounds exempt")
+	ok(joined.contains("y.wing type wing"), "type checked")
+
+
+func test_placeholder_pack_uses_contract() -> void:
+	var r := PackLoader.load_pack(PLACEHOLDER)
+	ok(r.pack != null, "loads")
+	eq(r.warnings, [], "art refs resolve to declared slots")
+	var p: ContentPack = r.pack
+	eq(p.character_art_id("lyra"), "lyra.portrait", "conventional slot id")
+	eq(p.character_art_id("lyra", "portrait", "blush"), "lyra.portrait.blush", "variant id")
+	var s := p.art_slot("lyra.portrait.blush")
+	eq(s.fallback, "placeholder", "needed slot -> placeholder")
+	eq(s.placeholder_color, "#8fd3c7", "placeholder color from slot entry")
+	ok(p.art.texture("lyra.portrait") == null, "no texture for needed slot")
+
+
+func test_bad_art_refs_warn() -> void:
+	var a := ArtResolver.new()
+	a.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [{"id": "p.portrait", "subject": "p", "type": "portrait", "status": "needed"}]})
+	var w := PackValidator.art_warnings({"characters": [{"id": "p", "kind": "pc", "art": {"portrait": "p.portrait", "bust": "ghost.bust", "full": "not-an-id"}}]}, a)
+	eq(w.size(), 2, "two warnings: %s" % str(w))

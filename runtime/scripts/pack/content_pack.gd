@@ -16,7 +16,7 @@ var nodes := {}
 var encounters := {}
 var items := {}
 var rules_entries := {}
-var art_slots := {}
+var art := ArtResolver.new()
 var factions := {}
 
 
@@ -44,8 +44,20 @@ func faction(fid: String) -> Dictionary:
 	return factions.get(fid, {})
 
 
-func art(slot_id: String) -> Dictionary:
-	return art_slots.get(slot_id, {})
+## Resolves an art slot id (see ArtResolver); always returns a dict, placeholder when missing.
+func art_slot(slot_id: String) -> Dictionary:
+	return art.resolve(slot_id)
+
+
+## Slot id for a character's art of the given type: explicit `art.<type>` in the character, else
+## the conventional "<character id>.<type>[.<variant>]".
+func character_art_id(char_id: String, type: String = "portrait", variant: String = "") -> String:
+	var explicit := str(character(char_id).get("art", {}).get(type, ""))
+	var base := explicit if explicit != "" else ArtResolver.slot_id(char_id, type)
+	if variant == "":
+		return base
+	var p := ArtResolver.parse_id(base)
+	return ArtResolver.slot_id(p.subject, p.type, variant) if not p.is_empty() else base
 
 
 func entry_chapter_id() -> String:

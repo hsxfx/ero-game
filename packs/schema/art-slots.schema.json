@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/hsxfx/ero-game/packs/schema/art-slots.schema.json",
+ "title": "ero-game art slot manifest (ero-game.art_slots/1)",
+ "description": "Mirrors docs/art-slots.md section 3. One file per pack at packs/<pack_id>/art/art_slots.json.",
+ "type": "object",
+ "required": [
+  "schema",
+  "slots"
+ ],
+ "properties": {
+  "schema": {
+   "const": "ero-game.art_slots/1"
+  },
+  "pack_id": {
+   "type": "string"
+  },
+  "style": {
+   "type": "string"
+  },
+  "slots": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/slot"
+   }
+  }
+ },
+ "$defs": {
+  "slot": {
+   "type": "object",
+   "required": [
+    "id",
+    "subject",
+    "type",
+    "status"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+    },
+    "subject": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$"
+    },
+    "type": {
+     "enum": [
+      "portrait",
+      "bust",
+      "full",
+      "scene_bg",
+      "scene_cg",
+      "icon"
+     ]
+    },
+    "variant": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "needed",
+      "candidate",
+      "selected"
+     ]
+    },
+    "file": {
+     "type": "string"
+    },
+    "size": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "prompt_template": {
+     "type": "string"
+    },
+    "adult_verified": {
+     "type": "boolean"
+    },
+    "notes": {
+     "type": "string"
+    },
+    "placeholder_color": {
+     "type": "string",
+     "description": "Runtime-only: color block used while the slot has no file"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "selected"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "file"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "selected"
+       },
+       "type": {
+        "enum": [
+         "portrait",
+         "bust",
+         "full",
+         "scene_cg"
+        ]
+       }
+      },
+      "required": [
+       "status",
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "adult_verified"
+      ],
+      "properties": {
+       "adult_verified": {
+        "const": true
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

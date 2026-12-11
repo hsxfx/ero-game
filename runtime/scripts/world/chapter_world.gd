@@ -22,6 +22,7 @@ var active := true
 var map_size := Vector2(1280, 720)
 var nearest: Dictionary = {}
 var font: Font
+var bg_tex: Texture2D
 
 
 func setup(p_state: GameState) -> void:
@@ -38,6 +39,7 @@ func setup(p_state: GameState) -> void:
 	comp_pos.clear()
 	trail.clear()
 	font = ThemeDB.fallback_font
+	bg_tex = state.pack.art.texture(str(m.get("background", ""))) if str(m.get("background", "")) != "" else null
 	queue_redraw()
 
 
@@ -151,6 +153,8 @@ func _draw() -> void:
 		return
 	var m: Dictionary = chapter.get("map", {})
 	draw_rect(Rect2(Vector2.ZERO, map_size), Color(str(m.get("background_color", "#3b2a24"))))
+	if bg_tex != null:
+		draw_texture_rect(bg_tex, Rect2(Vector2.ZERO, map_size), false, Color(1, 1, 1, 0.55))
 	for x in range(0, int(map_size.x), 80):
 		draw_line(Vector2(x, 0), Vector2(x, map_size.y), Color(1, 1, 1, 0.03))
 	for y in range(0, int(map_size.y), 80):
@@ -166,8 +170,8 @@ func _draw() -> void:
 			draw_string(font, r.position + Vector2(8, r.size.y - 10), "[E] / tap", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe0f0"))
 	for c in state.companions():
 		var p: Vector2 = comp_pos.get(c.id, pc_pos)
-		var slot := state.pack.art(str(state.pack.character(c.id).get("art", {}).get("portrait", "")))
-		var col := Color(str(slot.get("placeholder_color", "#8fd3c7")))
+		var slot := state.pack.art_slot(state.pack.character_art_id(c.id, "portrait"))
+		var col := Color(str(slot.placeholder_color)) if str(slot.placeholder_color) != "" else Color("#8fd3c7")
 		draw_circle(p, 12, col)
 		draw_arc(p, 14, 0, TAU, 24, Color.WHITE, 1.5)
 		var mode: String = state.companion_modes.get(c.id, "follow")

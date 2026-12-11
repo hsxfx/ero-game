@@ -85,7 +85,7 @@ func _render(v: Dictionary) -> void:
 	UiKit.clear(_portrait_box)
 	var speaker := str(v.get("speaker", ""))
 	if speaker != "":
-		_portrait_box.add_child(UiKit.portrait(pack, speaker))
+		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(150, 150), str(v.get("portrait", ""))))
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	_tags.text = ("  ♥ " + " · ".join(v.tags)) if intimate else ""
@@ -110,7 +110,7 @@ func _render(v: Dictionary) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_choices.add_child(b)
 	if _choices.get_child_count() > 0:
-		(_choices.get_child(0) as Button).call_deferred("grab_focus")
+		UiKit.focus_later(_choices.get_child(0) as Button)
 
 
 func _choose(view_index: int) -> void:
@@ -126,4 +126,4 @@ func show_summary_then_hide() -> void:
 	_render(v)
 	var b := UiKit.button("Continue", func(): visible = false)
 	_choices.add_child(b)
-	b.call_deferred("grab_focus")
+	UiKit.focus_later(b)

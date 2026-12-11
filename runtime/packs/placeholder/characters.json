@@ -69,10 +69,7 @@
     "stamina": 10,
     "stamina_max": 10
    },
-   "combat_role": "tank",
-   "art": {
-    "portrait": "art_pc_portrait"
-   }
+   "combat_role": "tank"
   },
   {
    "id": "lyra",
@@ -160,9 +157,6 @@
    },
    "combat_role": "support",
    "default_mode": "follow",
-   "art": {
-    "portrait": "art_lyra_portrait"
-   },
    "bio": "A wandering temple healer with a wicked laugh and no patience for bandits."
   },
   {
@@ -235,9 +229,6 @@
    },
    "combat_role": "tank",
    "default_mode": "defend",
-   "art": {
-    "portrait": "art_mirelle_portrait"
-   },
    "bio": "Border warden, shield first, questions later."
   },
   {
@@ -267,9 +258,6 @@
    "faction": "lantern_leaf",
    "values": {
     "good_evil": 1
-   },
-   "art": {
-    "portrait": "art_faelwen_portrait"
    },
    "bio": "Owner of the Lantern-Leaf. Runs the dice table, and the rumours."
   },
@@ -301,9 +289,6 @@
    "values": {
     "good_evil": -1,
     "law_chaos": -1
-   },
-   "art": {
-    "portrait": "art_vessa_portrait"
    },
    "bio": "Lieutenant of the Thornback crew. Sharp knives, sharper appetites."
   },

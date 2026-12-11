@@ -1,0 +1,154 @@
+class_name ArtResolver
+extends RefCounted
+## Resolves art slot ids through a pack's `art/art_slots.json` (contract: docs/art-slots.md,
+## schema "ero-game.art_slots/1"). Game data references slot ids, never file paths.
+##
+## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg.
+## A bare id (no variant) means the subject's default for that slot.
+## Fallback order: exact variant -> slot default variant -> `full` of the same subject cropped
+## (bust/portrait only) -> procedural color-block placeholder. Never fails hard.
+
+const SCHEMA := "ero-game.art_slots/1"
+const TYPES := ["portrait", "bust", "full", "scene_bg"]
+const CHARACTER_TYPES := ["portrait", "bust", "full"]
+## Which variant name counts as "default" per slot type when no bare-id slot exists.
+const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"]}
+## Normalized crop rects inside a 3:4 `full` image used as a stand-in.
+const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6)}
+
+var art_dir := ""
+var manifest := {}
+var slots := {}
+var errors: Array[String] = []
+var warnings: Array[String] = []
+var _tex_cache := {}
+
+
+static func load_dir(pack_dir: String) -> ArtResolver:
+	var r := ArtResolver.new()
+	r.art_dir = pack_dir.path_join("art")
+	var p := r.art_dir.path_join("art_slots.json")
+	if not FileAccess.file_exists(p):
+		return r
+	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))
+	if typeof(j) != TYPE_DICTIONARY:
+		r.errors.append("art_slots.json: invalid JSON")
+		return r
+	r.load_manifest(j)
+	return r
+
+
+func load_manifest(m: Dictionary) -> void:
+	manifest = m
+	if str(m.get("schema", "")) != SCHEMA:
+		errors.append("art_slots.json: schema must be %s" % SCHEMA)
+	for s in m.get("slots", []):
+		var sid := str(s.get("id", ""))
+		if sid == "":
+			errors.append("art_slots.json: slot without id")
+			continue
+		if slots.has(sid):
+			errors.append("art_slots.json: duplicate slot %s" % sid)
+		var t := str(s.get("type", ""))
+		if not t in TYPES:
+			errors.append("art_slots.json: %s type %s not in %s" % [sid, t, TYPES])
+		var st := str(s.get("status", "needed"))
+		if not st in ["needed", "candidate", "selected"]:
+			errors.append("art_slots.json: %s bad status %s" % [sid, st])
+		if t in CHARACTER_TYPES and st == "selected" and s.get("adult_verified", false) != true:
+			errors.append("art_slots.json: %s is selected but not adult_verified" % sid)
+		if st == "selected" and str(s.get("file", "")) == "":
+			errors.append("art_slots.json: %s selected without file" % sid)
+		slots[sid] = s
+
+
+func has_manifest() -> bool:
+	return not manifest.is_empty()
+
+
+static func parse_id(slot_id: String) -> Dictionary:
+	var parts := slot_id.split(".")
+	if parts.size() < 2:
+		return {}
+	return {"subject": parts[0], "type": parts[1], "variant": ".".join(parts.slice(2)) if parts.size() > 2 else ""}
+
+
+func _usable(s: Dictionary) -> bool:
+	return str(s.get("status", "needed")) != "needed" and str(s.get("file", "")) != "" and FileAccess.file_exists(art_dir.path_join(str(s.file)))
+
+
+func _default_slot(subject: String, type: String) -> Dictionary:
+	var bare: Dictionary = slots.get("%s.%s" % [subject, type], {})
+	if not bare.is_empty() and _usable(bare):
+		return bare
+	var same: Array = slots.values().filter(func(s): return str(s.get("subject", "")) == subject and str(s.get("type", "")) == type and _usable(s))
+	for v in DEFAULT_VARIANTS.get(type, ["default"]):
+		for s in same:
+			if str(s.get("variant", "")) == v:
+				return s
+	same.sort_custom(func(a, b): return str(a.id) < str(b.id))
+	return same[0] if not same.is_empty() else {}
+
+
+## Returns {"path", "slot", "fallback", "crop" (Rect2, normalized; empty when none), "placeholder_color"}.
+## fallback: "exact" | "default" | "crop_full" | "placeholder".
+func resolve(slot_id: String) -> Dictionary:
+	var id := parse_id(slot_id)
+	var out := {"id": slot_id, "path": "", "slot": {}, "fallback": "placeholder", "crop": Rect2(), "placeholder_color": ""}
+	var exact: Dictionary = slots.get(slot_id, {})
+	out.placeholder_color = str(exact.get("placeholder_color", ""))
+	if not exact.is_empty() and _usable(exact):
+		return _hit(out, exact, "exact")
+	if id.is_empty():
+		return out
+	var d := _default_slot(id.subject, id.type)
+	if not d.is_empty():
+		return _hit(out, d, "default")
+	if id.type in CROPS:
+		var f := _default_slot(id.subject, "full")
+		if not f.is_empty():
+			var r := _hit(out, f, "crop_full")
+			r.crop = CROPS[id.type]
+			return r
+	if out.placeholder_color == "":
+		for s in slots.values():
+			if str(s.get("subject", "")) == id.subject and s.has("placeholder_color"):
+				out.placeholder_color = str(s.placeholder_color)
+				break
+	return out
+
+
+func _hit(out: Dictionary, s: Dictionary, how: String) -> Dictionary:
+	out.path = art_dir.path_join(str(s.file))
+	out.slot = s
+	out.fallback = how
+	return out
+
+
+## Convenience: id for a subject's slot, optional variant.
+static func slot_id(subject: String, type: String, variant: String = "") -> String:
+	return "%s.%s%s" % [subject, type, ("." + variant) if variant != "" else ""]
+
+
+## Loads (and caches) the texture for a slot id, applying the crop fallback. Null for placeholder.
+func texture(slot_id: String) -> Texture2D:
+	if _tex_cache.has(slot_id):
+		return _tex_cache[slot_id]
+	var r := resolve(slot_id)
+	var tex: Texture2D = null
+	if r.path != "":
+		var img: Image = null
+		if r.path.begins_with("res://") and ResourceLoader.exists(r.path):
+			var res = load(r.path)
+			if res is Texture2D:
+				img = (res as Texture2D).get_image()
+		if img == null:
+			img = Image.load_from_file(r.path)
+		if img != null:
+			if r.crop.size != Vector2.ZERO:
+				var px := Rect2i(int(r.crop.position.x * img.get_width()), int(r.crop.position.y * img.get_height()),
+					int(r.crop.size.x * img.get_width()), int(r.crop.size.y * img.get_height()))
+				img = img.get_region(px)
+			tex = ImageTexture.create_from_image(img)
+	_tex_cache[slot_id] = tex
+	return tex

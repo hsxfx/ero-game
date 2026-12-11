@@ -152,7 +152,7 @@ func view() -> Dictionary:
 	return {
 		"id": node.get("id", ""), "type": node.get("type", "dialogue"),
 		"speaker": speaker, "speaker_name": state.pack.character(speaker).get("name", "") if speaker != "" else "",
-		"portrait": node.get("portrait", state.pack.character(speaker).get("art", {}).get("portrait", "") if speaker != "" else ""),
+		"portrait": node.get("portrait", (state.pack.character_art_id(speaker, "portrait", "blush" if str(node.get("type", "")) == "intimate" else "")) if speaker != "" else ""),
 		"background": node.get("background", ""),
 		"text": fmt(str(node.get("text", ""))), "choices": choices,
 		"tags": node.get("tags", []), "participants": node.get("participants", []),

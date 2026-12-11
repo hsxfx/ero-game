@@ -16,7 +16,6 @@ const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condit
 const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation"]
 const REQ_KINDS := ["flag", "not_flag", "stat", "relationship", "item", "gold", "in_party", "not_in_party", "seen", "any", "not",
 	"alignment", "reputation", "exclusive_open", "exclusive_is"]
-const ART_SLOT_KINDS := ["portrait", "bust", "full", "scene_bg"]
 const DURATIONS := ["permanent", "long_rest", "short_rest", "encounter", "scene"]
 const ROLES := ["", "tank", "damage", "control", "support"]
 
@@ -162,10 +161,39 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				errors.append("encounters.%s: monster %s missing" % [eid, mon.get("ref", "")])
 		_effects(e.get("rewards", []), "encounters.%s.rewards" % eid, ids, errors)
 
-	for aid in ids.art_slots:
-		if not str(ids.art_slots[aid].get("slot", "")) in ART_SLOT_KINDS:
-			errors.append("art_slots.%s: slot must be one of %s" % [aid, ART_SLOT_KINDS])
 	return {"errors": errors, "warnings": warnings}
+
+
+## Art references that no declared slot (or subject/type default) can satisfy. Warnings only:
+## the runtime falls back to placeholders, and art often lands after the text.
+static func art_warnings(m: Dictionary, art: ArtResolver) -> Array[String]:
+	var out: Array[String] = []
+	if not art.has_manifest():
+		return out
+	var refs: Array = []
+	for c in m.get("characters", []):
+		if c.get("kind", "") == "monster":
+			continue
+		var a: Dictionary = c.get("art", {})
+		for t in a:
+			refs.append(["characters.%s.art.%s" % [c.id, t], str(a[t])])
+	for ch in m.get("chapters", []):
+		var bg := str(ch.get("map", {}).get("background", ""))
+		if bg != "":
+			refs.append(["chapters.%s.map.background" % ch.id, bg])
+	for n in m.get("nodes", []):
+		for k in ["portrait", "background"]:
+			if str(n.get(k, "")) != "":
+				refs.append(["nodes.%s.%s" % [n.id, k], str(n[k])])
+	for r in refs:
+		var id := ArtResolver.parse_id(r[1])
+		if id.is_empty() or not id.type in ArtResolver.TYPES:
+			out.append("%s: '%s' is not a slot id (<subject>.<type>[.<variant>])" % r)
+			continue
+		var declared := art.slots.values().any(func(s): return str(s.get("subject", "")) == id.subject and str(s.get("type", "")) == id.type)
+		if not art.slots.has(r[1]) and not declared:
+			out.append("%s: art slot %s not declared in art_slots.json" % r)
+	return out
 
 
 static func _next(nx, where: String, nodes: Dictionary, errors: Array[String]) -> void:

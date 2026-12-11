@@ -1,0 +1,207 @@
+extends Node
+## Boot: load the best available content pack, show the title screen, then run the chapter:
+## exploration map -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
+##
+## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK".
+
+var world: ChapterWorld
+var ui: CanvasLayer
+var root_ui: Control
+var hud: Hud
+var dialogue: DialoguePanel
+var combat: CombatPanel
+var wiki_panel: WikiPanel
+var sheet: SheetPanel
+var title: Control
+var toast: Label
+var _toast_t := 0.0
+
+
+func _ready() -> void:
+	world = ChapterWorld.new()
+	add_child(world)
+	world.hotspot_activated.connect(_on_hotspot)
+	ui = CanvasLayer.new()
+	add_child(ui)
+	root_ui = Control.new()
+	root_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_ui.theme = UiKit.make_theme()
+	ui.add_child(root_ui)
+	hud = Hud.new()
+	root_ui.add_child(hud)
+	dialogue = DialoguePanel.new()
+	root_ui.add_child(dialogue)
+	combat = CombatPanel.new()
+	root_ui.add_child(combat)
+	combat.combat_done.connect(_on_combat_done)
+	sheet = SheetPanel.new()
+	root_ui.add_child(sheet)
+	wiki_panel = WikiPanel.new()
+	root_ui.add_child(wiki_panel)
+	toast = UiKit.label("", 16, UiKit.ACCENT_2)
+	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	toast.offset_top = -40
+	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root_ui.add_child(toast)
+	for p in [hud, dialogue, combat, sheet, wiki_panel]:
+		p.visible = false
+	hud.open_sheet.connect(func(): sheet.open(Game.state))
+	hud.open_wiki.connect(func(): wiki_panel.open())
+	hud.save_pressed.connect(func(): Game.save_game("slot1"))
+	hud.load_pressed.connect(func(): if Game.load_game("slot1").ok: _enter_chapter())
+	hud.sync_pressed.connect(func(): Game.push_save("slot1"))
+	hud.menu_pressed.connect(_show_title)
+	Game.toast.connect(_toast)
+	Game.sync.completed.connect(func(op, okk, code, _b): _toast("Sync %s: %s (%d)" % [op, "ok" if okk else "failed", code]))
+
+	if not Game.boot_pack():
+		_show_error()
+		return
+	if "--smoke-test" in OS.get_cmdline_user_args():
+		_smoke_test.call_deferred()
+		return
+	_show_title()
+
+
+func _process(delta: float) -> void:
+	if _toast_t > 0:
+		_toast_t -= delta
+		if _toast_t <= 0:
+			toast.text = ""
+	if world != null:
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and (title == null or not title.visible)
+
+
+func _toast(t: String) -> void:
+	toast.text = t
+	_toast_t = 3.0
+
+
+func _show_error() -> void:
+	var p := PanelContainer.new()
+	p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	var l := UiKit.label("No playable content pack.\n\n" + "\n".join(Game.load_errors), 16)
+	l.custom_minimum_size.x = 800
+	p.add_child(l)
+	root_ui.add_child(p)
+
+
+func _show_title() -> void:
+	if title != null:
+		title.queue_free()
+	for p in [hud, dialogue, combat, sheet]:
+		p.visible = false
+	var bg := PanelContainer.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0))
+	title = bg
+	var center := CenterContainer.new()
+	bg.add_child(center)
+	var v := UiKit.vbox(14)
+	v.custom_minimum_size.x = 520
+	center.add_child(v)
+	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))
+	v.add_child(UiKit.label(Game.pack.title, 24))
+	v.add_child(UiKit.label("Pack %s v%s · schema %s\n%s" % [Game.pack.id, Game.pack.version, Game.pack.schema_version, Game.pack_path], 13, UiKit.MUTED))
+	v.add_child(UiKit.label("Adults only. All characters are 18+.", 14, UiKit.MUTED))
+	v.add_child(UiKit.button("New Game", _new_game))
+	var cont := UiKit.button("Continue (autosave)", func(): if Game.load_game().ok: _enter_chapter())
+	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
+	v.add_child(cont)
+	var load1 := UiKit.button("Load slot 1", func(): if Game.load_game("slot1").ok: _enter_chapter())
+	load1.disabled = not FileAccess.file_exists(SaveManager.slot_path("slot1"))
+	v.add_child(load1)
+	v.add_child(UiKit.button("Rules Reference (SRD 5.1)", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
+	if Game.state != null:
+		v.add_child(UiKit.button("Back to game", func(): title.visible = false; hud.visible = true))
+	root_ui.add_child(bg)
+	root_ui.move_child(bg, 0)
+	UiKit.focus_later(v.get_child(4) as Button)
+
+
+func _new_game() -> void:
+	Game.new_game()
+	_enter_chapter()
+	var entry := str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", ""))
+	if entry != "":
+		Game.runner.start(entry)
+
+
+func _enter_chapter() -> void:
+	if title != null:
+		title.visible = false
+	world.setup(Game.state)
+	hud.bind(Game.state)
+	hud.visible = true
+	dialogue.visible = false
+	dialogue.bind(Game.runner, Game.pack)
+	Game.runner.combat_requested.connect(_on_combat_requested)
+	Game.runner.ended.connect(_on_scene_ended)
+	wiki_panel.bind(Game.wiki, Game.state)
+
+
+func _on_hotspot(h: Dictionary) -> void:
+	Game.runner.start(str(h.node))
+
+
+func _on_combat_requested(_eid: String, _node: Dictionary) -> void:
+	dialogue.visible = false
+	combat.start(Game.runner.make_combat(), Game.state)
+
+
+func _on_combat_done(outcome: String) -> void:
+	Game.runner.resolve_combat(outcome)
+	hud.refresh()
+
+
+func _on_scene_ended(reason: String) -> void:
+	dialogue.show_summary_then_hide()
+	hud.refresh()
+	Game.save_game(Game.AUTOSAVE_SLOT)
+	if reason == "chapter_end":
+		_toast("Chapter complete! (next chapter loads from the pack when available)")
+
+
+# --- CI smoke test -------------------------------------------------------------
+
+func _smoke_test() -> void:
+	var steps: Array[String] = []
+	SaveManager.save_dir = "user://smoke_saves"
+	Game.new_game(42)
+	_enter_chapter()
+	Game.runner.start(str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", "")))
+	steps.append("intro:" + str(dialogue.visible))
+	Game.runner.choose(0)
+	Game.runner.start("lyra_intro")
+	Game.runner.choose(0)
+	Game.runner.choose(0)
+	steps.append("party:%d" % Game.state.party_ids.size())
+	Game.state.set_mode("lyra", "defend")
+	Game.runner.start("brawl_start")
+	Game.runner.choose(0)
+	steps.append("combat:" + str(combat.visible))
+	combat.autoplay()
+	combat._finish()
+	steps.append("after:" + Game.runner.node.get("id", "map"))
+	while Game.runner.active and Game.runner.view().choices.size() > 0:
+		Game.runner.choose(0)
+	Game.state.flags["brawl_done"] = true
+	Game.runner.start("lyra_backroom")
+	if Game.runner.active:
+		Game.runner.choose(Game.runner.view().choices.size() - 1)
+	steps.append("charm:%d" % Game.state.pc().charm)
+	sheet.open(Game.state)
+	wiki_panel.open("house_moral_die")
+	steps.append("wiki:%d" % Game.state.used_rules.size())
+	var sr := Game.save_game("smoke")
+	var lr := Game.load_game("smoke")
+	steps.append("save:%s load:%s" % [sr.ok, lr.ok])
+	for f in DirAccess.get_files_at(SaveManager.save_dir):
+		DirAccess.remove_absolute(SaveManager.save_dir.path_join(f))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	print("smoke steps: ", ", ".join(steps))
+	var ok: bool = sr.ok and lr.ok and Game.state.party_ids.size() >= 2 and Game.state.used_rules.size() > 5
+	print("SMOKE OK" if ok else "SMOKE FAILED")
+	get_tree().quit(0 if ok else 1)
