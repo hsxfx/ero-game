@@ -61,6 +61,9 @@
    "nyx_arc_done": false,
    "standing_discretion": 0,
    "standing_notoriety": 0,
+   "nyx_leashed": false,
+   "nyx_sold": false,
+   "nyx_freed": false,
    "aldina_at_tower": false,
    "aldina_bound": false,
    "aldina_fallen": false,
@@ -185,7 +188,10 @@
     "wren_stays_isle",
     "nyx_arc_done",
     "standing_discretion",
-    "standing_notoriety"
+    "standing_notoriety",
+    "nyx_leashed",
+    "nyx_sold",
+    "nyx_freed"
    ],
    "characters": [
     "pc_default",

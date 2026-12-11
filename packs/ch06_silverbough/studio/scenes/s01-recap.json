@@ -1214,11 +1214,67 @@
       ],
       "choices": [
         {
+          "id": "rg_nyx_leash",
+          "text": "妮克丝坐在离火最远的树杈上，脚踝上的银链垂下来，碰着结界，滋滋地冒火星。她没唱歌：「合伙人，链子拴得住我，拴不住这堵墙。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "road_cut"
+        },
+        {
+          "id": "rg_nyx_free_stay",
+          "text": "妮克丝倒挂在树枝上，手腕干干净净。「钟碎了以后，我想去哪儿都行。」她拿指尖戳了戳结界，「可我偏要看看这堵墙后面有什么。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "road_cut"
+        },
+        {
           "id": "rg_nyx_with",
           "text": "妮克丝倒挂在树枝上，指尖燃着一小簇紫火，伸手去够结界：「合伙人，它在咬我的指甲。好痒。」",
           "requires": [
             {
               "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
             },
             {
               "flag": "path",
@@ -1243,6 +1299,14 @@
               "companion": "nyx"
             },
             {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
               "flag": "path",
               "eq": "hero"
             }
@@ -1258,12 +1322,56 @@
           "goto": "road_cut"
         },
         {
+          "id": "rg_nyx_sold",
+          "text": "是一只夜鸟。你想起沉钟岛码头上那袋金币——妮克丝如今在谁手里，你没问过。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "road_cut"
+        },
+        {
+          "id": "rg_nyx_flown",
+          "text": "是一只夜鸟。它撞上结界，翻了个跟头，飞走了——像钟碎那天的妮克丝，头也不回。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "road_cut"
+        },
+        {
           "id": "rg_nyx",
           "text": "妮克丝倒挂在树枝上，指尖燃着一小簇紫火，伸手去够结界：「合伙人，它在咬我的指甲。好痒。」",
           "requires": [
             {
               "companion": "nyx",
               "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
             },
             {
               "flag": "nyx_coup",
@@ -1301,6 +1409,14 @@
               "present": false
             },
             {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
               "flag": "nyx_coup",
               "eq": true
             },
@@ -1325,6 +1441,14 @@
               "present": false
             },
             {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
               "flag": "nyx_coup",
               "eq": false
             }
@@ -1339,6 +1463,14 @@
             {
               "companion": "nyx",
               "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
             },
             {
               "flag": "nyx_coup",
