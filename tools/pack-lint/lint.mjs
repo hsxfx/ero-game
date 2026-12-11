@@ -125,6 +125,10 @@ function crossCheck(pack) {
     }
   };
   const numeric = (effects = []) => effects.some((e) => e.op === 'stat' || e.op === 'modifier');
+  const runtimeNumeric = (effects = []) => effects.some((e) => ['stat', 'modifier', 'relationship'].includes(e.op));
+  const ROLES = ['accept', 'refuse', 'alternate'];
+  const proposals = new Set();
+  const refusals = [];
 
   // Graph walk for reachability and per-node checks.
   const edges = new Map();
@@ -152,12 +156,10 @@ function crossCheck(pack) {
       }
       if (node.art && !art.has(node.art)) errors.push(`${where}: unknown art ${node.art}`);
       if (node.next) addGoto(node.next, 'next');
-      let numericHere = numeric(node.onEnter);
       (node.choices ?? []).forEach((ch, i) => {
         const ctx = `choice[${i}]`;
         condRefs(where, ch.requires);
         effectRefs(where, ch.effects);
-        numericHere ||= numeric(ch.effects);
         if (!ch.goto && !ch.check) errors.push(`${where} ${ctx}: needs goto or check`);
         if (ch.goto) addGoto(ch.goto, ctx);
         if (ch.check) {
@@ -180,7 +182,6 @@ function crossCheck(pack) {
           for (const [label, o] of outcomes) {
             addGoto(o.goto, `${ctx} check ${c.id}.${label}`);
             effectRefs(where, o.effects);
-            numericHere ||= numeric(o.effects);
             if (moral && !numeric(o.effects)) errors.push(`${where}: moral branch ${c.id}.${label} has no numeric consequence`);
           }
         }
@@ -194,9 +195,28 @@ function crossCheck(pack) {
       }
       if (node.nsfw) {
         if (!nsfwBeats.has(node.nsfw.beat)) errors.push(`${where}: nsfw beat ${node.nsfw.beat} not in beats table`);
+        const choices = node.choices ?? [];
+        const proposal = choices.length >= 2;
         const list = nsfwNodes.get(node.nsfw.beat) ?? [];
-        list.push({ key, numeric: numericHere });
+        list.push({ key, proposal, numeric: choices.some((ch) => runtimeNumeric(ch.effects) || [ch.check?.success, ch.check?.failure, ...Object.values(ch.check?.branches ?? {})].some((o) => runtimeNumeric(o?.effects))) });
         nsfwNodes.set(node.nsfw.beat, list);
+        if (proposal) {
+          proposals.add(key);
+          const roles = new Set();
+          choices.forEach((ch, i) => {
+            const ctx = `${where} choice[${i}]`;
+            if (!ROLES.includes(ch.role)) return errors.push(`${ctx}: proposal choices need role accept/refuse/alternate`);
+            roles.add(ch.role);
+            if (ch.role !== 'refuse') return;
+            if (ch.requires?.length) errors.push(`${ctx}: refuse must always be available (no requires)`);
+            if (ch.check) errors.push(`${ctx}: refuse must not depend on a roll`);
+            if (ch.effects?.some((e) => e.op === 'stat' && e.target === 'stamina' && e.delta < 0)) errors.push(`${ctx}: refuse must not cost stamina`);
+            if (ch.goto) refusals.push({ ctx, start: ch.goto.includes(':') ? ch.goto : `${scene.id}:${ch.goto}` });
+          });
+          for (const r of ROLES) if (!roles.has(r)) errors.push(`${where}: proposal node needs a ${r} choice`);
+        } else if (choices.some((ch) => ch.role)) {
+          errors.push(`${where}: role is only meaningful on proposal nodes (2+ choices)`);
+        }
       }
       if (!node.end && outs.length === 0) errors.push(`${where}: dead end (no next/choices/encounter/end)`);
       edges.set(key, outs);
@@ -213,6 +233,19 @@ function crossCheck(pack) {
     stack.push(...edges.get(k));
   }
   for (const k of edges.keys()) if (!reachable.has(k)) warnings.push(`unreachable node ${k}`);
+  // Runtime rule: a refusal never routes into an intimate node, even through forced single-path nodes.
+  for (const { ctx, start } of refusals) {
+    const seen = new Set();
+    for (let cur = start; cur && !seen.has(cur); ) {
+      seen.add(cur);
+      if (proposals.has(cur)) {
+        errors.push(`${ctx}: refusal leads into proposal node ${cur}`);
+        break;
+      }
+      const outs = edges.get(cur) ?? [];
+      cur = outs.length === 1 ? outs[0] : null;
+    }
+  }
   const endings = [...reachable].filter((k) => {
     const [s, n] = k.split(':');
     return scenes.get(s).nodes.find((x) => x.id === n).end === 'chapter_complete';
@@ -270,7 +303,7 @@ function crossCheck(pack) {
     for (const p of b.partners) if (!chars.has(p)) errors.push(`nsfw beat ${id}: unknown partner ${p}`);
     const nodes = nsfwNodes.get(id) ?? [];
     if (nodes.length === 0) errors.push(`nsfw beat ${id}: no scene node tagged with it`);
-    for (const n of nodes) if (!n.numeric) errors.push(`nsfw node ${n.key}: intimate nodes need a stat/modifier effect on the node or its choices (runtime rule)`);
+    for (const n of nodes) if (n.proposal && !n.numeric) errors.push(`nsfw node ${n.key}: proposal nodes need a numeric effect on a choice or its outcomes (runtime rule)`);
     if (!nodes.some((n) => reachable.has(n.key))) warnings.push(`nsfw beat ${id}: unreachable`);
   }
   const tagSet = new Set([...nsfwBeats.values()].flatMap((b) => b.tags));

@@ -1,15 +1,15 @@
 {
   "chapter": "ch01_elven_border_tavern",
-  "summary": "人类（或人类外观的炼狱血统）旅人走进精灵边陲小镇荆幕镇的银枝酒馆。母灯的灯芯石被盗：守灯人妮娜瑞尔与腐败副官伊尔薇恩同时向你开价。道德骰在首秀事件与钩子处决定你成为英雄还是恶徒；两线各有专属伙伴走向、引导战、成人向场景与结局。",
+  "summary": "人类（或人类外观的炼狱血统）旅人走进精灵边陲小镇荆幕镇的银枝酒馆。母灯的灯芯石被盗：守灯人梅莉丝与腐败统领雷德里克同时向你开价。道德骰在首秀事件与钩子处决定你成为英雄还是恶徒；两线各有专属伙伴走向、引导战、成人向场景与结局。",
   "paths": [
     {
       "id": "hero",
-      "summary": "追回灯芯石，揭发腐败副官，母灯复明。",
-      "commit": "chk_hook_ninaril good/grey，或 chk_hook_ilvaine good（卧底）→ flag path=hero",
+      "summary": "追回灯芯石，揭发腐败统领，母灯复明。",
+      "commit": "chk_hook_maelis good/grey，或 chk_hook_rhaedric good（卧底）→ flag path=hero",
       "locks": [
         "nsfw_villain_pact",
         "nsfw_honey_trap（夜间二次机会）",
-        "hub_ilvaine",
+        "hub_rhaedric",
         "enc_cellar_patrol"
       ],
       "unlocks": [
@@ -21,8 +21,8 @@
     },
     {
       "id": "villain",
-      "summary": "帮走私者把灯芯石运进林子，收钱，与伊尔薇恩结为共犯。",
-      "commit": "chk_hook_ilvaine evil/grey，或 chk_hook_ninaril evil（双面人）→ flag path=villain",
+      "summary": "帮走私者把灯芯石运进林子，收钱，与雷德里克结为共犯。",
+      "commit": "chk_hook_rhaedric evil/grey，或 chk_hook_maelis evil（双面人）→ flag path=villain",
       "locks": [
         "nsfw_ward_rite",
         "nsfw_tamsin_gratitude",
@@ -32,7 +32,7 @@
       "unlocks": [
         "nsfw_villain_pact",
         "nsfw_honey_trap（夜间）",
-        "hub_ilvaine",
+        "hub_rhaedric",
         "enc_cellar_patrol",
         "费兰人头悬赏"
       ]
@@ -54,7 +54,7 @@
       "order": 15,
       "kind": "branch",
       "title": "边门共谋",
-      "summary": "向腐败副官递钱示好。道德骰决定你是临阵收手、只是行贿，还是被伊尔薇恩相中。",
+      "summary": "向腐败统领递钱示好。道德骰决定你是临阵收手、只是行贿，还是被雷德里克相中。",
       "scene": "s01_border_gate",
       "required": false,
       "path": "any",
@@ -65,7 +65,7 @@
         "branches": {
           "good": "临阵收手，规规矩矩交税（道德+5 声望+2）",
           "grey": "单纯行贿过关（道德-2）",
-          "evil": "伊尔薇恩相中你，递来黑布（道德-8 恶名+3 → ilvaine_contact）"
+          "evil": "雷德里克相中你，递来黑布（道德-8 恶名+3 → rhaedric_contact）"
         }
       }
     },
@@ -74,7 +74,7 @@
       "order": 20,
       "kind": "debut",
       "title": "银枝酒馆首秀",
-      "summary": "进入活树酒馆，结识老板娘妮娜瑞尔，听到母灯变暗与地窖车轮声的传闻。",
+      "summary": "进入活树酒馆，结识老板娘梅莉丝，听到母灯变暗与地窖车轮声的传闻。",
       "scene": "s02_common_room",
       "required": true,
       "path": "any"
@@ -115,7 +115,7 @@
         "branches": {
           "good": "良心发现替她还债（道德+5 声望+3 金-5）",
           "grey": "被喽啰推开嘲笑（恶名+2 道德-3）",
-          "evil": "入伙分赃，被引荐给伊尔薇恩（恶名+10 道德-15 金+8）"
+          "evil": "入伙分赃，被引荐给雷德里克（恶名+10 道德-15 金+8）"
         }
       }
     },
@@ -144,24 +144,24 @@
       "order": 40,
       "kind": "hook",
       "title": "钩子：灯芯石",
-      "summary": "母灯灯芯石被盗。妮娜瑞尔（守灯人）与伊尔薇恩（腐败副官）同时向你开价——这是本章道德线的锁定点。恶名≥25 关闭妮娜瑞尔，声望≥25 关闭伊尔薇恩。",
+      "summary": "母灯灯芯石被盗。梅莉丝（守灯人）与雷德里克（腐败统领）同时向你开价——这是本章道德线的锁定点。恶名≥25 关闭梅莉丝，声望≥25 关闭雷德里克。",
       "scene": "s02_common_room",
       "required": true,
       "path": "any"
     },
     {
-      "id": "b08_hook_ninaril",
+      "id": "b08_hook_maelis",
       "order": 41,
       "kind": "branch",
       "title": "钩子分支：守灯人的委托",
-      "summary": "接受妮娜瑞尔委托。道德骰决定你是真心英雄、佣兵英雄，还是表面答应、暗中准备卖石头的双面人。",
+      "summary": "接受梅莉丝委托。道德骰决定你是真心英雄、佣兵英雄，还是表面答应、暗中准备卖石头的双面人。",
       "scene": "s02_common_room",
       "required": true,
       "path": "hero",
       "moral_die": {
         "weight": 1,
         "lean": "good",
-        "check": "chk_hook_ninaril",
+        "check": "chk_hook_maelis",
         "branches": {
           "good": "path=hero / sincere（道德+5 声望+3）",
           "grey": "path=hero / mercenary（金+5 定金）",
@@ -170,18 +170,18 @@
       }
     },
     {
-      "id": "b09_hook_ilvaine",
+      "id": "b09_hook_rhaedric",
       "order": 42,
       "kind": "branch",
-      "title": "钩子分支：副官的生意",
-      "summary": "进包厢听伊尔薇恩开价。道德骰决定你坚定入伙、为钱勉强入伙，还是假意答应、实为卧底。",
+      "title": "钩子分支：统领的生意",
+      "summary": "进包厢听雷德里克开价。道德骰决定你坚定入伙、为钱勉强入伙，还是假意答应、实为卧底。",
       "scene": "s02_common_room",
       "required": true,
       "path": "villain",
       "moral_die": {
         "weight": 1,
         "lean": "evil",
-        "check": "chk_hook_ilvaine",
+        "check": "chk_hook_rhaedric",
         "branches": {
           "good": "path=hero / infiltrator（道德+5）",
           "grey": "path=villain / reluctant（道德-5 金+10）",
@@ -194,7 +194,7 @@
       "order": 50,
       "kind": "recruit",
       "title": "招募伙伴",
-      "summary": "莉瑞娅（精灵吟游游侠，远程）或玛拉（半兽人野蛮人，前排）二选一。恶徒线上莉瑞娅须被欺瞒（DC14），失败则本章锁定；玛拉两线都会来。",
+      "summary": "莉瑞娅（精灵吟游游侠，远程）或布洛姆（半兽人野蛮人，前排）二选一。恶徒线上莉瑞娅须被欺瞒（DC14），失败则本章锁定；布洛姆两线都会来。",
       "scene": "s03_companions",
       "required": true,
       "path": "any"
@@ -204,7 +204,7 @@
       "order": 60,
       "kind": "side",
       "title": "入夜自由活动",
-      "summary": "午夜前的酒馆：浴房、舞台、赌局、比试、伙伴长谈；英雄线塔姆辛之约，恶徒线伊尔薇恩布置与二次美人计。",
+      "summary": "午夜前的酒馆：浴房、舞台、赌局、比试、伙伴长谈；英雄线塔姆辛之约，恶徒线雷德里克布置与二次美人计。",
       "scene": "s04_evening",
       "required": true,
       "path": "any"
@@ -284,7 +284,7 @@
       "order": 80,
       "kind": "resolution",
       "title": "收束（英雄线）",
-      "summary": "母灯复明，声望+10；守灯人之礼（英雄线独占）与伙伴之夜；第二章钩子：伊尔薇恩与巡林队长法伦。",
+      "summary": "母灯复明，声望+10；守灯人之礼（英雄线独占）与伙伴之夜；第二章钩子：雷德里克与巡林队长法伦。",
       "scene": "s07_aftermath",
       "required": true,
       "path": "hero"
@@ -294,7 +294,7 @@
       "order": 81,
       "kind": "resolution",
       "title": "收束（恶徒线）",
-      "summary": "灯芯石卖进林子，金+40，妮娜瑞尔敌视；与伊尔薇恩的共犯之夜（恶徒线独占）；被骗的莉瑞娅离队成敌。",
+      "summary": "灯芯石卖进林子，金+40，梅莉丝敌视；与雷德里克的共犯之夜（恶徒线独占）；被骗的莉瑞娅离队成敌。",
       "scene": "s07_aftermath",
       "required": true,
       "path": "villain"
@@ -327,12 +327,12 @@
     }
   ],
   "npcs": [
-    "ninaril",
+    "maelis",
     "thalorin",
-    "ilvaine",
+    "rhaedric",
     "tamsin",
-    "aerendil",
-    "seliel",
+    "oswin",
+    "sera",
     "vesna",
     "gorrick",
     "faelan",
@@ -340,7 +340,7 @@
   ],
   "companions": [
     "lyria",
-    "mara"
+    "brom"
   ],
   "checks": [
     {
@@ -355,7 +355,7 @@
       "skill": "insight",
       "dc": 13,
       "scene": "s01_border_gate",
-      "stakes": "[洞察] 盯着副官的钱袋：「那袋子里的黑布，是护林费的收据吗？」"
+      "stakes": "[洞察] 盯着统领的钱袋：「那袋子里的黑布，是护林费的收据吗？」"
     },
     {
       "id": "chk_gate_bloodline",
@@ -380,14 +380,14 @@
         "weight": 1,
         "lean": "evil"
       },
-      "stakes": "[欺瞒·道德骰] 把五枚银币叠在掌心，越过队长直接递给副官，冲她眨眨眼：「我们是同一种人。」"
+      "stakes": "[欺瞒·道德骰] 把五枚银币叠在掌心，越过队长直接递给统领，冲她眨眨眼：「我们是同一种人。」"
     },
     {
       "id": "chk_rumor_insight",
       "skill": "insight",
       "dc": 12,
       "scene": "s02_common_room",
-      "stakes": "[洞察] 观察妮娜瑞尔听到「地窖」时的表情。"
+      "stakes": "[洞察] 观察梅莉丝听到「地窖」时的表情。"
     },
     {
       "id": "chk_debut_intervene",
@@ -412,7 +412,7 @@
       "stakes": "[威吓·道德骰↓恶] 慢悠悠走过去，搭上喽啰的肩：「这种小钱也值得两个人来收？算我一份。」"
     },
     {
-      "id": "chk_hook_ninaril",
+      "id": "chk_hook_maelis",
       "scene": "s02_common_room",
       "moral_die": {
         "weight": 1,
@@ -421,7 +421,7 @@
       "stakes": "[关键选择·道德骰↑善] 走向吧台，听守灯人怎么说。"
     },
     {
-      "id": "chk_hook_ilvaine",
+      "id": "chk_hook_rhaedric",
       "scene": "s02_common_room",
       "moral_die": {
         "weight": 1,
@@ -451,14 +451,14 @@
       "stakes": "[欺瞒] 「我们去地窖抓走私贩子。」（你在撒谎：你是去帮他们运货）"
     },
     {
-      "id": "chk_mara_athletics",
+      "id": "chk_brom_athletics",
       "skill": "athletics",
       "dc": 13,
       "scene": "s03_companions",
       "stakes": "[运动] 把手肘放到吧台上：「那就先打。」"
     },
     {
-      "id": "chk_mara_insight",
+      "id": "chk_brom_insight",
       "skill": "insight",
       "dc": 11,
       "scene": "s03_companions",
@@ -577,7 +577,7 @@
       "skill": "deception",
       "dc": 13,
       "scene": "s06_cellar_fight",
-      "stakes": "[欺瞒] 「妮娜瑞尔让我来帮你们守夜。」（趁他们放松时动手）"
+      "stakes": "[欺瞒] 「梅莉丝让我来帮你们守夜。」（趁他们放松时动手）"
     },
     {
       "id": "chk_villain_calm_lyria",
@@ -630,7 +630,7 @@
     {
       "id": "suspects_deputy",
       "default": false,
-      "meaning": "边门洞察成功：注意到副官钱袋里的黑布"
+      "meaning": "边门洞察成功：注意到统领钱袋里的黑布"
     },
     {
       "id": "bloodline_stirred",
@@ -643,14 +643,14 @@
       "meaning": "在边门威吓卫兵，卫队记恨"
     },
     {
-      "id": "ilvaine_contact",
+      "id": "rhaedric_contact",
       "default": false,
-      "meaning": "与伊尔薇恩的黑市搭上线（边门共谋/入伙勒索/打劫买家）"
+      "meaning": "与雷德里克的黑市搭上线（边门共谋/入伙勒索/打劫买家）"
     },
     {
-      "id": "ninaril_trust",
+      "id": "maelis_trust",
       "default": false,
-      "meaning": "妮娜瑞尔视你为可信者"
+      "meaning": "梅莉丝视你为可信者"
     },
     {
       "id": "tamsin_saved",
@@ -698,9 +698,9 @@
       "meaning": "得知灯芯石失窃"
     },
     {
-      "id": "ninaril_flirted",
+      "id": "maelis_flirted",
       "default": false,
-      "meaning": "与妮娜瑞尔调情（守灯人之礼伏笔）"
+      "meaning": "与梅莉丝调情（守灯人之礼伏笔）"
     },
     {
       "id": "met_lyria",
@@ -708,9 +708,9 @@
       "meaning": "与莉瑞娅谈过"
     },
     {
-      "id": "met_mara",
+      "id": "met_brom",
       "default": false,
-      "meaning": "与玛拉谈过"
+      "meaning": "与布洛姆谈过"
     },
     {
       "id": "lyria_wound_known",
@@ -733,9 +733,9 @@
       "meaning": "莉瑞娅识破并拒绝同行（本章锁定）"
     },
     {
-      "id": "mara_wager_invited",
+      "id": "brom_wager_invited",
       "default": false,
-      "meaning": "玛拉主动邀约赌局"
+      "meaning": "布洛姆主动邀约赌局"
     },
     {
       "id": "done_massage",
@@ -770,12 +770,12 @@
     {
       "id": "done_honey",
       "default": false,
-      "meaning": "已对艾伦迪尔下手（美人计）"
+      "meaning": "已对奥斯温下手（美人计）"
     },
     {
-      "id": "ilvaine_briefed",
+      "id": "rhaedric_briefed",
       "default": false,
-      "meaning": "已听伊尔薇恩布置午夜计划"
+      "meaning": "已听雷德里克布置午夜计划"
     },
     {
       "id": "lyria_promise",
@@ -783,7 +783,7 @@
       "meaning": "向莉瑞娅许诺揪出放冷箭的人"
     },
     {
-      "id": "mara_honor",
+      "id": "brom_honor",
       "default": false,
       "meaning": "许诺替灰獠团出头"
     },
@@ -808,9 +808,9 @@
       "meaning": "得知暗号「灰烬叶」"
     },
     {
-      "id": "seliel_lover",
+      "id": "sera_lover",
       "default": false,
-      "meaning": "与瑟里埃亲密"
+      "meaning": "与瑟拉亲密"
     },
     {
       "id": "wager_score",
@@ -818,19 +818,19 @@
       "meaning": "赌局比分（1 领先 / -1 落后）"
     },
     {
-      "id": "mara_owes_night",
+      "id": "brom_owes_night",
       "default": false,
-      "meaning": "赢下赌局，玛拉欠你一夜"
+      "meaning": "赢下赌局，布洛姆欠你一夜"
     },
     {
-      "id": "mara_tender",
+      "id": "brom_tender",
       "default": false,
-      "meaning": "玛拉温柔线"
+      "meaning": "布洛姆温柔线"
     },
     {
-      "id": "mara_claimed_pc",
+      "id": "brom_claimed_pc",
       "default": false,
-      "meaning": "输掉赌局，被玛拉当众「认领」"
+      "meaning": "输掉赌局，被布洛姆当众「认领」"
     },
     {
       "id": "lyria_suspect_named",
@@ -848,9 +848,9 @@
       "meaning": "梦中与炼狱存在立契"
     },
     {
-      "id": "robbed_aerendil",
+      "id": "robbed_oswin",
       "default": false,
-      "meaning": "美人计得手，抢了艾伦迪尔"
+      "meaning": "美人计得手，抢了奥斯温"
     },
     {
       "id": "knows_buyer",
@@ -873,9 +873,9 @@
       "meaning": "戈里克结局：jailed/dead/fled"
     },
     {
-      "id": "knows_ilvaine_buyer",
+      "id": "knows_rhaedric_buyer",
       "default": false,
-      "meaning": "得知伊尔薇恩是买家"
+      "meaning": "得知雷德里克是买家"
     },
     {
       "id": "faelan_witness",
@@ -898,9 +898,9 @@
       "meaning": "莉瑞娅识破背叛（第二章敌对）"
     },
     {
-      "id": "owes_ilvaine",
+      "id": "owes_rhaedric",
       "default": false,
-      "meaning": "被伊尔薇恩捞出牢，欠她人情"
+      "meaning": "被雷德里克捞出牢，欠她人情"
     },
     {
       "id": "lantern_restored",
@@ -923,14 +923,24 @@
       "meaning": "灯芯石被卖进林子"
     },
     {
-      "id": "ninaril_hostile",
+      "id": "maelis_hostile",
       "default": false,
-      "meaning": "妮娜瑞尔敌视你"
+      "meaning": "梅莉丝敌视你"
     },
     {
-      "id": "ilvaine_lover",
+      "id": "rhaedric_lover",
       "default": false,
-      "meaning": "与伊尔薇恩结为共犯情人"
+      "meaning": "与雷德里克结为共犯情人"
+    },
+    {
+      "id": "brom_wager_waived",
+      "default": false,
+      "meaning": "赢了赌局却把赌账一笔勾销"
+    },
+    {
+      "id": "knows_cellar_count",
+      "default": false,
+      "meaning": "瑟拉透露：今晚地窖里有四个走私贩子"
     }
   ],
   "relationships": [
@@ -943,21 +953,21 @@
       }
     },
     {
-      "npc": "mara",
+      "npc": "brom",
       "start": 0,
       "thresholds": {
         "10": "伙伴之夜"
       }
     },
     {
-      "npc": "ninaril",
+      "npc": "maelis",
       "start": 0,
       "thresholds": {
         "15": "守灯人之礼"
       }
     },
     {
-      "npc": "ilvaine",
+      "npc": "rhaedric",
       "start": 0,
       "thresholds": {
         "10": "共犯候选"
@@ -971,7 +981,7 @@
       }
     },
     {
-      "npc": "seliel",
+      "npc": "sera",
       "start": 0,
       "thresholds": {
         "10": "后台"
@@ -985,7 +995,7 @@
       }
     },
     {
-      "npc": "aerendil",
+      "npc": "oswin",
       "start": 0,
       "thresholds": {}
     },
@@ -1032,10 +1042,10 @@
       ]
     },
     {
-      "id": "nsfw_seliel_dance",
+      "id": "nsfw_sera_dance",
       "title": "舞台之舞",
       "partners": [
-        "seliel"
+        "sera"
       ],
       "tags": [
         "exhibition",
@@ -1048,7 +1058,7 @@
       ],
       "scene": "s05_nsfw_beats",
       "path": "any",
-      "consent": "瑟里埃公开邀约上台；后台的银链束缚由他提出、主角选择前往。",
+      "consent": "瑟拉公开邀约上台；后台的银链束缚由她提出、主角选择前往。",
       "mechanic": "表演 DC13（魅力适用）或杂技 DC14；成功得暗号与先攻补正，失败被当众「展示」；成功后可去后台。",
       "numericHooks": [
         "charm +3~12",
@@ -1059,10 +1069,10 @@
       ]
     },
     {
-      "id": "nsfw_mara_wager",
+      "id": "nsfw_brom_wager",
       "title": "后院脱衣赌局",
       "partners": [
-        "mara"
+        "brom"
       ],
       "tags": [
         "wager",
@@ -1077,13 +1087,13 @@
       ],
       "scene": "s05_nsfw_beats",
       "path": "any",
-      "consent": "赌注在开局前讲明且以双方乐意为前提；酒是甜蜜酒，不会醉倒；输家在最后仍可说不，玛拉会当场取消赌账。",
+      "consent": "赌注在开局前讲明且以双方乐意为前提；酒是甜蜜酒，不会醉倒；输家在最后仍可说不，布洛姆会当场取消赌账。",
       "mechanic": "运动 DC14 掰手腕 + 体质豁免 DC12/14 拼酒；输掉会大幅消耗体力（平衡器 wager_lost 场景）。",
       "numericHooks": [
         "stamina -10~-80",
         "charm +4~6",
         "intimidation +2（本章）",
-        "mara attack +1（1场战斗）",
+        "brom attack +1（1场战斗）",
         "ability:int/wis -1（短休）"
       ]
     },
@@ -1172,7 +1182,7 @@
       "id": "nsfw_honey_trap",
       "title": "美人计",
       "partners": [
-        "aerendil"
+        "oswin"
       ],
       "tags": [
         "honey_trap",
@@ -1189,7 +1199,7 @@
       "exclusiveWith": [
         "nsfw_tamsin_gratitude"
       ],
-      "consent": "艾伦迪尔是主动求欢的成年人，对性行为完全自愿；他被欺骗的是主角的动机（为了钱袋），而非性本身。",
+      "consent": "奥斯温是主动求欢的成年人，对性行为完全自愿；他被欺骗的是主角的动机（为了钱袋），而非性本身。",
       "mechanic": "欺瞒 DC13（魅力适用）+ 道德骰↓恶；恶=抢劫得手，灰=真心一夜，善=只套情报。",
       "numericHooks": [
         "gold +30",
@@ -1204,7 +1214,7 @@
       "id": "nsfw_ward_rite",
       "title": "守灯人之礼",
       "partners": [
-        "ninaril"
+        "maelis"
       ],
       "tags": [
         "ritual",
@@ -1219,20 +1229,20 @@
       "exclusiveWith": [
         "nsfw_villain_pact"
       ],
-      "consent": "妮娜瑞尔事先说明并强调「随时可以喊停」，主角明确答应。",
-      "mechanic": "英雄线、妮娜瑞尔好感≥15；体质豁免 DC12 撑住仪式。",
+      "consent": "梅莉丝事先说明并强调「随时可以喊停」，主角明确答应。",
+      "mechanic": "英雄线、梅莉丝好感≥15；体质豁免 DC12 撑住仪式。",
       "numericHooks": [
         "ac +1（本章）或 temp_hp +3",
         "charm +3~5",
         "stamina -25~-40",
-        "relationship ninaril +10~15"
+        "relationship maelis +10~15"
       ]
     },
     {
       "id": "nsfw_villain_pact",
       "title": "共犯之夜",
       "partners": [
-        "ilvaine"
+        "rhaedric"
       ],
       "tags": [
         "criminal_lovers",
@@ -1246,7 +1256,7 @@
       "exclusiveWith": [
         "nsfw_ward_rite"
       ],
-      "consent": "双方自愿同意：伊尔薇恩等主角自己决定（「我要的是同伙，不是玩具」），主角明确说「我要」；粗暴是双方都想要的权力游戏。",
+      "consent": "双方自愿同意：雷德里克等主角自己决定（「我要的是同伙，不是玩具」），主角明确说「我要」；粗暴是双方都想要的权力游戏。",
       "mechanic": "恶徒线交货后；接受得共犯补正，试探则延后。",
       "numericHooks": [
         "skill:deception/sleight_of_hand +2（本章）",
@@ -1260,7 +1270,7 @@
       "title": "伙伴之夜",
       "partners": [
         "lyria",
-        "mara"
+        "brom"
       ],
       "tags": [
         "romance",
@@ -1283,28 +1293,28 @@
     }
   ],
   "art_slots": [
-    "aerendil.portrait",
+    "oswin.portrait",
     "bathhouse.scene_bg",
     "ember_dream.scene_bg",
     "faelan.portrait",
     "gorrick.portrait",
-    "ilvaine.bust",
-    "ilvaine.portrait",
+    "rhaedric.bust",
+    "rhaedric.portrait",
     "lyria.bust",
     "lyria.full",
     "lyria.portrait.blush",
     "lyria.portrait.smile",
-    "mara.bust",
-    "mara.full",
-    "mara.portrait",
-    "ninaril.bust",
-    "ninaril.portrait",
+    "brom.bust",
+    "brom.full",
+    "brom.portrait",
+    "maelis.bust",
+    "maelis.portrait",
     "pc_default.bust",
     "pc_default.full",
     "pc_default.portrait",
     "pc_default.portrait.smile",
-    "seliel.bust",
-    "seliel.portrait",
+    "sera.bust",
+    "sera.portrait",
     "tamsin.portrait",
     "tavern_backyard.scene_bg.night",
     "tavern_cellar.scene_bg",

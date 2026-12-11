@@ -1,21 +1,23 @@
 {
-  "id": "aerendil",
+  "id": "oswin",
   "kind": "npc",
-  "name": "艾伦迪尔",
-  "nameEn": "Aerendil",
-  "age": 203,
-  "ancestry": "high_elf",
+  "name": "奥斯温",
+  "nameEn": "Oswin",
+  "age": 45,
+  "ancestry": "human",
   "appearance": {
-    "summary": "过路的精灵丝绸商，成年男性，外表三十多岁。浅金长发松松束着，十根手指戴了七枚戒指，丝袍领口开得很低。出了名的风流，也出了名的有钱。",
-    "humanLooking": false,
+    "summary": "在边境往来的人类掮客兼线人，成年男性，外表四十五岁上下。细八字胡加山羊胡，梅子色连帽长外套，手上好几枚戒指，随身带一本皮面账簿。出了名的风流，也出了名的消息灵通。",
+    "humanLooking": true,
     "tags": [
-      "elf",
+      "human",
       "adult",
       "male",
-      "merchant",
-      "libertine",
+      "mustache",
+      "goatee",
+      "plum_coat",
       "rings",
-      "silk_robe"
+      "ledger",
+      "informant"
     ]
   },
   "role": "none",
@@ -34,7 +36,7 @@
     "insight",
     "history"
   ],
-  "personality": "把「短命种」当作有趣的异国情调，喜欢被人类撩拨，也喜欢炫耀。他的钱袋里装着买家给走私者的预付款——他是灯芯石的下家之一，自己却以为只是在买「古董」。",
+  "personality": "把消息当货卖，买家和卖家他都认识。喜欢被人撩拨，也喜欢炫耀。他的钱袋里装着买家给走私者的预付款——以及一本记着所有人把柄的账簿。",
   "voice": {
     "style": "慵懒、炫耀、喜欢用「亲爱的」。",
     "samples": [
@@ -48,7 +50,7 @@
     "炫耀与被崇拜"
   ],
   "artSlots": [
-    "aerendil.portrait"
+    "oswin.portrait"
   ],
   "tags": [
     "mark",

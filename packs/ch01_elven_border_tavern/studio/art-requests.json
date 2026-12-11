@@ -4,16 +4,6 @@
   "note": "Slots referenced by chapter 1 game data that art/art_slots.json does not provide yet. Same entry shape as the art manifest with status=needed; the art pipeline moves an entry into art/art_slots.json when it selects a file, and pack-lint warns on duplicates.",
   "slots": [
     {
-      "id": "aerendil.portrait",
-      "subject": "aerendil",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "风流的精灵丝绸商，成年男性，外表三十多岁，浅金长发松束，七枚戒指，低领丝袍",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
       "id": "bathhouse.scene_bg",
       "subject": "bathhouse",
       "type": "scene_bg",
@@ -30,28 +20,8 @@
       "description": "余烬之梦：没有墙的黑曜石房间，飘浮的余烬，暖红暗光（梦境，无人物）"
     },
     {
-      "id": "faelan.portrait",
-      "subject": "faelan",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "老实的门卫军士，成年精灵男性，棕发战士辫，刻着誓言的盾牌",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "gorrick.portrait",
-      "subject": "gorrick",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "走私打手头目，成年人类男性，约四十岁，光头，下巴铁护板，满臂刀疤，铆钉皮甲",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "ilvaine.bust",
-      "subject": "ilvaine",
+      "id": "rhaedric.bust",
+      "subject": "rhaedric",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -60,18 +30,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ilvaine.portrait",
-      "subject": "ilvaine",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "腐败的门卫副官，成年精灵女性，外表约三十岁，黑发齐下颌别在耳后；值勤穿银绿胸甲，下班穿墨绿高开衩长裙，腰挂匕首，一边嘴角上扬的笑",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "mara.bust",
-      "subject": "mara",
+      "id": "brom.bust",
+      "subject": "brom",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -80,28 +40,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "mara.full",
-      "subject": "mara",
-      "type": "full",
-      "status": "needed",
-      "prompt_template": "character_full",
-      "description": "看场人伙伴，成年半兽人女性，约二十九岁，高大结实，灰绿皮肤，小獠牙，黑发剃短一侧，肩上褪色团徽纹身，巨斧",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "mara.portrait",
-      "subject": "mara",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "看场人伙伴，成年半兽人女性，约二十九岁，高大结实，灰绿皮肤，小獠牙，黑发剃短一侧，肩上褪色团徽纹身，巨斧",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "ninaril.bust",
-      "subject": "ninaril",
+      "id": "maelis.bust",
+      "subject": "maelis",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -110,42 +50,12 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ninaril.portrait",
-      "subject": "ninaril",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "银枝酒馆老板娘，成年高等精灵女性，外表三十岁上下，金发盘起插银叶簪，深绿围裙，手腕细小符文刺青",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "seliel.bust",
-      "subject": "seliel",
+      "id": "sera.bust",
+      "subject": "sera",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
       "description": "驻场舞者，成年精灵男性，外表二十多岁、身形柔韧、长睫毛，耳尖缀细铃，薄纱长裤与缠腕银链",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "seliel.portrait",
-      "subject": "seliel",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "驻场舞者，成年精灵男性，外表二十多岁、身形柔韧、长睫毛，耳尖缀细铃，薄纱长裤与缠腕银链",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "tamsin.portrait",
-      "subject": "tamsin",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "女侍，成年人类女性，二十六岁，红褐色蓬松马尾，鼻梁雀斑，围裙，个子不高",
       "adult_verified": false,
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
@@ -194,42 +104,12 @@
       "description": "二楼包厢夜景：厚帘、软榻、丝绸、烛光、散落的金币"
     },
     {
-      "id": "thalorin.portrait",
-      "subject": "thalorin",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "门卫队长，成年精灵男性，黑发束紧，银绿制式胸甲，眼神冷",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
       "id": "thornveil_gate.scene_bg",
       "subject": "thornveil_gate",
       "type": "scene_bg",
       "status": "needed",
       "prompt_template": "scene_bg",
       "description": "精灵边陲小镇的边门：两株合抱银皮树之间的木门，头顶古木枝条成拱，悬挂淡青色结界灯，黄昏，门前排着商队"
-    },
-    {
-      "id": "vesna.bust",
-      "subject": "vesna",
-      "type": "bust",
-      "status": "needed",
-      "prompt_template": "character_bust",
-      "description": "浴房按摩师，成年人类女性，约三十四岁，丰腴、手臂有力，栗色卷发包布巾，袖子挽到肩",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "vesna.portrait",
-      "subject": "vesna",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "浴房按摩师，成年人类女性，约三十四岁，丰腴、手臂有力，栗色卷发包布巾，袖子挽到肩",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
     }
   ]
 }

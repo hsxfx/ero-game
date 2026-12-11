@@ -1,43 +1,45 @@
 {
-  "id": "mara",
+  "id": "brom",
   "kind": "companion",
-  "name": "玛拉·霍尔特",
-  "nameEn": "Mara Holt",
-  "age": 29,
-  "ancestry": "half_orc",
+  "name": "布洛姆·霍尔特",
+  "nameEn": "Brom Holt",
+  "age": 38,
+  "ancestry": "human",
   "appearance": {
-    "summary": "成年半兽人女佣兵，银枝酒馆的看场人。高大结实，灰绿色皮肤，下獠牙小巧，黑发剃短一侧。肩膀上纹着一圈已经褪色的佣兵团徽，笑起来很大声。",
-    "humanLooking": false,
+    "summary": "成年人类男佣兵，银枝酒馆的看场人，外表三十八岁上下。肌肉结实，灰白相间的络腮胡，眉骨上一道旧疤，左肩一块钢制护肩，腰间系红腰带，背一柄双手巨斧。笑起来很大声。",
+    "humanLooking": true,
     "tags": [
-      "half_orc",
+      "human",
       "adult",
+      "male",
       "muscular",
-      "undercut",
-      "barbarian",
+      "beard",
+      "brow_scar",
+      "pauldron",
+      "red_sash",
       "greataxe"
     ]
   },
   "class": {
-    "id": "barbarian",
+    "id": "fighter",
     "level": 1,
     "features": [
-      "Rage (2/长休, +2 近战伤害, 钝/穿/砍抗性)",
-      "Unarmored Defense",
-      "Relentless Endurance (半兽人)"
+      "Fighting Style: Great Weapon Fighting",
+      "Second Wind (1d10+1, 附赠动作, 短休恢复)"
     ]
   },
   "role": "tank",
   "abilities": {
     "str": 17,
-    "dex": 13,
+    "dex": 12,
     "con": 16,
-    "int": 8,
+    "int": 9,
     "wis": 11,
     "cha": 10
   },
   "proficiencyBonus": 2,
-  "ac": 14,
-  "hp": 15,
+  "ac": 16,
+  "hp": 13,
   "speed": 30,
   "saves": [
     "str",
@@ -53,7 +55,7 @@
       "toHit": 5,
       "damage": "1d12+3",
       "damageType": "slashing",
-      "notes": "狂暴时 +2 伤害"
+      "notes": "巨武器战斗风格"
     },
     {
       "name": "手斧（投掷）",
@@ -68,27 +70,19 @@
     "ai": "companion",
     "preferRanged": false,
     "targeting": "threat",
-    "rage": {
-      "uses": 2,
-      "damageBonus": 2,
-      "resist": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
-      ]
-    },
-    "relentlessEndurance": true,
     "orders": [
       "follow",
       "attack",
       "defend"
-    ]
+    ],
+    "secondWind": "1d10+1",
+    "secondWindUses": 1
   },
   "resources": {
     "stamina": 10,
     "staminaMax": 10
   },
-  "personality": "她原来的佣兵团在边境被精灵巡林队「误伤」到只剩她一个。她留在精灵镇当看场人，是为了等一个能让她名正言顺进林子讨说法的理由。豪爽、贪酒、对喜欢的人毫不掩饰。",
+  "personality": "他原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩他一个。他留在精灵镇当看场人，是为了等一个能名正言顺进林子讨说法的理由。豪爽、贪酒、对喜欢的人毫不掩饰。",
   "voice": {
     "style": "大嗓门、粗口、爱打赌；认真时声音会突然压低。",
     "samples": [
@@ -104,14 +98,15 @@
     "公开的宣示"
   ],
   "artSlots": [
-    "mara.portrait",
-    "mara.bust",
-    "mara.full"
+    "brom.portrait",
+    "brom.bust",
+    "brom.full"
   ],
   "tags": [
     "recruitable",
     "bouncer",
-    "frontline"
+    "frontline",
+    "fighter"
   ],
   "values": {
     "law_chaos": -1
