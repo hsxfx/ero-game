@@ -113,7 +113,7 @@ Explicit CG slots are declared as `needed` (rating `explicit`, `consent: true`):
 
 - Rhaedric re-roll at ~7 heads with cleaner shading.
 - Explicit CGs (`needed`) from a pipeline that supports them, with the same review.
-- Expressions: `annoyed`/`sad` for the new romanceables; `angry` for Rhaedric.
+- Expressions: `angry` for Rhaedric.
 - Bust slots for the new cast.
 
 ## Round 9 — romance and path CGs, locations, UI
@@ -139,3 +139,25 @@ Explicit cuts stay `needed` as `<beat>.cg.explicit`.
 | `faelan_portrait_v1`, `gorrick_portrait_v1`, `thalorin_portrait_v1` | **Selected** | Match the chapter descriptions |
 | `vesna_bust_v1`, `vesna_portrait_v1` | **Selected** | Full-figured adult ~34; the portrait is drawn from the bust plus a framing reference |
 | `aerendil_portrait_v1` | Candidate (not committed) | On hold pending the cast mapping |
+
+## Round 11 — chapter backgrounds and full expression sets
+
+Picked with `tools/art-pipeline/art.mjs pick`. Every candidate is logged in
+`packs/ch01_elven_border_tavern/art/candidates.json`.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `bg_tavern_interior_night_v1` | **Selected** → `tavern_interior.scene_bg.night` | Same composition as the selected interior: lamps dimmed, hearth down to embers, teal ward light at the windows |
+| `bg_{bathhouse,ember_dream,tavern_cellar,thornveil_gate}_v1` | **Selected** (1080p) | Gate: the caravan is an empty wagon, so the background has no people |
+| `bg_{tavern_backyard,tavern_courtyard,tavern_private_room}_night_v1` | **Selected** (1080p) | The private room shows a bed rather than a daybed, but keeps the candles, curtains and scattered coins |
+| `{lyria}_portrait_{sad,surprised}_v1` | **Selected** | Completes neutral/smile/blush/annoyed/sad/surprised |
+| `{maelis,sera,aldina,nyx}_portrait_{annoyed,sad,surprised}_v1` | **Selected** | Same face, outfit and framing as each base portrait; all adult faces |
+| `{tamsin,vesna,brom}_portrait_{smile,blush,annoyed,sad,surprised}_v1` | **Selected** | Brom takes over Mara's companion-night route. His blush is strong but readable |
+| `rhaedric_bust_v1`, `maelis_bust_v1` | Rejected | Framed to the knee, not head to waist |
+| `rhaedric_bust_v2`, `maelis_bust_v2`, `brom_bust_v1`, `sera_bust_v1` | **Selected** | Busts requested by the chapter cast mapping (#12). The look follows the drawn character: the request briefs still describe the replaced cast |
+
+The romanceable cast after the chapter mapping (ninaril → maelis, seliel → sera,
+mara → brom) now has the full six-expression portrait set: lyria, maelis,
+sera, aldina, nyx, tamsin, vesna and brom. Skipped per the cast decision:
+ninaril, ilvaine, aerendil, seliel and mara, which the chapter follow-up maps
+onto cast that is already drawn.

@@ -1108,6 +1108,584 @@
       "prompt_template": "character_portrait",
       "adult_verified": true,
       "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "tavern_interior.scene_bg.night",
+      "subject": "tavern_interior",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_interior__scene_bg__night__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "bathhouse.scene_bg",
+      "subject": "bathhouse",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/bathhouse__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "ember_dream.scene_bg",
+      "subject": "ember_dream",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/ember_dream__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "tavern_cellar.scene_bg",
+      "subject": "tavern_cellar",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/tavern_cellar__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "thornveil_gate.scene_bg",
+      "subject": "thornveil_gate",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/thornveil_gate__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "tavern_backyard.scene_bg.night",
+      "subject": "tavern_backyard",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_backyard__scene_bg__night__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "tavern_courtyard.scene_bg.night",
+      "subject": "tavern_courtyard",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_courtyard__scene_bg__night__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "tavern_private_room.scene_bg.night",
+      "subject": "tavern_private_room",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/tavern_private_room__scene_bg__night__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
+    },
+    {
+      "id": "lyria.portrait.sad",
+      "subject": "lyria",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/lyria/lyria__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "lyria.portrait.surprised",
+      "subject": "lyria",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/lyria/lyria__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait.annoyed",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait.sad",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "maelis.portrait.surprised",
+      "subject": "maelis",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/maelis/maelis__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait.annoyed",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait.sad",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "sera.portrait.surprised",
+      "subject": "sera",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/sera/sera__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait.annoyed",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait.sad",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "aldina.portrait.surprised",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait.annoyed",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait.sad",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "nyx.portrait.surprised",
+      "subject": "nyx",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/nyx/nyx__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "tamsin.portrait.smile",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "tamsin.portrait.blush",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "tamsin.portrait.annoyed",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "tamsin.portrait.sad",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "tamsin.portrait.surprised",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "vesna.portrait.smile",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "vesna.portrait.blush",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "vesna.portrait.annoyed",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "vesna.portrait.sad",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "vesna.portrait.surprised",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait.smile",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait.blush",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait.annoyed",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait.sad",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "brom.portrait.surprised",
+      "subject": "brom",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/brom/brom__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true
+    },
+    {
+      "id": "rhaedric.bust",
+      "subject": "rhaedric",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/rhaedric/rhaedric__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+    },
+    {
+      "id": "maelis.bust",
+      "subject": "maelis",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/maelis/maelis__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+    },
+    {
+      "id": "brom.bust",
+      "subject": "brom",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/brom/brom__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+    },
+    {
+      "id": "sera.bust",
+      "subject": "sera",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/sera/sera__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
     }
   ]
 }

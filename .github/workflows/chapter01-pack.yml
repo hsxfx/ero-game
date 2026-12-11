@@ -32,6 +32,10 @@ jobs:
         run: node tools/pack-lint/lint.mjs packs/ch01_elven_border_tavern/studio
       - name: Runtime export is up to date
         run: node tools/pack-export/export.mjs packs/ch01_elven_border_tavern/studio --check
+      - name: Art pipeline tests and art check
+        run: |
+          node --test tools/art-pipeline/art.test.mjs
+          node tools/art-pipeline/art.mjs check packs/ch01_elven_border_tavern
       - name: Balancer gates
         run: node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
       - uses: actions/setup-python@v5

@@ -84,6 +84,11 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 | `rhaedric` | Antagonist, corrupt border captain (elf) | Adult elven man who looks ~45, black hair with silver temples, violet eyes, dark teal thorned armor, fur-collared cape, curved saber |
 | `aldina` | Heroic-path paladin (human), recruitable + romanceable | Adult woman ~30, golden ponytail, blue eyes, silver plate, sun tabard (no text), blue cape, sunburst shield |
 | `nyx` | Evil-path cultist sorceress (tiefling), recruitable + romanceable | Adult woman ~30, lavender skin, curved black horns, spaded tail, dark purple waves, gold eyes, black/crimson robe, violet flame |
+| `tamsin` | Barmaid (human), romanceable | Adult woman ~26, auburn fluffy ponytail, freckles, cream blouse + apron, charcoal pencil |
+| `vesna` | Bathhouse masseuse (human), romanceable | Adult woman ~34, curvy, strong arms, chestnut curls in a headscarf, linen wrap, sleeves rolled to the shoulder |
+| `faelan` | Honest gate sergeant (elf) | Adult elven man (looks late 20s), brown warrior braid, silver-green guard armor, oath-engraved shield (no text) |
+| `gorrick` | Smuggler boss (human) | Adult man ~41, bald, iron jaw plate, scarred arms, studded leather |
+| `thalorin` | Gate captain (elf) | Adult elven man (looks ~40), black hair tied back, cold eyes, polished silver-green breastplate |
 | `tavern_exterior` | Scene | Timber + pale stone elven inn, curved roof with leaf carvings, crescent-moon-and-cup sign (no text), ivy with lilac flowers, palisade and watchtower, pine forest, dusk |
 | `tavern_interior` | Scene | Living-wood pillars, curved bar with bottles, round tables, stone hearth, lute on small stage, curved stairs, round night windows |
 

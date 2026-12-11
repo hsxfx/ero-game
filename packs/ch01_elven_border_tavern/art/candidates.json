@@ -1,0 +1,694 @@
+{
+  "schema": "ero-game.art_candidates/1",
+  "pack_id": "ch01_elven_border_tavern",
+  "candidates": [
+    {
+      "id": "tavern_interior.scene_bg.night",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_tavern_interior_night_v1.jpg",
+      "sha256": "fb8b0649c855ee58aeed61f80e4e8d809c0d5696c3821b927f52a017a28b5664",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same clean flat-shaded anime background style as the reference image, but at night: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open foreground for character sprites. No people, no text. Brief: 银枝酒馆大堂（夜间版本）：飞蛾灯调暗、壁炉余火、窗外结界灯青光；与已选定 tavern_interior.scene_bg 同构图",
+      "references": [
+        "bg/tavern_interior__scene_bg__v3.jpg"
+      ],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:45.689Z",
+      "status": "picked"
+    },
+    {
+      "id": "bathhouse.scene_bg",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_bathhouse_v1.jpg",
+      "sha256": "4865ad779d7aa82a37e01fc11a5d7eed92580c1f709dad3cffc26f93403b6625",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide interior shot, no characters. 半埋地下的石砌温泉浴房：树根间渗出温泉、水汽、石台、布巾，暖光. Time: late afternoon. Lighting: soft warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:46.680Z",
+      "status": "picked"
+    },
+    {
+      "id": "ember_dream.scene_bg",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_ember_dream_v1.jpg",
+      "sha256": "72e1863163c2bbe416d27f95ae02c97e04a73f60c027eefb7392b34fecbe847d",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide interior shot, no characters. 余烬之梦：没有墙的黑曜石房间，飘浮的余烬，暖红暗光（梦境，无人物）. Time: late afternoon. Lighting: soft warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:47.352Z",
+      "status": "picked"
+    },
+    {
+      "id": "tavern_cellar.scene_bg",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_tavern_cellar_v1.jpg",
+      "sha256": "32b3877d114867cded6564e7d25cc9f67059182e3b7bfdaef54c89e2f9c88988",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide interior shot, no characters. 酒馆地窖：树根之间的酒桶墙、窄楼梯、被树根顶歪的老地道木门，昏暗油灯. Time: late afternoon. Lighting: soft warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:47.938Z",
+      "status": "picked"
+    },
+    {
+      "id": "thornveil_gate.scene_bg",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_thornveil_gate_v1.jpg",
+      "sha256": "8d0263028e0f076b5c008c5640254864c90f0d253f3b1968128c67c9d902cb24",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide exterior shot, no characters. 精灵边陲小镇的边门：两株合抱银皮树之间的木门，头顶古木枝条成拱，悬挂淡青色结界灯，黄昏，门前排着商队. Time: late afternoon. Lighting: soft warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:48.557Z",
+      "status": "picked"
+    },
+    {
+      "id": "tavern_backyard.scene_bg.night",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_tavern_backyard_night_v1.jpg",
+      "sha256": "3b910ce3944ed1a97a6142824eb629d07bf86ba2f3dc404ef57766d058fc9a6c",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide exterior shot, no characters. 酒馆后院夜景：火盆、橡木赌桌、干草棚、树根间的温泉浴房入口. Time: night. Lighting: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:49.979Z",
+      "status": "picked"
+    },
+    {
+      "id": "tavern_courtyard.scene_bg.night",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_tavern_courtyard_night_v1.jpg",
+      "sha256": "5a8eabe6fc52096279a0febdc8ccffdcda28f738888b1d72d0354d7d9f846a56",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide exterior shot, no characters. 酒馆中庭夜景：月光下的老银皮树、草地、练习用木棍. Time: night. Lighting: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:37:59.740Z",
+      "status": "picked"
+    },
+    {
+      "id": "tavern_private_room.scene_bg.night",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bg_tavern_private_room_night_v1.jpg",
+      "sha256": "a3b8c38db5f6e576926cd1b4b02649da143b7b90048a7c8e8d55357fb5f3a8fc",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Anime visual novel background, clean and simplified. Clean flat-shaded anime background style with simple soft gradients and clean shape blocks, reduced fine texture and clutter, soft pastel palette. Wide interior shot, no characters. 二楼包厢夜景：厚帘、软榻、丝绸、烛光、散落的金币. Time: night. Lighting: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Lanczos upscale of the selected 16:9 candidate.",
+      "at": "2026-12-11T10:38:00.456Z",
+      "status": "picked"
+    },
+    {
+      "id": "lyria.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/lyria_portrait_sad_v1.jpg",
+      "sha256": "71d1fcc0f9ae828ee1c1b13a36db90809778331dd30146e0a6daba69bed7c79f",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult elven woman around 28 years old: mature adult face, womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/lyria/lyria__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:01.121Z",
+      "status": "picked"
+    },
+    {
+      "id": "lyria.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/lyria_portrait_surprised_v1.jpg",
+      "sha256": "866acf8a8d231514a698ebfa796ae986a4847c755136742fcb09fab4d298eaee",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult elven woman around 28 years old: mature adult face, womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/lyria/lyria__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:01.957Z",
+      "status": "picked"
+    },
+    {
+      "id": "maelis.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/maelis_portrait_annoyed_v1.jpg",
+      "sha256": "ba587b9a12dfdf94ab1a64b8f2f20c4da7460c29f3050aa83bf85d0f2d6e416d",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult elven woman around 40 years old: fine smile lines, mature womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/maelis/maelis__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:03.358Z",
+      "status": "picked"
+    },
+    {
+      "id": "maelis.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/maelis_portrait_sad_v1.jpg",
+      "sha256": "923328660b07507f3c364312689c91274c9f0db9a1e98a6d93e49addd64b7458",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult elven woman around 40 years old: fine smile lines, mature womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/maelis/maelis__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:05.504Z",
+      "status": "picked"
+    },
+    {
+      "id": "maelis.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/maelis_portrait_surprised_v1.jpg",
+      "sha256": "038923d0b1c3bd80cf9833968f2aff0862f3ac781658c0848923f61f4d4d08e3",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult elven woman around 40 years old: fine smile lines, mature womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/maelis/maelis__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:06.052Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/sera_portrait_annoyed_v1.jpg",
+      "sha256": "336740586ac7bfc328c76c144181a5ab502bd76b4e75cbb21c7a5589f075a218",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult half-elf woman around 27 years old: eyeliner and red lipstick, mature adult face. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/sera/sera__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:06.614Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/sera_portrait_sad_v1.jpg",
+      "sha256": "a704717c46b4b32d60802cf92e801464cdf4b8dcb49422ca9f2c31c6fbe0c95e",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult half-elf woman around 27 years old: eyeliner and red lipstick, mature adult face. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/sera/sera__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:07.335Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/sera_portrait_surprised_v1.jpg",
+      "sha256": "589fb58ac5e0d8ec31054a0b0359eb9d5e4d8c6be8b20fad4fdd3650df052051",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult half-elf woman around 27 years old: eyeliner and red lipstick, mature adult face. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/sera/sera__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:07.950Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/aldina_portrait_annoyed_v1.jpg",
+      "sha256": "613d99169eef9cb5c05eb80fd22e7471d8c6407f212f9409465d293a283c5800",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 30 years old: mature adult face, athletic build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:08.619Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/aldina_portrait_sad_v1.jpg",
+      "sha256": "67d0c0485bff46167ef8c3897eda19f713170a0a05ac05d1bcac0a0600a34f50",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 30 years old: mature adult face, athletic build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:09.103Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/aldina_portrait_surprised_v1.jpg",
+      "sha256": "46e3cbbd33d6131b71ba46cae411461cbe6fb688d3ca5aa6ebf1ea1e14601f40",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 30 years old: mature adult face, athletic build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:09.755Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/nyx_portrait_annoyed_v1.jpg",
+      "sha256": "ccbc73e6480cab184c9a5751f2eaa086556f93537b0c10e003384a1dbc68da64",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult tiefling woman around 30 years old: mature adult face, womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/nyx/nyx__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:10.419Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/nyx_portrait_sad_v1.jpg",
+      "sha256": "d5b49e7c0bad297bcbdc1a7b211ba75c766a3861bf3c8c3c231503a4ef81e0c8",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult tiefling woman around 30 years old: mature adult face, womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/nyx/nyx__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:11.236Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/nyx_portrait_surprised_v1.jpg",
+      "sha256": "a84fb7a115f69bfa341814f1235c77a8539b1a665f5045b5aaba9d28d684d59e",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult tiefling woman around 30 years old: mature adult face, womanly figure. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/nyx/nyx__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:11.727Z",
+      "status": "picked"
+    },
+    {
+      "id": "tamsin.portrait.smile",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/tamsin_portrait_smile_v1.jpg",
+      "sha256": "d6443c83ab40218cfdac242d92ec93bfac29a118fa7d1351376a2cb739097d23",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 26 years old: mature adult face, freckles across the nose. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/tamsin/tamsin__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:12.306Z",
+      "status": "picked"
+    },
+    {
+      "id": "tamsin.portrait.blush",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/tamsin_portrait_blush_v1.jpg",
+      "sha256": "8353fbc2fff95c74796f8c5d153edeef88e78f6de684c4f6b39827d0592b8bc3",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 26 years old: mature adult face, freckles across the nose. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/tamsin/tamsin__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:12.851Z",
+      "status": "picked"
+    },
+    {
+      "id": "tamsin.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/tamsin_portrait_annoyed_v1.jpg",
+      "sha256": "44e7365300f612904a882822f1e5373c7116f056825fe5e4b1a6ae3d345fc4da",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 26 years old: mature adult face, freckles across the nose. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/tamsin/tamsin__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:23.075Z",
+      "status": "picked"
+    },
+    {
+      "id": "tamsin.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/tamsin_portrait_sad_v1.jpg",
+      "sha256": "c9c40e29ded13a14238e42e03ef1a4b42d5d81ef702953fd80ec78f36eaf4fa7",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 26 years old: mature adult face, freckles across the nose. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/tamsin/tamsin__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:23.585Z",
+      "status": "picked"
+    },
+    {
+      "id": "tamsin.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/tamsin_portrait_surprised_v1.jpg",
+      "sha256": "44fec1b9ea61752d5132b32e53e106ce586cbe8bfbcd63f3b7d146fa2c351dbf",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 26 years old: mature adult face, freckles across the nose. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/tamsin/tamsin__portrait__v2.jpg"
+      ],
+      "at": "2026-12-11T10:38:53.539Z",
+      "status": "picked"
+    },
+    {
+      "id": "vesna.portrait.smile",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/vesna_portrait_smile_v1.jpg",
+      "sha256": "06fbbd5482af0423a46207077ce428cea2ef63bbcf59762c1ef31214e4378902",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 34 years old: curvy mature figure, strong arms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/vesna/vesna__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:53.994Z",
+      "status": "picked"
+    },
+    {
+      "id": "vesna.portrait.blush",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/vesna_portrait_blush_v1.jpg",
+      "sha256": "96f2a1909d9ff7ce0a336afd4eff4ab3a38962e63121a3c92956dcdb474d374e",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 34 years old: curvy mature figure, strong arms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/vesna/vesna__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:54.438Z",
+      "status": "picked"
+    },
+    {
+      "id": "vesna.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/vesna_portrait_annoyed_v1.jpg",
+      "sha256": "9beac6c176561fac243cf8d21571440826d1f517c2bb90f57c44ec6b28742756",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 34 years old: curvy mature figure, strong arms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/vesna/vesna__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:54.937Z",
+      "status": "picked"
+    },
+    {
+      "id": "vesna.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/vesna_portrait_sad_v1.jpg",
+      "sha256": "fe4d536760203c3ef21fe7e5e190b8b4a65e16c6e8c2f95115537a72b2d9e187",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 34 years old: curvy mature figure, strong arms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/vesna/vesna__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:55.373Z",
+      "status": "picked"
+    },
+    {
+      "id": "vesna.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/vesna_portrait_surprised_v1.jpg",
+      "sha256": "0158d4e31d0597bbf7a8b42532b275f829dd21a8d9fa702e81803e0063a1b1b8",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 34 years old: curvy mature figure, strong arms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/vesna/vesna__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:57.290Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.smile",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_portrait_smile_v1.jpg",
+      "sha256": "7ae6a23317c57767424e1af4b2f5fffe417fa30e320c0e5d5a0b0e87a532531e",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:38:57.730Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.blush",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_portrait_blush_v1.jpg",
+      "sha256": "5510b115b99c48b3bbc05f2f23a3a8ad7b6053bf5bf190edbf67974e2847b363",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:39:07.035Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_portrait_annoyed_v1.jpg",
+      "sha256": "95d6e6ef43d67f305e6223e9d6dcebad6d23b8acfe2a08617c6bdddb763207cc",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:39:07.527Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_portrait_sad_v1.jpg",
+      "sha256": "c475970c0932a1edd14bca5b32ddbeffc359aa0f014718e5054e1920b0d9dfb4",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:39:08.036Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_portrait_surprised_v1.jpg",
+      "sha256": "8c9f6d141ab6809d0d5cfd179156d5ea29a78786cb430d7ad659687e8f725a1f",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:39:22.150Z",
+      "status": "picked"
+    },
+    {
+      "id": "rhaedric.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/rhaedric_bust_v1.jpg",
+      "sha256": "e38777afa400a5dd72019908c379000163be3de293c40a91dc66bf1a51cdd9fa",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult elven man around 45 years old: silver temples, hard mature face. Mature adult face. Long pointed elf ears. Black hair with silver temples, violet eyes, expression: calm neutral, relaxed mouth. Outfit: dark teal thorned armor, fur-collared cape, curved saber. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/rhaedric/rhaedric__full__v1.jpg"
+      ],
+      "note": "rejected: framed to the knee",
+      "at": "2026-12-11T10:45:52.693Z",
+      "status": "candidate"
+    },
+    {
+      "id": "maelis.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/maelis_bust_v1.jpg",
+      "sha256": "bb58578b92ff37455de19c670ef709ddd2a61874638fc8e970d0661482b35561",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult elven woman around 40 years old: fine smile lines, mature womanly figure. Mature adult face. Long pointed elf ears. Auburn hair in a low bun, amber eyes, expression: calm neutral, relaxed mouth. Outfit: burgundy bodice, leaf-embroidered apron, ring of keys, thin ward-rune tattoo ring on one wrist. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/maelis/maelis__full__v1.jpg"
+      ],
+      "note": "rejected: framed to the knee",
+      "at": "2026-12-11T10:45:52.781Z",
+      "status": "candidate"
+    },
+    {
+      "id": "rhaedric.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/rhaedric_bust_v2.jpg",
+      "sha256": "7861c785a919403963e9669404fa08181fccee10293eaac09fa20970317d092c",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult elven man around 45 years old: silver temples, hard mature face. Mature adult face. Long pointed elf ears. Black hair with silver temples, violet eyes, expression: calm neutral, relaxed mouth. Outfit: dark teal thorned armor, fur-collared cape, curved saber. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/rhaedric/rhaedric__full__v1.jpg"
+      ],
+      "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "at": "2026-12-11T10:45:52.861Z",
+      "status": "picked"
+    },
+    {
+      "id": "maelis.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/maelis_bust_v2.jpg",
+      "sha256": "7e2b5cbccb2b09fd83d5a3ef2b23546a6b216647f537756ba8ae28b3b12314b5",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult elven woman around 40 years old: fine smile lines, mature womanly figure. Mature adult face. Long pointed elf ears. Auburn hair in a low bun, amber eyes, expression: calm neutral, relaxed mouth. Outfit: burgundy bodice, leaf-embroidered apron, ring of keys, thin ward-rune tattoo ring on one wrist. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/maelis/maelis__full__v1.jpg"
+      ],
+      "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "at": "2026-12-11T10:45:52.946Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/brom_bust_v1.jpg",
+      "sha256": "a6201ecacb4f0f4ca4dfe8984b05d21aa24552e53bd25d4466d059f4f2cc5f9d",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult man around 38 years old: grey-streaked beard, scar over the brow, muscular build. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Short dark hair, dark eyes, expression: calm neutral, relaxed mouth. Outfit: steel pauldron, red sash, two-handed axe. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/brom/brom__full__v1.jpg"
+      ],
+      "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "at": "2026-12-11T10:45:53.026Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/sera_bust_v1.jpg",
+      "sha256": "cb3f396c368dc8e73ac74df46d67aed50f96726acd374b051ebfe8a94ea968f9",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult half-elf woman around 27 years old: eyeliner and red lipstick, mature adult face. Mature adult face. Short pointed half-elf ears. Copper-red wavy bob, blue eyes, expression: calm neutral, relaxed mouth. Outfit: off-shoulder blouse, teal corset and skirt, gold bangles, small bells on the ankles. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/sera/sera__full__v2.jpg"
+      ],
+      "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "at": "2026-12-11T10:45:53.066Z",
+      "status": "picked"
+    }
+  ]
+}

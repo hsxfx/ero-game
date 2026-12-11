@@ -72,9 +72,12 @@ Pack layout:
 ```
 packs/<pack_id>/art/
   art_slots.json            # slot manifest (below)
+  prompt_fields.json        # template fields per subject (§5)
+  candidates.json           # candidate log written by tools/art-pipeline
   char/<subject_id>/...     # portrait / bust / full
   bg/...                    # scene_bg
   cg/...                    # cg
+  ui/...                    # ui
 ```
 
 Slot ids referenced by game data: `<subject_id>.<slot>[.<variant>]`, e.g.
@@ -231,9 +234,68 @@ generator, with the same adult and consent rules (art-bible §6).
 
 ## 5. Pipeline
 
-1. Studio/key-point table declares slots with `status: needed`.
+1. Studio/key-point table declares slots with `status: needed`; chapter scenes
+   list what they reference but `art/art_slots.json` lacks in
+   `studio/art-requests.json`.
 2. Generate ≥2 candidates per slot from the template (`v<N>` per round).
 3. Review against the art bible checklist; record verdicts in
    `art-candidates.md`.
 4. Copy the winner into `packs/<pack_id>/art/...`, set `status: selected`.
 5. Rejected candidates stay outside the repo (Project media archive).
+
+Steps 1–4 are scripted by `tools/art-pipeline/art.mjs` (Node 20+, no
+dependencies):
+
+| Command | Does |
+| --- | --- |
+| `status <pack>` | Open work: requests plus manifest slots not yet `selected`, with candidate counts |
+| `prompt <pack> <id>\|--all [--json]` | Renders the §4 template for a slot: template choice, prompt, aspect, reference images, unfilled fields |
+| `candidate <pack> <id> <image> [--note]` | Logs a candidate (path, sha256, size, prompt, refs) in `art/candidates.json` |
+| `pick <pack> <id> <image> [--adult-verified] [--consent] [--resize WxH] [--version N]` | Copies the image to `art/<dir>/<stem>__v<N>.<ext>` (next free `N`), writes the `selected` slot into `art_slots.json`, drops the request, marks the candidate `picked` |
+| `sync <pack>` | Drops requests whose slot is already `selected` |
+| `check <pack>` | Files exist, naming, recorded sizes match the files, `adult_verified` on character art, `consent: true` on non-`sfw` CGs, stale requests (CI runs it) |
+
+`<pack>` is `packs/<pack_id>`. Example round:
+
+```bash
+node tools/art-pipeline/art.mjs prompt packs/ch01_elven_border_tavern tavern_cellar.scene_bg
+node tools/art-pipeline/art.mjs pick packs/ch01_elven_border_tavern tavern_cellar.scene_bg \
+  <media>/candidates/bg_tavern_cellar_v1.jpg --resize 1920x1080
+node tools/art-pipeline/art.mjs pick packs/ch01_elven_border_tavern tamsin.portrait.sad \
+  <media>/candidates/tamsin_portrait_sad_v1.jpg --adult-verified
+```
+
+Prompts are rendered from this document: the tool parses the `STYLE_CHAR`,
+`ADULT` and `STYLE_BG` blocks and every `### \`template\`` code block in §4,
+so editing a template here changes the next render. Template choice: a
+custom `prompt_template` on the slot wins; otherwise a variant whose bare slot
+is selected uses `expression_variant` / `scene_bg_time_variant` (with the bare
+slot's file as reference), and anything else uses `character_<type>` or
+`scene_bg`. `--resize` uses the same Lanczos + light unsharp upscale as the
+existing 1080p backgrounds (needs `ffmpeg`).
+
+Template fields come from `art/prompt_fields.json`:
+
+```json
+{
+  "defaults": { "species_traits": "Round human ears, ..." },
+  "expressions": { "sad": "sad, eyebrows drawn up ..." },
+  "times": { "night": { "time_of_day": "night", "lighting": "..." } },
+  "subjects": {
+    "tamsin": { "gender": "woman", "age": 26, "adult_cues": "...", "hair": "...", "eyes": "...", "outfit": "...", "outfit_collar": "..." },
+    "tavern_cellar": { "setting": "interior" }
+  }
+}
+```
+
+A slot may override any field with `prompt_fields`; `description` from the
+request is appended as `Brief:` unless the template already uses it as
+`location_description`, or the subject already has look anchors (`hair`) on
+file (a request brief can predate a cast remap; the drawn character wins). Unfilled fields stay as `{field}` and are listed, so
+missing look anchors show up before generation. `pick` refuses character art
+without `--adult-verified` and suggestive/explicit CGs without consent.
+
+Studio (`studio/`) merges its own declared slots into `art_slots.json`
+append-only, so picks made here are never overwritten; it can import
+`tools/art-pipeline/lib.mjs` (`renderPrompt`, `applyPick`, `checkPack`) for the
+same logic in its UI.

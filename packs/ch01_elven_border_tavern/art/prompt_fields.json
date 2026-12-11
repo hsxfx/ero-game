@@ -1,0 +1,200 @@
+{
+  "schema": "ero-game.art_prompt_fields/1",
+  "note": "Fields that fill the docs/art-slots.md §4 templates, read by tools/art-pipeline. Look anchors follow docs/art-bible.md §5. Every subject is an adult.",
+  "defaults": {
+    "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+  },
+  "expressions": {
+    "neutral": "calm neutral, relaxed mouth",
+    "smile": "warm smile, eyes slightly crinkled",
+    "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
+    "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
+    "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
+    "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth"
+  },
+  "times": {
+    "default": {
+      "time_of_day": "late afternoon",
+      "lighting": "soft warm daylight"
+    },
+    "dusk": {
+      "time_of_day": "dusk",
+      "lighting": "warm orange-pink sunset sky, first lanterns lit"
+    },
+    "night": {
+      "time_of_day": "night",
+      "lighting": "deep blue night, warm lantern and fire glow, cool teal ward-lantern accents"
+    }
+  },
+  "subjects": {
+    "pc_default": {
+      "gender": "man",
+      "age": 27,
+      "adult_cues": "light stubble, defined jaw, broad shoulders",
+      "hair": "Short tousled dark brown hair",
+      "eyes": "amber eyes",
+      "outfit": "green hooded travel cloak, brown leather vest, cream shirt, short sword",
+      "outfit_collar": "green hood and cream shirt collar"
+    },
+    "lyria": {
+      "gender": "elven woman",
+      "age": 28,
+      "adult_cues": "mature adult face, womanly figure",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Long silver-blonde side braid",
+      "eyes": "green eyes",
+      "outfit": "green and cream tunic dress, leather corset vest, capelet, thigh boots, lute and longbow",
+      "outfit_collar": "green capelet over a cream tunic"
+    },
+    "maelis": {
+      "gender": "elven woman",
+      "age": 40,
+      "adult_cues": "fine smile lines, mature womanly figure",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Auburn hair in a low bun",
+      "eyes": "amber eyes",
+      "outfit": "burgundy bodice, leaf-embroidered apron, ring of keys, thin ward-rune tattoo ring on one wrist",
+      "outfit_collar": "burgundy bodice over a cream blouse"
+    },
+    "sera": {
+      "gender": "half-elf woman",
+      "age": 27,
+      "adult_cues": "eyeliner and red lipstick, mature adult face",
+      "species_traits": "Short pointed half-elf ears",
+      "hair": "Copper-red wavy bob",
+      "eyes": "blue eyes",
+      "outfit": "off-shoulder blouse, teal corset and skirt, gold bangles, small bells on the ankles",
+      "outfit_collar": "white off-shoulder ruffled blouse, gold choker"
+    },
+    "brom": {
+      "gender": "man",
+      "age": 38,
+      "adult_cues": "grey-streaked beard, scar over the brow, muscular build",
+      "hair": "Short dark hair",
+      "eyes": "dark eyes",
+      "outfit": "steel pauldron, red sash, two-handed axe",
+      "outfit_collar": "steel pauldron and red sash"
+    },
+    "oswin": {
+      "gender": "man",
+      "age": 45,
+      "adult_cues": "thin mustache and goatee, lined face",
+      "hair": "Slicked dark hair",
+      "eyes": "sharp grey eyes",
+      "outfit": "plum hooded coat, rings, ledger",
+      "outfit_collar": "plum hooded coat collar"
+    },
+    "rhaedric": {
+      "gender": "elven man",
+      "age": 45,
+      "adult_cues": "silver temples, hard mature face",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Black hair with silver temples",
+      "eyes": "violet eyes",
+      "outfit": "dark teal thorned armor, fur-collared cape, curved saber",
+      "outfit_collar": "fur collar over teal thorned armor"
+    },
+    "aldina": {
+      "gender": "woman",
+      "age": 30,
+      "adult_cues": "mature adult face, athletic build",
+      "hair": "Golden ponytail",
+      "eyes": "blue eyes",
+      "outfit": "silver plate armor, sun tabard (no text), blue cape, sunburst shield",
+      "outfit_collar": "silver gorget and blue cape"
+    },
+    "nyx": {
+      "gender": "tiefling woman",
+      "age": 30,
+      "adult_cues": "mature adult face, womanly figure",
+      "species_traits": "Lavender skin, curved black horns, spaded tail",
+      "hair": "Dark purple waves",
+      "eyes": "gold eyes",
+      "outfit": "black and crimson robe, violet flame",
+      "outfit_collar": "black and crimson robe collar"
+    },
+    "tamsin": {
+      "gender": "woman",
+      "age": 26,
+      "adult_cues": "mature adult face, freckles across the nose",
+      "hair": "Auburn fluffy ponytail",
+      "eyes": "brown eyes",
+      "outfit": "barmaid blouse and apron with a charcoal pencil in the pocket",
+      "outfit_collar": "cream blouse and apron straps"
+    },
+    "vesna": {
+      "gender": "woman",
+      "age": 34,
+      "adult_cues": "curvy mature figure, strong arms",
+      "hair": "Chestnut curly hair wrapped in a cloth headscarf",
+      "eyes": "brown eyes",
+      "outfit": "simple linen bathhouse wrap with sleeves rolled to the shoulder",
+      "outfit_collar": "linen wrap with rolled sleeves"
+    },
+    "faelan": {
+      "gender": "elven man",
+      "age": 77,
+      "adult_cues": "looks a young-adult soldier in his late twenties, firm jaw",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Brown hair in a warrior braid",
+      "eyes": "green eyes",
+      "outfit": "guard sergeant armor, shield engraved with his oath (no text)",
+      "outfit_collar": "silver-green guard gorget"
+    },
+    "gorrick": {
+      "gender": "man",
+      "age": 41,
+      "adult_cues": "iron jaw plate over an old wound, scarred arms",
+      "hair": "Bald head",
+      "eyes": "small hard eyes",
+      "outfit": "studded leather armor",
+      "outfit_collar": "studded leather collar"
+    },
+    "thalorin": {
+      "gender": "elven man",
+      "age": 188,
+      "adult_cues": "looks around forty, cold mature face, mouth turned down",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Black hair tied back tightly",
+      "eyes": "cold grey eyes",
+      "outfit": "polished silver-green guard captain breastplate",
+      "outfit_collar": "polished silver-green breastplate collar"
+    },
+    "tavern_exterior": {
+      "setting": "exterior"
+    },
+    "tavern_interior": {
+      "setting": "interior"
+    },
+    "border_street": {
+      "setting": "exterior"
+    },
+    "forest_edge": {
+      "setting": "exterior"
+    },
+    "inn_room": {
+      "setting": "interior"
+    },
+    "bathhouse": {
+      "setting": "interior"
+    },
+    "ember_dream": {
+      "setting": "interior"
+    },
+    "tavern_cellar": {
+      "setting": "interior"
+    },
+    "thornveil_gate": {
+      "setting": "exterior"
+    },
+    "tavern_backyard": {
+      "setting": "exterior"
+    },
+    "tavern_courtyard": {
+      "setting": "exterior"
+    },
+    "tavern_private_room": {
+      "setting": "interior"
+    }
+  }
+}
