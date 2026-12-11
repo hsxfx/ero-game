@@ -101,6 +101,17 @@ jobs:
             if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot ($args)"; exit 1; fi
           done
 
+      # Top bar at desktop..phone widths with 0-3 companions: nothing off screen, no overlapping buttons.
+      - name: HUD responsive layout
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          for p in $PACKS; do
+            ~/godot/godot --headless --path . -s res://tests/layout_check.gd -- --pack=$p 2>&1 | tee ../layout.log
+            grep -q "RESULT OK" ../layout.log || { echo "::error::HUD layout check failed ($p)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../layout.log; then echo "::error::GDScript errors during layout check ($p)"; exit 1; fi
+          done
+
       - name: Story graph walk (every pack)
         working-directory: runtime
         run: |
@@ -256,8 +267,52 @@ jobs:
           ./build/linux/ero-game.x86_64 --headless -- --smoke-test 2>&1 | tee smoke-export.log
           grep -q "SMOKE OK" smoke-export.log
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The same scripted playthrough as the desktop smoke, inside the exported wasm build in headless Chrome.
+      - name: Exported web build boots
+        run: |
+          mkdir -p "$RUNNER_TEMP/websmoke" && cp tools/runtime-check/web_smoke.mjs "$RUNNER_TEMP/websmoke/"
+          cd "$RUNNER_TEMP/websmoke" && npm init -y > /dev/null && npm i -q --no-audit --no-fund playwright-core@1.49
+          node web_smoke.mjs "$GITHUB_WORKSPACE/build/web" "$(command -v google-chrome || command -v chromium)" | grep -v "^\[console\]   "
+
+      - name: Exported Windows build is a PE64 with the game embedded
+        run: |
+          file build/windows/ero-game.exe | tee /dev/stderr | grep -qE "PE32\+ executable.*GUI.*x86-64"
+          test "$(tail -c 4 build/windows/ero-game.exe)" = "GDPC" || { echo "::error::no embedded pck in ero-game.exe"; exit 1; }
+
+      - name: Exported Android APK is signed, arm64, and carries the game
+        run: |
+          apk=build/android/ero-game-debug.apk
+          bt=$(ls -d "${ANDROID_SDK_ROOT:-$ANDROID_HOME}"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs "$apk" | head -3
+          "$bt/aapt" dump badging "$apk" | tee badging.txt | head -5
+          grep -q "package: name='com.hsxfx.erogame'" badging.txt || { echo "::error::unexpected package name"; exit 1; }
+          unzip -l "$apk" > apk.txt
+          grep -q "lib/arm64-v8a/libgodot_android.so" apk.txt || { echo "::error::no arm64 engine library"; exit 1; }
+          n=$(grep -c " assets/" apk.txt || true)
+          echo "assets entries: $n"
+          test "$n" -gt 50 || { echo "::error::game data missing from APK"; grep " assets/" apk.txt; exit 1; }
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ero-game-builds
-          path: build/
-          retention-days: 7
+          name: ero-game-web
+          path: build/web/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ero-game-linux-x86_64
+          path: build/linux/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ero-game-windows-x86_64
+          path: build/windows/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ero-game-android-debug-apk
+          path: build/android/
+          retention-days: 14

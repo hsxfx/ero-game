@@ -50,6 +50,9 @@ func _ready() -> void:
 	root_ui.add_child(toast)
 	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel]:
 		p.visible = false
+	for p in [combat, sheet, wiki_panel, sync_panel]:
+		p.set_meta("min_top", p.offset_top)
+	hud.resized.connect(_clear_hud)
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): Game.save_game("slot1"))
@@ -78,6 +81,13 @@ func _process(delta: float) -> void:
 			toast.text = ""
 	if world != null:
 		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and (title == null or not title.visible)
+
+
+## Panels open below the top bar, which grows to two or three rows on narrow screens.
+func _clear_hud() -> void:
+	var bottom := hud.position.y + hud.size.y + 6
+	for p in [combat, sheet, wiki_panel, sync_panel]:
+		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 
 
 func _toast(t: String) -> void:
