@@ -1,0 +1,801 @@
+{
+ "items": [
+  {
+   "id": "gear_steel_shortsword",
+   "name": "精钢短剑",
+   "description": "边境铁匠的寻常货色，刃口磨得发亮。",
+   "value": 18,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_hunting_bow",
+   "name": "猎弓",
+   "description": "紫杉木弓身，弦上缠着防滑的麻线。",
+   "value": 16,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ],
+   "two_handed": true
+  },
+  {
+   "id": "gear_balanced_longsword",
+   "name": "平衡长剑",
+   "description": "护手与剑身配得极匀，挥起来像手臂长了一截。",
+   "value": 45,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_runed_greatsword",
+   "name": "符文巨剑",
+   "description": "剑脊上刻着矮人的重锻符文，双手才握得稳。",
+   "value": 90,
+   "tier": 3,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 3
+    }
+   ],
+   "two_handed": true
+  },
+  {
+   "id": "gear_moonsilver_blade",
+   "name": "月银刃",
+   "description": "掺了月银的薄刃，夜里也泛着冷光。",
+   "value": 150,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "gear_falcon_warblade",
+   "name": "隼羽战刃",
+   "description": "白隼城禁卫的制式战刃，护手是一对收拢的铁翼。",
+   "value": 230,
+   "tier": 5,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 3
+    },
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_sanctified_mace",
+   "name": "圣化钉锤",
+   "description": "锤头浸过圣水，敲在不洁之物身上会嘶嘶冒烟。只有心向善途的人握得住。",
+   "value": 60,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_bloodprice_dagger",
+   "name": "血契匕首",
+   "description": "握柄缠着人皮，第一次握住时它会舔走你一滴血。恶途之人用起来最顺手。",
+   "value": 60,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "id": "gear_dawnbrand",
+   "name": "晨曦烙剑",
+   "description": "剑身里封着一缕晨光，出鞘时连影子都退开半步。",
+   "value": 170,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 3
+    },
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_hungering_blade",
+   "name": "饥渴之刃",
+   "description": "这把刀饿。每砍进一次血肉，它就安静一会儿；你也是。",
+   "value": 170,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 3
+    },
+    {
+     "key": "damage",
+     "value": 4
+    },
+    {
+     "key": "save.all",
+     "value": -1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "id": "gear_padded_jack",
+   "name": "絮甲",
+   "description": "三层麻布夹着棉絮，挡得住一记钝击。",
+   "value": 18,
+   "tier": 1,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_studded_leather",
+   "name": "镶钉皮甲",
+   "description": "铆钉密得像鱼鳞，走路叮当作响。",
+   "value": 50,
+   "tier": 2,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "gear_fine_chain_shirt",
+   "name": "精制链甲衫",
+   "description": "细环链甲，贴身穿在外衣里也不显。",
+   "value": 95,
+   "tier": 3,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "gear_falcon_plate",
+   "name": "白隼板甲",
+   "description": "白漆板甲，胸口錾着展翅的隼。沉，但刀枪难入。",
+   "value": 240,
+   "tier": 5,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 4
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "gear_vowed_mail",
+   "name": "誓约链甲",
+   "description": "每一枚铁环上都刻着一句守护的誓言。穿上它的人得配得上那些誓言。",
+   "value": 130,
+   "tier": 3,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_cursed_hide",
+   "name": "诅咒兽皮甲",
+   "description": "剥自一头被献祭的狼，皮下还温着。它护你的身，也慢慢啃你的心。",
+   "value": 120,
+   "tier": 3,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 3
+    },
+    {
+     "key": "save.wis",
+     "value": -2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "id": "gear_wooden_buckler",
+   "name": "木圆盾",
+   "description": "橡木圆盾，边缘包了一圈铁皮。",
+   "value": 14,
+   "tier": 1,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_tower_shield",
+   "name": "塔盾",
+   "description": "半人高的大盾，躲在后面很安心，就是转身慢。",
+   "value": 80,
+   "tier": 3,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "initiative",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "gear_sanctified_aegis",
+   "name": "圣化圣盾",
+   "description": "盾面嵌着一枚祝圣过的银徽，邪术打上来会滑开。",
+   "value": 160,
+   "tier": 4,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_bloodprice_bulwark",
+   "name": "血价壁盾",
+   "description": "盾背的皮带要用持有者的血浸透才肯收紧。挡下的每一刀，都记在你账上。",
+   "value": 150,
+   "tier": 4,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 3
+    },
+    {
+     "key": "save.cha",
+     "value": -1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "id": "gear_lucky_coin",
+   "name": "幸运铜币",
+   "description": "边缘被摸得发亮的旧铜币，据说抛出去总是正面。",
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_silver_tongue_pin",
+   "name": "银舌胸针",
+   "description": "别在领口的小银舌头，商人们说它能让话变甜。",
+   "value": 40,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.persuasion",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "gear_hunters_charm",
+   "name": "猎人护符",
+   "description": "一枚穿了皮绳的狼牙，挂着它的人眼更准。",
+   "value": 40,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_ring_of_warding",
+   "name": "守护戒指",
+   "description": "戒面是一块浑浊的月长石，挨打前会微微发凉。",
+   "value": 90,
+   "tier": 3,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_amulet_fortitude",
+   "name": "坚毅护符",
+   "description": "铁链上挂着一块山岩，沉甸甸地压着心口。",
+   "value": 120,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.con",
+     "value": 2
+    },
+    {
+     "key": "save.str",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_falcon_signet",
+   "name": "隼印戒",
+   "description": "白隼城贵族的印戒，戴着它的人走到哪里都被高看一眼。",
+   "value": 200,
+   "tier": 5,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 1
+    },
+    {
+     "key": "check.all",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "gear_pilgrim_rosary",
+   "name": "朝圣念珠",
+   "description": "磨得发亮的木念珠，每一颗都被祈祷焐热过。",
+   "value": 45,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.wis",
+     "value": 2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_thorn_choker",
+   "name": "荆棘颈环",
+   "description": "内侧带刺的颈环，戴上就会出血。疼让人下手更狠。",
+   "value": 45,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "id": "gear_saints_tear",
+   "name": "圣者之泪",
+   "description": "一滴凝固的泪珠，装在银匣里。传说它属于一位为陌生人而死的圣徒。",
+   "value": 220,
+   "tier": 5,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good"
+  },
+  {
+   "id": "gear_heart_of_the_pact",
+   "name": "契约之心",
+   "description": "一颗还在跳的黑色心脏，被封在琥珀里。它给你力量，你给它你剩下的良知。",
+   "value": 220,
+   "tier": 5,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -5
+    }
+   ]
+  },
+  {
+   "id": "gear_tonic_minor",
+   "name": "小瓶回春剂",
+   "description": "苦涩的草药酒，喝下去伤口会发痒、收拢。恢复 2d4+2 点生命值。",
+   "value": 8,
+   "tier": 1,
+   "use": {
+    "action": "bonus",
+    "heal": "2d4+2"
+   }
+  },
+  {
+   "id": "gear_tonic_greater",
+   "name": "强效回春剂",
+   "description": "浓得发稠的红药水。恢复 4d4+4 点生命值。",
+   "value": 25,
+   "tier": 3,
+   "use": {
+    "action": "bonus",
+    "heal": "4d4+4"
+   }
+  },
+  {
+   "id": "gear_tonic_superior",
+   "name": "至效回春剂",
+   "description": "装在水晶小瓶里，摇一摇会发光。恢复 8d4+8 点生命值。",
+   "value": 60,
+   "tier": 5,
+   "use": {
+    "action": "bonus",
+    "heal": "8d4+8"
+   }
+  },
+  {
+   "id": "gear_whetstone_oil",
+   "name": "磨刀油",
+   "description": "抹在刃口上，下一场战斗伤害 +2。",
+   "value": 6,
+   "tier": 1,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "gear_whetstone_oil",
+      "key": "damage",
+      "value": 2,
+      "label": "磨刀油",
+      "duration": "encounter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear_ward_salve",
+   "name": "护身药膏",
+   "description": "涂在皮肤上，干了像一层薄壳。下一场战斗护甲等级 +1。",
+   "value": 10,
+   "tier": 2,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "gear_ward_salve",
+      "key": "ac",
+      "value": 1,
+      "label": "护身药膏",
+      "duration": "encounter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear_elixir_valor",
+   "name": "勇气药剂",
+   "description": "一口闷下，心跳像战鼓。下一场战斗攻击检定 +1、先攻 +2。",
+   "value": 18,
+   "tier": 3,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "gear_elixir_valor_a",
+      "key": "attack",
+      "value": 1,
+      "label": "勇气药剂",
+      "duration": "encounter"
+     },
+     {
+      "id": "gear_elixir_valor_i",
+      "key": "initiative",
+      "value": 2,
+      "label": "勇气药剂",
+      "duration": "encounter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear_holy_water",
+   "name": "圣水",
+   "description": "祝圣过的清水。善途之人饮下，下一场战斗所有豁免 +1。",
+   "value": 12,
+   "tier": 2,
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "gear_holy_water",
+      "key": "save.all",
+      "value": 1,
+      "label": "圣水",
+      "duration": "encounter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear_blood_draught",
+   "name": "血酿",
+   "description": "用别人的血酿的酒。恶途之人饮下，下一场战斗伤害 +3。",
+   "value": 12,
+   "tier": 2,
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "gear_blood_draught",
+      "key": "damage",
+      "value": 3,
+      "label": "血酿",
+      "duration": "encounter"
+     }
+    ]
+   }
+  }
+ ]
+}

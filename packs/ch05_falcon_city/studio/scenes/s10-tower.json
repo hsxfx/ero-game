@@ -678,6 +678,16 @@
               "op": "stat",
               "target": "xp",
               "delta": 200
+            },
+            {
+              "op": "reward",
+              "tier": "major",
+              "label": "隼塔军饷库",
+              "loot": {
+                "tier": 5,
+                "rolls": 1,
+                "slot": "accessory"
+              }
             }
           ],
           "goto": "vault_open"
@@ -702,6 +712,16 @@
                   "op": "stat",
                   "target": "xp",
                   "delta": 200
+                },
+                {
+                  "op": "reward",
+                  "tier": "major",
+                  "label": "隼塔军饷库",
+                  "loot": {
+                    "tier": 5,
+                    "rolls": 1,
+                    "slot": "accessory"
+                  }
                 }
               ]
             },

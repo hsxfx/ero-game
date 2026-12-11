@@ -114,6 +114,12 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 		for k in COLLECTIONS:
 			if doc.has(k):
 				merged[k].append_array(doc[k])
+	var own := {}
+	for i in merged.items:
+		own[str(i.get("id", ""))] = true
+	for g in Gear.catalog():
+		if not own.has(str(g.id)):
+			merged.items.append(g.duplicate(true))
 	var art := ArtResolver.new()
 	var audio := AudioResolver.new()
 	var chain: Array = []
@@ -163,6 +169,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	p.set_classes(merged.classes)
 	for s in merged.shops:
 		p.shops[s.id] = s
+	Gear.merge_into(p)
 	return {"pack": p, "errors": [], "warnings": v.warnings}
 
 

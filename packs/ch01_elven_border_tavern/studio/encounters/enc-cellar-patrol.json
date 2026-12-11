@@ -124,7 +124,12 @@
         "id": "guard_badge",
         "qty": 1
       }
-    ]
+    ],
+    "loot": {
+      "tier": 1,
+      "rolls": 1,
+      "chance": 60
+    }
   },
   "balanceTargets": {
     "winRateMin": 0.92,

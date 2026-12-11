@@ -2736,11 +2736,24 @@
      }
     },
     {
+     "id": "m2_shop_gear",
+     "text": "「舢板底下压着的那些家伙什儿，拿出来看看。」",
+     "next": "s02_ford__m2_shop_gear"
+    },
+    {
      "id": "m2_leave",
      "text": "「先不买了。鱼留着，我惹完事回来吃。」",
      "next": "s02_ford__hub"
     }
    ]
+  },
+  {
+   "id": "s02_ford__m2_shop_gear",
+   "type": "shop",
+   "background": "ashen_ford.scene_bg",
+   "text": "皮普：皮普咧嘴一笑，掀开舢板下的油布：一排刀剑、几件皮甲，还有一只用鱼线串起来的护符。\n皮普：「渡口捡的、换的、赢的。来路别问，价钱好商量——不，价钱不商量。」",
+   "next": "s02_ford__m2_shop",
+   "shop": "ch02_gear"
   },
   {
    "id": "s02_ford__m2_job",
@@ -2820,6 +2833,15 @@
         "kind": "flag",
         "flag": "m2_job_done",
         "value": true
+       },
+       {
+        "kind": "reward",
+        "tier": "major",
+        "label": "急流下的河盗",
+        "loot": {
+         "tier": 2,
+         "rolls": 1
+        }
        }
       ],
       "next": "s02_ford__m2_win"

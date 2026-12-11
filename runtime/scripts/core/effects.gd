@@ -169,7 +169,9 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			var x := reward_total(state, int(e.get("amount", 0)), "xp", e.get("bonuses", []))
 			return "；".join(["经验值 %s%s" % [Srd.fmt_mod(int(x.total)), x.note]] + grant_xp(state, int(x.total)))
 		"reward":
-			return reward(state, e)
+			return reward(state, e, dice)
+		"loot":
+			return Gear.roll_loot(state, e, dice)
 		"recruit":
 			state.recruit(str(e.companion))
 			return "%s 加入了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
@@ -280,9 +282,9 @@ static func grant_xp(state: GameState, amount: int) -> Array:
 	return out
 
 
-## Reward bundle {gold, xp, items: {id: count}, tier: normal|major, label}: one log line;
-## major rewards are headlined 【重赏】 so the payout of a hard beat stands out.
-static func reward(state: GameState, e: Dictionary) -> String:
+## Reward bundle {gold, xp, items: {id: count}, loot: {tier, rolls, chance, items}, tier: normal|major,
+## label}: one log line; major rewards are headlined 【重赏】 so the payout of a hard beat stands out.
+static func reward(state: GameState, e: Dictionary, dice: Dice = null) -> String:
 	var parts: Array = []
 	var gt := reward_total(state, maxi(int(e.get("gold", 0)), 0), "gold", [])
 	if int(gt.total) > 0:
@@ -294,6 +296,10 @@ static func reward(state: GameState, e: Dictionary) -> String:
 		if n > 0:
 			state.inventory[iid] = int(state.inventory.get(iid, 0)) + n
 			parts.append("获得 %s ×%d" % [state.pack.item(iid).get("name", iid), n])
+	if e.has("loot"):
+		var loot := Gear.roll_loot(state, e.loot, dice if dice != null else Dice.new(state.rng_seed))
+		if loot != "":
+			parts.append(loot)
 	var xt := reward_total(state, maxi(int(e.get("xp", 0)), 0), "xp", [])
 	var ups: Array = []
 	if int(xt.total) > 0:
@@ -353,7 +359,7 @@ static func check(state: GameState, r: Dictionary) -> bool:
 		"relationship":
 			return _cmp(str(r.get("op", ">=")), int(state.relationships.get(str(r.npc), 0)), int(r.value))
 		"item":
-			return int(state.inventory.get(str(r.item), 0)) >= int(r.get("count", 1))
+			return Gear.owned(state, str(r.item)) >= int(r.get("count", 1))
 		"gold":
 			return state.gold >= int(r.get("value", 0))
 		"in_party":

@@ -454,9 +454,12 @@ func load_save(s: Dictionary) -> void:
 		for k in s.class_levels:
 			class_levels[str(k)] = int(s.class_levels[k])
 		current_class = str(s.get("current_class", current_class))
-	for sid in s.get("learned_skills", []):
-		if not (str(sid) in learned_skills):
-			learned_skills.append(str(sid))
+	if s.has("learned_skills"):
+		var saved: Array = s.learned_skills.map(func(x): return str(x))
+		for sid in learned_skills:
+			if not (sid in saved):
+				saved.append(sid)
+		learned_skills = saved
 	for k in s.get("picks_done", {}):
 		picks_done[str(k)] = str(s.picks_done[k])
 	for k in s.get("asi_done", {}):

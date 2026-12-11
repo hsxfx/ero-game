@@ -608,12 +608,32 @@
           }
         },
         {
+          "id": "market_shop_gear",
+          "text": "「秤后面那道帘子，挂的是禁卫的货吧？我出得起价。」",
+          "goto": "market_shop_gear"
+        },
+        {
           "id": "market_leave",
           "text": "「先不买了。我按刻算，你也按刻算。」",
           "goto": "hub"
         }
       ],
       "art": "falcon_market.scene_bg"
+    },
+    {
+      "id": "market_shop_gear",
+      "lines": [
+        {
+          "speaker": "奥莉",
+          "text": "奥莉没说话，伸手把帘子拉开：白漆板甲、隼羽战刃、几枚贵族印戒，每一件都挂着银秤铺的铅封。"
+        },
+        {
+          "speaker": "奥莉",
+          "text": "「白隼城的规矩：好货按命卖。善的恶的我都收，也都卖——只看谁穿得住。」"
+        }
+      ],
+      "shop": "ch05_gear",
+      "next": "market_shop"
     },
     {
       "id": "fence",

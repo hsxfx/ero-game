@@ -82,7 +82,13 @@ function crossCheck(pack) {
   const encounters = new Map(pack.encounters.filter(([, e]) => e).map(([, e]) => [e.id, e]));
   const scenes = new Map(pack.scenes.filter(([, s]) => s).map(([, s]) => [s.id, s]));
   const codex = new Set((pack.codex?.entries ?? []).map((e) => e.id));
-  const items = new Set((pack.items?.items ?? []).map((i) => i.id));
+  const gearCatalog = JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/gear.json'), 'utf8')).items;
+  const items = new Set([...(pack.items?.items ?? []).map((i) => i.id), ...gearCatalog.map((i) => i.id)]);
+  const lootRefs = (where, loot) => {
+    if (!loot) return;
+    for (const l of loot.items ?? []) if (!items.has(l.item)) errors.push(`${where}: loot item ${l.item} unknown`);
+    if (loot.tier === undefined && !(loot.items ?? []).length) errors.push(`${where}: loot needs a tier or items`);
+  };
   const produced = new Set([...(pack.artManifest?.slots ?? []), ...pack.chain.art].map((s) => s.id));
   const requested = new Set((pack.artRequests?.slots ?? []).map((s) => s.id));
   for (const id of requested) if (produced.has(id)) warnings.push(`art request ${id} already produced; drop it from art-requests.json`);
@@ -131,6 +137,7 @@ function crossCheck(pack) {
       if (e.op === 'reward') {
         for (const id of Object.keys(e.items ?? {})) if (!items.has(id)) errors.push(`${where}: reward item ${id} unknown`);
         if (e.tier === 'major') majorRewards.push(where);
+        lootRefs(where, e.loot);
       }
     }
   };
@@ -158,7 +165,14 @@ function crossCheck(pack) {
       condRefs(where, st.requires);
     }
   }
-  for (const i of pack.items?.items ?? []) condRefs(`item ${i.id}`, i.requires);
+  for (const i of pack.items?.items ?? []) {
+    condRefs(`item ${i.id}`, i.requires);
+    condRefs(`item ${i.id}`, i.equipRequires);
+    effectRefs(`item ${i.id}`, i.onEquip);
+    if (i.mods && !i.slot) errors.push(`item ${i.id}: mods only apply to equipment (needs slot)`);
+    if (i.twoHanded && i.slot !== 'weapon') errors.push(`item ${i.id}: only weapons can be twoHanded`);
+  }
+  for (const e of encounters.values()) lootRefs(`encounter ${e.id}`, e.rewards?.loot);
   const numeric = (effects = []) => effects.some((e) => e.op === 'stat' || e.op === 'modifier');
   const runtimeNumeric = (effects = []) => effects.some((e) => ['stat', 'modifier', 'relationship'].includes(e.op));
   const ROLES = ['accept', 'refuse', 'alternate'];

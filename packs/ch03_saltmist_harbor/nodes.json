@@ -5791,11 +5791,24 @@
      }
     },
     {
+     "id": "m3_shop_gear",
+     "text": "「后屋那几口箱子里，是不是还有正经家伙？」",
+     "next": "s02_harbor__m3_shop_gear"
+    },
+    {
      "id": "m3_leave",
      "text": "「改天再来。你那条桅杆腿，替我多站一会儿。」",
      "next": "s02_harbor__hub"
     }
    ]
+  },
+  {
+   "id": "s02_harbor__m3_shop_gear",
+   "type": "shop",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "老锚头：老锚头用桅杆腿敲了敲地板，后屋的帘子掀开：几口海盗箱，箱盖上还留着刀痕。\n老锚头：「船沉了，货没沉。好东西都在这儿，就看你的钱袋够不够沉。」",
+   "next": "s02_harbor__m3_shop",
+   "shop": "ch03_gear"
   },
   {
    "id": "s02_harbor__m3_job",
@@ -5875,6 +5888,15 @@
         "kind": "flag",
         "flag": "m3_job_done",
         "value": true
+       },
+       {
+        "kind": "reward",
+        "tier": "major",
+        "label": "灰鸥号的税箱",
+        "loot": {
+         "tier": 3,
+         "rolls": 1
+        }
        }
       ],
       "next": "s02_harbor__m3_win"

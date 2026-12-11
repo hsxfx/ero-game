@@ -2390,11 +2390,24 @@
      }
     },
     {
+     "id": "market_shop_gear",
+     "text": "「秤后面那道帘子，挂的是禁卫的货吧？我出得起价。」",
+     "next": "s02_city__market_shop_gear"
+    },
+    {
      "id": "market_leave",
      "text": "「先不买了。我按刻算，你也按刻算。」",
      "next": "s02_city__hub"
     }
    ]
+  },
+  {
+   "id": "s02_city__market_shop_gear",
+   "type": "shop",
+   "background": "falcon_city.scene_bg",
+   "text": "奥莉：奥莉没说话，伸手把帘子拉开：白漆板甲、隼羽战刃、几枚贵族印戒，每一件都挂着银秤铺的铅封。\n奥莉：「白隼城的规矩：好货按命卖。善的恶的我都收，也都卖——只看谁穿得住。」",
+   "next": "s02_city__market_shop",
+   "shop": "ch05_gear"
   },
   {
    "id": "s02_city__fence",
@@ -4709,6 +4722,16 @@
      {
       "kind": "xp",
       "amount": 200
+     },
+     {
+      "kind": "reward",
+      "tier": "major",
+      "label": "斗技场的冠军彩头",
+      "loot": {
+       "tier": 5,
+       "rolls": 1,
+       "slot": "weapon"
+      }
      }
     ],
     "next": "s04_yard__arena_won"
@@ -14371,6 +14394,16 @@
       {
        "kind": "xp",
        "amount": 200
+      },
+      {
+       "kind": "reward",
+       "tier": "major",
+       "label": "隼塔军饷库",
+       "loot": {
+        "tier": 5,
+        "rolls": 1,
+        "slot": "accessory"
+       }
       }
      ],
      "next": "s10_tower__vault_open"
@@ -14392,6 +14425,16 @@
        {
         "kind": "xp",
         "amount": 200
+       },
+       {
+        "kind": "reward",
+        "tier": "major",
+        "label": "隼塔军饷库",
+        "loot": {
+         "tier": 5,
+         "rolls": 1,
+         "slot": "accessory"
+        }
        }
       ],
       "next": "s10_tower__vault_open"

@@ -543,12 +543,34 @@
           "goto": "m4_shop"
         },
         {
+          "id": "m4_shop_gear",
+          "text": "「网后面挂着的那些，是从沉船上捞起来的兵器吧？」",
+          "goto": "m4_shop_gear"
+        },
+        {
           "id": "m4_leave",
           "text": "「先这样。你的海带，留着自己嚼吧。」",
           "goto": "hub"
         }
       ],
       "art": "net_shed.scene_bg"
+    },
+    {
+      "id": "m4_shop_gear",
+      "lines": [
+        {
+          "speaker": "赫达",
+          "text": "赫达把渔网往旁边一扒，露出一排挂在钩子上的兵器和护甲，海水泡过的铁泛着青光。",
+          "portrait": "hedda.portrait"
+        },
+        {
+          "speaker": "赫达",
+          "text": "「海里捞的，死人身上扒的，有的还带着庙里的东西。外乡人，挑好了别后悔。」",
+          "portrait": "hedda.portrait"
+        }
+      ],
+      "shop": "ch04_gear",
+      "next": "m4_shop"
     },
     {
       "id": "m4_job",
@@ -646,6 +668,15 @@
                   "op": "flag",
                   "id": "m4_job_done",
                   "value": true
+                },
+                {
+                  "op": "reward",
+                  "tier": "major",
+                  "label": "潮洞里的祭品箱",
+                  "loot": {
+                    "tier": 4,
+                    "rolls": 1
+                  }
                 }
               ]
             },
