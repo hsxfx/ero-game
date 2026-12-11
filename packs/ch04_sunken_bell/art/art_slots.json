@@ -646,6 +646,29 @@
       "adult_verified": true,
       "notes": "Round 21: expression set",
       "label": "「钟母」玛尔塔（担忧）"
+    },
+    {
+      "id": "aldina_cliff_kiss.cg",
+      "subject": "aldina_cliff_kiss",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/aldina_cliff_kiss__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "notes": "al4_kiss_n: mutual cliff-top kiss, dropped gauntlet. Suggestive, fully clothed, consensual; all cast adults (art bible §6).",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "label": "崖顶之吻"
     }
   ]
 }

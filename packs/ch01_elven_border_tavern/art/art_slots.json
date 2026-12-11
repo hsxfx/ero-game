@@ -349,13 +349,14 @@
       "type": "full",
       "variant": "default",
       "status": "selected",
-      "file": "char/aldina/aldina__full__v1.jpg",
+      "file": "char/aldina/aldina__full__v2.jpg",
       "size": [
-        864,
-        1152
+        1296,
+        1728
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
+      "notes": "Round 22 main-heroine redesign: sunray pauldrons, round sun-disc shield, gold-lined royal-blue cape, dawn-gold ribbon, sun circlet",
       "label": "阿尔蒂娜"
     },
     {
@@ -364,13 +365,14 @@
       "type": "portrait",
       "variant": "neutral",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__v2.jpg",
+      "file": "char/aldina/aldina__portrait__v3.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
+      "notes": "Round 22: portrait from the main-heroine redesign",
       "label": "阿尔蒂娜"
     },
     {
@@ -379,13 +381,14 @@
       "type": "portrait",
       "variant": "smile",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__smile__v1.jpg",
+      "file": "char/aldina/aldina__portrait__smile__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 22: smile expression from the redesigned portrait",
       "label": "阿尔蒂娜（微笑）"
     },
     {
@@ -394,13 +397,14 @@
       "type": "portrait",
       "variant": "blush",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__blush__v1.jpg",
+      "file": "char/aldina/aldina__portrait__blush__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 22: blush expression from the redesigned portrait",
       "label": "阿尔蒂娜（害羞）"
     },
     {
@@ -606,19 +610,20 @@
       "type": "cg",
       "variant": "default",
       "status": "selected",
-      "file": "cg/heroic_oath__cg__v1.jpg",
+      "file": "cg/heroic_oath__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "heroic",
       "rating": "sfw",
       "cast": [
         "pc_default",
         "aldina"
       ],
+      "adult_verified": true,
+      "notes": "Round 22: redrawn with Aldina's main-heroine design (sun shield, ribbon, blue cape)",
       "label": "晨光之誓"
     },
     {
@@ -831,21 +836,21 @@
       "type": "cg",
       "variant": "suggestive",
       "status": "selected",
-      "file": "cg/aldina_vigil_night__cg__v1.jpg",
+      "file": "cg/aldina_vigil_night__cg__v2.jpg",
       "size": [
         1920,
         1080
       ],
       "prompt_template": "cg",
-      "adult_verified": true,
       "path": "heroic",
       "rating": "suggestive",
-      "consent": true,
       "cast": [
         "pc_default",
         "aldina"
       ],
-      "notes": "Follows heroic_oath; tender, devoted. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "consent": true,
+      "adult_verified": true,
+      "notes": "Round 22: redrawn with Aldina's main-heroine design; clothed, mutual, consensual",
       "label": "晨曦守夜"
     },
     {
@@ -865,7 +870,7 @@
       ],
       "notes": "Fallback: shows the suggestive aldina_vigil_night.cg art until explicit art passes the art-bible checklist; replace the file and drop fallback_of then.",
       "label": "晨曦守夜（完整版）",
-      "file": "cg/aldina_vigil_night__cg__v1.jpg",
+      "file": "cg/aldina_vigil_night__cg__v2.jpg",
       "size": [
         1920,
         1080
@@ -1486,13 +1491,14 @@
       "type": "portrait",
       "variant": "annoyed",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__annoyed__v1.jpg",
+      "file": "char/aldina/aldina__portrait__annoyed__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 22: annoyed expression from the redesigned portrait",
       "label": "阿尔蒂娜（不满）"
     },
     {
@@ -1501,13 +1507,14 @@
       "type": "portrait",
       "variant": "sad",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__sad__v1.jpg",
+      "file": "char/aldina/aldina__portrait__sad__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 22: sad expression from the redesigned portrait",
       "label": "阿尔蒂娜（难过）"
     },
     {
@@ -1516,13 +1523,14 @@
       "type": "portrait",
       "variant": "surprised",
       "status": "selected",
-      "file": "char/aldina/aldina__portrait__surprised__v1.jpg",
+      "file": "char/aldina/aldina__portrait__surprised__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 22: surprised expression from the redesigned portrait",
       "label": "阿尔蒂娜（惊讶）"
     },
     {
@@ -2470,14 +2478,14 @@
       "type": "token",
       "variant": "default",
       "status": "selected",
-      "file": "char/aldina/aldina__token__v1.png",
+      "file": "char/aldina/aldina__token__v2.png",
       "size": [
         256,
         256
       ],
       "prompt_template": "token_from_portrait",
       "adult_verified": true,
-      "notes": "Built from char/aldina/aldina__portrait__v2.jpg with ui/token_ring_party__ui__v1.png.",
+      "notes": "Built from char/aldina/aldina__portrait__v3.jpg with ui/token_ring_party__ui__v1.png.",
       "label": "阿尔蒂娜",
       "ring": "party"
     },
@@ -2689,6 +2697,70 @@
       "adult_verified": true,
       "notes": "Round 20: expression set for the redesign",
       "label": "瑟拉（担忧）"
+    },
+    {
+      "id": "aldina.bust",
+      "subject": "aldina",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/aldina/aldina__bust__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Round 22: bust (new slot; main heroine)",
+      "label": "阿尔蒂娜"
+    },
+    {
+      "id": "aldina.portrait.determined",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "determined",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__determined__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 22: determined expression from the redesigned portrait",
+      "label": "阿尔蒂娜（坚定）"
+    },
+    {
+      "id": "aldina.portrait.smirk",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "smirk",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__smirk__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 22: smirk expression from the redesigned portrait",
+      "label": "阿尔蒂娜（坏笑）"
+    },
+    {
+      "id": "aldina.portrait.worried",
+      "subject": "aldina",
+      "type": "portrait",
+      "variant": "worried",
+      "status": "selected",
+      "file": "char/aldina/aldina__portrait__worried__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 22: worried expression from the redesigned portrait",
+      "label": "阿尔蒂娜（担忧）"
     }
   ]
 }

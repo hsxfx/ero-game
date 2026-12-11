@@ -725,6 +725,29 @@
       "adult_verified": true,
       "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（担忧）"
+    },
+    {
+      "id": "aldina_dock_night.cg",
+      "subject": "aldina_dock_night",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/aldina_dock_night__cg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "cg",
+      "notes": "al2_camp / al2_seen: night dock, his hand over hers on the shield cloth. Clothed, mutual; all cast adults (art bible §6).",
+      "path": "neutral",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "consent": true,
+      "adult_verified": true,
+      "label": "渡口擦盾"
     }
   ]
 }

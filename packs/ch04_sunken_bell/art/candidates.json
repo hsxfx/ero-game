@@ -617,6 +617,21 @@
       "note": "round 21 redesign",
       "at": "2026-12-11T13:05:46.437Z",
       "status": "picked"
+    },
+    {
+      "id": "aldina_cliff_kiss.cg",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_kiss_cg_c1.jpg",
+      "sha256": "d71b9e6ba750b8105e77c361f42e570a885c2041faf357c5e38d6d0ffd7243d9",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. {rating_clause} {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 22 main-heroine romance CG",
+      "at": "2026-12-11T13:21:57.360Z",
+      "status": "picked"
     }
   ]
 }

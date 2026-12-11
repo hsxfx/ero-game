@@ -266,3 +266,25 @@ pose don't carry over.
 
 The superseded v1/v2 files are removed. CGs that show these heroines still use
 the earlier designs.
+
+## Round 22 — Aldina, main heroine (romance lead, #54)
+
+The strongest redesign in the cast: white-silver, royal blue and dawn gold;
+upward sunray pauldrons, hip-length ponytail with a streaming ribbon and a wide
+cape; a perfectly round sunburst shield as her prop.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `r22_aldina_full_c1`–`c7` | Rejected | Kite or heater shields, or a spiked crown instead of a circlet |
+| `r22_aldina_full_c8` | **Selected** | Round sunburst shield, sunray pauldrons, gold-lined blue cape, ribbon |
+| `r22_aldina_portrait_c1` | Rejected | Top of the head cropped; circlet read as a crown |
+| `r22_aldina_portrait_c2` | **Selected** | Full head in frame, flat circlet |
+| `r22_aldina_bust_c1` | **Selected** | New `aldina.bust` slot |
+| `r22_aldina_{smile,blush,annoyed,sad,surprised,determined,smirk,worried}` | **Selected** | Full nine-expression set with the neutral portrait |
+| `aldina.token` (party) | **Rebuilt** | From the new portrait |
+| `r22_heroic_oath_cg_c1`, `r22_aldina_vigil_cg_c1` | **Selected** | ch01 CGs redrawn with the new design; the vigil's explicit fallback follows |
+| `r22_aldina_dock_cg_c1` | **Selected** | ch02 `aldina_dock_night.cg` (al2_camp / al2_seen): his hand over hers on the shield cloth |
+| `r22_aldina_linen_cg_c1` | **Selected** | ch03 `aldina_linen_dusk.cg` (al3_close): linen shirt, holding hands through tears |
+| `r22_aldina_kiss_cg_c1` | **Selected** | ch04 `aldina_cliff_kiss.cg` (al4_kiss_n): mutual cliff-top kiss, dropped gauntlet; suggestive, clothed |
+
+The new ch02–ch04 CGs are wired to their nodes once #54 lands.

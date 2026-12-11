@@ -806,6 +806,21 @@
       "note": "round 20",
       "at": "2026-12-11T12:59:10.514Z",
       "status": "picked"
+    },
+    {
+      "id": "aldina_linen_dusk.cg",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_linen_cg_c1.jpg",
+      "sha256": "104521454d23bd7c3ed8752b9054259ddece1c42faa26be8167cc15f35c260ec",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. {rating_clause} {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 22 main-heroine romance CG",
+      "at": "2026-12-11T13:21:27.141Z",
+      "status": "picked"
     }
   ]
 }
