@@ -1,0 +1,105 @@
+{
+  "id": "enc_harbor_watch",
+  "title": "死守黑潮号（恶徒线）",
+  "location": "blacktide_deck",
+  "path": "villain",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "harbor_watch",
+      "count": 2,
+      "label": "港口巡夜人"
+    },
+    {
+      "monster": "selin_watch",
+      "count": 1,
+      "label": "巡夜队长赛琳",
+      "arrivesRound": 3
+    }
+  ],
+  "surrender": {
+    "monster": "selin_watch",
+    "hpFraction": 0.5,
+    "goto": "s07_blacktide:selin_yields"
+  },
+  "variants": [
+    {
+      "id": "watch_alerted",
+      "when": [
+        {
+          "flag": "watch_alerted",
+          "eq": true
+        }
+      ],
+      "note": "巡夜队早有防备（赛琳没被吓住，或你拒绝了维萨、被派去守最危险的船舷）：多一名巡夜人。",
+      "enemies": [
+        {
+          "monster": "harbor_watch",
+          "count": 2,
+          "label": "港口巡夜人"
+        },
+        {
+          "monster": "harbor_watch",
+          "count": 1,
+          "label": "港口巡夜人（从小艇翻上来）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "selin_watch",
+          "count": 1,
+          "label": "巡夜队长赛琳",
+          "arrivesRound": 3
+        }
+      ],
+      "surrender": {
+        "monster": "selin_watch",
+        "hpFraction": 0.5,
+        "goto": "s07_blacktide:selin_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "harbor_watch",
+        "count": 2,
+        "label": "港口巡夜人"
+      },
+      {
+        "monster": "selin_watch",
+        "count": 1,
+        "label": "巡夜队长赛琳"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 巡夜人 + 赛琳同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 20
+      }
+    ]
+  }
+}

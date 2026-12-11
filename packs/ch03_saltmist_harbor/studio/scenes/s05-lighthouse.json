@@ -1,0 +1,449 @@
+{
+  "id": "s05_lighthouse",
+  "title": "盐雾港灯塔",
+  "location": "lighthouse",
+  "art": "lighthouse.scene_bg",
+  "nodes": [
+    {
+      "id": "tower",
+      "lines": [
+        {
+          "text": "灯塔有一百三十七级台阶。你知道得这么清楚，是因为塔顶的女人一边看着你爬，一边替你数。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "一百三十七。比上一个快，比前一个慢。坐。别碰那本记录。"
+        },
+        {
+          "text": "她的桌上摊着一本厚厚的本子，每一页都画满了船的轮廓和小小的数字。最新的一页上，是黑潮号。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "关税站的信比你先到。你就是那个在灰烬渡口跟黑布帮过不去的人。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你小指上有一圈白印子。贝壳戒指，对吧？我数过，戴那枚戒指的人，十个里有七个死在海上。",
+          "requires": [
+            {
+              "flag": "vessa_job",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "黑潮号的人从楼下码头过，一个都逃不过我的眼睛。……除了十一年前那一个。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "vessa_job",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "灯塔的大灯在她身后慢慢转，每一圈，她的脸都亮一下，暗一下。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tow_help",
+          "text": "「我要上黑潮号。告诉我什么时候涨潮，船上有几个人。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_met",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "selin_ally",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "knows_ship_hold",
+              "value": true
+            }
+          ],
+          "goto": "tow_ally"
+        },
+        {
+          "id": "tow_flirt",
+          "text": "[说服] 看着她的眼睛：「你数了一辈子船。有没有人陪你数过星星？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_tow_flirt",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "selin",
+            "success": {
+              "goto": "tow_flirted",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": 2
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_flirted",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_met",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_ally",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_ship_hold",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "tow_rebuff",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_met",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_ally",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_ship_hold",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tow_warn",
+          "text": "[威吓] 一巴掌按在那本记录上：「今晚，这盏灯最好灭一会儿。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_tow_warn",
+            "skill": "intimidation",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "selin",
+            "success": {
+              "goto": "tow_dark",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "selin_met",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "lamp_dark",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": -3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "tow_defied",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "selin_met",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "watch_alerted",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tow_brother",
+          "text": "「十一年前那一个，是谁？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "vessa_job",
+              "eq": false
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_met",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": 1
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 1
+            }
+          ],
+          "goto": "tow_brother_node"
+        },
+        {
+          "id": "tow_leave",
+          "text": "「打扰了。继续数你的海鸥吧。」转身下那一百三十七级台阶。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_met",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": -1
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_ally",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "今晚三更涨潮，潮头到第三根木桩的时候，黑潮号会起锚。船上二十二个人，能打的九个。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "底舱鲸油桶后面藏着货——我数过他们搬了多少桶，桶比油多。"
+        },
+        {
+          "text": "她撕下那一页，折好，塞进你手里。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "我哥哥十一年前上了那条船，再没下来。你要是能上去，替我看一眼底舱。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ally_back",
+          "text": "把那页纸贴身收好：「我会替你看。也会替你把船弄沉。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_flirted",
+      "lines": [
+        {
+          "text": "她愣了一下，然后——你发誓——她的耳朵红了。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "……没有。从来没有。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "三更涨潮，船上二十二个人，能打的九个，货在底舱鲸油桶后面。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "等你从船上活着回来，再来问我星星的事。灯塔的门，我给你留着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "flirted_back",
+          "text": "冲她眨眨眼：「一百三十七级台阶。我会数着上来。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_rebuff",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你是今天第三个说漂亮话的人。前两个是想骗我灭灯的。"
+        },
+        {
+          "text": "她还是把黑潮号那一页撕给了你，只是递过来的时候，没看你。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "三更涨潮。别死在船上——我不想在本子上多画一个叉。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rebuff_back",
+          "text": "摸摸鼻子，把那页纸收好：「我下回换个说法。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_dark",
+      "lines": [
+        {
+          "text": "她看着你的手，又看看你小指上的白印子。很久，她合上了本子。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "三更。灯灭一刻。……一刻之后，我会把今晚的事一笔一笔记下来。"
+        },
+        {
+          "text": "你下楼的时候，听见她在上面数台阶。数得很慢，像在数别的什么。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dark_back",
+          "text": "「一刻就够了。」头也不回地走下台阶。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_defied",
+      "lines": [
+        {
+          "text": "她没躲，反而把短弩往桌上一放，弩箭正对着你的肚子。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "我数到三。一——"
+        },
+        {
+          "text": "你没等她数到二。"
+        },
+        {
+          "text": "下楼的时候你听见她在上面吹哨子，三长两短。整个巡夜队都会知道，今晚黑潮号上有你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "defied_back",
+          "text": "啐了一口：「数吧。你数得越清楚，死得越明白。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tow_brother_node",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "我哥哥。十一年前，他替黑潮号搬货，说好干一季就回来。"
+        },
+        {
+          "text": "她用指甲敲着本子上一个小小的叉。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你身上有黑布帮的味道，我闻得出来。可你问了这个问题——你是今年第一个问的人。"
+        },
+        {
+          "text": "她没再说话，只是把灯芯往上拨了拨。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "brother_back",
+          "text": "把那个小小的叉记在心里，安静地退出灯室。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    }
+  ]
+}

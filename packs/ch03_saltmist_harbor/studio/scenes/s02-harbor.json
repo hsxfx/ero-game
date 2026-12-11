@@ -1,0 +1,353 @@
+{
+  "id": "s02_harbor",
+  "title": "盐雾港",
+  "location": "saltmist_harbor",
+  "art": "saltmist_harbor.scene_bg",
+  "nodes": [
+    {
+      "id": "arrive",
+      "lines": [
+        {
+          "text": "盐雾港的码头比灰烬渡口大十倍。木头吊臂吱呀作响，渔妇在栈桥上剖鱼，血水顺着木板缝滴进海里。港外停着一条通体漆黑的三桅船，旗子是一块黑布，上面一道白色的浪。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，莫德雷进牢的消息传到这儿了。码头上有人朝你吐唾沫——是黑布帮的人。也有人朝你脱帽。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "chapter2_ending",
+              "eq": "hero_mordrey_jailed"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "那条黑船……老大，你看它的旗。和渡口的灰旗是一伙的，只是更大。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "chapter2_ending",
+              "eq": "hero_stones_secured"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，你的伤还没好利索。这回咱们……悠着点？",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "chapter2_ending",
+              "eq": "hero_stones_lost"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，码头上的人在给你让路。黑布帮的名声，比我们的船先到。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "chapter2_ending",
+              "eq": "villain_mordrey_promoted"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……那几个人一直盯着你。莫德雷的账，大概已经转到这儿来了。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "chapter2_ending",
+              "eq": "villain_in_debt"
+            }
+          ]
+        },
+        {
+          "text": "葳恩不在。没有人替你嘀咕码头上的事，你才发现自己有点不习惯。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "海风会把箭吹偏。我得重新学怎么射。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "咸鱼，烈酒，打架。这地方我喜欢。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "大海。哼。不就是一条没有对岸的河。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "那条黑船上的旗，让我想起我发过的誓。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "整座城都在讨价还价。小东西，我们来对地方了。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "一只海鸥落在你脚边，歪着头看你，像在估价。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "arrive_perception",
+          "text": "[察觉] 先别急着走。看看那条黑船上有几双眼睛在看码头。",
+          "check": {
+            "id": "chk_arrive_perception",
+            "skill": "perception",
+            "dc": 10,
+            "charmApplies": true,
+            "success": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "counted_lookouts",
+                  "value": true
+                },
+                {
+                  "op": "modifier",
+                  "id": "harbor_wary",
+                  "label": "数清眼线",
+                  "applies": "skill:perception",
+                  "value": 1,
+                  "duration": {
+                    "unit": "scene",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "arrive_walk",
+          "text": "把海鸥踢开，大步走进人堆。盐雾港该认识认识你了。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "lines": [
+        {
+          "text": "码头上的喧闹像潮水一样，一阵高，一阵低。"
+        },
+        {
+          "text": "一个卖牡蛎的老头敲着桶沿：「黑潮号今晚起锚！要搭船的、要命的，都赶早！」",
+          "requires": [
+            {
+              "flag": "met_vessa",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "黑潮号的小艇一直系在栈桥尽头，艇上的人谁也不看，又像谁都在看。",
+          "requires": [
+            {
+              "flag": "met_vessa",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "风把雾往岸上推，推到哪里，哪里的灯就暗一点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub_vessa",
+          "text": "栈桥尽头的小艇上，有人递来一张请帖，上面只有一行字：「潮水不等人。」",
+          "requires": [
+            {
+              "flag": "met_vessa",
+              "eq": false
+            }
+          ],
+          "goto": "s03_vessa:dinner"
+        },
+        {
+          "id": "hub_pit",
+          "text": "断桅酒馆后面传来吼声和下注声——有人说一个「大胡子疯子」已经连赢了七场。",
+          "requires": [
+            {
+              "companion": "brom",
+              "present": false
+            },
+            {
+              "flag": "brom_found",
+              "eq": false
+            }
+          ],
+          "goto": "s04_brom:pit"
+        },
+        {
+          "id": "hub_brom",
+          "text": "布洛姆一整天没碰酒。这不对劲。去断桅酒馆找他。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "met_vessa",
+              "eq": true
+            },
+            {
+              "flag": "brom_arc_done",
+              "eq": false
+            }
+          ],
+          "goto": "s04_brom:tavern"
+        },
+        {
+          "id": "hub_lighthouse",
+          "text": "去港口尽头的灯塔。听说看塔的女人什么都数得清，包括黑潮号上有几个人。",
+          "requires": [
+            {
+              "flag": "selin_met",
+              "eq": false
+            }
+          ],
+          "goto": "s05_lighthouse:tower"
+        },
+        {
+          "id": "hub_brom_roof",
+          "text": "断桅酒馆的屋顶上，有人拎着两坛酒冲你招手。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "brom_arc_done",
+              "eq": true
+            },
+            {
+              "flag": "brom_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:brom_roof"
+        },
+        {
+          "id": "hub_selin_lamp",
+          "text": "灯塔顶上的灯，今晚比平时多亮了一刻。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "flag": "selin_ally",
+              "eq": true
+            },
+            {
+              "flag": "selin_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:selin_lamp"
+        },
+        {
+          "id": "hub_vessa_cabin",
+          "text": "黑潮号船长室的窗还亮着。维萨说过，她的门不锁。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "vessa_job",
+              "eq": true
+            },
+            {
+              "flag": "vessa_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:vessa_cabin"
+        },
+        {
+          "id": "hub_tide",
+          "text": "潮水涨到了第三根木桩。系紧护腕——黑潮号今夜起锚。",
+          "requires": [
+            {
+              "flag": "met_vessa",
+              "eq": true
+            },
+            {
+              "flag": "brom_arc_done",
+              "eq": true
+            }
+          ],
+          "goto": "s07_blacktide:approach"
+        }
+      ]
+    }
+  ]
+}

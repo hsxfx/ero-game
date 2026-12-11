@@ -1,0 +1,519 @@
+{
+  "id": "s08_tide",
+  "title": "退潮",
+  "location": "saltmist_harbor",
+  "art": "saltmist_harbor.scene_bg.dawn",
+  "nodes": [
+    {
+      "id": "dawn",
+      "lines": [
+        {
+          "text": "天亮了。退潮后的滩涂上全是搁浅的海草和碎木头，海鸥在里面翻找昨夜的残羹。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "卡兰今早去了港务厅。我在门口站了一个时辰，一直等到他出来。……他冲我点了点头。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "karan_fate",
+              "eq": "testify"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "我把那枚狼牙扣扔进海里了。二十七个人，现在该睡了。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "karan_fate",
+              "eq": "dead"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "他那只手废了。我也算……还了一半。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "karan_fate",
+              "eq": "maimed"
+            }
+          ]
+        },
+        {
+          "text": "码头上有人说，看见一个大胡子拿着一袋金币，买了一条往南的船票。",
+          "requires": [
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。我还在。……一直都在。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_bonded",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "潮水退得很远，远得能看见港口底下那些沉船的桅杆。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dawn_talk",
+          "text": "[说服·道德骰] 把伙伴们叫到滩涂上：「下一程，是海。还跟我走吗？」",
+          "check": {
+            "id": "chk_dawn_party",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "selin",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "vessa",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_go",
+          "text": "什么都不说，把行李扛上船。愿意的人，自然会跟上来。",
+          "goto": "dawn_grey"
+        }
+      ]
+    },
+    {
+      "id": "dawn_good",
+      "lines": [
+        {
+          "text": "你说的是真心话。滩涂上的风很大，可他们都听见了。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "海上的酒更烈。我去。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "没有对岸的河，我倒想见识见识。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "我的箭还没学会在海风里飞。所以，我得跟着你练。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "有人先笑了。笑声被风吹得很远，一直吹到灯塔那边。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_grey",
+      "lines": [
+        {
+          "text": "没人多说什么。行李一件件搬上了船。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "下一站有酒吗？",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "走吧，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "缆绳解开了，船身在退潮的水里轻轻一晃。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_evil",
+      "lines": [
+        {
+          "text": "你说的是金币和地盘，不是情义。有人眼睛亮了，有人低下了头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这才是我的合伙人。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "钱给够，我就去。……别让我后悔。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "风把滩涂上的海草吹得翻过来，底下全是亮晶晶的碎贝壳，像一地的戒指。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "ending_hub",
+      "lines": [
+        {
+          "text": "船要开了。灯塔还在转，一圈，又一圈。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "to_hero_captured",
+          "text": "回头看一眼港务厅：维萨在里面，等着她的绞架。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "hero_vessa_captured"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_captured"
+        },
+        {
+          "id": "to_hero_fled",
+          "text": "回头看一眼港外：黑潮号没了主人，潮主还在雾里。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "hero_vessa_fled"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_fled"
+        },
+        {
+          "id": "to_hero_lost",
+          "text": "回头看一眼海平线：那条黑船走远了，可你还站着。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "hero_ship_lost"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_lost"
+        },
+        {
+          "id": "to_villain_heir",
+          "text": "回头看一眼黑潮号：维萨站在舵轮后面，冲你举杯。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "villain_heir"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_heir"
+        },
+        {
+          "id": "to_villain_usurper",
+          "text": "握紧黑潮号的舵轮：这条船，现在听你的。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "villain_usurper"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_usurper"
+        },
+        {
+          "id": "to_villain_debt",
+          "text": "摸摸手腕上镣铐的勒痕：欠下的账，迟早要还。",
+          "requires": [
+            {
+              "flag": "chapter3_result",
+              "eq": "villain_debt"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_debt"
+        }
+      ]
+    },
+    {
+      "id": "end_hero_captured",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "hero_harbor_freed"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "潮主进了港务厅的地牢。黑潮号的底舱里，巡夜队找到了结界石，也找到了十一年来「失踪」的人留下的名字。"
+        },
+        {
+          "text": "赛琳在本子上画了一个圈，很大的一个圈。",
+          "requires": [
+            {
+              "flag": "selin_ally",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第三章 · 完】英雄线：盐雾港重见天光。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "hero_vessa_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "黑潮号是你的战利品，也是你的麻烦。维萨逃进了雾里，带着她的辫子和她的笑。"
+        },
+        {
+          "text": "港口烧了一夜的大火，到天亮才灭。",
+          "requires": [
+            {
+              "flag": "ship_burned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第三章 · 完】英雄线：船沉了，人跑了。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "hero_ship_lost"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你输了一仗，在礁石上醒来，看着那条黑船消失在海平线上。可你还活着，伙伴们也还在。"
+        },
+        {
+          "text": "【第三章 · 完】英雄线：退潮之后，来日再算。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_heir",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "villain_tide_heir"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "维萨在全船人面前，把那枚贝壳戒指换到了你的食指上。「潮主」的位置，总有一天是你的——只要你等得起。"
+        },
+        {
+          "text": "她看你的眼神多了一分警惕。你们都知道，昨晚甲板上那杯酒，差一点就不是酒。",
+          "requires": [
+            {
+              "flag": "vessa_suspicious",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第三章 · 完】恶徒线：潮主的继承人。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_usurper",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "villain_tide_usurper"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "维萨被绑在她自己的舵轮上，看着你接过她的船。她没骂你，只是笑：「好孩子。我没看错人。」"
+        },
+        {
+          "text": "黑潮号的旗还是那块黑布，只是那道白浪，现在是你的。"
+        },
+        {
+          "text": "【第三章 · 完】恶徒线：新潮主。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_debt",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_ending",
+          "value": "villain_harbor_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你从盐雾港的地牢里出来，身上背着两个人的账：莫德雷的，和维萨的。"
+        },
+        {
+          "text": "【第三章 · 完】恶徒线：一身盐霜，一身债。"
+        }
+      ],
+      "end": "chapter_complete"
+    }
+  ]
+}

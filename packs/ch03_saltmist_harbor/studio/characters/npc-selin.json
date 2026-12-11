@@ -1,0 +1,62 @@
+{
+  "id": "selin",
+  "kind": "npc",
+  "name": "赛琳",
+  "age": 29,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "盐雾港灯塔的看守，兼任港口巡夜队的队长，成年人类女性，二十九岁。高个子，短短的亚麻色头发被海风吹得乱翘，雀斑，灰绿色的眼睛，厚羊毛高领衫外套一件磨旧的巡夜皮甲，腰间挂着记录本和一把短弩。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "short_flaxen_hair",
+      "freckles",
+      "wool_sweater",
+      "lighthouse_keeper",
+      "crossbow"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 15,
+    "wis": 15,
+    "cha": 11
+  },
+  "ac": 13,
+  "hp": 16,
+  "skills": [
+    "perception",
+    "investigation",
+    "insight"
+  ],
+  "personality": "什么都数：船、海鸥、浪头、谁欠港口多少钱。哥哥十一年前在黑潮号上「失踪」，她从那天起开始看塔。冷幽默，嘴上不饶人，其实心软得一塌糊涂。",
+  "voice": {
+    "style": "干巴巴、精确，喜欢用数字说话。",
+    "samples": [
+      "灯每转一圈是十二息。我数了十一年。",
+      "你是今天第三个说要弄沉黑潮号的人。前两个在海底。"
+    ]
+  },
+  "desires": [
+    "弄清哥哥的下落",
+    "一个不用她数着等的人"
+  ],
+  "artSlots": [
+    "selin.portrait",
+    "selin.full"
+  ],
+  "tags": [
+    "hero_ally",
+    "romanceable",
+    "nsfw_partner"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": 1
+  }
+}

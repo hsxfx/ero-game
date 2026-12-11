@@ -1,0 +1,47 @@
+{
+ "chapters": [
+  {
+   "id": "ch03",
+   "title": "第三章：盐雾港",
+   "entry_node": "s01_recap__start",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "saltmist_harbor.scene_bg",
+    "background_color": "#1c2630",
+    "hotspots": [
+     {
+      "id": "harbor_hub",
+      "label": "盐雾港码头",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s02_harbor__hub",
+      "kind": "object",
+      "color": "#8fa3b8",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter3_ending",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

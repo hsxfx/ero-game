@@ -1,0 +1,155 @@
+{
+ "encounters": [
+  {
+   "id": "enc_blacktide_raid",
+   "name": "夜袭黑潮号（英雄线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "blacktide_sailor",
+     "count": 2
+    },
+    {
+     "ref": "anchor_hand",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 15
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "blacktide_sailor",
+      "count": 1
+     },
+     {
+      "ref": "blacktide_sailor",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
+      "ref": "anchor_hand",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "anchor_hand",
+     "hp_fraction": 0.5,
+     "next": "s07_blacktide__anchor_yields"
+    },
+    "variants": [
+     {
+      "id": "karan_aboard",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "karan_at_ship"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "blacktide_sailor",
+        "count": 1
+       },
+       {
+        "ref": "blacktide_sailor",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "karan_boss",
+        "count": 1,
+        "arrives_round": 4
+       }
+      ],
+      "surrender": {
+       "ref": "karan_boss",
+       "hp_fraction": 0.5,
+       "next": "s07_blacktide__karan_yields"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_harbor_watch",
+   "name": "死守黑潮号（恶徒线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "harbor_watch",
+     "count": 2
+    },
+    {
+     "ref": "selin_watch",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 20
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "harbor_watch",
+      "count": 2
+     },
+     {
+      "ref": "selin_watch",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "selin_watch",
+     "hp_fraction": 0.5,
+     "next": "s07_blacktide__selin_yields"
+    },
+    "variants": [
+     {
+      "id": "watch_alerted",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "watch_alerted"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "harbor_watch",
+        "count": 2
+       },
+       {
+        "ref": "harbor_watch",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "selin_watch",
+        "count": 1,
+        "arrives_round": 3
+       }
+      ],
+      "surrender": {
+       "ref": "selin_watch",
+       "hp_fraction": 0.5,
+       "next": "s07_blacktide__selin_yields"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

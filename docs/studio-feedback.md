@@ -68,6 +68,24 @@ I re-ran `npx tsx src/cli/build-pack.ts --outline ../packs/ch02_ashen_ford/outli
   - `screenStyle` runs only on LLM candidates. Running it on the stub output too, as a warning, would surface these.
 - **Not re-tested, out of #20's scope:** items 2–4 (model.json round-trip, chaining, existing companions) and 5–10 (grammar). These are the blockers for re-running ch02 end to end through the Studio.
 
+## Chapter 3 outline on main 1a0ec89 (after #25)
+
+I ran `build-pack` on `packs/ch03_saltmist_harbor/outline.md`, the Chapter 3 outline written in the Studio grammar. The build has 73 nodes, `npm run validate` reports 0 warnings, and the CLI printed no style warnings.
+
+**Fixed:**
+- No English anywhere in nodes or characters.
+- Check labels read 「[察觉·难度10] …」.
+
+**Still open:**
+- **Existing companions get recruited again (item 4).** Brom, declared with `@companion` because he is already in the party, gets a `recruit_brom` scene.
+- **Some generic choices remain.**
+  - 「继续」 appears 3 times.
+  - The exit choice 「把盐雾港的事先搁下，转身离开。」 is shared by 2 beats.
+  - Intimate accept choices read 「与布洛姆共度良宵」 and 「与赛琳共度良宵」, the same template for every partner.
+
+**New:**
+- **Import ignores chained packs.** `import-sources ../packs/ch03_saltmist_harbor/studio` reports `companions=0`. Chapter 3's companions are all inherited through `manifest.continues` (from Chapter 2, which takes them from Chapter 1), and the importer reads only the pack's own `characters/` files. It should follow `continues` the same way `tools/pack-common/chain.mjs` does, recursively.
+
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.

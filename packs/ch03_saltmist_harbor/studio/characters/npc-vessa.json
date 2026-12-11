@@ -1,0 +1,66 @@
+{
+  "id": "vessa",
+  "kind": "npc",
+  "name": "「潮主」维萨",
+  "aliases": [
+    "维萨"
+  ],
+  "age": 47,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "黑布帮在盐雾港的头目，黑潮号船长，成年人类女性，四十七岁。个子不高，肩膀很宽，花白的长发编成一条粗辫子垂在胸前，脸上有海风刻出的细纹。深蓝呢子船长外套，右手小指戴一枚贝壳戒指。笑声比男人还响。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "grey_braid",
+      "sea_captain",
+      "navy_coat",
+      "shell_ring",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 13,
+    "dex": 12,
+    "con": 14,
+    "int": 14,
+    "wis": 15,
+    "cha": 16
+  },
+  "ac": 13,
+  "hp": 27,
+  "skills": [
+    "insight",
+    "intimidation",
+    "persuasion"
+  ],
+  "personality": "把港口当成潮水：有涨有落，谁站得稳谁吃饭。对手下像母亲，对敌人像风暴。欣赏胆大的人，鄙视只会记账的人——比如莫德雷。",
+  "voice": {
+    "style": "粗粝、带笑，叫谁都是「孩子」，爱用潮水打比方。",
+    "samples": [
+      "潮水不等人，孩子。",
+      "莫德雷？只会记账的老头。我记的是人。"
+    ]
+  },
+  "desires": [
+    "整座港口",
+    "一个配得上接她的船的人",
+    "看敌人自己沉下去"
+  ],
+  "artSlots": [
+    "vessa.portrait",
+    "vessa.full"
+  ],
+  "tags": [
+    "antagonist",
+    "black_cloth",
+    "nsfw_partner"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": -1
+  }
+}

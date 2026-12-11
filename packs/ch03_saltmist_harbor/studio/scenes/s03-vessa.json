@@ -1,0 +1,611 @@
+{
+  "id": "s03_vessa",
+  "title": "黑潮号的晚宴",
+  "location": "blacktide_cabin",
+  "art": "blacktide_cabin.scene_bg",
+  "nodes": [
+    {
+      "id": "dinner",
+      "lines": [
+        {
+          "text": "黑潮号的船长室很宽，桌上摆着一整条盐焗海鲈，鲸油灯把每个人的脸都照得发黄。主位上的女人花白长辫垂在胸前，正用手指撕鱼。她没站起来。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "坐，孩子。你在灰烬渡口坏了莫德雷的事。我不恨你——他是个只会记账的老头，账记得再清楚，也挡不住潮水。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "坐，孩子。莫德雷说你能办事。莫德雷说的话，我只信一半——另一半，我得自己尝尝。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "还得谢谢你把他送进牢里。我省下了一笔给他养老的钱。",
+          "requires": [
+            {
+              "flag": "chapter2_ending",
+              "eq": "hero_mordrey_jailed"
+            }
+          ]
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "对了，你欠莫德雷的那笔账，现在归我了。别紧张，我收账的法子比他有意思。",
+          "requires": [
+            {
+              "flag": "owes_mordrey",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "她身后站着一个高瘦的男人，左脸一道旧疤，领口别着一枚狼牙银扣。"
+        },
+        {
+          "text": "布洛姆的酒杯停在半空。他盯着那枚狼牙扣，指节一点点发白。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "……小熊？",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "盐雾港的盐税，三成归黑布帮，两成归总督。我要一个人替我收第四成——或者，替我挡住想来收第四成的人。"
+        },
+        {
+          "text": "她把一枚贝壳戒指推到你面前。戒指内侧刻着一道浪。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "din_refuse",
+          "text": "把戒指推回去：「我来盐雾港，是来看你的船沉的。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "met_vessa",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "vessa_hostile",
+              "value": true
+            }
+          ],
+          "goto": "din_refused"
+        },
+        {
+          "id": "din_accept",
+          "text": "把戒指套上小指，大小刚好：「第四成，我收。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "met_vessa",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "vessa_job",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 1
+            }
+          ],
+          "goto": "din_accepted"
+        },
+        {
+          "id": "din_balance",
+          "text": "[说服·道德骰] 撕下一块鱼肉：「先吃鱼。站哪边，等潮水告诉我。」",
+          "check": {
+            "id": "chk_din_balance",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "vessa",
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "din_refused",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "hero"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_vessa",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ship_hold",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "din_grey",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "met_vessa",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ship_hold",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "din_accepted",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "villain"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_vessa",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "vessa_job",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ship_hold",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "din_threat",
+          "text": "[威吓] 把餐刀钉在她手边的桌板上：「你的船今晚就会着火。」",
+          "check": {
+            "id": "chk_din_threat",
+            "skill": "intimidation",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "vessa",
+            "success": {
+              "goto": "din_flinch",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "path",
+                  "value": "hero"
+                },
+                {
+                  "op": "flag",
+                  "id": "met_vessa",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_hostile",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_ship_hold",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": -1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "din_thrown",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "met_vessa",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "din_refused",
+      "lines": [
+        {
+          "text": "维萨笑了，笑得鱼骨头都从嘴角掉出来。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "好！有骨头。那就等着看吧，孩子——看是我的船先沉，还是你先。"
+        },
+        {
+          "text": "卡兰替你拉开舱门。他的手按在剑柄上，一直没松开。"
+        }
+      ],
+      "next": "din_after"
+    },
+    {
+      "id": "din_accepted",
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "好孩子。"
+        },
+        {
+          "text": "她拍了拍你的手背，掌心全是绳茧。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "戒指别摘。在盐雾港，它比刀好使。"
+        },
+        {
+          "text": "卡兰的目光从你身上移开，落在布洛姆脸上，停了很久。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "舱外的浪声忽然大了起来。"
+        }
+      ],
+      "next": "din_after"
+    },
+    {
+      "id": "din_grey",
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "聪明的鱼不咬第一口饵。"
+        },
+        {
+          "text": "她把戒指收回袖子里，却又随口说了一句：货都压在底舱，鲸油桶后面。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "我说给你听，是因为我不怕你知道。"
+        }
+      ],
+      "next": "din_after"
+    },
+    {
+      "id": "din_flinch",
+      "lines": [
+        {
+          "text": "维萨没动。卡兰的剑出鞘了一寸，又被她抬手按了回去。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "胆子不小。"
+        },
+        {
+          "text": "她盯着那把还在颤的餐刀，忽然笑了：「底舱的鲸油桶后面，就是你想烧的东西。去吧，我等着。」"
+        }
+      ],
+      "next": "din_after"
+    },
+    {
+      "id": "din_thrown",
+      "lines": [
+        {
+          "text": "你的刀还没拔出来，卡兰已经拧住了你的胳膊。下一刻，你从船舷上飞了出去。"
+        },
+        {
+          "text": "海水冰得像刀。你爬上栈桥的时候，整个码头都在笑，有人朝你扔了一条死鱼。"
+        },
+        {
+          "text": "至少你还活着。至少你记住了船舱的样子。"
+        }
+      ],
+      "next": "din_after"
+    },
+    {
+      "id": "din_after",
+      "lines": [
+        {
+          "text": "回到码头，伙伴们各有各的脸色。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你还算没让我失望。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……戒指很配你。配得让我恶心。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "弄沉那条船的时候，叫上我。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，贝壳戒指和你真搭。下次给我也弄一枚。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "vessa_job",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你戴上了那枚戒指。我的誓约，不给黑布帮。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，不管你站哪边，钱袋我替你看着。……就是别让我替那个女人数钱。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "那个人叫卡兰。……回头再说。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "布洛姆的声音压得很低，低得不像他。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "海鸥又在头顶吵起来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aft_go",
+          "text": "把这顿饭的味道咽下去，回到码头的喧闹里。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_harbor:hub"
+        },
+        {
+          "id": "aft_go_hero",
+          "text": "拍拍阿尔蒂娜的盾：「那条船，我们一起弄沉。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_harbor:hub"
+        },
+        {
+          "id": "aft_go_aldina_leaves",
+          "text": "看着阿尔蒂娜背起盾，走进雾里。你没有叫住她。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch3",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -2
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    }
+  ]
+}

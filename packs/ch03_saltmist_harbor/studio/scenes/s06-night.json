@@ -1,0 +1,1147 @@
+{
+  "id": "s06_night",
+  "title": "盐雾港之夜",
+  "location": "harbor_night",
+  "art": "saltmist_harbor.scene_bg.night",
+  "nodes": [
+    {
+      "id": "brom_roof",
+      "nsfw": {
+        "beat": "nsfw_brom_rooftop",
+        "tags": [
+          "rough_tender",
+          "grief",
+          "rooftop"
+        ]
+      },
+      "lines": [
+        {
+          "text": "断桅酒馆的屋顶是斜的，瓦片被海风吹得冰凉。布洛姆坐在屋脊上，两坛酒，一坛已经空了。整座港口的灯火都在你们脚下。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "卡兰要去港务厅作证了。……我这辈子第一次觉得，有人在替那二十七个人说话。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "testify"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "他那只手，以后连勺子都握不稳了。我以为我会高兴。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "maimed"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "我闭上眼睛，就看见那扇门关上。……陪我坐一会儿。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "dead"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "四百金。我数了三遍。哈。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "bought"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "他跑了。我还坐在这儿喝酒。你说我是不是个怂包。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "escaped"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "我这辈子打赌，都押输赢。今晚不想赌了。……我想要你，就这么简单。你要是不想，就陪我把酒喝完；要是想，就别让我一个人在屋顶上犯傻。",
+          "requires": [
+            {
+              "relationship": "brom",
+              "gte": 5
+            }
+          ]
+        },
+        {
+          "text": "他把第二坛酒的泥封拍开，酒香被风一吹，散了满屋顶。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "roof_yes",
+          "text": "抢过他的酒坛灌一口，然后吻他：「你赌赢了。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "brom_lover",
+              "value": true
+            }
+          ],
+          "goto": "brom_night",
+          "role": "accept"
+        },
+        {
+          "id": "roof_ask",
+          "text": "[说服] 坐到他身边，膝盖碰着他的膝盖：「布洛姆。今晚，别让我一个人下屋顶。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "lte": 4
+            }
+          ],
+          "check": {
+            "id": "chk_roof_ask",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "brom_yes",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "brom_not_tonight",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "roof_drink",
+          "text": "靠在他肩上，接过酒坛：「酒喝完，天就亮了。我陪你数灯。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": 1
+            }
+          ],
+          "goto": "roof_drink_node",
+          "role": "alternate"
+        },
+        {
+          "id": "roof_no",
+          "text": "把酒坛还给他：「今晚不行。别误会——不是因为你。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "brom_turned_down",
+              "value": true
+            }
+          ],
+          "goto": "roof_no_node",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "brom_yes",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "flag",
+          "id": "brom_lover",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "brom",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "text": "他愣了好一会儿，然后大笑起来，笑得屋顶的瓦片都在抖。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "你问的？好。好！"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……你说停，我就停。我这人粗，可这句话我听得见。"
+        },
+        {
+          "text": "他把酒坛放下了。"
+        }
+      ],
+      "next": "brom_night"
+    },
+    {
+      "id": "brom_night",
+      "art": "brom_rooftop_night.cg",
+      "nsfw": {
+        "beat": "nsfw_brom_rooftop",
+        "tags": [
+          "rough_tender",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "他的手掌又大又粗，碰你的时候却轻得不像话，像怕把什么东西捏碎。你笑他，他就恼羞成怒地堵住你的嘴。"
+        },
+        {
+          "text": "后来你们躺在冰凉的瓦片上，盖着他那件满是酒味的外套。他的心跳像擂鼓，慢慢地，才变回平常的样子。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……二十七个人。现在多了一个，我得护着。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "brom_night_back",
+          "text": "天亮前把他踹醒：「下屋顶。你的鼾声把海鸥都吵飞了。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "brom_shield",
+              "label": "布洛姆护着你",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "brom_not_tonight",
+      "lines": [
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……今晚不行。我脑子里全是那二十七张脸。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "改天你再问。我保证，不让你问第三次。"
+        },
+        {
+          "text": "他把酒坛塞进你怀里，算是赔罪。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "not_tonight_back",
+          "text": "抱着酒坛坐到天亮，陪他一起数港口的灯一盏盏灭掉。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "roof_drink_node",
+      "lines": [
+        {
+          "text": "你们一人一口，把那坛酒喝到了底。他讲「灰獠」的老兵怎么偷精灵的蜂蜜酒，讲着讲着就不讲了。"
+        },
+        {
+          "text": "天快亮时，他靠着你睡着了，脑袋沉得像一块礁石。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "drink_back",
+          "text": "把他的脑袋挪到瓦片上垫好，轻手轻脚爬下屋顶。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "roof_no_node",
+      "lines": [
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "嗯。我知道。"
+        },
+        {
+          "text": "他没再说话，只是把酒坛举起来，冲着海的方向敬了一下。"
+        },
+        {
+          "text": "你下屋顶的时候，听见他在上面一个人哼一支走调的军歌。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "roof_no_back",
+          "text": "在楼梯口站了一会儿，听完那支歌才走。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "selin_lamp",
+      "nsfw": {
+        "beat": "nsfw_selin_lamp",
+        "tags": [
+          "romance",
+          "lighthouse",
+          "slow_burn"
+        ]
+      },
+      "lines": [
+        {
+          "text": "一百三十七级台阶，你一级一级数着上去。灯室里很暖，大灯在头顶慢慢地转，把她的影子投在墙上，一圈，又一圈。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你数了。我听见了。",
+          "requires": [
+            {
+              "flag": "selin_flirted",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "灯每转一圈是十二息。我数了十一年。今晚……我想数点别的。你要是愿意，就留下；不愿意，帮我把灯油添满，也算陪过我了。",
+          "requires": [
+            {
+              "flag": "selin_flirted",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你又来了。灯油在角落，自己添。",
+          "requires": [
+            {
+              "flag": "selin_flirted",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "窗外，黑潮号的桅灯在雾里一明一灭。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lamp_yes",
+          "text": "握住她数数的那只手：「那就从一开始数。」",
+          "requires": [
+            {
+              "flag": "selin_flirted",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "selin_lover",
+              "value": true
+            }
+          ],
+          "goto": "selin_night",
+          "role": "accept"
+        },
+        {
+          "id": "lamp_ask",
+          "text": "[说服] 添完灯油，没有走：「赛琳。我想留下来。你呢？」",
+          "requires": [
+            {
+              "flag": "selin_flirted",
+              "eq": false
+            }
+          ],
+          "check": {
+            "id": "chk_lamp_ask",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "selin",
+            "success": {
+              "goto": "selin_yes",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "selin_no",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "selin",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "selin_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "lamp_oil",
+          "text": "挽起袖子添灯油，听她讲她哥哥教她认星星的事。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "knows_selin_brother",
+              "value": true
+            }
+          ],
+          "goto": "lamp_oil_node",
+          "role": "alternate"
+        },
+        {
+          "id": "lamp_leave",
+          "text": "「明天还要上船。今晚，我得清醒着。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "selin_turned_down",
+              "value": true
+            }
+          ],
+          "goto": "lamp_leave_node",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "selin_yes",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "flag",
+          "id": "selin_lover",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "selin",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "text": "她看着你，嘴唇动了动，像是在数什么。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "……数到十二。你要是还没走，就是想好了。"
+        },
+        {
+          "text": "你没走。"
+        }
+      ],
+      "next": "selin_night"
+    },
+    {
+      "id": "selin_night",
+      "art": "selin_lighthouse_night.cg",
+      "nsfw": {
+        "beat": "nsfw_selin_lamp",
+        "tags": [
+          "romance",
+          "lighthouse",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她解你衣扣的时候还在数，数到第三颗就乱了。大灯转过来，照亮她的雀斑，又转过去，把你们藏进暗里。"
+        },
+        {
+          "text": "后来她枕在你胳膊上，望着灯室的天窗。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "……我忘了数。十一年来第一次。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "selin_night_back",
+          "text": "天亮时替她把灯芯拨暗：「今天白天，换我替你看船。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "selin_signal",
+              "label": "赛琳的灯号",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "selin_no",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "不。今晚不行。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你明天要上那条船。我不想今晚记住一个人，明天又在本子上给他画叉。"
+        },
+        {
+          "text": "她把一杯热姜茶推到你面前，算是道歉。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "selin_no_back",
+          "text": "喝完那杯姜茶：「那就等我回来，在本子上给我画个圈。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "lamp_oil_node",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "他说，北边那颗最亮的不是星星，是灯塔。天上的灯塔。"
+        },
+        {
+          "text": "她说这话的时候，没有看你，看的是窗外那条黑船。"
+        },
+        {
+          "text": "你添完了三桶灯油，手上全是油味。她递给你一块帕子，指尖碰了一下你的手背。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "oil_back",
+          "text": "把帕子叠好还给她：「等船沉了，我陪你看那颗星。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "lamp_leave_node",
+      "lines": [
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "清醒。好。"
+        },
+        {
+          "text": "她背过身去擦那面巨大的透镜，擦得很用力。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "一百三十七级。下去的时候别数错了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "leave_back",
+          "text": "一级一级数着下去，到底的时候，是一百三十七。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "selin_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "vessa_cabin",
+      "nsfw": {
+        "beat": "nsfw_vessa_tide",
+        "tags": [
+          "power_play",
+          "seduction",
+          "bargain"
+        ]
+      },
+      "lines": [
+        {
+          "text": "船长室里只点了一盏灯，海图摊了满桌，用匕首和酒瓶压着四个角。维萨解开了船长外套，正往两只锡杯里倒朗姆。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "我喜欢替我做事的人。也喜欢在床上让我做事的人。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "今晚谁说了算，你可以挑。想停，就说「退潮」，我听得见。不想上我的床，我们就把海图摊开，谈第五成——生意照做，戒指照戴。"
+        },
+        {
+          "text": "她把一只锡杯推到你面前，杯沿上有她的唇印。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cab_yes",
+          "text": "接过锡杯一口喝干，伸手解开她的发辫：「今晚你说了算。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "vessa_lover",
+              "value": true
+            }
+          ],
+          "goto": "vessa_night",
+          "role": "accept"
+        },
+        {
+          "id": "cab_lead",
+          "text": "[欺瞒] 把她手里的锡杯拿走：「今晚我说了算。明天，第五成归我。」",
+          "check": {
+            "id": "chk_cab_lead",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "vessa",
+            "success": {
+              "goto": "vessa_night_lead",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 15
+                },
+                {
+                  "op": "relationship",
+                  "npc": "vessa",
+                  "delta": 2
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_lover",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_fifth",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "vessa_counter",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "vessa",
+                  "delta": -1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "cab_charts",
+          "text": "把锡杯推开，抽出压海图的匕首：「谈第五成。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "vessa_partner",
+              "value": true
+            }
+          ],
+          "goto": "vessa_business",
+          "role": "alternate"
+        },
+        {
+          "id": "cab_refuse",
+          "text": "「我替你收税，不替你暖床。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": -3
+            },
+            {
+              "op": "flag",
+              "id": "vessa_spurned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "watch_alerted",
+              "value": true
+            }
+          ],
+          "goto": "vessa_refused",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "vessa_counter",
+      "nsfw": {
+        "beat": "nsfw_vessa_tide",
+        "tags": [
+          "power_play",
+          "bargain"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "哈！在我的船上，孩子，你还说不了算。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "我来掌舵，你要是愿意，就留下。不愿意，海图还在这儿，我们照样谈生意。"
+        },
+        {
+          "text": "她的手指在海图上画了一道浪。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "counter_yes",
+          "text": "沉默片刻，把锡杯还给她：「……好。你掌舵。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "vessa_lover",
+              "value": true
+            }
+          ],
+          "goto": "vessa_night",
+          "role": "accept"
+        },
+        {
+          "id": "counter_charts",
+          "text": "低头看海图：「那就只谈生意。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "vessa_partner",
+              "value": true
+            }
+          ],
+          "goto": "vessa_business",
+          "role": "alternate"
+        },
+        {
+          "id": "counter_refuse",
+          "text": "「那就不必了。」把锡杯倒扣在海图上。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": -3
+            },
+            {
+              "op": "flag",
+              "id": "vessa_spurned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "watch_alerted",
+              "value": true
+            }
+          ],
+          "goto": "vessa_refused",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "vessa_night",
+      "art": "vessa_cabin_night.cg",
+      "nsfw": {
+        "beat": "nsfw_vessa_tide",
+        "tags": [
+          "power_play",
+          "vessa_leads",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她像掌舵一样掌着你：什么时候顺风，什么时候顶浪，全凭她一只手。你每一次喘气，她都在听；她每一次笑，都像在说「这才刚开始」。"
+        },
+        {
+          "text": "后半夜她靠在床头抽烟，花白的辫子散了一枕头。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "你很好，孩子。好到我开始担心，哪天你会想要我的船。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vessa_night_back",
+          "text": "替她把辫子重新编好：「担心是对的。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "vessa_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "vessa_favor",
+              "label": "潮主的青睐",
+              "applies": "skill:intimidation",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "vessa_night_lead",
+      "art": "vessa_cabin_night.cg",
+      "nsfw": {
+        "beat": "nsfw_vessa_tide",
+        "tags": [
+          "power_play",
+          "pc_leads",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她挑了挑眉，把锡杯让给你。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "好。今晚你掌舵。……「退潮」，记住了。"
+        },
+        {
+          "text": "你掌舵。她让你知道，她是真心想看你能把船开到哪儿。天亮时，海图上多了一行用口红写的字：第五成，归你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lead_back",
+          "text": "把那张海图卷起来塞进怀里，吹灭了灯。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "vessa_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "vessa_favor",
+              "label": "潮主的青睐",
+              "applies": "skill:intimidation",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "vessa_business",
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "聪明。床上的账最难算。"
+        },
+        {
+          "text": "你们对着海图谈到后半夜。她分给你的那一份，比你想的多一点，比她嘴上说的少一点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "business_back",
+          "text": "卷起海图：「第五成。少一个铜子，我就去找总督谈。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "vessa_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "vessa_refused",
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "哦？"
+        },
+        {
+          "text": "她没生气，只是慢慢把锡杯里的酒倒回瓶子里。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "那今晚你守左舷。巡夜队要是上船，第一个碰见的就是你。"
+        },
+        {
+          "text": "你出门的时候，她在海图上你的位置画了一个小小的圈。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "refused_back",
+          "text": "「左舷就左舷。」把门在身后摔上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "vessa_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    }
+  ]
+}

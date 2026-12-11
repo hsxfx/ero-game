@@ -1,0 +1,965 @@
+{
+  "id": "s04_brom",
+  "title": "断桅酒馆",
+  "location": "broken_mast",
+  "art": "broken_mast.scene_bg",
+  "nodes": [
+    {
+      "id": "pit",
+      "lines": [
+        {
+          "text": "断桅酒馆后院挖了个坑，坑底的沙子被血染成了铁锈色。四周挤满了下注的水手，铜子像雨一样往坑边的木桶里扔。"
+        },
+        {
+          "text": "坑底站着一个光膀子的大胡子，脚下躺着第八个挑战者。他仰头吼了一声：「下一个！」——然后看见了你。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "哟——是你！荆幕镇那晚你没挑我。没关系，我记仇，但我不挑食。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "我顺着河一路漂下来，钱花光了，就在这儿打架换酒。坑主说我欠他二十金「场地费」，不还清，不让走。"
+        },
+        {
+          "text": "坑主是个独眼的半身人，正掂着一袋铜子，冲你咧嘴笑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pit_pay",
+          "text": "把二十金拍在坑主的木桶上：「人，我带走了。」（20 金）",
+          "requires": [
+            {
+              "stat": "gold",
+              "gte": 20
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -20
+            },
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 3
+            },
+            {
+              "op": "recruit",
+              "companion": "brom"
+            },
+            {
+              "op": "flag",
+              "id": "brom_found",
+              "value": true
+            }
+          ],
+          "goto": "pit_joined"
+        },
+        {
+          "id": "pit_fight",
+          "text": "[运动] 脱下外套跳进坑里：「打赢我，你跟我走。打输了，我替你还债。」",
+          "check": {
+            "id": "chk_pit_fight",
+            "skill": "athletics",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "pit_joined",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 4
+                },
+                {
+                  "op": "recruit",
+                  "companion": "brom"
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_found",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 1
+                }
+              ]
+            },
+            "failure": {
+              "goto": "pit_lost",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 2
+                },
+                {
+                  "op": "recruit",
+                  "companion": "brom"
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_found",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pit_leave",
+          "text": "「看来你在这儿过得挺好。」把位置让给下一个下注的人。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_found",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "brom_arc_done",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "brom_declined",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            }
+          ],
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "pit_joined",
+      "lines": [
+        {
+          "text": "布洛姆从坑里爬上来，一身沙子，一把搂住你的脖子。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "这才像话！走，先喝一杯——你请。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……还有件事。我在坑边听那帮水手说，黑潮号上有个带狼牙扣的保镖。我得亲眼看看。",
+          "requires": [
+            {
+              "flag": "met_vessa",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "他身上的沙子蹭了你一身，他也不在乎。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pit_joined_back",
+          "text": "拍掉肩上的沙：「酒我请。打架的账，下回你还。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "pit_lost",
+      "lines": [
+        {
+          "text": "你仰面躺在沙子里，眼前全是星星。坑边的人在哄笑，有人在收你那份赌注。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "你打得像头小鹿。……起来，丢人丢够了。"
+        },
+        {
+          "text": "他一只手把你拎了起来。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "债我自己还。人，跟你走。冲你敢跳下来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pit_lost_back",
+          "text": "吐掉嘴里的沙：「下回我赢。」一瘸一拐地跟他回码头。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tavern",
+      "lines": [
+        {
+          "text": "断桅酒馆里，布洛姆面前摆着一大杯麦酒，泡沫早就塌了。他一口没喝，拇指一下一下地摩挲着胳膊上那道狼牙形的旧疤。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "「灰獠」，二十七个人。我们替精灵守了三年边境。最后一仗，巡林队的箭从背后射过来——他们说是「误伤」。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "那天早上，卡兰说他去跟精灵谈价钱。他没回来。我以为他死了。我给他立过一块木牌。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "今天我在那个女人身后看见他。领口一枚新的银扣子，擦得比他的剑还亮。"
+        },
+        {
+          "text": "小厮从门口递进来一封信，火漆是一枚狼牙。布洛姆看完，笑了一声，比哭还难听。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "「小熊：两百金，今晚离港，从此两清。——卡兰」。……两百金。一个兄弟，不到八个金币。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……说实话，两百金，我真动心了。反正你也不怎么需要我，不是吗？",
+          "requires": [
+            {
+              "relationship": "brom",
+              "lte": 2
+            }
+          ]
+        },
+        {
+          "text": "他把信折起来，又展开，又折起来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tav_with",
+          "text": "按住他折信的手：「我陪你去找他。不管你打算做什么。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "gte": 3
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 2
+            }
+          ],
+          "goto": "karan_pier"
+        },
+        {
+          "id": "tav_alone",
+          "text": "「这是你和他的账。我不插手。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "gte": 3
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "karan_at_ship",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "brom_arc_done",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "karan_fate",
+              "value": "escaped"
+            }
+          ],
+          "goto": "tav_alone_out"
+        },
+        {
+          "id": "tav_split",
+          "text": "[欺瞒] 「两百金？我们去要四百。他欠的不止这个数。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "relationship": "brom",
+              "gte": 3
+            }
+          ],
+          "check": {
+            "id": "chk_tav_split",
+            "skill": "deception",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "karan",
+            "success": {
+              "goto": "karan_bought",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 20
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 1
+                },
+                {
+                  "op": "flag",
+                  "id": "karan_fate",
+                  "value": "bought"
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_arc_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "karan_pier",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tav_persuade",
+          "text": "[说服] 「两百金买不来二十七个人。也买不走你。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "lte": 2
+            }
+          ],
+          "check": {
+            "id": "chk_tav_persuade",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "brom",
+            "success": {
+              "goto": "tav_stays",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": 3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "brom_leaves",
+              "effects": [
+                {
+                  "op": "dismiss",
+                  "companion": "brom"
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_took_money",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "karan_at_ship",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "karan_fate",
+                  "value": "escaped"
+                },
+                {
+                  "op": "flag",
+                  "id": "brom_arc_done",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "brom",
+                  "delta": -3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tav_let_go",
+          "text": "把酒杯推到他面前：「拿着钱走吧。我不拦你。」",
+          "requires": [
+            {
+              "relationship": "brom",
+              "lte": 2
+            }
+          ],
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "brom"
+            },
+            {
+              "op": "flag",
+              "id": "brom_took_money",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "karan_at_ship",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "karan_fate",
+              "value": "escaped"
+            },
+            {
+              "op": "flag",
+              "id": "brom_arc_done",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            }
+          ],
+          "goto": "brom_leaves"
+        }
+      ]
+    },
+    {
+      "id": "tav_stays",
+      "lines": [
+        {
+          "text": "布洛姆盯着你看了很久，忽然把那杯塌了泡沫的酒一口灌下去。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……你这张嘴。行。我不走。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "但你得陪我去见他。我怕我一个人去，回来的就只有一个了。"
+        }
+      ],
+      "next": "karan_pier"
+    },
+    {
+      "id": "brom_leaves",
+      "lines": [
+        {
+          "text": "他站起来，把那杯没喝的酒推给你。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "别找我。下回见面，最好别在船上。"
+        },
+        {
+          "text": "门帘落下来，又被风掀起。他的位置上只剩一圈酒渍。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "leaves_back",
+          "text": "把那杯酒喝掉。替二十七个人，也替他。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "tav_alone_out",
+      "lines": [
+        {
+          "text": "布洛姆点点头，什么也没说，拎着斧头出了门。"
+        },
+        {
+          "text": "天快亮时他回来了，指节上全是血，斧刃干干净净。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "他跑了。上了黑潮号。……我站在码头上，喊他的名字，喊了二十七遍。"
+        },
+        {
+          "text": "他倒头就睡，鼾声比平时轻。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "alone_back",
+          "text": "替他盖上外套。这笔账，迟早会在船上算清。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "karan_bought",
+      "lines": [
+        {
+          "text": "卡兰在旧码头等你们。他听完你的价码，沉默了很久，从怀里摸出第二个钱袋。"
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "四百。……你比小熊会做生意。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "钱我收了。这不代表我原谅你。"
+        },
+        {
+          "text": "布洛姆把钱袋扔给你一半。他笑着，可那笑一直没进眼睛。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bought_back",
+          "text": "掂了掂钱袋：「二十七个人的价钱，总算像样了。」",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "karan_pier",
+      "lines": [
+        {
+          "text": "旧码头早就废了，木桩烂得像牙。雾里只听得见浪拍木头的声音。卡兰一个人站在码头尽头，剑没拔。"
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "小熊。你长胖了。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "你长出了银扣子。"
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "精灵给的钱，够二十七个人的抚恤。我一个铜子都没送出去。……我知道你要什么。我不跑了。"
+        },
+        {
+          "text": "布洛姆的斧刃垂在地上，在烂木板上划出一道细细的痕。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pier_judge",
+          "text": "[道德骰] 站到两个人中间：「先让他把话说完。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_karan_reckoning",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 2,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "karan_testify",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "testify"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_good",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ship_hold",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "karan_duel",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "stamina",
+                    "delta": -1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "maimed"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_good",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "karan_killed",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 4
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_dark",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pier_judge_dark",
+          "text": "[道德骰] 把斧头柄往布洛姆手里推了推：「二十七个人等这一下，等了十年。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_karan_reckoning_dark",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "karan_testify",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 2
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "testify"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_good",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_ship_hold",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "karan_duel",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "stamina",
+                    "delta": -1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "maimed"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_good",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "karan_killed",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 4
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_dark",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "brom_arc_done",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pier_step_back",
+          "text": "退后一步，把路让出来：「布洛姆，这是你的事。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "brom",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "karan_fate",
+              "value": "maimed"
+            },
+            {
+              "op": "flag",
+              "id": "brom_arc_good",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "brom_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "karan_duel"
+        }
+      ]
+    },
+    {
+      "id": "karan_testify",
+      "lines": [
+        {
+          "text": "你没让斧头落下来。你让卡兰说——当着布洛姆的面，从那天早上说起。"
+        },
+        {
+          "text": "他说了。说到第十九个名字的时候，他的声音断了。"
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "明天一早，我去港务厅。维萨的账，我知道一半。……够她上绞架。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "二十七个人。……你得一个一个地还。"
+        },
+        {
+          "text": "布洛姆转身走开，背影在雾里晃了一下。他没有哭，只是走得很慢。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "testify_back",
+          "text": "追上布洛姆，什么也不说，和他并肩走回酒馆。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "karan_duel",
+      "lines": [
+        {
+          "text": "布洛姆抬起斧头。卡兰拔剑。两个人在烂码头上转了三圈，谁也没先动。"
+        },
+        {
+          "text": "然后一切只用了两下：剑砍进了斧柄，斧背砸碎了卡兰握剑的手。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "二十七个人。……够了。滚。"
+        },
+        {
+          "text": "卡兰捂着手跪在地上，看着布洛姆走远，没有起来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "duel_back",
+          "text": "把卡兰的剑踢进海里，跟上布洛姆。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    },
+    {
+      "id": "karan_killed",
+      "lines": [
+        {
+          "text": "卡兰没有躲。斧头落下来的声音很闷，像有人关上了一扇很重的门。"
+        },
+        {
+          "text": "布洛姆站在那里，看着雾慢慢把血盖住。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "……我以为会好受一点。"
+        },
+        {
+          "text": "码头上的消息天亮前就会传开：黑潮号的保镖死了，死在一个大胡子和他的同伴手里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "killed_back",
+          "text": "把狼牙银扣从卡兰领口摘下来，塞进布洛姆手里。",
+          "goto": "s02_harbor:hub"
+        }
+      ]
+    }
+  ]
+}

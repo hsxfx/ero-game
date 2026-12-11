@@ -1,0 +1,776 @@
+{
+  "chapter": "ch03_saltmist_harbor",
+  "summary": "承接第二章五种结局，主角顺银枝河抵达入海口的盐雾港。黑布帮的港口头目「潮主」维萨请你上黑潮号吃饭，开出替她收第四成盐税的价码；她身后的保镖卡兰，正是当年出卖布洛姆佣兵团的团长。英雄线联手灯塔看守赛琳夜袭黑潮号，恶徒线戴上贝壳戒指替维萨守船——或者夺船。",
+  "paths": [
+    {
+      "id": "hero",
+      "summary": "拒绝维萨，与赛琳和巡夜队夜袭黑潮号。",
+      "commit": "din_refuse / chk_din_balance good / chk_din_threat → flag path=hero",
+      "locks": [
+        "nsfw_vessa_tide",
+        "enc_harbor_watch"
+      ],
+      "unlocks": [
+        "nsfw_selin_lamp",
+        "enc_blacktide_raid"
+      ]
+    },
+    {
+      "id": "villain",
+      "summary": "戴上贝壳戒指，替维萨守船，或趁乱夺船。",
+      "commit": "din_accept / chk_din_balance evil → flag path=villain",
+      "locks": [
+        "nsfw_selin_lamp",
+        "enc_blacktide_raid"
+      ],
+      "unlocks": [
+        "nsfw_vessa_tide",
+        "enc_harbor_watch",
+        "won_usurp"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "river_mouth",
+      "name": "入海口",
+      "summary": "银枝河散进雾里的地方。",
+      "art": "river_mouth.scene_bg"
+    },
+    {
+      "id": "saltmist_harbor",
+      "name": "盐雾港",
+      "summary": "终年有雾的港城。",
+      "art": "saltmist_harbor.scene_bg"
+    },
+    {
+      "id": "blacktide_cabin",
+      "name": "黑潮号船长室",
+      "summary": "维萨请客的地方。",
+      "art": "blacktide_cabin.scene_bg"
+    },
+    {
+      "id": "broken_mast",
+      "name": "断桅酒馆",
+      "summary": "后院有斗坑的酒馆。",
+      "art": "broken_mast.scene_bg"
+    },
+    {
+      "id": "lighthouse",
+      "name": "盐雾港灯塔",
+      "summary": "一百三十七级台阶。",
+      "art": "lighthouse.scene_bg"
+    },
+    {
+      "id": "harbor_night",
+      "name": "盐雾港之夜",
+      "summary": "屋顶、灯室与船长室。",
+      "art": "saltmist_harbor.scene_bg.night"
+    },
+    {
+      "id": "blacktide_deck",
+      "name": "黑潮号甲板",
+      "summary": "三更起锚的黑船。",
+      "art": "blacktide_deck.scene_bg"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_recap",
+      "order": 10,
+      "kind": "debut",
+      "title": "前情与重聚",
+      "summary": "读取或回顾第二章五种结局与葳恩的去留；按旗标重新集结伙伴。",
+      "scene": "s01_recap",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b02_arrival",
+      "order": 20,
+      "kind": "hook",
+      "title": "抵达盐雾港",
+      "summary": "伙伴按第二章结局评论；察觉数清眼线。",
+      "scene": "s02_harbor",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b03_dinner",
+      "order": 30,
+      "kind": "branch",
+      "title": "黑潮号的晚宴",
+      "summary": "维萨开价第四成盐税；拒绝/接受/道德骰/威吓（失败被扔下船受辱）。布洛姆认出卡兰。",
+      "scene": "s03_vessa",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral",
+        "check": "chk_din_balance",
+        "branches": {
+          "good": "识破维萨，转向英雄线（声望+3 道德+3）",
+          "grey": "两边都不站，套出底舱情报（魅力+1）",
+          "evil": "戴上戒指，转向恶徒线（恶名+3 道德-3）"
+        }
+      }
+    },
+    {
+      "id": "b04_brom_arc",
+      "order": 40,
+      "kind": "branch",
+      "title": "灰獠的账",
+      "summary": "布洛姆的心结：卡兰出卖了「灰獠」二十七人。陪他去旧码头（道德骰：英雄线偏善、恶徒线偏恶；作证/决斗/杀死；布洛姆本人偏恶的价值观会把骰子往恶的方向拉）、袖手旁观、恶徒线讹四百金；好感低时布洛姆会拿两百金离队。未同行的玩家在斗坑找到他。",
+      "scene": "s04_brom",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 2,
+        "lean": "good",
+        "check": "chk_karan_reckoning",
+        "branches": {
+          "good": "卡兰去港务厅作证（道德+5 声望+3）",
+          "grey": "布洛姆打废卡兰的手（体力-1）",
+          "evil": "布洛姆杀了卡兰（道德-8 恶名+4）"
+        }
+      }
+    },
+    {
+      "id": "b05_lighthouse",
+      "order": 50,
+      "kind": "side",
+      "title": "一百三十七级台阶",
+      "summary": "英雄线：赛琳给出潮汐与船上人数，可调情；恶徒线：威吓灭灯（失败则巡夜队有防备）或问起她哥哥。",
+      "scene": "s05_lighthouse",
+      "required": false,
+      "path": "any"
+    },
+    {
+      "id": "b06_night",
+      "order": 60,
+      "kind": "nsfw",
+      "title": "盐雾港之夜",
+      "summary": "布洛姆的屋顶（任一道路）、赛琳的灯室（英雄）、维萨的船长室（恶徒，权力游戏）。每个邀约都可接受、开口、换成不涉性的陪伴或拒绝，拒绝有后果。",
+      "scene": "s06_night",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b07_climax",
+      "order": 70,
+      "kind": "climax",
+      "title": "三更起锚",
+      "summary": "英雄线夜袭黑潮号（卡兰没了结则由他守船）、追潮主；恶徒线死守黑潮号，赛琳带队上船，胜后可夺船。输了不会结束游戏：落水获救或入狱被保。",
+      "scene": "s07_blacktide",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b08_tide",
+      "order": 80,
+      "kind": "resolution",
+      "title": "退潮",
+      "summary": "布洛姆的心结收尾；伙伴去留（道德骰）；六种结局。",
+      "scene": "s08_tide",
+      "required": true,
+      "path": "any"
+    }
+  ],
+  "npcs": [
+    "vessa",
+    "karan",
+    "selin"
+  ],
+  "companions": [
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+  ],
+  "companion_roles": {
+    "brom": {
+      "role": "本章心结之线：前佣兵团长卡兰出卖了「灰獠」；道德灰色——好感低时会拿钱离队",
+      "look": "见第一章"
+    },
+    "selin": {
+      "role": "新的可攻略角色（英雄线，非伙伴）：灯塔看守兼巡夜队长；恶徒线是对手",
+      "look": "高个子，亚麻色短发，雀斑，羊毛高领衫外套巡夜皮甲，短弩"
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_arrive_perception",
+      "skill": "perception",
+      "dc": 10,
+      "scene": "s02_harbor",
+      "stakes": "[察觉] 数清眼线"
+    },
+    {
+      "id": "chk_din_balance",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s03_vessa",
+      "stakes": "[说服·道德骰] 先吃鱼，再站队",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_din_threat",
+      "skill": "intimidation",
+      "dc": 15,
+      "scene": "s03_vessa",
+      "stakes": "[威吓] 餐刀钉桌"
+    },
+    {
+      "id": "chk_pit_fight",
+      "skill": "athletics",
+      "dc": 13,
+      "scene": "s04_brom",
+      "stakes": "[运动] 斗坑一战"
+    },
+    {
+      "id": "chk_tav_split",
+      "skill": "deception",
+      "dc": 13,
+      "scene": "s04_brom",
+      "stakes": "[欺瞒] 向卡兰要四百"
+    },
+    {
+      "id": "chk_tav_persuade",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s04_brom",
+      "stakes": "[说服] 留住布洛姆"
+    },
+    {
+      "id": "chk_karan_reckoning",
+      "scene": "s04_brom",
+      "stakes": "[道德骰] 旧码头的清算（英雄线）",
+      "moral_die": {
+        "weight": 2,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_karan_reckoning_dark",
+      "scene": "s04_brom",
+      "stakes": "[道德骰] 旧码头的清算（恶徒线）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_tow_flirt",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s05_lighthouse",
+      "stakes": "[说服] 问赛琳星星"
+    },
+    {
+      "id": "chk_tow_warn",
+      "skill": "intimidation",
+      "dc": 13,
+      "scene": "s05_lighthouse",
+      "stakes": "[威吓] 逼赛琳灭灯"
+    },
+    {
+      "id": "chk_roof_ask",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s06_night",
+      "stakes": "[说服] 请布洛姆别让你下屋顶"
+    },
+    {
+      "id": "chk_lamp_ask",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s06_night",
+      "stakes": "[说服] 请赛琳让你留下"
+    },
+    {
+      "id": "chk_cab_lead",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s06_night",
+      "stakes": "[欺瞒] 跟维萨抢舵"
+    },
+    {
+      "id": "chk_ship_sneak",
+      "skill": "stealth",
+      "dc": 12,
+      "scene": "s07_blacktide",
+      "stakes": "[隐匿] 摸上甲板"
+    },
+    {
+      "id": "chk_anchor_fate",
+      "scene": "s07_blacktide",
+      "stakes": "[道德骰] 葛罗的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_karan_last",
+      "scene": "s07_blacktide",
+      "stakes": "[道德骰] 卡兰的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_vessa_chase",
+      "skill": "athletics",
+      "dc": 13,
+      "scene": "s07_blacktide",
+      "stakes": "[运动] 划船追潮主"
+    },
+    {
+      "id": "chk_lost_swim",
+      "skill": "athletics",
+      "dc": 12,
+      "scene": "s07_blacktide",
+      "stakes": "[运动] 落败后游回去"
+    },
+    {
+      "id": "chk_ship_watch",
+      "skill": "perception",
+      "dc": 12,
+      "scene": "s07_blacktide",
+      "stakes": "[察觉] 看清巡夜队来路"
+    },
+    {
+      "id": "chk_selin_fate",
+      "scene": "s07_blacktide",
+      "stakes": "[道德骰] 赛琳的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_usurp",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_blacktide",
+      "stakes": "[欺瞒] 夺船"
+    },
+    {
+      "id": "chk_harbor_bluff",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_blacktide",
+      "stakes": "[欺瞒] 牢中诈术"
+    },
+    {
+      "id": "chk_dawn_party",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_tide",
+      "stakes": "[说服·道德骰] 伙伴去留",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_blacktide_raid",
+      "target": "medium",
+      "summary": "英雄线：黑潮号水手分波 + 锚手葛罗（半血投降）；卡兰守船时由他代替锚手。"
+    },
+    {
+      "id": "enc_harbor_watch",
+      "target": "medium",
+      "summary": "恶徒线：港口巡夜人 + 赛琳（半血投降）；巡夜队有防备则多一名巡夜人。"
+    }
+  ],
+  "flags": [
+    {
+      "id": "ch02_imported",
+      "default": false,
+      "meaning": "由运行时读档写入：已承接第二章存档（为假时进入前情回顾）"
+    },
+    {
+      "id": "chapter3_result",
+      "default": "",
+      "meaning": "黑潮号一夜的结果：hero_vessa_captured / hero_vessa_fled / hero_ship_lost / villain_heir / villain_usurper / villain_debt"
+    },
+    {
+      "id": "chapter3_ending",
+      "default": "",
+      "meaning": "第三章结局 id"
+    },
+    {
+      "id": "mordrey_jailed",
+      "default": false,
+      "meaning": "前情：莫德雷在关税站地牢"
+    },
+    {
+      "id": "counted_lookouts",
+      "default": false,
+      "meaning": "到港察觉成功：数清黑潮号的眼线"
+    },
+    {
+      "id": "met_vessa",
+      "default": false,
+      "meaning": "赴过黑潮号的晚宴"
+    },
+    {
+      "id": "vessa_hostile",
+      "default": false,
+      "meaning": "与维萨翻脸"
+    },
+    {
+      "id": "vessa_job",
+      "default": false,
+      "meaning": "戴上贝壳戒指，替维萨收第四成"
+    },
+    {
+      "id": "knows_ship_hold",
+      "default": false,
+      "meaning": "知道货藏在底舱鲸油桶后面"
+    },
+    {
+      "id": "brom_found",
+      "default": false,
+      "meaning": "在斗坑找到布洛姆（或已同行）"
+    },
+    {
+      "id": "brom_declined",
+      "default": false,
+      "meaning": "在斗坑没带走布洛姆"
+    },
+    {
+      "id": "brom_arc_done",
+      "default": false,
+      "meaning": "布洛姆与卡兰的事告一段落"
+    },
+    {
+      "id": "brom_arc_good",
+      "default": false,
+      "meaning": "布洛姆的心结有了体面的了结"
+    },
+    {
+      "id": "brom_arc_dark",
+      "default": false,
+      "meaning": "布洛姆杀了卡兰"
+    },
+    {
+      "id": "brom_took_money",
+      "default": false,
+      "meaning": "布洛姆拿了卡兰的两百金离队"
+    },
+    {
+      "id": "karan_at_ship",
+      "default": false,
+      "meaning": "卡兰在黑潮号上守船（英雄线代替锚手出场）"
+    },
+    {
+      "id": "karan_fate",
+      "default": "",
+      "meaning": "卡兰下场：testify / maimed / dead / bought / escaped"
+    },
+    {
+      "id": "brom_night_done",
+      "default": false,
+      "meaning": "屋顶之夜已结束"
+    },
+    {
+      "id": "brom_asked_no",
+      "default": false,
+      "meaning": "布洛姆说今晚不行"
+    },
+    {
+      "id": "brom_turned_down",
+      "default": false,
+      "meaning": "对布洛姆说今晚不行"
+    },
+    {
+      "id": "selin_met",
+      "default": false,
+      "meaning": "见过赛琳"
+    },
+    {
+      "id": "selin_ally",
+      "default": false,
+      "meaning": "赛琳帮英雄线"
+    },
+    {
+      "id": "selin_flirted",
+      "default": false,
+      "meaning": "赛琳答应等你回来问星星"
+    },
+    {
+      "id": "lamp_dark",
+      "default": false,
+      "meaning": "威吓赛琳：灯塔灭灯一刻"
+    },
+    {
+      "id": "watch_alerted",
+      "default": false,
+      "meaning": "巡夜队早有防备（多一名巡夜人）"
+    },
+    {
+      "id": "selin_night_done",
+      "default": false,
+      "meaning": "灯塔之夜已结束"
+    },
+    {
+      "id": "selin_lover",
+      "default": false,
+      "meaning": "与赛琳共度一夜"
+    },
+    {
+      "id": "selin_asked_no",
+      "default": false,
+      "meaning": "赛琳说今晚不行"
+    },
+    {
+      "id": "selin_turned_down",
+      "default": false,
+      "meaning": "拒绝留在灯塔"
+    },
+    {
+      "id": "knows_selin_brother",
+      "default": false,
+      "meaning": "听赛琳讲过她哥哥"
+    },
+    {
+      "id": "vessa_night_done",
+      "default": false,
+      "meaning": "船长室之夜已结束"
+    },
+    {
+      "id": "vessa_lover",
+      "default": false,
+      "meaning": "与维萨共度一夜"
+    },
+    {
+      "id": "vessa_fifth",
+      "default": false,
+      "meaning": "赢得第五成"
+    },
+    {
+      "id": "vessa_partner",
+      "default": false,
+      "meaning": "与维萨只谈生意"
+    },
+    {
+      "id": "vessa_spurned",
+      "default": false,
+      "meaning": "拒绝维萨：被派去守左舷"
+    },
+    {
+      "id": "anchor_fate",
+      "default": "",
+      "meaning": "葛罗下场：jailed / fled / drowned"
+    },
+    {
+      "id": "selin_fate",
+      "default": "",
+      "meaning": "赛琳下场：spared / silenced / drowned"
+    },
+    {
+      "id": "ship_burned",
+      "default": false,
+      "meaning": "烧了黑潮号"
+    },
+    {
+      "id": "ship_damaged",
+      "default": false,
+      "meaning": "落败后游回去弄坏了船"
+    },
+    {
+      "id": "vessa_deposed",
+      "default": false,
+      "meaning": "夺了维萨的船"
+    },
+    {
+      "id": "vessa_suspicious",
+      "default": false,
+      "meaning": "维萨起了疑心"
+    },
+    {
+      "id": "owes_vessa",
+      "default": false,
+      "meaning": "欠维萨保释金"
+    },
+    {
+      "id": "aldina_left_ch3",
+      "default": false,
+      "meaning": "阿尔蒂娜因贝壳戒指离队"
+    }
+  ],
+  "relationships": [
+    {
+      "npc": "brom",
+      "start": 3,
+      "thresholds": {
+        "5": "屋顶之夜",
+        "2": "动摇：会拿钱离队"
+      }
+    },
+    {
+      "npc": "vessa",
+      "start": 0,
+      "thresholds": {
+        "5": "器重",
+        "-5": "记仇"
+      }
+    },
+    {
+      "npc": "selin",
+      "start": 0,
+      "thresholds": {
+        "5": "灯塔之夜",
+        "-3": "不再帮你"
+      }
+    },
+    {
+      "npc": "karan",
+      "start": 0,
+      "thresholds": {}
+    }
+  ],
+  "nsfw_beats": [
+    {
+      "id": "nsfw_brom_rooftop",
+      "title": "屋顶上的两坛酒",
+      "partners": [
+        "brom"
+      ],
+      "tags": [
+        "rough_tender",
+        "grief",
+        "rooftop",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "any",
+      "consent": "好感≥5 时布洛姆亲口说「我想要你」，并给出不涉性的选项（陪他喝完酒）；主角开口时他可以说「今晚不行」。他事先说明「你说停，我就停」。",
+      "mechanic": "好感≥5 他开口（接受/陪酒/婉拒）；好感不足时主角开口（说服 DC12），他可以拒绝。",
+      "numericHooks": [
+        "stamina -2",
+        "relationship brom +2~4",
+        "ac +1（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:brom_roof#roof_ask"
+        ],
+        "accept": [
+          "s06_night:brom_roof#roof_yes"
+        ],
+        "refuse": [
+          "s06_night:brom_roof#roof_no"
+        ],
+        "alternate": [
+          "s06_night:brom_roof#roof_drink"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_selin_lamp",
+      "title": "灯室",
+      "partners": [
+        "selin"
+      ],
+      "tags": [
+        "romance",
+        "lighthouse",
+        "slow_burn",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "hero",
+      "consent": "调情成功后赛琳主动邀请，并给出不涉性的选项（帮她添灯油）；否则主角开口，她可以说「今晚不行」。她数到十二给主角反悔的时间。",
+      "mechanic": "调情成功则她邀请；否则主角开口（说服 DC13）。",
+      "numericHooks": [
+        "stamina -2",
+        "relationship selin +2~4",
+        "initiative +2（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:selin_lamp#lamp_ask"
+        ],
+        "accept": [
+          "s06_night:selin_lamp#lamp_yes"
+        ],
+        "refuse": [
+          "s06_night:selin_lamp#lamp_leave"
+        ],
+        "alternate": [
+          "s06_night:selin_lamp#lamp_oil"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_vessa_tide",
+      "title": "退潮",
+      "partners": [
+        "vessa"
+      ],
+      "tags": [
+        "power_play",
+        "seduction",
+        "bargain",
+        "vessa_leads",
+        "pc_leads",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "villain",
+      "consent": "维萨把欲望和生意都摆在明面上：「不想上我的床，我们就谈第五成——生意照做，戒指照戴」，并约定停止词「退潮」。双方都是清醒、自愿的成年人；黑暗之处在于拿床笫换地盘的算计，而非性本身。",
+      "mechanic": "接受（她主导，道德−3、恶名+2）/ 欺瞒 DC14 抢舵并赢第五成 / 只谈生意 / 拒绝（被派去守左舷，巡夜队多一人）。",
+      "numericHooks": [
+        "stamina -2",
+        "morality -3~-5",
+        "infamy +2",
+        "gold +5~15",
+        "skill:intimidation +2（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:vessa_cabin#cab_lead"
+        ],
+        "accept": [
+          "s06_night:vessa_cabin#cab_yes"
+        ],
+        "refuse": [
+          "s06_night:vessa_cabin#cab_refuse",
+          "s06_night:vessa_counter#counter_refuse"
+        ],
+        "alternate": [
+          "s06_night:vessa_cabin#cab_charts"
+        ]
+      }
+    }
+  ],
+  "art_slots": [
+    "vessa.portrait",
+    "vessa.full",
+    "karan.portrait",
+    "selin.portrait",
+    "selin.full",
+    "river_mouth.scene_bg",
+    "saltmist_harbor.scene_bg",
+    "saltmist_harbor.scene_bg.night",
+    "saltmist_harbor.scene_bg.dawn",
+    "blacktide_cabin.scene_bg",
+    "blacktide_deck.scene_bg",
+    "broken_mast.scene_bg",
+    "lighthouse.scene_bg",
+    "brom_rooftop_night.cg",
+    "selin_lighthouse_night.cg",
+    "vessa_cabin_night.cg"
+  ]
+}

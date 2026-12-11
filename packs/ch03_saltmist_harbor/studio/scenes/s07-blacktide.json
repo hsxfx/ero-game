@@ -1,0 +1,1199 @@
+{
+  "id": "s07_blacktide",
+  "title": "黑潮号",
+  "location": "blacktide_deck",
+  "art": "blacktide_deck.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "三更。潮头涨到了第三根木桩。黑潮号的三面帆一面一面地升起来，像三块慢慢展开的裹尸布。"
+        },
+        {
+          "text": "码头上的灯一盏盏灭了，只剩灯塔还在转。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "approach_hero",
+          "text": "贴着栈桥的阴影，摸向黑潮号的锚链。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_prep"
+        },
+        {
+          "id": "approach_villain",
+          "text": "踩着跳板上船，冲值夜的水手亮了亮小指上的戒指。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_prep"
+        },
+        {
+          "id": "approach_grey",
+          "text": "你还没想好站哪边。先蹲在缆桩后面，看这出戏怎么唱。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "undecided"
+            }
+          ],
+          "hidden": true,
+          "goto": "grey_watch"
+        }
+      ]
+    },
+    {
+      "id": "grey_watch",
+      "lines": [
+        {
+          "text": "一边是黑潮号的水手在搬鲸油桶，一边是巡夜队的灯笼沿着栈桥摸过来。你必须选一边。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grey_hero",
+          "text": "朝巡夜队的方向吹一声口哨：船在这儿。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_prep"
+        },
+        {
+          "id": "grey_villain",
+          "text": "帮水手把最后一桶鲸油滚上跳板。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "vessa_job",
+              "value": true
+            }
+          ],
+          "goto": "villain_prep"
+        }
+      ]
+    },
+    {
+      "id": "hero_prep",
+      "lines": [
+        {
+          "text": "锚链又冷又滑，长满了藤壶。你一节一节往上爬，船舷就在头顶。"
+        },
+        {
+          "text": "灯塔的灯灭了三次，又亮了——赛琳的暗号：巡夜队就位了。",
+          "requires": [
+            {
+              "flag": "selin_ally",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，底舱鲸油桶后面——赛琳说的就是那儿。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "knows_ship_hold",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "卡兰在船上。这回，我不喊他名字了。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "karan_at_ship",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "你在船舷上瞥见一个熟悉的大胡子背影，扛着一桶酒，正往船尾走。他没回头。",
+          "requires": [
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "甲板上传来脚步声。你把身子压得更低。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hero_sneak",
+          "text": "[隐匿] 等巡逻的水手走过去，再翻上甲板。",
+          "check": {
+            "id": "chk_ship_sneak",
+            "skill": "stealth",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "ship_surprise",
+                  "label": "摸上甲板",
+                  "applies": "initiative",
+                  "value": 5,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hero_board",
+          "text": "抓住船舷翻上去：「黑布帮的，今晚都下海喂鱼！」",
+          "goto": "hero_fight"
+        }
+      ]
+    },
+    {
+      "id": "hero_fight",
+      "lines": [
+        {
+          "text": "甲板上的水手们抄起了鱼叉和短刀。"
+        },
+        {
+          "text": "一个光头巨汉从舱口钻出来，肩上扛着一只小锚，锚爪上还挂着海草。",
+          "requires": [
+            {
+              "flag": "karan_at_ship",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "葛罗",
+          "text": "潮主说，今晚有人要来烧船。原来是只旱鸭子。",
+          "requires": [
+            {
+              "flag": "karan_at_ship",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "卡兰从船尾走过来，长剑出鞘。他的目光越过你，在找一个大胡子。",
+          "requires": [
+            {
+              "flag": "karan_at_ship",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "海风把你的头发吹到脸上，咸得发苦。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fight_go",
+          "text": "拔剑，踩上一只鲸油桶：「谁先下海，谁先暖和。」",
+          "goto": "hero_battle"
+        }
+      ]
+    },
+    {
+      "id": "hero_battle",
+      "lines": [
+        {
+          "text": "他们扑了上来。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_blacktide_raid",
+        "victory": {
+          "goto": "hero_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "hero_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anchor_yields",
+      "lines": [
+        {
+          "text": "葛罗的小锚砸在甲板上，砸出一个坑。他跪下来，双手举过光头。"
+        },
+        {
+          "speaker": "葛罗",
+          "text": "别、别！我就是个扛锚的！潮主在船尾，小艇已经放下去了！"
+        }
+      ],
+      "choices": [
+        {
+          "id": "anchor_fate",
+          "text": "[道德骰] 决定葛罗的下场。",
+          "check": {
+            "id": "chk_anchor_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "anchor_fate",
+                    "value": "jailed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "anchor_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "anchor_fate",
+                    "value": "drowned"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "karan_yields",
+      "lines": [
+        {
+          "text": "卡兰的剑断了。他单膝跪在甲板上，左脸的旧疤裂开了，血顺着下巴往下滴。"
+        },
+        {
+          "speaker": "卡兰",
+          "portrait": "karan.portrait",
+          "text": "……告诉小熊。我没跑第二次。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "我听见了。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "甲板上的血和鲸油混在一起，在灯下泛着彩色的光。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "karan_fate_last",
+          "text": "[道德骰] 决定卡兰的下场。",
+          "check": {
+            "id": "chk_karan_last",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "testify"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 2
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "maimed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "karan_fate",
+                    "value": "dead"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero_won",
+      "lines": [
+        {
+          "text": "最后一个水手跳进了海里。甲板上全是鲸油和血，滑得站不住。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大！底舱——全是结界石，还有……还有铁链。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "船尾，一条小艇正往雾里划。艇头站着一个花白长辫的身影，冲你举了举锡杯。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_chase",
+          "text": "抄起一根缆绳荡下船舷：「潮主，今晚你跑不过潮水。」",
+          "goto": "hero_chase"
+        },
+        {
+          "id": "won_burn",
+          "text": "把一桶鲸油踢翻，扔下火把：「让整座港口都看着黑潮号烧。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "chapter3_result",
+              "value": "hero_vessa_fled"
+            },
+            {
+              "op": "flag",
+              "id": "ship_burned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 3
+            }
+          ],
+          "goto": "s08_tide:dawn"
+        }
+      ]
+    },
+    {
+      "id": "hero_chase",
+      "lines": [
+        {
+          "text": "你落进一条渔船，抓起船桨。雾很浓，只听得见前面的桨声。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "chase_lamp",
+          "text": "抬头看灯塔：赛琳把大灯转了过来，正照在那条小艇上。",
+          "requires": [
+            {
+              "flag": "selin_ally",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "selin",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_caught_vessa"
+        },
+        {
+          "id": "chase_ivette",
+          "text": "把桨塞给伊薇特：「你说过，大海就是没有对岸的河。」",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "ivette",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_caught_vessa"
+        },
+        {
+          "id": "chase_row",
+          "text": "[运动] 咬着牙自己划，追着桨声往雾里冲。",
+          "check": {
+            "id": "chk_vessa_chase",
+            "skill": "athletics",
+            "dc": 13,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_caught_vessa"
+            },
+            "failure": {
+              "goto": "hero_vessa_escapes",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero_caught_vessa",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_result",
+          "value": "hero_vessa_captured"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "你们在防波堤的尽头追上了她。维萨坐在小艇上，慢慢地把锡杯里最后一口酒喝完，然后举起双手。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "潮水总会回来的，孩子。"
+        },
+        {
+          "text": "巡夜队把她押上岸的时候，整个码头都安静了。"
+        }
+      ],
+      "next": "s08_tide:dawn"
+    },
+    {
+      "id": "hero_vessa_escapes",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_result",
+          "value": "hero_vessa_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "雾吞掉了桨声。你停下来，四周只有浪。"
+        },
+        {
+          "text": "至少，黑潮号还在你身后，底舱里的东西跑不了。"
+        }
+      ],
+      "next": "s08_tide:dawn"
+    },
+    {
+      "id": "hero_lost",
+      "lines": [
+        {
+          "text": "一记鱼叉柄砸在你后脑。你从船舷上翻下去，海水灌进鼻子和嘴里。"
+        },
+        {
+          "text": "你再睁眼的时候，躺在灯塔底下的礁石上，浑身裹着一件厚羊毛衫。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "你喝了四口海水。我数了。",
+          "requires": [
+            {
+              "flag": "selin_ally",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……你再这样，我就真的去找别的主人了。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "港外，黑潮号的帆正在升起。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lost_swim",
+          "text": "[运动] 撑着站起来：「船还没出港。我还能游。」",
+          "check": {
+            "id": "chk_lost_swim",
+            "skill": "athletics",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_vessa_escapes",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ship_damaged",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_ship_lost",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lost_rest",
+          "text": "躺回礁石上，听着潮水退下去：「……让它走吧。今晚。」",
+          "goto": "hero_ship_lost"
+        }
+      ]
+    },
+    {
+      "id": "hero_ship_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_result",
+          "value": "hero_ship_lost"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": -3
+        }
+      ],
+      "lines": [
+        {
+          "text": "天亮时，黑潮号已经变成了海平线上的一个黑点。码头上的人看你的眼神，像在看一条被浪拍上岸的鱼。"
+        },
+        {
+          "text": "你还活着。伙伴们也还在。潮水退了，总会再涨。"
+        }
+      ],
+      "next": "s08_tide:dawn"
+    },
+    {
+      "id": "villain_prep",
+      "lines": [
+        {
+          "text": "黑潮号的甲板上灯火通明。水手们在往底舱滚鲸油桶，桶比油重，滚起来咚咚作响。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "孩子，你守左舷。巡夜队今晚会来——总督的狗，鼻子灵着呢。"
+        },
+        {
+          "text": "卡兰冲你点了点头。四百金买来的点头。",
+          "requires": [
+            {
+              "flag": "karan_fate",
+              "eq": "bought"
+            }
+          ]
+        },
+        {
+          "text": "灯塔的灯忽然灭了。整片港口陷进黑暗里。",
+          "requires": [
+            {
+              "flag": "lamp_dark",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人，有人来了。我闻到了，是正义的味道。真难闻。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "栈桥那头，一串灯笼正朝这边移过来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "villain_watch",
+          "text": "[察觉] 盯住栈桥，看巡夜队从哪边上船。",
+          "check": {
+            "id": "chk_ship_watch",
+            "skill": "perception",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "ship_ready",
+                  "label": "看清来路",
+                  "applies": "initiative",
+                  "value": 5,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "villain_wait",
+          "text": "靠着桅杆数浪，等他们自己送上门。",
+          "goto": "villain_fight"
+        }
+      ]
+    },
+    {
+      "id": "villain_fight",
+      "lines": [
+        {
+          "text": "灯笼停在了跳板前。为首的人摘下兜帽，短短的亚麻色头发被风吹得乱翘。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "盐雾港巡夜队。放下缆绳。……一，二——"
+        },
+        {
+          "text": "灯塔是黑的。巡夜人摸黑上船，脚步乱成一团。",
+          "requires": [
+            {
+              "flag": "lamp_dark",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "她手里的短弩，对准了你的胸口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vfight_go",
+          "text": "一脚踢开跳板：「三。」",
+          "goto": "villain_battle"
+        }
+      ]
+    },
+    {
+      "id": "villain_battle",
+      "lines": [
+        {
+          "text": "巡夜人举着长矛涌上了甲板。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_harbor_watch",
+        "victory": {
+          "goto": "villain_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "villain_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "selin_yields",
+      "lines": [
+        {
+          "text": "赛琳的短弩掉在甲板上。她靠着桅杆滑坐下去，捂着肋下，还在喘。"
+        },
+        {
+          "speaker": "赛琳",
+          "portrait": "selin.portrait",
+          "text": "……我数错了。你们比我数的多。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "selin_fate",
+          "text": "[道德骰] 决定赛琳的下场。",
+          "check": {
+            "id": "chk_selin_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "selin_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "selin_fate",
+                    "value": "silenced"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": -5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "selin_fate",
+                    "value": "drowned"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -10
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "villain_won",
+      "lines": [
+        {
+          "text": "最后一个巡夜人被扔下了船。黑潮号的帆鼓满了风，船身一沉，离开了码头。"
+        },
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "好孩子！"
+        },
+        {
+          "text": "维萨站在舵轮后面，花白的辫子在风里飞。"
+        },
+        {
+          "text": "她背对着你。整条船上，只有你离她最近。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_loyal",
+          "text": "走到她身边，替她扶住舵轮：「船是你的。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "chapter3_result",
+              "value": "villain_heir"
+            },
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 3
+            }
+          ],
+          "goto": "s08_tide:dawn"
+        },
+        {
+          "id": "won_usurp",
+          "text": "[欺瞒] 笑着递上一杯酒，另一只手摸向腰间的绳子：「船长，该换人了。」",
+          "check": {
+            "id": "chk_usurp",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "vessa",
+            "success": {
+              "goto": "s08_tide:dawn",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "chapter3_result",
+                  "value": "villain_usurper"
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_deposed",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "s08_tide:dawn",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "chapter3_result",
+                  "value": "villain_heir"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "vessa",
+                  "delta": -5
+                },
+                {
+                  "op": "flag",
+                  "id": "vessa_suspicious",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "villain_lost",
+      "lines": [
+        {
+          "text": "长矛杆横扫过来，你的膝盖一软。等你再抬头，已经被按在了湿漉漉的栈桥上，双手反绑。"
+        },
+        {
+          "text": "黑潮号的帆在雾里越来越远。没人回来接你。"
+        },
+        {
+          "text": "你被扔进了港务厅的地牢，墙上全是盐霜。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vlost_vessa",
+          "text": "第二天中午，牢门外站着一个花白长辫的女人，手里晃着钥匙。",
+          "requires": [
+            {
+              "flag": "vessa_lover",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "vessa",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "owes_vessa",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed"
+        },
+        {
+          "id": "vlost_bluff",
+          "text": "[欺瞒] 冲看守招手：「我是总督的线人。去问港务长。」",
+          "check": {
+            "id": "chk_harbor_bluff",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_escaped",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_bailed",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "owes_vessa",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vlost_wait",
+          "text": "靠着结满盐霜的墙闭上眼。黑布帮会来捞你的——连本带利。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "owes_vessa",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed"
+        }
+      ]
+    },
+    {
+      "id": "villain_bailed",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_result",
+          "value": "villain_debt"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "维萨",
+          "portrait": "vessa.portrait",
+          "text": "孩子，你在牢里的样子，比在甲板上可爱。"
+        },
+        {
+          "text": "她替你付了保释金，又在你的账上记了一笔。莫德雷的账，加上她的，你这辈子大概都还不清了。"
+        }
+      ],
+      "next": "s08_tide:dawn"
+    },
+    {
+      "id": "villain_escaped",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter3_result",
+          "value": "villain_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "看守犹豫了一下，去找港务长了。你用藏在靴底的鱼骨，在他回来之前撬开了镣铐。"
+        },
+        {
+          "text": "可黑布帮知道你被抓过。这笔账，他们也记着。"
+        }
+      ],
+      "next": "s08_tide:dawn"
+    }
+  ]
+}

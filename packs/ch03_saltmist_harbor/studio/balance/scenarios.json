@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "maxRounds": 20,
+    "packTacticsUptime": 0.6,
+    "rangedTargetWeight": 0.5,
+    "defendTargetWeight": 1.6
+  },
+  "scenarios": [
+    {
+      "id": "raid_brom",
+      "label": "英雄线夜袭黑潮号（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_blacktide_raid",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "raid_lyria",
+      "label": "英雄线夜袭黑潮号（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_blacktide_raid",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "raid_ivette",
+      "label": "英雄线夜袭黑潮号（主角 + 葳恩 + 伊薇特）",
+      "encounter": "enc_blacktide_raid",
+      "companion": "ivette",
+      "gate": true
+    },
+    {
+      "id": "raid_karan_lyria",
+      "label": "英雄线：卡兰守船，布洛姆离队（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_blacktide_raid",
+      "companion": "lyria",
+      "flags": {
+        "karan_at_ship": true
+      },
+      "gate": true
+    },
+    {
+      "id": "raid_alone",
+      "label": "英雄线：葳恩离队、布洛姆拿钱走人（压力测试）",
+      "encounter": "enc_blacktide_raid",
+      "retainers": false,
+      "flags": {
+        "karan_at_ship": true
+      }
+    },
+    {
+      "id": "watch_brom",
+      "label": "恶徒线死守黑潮号（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_harbor_watch",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "watch_nyx",
+      "label": "恶徒线死守黑潮号（主角 + 葳恩 + 妮克丝）",
+      "encounter": "enc_harbor_watch",
+      "companion": "nyx",
+      "gate": true
+    },
+    {
+      "id": "watch_alerted_brom",
+      "label": "恶徒线：巡夜队有防备（多一名巡夜人，布洛姆）",
+      "encounter": "enc_harbor_watch",
+      "companion": "brom",
+      "flags": {
+        "watch_alerted": true
+      },
+      "gate": true
+    },
+    {
+      "id": "watch_alone",
+      "label": "恶徒线：葳恩离队，无伙伴（压力测试）",
+      "encounter": "enc_harbor_watch",
+      "retainers": false,
+      "flags": {
+        "watch_alerted": true
+      }
+    },
+    {
+      "id": "runtime_raid_brom",
+      "label": "当前运行时规则：夜袭黑潮号（布洛姆）",
+      "encounter": "enc_blacktide_raid",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_watch_brom",
+      "label": "当前运行时规则：死守黑潮号（布洛姆）",
+      "encounter": "enc_harbor_watch",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    }
+  ]
+}

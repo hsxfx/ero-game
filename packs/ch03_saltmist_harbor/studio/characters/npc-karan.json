@@ -1,0 +1,62 @@
+{
+  "id": "karan",
+  "kind": "npc",
+  "name": "「灰獠」卡兰",
+  "aliases": [
+    "卡兰"
+  ],
+  "age": 52,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "布洛姆从前的佣兵团长，如今是维萨的保镖，成年人类男性，五十二岁。高瘦，左脸一道从眉骨到下巴的旧疤，灰白短须，外套领口别着一枚狼牙银扣，腰间一柄保养得发亮的长剑。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "male",
+      "scarred",
+      "grey_beard",
+      "wolf_fang_pin",
+      "longsword",
+      "mercenary"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 14,
+    "int": 12,
+    "wis": 11,
+    "cha": 10
+  },
+  "ac": 15,
+  "hp": 32,
+  "skills": [
+    "athletics",
+    "intimidation"
+  ],
+  "personality": "当年拿了精灵的钱，把「灰獠」二十七个弟兄卖给了巡林队，说好的抚恤一个铜子都没送出去。十年来他告诉自己那是唯一的活路。他不怕死，只怕布洛姆问他为什么。",
+  "voice": {
+    "style": "疲惫、低沉，叫布洛姆「小熊」。",
+    "samples": [
+      "小熊。你长胖了。",
+      "活下来的人，总得有一个人背着账。"
+    ]
+  },
+  "desires": [
+    "被原谅",
+    "不被原谅也好，只要别再被问"
+  ],
+  "artSlots": [
+    "karan.portrait"
+  ],
+  "tags": [
+    "brom_arc",
+    "black_cloth"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

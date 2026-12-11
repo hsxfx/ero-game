@@ -1,0 +1,139 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch03_saltmist_harbor",
+  "version": "0.1.0",
+  "title": "第三章：盐雾港",
+  "description": "承接第二章五种结局。银枝河入海口的盐雾港，黑布帮的「潮主」维萨请你上黑潮号吃饭；她身后的保镖，是当年出卖布洛姆佣兵团的人。夜袭黑潮号，还是替潮主守船，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_recap",
+    "node": "start"
+  },
+  "authors": [
+    "ero-game chapter 3 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch03",
+    "endingFlag": "chapter3_ending",
+    "requiredBeatKinds": [
+      "debut",
+      "hook",
+      "branch",
+      "nsfw",
+      "climax"
+    ],
+    "factions": [
+      {
+        "id": "harbor_watch",
+        "role": "town",
+        "name": "盐雾港巡夜队",
+        "initial": 0,
+        "description": "总督手下的港口巡夜队与灯塔看守。英雄线的「声望」。"
+      },
+      {
+        "id": "black_cloth",
+        "role": "underworld",
+        "name": "黑布帮",
+        "initial": 0,
+        "description": "控制盐雾港盐税的走私团伙，头目是「潮主」维萨。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "saltmist_harbor.scene_bg",
+      "background_color": "#1c2630",
+      "hotspots": [
+        {
+          "id": "harbor_hub",
+          "label": "盐雾港码头",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s02_harbor:hub",
+          "kind": "object",
+          "color": "#8fa3b8",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter3_ending",
+              "eq": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "continues": {
+    "pack": "ch02_ashen_ford",
+    "studio": "../../ch02_ashen_ford/studio",
+    "characters": [
+      "pc_default",
+      "wren",
+      "lyria",
+      "brom",
+      "aldina",
+      "nyx",
+      "ivette"
+    ],
+    "flags": [
+      "path",
+      "chapter1_ending",
+      "chapter2_ending",
+      "companion_chosen",
+      "lyria_betrayed",
+      "aldina_sworn",
+      "nyx_pact",
+      "brom_lover",
+      "ivette_joined",
+      "ivette_lover",
+      "wren_bonded",
+      "wren_left",
+      "natalia_partner",
+      "owes_mordrey",
+      "owes_natalia"
+    ]
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "../../ch01_elven_border_tavern/studio/rules/resources.json",
+    "characters": [
+      "characters/npc-vessa.json",
+      "characters/npc-karan.json",
+      "characters/npc-selin.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-blacktide-raid.json",
+      "encounters/enc-harbor-watch.json"
+    ],
+    "scenes": [
+      "scenes/s01-recap.json",
+      "scenes/s02-harbor.json",
+      "scenes/s03-vessa.json",
+      "scenes/s04-brom.json",
+      "scenes/s05-lighthouse.json",
+      "scenes/s06-night.json",
+      "scenes/s07-blacktide.json",
+      "scenes/s08-tide.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "../art/art_slots.json",
+    "moralDie": "../../ch01_elven_border_tavern/studio/rules/moral-die.json",
+    "items": "items.json"
+  },
+  "attribution": "../ATTRIBUTION.md"
+}
