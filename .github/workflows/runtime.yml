@@ -117,6 +117,18 @@ jobs:
         working-directory: runtime
         run: ~/godot/godot --headless --path . -s res://tests/art_load.gd -- $(for p in $PACKS; do echo "--pack=$p"; done)
 
+      # Every screen in touch mode at phone portrait / landscape sizes: tap targets >= 44 px,
+      # nothing off screen, finger drag scrolls long text.
+      - name: Touch and orientation
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          for p in $PACKS; do
+            ~/godot/godot --headless --path . -s res://tests/touch_check.gd -- --pack=$p 2>&1 | tee ../touch.log
+            grep -q "RESULT OK" ../touch.log || { echo "::error::touch check failed ($p)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../touch.log; then echo "::error::GDScript errors during touch check ($p)"; exit 1; fi
+          done
+
       - name: Story graph walk (every pack)
         working-directory: runtime
         run: |

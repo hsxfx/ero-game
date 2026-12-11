@@ -18,9 +18,18 @@ var audio_panel: AudioPanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
+var _drag_px := 0.0
+var _drag_cancelled := false
+
+const LANDSCAPE := Vector2i(1280, 720)
+const PORTRAIT := Vector2i(720, 1280)
+## Below this logical width panels drop their side margins and stack their columns.
+const COMPACT_W := 900.0
 
 
 func _ready() -> void:
+	UiKit.touch = UiKit.touch or UiKit.detect_touch()
+	RenderingServer.set_default_clear_color(UiKit.BG)
 	world = ChapterWorld.new()
 	add_child(world)
 	world.hotspot_activated.connect(_on_hotspot)
@@ -53,9 +62,18 @@ func _ready() -> void:
 	root_ui.add_child(toast)
 	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, audio_panel]:
 		p.visible = false
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
 		p.set_meta("min_top", p.offset_top)
+	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
+		p.set_meta("side", p.offset_left)
+		p.set_meta("bottom", p.offset_bottom)
+	for sc in dialogue.find_children("*", "ScrollContainer", true, false):
+		UiKit.drag_scroll(sc)
 	hud.resized.connect(_clear_hud)
+	root_ui.resized.connect(_layout_for_size)
+	get_viewport().size_changed.connect(_apply_orientation)
+	_apply_orientation()
+	_layout_for_size()
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): Game.save_game("slot1"))
@@ -85,14 +103,84 @@ func _process(delta: float) -> void:
 		if _toast_t <= 0:
 			toast.text = ""
 	if world != null:
+		_pan_world()
 		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not audio_panel.visible and (title == null or not title.visible)
+
+
+## Phones and tablets held upright get a portrait base resolution instead of a squeezed
+## landscape one. Skipped when embedded in a SubViewport (layout tests drive the size there).
+func _apply_orientation() -> void:
+	if get_viewport() != get_window():
+		return
+	var win := get_window()
+	var want := PORTRAIT if win.size.y > win.size.x else LANDSCAPE
+	if win.content_scale_size != want:
+		win.content_scale_size = want
+
+
+func is_compact() -> bool:
+	return root_ui.size.x < COMPACT_W
+
+
+func _layout_for_size() -> void:
+	var compact := is_compact()
+	for p in [combat, sheet, wiki_panel, sync_panel]:
+		p.offset_left = 8.0 if compact else float(p.get_meta("side"))
+		p.offset_right = -p.offset_left
+		p.offset_bottom = -8.0 if compact else float(p.get_meta("bottom"))
+	combat.set_compact(compact)
+	wiki_panel.set_compact(compact)
+	_fit_world()
+	if title != null and title.visible and title.get_meta("compact", false) != compact:
+		_show_title()
+
+
+## Fits the map below the top bar, but never shrinks it under 1:1 (hotspot labels and tap
+## areas would get too small on a portrait phone); a map wider than the screen pans with the PC.
+func _fit_world() -> void:
+	var view := root_ui.size
+	if view.x <= 0 or world.map_size.x <= 0:
+		return
+	var top := hud.position.y + hud.size.y if hud.visible and is_compact() else 0.0
+	var avail := Vector2(view.x, view.y - top)
+	var fit := minf(avail.x / world.map_size.x, avail.y / world.map_size.y)
+	var k := minf(avail.y / world.map_size.y, maxf(fit, 1.0))
+	world.scale = Vector2(k, k)
+	world.position = Vector2((view.x - world.map_size.x * k) / 2, top + (avail.y - world.map_size.y * k) / 2)
+	_pan_world()
+
+
+func _pan_world() -> void:
+	var view_w := root_ui.size.x
+	var map_w := world.map_size.x * world.scale.x
+	if map_w > view_w + 0.5:
+		world.position.x = clampf(view_w / 2 - world.pc_pos.x * world.scale.x, view_w - map_w, 0.0)
+
+
+## Finger drags scroll lists and text; once a drag really scrolls, the button the finger
+## started on gets a release far outside itself so it doesn't fire.
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		_drag_px = 0.0
+		_drag_cancelled = false
+	elif event is InputEventScreenDrag:
+		_drag_px += absf(event.relative.y)
+		if UiKit.touch_drag(event.position, event.relative.y) and _drag_px > 12 and not _drag_cancelled:
+			_drag_cancelled = true
+			var up := InputEventMouseButton.new()
+			up.button_index = MOUSE_BUTTON_LEFT
+			up.pressed = false
+			up.position = Vector2(-10000, -10000)
+			up.global_position = up.position
+			Input.parse_input_event(up)
 
 
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in [combat, sheet, wiki_panel, sync_panel]:
+	for p in [combat, sheet, wiki_panel, sync_panel, audio_panel]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
+	_fit_world()
 
 
 func _toast(t: String) -> void:
@@ -128,17 +216,20 @@ func _show_title() -> void:
 		var shade := ColorRect.new()
 		shade.color = Color(0.07, 0.04, 0.1, 0.35)
 		bg.add_child(shade)
+	var compact := is_compact()
+	bg.set_meta("compact", compact)
 	var center := MarginContainer.new()
-	center.add_theme_constant_override("margin_left", 80)
-	center.add_theme_constant_override("margin_top", 60)
+	center.add_theme_constant_override("margin_left", 16 if compact else 80)
+	center.add_theme_constant_override("margin_right", 16 if compact else 0)
+	center.add_theme_constant_override("margin_top", 16 if compact else 60)
 	bg.add_child(center)
 	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	card.size_flags_horizontal = Control.SIZE_FILL if compact else Control.SIZE_SHRINK_BEGIN
 	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	card.add_theme_stylebox_override("panel", UiKit.style(Color(0.11, 0.07, 0.15, 0.82), 16, Color("#4a3560"), 24))
 	center.add_child(card)
 	var v := UiKit.vbox(14)
-	v.custom_minimum_size.x = 520
+	v.custom_minimum_size.x = 0 if compact else 520
 	card.add_child(v)
 	v.add_child(UiKit.label("ero-game", 48, UiKit.ACCENT))  # zh-ok: product name
 	v.add_child(UiKit.label(Game.pack.title, 24, UiKit.TEXT, true))
@@ -181,7 +272,7 @@ func _show_game_over() -> void:
 	var center := CenterContainer.new()
 	bg.add_child(center)
 	var v := UiKit.vbox(14)
-	v.custom_minimum_size.x = 520
+	v.custom_minimum_size.x = minf(520, root_ui.size.x - 32)
 	center.add_child(v)
 	var hero := Game.state.pc()
 	v.add_child(UiKit.label("游戏结束", 48, UiKit.ACCENT))
@@ -208,6 +299,7 @@ func _enter_chapter() -> void:
 	world.setup(Game.state)
 	hud.bind(Game.state)
 	hud.visible = true
+	_fit_world.call_deferred()
 	dialogue.visible = false
 	dialogue.bind(Game.runner, Game.pack)
 	Game.runner.combat_requested.connect(_on_combat_requested)

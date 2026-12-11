@@ -11,10 +11,15 @@ godot --path runtime                                   # play (editor or standal
 godot --headless --path runtime --import               # first run / after adding class_name scripts
 godot --headless --path runtime -s res://tests/run_tests.gd   # unit tests (exit code = failures)
 godot --headless --path runtime -- --smoke-test        # scripted boot + playthrough, prints SMOKE OK
+godot --headless --path runtime -s res://tests/layout_check.gd   # top bar at 1600..360 px, 0-3 companions
+godot --headless --path runtime -s res://tests/touch_check.gd    # every screen in touch mode, portrait + landscape
+godot --path runtime -- --touch                        # desktop run with touch-sized controls
 godot --path runtime -- --pack=/abs/path/to/pack       # force a specific pack
 ```
 
 Controls: WASD/arrows or tap to move, E/Space or tap again to interact. You control only the PC; companions are set to Follow / Attack / Defend from the HUD or the combat panel.
+
+Touch and screen size: touch mode (touchscreen, mobile or mobile-web builds, or `--touch`) makes every tappable control at least 48 px tall and lets a finger drag scroll lists and long text; a drag that scrolls does not also press the button it started on. Held upright, the base resolution switches from 1280×720 to 720×1280. Below 900 px of width, panels drop their side margins and stack their columns (combat roster above the log, wiki list above the entry), the top bar collapses its actions into 更多, and the map stays at 1:1 and pans with the PC instead of shrinking.
 
 ## Pack discovery
 
@@ -41,7 +46,7 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 | `data/classes.json` | Default class catalog (classes, good/evil skill tracks); see [`class-system.md`](class-system.md) |
 | `data/srd/rules_wiki.json` | In-game rules reference (SRD 5.1 paraphrase, CC-BY-4.0) + house rules |
 | `packs/placeholder/` | Bundled placeholder chapter |
-| `tests/` | Headless unit tests |
+| `tests/` | Headless unit tests, plus `layout_check.gd` / `touch_check.gd` UI checks |
 
 ## Rules coverage (SRD 5.1)
 
@@ -72,7 +77,7 @@ godot --headless --path runtime --export-release "Windows" ../build/windows/ero-
 godot --headless --path runtime --export-debug "Android" ../build/android/ero-game-debug.apk
 ```
 
-You need Godot 4.3 export templates. Android also needs the Android SDK path and a JDK 17+ in editor settings, plus a keystore via `GODOT_ANDROID_KEYSTORE_DEBUG_PATH/USER/PASSWORD` (CI generates a throwaway debug keystore). The CI `export` job builds all four after the tests pass, boots the exported Linux binary with `--smoke-test`, and uploads the builds as the `ero-game-builds` artifact. Release signing for Android is not set up yet.
+You need Godot 4.3 export templates. Android also needs the Android SDK path and a JDK 17+ in editor settings, plus a keystore via `GODOT_ANDROID_KEYSTORE_DEBUG_PATH/USER/PASSWORD` (CI generates a throwaway debug keystore). The CI `export` job builds all four after the tests pass and checks each one: the Linux binary and the web build (headless Chrome, `tools/runtime-check/web_smoke.mjs`) run the `--smoke-test` playthrough, the Windows exe must be a PE64 with the pck embedded, and the APK must be signed, arm64 and `com.hsxfx.erogame`. Builds are uploaded per platform: `ero-game-web`, `ero-game-linux-x86_64`, `ero-game-windows-x86_64`, `ero-game-android-debug-apk`. Release signing for Android is not set up yet.
 
 ## Saves and sync
 

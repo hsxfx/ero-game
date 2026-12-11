@@ -14,6 +14,8 @@ var _modes: HFlowContainer
 var _title: Label
 var _selected_target := ""
 var _log_shown := 0
+var _split: BoxContainer
+var _left: ScrollContainer
 
 const FOE_TIP := "威胁：该敌人每轮对你方的预期伤害（▲ 为最高）\n命中 / 期望：你的最佳攻击对它的命中率与预期伤害\n◎：上次攻击它的队友"
 
@@ -28,24 +30,35 @@ func _init() -> void:
 	add_child(v)
 	_title = UiKit.label("战斗", 24, UiKit.ACCENT)
 	v.add_child(_title)
-	var h := UiKit.hbox(16)
-	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(h)
-	var left := ScrollContainer.new()
-	left.custom_minimum_size.x = 580
-	left.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	h.add_child(left)
+	_split = BoxContainer.new()
+	_split.add_theme_constant_override("separation", 16)
+	_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(_split)
+	_left = ScrollContainer.new()
+	_left.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UiKit.drag_scroll(_left)
+	_split.add_child(_left)
+	var left := _left
 	_roster = UiKit.vbox(6)
 	_roster.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_child(_roster)
 	_log = UiKit.rich(200)
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	h.add_child(_log)
+	_split.add_child(_log)
 	v.add_child(UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED))
 	_modes = HFlowContainer.new()
 	v.add_child(_modes)
 	_actions = HFlowContainer.new()
 	v.add_child(_actions)
+	set_compact(false)
+
+
+## Narrow (portrait) screens stack the roster above the log instead of beside it.
+func set_compact(on: bool) -> void:
+	_split.vertical = on
+	_left.custom_minimum_size = Vector2(0, 240) if on else Vector2(580, 0)
+	_left.size_flags_vertical = Control.SIZE_EXPAND_FILL if on else Control.SIZE_FILL
+	_log.custom_minimum_size.y = 140 if on else 200
 
 
 func start(p_cb: Combat, p_state: GameState) -> void:

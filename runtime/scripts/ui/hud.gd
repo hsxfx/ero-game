@@ -60,7 +60,7 @@ func _init() -> void:
 	_more = MenuButton.new()
 	_more.text = "更多"
 	_more.flat = false
-	_more.custom_minimum_size = Vector2(BUTTON_W + 8, 40)
+	_more.custom_minimum_size = Vector2(BUTTON_W + 8, UiKit.tap_h())
 	_more.focus_mode = Control.FOCUS_ALL
 	var pm := _more.get_popup()
 	for i in _actions.size():
@@ -72,6 +72,8 @@ func _init() -> void:
 	_party_row.add_theme_constant_override("h_separation", 4)
 	_party_row.add_theme_constant_override("v_separation", 4)
 	v.add_child(_party_row)
+	# Flow rows report a smaller minimum height once they get wider; follow it down.
+	minimum_size_changed.connect(func(): _shrink.call_deferred())
 
 
 func _notification(what: int) -> void:
@@ -164,7 +166,7 @@ func _fill_party(cycle: bool, target: Container = null) -> void:
 		if cycle:
 			var b := UiKit.button("%s·%s" % [short_name, Zh.mode(cur)], func(): state.set_mode(c.id, Combat.MODES[(Combat.MODES.find(cur) + 1) % Combat.MODES.size()]))
 			b.tooltip_text = "点按切换%s的行动方式" % short_name
-			b.custom_minimum_size = Vector2(96, 40)
+			b.custom_minimum_size = Vector2(96, UiKit.tap_h())
 			into.add_child(b)
 			continue
 		var group := UiKit.hbox(4)
@@ -174,6 +176,6 @@ func _fill_party(cycle: bool, target: Container = null) -> void:
 			b.tooltip_text = Zh.mode(m)
 			b.toggle_mode = true
 			b.button_pressed = cur == m
-			b.custom_minimum_size = Vector2(34, 32)
+			b.custom_minimum_size = Vector2(UiKit.TAP, UiKit.TAP) if UiKit.touch else Vector2(34, 32)
 			group.add_child(b)
 		into.add_child(group)
