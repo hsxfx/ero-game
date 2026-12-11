@@ -4,8 +4,8 @@ import type { Branch, Check, Condition, Difficulty, Effect, Encounter, NsfwBeat,
 import { ids } from "../../pipeline/plan";
 import type { InjectedContext, SlotGenerator } from "../contracts";
 import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
-import { DARK_TAGS, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
-import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
+import { DARK_TAGS, intimateKind, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
+import { leastUsedIndex, nameOf, packCorpus, poolStart, STUB_VERSION } from "./util";
 import { hashOf, strings } from "../../i18n/strings";
 import { andCond } from "../../analyzer/outline";
 
@@ -69,11 +69,12 @@ export const stubCheck: SlotGenerator<"check"> = {
         default: return "";
       }
     }).filter(Boolean);
-    // Consequence lines earlier checks already use; the wording rotates until it is new to the pack.
-    const lang = ctx.constraints.language;
-    const taken = countLines(ctx.canon.all("checks").flatMap((c) => [textOf(c.success.text, lang), textOf(c.failure.text, lang)]));
-    const outcome = (ok: boolean, fx: Effect[]) =>
-      leastUsed20((i) => (ok ? S.checkOk(label, describe(fx, ok, i)) : S.checkFail(label, describe(fx, ok, i))), hashOf(`${slot.id}:${ok}`), taken);
+    // Each phrase of the result rotates until the pack hasn't used it yet, even inside a longer line.
+    const corpus = packCorpus(ctx);
+    const outcome = (ok: boolean, fx: Effect[]) => {
+      const i = leastUsedIndex((j) => describe(fx, ok, j), poolStart(ctx, `${slot.id}:${ok}`), corpus);
+      return ok ? S.checkOk(label, describe(fx, ok, i)) : S.checkFail(label, describe(fx, ok, i));
+    };
     const record: Check = {
       id: slot.id,
       kind: skill ? "skill" : "ability",
@@ -89,7 +90,7 @@ export const stubCheck: SlotGenerator<"check"> = {
       ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
       ...(req.path ? { path: req.path } : {}),
       ...(req.requires ? { requires: req.requires } : {}),
-      ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx)) } : {}),
+      ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx, slot.id)) } : {}),
       srd_rule: skill ? `skill_${skill}` : "ability_checks",
     };
     return { record };
@@ -252,30 +253,53 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     checks.push(altCheck);
     const rel = (d: number) => relEffect(ctx, lead, d);
     const orCharm = (fx: Effect[], d: number): Effect[] => (fx.length ? fx : [{ op: "stat", target: "pc", stat: "charm", delta: d }]);
+    // Exits fit the moment (a contract gets "talk business", a temptation doesn't) and skip wordings the pack
+    // already used, compared with partner and place masked so a partner's second beat reads differently.
+    const loc = nameOf(ctx, beat.location_ids[0]!);
+    const kind = intimateKind(tags, framing);
+    const exits = S.intimateExits(kind, who, loc);
+    const masked = S.intimateExits(kind, "\u0000", "\u0001");
+    const prior = ctx.canon.all("nsfw_beats").flatMap((n) => {
+      const pw = n.participants.map((p) => nameOf(ctx, p)).join(S.and);
+      const pl = nameOf(ctx, n.location_id);
+      const m = (t: import("../../ir/types").Text | undefined) => (t === undefined ? "" : textOf(t, lang).split(pw).join("\u0000").split(pl).join("\u0001"));
+      return [m(n.refusal.label), m(n.refusal.text), m(n.alternate.label), m(n.alternate.success.text), m(n.alternate.failure.text)];
+    }).filter(Boolean);
+    const pick = <T>(xs: T[], parts: (x: T) => string[], key: string) => {
+      const i = leastUsedIndex((j) => parts(xs[((j % xs.length) + xs.length) % xs.length]!), poolStart(ctx, `${slot.id}:${key}`), prior, xs.length);
+      return ((i % xs.length) + xs.length) % xs.length;
+    };
+    const ri = pick(masked.refusals, (r) => [r.label, r.text], "refuse");
+    const ai = pick(masked.alternates, (a) => [a.label, a.ok, a.fail], "alternate");
+    const refuseLine = exits.refusals[ri]!;
+    const altLine = exits.alternates[ai]!;
     const refusal: NsfwBeat["refusal"] = framing === "dark"
       ? {
-        label: S.refuseDark.label(who),
-        text: S.refuseDark.text(who),
+        label: refuseLine.label,
+        text: refuseLine.text,
         effects: [{ op: "stat", target: "pc", stat: axis, delta: 5 }, ...rel(-2), ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: -5 }] : [])],
       }
       : {
-        label: S.refuseWarm.label(who),
-        text: S.refuseWarm.text(who),
+        label: refuseLine.label,
+        text: refuseLine.text,
         effects: orCharm(rel(-1), -1),
       };
     const alternate: NsfwBeat["alternate"] = framing === "dark"
       ? {
-        label: S.altDark.label(who),
+        label: altLine.label,
         check_id: altId,
-        success: { text: S.altDark.ok, effects: [{ op: "gold", delta: 10 * ctx.constraints.level }, ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: 3 }] : []), ...rel(1)] },
-        failure: { text: S.altDark.fail(who), effects: [{ op: "gold", delta: -5 * ctx.constraints.level }, ...rel(-1)] },
+        success: { text: altLine.ok, effects: [{ op: "gold", delta: 10 * ctx.constraints.level }, ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: 3 }] : []), ...rel(1)] },
+        failure: { text: altLine.fail, effects: [{ op: "gold", delta: -5 * ctx.constraints.level }, ...rel(-1)] },
       }
       : {
-        label: S.altWarm.label(who),
+        label: altLine.label,
         check_id: altId,
-        success: { text: S.altWarm.ok(who), effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
-        failure: { text: S.altWarm.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
+        success: { text: altLine.ok, effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
+        failure: { text: altLine.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       };
+    const outcomeCorpus = packCorpus(ctx).map((t) => t.split(who).join("\u0000"));
+    const okI = leastUsedIndex((j) => [S.nsfwSuccess("\u0000", j)], poolStart(ctx, `${slot.id}:ok`), outcomeCorpus);
+    const failI = leastUsedIndex((j) => [S.nsfwFailure("\u0000", j)], poolStart(ctx, `${slot.id}:fail`), outcomeCorpus);
     const requires: Condition | undefined = andCond(gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined, req.requires);
     // Compared with the partner's name masked out, so two partners never share one title template.
     const mask = (title: string, name: string) => title.split(name).join("\u0000");
@@ -302,7 +326,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       costs: [{ op: "stat", target: "pc", stat: "stamina", delta: -Math.max(1, Math.round(intensity / 2)) }],
       outcomes: {
         success: {
-          text: S.nsfwSuccess(who, beat.order),
+          text: S.nsfwSuccess(who, okI),
           effects: [
             { op: "stat", target: "pc", stat: "charm", delta: intensity >= 3 ? 2 : 1 },
             { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: S.afterglow },
@@ -311,7 +335,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
           ],
         },
         failure: {
-          text: S.nsfwFailure(who, beat.order),
+          text: S.nsfwFailure(who, failI),
           effects: [
             { op: "stat", target: "pc", stat: "stamina", delta: -1 },
             { op: "modifier", id: `${slot.id}_flustered`, target: "pc", key: "skill:insight", delta: -1, duration: "scene", label: S.flustered },
@@ -322,7 +346,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       refusal,
       alternate,
       repeatable: mechanic === "resource" ? "per_long_rest" : "once",
-      moral_die: moralDie(req.moral, nsfwMoralTable(ctx, framing, victims?.reputation_stat)),
+      moral_die: moralDie(req.moral, nsfwMoralTable(ctx, framing, victims?.reputation_stat, slot.id)),
       art_slot_ids: [ids.art(slot.id, "cg")],
     };
     return { record, extras: { checks } };

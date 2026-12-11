@@ -1,4 +1,6 @@
 import { strToU8, zipSync } from "fflate";
+import { isZh } from "../i18n/strings";
+import { intimateQa } from "./intimate-qa";
 import { languageGate } from "./language-gate";
 import { styleReport } from "./style-report";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
@@ -97,10 +99,13 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   const schemaErrors = validateRuntimeFiles(docs);
   const semantic = validateRuntimePack(runtime, art);
   const foreign = languageGate(runtime);
+  // Shipped packs are zh-CN; other languages are dev fixtures, where the QA findings only warn.
+  const qa = intimateQa(pack);
+  const qaBlocks = isZh(pack.manifest.language);
   const report: RuntimeReport = {
-    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0,
-    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign],
-    warnings: semantic.warnings,
+    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0),
+    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : [])],
+    warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
   return { files, runtime, notes, report, style: styleReport(pack) };
 }

@@ -2,7 +2,7 @@ import { textOf } from "../core/ids";
 import type { Text } from "../ir/types";
 import { extractJson } from "../llm/json";
 import { contextBlock, languageGuide, rulesBlock, styleBlock } from "../llm/rules";
-import { cjkRatio, screenStyle, screenText } from "../llm/screen";
+import { cjkRatio, screenProse, screenStyle, screenText } from "../llm/screen";
 import type { LlmClient } from "../llm/types";
 import type { InjectedContext, SlotGenerator, SlotKind, SlotResult, SlotSpec } from "./contracts";
 
@@ -96,6 +96,7 @@ export function screenWriterReply(slots: TextSlot[], texts: Record<string, unkno
     if (lang.startsWith("zh") && t.length >= 4 && cjkRatio(t) < (o.minCjk ?? 0.5)) errs.push(`${s.path}: not ${lang} (${Math.round(cjkRatio(t) * 100)}% CJK)`);
     for (const hit of screenText(t, s.adult)) errs.push(`${s.path}: ${hit.rule} ("${hit.match}")`);
     for (const hit of screenStyle(t, s.role)) errs.push(`${s.path}: ${hit.rule} ("${hit.match.slice(0, 30)}")`);
+    if (s.adult || s.path.includes("moral_die")) for (const hit of screenProse(t)) errs.push(`${s.path}: ${hit.rule} ("${hit.match.slice(0, 30)}")`);
   }
   return errs;
 }

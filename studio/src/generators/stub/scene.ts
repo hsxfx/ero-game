@@ -5,6 +5,7 @@ import type { SlotGenerator } from "../contracts";
 import { checkMoralTable, DEFAULT_MORAL_WEIGHTS } from "./moral";
 import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
 import { strings } from "../../i18n/strings";
+import { hashString } from "../../core/rng";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
   const list = cs.filter((c): c is Condition => !!c);
@@ -187,11 +188,29 @@ export const stubScene: SlotGenerator<"scene"> = {
       const md: MoralDie = {
         ...(beat.moral.die ? { die: beat.moral.die } : {}),
         weights: beat.moral.weights ?? DEFAULT_MORAL_WEIGHTS,
-        table: checkMoralTable(ctx)
+        table: checkMoralTable(ctx, `${slot.id}:moral_roll`)
           .filter((row) => row.check === "success")
           .map((row) => ({ moral: row.moral, text: row.text, effects: row.effects, goto: { scene: slot.id, node: `moral_${row.moral}` } })),
       };
-      nodes.push({ id: "moral_roll", kind: "moral", moral_die: md, next: { node: "outro" } });
+      // Situation-specific prompts come first in the list; templates are compared with names masked,
+      // so "<place>的风吹过来…" counts as used whichever place it named.
+      const scene = (l: string, n: string, d: string) => S.moralAsk({
+        loc: l,
+        ...(npc ? { npc: n } : {}),
+        ...(beat.branches[0]?.title ? { decision: d } : {}),
+        ...(beat.path ? { path: beat.path } : {}),
+      });
+      const asks = scene(nameOf(ctx, loc), npc ? nameOf(ctx, npc) : "", beat.branches[0]?.title ?? "");
+      const raw = scene("\u0001", "\u0000", "\u0000");
+      const templates = raw.map((t) => t.split(/[\u0000\u0001]/));
+      const prior = ctx.canon.all("scenes").flatMap((s) => s.nodes.filter((n) => n.kind === "moral").map((n) => textOf(n.text, lang)));
+      const cost = (k: number) => prior.filter((p) => templates[k]!.every((frag) => p.includes(frag))).length * 2 + (raw[k]!.includes("\u0000") ? 0 : 1);
+      const start = hashString(`${ctx.sheet.meta.pack_id}:${slot.id}`) % asks.length;
+      const order = asks.map((_, k) => (start + k) % asks.length);
+      const askAt = order.reduce((best, k) => (cost(k) < cost(best) ? k : best), order[0]!);
+      const ask = asks[askAt]!;
+      taken.set(ask, (taken.get(ask) ?? 0) + 1);
+      nodes.push({ id: "moral_roll", kind: "moral", text: ask, moral_die: md, next: { node: "outro" } });
       for (const res of ["good", "grey", "evil"] as const) {
         nodes.push({ id: `moral_${res}`, kind: "line", speaker: "narrator", text: md.table.find((x) => x.moral === res)?.text ?? "…", next: { node: "outro" } });
       }

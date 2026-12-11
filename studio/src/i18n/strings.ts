@@ -1,4 +1,10 @@
 import type { Skill } from "../ir/types";
+import {
+  CHECK_MORAL_ZH, DARK_MORAL_ZH, EDGE_ZH, intimateExitsZh, moralAskZh, moralCodasZh, NSFW_FAILURE_ZH, NSFW_MORAL_CODAS_ZH, NSFW_SUCCESS_ZH, WARM_MORAL_ZH,
+  type AltExit, type IntimateKind, type MoralScene, type RefuseExit,
+} from "./zh-variety";
+
+export type { IntimateKind, MoralScene } from "./zh-variety";
 
 /** Studio's default pack language (locked: Simplified Chinese). */
 export const DEFAULT_LANGUAGE = "zh-CN";
@@ -68,20 +74,24 @@ export interface Strings {
   /** `i` rotates the wording so partners don't share one line. */
   nsfwSuccess(who: string, i: number): string;
   nsfwFailure(who: string, i: number): string;
-  refuseWarm: { label(who: string): string; text(who: string): string };
-  refuseDark: { label(who: string): string; text(who: string): string };
-  altWarm: { label(who: string): string; ok(who: string): string; fail: string };
-  altDark: { label(who: string): string; ok: string; fail(who: string): string };
+  /** Refuse / non-sexual alternate exits that fit the kind of moment, each a coherent label + outcome set. */
+  intimateExits(kind: IntimateKind, who: string, loc: string): { alternates: AltExit[]; refusals: RefuseExit[] };
   /** Intimate approach choice: an action with a stance toward the partner. `i` keeps two approaches distinct. */
   approach(tag: string, who: string, i: number): string;
   tag(tag: string): string;
   flavour(tag: string): string;
   /** Rotated per beat (`checkMoralTable` picks by beat order). */
   checkMoral: Record<"good" | "grey" | "evil" | "failGood" | "failGrey" | "failEvil", string[]>;
-  warmMoral: { good: string; grey: string; evil: string };
-  darkMoral: { good: string; grey: string; evil: string };
+  /** Closing clauses that extend a spent moral-die pool; `loc` is the beat's place. */
+  moralCodas(loc: string): Record<"good" | "grey" | "evil" | "failGood" | "failGrey" | "failEvil", string[]>;
+  nsfwMoralCodas: Record<"good" | "grey" | "evil", string[]>;
+  warmMoral: Record<"good" | "grey" | "evil", string[]>;
+  darkMoral: Record<"good" | "grey" | "evil", string[]>;
+  /** Prompt over a beat's moral roll, written for its situation; callers pick the least-used. */
+  moralAsk(scene: MoralScene): string[];
   // compiler fallbacks
   combat: string;
+  /** Compiler fallback for a moral node without text (hand-built models). */
   moralPrompt: string;
   moralRoll: string;
   chapterEnds: string;
@@ -185,6 +195,9 @@ const TAG_ZH: Record<string, [string, string]> = {
   comfort: ["慰藉", "在对方最难熬的夜里陪着"],
   kiss: ["亲吻", "一个比言语更直白的吻"],
 };
+
+/** Display names of adult-beat tags (亲密 vocabulary); prose must not use them as labels. */
+export const TAG_NAMES_ZH = Object.values(TAG_ZH).map(([name]) => name);
 
 const ROLE_ZH: Record<string, string> = {
   tavern_keeper: "酒馆老板", bard: "吟游诗人", informant: "线人", smuggler: "走私客", guard_captain: "卫队长",
@@ -295,13 +308,7 @@ export const ZH: Strings = {
     modifier: (label, key, d) => `「${label}」让你接下来的${SKILL_ZH[key.split(":")[1] ?? ""] ?? ABILITY_ZH[key.split(":")[1] ?? ""] ?? "行动"}${d > 0 ? "更顺手" : "更吃力"}`,
     join: "，",
     none: "",
-    edge: (ok, i, social) => rot(social
-      ? ok
-        ? ["对方的防备松动了，你抢到了先机", "对方愣了一下，随即让开了半步", "话说到了点子上，对方的眼神变了", "对方沉默片刻，终于点了头"]
-        : ["对方看穿了你的意图，局面一下子僵住", "对方冷笑一声，把话头生生掐断", "话一出口你就知道说错了，对方的脸沉了下来", "对方摆摆手，再不肯多说一个字"]
-      : ok
-        ? ["手上稳稳当当，一切比预想的顺利", "没有人察觉，你已经得手", "你抢在最后一刻做成了，心还在怦怦跳", "动静压得极低，连自己都快听不见"]
-        : ["脚下一滑，弄出的声响让所有人都回过头来", "差了那么一点，机会从指缝间溜走", "你用力过猛，反倒把事情弄得更糟", "有人喝了一声，你只得先缩回暗处"], i),
+    edge: (ok, i, social) => rot(social ? (ok ? EDGE_ZH.socialOk : EDGE_ZH.socialFail) : ok ? EDGE_ZH.physicalOk : EDGE_ZH.physicalFail, i),
   },
   itWorks: "成功了。",
   itFails: "没能成功。",
@@ -324,34 +331,18 @@ export const ZH: Strings = {
   nsfwSummary: (flavour, dark, who) => (dark
     ? `${who}把条件摆在你面前——${flavour}。两个成年人，各取所需，答不答应全在你。`
     : `${who}的目光在你身上停了片刻——${flavour}，只等你一句话。`),
-  nsfwSuccess: (who, i) => rot([
-    `${who}没有躲开，呼吸贴着你的颈侧，夜色一下子变得很长。`,
-    `${who}低低地笑了一声，把灯拨暗，这一夜之后你们之间再不是从前。`,
-    `${who}握住你的手不肯放，天亮前谁也没提离开。`,
-    `${who}靠在你肩上，轻声说了句只有你听见的话。`,
-  ], i),
-  nsfwFailure: (who, i) => rot([
-    `${who}按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。`,
-    `${who}笑着退开半步：「你还没让我想好。」`,
-    `${who}别过脸去，话题被轻轻岔开了。`,
-  ], i),
-  refuseWarm: { label: (who) => `今晚不了——温柔地婉拒${who}`, text: (who) => `${who}笑得有些落寞，你们之间似乎冷了几分。` },
-  refuseDark: { label: (who) => `回绝${who}`, text: (who) => `你转身拒绝了这笔交易。${who}不会忘记这份冷落，想促成此事的人也不会。` },
-  altWarm: { label: (who) => `只和${who}喝一杯，聊聊天`, ok: (who) => `一个时辰的闲谈，你对${who}的了解胜过旁人一整周。`, fail: "话题始终没能聊热。" },
-  altDark: { label: (who) => `和${who}只谈生意`, ok: "白纸黑字的一笔交易，仅此而已——但有利可图。", fail: (who) => `${who}觉得你无趣，开出了更苛刻的条件。` },
+  nsfwSuccess: (who, i) => rot(NSFW_SUCCESS_ZH, i)(who),
+  nsfwFailure: (who, i) => rot(NSFW_FAILURE_ZH, i)(who),
+  intimateExits: intimateExitsZh,
   approach: (tag, who, i) => TAG_ACTION_ZH[tag]?.(who) ?? rot([`放慢节奏，先陪${who}说说心里话。`, `不再绕弯子，直接向${who}表明心意。`], i),
   tag: (tag) => TAG_ZH[tag]?.[0] ?? "亲密",
   flavour: (tag) => TAG_ZH[tag]?.[1] ?? "两人之间有什么正悄悄改变",
-  checkMoral: {
-    good: ["事情办成了，你没让任何人替你背锅，旁观的人记住了你的名字。", "你把功劳分给了帮过你的人，对方眼里多了一分敬意。", "你没收那笔多出来的钱，消息比你走得还快。"],
-    grey: ["事情办成了，你收下报酬，没人多问一句。", "你拿了该拿的那份，转身就走，谁也不欠谁。", "成了。至于手段干不干净，你不打算解释。"],
-    evil: ["你捏着对方的把柄把事情办成了，钱袋鼓了，名声却脏了。", "你让对方当众低了头，好处到手，仇也结下了。", "你踩着别人的难处把事做成，有人在暗处记下了这笔账。"],
-    failGood: ["事情没成，可众人都看见你挡在了弱者前面。", "你输了这一局，却没有食言，有人因此信了你。", "你空手而归，肩上的伤提醒你代价不小。"],
-    failGrey: ["事情没成，你揉着发酸的肩膀离开，白跑了一趟。", "对方把门关上了，你只换来一身疲惫。", "这一趟落了空，连口热茶都没喝上。"],
-    failEvil: ["事情砸了，你把火撒在旁人身上，这一幕被不少人看见。", "你恼羞成怒地掀了桌子，从此这里没人愿意再跟你打交道。", "失手之后你出言威胁，对方面上不说，心里已经把你记下了。"],
-  },
-  warmMoral: { good: "温柔而慷慨，你们之间的信任更深了。", grey: "只为欢愉本身，不问明天。", evil: "你暗中计较得失，拿走的比给出的多。" },
-  darkMoral: { good: "你在利用对方之前停了手。", grey: "一场公平交易——你这样告诉自己，何况对方也同意了。", evil: "你把对方心甘情愿的臣服变成了要挟的把柄，消息传开了。" },
+  checkMoral: CHECK_MORAL_ZH,
+  warmMoral: WARM_MORAL_ZH,
+  darkMoral: DARK_MORAL_ZH,
+  moralAsk: moralAskZh,
+  moralCodas: moralCodasZh,
+  nsfwMoralCodas: NSFW_MORAL_CODAS_ZH,
   combat: "战斗！",
   moralPrompt: "你的心更偏向哪一边？",
   moralRoll: "顺从本心",
@@ -473,25 +464,75 @@ export const EN: Strings = {
     `Stay with ${who} until dawn`, `Find somewhere quiet with ${who}`, `Blow out the lamp and pull ${who} close`,
   ],
   nsfwSummary: (flavour, dark, who) => (dark ? `${who} lays out the terms: ${flavour}. Two adults, each after something; the answer is yours.` : `${who}'s gaze lingers on you: ${flavour}. One word from you is all it takes.`),
-  nsfwSuccess: (who, i) => rot([`${who} doesn't pull away; the night grows long.`, `${who} dims the lamp with a low laugh; after tonight nothing is quite the same.`, `${who} won't let go of your hand until dawn.`], i),
-  nsfwFailure: (who, i) => rot([`${who} stills your hand and shakes their head: "Not tonight." Kind, but final.`, `${who} steps back with a smile: "You haven't convinced me yet."`], i),
-  refuseWarm: { label: (who) => `Not tonight — let ${who} down gently.`, text: (who) => `${who} takes it with a rueful smile, but something cools between you.` },
-  refuseDark: { label: (who) => `Turn ${who} down.`, text: (who) => `You walk away from the offer. ${who} will not forget the snub, and neither will the people who wanted this deal.` },
-  altWarm: { label: (who) => `Share a drink with ${who} and just talk.`, ok: (who) => `You learn more about ${who} in an hour than in a week.`, fail: "The conversation never quite catches." },
-  altDark: { label: (who) => `Keep it to business with ${who}.`, ok: "A deal on paper, nothing more. It pays.", fail: (who) => `${who} finds you dull and drives a harder bargain.` },
+  nsfwSuccess: (who, i) => rot([`${who} doesn't pull away; the night grows long.`, `${who} dims the lamp with a low laugh; after tonight nothing is quite the same.`, `${who} won't let go of your hand until dawn.`, `${who} kisses you first, as if waiting for it.`, `Rain starts after midnight; ${who} sleeps curled against you.`], i),
+  nsfwFailure: (who, i) => rot([`${who} stills your hand and shakes their head: "Not tonight." Kind, but final.`, `${who} steps back with a smile: "You haven't convinced me yet."`, `Footsteps pass the door and ${who} pulls away, suddenly sober.`, `${who} sighs: "It isn't you. It's tonight."`], i),
+  intimateExits: (kind, who) => (kind === "contract"
+    ? {
+      alternates: [
+        { label: `Keep it to business with ${who}.`, ok: "A deal on paper, nothing more. It pays.", fail: `${who} finds you dull and drives a harder bargain.` },
+        { label: `Trade ${who} a secret instead.`, ok: `The rumour you offer is worth more to ${who} than you expected.`, fail: `${who} already knew it, and says so with a smile.` },
+        { label: `Ask ${who} to read the terms aloud, line by line.`, ok: "You catch two traps and strike them out.", fail: "The clauses run in circles; you sign the worse version." },
+      ],
+      refusals: [
+        { label: `Push the contract back across the table to ${who}.`, text: `${who} folds the paper away. Word reaches the people who wanted this deal by morning.` },
+        { label: `Tell ${who} your body is not currency.`, text: `${who} shrugs as if expecting it; the backers of the deal are less amused.` },
+        { label: `Stand and leave before ${who} names a price.`, text: `${who} keeps smiling, and keeps count.` },
+      ],
+    }
+    : kind === "temptation" ? {
+      alternates: [
+        { label: `Sit with ${who} a while and touch nothing.`, ok: `The room quiets, and ${who} tells you something no one else has heard.`, fail: `${who} stands after a minute: "You're duller than I hoped."` },
+        { label: `Take one sip from ${who}'s cup and change the subject.`, ok: `You keep your footing, and ${who} is more curious about you for it.`, fail: "The subject won't change; the look you get is cool." },
+        { label: `Catch ${who}'s wrist and ask what this is really about.`, ok: `${who} hesitates, then tells you the real errand.`, fail: `${who} pulls free and laughs the question away.` },
+      ],
+      refusals: [
+        { label: `Cover ${who}'s hand: "Not tonight."`, text: `${who} draws back without a word, disappointment plain in that one look.` },
+        { label: `Set ${who}'s cup down and say goodnight.`, text: `You go cleanly. Behind you ${who} laughs softly, and you can't tell how it's meant.` },
+        { label: `Name the trap ${who} is setting.`, text: `${who}'s face goes still, then smooth; some people will watch you more carefully now.` },
+      ],
+    } : {
+      alternates: [
+        { label: `Share a drink with ${who} and just talk.`, ok: `You learn more about ${who} in an hour than in a week.`, fail: "The conversation never quite catches." },
+        { label: `Sit up with ${who} until dawn, talking and nothing more.`, ok: `By first light ${who} has fallen asleep on your shoulder, smiling.`, fail: `${who} drifts into silence; something unspoken sits between you.` },
+        { label: `Ask ${who} about the past, and really listen.`, ok: `${who} talks for a long time, and looks at you differently after.`, fail: `${who} stops halfway: "Another time."` },
+        { label: `Walk ${who} home the long way.`, ok: "Neither of you hurries; the silence says enough.", fail: `The wind picks up and ${who} heads in early.` },
+      ],
+      refusals: [
+        { label: `Not tonight — let ${who} down gently.`, text: `${who} takes it with a rueful smile, but something cools between you.` },
+        { label: `Kiss ${who}'s forehead and say you're not ready.`, text: `${who} nods, then sighs when turning away.` },
+        { label: `Tell ${who} it has to wait until this is over.`, text: `${who} studies you a long moment. "Fine. I'll wait." It sounds less certain than the words.` },
+        { label: `Step back and leave ${who}'s offer unanswered.`, text: `${who} doesn't press, but talks less from then on.` },
+      ],
+    }),
   approach: (tag, who, i) => rot([`Slow down and let ${who} set the pace (${SKILL_EN(tag)}).`, `Stop circling and tell ${who} what you want (${SKILL_EN(tag)}).`], i),
   tag: (tag) => SKILL_EN(tag),
   flavour: (tag) => EN_FLAVOUR[tag] ?? SKILL_EN(tag),
   checkMoral: {
-    good: ["It's done, and you let no one else take the blame; people remember your name.", "You share the credit with those who helped; respect follows."],
-    grey: ["It's done; you take your pay and nobody asks questions.", "You take your cut and leave. Nobody owes anybody."],
-    evil: ["You squeeze them with what you know; your purse fills, your name darkens.", "You make them bow in public; you get paid, and you make an enemy."],
-    failGood: ["It falls apart, but everyone saw you stand in front of the weak.", "You lose this one without breaking your word, and someone trusts you for it."],
-    failGrey: ["It falls apart; you leave rubbing a sore shoulder, nothing to show for it.", "The door shuts in your face; all you earn is fatigue."],
-    failEvil: ["It falls apart and you take it out on a bystander; plenty of people see.", "You threaten them on the way out; they say nothing, and remember."],
+    good: ["It's done, and you let no one else take the blame; people remember your name.", "You share the credit with those who helped; respect follows.", "You hand back the purse they dropped, untouched.", "You speak up for someone who couldn't."],
+    grey: ["It's done; you take your pay and nobody asks questions.", "You take your cut and leave. Nobody owes anybody.", "You nod, they nod, and it never happened.", "You keep one card back, just in case."],
+    evil: ["You squeeze them with what you know; your purse fills, your name darkens.", "You make them bow in public; you get paid, and you make an enemy.", "You let a runner take the blame for you.", "You raise the price after the handshake, and they pay."],
+    failGood: ["It falls apart, but everyone saw you stand in front of the weak.", "You lose this one without breaking your word, and someone trusts you for it.", "You apologise plainly, and someone nods.", "You pay the cost yourself rather than pass it on."],
+    failGrey: ["It falls apart; you leave rubbing a sore shoulder, nothing to show for it.", "The door shuts in your face; all you earn is fatigue.", "Nothing gained, nothing lost but time.", "You shrug and call it a lesson."],
+    failEvil: ["It falls apart and you take it out on a bystander; plenty of people see.", "You threaten them on the way out; they say nothing, and remember.", "You kick over a stall on your way out.", "You swear to get even, loudly enough to be repeated."],
   },
-  warmMoral: { good: "Tender and generous; trust deepens.", grey: "Pleasure for its own sake.", evil: "You keep score and take more than you give." },
-  darkMoral: { good: "You stop short of using what they gave you.", grey: "A fair trade, you tell yourself, and they agreed to it.", evil: "You turn their eager surrender into a hold over them, and word spreads." },
+
+  warmMoral: {
+    good: ["Tender and generous; trust deepens.", "You put their comfort first, and they notice.", "You promise nothing you can't keep.", "You stay to help tidy up at dawn."],
+    grey: ["Pleasure for its own sake.", "Neither of you mentions tomorrow.", "A good night, and nothing owed.", "You don't overthink it; neither do they."],
+    evil: ["You keep score and take more than you give.", "You remember every careless word they let slip.", "You let them think it's love while you plan the next move.", "You slip out before dawn with something they meant to keep hidden."],
+  },
+  darkMoral: {
+    good: ["You stop short of using what they gave you.", "You tear up the contract and keep only the night.", "You hand back the leverage they gave you, untouched."],
+    grey: ["A fair trade, you tell yourself, and they agreed to it.", "Each gets what was bargained for; no more.", "Business, settled cleanly and a little coldly."],
+    evil: ["You turn their eager surrender into a hold over them, and word spreads.", "You add a line to the contract they never read.", "From now on they lower their eyes when you pass."],
+  },
+  moralCodas: (loc) => ({
+    good: [` ${loc} will remember today.`, " Word gets round, and help comes easier."], grey: [" Nobody knows what you really think.", ` ${loc} goes on as if nothing happened.`],
+    evil: [` People in ${loc} start giving you room.`, " Someone spits behind you; you don't turn."], failGood: [" A stranger presses bread into your hand.", " It stings, but you sleep well."],
+    failGrey: [" Tomorrow, then.", " You turn the page."], failEvil: [" You'll settle this later.", ` Fingers point at you across ${loc}.`],
+  }),
+  nsfwMoralCodas: { good: [], grey: [], evil: [] },
+  moralAsk: ({ loc, npc }) => [npc ? `${npc} waits to see which way you lean.` : `${loc} falls quiet. Which way do you lean?`, "Which way do you lean?"],
   combat: "Combat!",
   moralPrompt: "Which way do you lean?",
   moralRoll: "Follow your conscience",
