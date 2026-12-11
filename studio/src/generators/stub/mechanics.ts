@@ -5,7 +5,10 @@ import { ids } from "../../pipeline/plan";
 import type { InjectedContext, SlotGenerator } from "../contracts";
 import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
 import { DARK_TAGS, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
-import { nameOf, STUB_VERSION, titleCase } from "./util";
+import { nameOf, STUB_VERSION } from "./util";
+import { strings } from "../../i18n/strings";
+
+const textOfName = (t: import("../../ir/types").Text) => textOf(t);
 
 const DC_BY_DIFFICULTY = { easy: 10, medium: 13, hard: 15, very_hard: 18 } as const;
 const SOCIAL: Skill[] = ["persuasion", "deception", "performance", "intimidation"];
@@ -25,6 +28,7 @@ export const stubCheck: SlotGenerator<"check"> = {
     const { req } = slot.request;
     const rng = ctx.rng;
     const beat = ctx.beat;
+    const S = strings(ctx.constraints.language);
     const skill: Skill | undefined = req.skill ?? (req.ability ? undefined : rng.pick(["persuasion", "insight", "perception", "athletics", "deception"] as Skill[]));
     const ability = req.ability ?? (skill ? SKILL_ABILITY[skill] : "wis");
     const scale = Math.floor((ctx.constraints.level - 1) / 4);
@@ -38,14 +42,30 @@ export const stubCheck: SlotGenerator<"check"> = {
     }
     if (skill && PHYSICAL.includes(skill)) failure.push({ op: "stat", target: "pc", stat: "stamina", delta: -1 });
     if (failure.length === 0) {
-      failure.push({ op: "modifier", id: `${slot.id}_rattled`, target: "pc", key: skill ? `skill:${skill}` : `ability:${ability}`, delta: -1, duration: "scene", label: "Rattled" });
+      failure.push({ op: "modifier", id: `${slot.id}_rattled`, target: "pc", key: skill ? `skill:${skill}` : `ability:${ability}`, delta: -1, duration: "scene", label: S.rattled });
     }
     // Moral die only where morality is in play: explicit request, a moral beat, a branch beat, or a path-locked check.
     const moralReq = req.moral ?? beat?.moral ?? (beat && (beat.branches.length > 0 || req.path || beat.path) ? {
       weights: req.path === "evil" || beat.path === "evil" ? { good: 1, grey: 2, evil: 3 }
         : req.path === "heroic" || beat.path === "heroic" ? { good: 3, grey: 2, evil: 1 } : { good: 2, grey: 2, evil: 2 },
     } : undefined);
-    const label = req.label ?? (skill ? titleCase(skill) : ability.toUpperCase());
+    const label = req.label ?? S.skillAction(skill ?? ability);
+    const npcName = npc ? nameOf(ctx, npc) : undefined;
+    const factionName = (statId: string) => ctx.constraints.morality.factions.find((f) => f.reputation_stat === statId)?.name;
+    const describe = (fx: Effect[], ok: boolean) => {
+      const out = describeEach(fx);
+      return fx.some((e) => e.op === "relationship" || e.op === "stat" || e.op === "gold") ? out : [S.fx.edge(ok, label), ...out];
+    };
+    const describeEach = (fx: Effect[]) => fx.map((e): string => {
+      switch (e.op) {
+        case "xp": return S.fx.xp;
+        case "gold": return S.fx.gold(e.delta);
+        case "relationship": return npcName ? (e.delta > 0 ? S.fx.relUp(npcName) : S.fx.relDown(npcName)) : "";
+        case "stat": return S.fx.stat(e.stat, e.delta, factionName(e.stat) ? textOfName(factionName(e.stat)!) : undefined);
+        case "modifier": return S.fx.modifier(e.label ? textOfName(e.label) : S.rattled, e.key, e.delta);
+        default: return "";
+      }
+    }).filter(Boolean);
     const record: Check = {
       id: slot.id,
       kind: skill ? "skill" : "ability",
@@ -55,8 +75,9 @@ export const stubCheck: SlotGenerator<"check"> = {
       roller: "pc",
       ...(skill && ["persuasion", "deception", "performance"].includes(skill) ? { stat_bonus: ["charm"] } : {}),
       retry: "never",
-      success: { text: `${label} check succeeds.`, effects: success },
-      failure: { text: `${label} check fails.`, effects: failure },
+      label,
+      success: { text: S.checkOk(label, describe(success, true)), effects: success },
+      failure: { text: S.checkFail(label, describe(failure, false)), effects: failure },
       ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
       ...(req.path ? { path: req.path } : {}),
       ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx)) } : {}),
@@ -122,7 +143,7 @@ export const stubEncounter: SlotGenerator<"encounter"> = {
     const loc = ctx.beat?.location_ids[0] ?? ctx.sheet.locations[0]?.id ?? "";
     const record: Encounter = {
       id: slot.id,
-      name: `${req.tutorial ? "Tutorial: " : ""}${kept.map((c) => textOf(c.name)).join(" & ")}`,
+      name: `${req.tutorial ? strings(ctx.constraints.language).tutorialPrefix : ""}${kept.map((c) => textOf(c.name, ctx.constraints.language)).join(strings(ctx.constraints.language).and)}`,
       ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
       location_id: loc,
       ...(req.tutorial ? { tutorial: true } : {}),
@@ -157,6 +178,8 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const { req, scene_id, check_id, gate_branch_id } = slot.request;
     const beat = ctx.beat!;
     const used = ctx.constraints.nsfw;
+    const lang = ctx.constraints.language;
+    const S = strings(lang);
     const participants = req.with.length ? req.with : [...beat.npc_ids, ...beat.companion_ids].slice(0, 1);
     const prefs = participants.flatMap((p) => ctx.canon.get("npcs", p)?.nsfw_prefs ?? ctx.canon.get("companions", p)?.nsfw_prefs ?? []);
     const framing = req.framing;
@@ -168,8 +191,8 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       tags.push(extra);
     }
     const mechanic = req.mechanic ?? leastUsed(ctx, MECHANICS, used.used_mechanics);
-    const primary = NSFW_TAG_SKILL[tags[0]!] ?? { skill: "persuasion" as Skill, ability: "cha" as const, flavour: tags[0]!.replace(/_/g, " ") };
-    const who = participants.map((p) => nameOf(ctx, p)).join(" & ");
+    const primary = NSFW_TAG_SKILL[tags[0]!] ?? { skill: "persuasion" as Skill, ability: "cha" as const };
+    const who = participants.map((p) => nameOf(ctx, p)).join(S.and);
     const intensity = req.intensity ?? ctx.rng.int(2, 4);
     const lead = participants[0];
     const factions = ctx.constraints.morality.factions;
@@ -199,7 +222,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         checks.push(mkCheck(cid, info.skill, dc - 1 + i * 2));
         return {
           id: `${slot.id}_${String.fromCharCode(97 + i)}`,
-          label: `${titleCase(t.replace(/_/g, " "))}: ${info.flavour}`,
+          label: S.approach(t, S.flavour(t)),
           check_id: cid,
           effects: i === 0 ? [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] : [{ op: "stat", target: "pc", stat: "charm", delta: 1 }],
         };
@@ -221,27 +244,27 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const orCharm = (fx: Effect[], d: number): Effect[] => (fx.length ? fx : [{ op: "stat", target: "pc", stat: "charm", delta: d }]);
     const refusal: NsfwBeat["refusal"] = framing === "dark"
       ? {
-        label: `Turn ${who} down.`,
-        text: `You walk away from the offer. ${who} will not forget the snub, and neither will the people who wanted this deal.`,
+        label: S.refuseDark.label(who),
+        text: S.refuseDark.text(who),
         effects: [{ op: "stat", target: "pc", stat: axis, delta: 5 }, ...rel(-2), ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: -5 }] : [])],
       }
       : {
-        label: `Not tonight — let ${who} down gently.`,
-        text: `${who} takes it with a rueful smile, but something cools between you.`,
+        label: S.refuseWarm.label(who),
+        text: S.refuseWarm.text(who),
         effects: orCharm(rel(-1), -1),
       };
     const alternate: NsfwBeat["alternate"] = framing === "dark"
       ? {
-        label: `Keep it to business with ${who}.`,
+        label: S.altDark.label(who),
         check_id: altId,
-        success: { text: "A deal on paper, nothing more. It pays.", effects: [{ op: "gold", delta: 10 * ctx.constraints.level }, ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: 3 }] : []), ...rel(1)] },
-        failure: { text: `${who} finds you dull and drives a harder bargain.`, effects: [{ op: "gold", delta: -5 * ctx.constraints.level }, ...rel(-1)] },
+        success: { text: S.altDark.ok, effects: [{ op: "gold", delta: 10 * ctx.constraints.level }, ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: 3 }] : []), ...rel(1)] },
+        failure: { text: S.altDark.fail(who), effects: [{ op: "gold", delta: -5 * ctx.constraints.level }, ...rel(-1)] },
       }
       : {
-        label: `Share a drink with ${who} and just talk.`,
+        label: S.altWarm.label(who),
         check_id: altId,
-        success: { text: `You learn more about ${who} in an hour than in a week.`, effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
-        failure: { text: "The conversation never quite catches.", effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
+        success: { text: S.altWarm.ok(who), effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
+        failure: { text: S.altWarm.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       };
     const requires: Condition | undefined = gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined;
     const record: NsfwBeat = {
@@ -249,8 +272,8 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       beat_id: beat.id,
       scene_id,
       location_id: beat.location_ids[0]!,
-      title: `${titleCase(tags[0]!)} with ${who}`,
-      summary: `${primary.flavour} (${framing === "dark" ? "consensual, morally dark" : "consensual"}; adults only).`,
+      title: S.nsfwTitle(tags[0]!, who),
+      summary: S.nsfwSummary(S.flavour(tags[0]!), framing === "dark"),
       participants,
       consent: true,
       framing,
@@ -264,19 +287,19 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       costs: [{ op: "stat", target: "pc", stat: "stamina", delta: -Math.max(1, Math.round(intensity / 2)) }],
       outcomes: {
         success: {
-          text: `It goes your way with ${who}.`,
+          text: S.nsfwSuccess(who),
           effects: [
             { op: "stat", target: "pc", stat: "charm", delta: intensity >= 3 ? 2 : 1 },
-            { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: "Afterglow" },
+            { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: S.afterglow },
             ...relEffect(ctx, lead, framing === "warm" ? 3 : 1),
             ...consequences,
           ],
         },
         failure: {
-          text: `${who} is not won over and turns you down, for now.`,
+          text: S.nsfwFailure(who),
           effects: [
             { op: "stat", target: "pc", stat: "stamina", delta: -1 },
-            { op: "modifier", id: `${slot.id}_flustered`, target: "pc", key: "skill:insight", delta: -1, duration: "scene", label: "Flustered" },
+            { op: "modifier", id: `${slot.id}_flustered`, target: "pc", key: "skill:insight", delta: -1, duration: "scene", label: S.flustered },
             ...(framing === "warm" ? [] : relEffect(ctx, lead, -2)),
           ],
         },
@@ -300,6 +323,7 @@ export const stubBranch: SlotGenerator<"branch"> = {
     const { group_id, option } = slot.request;
     const rng = ctx.rng;
     const m = ctx.constraints.morality;
+    const S = strings(ctx.constraints.language);
     const magnitude = rng.int(10, 20);
     const axisDelta = option.path === "heroic" ? magnitude : option.path === "evil" ? -magnitude : 0;
     const effects: Effect[] = [];
@@ -320,7 +344,7 @@ export const stubBranch: SlotGenerator<"branch"> = {
       reactions.push({
         companion: c.id,
         delta,
-        line: delta > 0 ? `${c.name} nods. "I'd have done the same."` : `${c.name} frowns. "I won't forget this."`,
+        line: delta > 0 ? S.reactPos(c.name) : S.reactNeg(c.name),
         ...(delta <= -3 ? { leaves_below: -5 } : {}),
       });
     }
@@ -330,7 +354,7 @@ export const stubBranch: SlotGenerator<"branch"> = {
       path: option.path,
       ...(option.alignment.length ? { alignment: option.alignment } : {}),
       title: option.title,
-      summary: `${option.title}. (${option.path} path)`,
+      summary: S.branchSummary(option.title, option.path),
       on_commit: effects,
       ...(reactions.length ? { companion_reactions: reactions } : {}),
     };

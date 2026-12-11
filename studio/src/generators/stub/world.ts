@@ -3,7 +3,8 @@ import { abilityMod, CR_XP } from "../../core/srd";
 import type { ArtKind, ArtSlot, Creature, Location, PromptTemplate } from "../../ir/types";
 import { ids } from "../../pipeline/plan";
 import type { SlotGenerator } from "../contracts";
-import { CREATURE_TEMPLATES, SPECIES_TRAITS, DUNGEON_RE, LOCATION_DESCRIPTIONS, OUTDOOR_RE, TAVERN_RE, WILD_RE } from "./pools";
+import { CREATURE_TEMPLATES, SPECIES_TRAITS, DUNGEON_RE, OUTDOOR_RE, TAVERN_RE, WILD_RE } from "./pools";
+import { isZh, strings } from "../../i18n/strings";
 import { colorFor, nameOf, STUB_VERSION, titleCase } from "./util";
 
 export const stubLocation: SlotGenerator<"location"> = {
@@ -18,14 +19,15 @@ export const stubLocation: SlotGenerator<"location"> = {
         : WILD_RE.test(d.name) ? "wilderness"
         : OUTDOOR_RE.test(d.name) ? "district"
         : "exterior");
-    const description = ctx.rng.pick(LOCATION_DESCRIPTIONS[kind] ?? LOCATION_DESCRIPTIONS.exterior!);
+    const S = strings(ctx.constraints.language);
+    const description = ctx.rng.pick(S.locationDescriptions[kind] ?? S.locationDescriptions.exterior!);
     const record: Location = {
       id: slot.id,
       name: d.name,
       description,
       kind,
       ...(d.parent_id ? { parent_id: d.parent_id } : {}),
-      exits: slot.request.neighbours.map((to) => ({ to, label: `To ${nameOf(ctx, to)}` })),
+      exits: slot.request.neighbours.map((to) => ({ to, label: S.exitTo(nameOf(ctx, to)) })),
       ambient_tags: d.tags.length ? d.tags : [kind === "interior" ? "lamplight" : "night_air", ctx.rng.pick(["music", "rain", "crowd", "quiet", "smoke"])],
       rest: kind === "interior" && TAVERN_RE.test(d.name) ? "long" : kind === "wilderness" ? "short" : "none",
       bg_art_slot: ids.art(slot.id, "scene_bg"),
@@ -40,11 +42,12 @@ export const stubCreature: SlotGenerator<"creature"> = {
   kind: "creature",
   generate(ctx, slot) {
     const hint = slot.request.hint;
+    const S = strings(ctx.constraints.language);
     const tpl = CREATURE_TEMPLATES.find((c) => c.match.test(hint)) ?? ctx.rng.pick(CREATURE_TEMPLATES.filter((c) => c.cr !== "2"));
     const [str, dex, con, int, wis, cha] = tpl.abilities;
     const record: Creature = {
       id: slot.id,
-      name: tpl.match.test(hint) ? tpl.name : titleCase(hint),
+      name: tpl.match.test(hint) ? S.creature(tpl.key, tpl.name) : isZh(ctx.constraints.language) ? hint : titleCase(hint),
       size: tpl.size,
       type: tpl.type,
       cr: tpl.cr,
@@ -55,7 +58,7 @@ export const stubCreature: SlotGenerator<"creature"> = {
       speed: tpl.speed,
       abilities: { str, dex, con, int, wis, cha },
       attacks: tpl.attacks.map((a) => ({
-        id: a.id, name: a.name, kind: a.kind, to_hit: a.to_hit, damage: a.damage, damage_type: a.type,
+        id: a.id, name: S.attack(a.id, a.name), kind: a.kind, to_hit: a.to_hit, damage: a.damage, damage_type: a.type,
         ...(a.reach ? { reach_ft: a.reach } : {}), ...(a.range ? { range_ft: a.range } : {}),
       })),
       ...(tpl.multiattack ? { multiattack: tpl.multiattack } : {}),
@@ -86,7 +89,7 @@ export const stubArtSlot: SlotGenerator<"art_slot"> = {
   version: STUB_VERSION,
   kind: "art_slot",
   generate(ctx, slot) {
-    const { subject, subject_table, kind, variant } = slot.request;
+    const { subject, subject_table, kind, variant, note } = slot.request;
     const lang = ctx.constraints.language;
     const fields: Record<string, string> = {};
     let cg: Pick<ArtSlot, "path" | "rating" | "cast" | "consent"> = {};
@@ -105,12 +108,12 @@ export const stubArtSlot: SlotGenerator<"art_slot"> = {
       }
       case "npcs": {
         const n = ctx.canon.get("npcs", subject);
-        if (n) { character(n.ancestry, n.age, n.apparent_age); fields.name = textOf(n.name, lang); fields.role = n.role; }
+        if (n) { character(n.ancestry, n.age, n.apparent_age); fields.name = textOf(n.name, lang); fields.role = n.role; if (n.appearance) fields.appearance = n.appearance; }
         break;
       }
       case "companions": {
         const c = ctx.canon.get("companions", subject);
-        if (c) { character(c.ancestry, c.age, c.apparent_age); fields.name = textOf(c.name, lang); fields.role = `${c.class} (${c.combat_role.join("/")})`; }
+        if (c) { character(c.ancestry, c.age, c.apparent_age); fields.name = textOf(c.name, lang); fields.role = `${c.class} (${c.combat_role.join("/")})`; if (c.appearance) fields.appearance = c.appearance; }
         break;
       }
       case "locations": {
@@ -142,6 +145,7 @@ export const stubArtSlot: SlotGenerator<"art_slot"> = {
       default:
         break;
     }
+    if (note) fields.notes = fields.notes ? `${fields.notes} ${note}` : note;
     const record: ArtSlot = {
       id: slot.id,
       subject,

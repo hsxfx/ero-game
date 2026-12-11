@@ -8,11 +8,16 @@ import { evaluateFixture, snapshotOf, type Fixture } from "../eval/harness";
 const ROOT = new URL("../../evals/", import.meta.url).pathname;
 
 export function loadFixtures(root = ROOT): Fixture[] {
-  return readdirSync(join(root, "fixtures")).sort().map((name) => ({
-    name,
-    outline: readFileSync(join(root, "fixtures", name, "outline.md"), "utf8"),
-    config: JSON.parse(readFileSync(join(root, "fixtures", name, "config.json"), "utf8")),
-  }));
+  return readdirSync(join(root, "fixtures")).sort().map((name) => {
+    const dir = join(root, "fixtures", name);
+    const config = JSON.parse(readFileSync(join(dir, "config.json"), "utf8"));
+    return {
+      name,
+      outline: readFileSync(join(dir, "outline.md"), "utf8"),
+      config,
+      ...(config.llm ? { llm: JSON.parse(readFileSync(join(dir, config.llm.fixture), "utf8")) } : {}),
+    };
+  });
 }
 
 async function main() {

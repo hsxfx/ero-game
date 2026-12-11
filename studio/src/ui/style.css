@@ -64,7 +64,8 @@ button.small { padding: 2px 8px; font-size: 12px; }
 
 .beat { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); margin-bottom: 10px; }
 .beat > header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; }
-.beat > header .title { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.beat > header { flex-wrap: wrap; }
+.beat > header .title { flex: 1 1 12em; font-weight: 600; min-width: 8em; overflow-wrap: anywhere; line-height: 1.35; }
 .beat .body { padding: 0 10px 10px; display: grid; gap: 8px; }
 .beat.collapsed .body { display: none; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

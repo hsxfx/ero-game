@@ -23,6 +23,8 @@ export interface PipelineOptions {
   seed: string;
   /** Candidates per slot (default 3). */
   candidates?: number;
+  /** Per-kind override of `candidates` (e.g. more for LLM-written scenes, one for stub art). */
+  candidatesByKind?: Partial<Record<SlotKind, number>>;
   /** Override generators per slot kind; unspecified kinds use the stubs. */
   generators?: Partial<GeneratorRegistry>;
   scorers?: Scorer[];
@@ -119,7 +121,10 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
   const canon = new CanonStore(plan.planned);
   const { stat_defs, factions } = moralityStats(sheet);
   const facts: string[] = [];
-  const protagonist: Manifest["protagonist"] = { allowed_ancestries: ["human", "tiefling_bloodline"], appearance: "human", default_ancestry: "human", start_level: sheet.meta.level };
+  const protagonist: Manifest["protagonist"] = {
+    allowed_ancestries: ["human", "tiefling_bloodline"], appearance: "human", default_ancestry: "human",
+    ...(sheet.meta.pc_name ? { name: sheet.meta.pc_name } : {}), start_level: sheet.meta.level,
+  };
 
   const constraints = (): Constraints => ({
     language: sheet.meta.language,
@@ -177,6 +182,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
         const ctx: InjectedContext = {
           sheet, beat, story_so_far: storySoFar(sheet, beat?.order), canon, constraints: constraints(),
           rng: root.fork(slot.key).fork(`${label}${i}`),
+          candidate: `${label}${i}`,
         };
         let res: SlotResult;
         let errors: string[];
@@ -193,7 +199,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
       return out;
     };
     const gen = registry[slot.kind] as SlotGenerator;
-    let cands = await run(gen, nCand, "c");
+    let cands = await run(gen, Math.max(1, opts.candidatesByKind?.[slot.kind] ?? nCand), "c");
     let fallback = false;
     if (!cands.some((c) => c.t.valid) && gen !== stubs[slot.kind]) {
       cands = await run(stubs[slot.kind] as SlotGenerator, 1, "fallback");

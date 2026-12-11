@@ -1,0 +1,19 @@
+{
+  "seed": "fog-1",
+  "alt_seed": "fog-2",
+  "candidates": 1,
+  "allow_issue_codes": [],
+  "llm": {
+    "fixture": "llm.json",
+    "analyzer": true,
+    "candidates_by_kind": {
+      "scene": 2,
+      "nsfw_beat": 2
+    },
+    "expect_rejected": [
+      "write:nsfw_beat:nsfw_backstage_drink_0#c1",
+      "write:scene:sc_fog_arrival#c1",
+      "write:scene:sc_lantern_song#c1"
+    ]
+  }
+}

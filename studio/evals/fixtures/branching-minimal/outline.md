@@ -1,6 +1,7 @@
 # Warden's Gate
 
 pack_id: branching_minimal
+language: en
 level: 3
 party_size: 2
 

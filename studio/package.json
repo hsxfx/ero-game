@@ -2,7 +2,7 @@
   "name": "ero-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Authoring studio for ero-game content packs: outline \u2192 beats table \u2192 injected generators \u2192 pack export.",
+  "description": "Authoring studio for ero-game content packs: outline → beats table → injected generators → pack export.",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -15,7 +15,8 @@
     "pack": "tsx src/cli/build-pack.ts",
     "validate": "tsx src/cli/validate-pack.ts",
     "example": "tsx src/cli/build-pack.ts --outline evals/fixtures/ch1-elven-border-tavern/outline.md --config evals/fixtures/ch1-elven-border-tavern/config.json --out out/studio_sample_moonlit_cup --zip out/studio_sample_moonlit_cup.zip",
-    "import": "tsx src/cli/import-sources.ts"
+    "import": "tsx src/cli/import-sources.ts",
+    "llm": "tsx src/cli/llm.ts"
   },
   "dependencies": {
     "ajv": "^8.20.0",

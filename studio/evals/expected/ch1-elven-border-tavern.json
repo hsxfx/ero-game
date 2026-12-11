@@ -1,7 +1,7 @@
 {
   "fixture": "ch1-elven-border-tavern",
   "seed": "ch01-golden-1",
-  "digest": "6c412f61cf9a770d",
+  "digest": "51e93362ecb2eca6",
   "shape": {
     "slot_keys": [
       "location:tavern_exterior",
@@ -175,16 +175,16 @@
       "compile_notes": 3
     },
     "mean_score": {
-      "art_slot": 0.91,
-      "branch": 0.988,
-      "check": 0.957,
+      "art_slot": 0.909,
+      "branch": 0.99,
+      "check": 0.948,
       "companion": 1,
       "creature": 1,
       "encounter": 0.896,
-      "location": 0.969,
+      "location": 0.977,
       "npc": 0.996,
-      "nsfw_beat": 0.965,
-      "scene": 0.899
+      "nsfw_beat": 0.967,
+      "scene": 0.918
     },
     "fallbacks": 0
   },
@@ -267,6 +267,10 @@
     },
     {
       "name": "encounters_in_band",
+      "ok": true
+    },
+    {
+      "name": "checks_concrete_and_stanced",
       "ok": true
     }
   ],

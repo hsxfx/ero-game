@@ -1,6 +1,7 @@
 // Compiles a Studio pack (internal model, src/ir) into the runtime content pack defined by
 // packs/schema/content-pack.schema.json. Everything the runtime loads goes through here.
 import { textOf } from "../core/ids";
+import { isZh, strings, type Strings } from "../i18n/strings";
 import { bandsForWeights, sides, tableName, toBranch } from "../core/moral-die";
 import type {
   Attack, Check, Choice, Companion, Condition, Creature, DieSize, Effect, Goto, MoralDie, MoralRow,
@@ -25,8 +26,8 @@ const DURATION_MAP: Record<string, RtModifier["duration"]> = {
   scene: "scene", encounter: "encounter", short_rest: "short_rest", long_rest: "long_rest", chapter: "long_rest", permanent: "permanent",
 };
 const RT_STATS = new Set(["charm", "stamina", "stamina_max", "hp", "max_hp", "temp_hp"]);
-const ITEM_NAMES: Record<string, Omit<RtItem, "id">> = {
-  potion_healing: { name: "Potion of Healing", description: "Restores 2d4+2 HP (SRD 5.1).", value: 50, use: { heal: "2d4+2", action: "action" } },
+const ITEM_RULES: Record<string, Omit<RtItem, "id" | "name">> = {
+  potion_healing: { value: 50, use: { heal: "2d4+2", action: "action" } },
 };
 
 export interface CompileOptions {
@@ -59,10 +60,12 @@ class Compiler {
   private readonly items = new Set<string>();
   private readonly moralTables: Record<string, RtBand[]> = {};
   private readonly defaultDie: DieSize;
+  private readonly S: Strings;
 
   constructor(private readonly pack: Pack, private readonly opts: CompileOptions) {
     this.t = pack.tables;
     this.lang = pack.manifest.language;
+    this.S = strings(this.lang);
     for (const s of pack.manifest.stat_defs) this.statKind.set(s.id, s);
     for (const r of this.t.relationships) this.relTarget.set(r.id, r.b);
     for (const b of this.t.branches) this.branchGroup.set(b.id, b.group_id);
@@ -77,7 +80,7 @@ class Compiler {
     const encounters = this.t.encounters.map((e) => this.encounter(e));
     const inventory = this.opts.inventory ?? { potion_healing: 1 };
     for (const id of Object.keys(inventory)) this.items.add(id);
-    const items: RtItem[] = [...this.items].sort().map((id) => ({ id, ...(ITEM_NAMES[id] ?? { name: titleCase(id) }) }));
+    const items: RtItem[] = [...this.items].sort().map((id) => ({ id, ...(this.S.item[id] ?? { name: titleCase(id) }), ...(ITEM_RULES[id] ?? {}) }));
     const m = this.pack.manifest;
     const manifest: RtManifest = {
       schema_version: RUNTIME_SCHEMA_VERSION,
@@ -140,7 +143,7 @@ class Compiler {
     const pc: RtCharacter = {
       id: PC_ID,
       kind: "pc",
-      name: "Wanderer",
+      name: m.protagonist.name ?? this.S.pcName,
       age: 27,
       ancestry: m.protagonist.default_ancestry ?? "human",
       appearance: "human",
@@ -151,12 +154,12 @@ class Compiler {
       proficiencies: { skills: ["athletics", "persuasion", "insight", "perception"], saves: ["str", "con"] },
       ac: 16,
       hp: 11 + (level - 1) * 7,
-      attacks: [{ id: "longsword", name: "Longsword", ability: "str", proficient: true, damage: "1d8", damage_type: "slashing", range: 5 }],
-      features: [{ id: "second_wind", name: "Second Wind", type: "heal", action: "bonus", heal: "1d10+level", uses: 1, recharge: "short_rest", target: "self" }],
+      attacks: [{ id: "longsword", name: this.S.attack("longsword", "Longsword"), ability: "str", proficient: true, damage: "1d8", damage_type: "slashing", range: 5 }],
+      features: [{ id: "second_wind", name: this.S.feature.second_wind!, type: "heal", action: "bonus", heal: "1d10+level", uses: 1, recharge: "short_rest", target: "self" }],
       resources,
       combat_role: "tank",
       art: this.artOf(PC_ID, this.t.art_slots.filter((s) => s.subject === PC_ID).map((s) => s.id)),
-      bio: "The player character: an adult human (or tiefling bloodline of fully human appearance). Rename at the start of play.",
+      bio: this.S.pcBio,
     };
     const npcs = this.t.npcs.map((n) => this.npc(n));
     const companions = this.t.companions.map((c) => this.companion(c, resources));
@@ -177,7 +180,7 @@ class Compiler {
 
   private npc(n: Npc): RtCharacter {
     const block = n.stat_block_id ? this.t.bestiary.find((c) => c.id === n.stat_block_id) : undefined;
-    const bio = [n.role, this.text(n.motivation), n.secret ? `Secret: ${this.text(n.secret)}` : ""].filter(Boolean).join(". ");
+    const bio = [n.role, this.text(n.bio), this.text(n.motivation), n.secret ? this.S.secret(this.text(n.secret)) : ""].filter(Boolean).join(isZh(this.lang) ? "。" : ". ");
     return {
       id: n.id,
       kind: "npc",
@@ -194,7 +197,8 @@ class Compiler {
   }
 
   private companion(c: Companion, resources: RtCharacter["resources"]): RtCharacter {
-    const lean = this.leaningOf(c.id);
+    const lean = c.alignment?.lean && c.alignment.lean !== "neutral" ? c.alignment.lean : this.leaningOf(c.id);
+    const law = c.alignment?.tags?.includes("lawful") ? 1 : c.alignment?.tags?.includes("chaotic") ? -1 : 0;
     return {
       id: c.id,
       kind: "companion",
@@ -213,9 +217,11 @@ class Compiler {
       resources,
       combat_role: c.combat_role[0] ? ROLE_MAP[c.combat_role[0]] : "",
       default_mode: c.ai.default_stance,
-      ...(lean && lean !== "neutral" ? { values: { good_evil: lean === "heroic" ? 1 : -1 } } : {}),
+      ...((lean && lean !== "neutral") || law ? {
+        values: { ...(lean && lean !== "neutral" ? { good_evil: lean === "heroic" ? 1 : -1 } : {}), ...(law ? { law_chaos: law } : {}) },
+      } : {}),
       ...(this.artOf(c.id, c.art_slot_ids) ? { art: this.artOf(c.id, c.art_slot_ids)! } : {}),
-      bio: this.text(c.motivation),
+      bio: [this.text(c.bio), this.text(c.motivation)].filter(Boolean).join(" "),
     };
   }
 
@@ -358,7 +364,7 @@ class Compiler {
             return { ...(fx.length ? { effects: fx } : {}), ...(nx ? { next: nx } : {}) };
           };
           if (e.on_flee) this.note("encounter on_flee is not supported by the runtime; fleeing is handled by combat rules");
-          out.push({ ...base, type: "combat", text: this.text(n.text) || this.text(e.name) || "Combat!", encounter: e.id, on_victory: outcome(e.on_victory), on_defeat: outcome(e.on_defeat), rules_refs: ["combat_turns"] });
+          out.push({ ...base, type: "combat", text: this.text(n.text) || this.text(e.name) || this.S.combat, encounter: e.id, on_victory: outcome(e.on_victory), on_defeat: outcome(e.on_defeat), rules_refs: ["combat_turns"] });
           break;
         }
         case "nsfw": {
@@ -377,15 +383,15 @@ class Compiler {
           out.push({
             ...base,
             type: "moral",
-            text: this.text(n.text) || "Which way do you lean?",
+            text: this.text(n.text) || this.S.moralPrompt,
             moral: this.moralCfg(md),
             moral_branches: this.branchesFrom(sc, md.table, undefined, next),
-            roll_text: "Follow your conscience",
+            roll_text: this.S.moralRoll,
           });
           break;
         }
         case "end":
-          out.push({ ...base, type: "end", text: this.text(n.text) || "The chapter ends." });
+          out.push({ ...base, type: "end", text: this.text(n.text) || this.S.chapterEnds });
           break;
       }
     }
@@ -411,11 +417,11 @@ class Compiler {
       const requires = [...own, ...earlier.map((r) => negate(and(r)))];
       earlier.push(own);
       const next = this.goto(sc.id, cs.goto);
-      out.push({ id: `${n.id}_case${i}`, text: "Continue", ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(next ? { next } : {}) });
+      out.push({ id: `${n.id}_case${i}`, text: this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(next ? { next } : {}) });
     });
     const fallback = this.goto(sc.id, n.next);
     const requires = earlier.map((r) => negate(and(r)));
-    out.push({ id: `${n.id}_default`, text: "Continue", ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(fallback ? { next: fallback } : {}) });
+    out.push({ id: `${n.id}_default`, text: this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(fallback ? { next: fallback } : {}) });
     return out;
   }
 
@@ -477,7 +483,7 @@ class Compiler {
         out.push({
           kind: "if",
           requires: [{ kind: "in_party", companion: r.companion }, { kind: "relationship", npc: r.companion, op: "<", value: r.leaves_below }],
-          then: [{ kind: "dismiss", companion: r.companion }, { kind: "journal", text: `${this.nameOf(r.companion)} has had enough and leaves the party.` }],
+          then: [{ kind: "dismiss", companion: r.companion }, { kind: "journal", text: this.S.leavesParty(this.nameOf(r.companion)) }],
         });
       }
     }
@@ -609,7 +615,7 @@ class Compiler {
     choices.push({
       id: `${nb.id}_refuse`,
       role: "refuse",
-      text: this.text(nb.refusal.label) || "Refuse.",
+      text: this.text(nb.refusal.label) || this.S.refuse,
       effects: [...refuseFx, ...(refuseText ? [{ kind: "journal" as const, text: refuseText }] : [])],
       ...(back ? { next: back } : {}),
     });
@@ -618,7 +624,7 @@ class Compiler {
       ...base,
       type: "intimate",
       speaker: nb.participants[0],
-      text: [this.text(nb.title), capitalize(this.text(nb.summary))].filter(Boolean).join(". "),
+      text: [this.text(nb.title), capitalize(this.text(nb.summary))].filter(Boolean).join(isZh(this.lang) ? "：" : ". "),
       ...(slot ? { background: slot } : {}),
       consent: true,
       participants: [PC_ID, ...nb.participants],

@@ -37,5 +37,5 @@ export function uniqueId(base: string, taken: Set<string>): string {
 export function textOf(t: Text | undefined, lang = "en"): string {
   if (t === undefined) return "";
   if (typeof t === "string") return t;
-  return t[lang] ?? Object.values(t)[0] ?? "";
+  return t[lang] ?? t[lang.split("-")[0]!] ?? Object.values(t)[0] ?? "";
 }

@@ -25,7 +25,7 @@ Web UI: `npm run dev`, then open the printed URL. `npm run build` writes a stati
 
 CLI:
 
-- `npm run pack -- --outline <file> [--config <json>] [--seed <s>] [--out <dir>] [--zip <file>] [--sheet <beat-sheet.json>]` builds a pack. `--sheet` starts from an edited beat sheet instead of an outline. The command prints compile notes and validation results, and exits 1 on any error.
+- `npm run pack -- --outline <file> [--config <json>] [--seed <s>] [--out <dir>] [--zip <file>] [--sheet <beat-sheet.json>]` builds a pack. `--sheet` starts from an edited beat sheet instead of an outline. The command prints compile notes and validation results, and exits 1 on any error. Add `--llm env|<recording.json>` (and `--analyzer llm`) to have a model write it; see [Real AI generation](#real-ai-llm-generation).
 - `npm run validate -- <pack dir>` runs the `packs/schema` JSON Schemas, a port of `runtime/scripts/pack/pack_validator.gd`, and the IR validator when `_studio/model.json` exists.
 - `npm run import -- <packs/<id>/studio> [--out sheet.json]` reads a hand-authored `ero-pack` source tree into a beat sheet (see below).
 - `npm run eval` checks the fixtures in `evals/fixtures/` against invariants and snapshots. After an intended output change, run `npm run eval:update`.
@@ -85,14 +85,42 @@ Only beat-level intent is imported. Authored scene prose stays in `scenes/*.json
 
 ## Generators
 
-`src/generators/contracts.ts` defines one slot per content kind (world, characters, scene, mechanics, moral tables, prompts). The deterministic stubs in `generators/stub/` are the default. `createLlmGenerator(kind, client)` in `generators/llm.ts` builds a schema-checked LLM slot from any `LlmClient`; inject it through `PipelineOptions.generators`. Studio generates several candidates per slot and keeps the best by `scoring/scorers.ts`.
+`src/generators/contracts.ts` defines one slot per content kind (world, characters, scene, mechanics, moral tables, prompts). The deterministic stubs in `generators/stub/` are the default. Studio generates several candidates per slot, rejects any that fail the IR schemas or the content screens, and keeps the best by `scoring/scorers.ts` (rules, coherence, playability, repetition, adult-beat variety, pack language, cast fit). If every candidate fails, the stub fills the slot.
+
+## Real AI (LLM) generation
+
+Any OpenAI-compatible `/chat/completions` server works (OpenAI, DeepSeek, Qwen/DashScope, OpenRouter, a local Ollama or vLLM):
+
+```sh
+export STUDIO_LLM_BASE_URL=https://api.example.com/v1   # required
+export STUDIO_LLM_MODEL=your-model                      # required
+export STUDIO_LLM_API_KEY=...                           # if the server needs one
+npm run pack -- --outline my-outline.md --llm env --analyzer llm --out out/my_pack --record out/my_pack.llm.json
+npm run pack -- --outline my-outline.md --llm out/my_pack.llm.json --analyzer llm --out out/my_pack   # offline replay
+```
+
+What the model does, and what stays rules-only:
+
+- **Outline analyzer** (`analyzer/llm.ts`): a prose outline in any language becomes a beat sheet with key points, cast (with grey or evil companion leanings), checks, moral-die weights, adult beats and extra art requests. The reply is sanitized: ids become slugs, dangling references are dropped, ages are clamped to adult, and adult-beat tags go through the same consent screen as hand-written outlines. Structured `@tag` outlines keep the deterministic parser.
+- **Writer** (`generators/writer.ts`) for locations, branches, checks, adult beats and scenes. The stub builds structure: ids, choices and their `role`, refuse consequences, stat deltas, checks and routing. The model then writes every prose field (in zh-CN when the pack language is Chinese), using the story so far, cast facts, the beat's key points and the locked rules. Because structure never comes from the model, consent, full accept/refuse/alternate choice, refuse effects and stat deltas hold by construction. Text is screened for minors, coercion inside adult beats, an elf protagonist, missing fields and wrong language; a hit rejects only that candidate. The written text replaces the draft as a plain string.
+- **Character generator** (`generators/character.ts`) for NPCs and companions: ability spread (standard array or 27-point buy), skills, background, alignment (companions may be grey or evil unless the outline fixes a leaning), voice, bio, banter, and an English `appearance` that feeds art prompts. HP, AC and attack bonuses are recomputed from the chosen scores.
+- Encounters, creatures and art slots stay on the 5e rules engine.
+
+Every prompt carries the locked writing rules (`llm/rules.ts#STYLE_RULES_ZH`): Simplified Chinese; imagery and a speaking voice; no 「你来到……然后……」 itinerary narration; every choice states a stance; check success and failure describe concrete consequences, never 「检定成功」 or "check succeeds". `llm/screen.ts#screenStyle` rejects candidates that break the checkable parts. The stub follows the same rules: check results name what changed (relationships, reputation, a status), and check choices default to a stanced action (「好言相劝，说动对方」), not a bare skill name.
+
+**Language.** Studio defaults to zh-CN: generator output, placeholder text and UI labels are Simplified Chinese. Set `language: en` in the outline front matter for an English pack, and `pc_name:` to name the protagonist. For zh packs, export fails if any player-visible string is English (`export/language-gate.ts`); dice, DC and other rules tokens are allowed.
+
+Recordings (`llm/recorded.ts`) store one reply per call key (`write:scene:<id>#c1`) with the prompt's SHA-256, so CI replays builds offline and reports prompt drift. `npm run llm -- record|rehash|requests --fixture evals/fixtures/<name>` re-records a fixture against a live model, refreshes hashes after a deliberate prompt change, or dumps every prompt for review.
+
+`evals/fixtures/llm-zh-mini` is a zh-CN prose outline with a hand-written recording. It includes deliberately bad candidates (coercive wording in an adult beat, an English line, an elf protagonist) that the eval requires to be rejected, and a scene where cast-fit scoring has to pick the second candidate.
 
 ## Layout
 
 ```
 src/analyzer/    outline → beat sheet
 src/pipeline/    plan + run (seeded RNG, candidate scoring)
-src/generators/  slot contracts, stubs, LLM adapter
+src/generators/  slot contracts, stubs, LLM writer / character / record adapters
+src/llm/         providers (OpenAI-compatible, recorded), locked rules, text screens
 src/ir/          Studio model types, IR schemas, IR validator
 src/runtime/     runtime pack types, compiler, validator port
 src/export/      file layout, art merge, zip

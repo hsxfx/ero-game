@@ -149,6 +149,12 @@
         "appearance": {
           "const": "human"
         },
+        "name": {
+          "description": "Default player-character name (players may rename at the start of play).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
         "default_ancestry": {
           "enum": [
             "human",

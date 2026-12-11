@@ -1,6 +1,7 @@
 # The Moonlit Cup
 
 pack_id: studio_sample_moonlit_cup
+language: en
 version: 0.1.0
 chapter: 1
 level: 1

@@ -1,4 +1,4 @@
-import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type { Ability, AlignmentTag, ArtKind, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 
 /** Moral-die request: weights and die; generators write the branch table. */
 export interface MoralRequest {
@@ -31,6 +31,8 @@ export interface SheetMeta {
   tone: string[];
   themes: string[];
   factions: FactionDraft[];
+  /** Default player-character name (front matter `pc_name:`). */
+  pc_name?: string;
 }
 
 export interface FactionDraft {
@@ -81,6 +83,15 @@ export interface NsfwRequest {
   moral?: MoralRequest;
 }
 
+/** Extra art the author wants for a beat (variant expression, time-of-day background...). */
+export interface ArtRequest {
+  /** npc, companion or location id, or "pc". */
+  subject: string;
+  kind: ArtKind;
+  variant?: string;
+  note?: string;
+}
+
 export interface BeatDraft {
   id: string;
   order: number;
@@ -103,6 +114,9 @@ export interface BeatDraft {
   moral?: MoralRequest;
   branches: BranchRequest[];
   variants: { path: Path; summary: string }[];
+  /** Key story points the scene text must hit, in order. */
+  key_points?: string[];
+  art?: ArtRequest[];
 }
 
 export interface LocationDraft {

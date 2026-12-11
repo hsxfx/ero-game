@@ -3,9 +3,10 @@ import type { Ability, AbilityScores, Companion, CombatRole, Npc, Relationship, 
 import { ids } from "../../pipeline/plan";
 import type { SlotGenerator } from "../contracts";
 import {
-  ADULT_ANCESTRIES, CLASS_PROFILE, MOTIVATIONS, NPC_ROLES, ROLE_CLASSES, SECRETS, STANDARD_ARRAY, VOICE_LINES, VOICE_STYLES,
+  ADULT_ANCESTRIES, CLASS_PROFILE, NPC_ROLES, ROLE_CLASSES, STANDARD_ARRAY, VOICE_STYLES,
 } from "./pools";
 import { fill, nameOf, STUB_VERSION } from "./util";
+import { isZh, strings } from "../../i18n/strings";
 import type { Rng } from "../../core/rng";
 
 function ancestryAge(rng: Rng, ancestry: string | undefined, draftAge: number | undefined) {
@@ -37,8 +38,10 @@ export const stubNpc: SlotGenerator<"npc"> = {
     const rng = ctx.rng;
     const { ancestry, age, apparent_age } = ancestryAge(rng, draft.ancestry, draft.age);
     const home = ctx.sheet.beats.find((b) => beat_ids.includes(b.id))?.location_ids[0];
+    const lang = ctx.constraints.language;
+    const S = strings(lang);
     const style = rng.pick(VOICE_STYLES);
-    const role = draft.role ?? rng.pick(NPC_ROLES);
+    const role = S.role(draft.role ?? rng.pick(NPC_ROLES));
     const record: Npc = {
       id: slot.id,
       name: draft.name,
@@ -47,9 +50,9 @@ export const stubNpc: SlotGenerator<"npc"> = {
       age,
       apparent_age,
       role,
-      motivation: fill(rng.pick(MOTIVATIONS), { loc: home ? nameOf(ctx, home) : "border" }),
-      ...(rng.chance(0.6) ? { secret: `${draft.name} ${rng.pick(SECRETS)}.` } : {}),
-      voice: { style, sample_lines: rng.sample(VOICE_LINES[style] ?? [], 2) },
+      motivation: fill(rng.pick(S.motivations), { loc: home ? nameOf(ctx, home) : isZh(lang) ? "边境" : "border" }),
+      ...(rng.chance(0.6) ? { secret: isZh(lang) ? `${draft.name}${rng.pick(S.secrets)}。` : `${draft.name} ${rng.pick(S.secrets)}.` } : {}),
+      voice: { style, sample_lines: rng.sample(S.voiceLines[style] ?? [], 2) },
       ...(home ? { home_location_id: home } : {}),
       attitude: rng.pick(["indifferent", "friendly", "friendly", "unfriendly"] as const),
       art_slot_ids: [ids.art(slot.id, "portrait"), ids.art(slot.id, "bust")],
@@ -72,6 +75,29 @@ function assignAbilities(rng: Rng, cls: SrdClass): AbilityScores {
   return out;
 }
 
+/** 5e-derived combat numbers for a companion build; recomputed whenever abilities change. */
+export function companionCombat(cls: SrdClass, level: number, abilities: AbilityScores, lang: string): Pick<Companion, "abilities" | "hp_max" | "ac" | "proficiency_bonus" | "attacks"> {
+  const prof = CLASS_PROFILE[cls];
+  const pb = proficiencyBonus(level);
+  const con = abilityMod(abilities.con);
+  const hp = prof.hit_die + con + (level - 1) * (prof.hit_die / 2 + 1 + con);
+  const w = prof.weapon;
+  const atkMod = abilityMod(abilities[w.ability as Ability]);
+  return {
+    abilities,
+    hp_max: Math.max(1, Math.round(hp)),
+    ac: prof.ac + (abilityMod(abilities.dex) >= 3 && prof.ac <= 13 ? 1 : 0),
+    proficiency_bonus: pb,
+    attacks: [{
+      id: w.id, name: strings(lang).attack(w.id, w.name), kind: w.kind, to_hit: pb + atkMod,
+      damage: atkMod === 0 || w.kind === "spell" ? w.die : `${w.die}${atkMod > 0 ? "+" : ""}${atkMod}`,
+      damage_type: w.type,
+      ...(w.kind === "melee" ? { reach_ft: 5 } : {}),
+      ...(w.range ? { range_ft: w.range } : {}),
+    }],
+  };
+}
+
 export const stubCompanion: SlotGenerator<"companion"> = {
   id: "stub.companion",
   version: STUB_VERSION,
@@ -79,16 +105,13 @@ export const stubCompanion: SlotGenerator<"companion"> = {
   generate(ctx, slot) {
     const { draft, recruit_beat_id, nsfw_tags } = slot.request;
     const rng = ctx.rng;
+    const lang = ctx.constraints.language;
+    const S = strings(lang);
     const roles: CombatRole[] = draft.roles.length ? draft.roles : [rng.pick(["tank", "striker", "controller", "support"] as const)];
     const cls: SrdClass = draft.class ?? rng.pick(ROLE_CLASSES[roles[0]!]);
     const prof = CLASS_PROFILE[cls];
     const level = ctx.constraints.level;
     const abilities = assignAbilities(rng, cls);
-    const pb = proficiencyBonus(level);
-    const con = abilityMod(abilities.con);
-    const hp = prof.hit_die + con + (level - 1) * (prof.hit_die / 2 + 1 + con);
-    const w = prof.weapon;
-    const atkMod = abilityMod(abilities[w.ability as Ability]);
     const { ancestry, age, apparent_age } = ancestryAge(rng, draft.ancestry, draft.age);
     const skills = [...new Set([...rng.sample(prof.skills, 2), ...(rng.chance(0.5) ? [rng.pick(SKILLS)] : [])])];
     const style = rng.pick(VOICE_STYLES);
@@ -103,20 +126,10 @@ export const stubCompanion: SlotGenerator<"companion"> = {
       class: cls,
       background: rng.pick(["soldier", "entertainer", "criminal", "acolyte", "outlander", "folk_hero"]),
       level,
-      abilities,
-      hp_max: Math.max(1, Math.round(hp)),
-      ac: prof.ac + (abilityMod(abilities.dex) >= 3 && prof.ac <= 13 ? 1 : 0),
+      ...companionCombat(cls, level, abilities, lang),
       speed: 30,
-      proficiency_bonus: pb,
       saving_throws: prof.saves,
       skills,
-      attacks: [{
-        id: w.id, name: w.name, kind: w.kind, to_hit: pb + atkMod,
-        damage: atkMod === 0 || w.kind === "spell" ? w.die : `${w.die}${atkMod > 0 ? "+" : ""}${atkMod}`,
-        damage_type: w.type,
-        ...(w.kind === "melee" ? { reach_ft: 5 } : {}),
-        ...(w.range ? { range_ft: w.range } : {}),
-      }],
       ...(prof.spells ? { spells: prof.spells.map((s) => ({ id: s.id, level: s.level, ...(s.level > 0 ? { slots_per_long_rest: level >= 2 ? 3 : 2 } : {}) })) } : {}),
       combat_role: rolesFinal,
       ai: {
@@ -125,14 +138,10 @@ export const stubCompanion: SlotGenerator<"companion"> = {
         ...(rolesFinal.includes("support") ? { heal_threshold: 0.4 } : {}),
         retreat_threshold: 0.2,
       },
-      voice: { style, sample_lines: rng.sample(VOICE_LINES[style] ?? [], 2) },
-      motivation: fill(rng.pick(MOTIVATIONS), { loc: "border" }),
-      banter: [
-        { trigger: "combat_start", line: rng.pick(["Stay behind me.", "Let's make this quick.", "Finally, something fun."]) },
-        { trigger: "low_hp", line: rng.pick(["I'm hurt — cover me!", "Not like this..."]) },
-        { trigger: "victory", line: rng.pick(["Drinks are on you.", "Not bad, partner."]) },
-        { trigger: "nsfw_after", line: rng.pick(["We should do that again. Soon.", "You're full of surprises."]) },
-      ],
+      voice: { style, sample_lines: rng.sample(S.voiceLines[style] ?? [], 2) },
+      motivation: fill(rng.pick(S.motivations), { loc: isZh(lang) ? "边境" : "border" }),
+      banter: (["combat_start", "low_hp", "victory", "nsfw_after"] as const).map((trigger) => ({ trigger, line: rng.pick(S.banter[trigger]) })),
+      alignment: { lean: draft.leaning ?? "neutral", tags: draft.leaning === "heroic" ? ["good"] : draft.leaning === "evil" ? ["evil"] : [] },
       recruit: { beat_id: recruit_beat_id },
       relationship_id: ids.relPc(slot.id),
       art_slot_ids: [ids.art(slot.id, "portrait"), ids.art(slot.id, "bust"), ids.art(slot.id, "full")],

@@ -27,6 +27,9 @@
         "pronouns": { "type": "string" },
         "role": { "type": "string", "description": "Narrative role, e.g. 'tavern_keeper', 'informant'." },
         "motivation": { "$ref": "common.schema.json#/$defs/text" },
+        "bio": { "$ref": "common.schema.json#/$defs/text", "description": "Short background story (2-4 sentences)." },
+        "alignment": { "$ref": "common.schema.json#/$defs/characterAlignment" },
+        "appearance": { "type": "string", "minLength": 1, "maxLength": 400, "description": "English visual description for art prompts (not shown to players)." },
         "secret": { "$ref": "common.schema.json#/$defs/text" },
         "voice": {
           "type": "object",

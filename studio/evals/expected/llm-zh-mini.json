@@ -1,0 +1,271 @@
+{
+  "fixture": "llm-zh-mini",
+  "seed": "fog-1",
+  "digest": "013ff20d79e42616",
+  "shape": {
+    "slot_keys": [
+      "location:fog_docks",
+      "location:lantern_tavern",
+      "location:old_warehouse",
+      "npc:lao_han",
+      "npc:fei_ying",
+      "companion:saira",
+      "branch:br_lantern_song_0_heroic",
+      "branch:br_lantern_song_0_evil",
+      "creature:cr_bandit",
+      "check:chk_fog_arrival_0",
+      "encounter:enc_warehouse_showdown_0",
+      "nsfw_beat:nsfw_backstage_drink_0",
+      "scene:sc_fog_arrival",
+      "scene:sc_lantern_song",
+      "scene:sc_backstage_drink",
+      "scene:sc_warehouse_showdown",
+      "art_slot:pc_default.portrait",
+      "art_slot:pc_default.bust",
+      "art_slot:pc_default.full",
+      "art_slot:lao_han.portrait",
+      "art_slot:lao_han.bust",
+      "art_slot:fei_ying.portrait",
+      "art_slot:fei_ying.bust",
+      "art_slot:saira.portrait",
+      "art_slot:saira.bust",
+      "art_slot:saira.full",
+      "art_slot:fog_docks.scene_bg",
+      "art_slot:lantern_tavern.scene_bg",
+      "art_slot:old_warehouse.scene_bg",
+      "art_slot:nsfw_backstage_drink_0.cg",
+      "art_slot:old_warehouse.scene_bg.rain",
+      "art_slot:saira.bust.combat"
+    ],
+    "ids": {
+      "beats": [
+        "backstage_drink",
+        "fog_arrival",
+        "lantern_song",
+        "warehouse_showdown"
+      ],
+      "locations": [
+        "fog_docks",
+        "lantern_tavern",
+        "old_warehouse"
+      ],
+      "npcs": [
+        "fei_ying",
+        "lao_han"
+      ],
+      "companions": [
+        "saira"
+      ],
+      "encounters": [
+        "enc_warehouse_showdown_0"
+      ],
+      "nsfw_beats": [
+        "nsfw_backstage_drink_0"
+      ],
+      "scenes": [
+        "sc_backstage_drink",
+        "sc_fog_arrival",
+        "sc_lantern_song",
+        "sc_warehouse_showdown"
+      ],
+      "bestiary": [
+        "cr_bandit"
+      ],
+      "branches": [
+        "br_lantern_song_0_evil",
+        "br_lantern_song_0_heroic"
+      ],
+      "relationships": [
+        "rel_pc_fei_ying",
+        "rel_pc_saira"
+      ]
+    },
+    "branch_groups": [
+      "bg_lantern_song_0"
+    ]
+  },
+  "stats": {
+    "counts": {
+      "art_slots": 16,
+      "beats": 4,
+      "bestiary": 1,
+      "branches": 2,
+      "checks": 3,
+      "companions": 1,
+      "encounters": 1,
+      "flags": 12,
+      "locations": 3,
+      "npcs": 2,
+      "nsfw_beats": 1,
+      "relationships": 2,
+      "scenes": 4
+    },
+    "nsfw": {
+      "tags": [
+        "flirt",
+        "performance"
+      ],
+      "mechanics": [
+        "check"
+      ],
+      "framing": [
+        "warm"
+      ]
+    },
+    "encounters": [
+      {
+        "id": "enc_warehouse_showdown_0",
+        "difficulty": "medium",
+        "adjusted_xp": 150
+      }
+    ],
+    "moral_dice": 2,
+    "runtime": {
+      "nodes": {
+        "dialogue": 26,
+        "moral": 1,
+        "intimate": 1,
+        "combat": 1,
+        "end": 1
+      },
+      "characters": 5,
+      "hotspots": 3,
+      "moral_tables": [
+        "w2_2_2_d6"
+      ],
+      "compile_notes": 1
+    },
+    "mean_score": {
+      "art_slot": 0.909,
+      "branch": 0.997,
+      "check": 1,
+      "companion": 1,
+      "creature": 1,
+      "encounter": 0.958,
+      "location": 0.993,
+      "npc": 0.999,
+      "nsfw_beat": 1,
+      "scene": 0.937
+    },
+    "fallbacks": 0,
+    "llm": {
+      "calls": 20,
+      "rejected": [
+        "nsfw_beat:nsfw_backstage_drink_0#c1",
+        "scene:sc_fog_arrival#c1",
+        "scene:sc_lantern_song#c1"
+      ]
+    }
+  },
+  "invariants": [
+    {
+      "name": "runtime_pack_valid",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_runtime_warnings",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_consensual",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_full_choice",
+      "ok": true
+    },
+    {
+      "name": "nsfw_proposals_visible",
+      "ok": true
+    },
+    {
+      "name": "runtime_pc_human",
+      "ok": true
+    },
+    {
+      "name": "runtime_exclusive_groups",
+      "ok": true
+    },
+    {
+      "name": "validator_ok",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_warnings",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_analyzer_warnings",
+      "ok": true
+    },
+    {
+      "name": "all_characters_adult",
+      "ok": true
+    },
+    {
+      "name": "protagonist_human_appearance",
+      "ok": true
+    },
+    {
+      "name": "nsfw_numeric_outcomes",
+      "ok": true
+    },
+    {
+      "name": "nsfw_all_consensual",
+      "ok": true
+    },
+    {
+      "name": "dark_nsfw_gated_with_consequences",
+      "ok": true
+    },
+    {
+      "name": "nsfw_reachable_from_scene",
+      "ok": true
+    },
+    {
+      "name": "scenes_reachable",
+      "ok": true
+    },
+    {
+      "name": "branch_groups_have_alternatives",
+      "ok": true
+    },
+    {
+      "name": "branches_committable",
+      "ok": true
+    },
+    {
+      "name": "encounters_in_band",
+      "ok": true
+    },
+    {
+      "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "llm_replay_complete",
+      "ok": true
+    },
+    {
+      "name": "llm_no_prompt_drift",
+      "ok": true
+    },
+    {
+      "name": "llm_slots_written",
+      "ok": true
+    },
+    {
+      "name": "llm_bad_candidates_rejected",
+      "ok": true
+    },
+    {
+      "name": "llm_text_in_pack_language",
+      "ok": true
+    }
+  ],
+  "determinism": {
+    "same_seed_identical": true,
+    "alt_seed_same_shape": true,
+    "alt_seed_differs": true
+  }
+}

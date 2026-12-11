@@ -704,6 +704,16 @@
         "evil"
       ]
     },
+    "characterAlignment": {
+      "description": "Moral and ethical leaning. Companions may be heroic, grey (neutral) or evil; lean drives the runtime good_evil value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lean"],
+      "properties": {
+        "lean": { "$ref": "#/$defs/path" },
+        "tags": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/alignmentTag" } }
+      }
+    },
     "moralResult": {
       "enum": [
         "good",

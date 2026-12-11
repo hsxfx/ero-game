@@ -102,6 +102,10 @@
           ],
           "default": "never"
         },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Choice text that starts the check: an action with a stance (\"好言相劝，劝他收手\"), not just the skill name."
+        },
         "success": {
           "$ref": "#/$defs/outcome"
         },

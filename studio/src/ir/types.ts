@@ -32,6 +32,12 @@ export type Effect =
 export type Path = "heroic" | "evil" | "neutral";
 export type AlignmentTag = "lawful" | "chaotic" | "good" | "evil";
 
+/** Character leaning: companions may be heroic, grey (neutral) or evil. */
+export interface CharacterAlignment {
+  lean: Path;
+  tags?: AlignmentTag[];
+}
+
 export type Condition =
   | { flag: Id; eq?: boolean | number | string; gte?: number; lte?: number }
   | { stat: Id; target?: Target; gte?: number; lte?: number }
@@ -127,6 +133,10 @@ export interface Npc {
   pronouns?: string;
   role: string;
   motivation: Text;
+  bio?: Text;
+  alignment?: CharacterAlignment;
+  /** English visual description for art prompts (not shown to players). */
+  appearance?: string;
   secret?: Text;
   voice: Voice;
   home_location_id?: Id;
@@ -187,6 +197,10 @@ export interface Companion {
   };
   voice: Voice;
   motivation: Text;
+  bio?: Text;
+  alignment?: CharacterAlignment;
+  /** English visual description for art prompts (not shown to players). */
+  appearance?: string;
   banter?: { trigger: "combat_start" | "low_hp" | "victory" | "idle" | "location_enter" | "nsfw_after"; location_id?: Id; line: Text }[];
   recruit: { beat_id: Id; requires?: Condition };
   relationship_id?: Id;
@@ -236,6 +250,8 @@ export interface Check {
   disadvantage_if?: Condition;
   stat_bonus?: Id[];
   retry?: "never" | "after_rest" | "always";
+  /** Choice text that starts the check: an action with a stance, not just the skill name. */
+  label?: Text;
   success: CheckOutcome;
   failure: CheckOutcome;
   crit_success?: CheckOutcome;
@@ -525,6 +541,8 @@ export interface Manifest {
     allowed_ancestries: ("human" | "tiefling_bloodline")[];
     appearance: "human";
     default_ancestry?: "human" | "tiefling_bloodline";
+    /** Default PC name; falls back to the localized "Wanderer". */
+    name?: string;
     start_level: number;
     starting_stats?: Record<string, number>;
   };

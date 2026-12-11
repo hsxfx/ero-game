@@ -95,7 +95,7 @@ export interface SlotRequestMap {
     /** For path-restricted checks: branch that unlocks them. */
     path_branches: Partial<Record<Path, string>>;
   };
-  art_slot: { subject: string; subject_table: ArtSubjectTable; kind: ArtKind; variant?: string };
+  art_slot: { subject: string; subject_table: ArtSubjectTable; kind: ArtKind; variant?: string; note?: string };
 }
 
 /**
@@ -163,6 +163,8 @@ export interface InjectedContext {
   constraints: Constraints;
   /** Forked from the root seed by slot key and candidate index. */
   rng: Rng;
+  /** Candidate label within the slot ("c0", "c1", "fallback0"); LLM generators key recordings by it. */
+  candidate: string;
 }
 
 /**
@@ -191,7 +193,7 @@ export interface SlotGenerator<K extends SlotKind = SlotKind> {
 
 export type GeneratorRegistry = { [K in SlotKind]: SlotGenerator<K> };
 
-export type ScoreDimension = "coherence" | "playability" | "rules_legal" | "repetition" | "nsfw_diversity";
+export type ScoreDimension = "coherence" | "playability" | "rules_legal" | "repetition" | "nsfw_diversity" | "language" | "context";
 
 export interface Scorer {
   readonly id: string;

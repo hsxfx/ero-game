@@ -1,0 +1,264 @@
+{
+  "fixture": "zh-tags",
+  "seed": "zh-1",
+  "digest": "296b03588b9225fb",
+  "shape": {
+    "slot_keys": [
+      "location:tavern_exterior",
+      "location:tavern_interior",
+      "location:tavern_cellar",
+      "npc:maerith",
+      "npc:varos",
+      "companion:lyria",
+      "branch:br_b02_0_heroic",
+      "branch:br_b02_0_evil",
+      "creature:cr_giant_rat",
+      "creature:cr_thug",
+      "creature:cr_bandit",
+      "check:chk_b01_0",
+      "check:chk_b02_0",
+      "check:chk_b03_0",
+      "encounter:enc_b05_0",
+      "encounter:enc_b05_1",
+      "nsfw_beat:nsfw_b03_0",
+      "nsfw_beat:nsfw_b04_0",
+      "scene:sc_b01",
+      "scene:sc_b02",
+      "scene:sc_b03",
+      "scene:sc_b04",
+      "scene:sc_b05",
+      "art_slot:pc_default.portrait",
+      "art_slot:pc_default.bust",
+      "art_slot:pc_default.full",
+      "art_slot:maerith.portrait",
+      "art_slot:maerith.bust",
+      "art_slot:varos.portrait",
+      "art_slot:varos.bust",
+      "art_slot:lyria.portrait",
+      "art_slot:lyria.bust",
+      "art_slot:lyria.full",
+      "art_slot:tavern_exterior.scene_bg",
+      "art_slot:tavern_interior.scene_bg",
+      "art_slot:tavern_cellar.scene_bg",
+      "art_slot:nsfw_b03_0.cg",
+      "art_slot:nsfw_b04_0.cg"
+    ],
+    "ids": {
+      "beats": [
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05"
+      ],
+      "locations": [
+        "tavern_cellar",
+        "tavern_exterior",
+        "tavern_interior"
+      ],
+      "npcs": [
+        "maerith",
+        "varos"
+      ],
+      "companions": [
+        "lyria"
+      ],
+      "encounters": [
+        "enc_b05_0",
+        "enc_b05_1"
+      ],
+      "nsfw_beats": [
+        "nsfw_b03_0",
+        "nsfw_b04_0"
+      ],
+      "scenes": [
+        "sc_b01",
+        "sc_b02",
+        "sc_b03",
+        "sc_b04",
+        "sc_b05"
+      ],
+      "bestiary": [
+        "cr_bandit",
+        "cr_giant_rat",
+        "cr_thug"
+      ],
+      "branches": [
+        "br_b02_0_evil",
+        "br_b02_0_heroic"
+      ],
+      "relationships": [
+        "rel_pc_lyria",
+        "rel_pc_maerith"
+      ]
+    },
+    "branch_groups": [
+      "bg_b02_0"
+    ]
+  },
+  "stats": {
+    "counts": {
+      "art_slots": 15,
+      "beats": 5,
+      "bestiary": 3,
+      "branches": 2,
+      "checks": 8,
+      "companions": 1,
+      "encounters": 2,
+      "flags": 13,
+      "locations": 3,
+      "npcs": 2,
+      "nsfw_beats": 2,
+      "relationships": 2,
+      "scenes": 5
+    },
+    "nsfw": {
+      "tags": [
+        "dance",
+        "leverage",
+        "power_play",
+        "wager"
+      ],
+      "mechanics": [
+        "contest",
+        "choice"
+      ],
+      "framing": [
+        "warm",
+        "dark"
+      ]
+    },
+    "encounters": [
+      {
+        "id": "enc_b05_0",
+        "difficulty": "medium",
+        "adjusted_xp": 100
+      },
+      {
+        "id": "enc_b05_1",
+        "difficulty": "medium",
+        "adjusted_xp": 100
+      }
+    ],
+    "moral_dice": 4,
+    "runtime": {
+      "nodes": {
+        "dialogue": 36,
+        "moral": 1,
+        "intimate": 2,
+        "combat": 2,
+        "end": 1
+      },
+      "characters": 7,
+      "hotspots": 4,
+      "moral_tables": [
+        "w2_2_2_d6"
+      ],
+      "compile_notes": 2
+    },
+    "mean_score": {
+      "art_slot": 0.914,
+      "branch": 0.996,
+      "check": 0.962,
+      "companion": 1,
+      "creature": 1,
+      "encounter": 0.896,
+      "location": 0.988,
+      "npc": 1,
+      "nsfw_beat": 0.984,
+      "scene": 0.92
+    },
+    "fallbacks": 0
+  },
+  "invariants": [
+    {
+      "name": "runtime_pack_valid",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_runtime_warnings",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_consensual",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_full_choice",
+      "ok": true
+    },
+    {
+      "name": "nsfw_proposals_visible",
+      "ok": true
+    },
+    {
+      "name": "runtime_pc_human",
+      "ok": true
+    },
+    {
+      "name": "runtime_exclusive_groups",
+      "ok": true
+    },
+    {
+      "name": "validator_ok",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_warnings",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_analyzer_warnings",
+      "ok": true
+    },
+    {
+      "name": "all_characters_adult",
+      "ok": true
+    },
+    {
+      "name": "protagonist_human_appearance",
+      "ok": true
+    },
+    {
+      "name": "nsfw_numeric_outcomes",
+      "ok": true
+    },
+    {
+      "name": "nsfw_all_consensual",
+      "ok": true
+    },
+    {
+      "name": "dark_nsfw_gated_with_consequences",
+      "ok": true
+    },
+    {
+      "name": "nsfw_reachable_from_scene",
+      "ok": true
+    },
+    {
+      "name": "scenes_reachable",
+      "ok": true
+    },
+    {
+      "name": "branch_groups_have_alternatives",
+      "ok": true
+    },
+    {
+      "name": "branches_committable",
+      "ok": true
+    },
+    {
+      "name": "encounters_in_band",
+      "ok": true
+    },
+    {
+      "name": "checks_concrete_and_stanced",
+      "ok": true
+    }
+  ],
+  "determinism": {
+    "same_seed_identical": true,
+    "alt_seed_same_shape": true,
+    "alt_seed_differs": true
+  }
+}

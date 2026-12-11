@@ -48,61 +48,7 @@ export const ADULT_ANCESTRIES: { id: string; age: [number, number]; apparent: [n
 
 export const NPC_ROLES = ["tavern_keeper", "bard", "informant", "smuggler", "guard_captain", "herbalist", "dancer", "merchant", "priestess", "mercenary"];
 
-export const MOTIVATIONS = [
-  "keep the {loc} out of debt before the border tax collector returns",
-  "find out who has been skimming the caravan tolls",
-  "win back a reputation lost in an old scandal",
-  "earn enough coin to buy passage beyond the border",
-  "protect a secret lover from the watch",
-  "outshine a rival in front of the whole {loc}",
-  "repay a debt owed to a dangerous patron",
-  "learn the truth about a missing sibling",
-];
-
-export const SECRETS = [
-  "is quietly paying protection money to the bandits on the road",
-  "once served the very lord the town despises",
-  "keeps a ledger of everyone's debts — and favours",
-  "is not as loyal to the border wardens as they claim",
-  "has been forging travel writs for refugees",
-];
-
 export const VOICE_STYLES = ["teasing", "dry_wit", "warm", "formal", "flirtatious", "blunt", "melancholic", "playful"];
-
-export const VOICE_LINES: Record<string, string[]> = {
-  teasing: ["Lost, traveller? Or just looking for trouble with a pretty face?", "You blush easily. I like that."],
-  dry_wit: ["Another hero. Wonderful. Mind the floor, the last one bled on it.", "I've seen braver drunks."],
-  warm: ["Sit, sit — you look like the road chewed you up.", "First cup is on the house. The second, we'll talk."],
-  formal: ["State your business at the border, if you would.", "Courtesy costs nothing here. Everything else does."],
-  flirtatious: ["Stay a while longer. The night is young and so is the wine.", "I could be persuaded to show you around."],
-  blunt: ["Pay, drink, or leave.", "You fight? Good. We need someone who does."],
-  melancholic: ["The border remembers everyone who crosses it.", "Some nights the songs here sound like goodbyes."],
-  playful: ["Bet you a silver you can't out-dance me.", "Ooh, a new face. Let's see what you're made of."],
-};
-
-export const LOCATION_DESCRIPTIONS: Record<string, string[]> = {
-  interior: [
-    "Lantern light spills over carved rootwood beams; the air smells of spiced wine and pipe smoke.",
-    "Low tables crowd a sunken hearth, and a balcony of woven branches looks down on the common room.",
-    "Silk partitions divide the room into private nooks, each lit by a single moth-glass lamp.",
-  ],
-  exterior: [
-    "Lantern-strung walkways wind between the trunks, slick with evening dew.",
-    "A moss-cobbled square where caravans unload under the watchful eyes of elven wardens.",
-  ],
-  district: [
-    "A tangle of stalls, shrines and stairways climbing the great trees at the edge of the border.",
-    "Narrow lanes of traders and gamblers, where human coin and elven custom uneasily mix.",
-  ],
-  wilderness: [
-    "The old road runs beneath silver-barked trees; somewhere ahead, wolves call to each other.",
-    "Ferns swallow the trail; broken wagon wheels mark where the last ambush happened.",
-  ],
-  dungeon: [
-    "Damp stone, old root-tunnels and the drip of water in the dark.",
-    "A forgotten cellar whose walls are scratched with smugglers' tallies.",
-  ],
-};
 
 export const TAVERN_RE = /tavern|inn|酒馆|旅店|hall|lounge|bath/i;
 export const OUTDOOR_RE = /street|square|market|lane|road|街|广场|集市/i;
@@ -161,29 +107,29 @@ export const CREATURE_TEMPLATES: {
 ];
 
 /**
- * Adult gameplay vocabulary. Each tag maps to the skill most naturally tested and a
- * flavour line used by stub text. Keep tags gameplay-shaped (what you *do*), so
+ * Adult gameplay vocabulary. Each tag maps to the skill most naturally tested; display names
+ * and flavour lines live in i18n/strings.ts. Keep tags gameplay-shaped (what you *do*), so
  * diversity scoring rewards different play, not different adjectives.
  */
-export const NSFW_TAG_SKILL: Record<string, { skill: Skill; ability: Ability; flavour: string }> = {
-  seduction: { skill: "persuasion", ability: "cha", flavour: "a slow game of glances and promises" },
-  dance: { skill: "performance", ability: "cha", flavour: "a close, heated dance in front of the crowd" },
-  wager: { skill: "sleight_of_hand", ability: "dex", flavour: "a bet where the stakes are more than coin" },
-  massage: { skill: "medicine", ability: "wis", flavour: "easing knotted muscles with practised hands" },
-  bath: { skill: "insight", ability: "wis", flavour: "a shared soak in the steaming root-baths" },
-  endurance: { skill: "athletics", ability: "con", flavour: "a contest of who gives in first" },
-  tease: { skill: "deception", ability: "cha", flavour: "a game of almost-touches and denials" },
-  drinking: { skill: "athletics", ability: "con", flavour: "a drinking game with forfeits" },
-  roleplay: { skill: "performance", ability: "cha", flavour: "playing parts in a private fantasy" },
-  bondage: { skill: "sleight_of_hand", ability: "dex", flavour: "silk ties and trust, negotiated up front" },
-  dominance: { skill: "intimidation", ability: "cha", flavour: "a negotiated struggle for control" },
-  stealth_tryst: { skill: "stealth", ability: "dex", flavour: "a tryst that must not be overheard" },
-  bargain: { skill: "persuasion", ability: "cha", flavour: "a favour traded for a favour, terms set by you" },
-  manipulation: { skill: "deception", ability: "cha", flavour: "a willing partner steered toward your ends" },
-  corruption: { skill: "persuasion", ability: "cha", flavour: "coaxing a principled partner, eyes open, into indulgence" },
-  power_play: { skill: "intimidation", ability: "cha", flavour: "an agreed game of command and surrender with real stakes" },
-  leverage: { skill: "insight", ability: "wis", flavour: "pleasure freely traded for secrets and favours" },
-  temptation: { skill: "persuasion", ability: "cha", flavour: "an offer they want to accept and should not" },
+export const NSFW_TAG_SKILL: Record<string, { skill: Skill; ability: Ability }> = {
+  seduction: { skill: "persuasion", ability: "cha" },
+  dance: { skill: "performance", ability: "cha" },
+  wager: { skill: "sleight_of_hand", ability: "dex" },
+  massage: { skill: "medicine", ability: "wis" },
+  bath: { skill: "insight", ability: "wis" },
+  endurance: { skill: "athletics", ability: "con" },
+  tease: { skill: "deception", ability: "cha" },
+  drinking: { skill: "athletics", ability: "con" },
+  roleplay: { skill: "performance", ability: "cha" },
+  bondage: { skill: "sleight_of_hand", ability: "dex" },
+  dominance: { skill: "intimidation", ability: "cha" },
+  stealth_tryst: { skill: "stealth", ability: "dex" },
+  bargain: { skill: "persuasion", ability: "cha" },
+  manipulation: { skill: "deception", ability: "cha" },
+  corruption: { skill: "persuasion", ability: "cha" },
+  power_play: { skill: "intimidation", ability: "cha" },
+  leverage: { skill: "insight", ability: "wis" },
+  temptation: { skill: "persuasion", ability: "cha" },
 };
 export const NSFW_TAGS = Object.keys(NSFW_TAG_SKILL);
 /** Consensual but morally dark vocabulary; keep in sync with DARK_NSFW_TAGS in the analyzer. */

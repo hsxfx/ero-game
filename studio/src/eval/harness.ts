@@ -1,4 +1,10 @@
+import { analyzeWithLlm } from "../analyzer/llm";
 import { analyzeOutline } from "../analyzer/outline";
+import type { SlotKind } from "../generators/contracts";
+import { cjkRatio, screenStyle } from "../llm/screen";
+import { textOf } from "../core/ids";
+import { RecordedClient, type LlmFixture } from "../llm/recorded";
+import { createLlmGenerators, LLM_KINDS } from "../llm/registry";
 import type { BeatSheet } from "../analyzer/types";
 import { canonicalJson, packToFiles, type ExportResult } from "../export/pack-files";
 import type { PipelineOptions } from "../pipeline/run";
@@ -16,12 +22,25 @@ export interface FixtureConfig {
   allow_issue_codes?: string[];
   /** Runtime validator warnings tolerated (substrings), e.g. "dead end". */
   allow_runtime_warnings?: string[];
+  /** Replay recorded model replies (no network) through the LLM analyzer and generators. */
+  llm?: {
+    /** Recording next to outline.md. */
+    fixture: string;
+    analyzer?: boolean;
+    kinds?: SlotKind[];
+    candidates_by_kind?: Partial<Record<SlotKind, number>>;
+    /** Call keys whose recorded reply must be rejected by the screens (bad candidates on purpose). */
+    expect_rejected?: string[];
+    /** Minimum share of runtime lines in the pack language (default 0.95). */
+    min_language_share?: number;
+  };
 }
 
 export interface Fixture {
   name: string;
   outline: string;
   config: FixtureConfig;
+  llm?: LlmFixture;
 }
 
 export interface Invariant {
@@ -49,6 +68,7 @@ export interface EvalSummary {
     runtime: { nodes: Record<string, number>; characters: number; hotspots: number; moral_tables: string[]; compile_notes: number };
     mean_score: Record<string, number>;
     fallbacks: number;
+    llm?: { calls: number; rejected: string[] };
   };
   invariants: Invariant[];
   digest: string;
@@ -109,13 +129,41 @@ function invariantsOf(pack: Pack, sheet: BeatSheet, cfg: FixtureConfig, issues: 
   add("branch_groups_have_alternatives", groupsOk);
   add("branches_committable", t.branches.every((b) => t.scenes.some((s) => s.nodes.some((n) => n.choices?.some((c) => c.effects?.some((e) => e.op === "branch" && e.branch === b.id))))));
   add("encounters_in_band", t.encounters.every((e) => e.budget.adjusted_xp >= e.budget.threshold_xp));
+  const styleHits = t.checks.flatMap((c) => [
+    ...[c.success, c.failure].flatMap((o) => screenStyle(textOf(o.text, sheet.meta.language), "outcome")),
+    ...(c.label ? screenStyle(textOf(c.label, sheet.meta.language), "choice") : []),
+  ].map((h) => `${c.id}: ${h.rule} "${h.match.slice(0, 30)}"`));
+  add("checks_concrete_and_stanced", styleHits.length === 0, styleHits.slice(0, 3).join("; "));
   return inv;
 }
 
-export async function runFixture(fx: Fixture, seed: string, opts: Partial<PipelineOptions> = {}): Promise<EvalSummary> {
-  const sheet = analyzeOutline(fx.outline);
-  const res = await runPipeline(sheet, { seed, candidates: fx.config.candidates ?? 3, ...opts });
+export async function runFixture(fx: Fixture, seed: string, opts: Partial<PipelineOptions> = {}, useLlm = true, recorder?: RecordedClient): Promise<EvalSummary> {
+  const llmCfg = useLlm && fx.llm ? fx.config.llm : undefined;
+  const client = llmCfg ? (recorder ?? new RecordedClient(fx.llm!, { mode: "replay" })) : undefined;
+  const sheet = client && llmCfg?.analyzer ? await analyzeWithLlm(fx.outline, client, { fallback: false }) : analyzeOutline(fx.outline);
+  const res = await runPipeline(sheet, {
+    seed, candidates: fx.config.candidates ?? 3, ...opts,
+    ...(client ? { generators: createLlmGenerators(client, llmCfg!.kinds ?? LLM_KINDS), candidatesByKind: llmCfg!.candidates_by_kind } : {}),
+  });
   const exp = packToFiles(res.pack);
+  const rejected = res.trace.flatMap((s) => s.candidates.filter((c) => !c.valid && c.errors.some((e) => /rejected/.test(e))).map((c) => `${s.key}#c${c.index}`)).sort();
+  const llmInvariants: Invariant[] = [];
+  if (client && llmCfg) {
+    const add = (name: string, ok: boolean, detail?: string) => llmInvariants.push({ name, ok, ...(detail && !ok ? { detail } : {}) });
+    add("llm_replay_complete", client.misses.length === 0, client.misses.slice(0, 5).join(", "));
+    add("llm_no_prompt_drift", client.drift.length === 0, client.drift.slice(0, 5).join(", "));
+    const kinds = new Set(llmCfg.kinds ?? LLM_KINDS);
+    const fell = res.trace.filter((s) => kinds.has(s.kind) && s.fallback).map((s) => s.key);
+    add("llm_slots_written", fell.length === 0, fell.slice(0, 5).join(", "));
+    const expected = (llmCfg.expect_rejected ?? []).map((k) => k.replace(/^[a-z]+:/, "")).sort();
+    add("llm_bad_candidates_rejected", expected.every((k) => rejected.includes(k)), `expected ${expected.join(", ")}; got ${rejected.join(", ")}`);
+    if (sheet.meta.language.startsWith("zh")) {
+      const lines = exp.runtime.nodes.flatMap((n) => [n.text ?? "", ...(n.choices ?? []).map((c) => c.text)]).filter((t) => t.replace(/\[[^\]]*\]/g, "").trim().length >= 4);
+      const share = lines.filter((t) => cjkRatio(t.replace(/\[[^\]]*\]/g, "")) >= 0.5).length / Math.max(1, lines.length);
+      const min = llmCfg.min_language_share ?? 0.95;
+      add("llm_text_in_pack_language", share >= min, `${Math.round(share * 100)}% of ${lines.length} runtime lines in ${sheet.meta.language} (< ${min * 100}%): ${lines.filter((t) => cjkRatio(t) < 0.5).slice(0, 3).join(" | ")}`);
+    }
+  }
   const t = res.pack.tables;
   const byKind = new Map<string, number[]>();
   for (const s of res.trace) {
@@ -146,8 +194,9 @@ export async function runFixture(fx: Fixture, seed: string, opts: Partial<Pipeli
       },
       mean_score: Object.fromEntries([...byKind.entries()].sort().map(([k, v]) => [k, Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 1000) / 1000])),
       fallbacks: res.trace.filter((s) => s.fallback).length,
+      ...(client ? { llm: { calls: client.calls.length, rejected } } : {}),
     },
-    invariants: invariantsOf(res.pack, sheet, fx.config, res.issues, exp),
+    invariants: [...invariantsOf(res.pack, sheet, fx.config, res.issues, exp), ...llmInvariants],
     digest: await digestOf(exp.files),
   };
 }
@@ -164,12 +213,14 @@ export interface FixtureReport {
 export async function evaluateFixture(fx: Fixture): Promise<FixtureReport> {
   const primary = await runFixture(fx, fx.config.seed);
   const again = await runFixture(fx, fx.config.seed);
-  const alt = await runFixture(fx, fx.config.alt_seed);
+  // Recordings answer one seed's prompts; the alt-seed run checks shape and variety with the stubs.
+  const alt = await runFixture(fx, fx.config.alt_seed, {}, false);
+  const altBase = fx.llm ? await runFixture(fx, fx.config.seed, {}, false) : primary;
   return {
     primary,
     deterministic: canonicalJson(primary) === canonicalJson(again),
-    alt_same_shape: canonicalJson(primary.shape) === canonicalJson(alt.shape),
-    alt_differs: primary.digest !== alt.digest,
+    alt_same_shape: canonicalJson(altBase.shape) === canonicalJson(alt.shape),
+    alt_differs: altBase.digest !== alt.digest,
   };
 }
 

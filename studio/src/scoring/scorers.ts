@@ -1,12 +1,14 @@
 import { difficultyOf } from "../core/srd";
 import type { InjectedContext, ScoreDimension, Scorer, SlotResult, SlotSpec } from "../generators/contracts";
 import { SLOT_TABLE } from "../generators/contracts";
-import type { Effect } from "../ir/types";
+import type { Effect, Text } from "../ir/types";
+import { textOf } from "../core/ids";
+import { cjkRatio } from "../llm/screen";
 
 /** All player-facing strings in a record, for similarity scoring. */
 export function textsOf(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") {
-    if (value.includes(" ")) out.push(value);
+    if (value.includes(" ") || /[\u4e00-\u9fff]/.test(value)) out.push(value);
   } else if (Array.isArray(value)) value.forEach((v) => textsOf(v, out));
   else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) if (k !== "provenance" && k !== "id") textsOf(v, out);
@@ -14,8 +16,33 @@ export function textsOf(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
+/** Latin words of 3+ letters plus CJK character bigrams, so Chinese text is comparable too. */
 function tokens(s: string): Set<string> {
-  return new Set(s.toLowerCase().split(/[^a-z0-9\u4e00-\u9fff]+/).filter((t) => t.length > 2));
+  const out = new Set<string>();
+  for (const w of s.toLowerCase().split(/[^a-z0-9\u4e00-\u9fff]+/)) {
+    if (/[\u4e00-\u9fff]/.test(w)) {
+      const han = w.replace(/[^\u4e00-\u9fff]/g, "");
+      for (let i = 0; i + 1 < han.length; i++) out.add(han.slice(i, i + 2));
+    } else if (w.length > 2) out.add(w);
+  }
+  return out;
+}
+
+/** Player-facing strings of a record in one language (locale maps resolved, ids and art prompts skipped). */
+export function proseIn(value: unknown, lang: string, out: string[] = []): string[] {
+  if (typeof value === "string") {
+    if (value.includes(" ") || /[\u4e00-\u9fff]/.test(value)) out.push(value);
+  } else if (Array.isArray(value)) value.forEach((v) => proseIn(v, lang, out));
+  else if (value && typeof value === "object") {
+    const o = value as Record<string, unknown>;
+    const vals = Object.values(o);
+    if (vals.length && vals.every((v) => typeof v === "string") && Object.keys(o).every((k) => /^[a-z]{2}(-[A-Z]{2})?$/.test(k))) {
+      out.push(textOf(o as Text, lang));
+      return out;
+    }
+    for (const [k, v] of Object.entries(o)) if (!["provenance", "id", "prompt_fields", "appearance", "tags", "style"].includes(k)) proseIn(v, lang, out);
+  }
+  return out;
 }
 
 export function jaccard(a: Set<string>, b: Set<string>): number {
@@ -178,7 +205,42 @@ export const nsfwDiversity: Scorer = {
   },
 };
 
-export const DEFAULT_SCORERS: Scorer[] = [rulesLegal, coherence, playability, repetition, nsfwDiversity];
+/** Chinese packs: share of CJK in the record's player-facing text (1 for other languages). */
+export const languageFit: Scorer = {
+  id: "language_fit@1",
+  dimension: "language",
+  kinds: ["scene", "nsfw_beat", "npc", "companion", "check", "branch", "location"],
+  score(res, ctx) {
+    const lang = ctx.constraints.language;
+    if (!lang.startsWith("zh")) return 1;
+    const lines = proseIn(res.record, lang).filter((t) => t.length >= 4);
+    if (!lines.length) return 1;
+    return lines.reduce((a, t) => a + Math.min(1, cjkRatio(t) / 0.8), 0) / lines.length;
+  },
+};
+
+/** Scenes and adult beats name their own cast and do not drag in canon NPCs from other beats. */
+export const contextFit: Scorer = {
+  id: "context_fit@1",
+  dimension: "context",
+  kinds: ["scene", "nsfw_beat"],
+  score(res, ctx) {
+    const lang = ctx.constraints.language;
+    const text = proseIn(res.record, lang).join("\n");
+    const nameOf = (id: string) => {
+      const r = ctx.canon.get("npcs", id) ?? ctx.canon.get("companions", id);
+      return r ? textOf(r.name, lang) : undefined;
+    };
+    const cast = new Set([...(ctx.beat?.npc_ids ?? []), ...(ctx.beat?.companion_ids ?? [])]);
+    const castNames = [...cast].map(nameOf).filter((n): n is string => !!n && n.length > 1);
+    const outsiders = ctx.canon.all("npcs").filter((n) => !cast.has(n.id)).map((n) => textOf(n.name, lang)).filter((n) => n.length > 1);
+    const coverage = castNames.length ? castNames.filter((n) => text.includes(n)).length / castNames.length : 1;
+    const strays = outsiders.filter((n) => text.includes(n)).length;
+    return coverage * 0.6 + (strays === 0 ? 0.4 : Math.max(0, 0.4 - 0.2 * strays));
+  },
+};
+
+export const DEFAULT_SCORERS: Scorer[] = [rulesLegal, coherence, playability, repetition, nsfwDiversity, languageFit, contextFit];
 
 export const DEFAULT_WEIGHTS: Record<ScoreDimension, number> = {
   rules_legal: 3,
@@ -186,4 +248,6 @@ export const DEFAULT_WEIGHTS: Record<ScoreDimension, number> = {
   playability: 2,
   repetition: 1,
   nsfw_diversity: 1.5,
+  language: 2,
+  context: 1.5,
 };

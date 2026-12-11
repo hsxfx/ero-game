@@ -1,4 +1,5 @@
 import { strToU8, zipSync } from "fflate";
+import { languageGate } from "./language-gate";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
 import { tableFile } from "../ir/validate";
 import { compileRuntimePack, type CompileOptions } from "../runtime/compile";
@@ -90,9 +91,10 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
 
   const schemaErrors = validateRuntimeFiles(docs);
   const semantic = validateRuntimePack(runtime, art);
+  const foreign = languageGate(runtime);
   const report: RuntimeReport = {
-    ok: schemaErrors.length === 0 && semantic.ok,
-    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors],
+    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0,
+    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign],
     warnings: semantic.warnings,
   };
   return { files, runtime, notes, report };

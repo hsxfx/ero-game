@@ -1,7 +1,7 @@
 {
   "fixture": "plain-prose",
   "seed": "prose-1",
-  "digest": "69deddcfd5aecc35",
+  "digest": "b80e2744f2b8e033",
   "shape": {
     "slot_keys": [
       "location:night_market",
@@ -76,7 +76,7 @@
     "mean_score": {
       "art_slot": 0.915,
       "location": 1,
-      "scene": 0.758
+      "scene": 0.831
     },
     "fallbacks": 0
   },
@@ -159,6 +159,10 @@
     },
     {
       "name": "encounters_in_band",
+      "ok": true
+    },
+    {
+      "name": "checks_concrete_and_stanced",
       "ok": true
     }
   ],

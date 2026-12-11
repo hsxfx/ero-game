@@ -234,6 +234,20 @@ export function planSlots(sheet: BeatSheet): Plan {
   sheet.companions.forEach((c) => artFor("companions", c.id));
   sheet.locations.forEach((l) => artFor("locations", l.id));
   for (const s of slots.filter((x) => x.kind === "nsfw_beat")) artFor("nsfw_beats", s.id);
+  for (const b of beats) {
+    for (const r of b.art ?? []) {
+      const table: ArtSubjectTable | undefined = r.subject === ids.pc ? "pc"
+        : sheet.npcs.some((n) => n.id === r.subject) ? "npcs"
+        : sheet.companions.some((c) => c.id === r.subject) ? "companions"
+        : sheet.locations.some((l) => l.id === r.subject) ? "locations" : undefined;
+      if (!table || !ART_KINDS[table].includes(r.kind)) continue;
+      const variant = r.variant && /^[a-z][a-z0-9_]{0,31}$/.test(r.variant) ? r.variant : undefined;
+      const aid = `${ids.art(r.subject, r.kind)}${variant ? `.${variant}` : ""}`;
+      if (planned.art_slots.has(aid)) continue;
+      planned.art_slots.add(aid);
+      push<"art_slot">({ kind: "art_slot", id: aid, request: { subject: r.subject, subject_table: table, kind: r.kind, ...(variant ? { variant } : {}), ...(r.note ? { note: r.note } : {}) } });
+    }
+  }
 
   slots.sort((a, b) => SLOT_ORDER.indexOf(a.kind) - SLOT_ORDER.indexOf(b.kind));
   const first: BeatDraft | undefined = main[0] ?? beats[0];

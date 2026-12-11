@@ -4,6 +4,7 @@ import { ids } from "../../pipeline/plan";
 import type { SlotGenerator } from "../contracts";
 import { checkMoralTable, DEFAULT_MORAL_WEIGHTS } from "./moral";
 import { nameOf, STUB_VERSION } from "./util";
+import { strings } from "../../i18n/strings";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
   const list = cs.filter((c): c is Condition => !!c);
@@ -26,6 +27,7 @@ export const stubScene: SlotGenerator<"scene"> = {
     const r = slot.request;
     const rng = ctx.rng;
     const lang = ctx.constraints.language;
+    const S = strings(lang);
     const nodes: SceneNode[] = [];
     const loc = beat.location_ids[0]!;
     const npc = beat.npc_ids[0];
@@ -52,7 +54,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       const line = n?.voice.sample_lines?.[0];
       nodes.push({
         id: "greet", kind: "line", speaker: npc, portrait_slot: ids.art(npc, "portrait"),
-        text: line ? textOf(line, lang) : `${nameOf(ctx, npc)} looks you over.`,
+        text: line ? textOf(line, lang) : S.greetFallback(nameOf(ctx, npc)),
         effects: [{ op: "flag", flag: ids.metFlag(npc), value: true }],
         next: { node: hub },
       });
@@ -89,7 +91,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       const gate = c.path && c.path !== "neutral" ? (r.path_branches[c.path] ? { branch: r.path_branches[c.path]! } : { path: c.path as "heroic" | "evil" }) : undefined;
       choices.push({
         id: `c_${cid}`,
-        text: `[${c.skill ?? c.ability} DC ${c.dc}${c.moral_die ? " + moral die" : ""}] ${textOf(c.success.text, lang).replace(/ check succeeds\.$/, "")}`,
+        text: `${S.checkTag(c.skill ?? c.ability, c.dc, !!c.moral_die)} ${textOf(c.label, lang) || S.skillAction(c.skill ?? c.ability)}`,
         once: true,
         ...(c.path ? { path: c.path } : {}),
         ...(gate ? { requires: gate, show_locked: true } : {}),
@@ -97,8 +99,8 @@ export const stubScene: SlotGenerator<"scene"> = {
         on_success: { node: `${cid}_ok` },
         on_failure: { node: `${cid}_fail` },
       });
-      tail.push({ id: `${cid}_ok`, kind: "line", speaker: npc ?? "narrator", text: c.success.text ?? "It works.", next: { node: hub } });
-      tail.push({ id: `${cid}_fail`, kind: "line", speaker: npc ?? "narrator", text: c.failure.text ?? "It doesn't work.", next: { node: hub } });
+      tail.push({ id: `${cid}_ok`, kind: "line", speaker: npc ?? "narrator", text: c.success.text ?? S.itWorks, next: { node: hub } });
+      tail.push({ id: `${cid}_fail`, kind: "line", speaker: npc ?? "narrator", text: c.failure.text ?? S.itFails, next: { node: hub } });
     }
 
     for (const nid of r.nsfw_beat_ids) {
@@ -121,7 +123,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       const flag = ids.recruitedFlag(comp);
       choices.push({
         id: `c_recruit_${comp}`,
-        text: `Ask ${nameOf(ctx, comp)} to join you.`,
+        text: S.recruitAsk(nameOf(ctx, comp)),
         requires: { flag, eq: false },
         goto: { node: `recruit_${comp}` },
       });
@@ -130,18 +132,18 @@ export const stubScene: SlotGenerator<"scene"> = {
         { op: "flag", flag, value: true },
         { op: "relationship", relationship: ids.relPc(comp), delta: 2 },
       ];
-      tail.push({ id: `recruit_${comp}`, kind: "line", speaker: comp, portrait_slot: ids.art(comp, "portrait"), text: rng.pick(["Fine. Someone has to keep you alive.", "I was hoping you'd ask.", "Lead on — I'll watch your back."]), effects, next: { node: hub } });
+      tail.push({ id: `recruit_${comp}`, kind: "line", speaker: comp, portrait_slot: ids.art(comp, "portrait"), text: rng.pick(S.recruitLines), effects, next: { node: hub } });
     }
 
     const afterFights = beat.moral ? "moral_roll" : "outro";
     const firstFight = r.encounter_ids[0];
     choices.push({
       id: "c_move_on",
-      text: firstFight ? "Face what's coming." : "Move on.",
+      text: firstFight ? S.faceFight : S.moveOn,
       ...(r.branch_group_ids.length ? { requires: and(...r.branch_group_ids.map((g) => ({ branch_group: g, decided: true }))), show_locked: true } : {}),
       goto: { node: firstFight ? `fight_${firstFight}` : afterFights },
     });
-    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: `What do you do at ${nameOf(ctx, loc)}?`, choices });
+    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: S.hubPrompt(nameOf(ctx, loc)), choices });
     nodes.push(...tail);
 
     r.encounter_ids.forEach((eid, i) => {
@@ -156,8 +158,8 @@ export const stubScene: SlotGenerator<"scene"> = {
       } else {
         nodes.push({ id: `fight_${eid}`, kind: "encounter", encounter_id: eid });
       }
-      nodes.push({ id: `${eid}_won`, kind: "line", speaker: "narrator", text: "The last of them falls. The room breathes again.", next: { node: after } });
-      nodes.push({ id: `${eid}_lost`, kind: "line", speaker: "narrator", text: enc?.tutorial ? "You wake to a healer's hands — the fight was lost, but not your life." : "You come to, bruised and robbed of your pride.", effects: [{ op: "hp", target: "party", amount: "1d8", kind: "heal" }], next: { node: after } });
+      nodes.push({ id: `${eid}_won`, kind: "line", speaker: "narrator", text: S.fightWon, next: { node: after } });
+      nodes.push({ id: `${eid}_lost`, kind: "line", speaker: "narrator", text: enc?.tutorial ? S.fightLostTutorial : S.fightLost, effects: [{ op: "hp", target: "party", amount: "1d8", kind: "heal" }], next: { node: after } });
     });
 
     if (beat.moral) {
@@ -176,10 +178,10 @@ export const stubScene: SlotGenerator<"scene"> = {
 
     const outroEffects: Effect[] = [{ op: "flag", flag: r.done_flag, value: true }, ...beat.flags.map((f): Effect => ({ op: "flag", flag: f, value: true }))];
     nodes.push(r.final
-      ? { id: "outro", kind: "end", text: "For now, this part of the story rests.", effects: outroEffects }
+      ? { id: "outro", kind: "end", text: S.chapterRests, effects: outroEffects }
       : {
         id: "outro", kind: "line", speaker: "narrator",
-        text: r.next_scene_id ? "You gather yourself; there is more to do tonight." : "That thread is tied off, for now.",
+        text: r.next_scene_id ? S.outroMore : S.outroDone,
         effects: outroEffects,
         next: { end: true },
       });

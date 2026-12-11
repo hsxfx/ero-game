@@ -80,6 +80,9 @@ export function importStudioSources(files: Record<string, string>): ImportResult
   const npcIds = new Set(characters.filter((c) => c.kind === "npc").map((c) => c.id));
   const companionIds = new Set(characters.filter((c) => c.kind === "companion").map((c) => c.id));
   const nameOf = (c: SrcCharacter) => c.name || c.nameEn || c.id;
+  const charById = new Map(characters.map((c) => [c.id, c]));
+  const resources = json<{ reputation?: { factions?: Record<string, string> } }>("rules/resources.json");
+  const factionName = (id: string) => resources?.reputation?.factions?.[id]?.replace(/[（(][^）)]*[）)]\s*$/, "").trim() || id;
 
   const beats = [...src.beats].sort((a, b) => a.order - b.order);
   const byScene = new Map<string, SrcBeat[]>();
@@ -110,7 +113,7 @@ export function importStudioSources(files: Record<string, string>): ImportResult
     const enc = encounters[idx] ?? encounters[0];
     const meta = (src.encounters ?? []).find((e) => e.id === enc?.id);
     const target = (meta?.target ?? enc?.budget?.target ?? "medium") as Difficulty;
-    const enemies = (enc?.enemies ?? []).map((e) => ({ hint: (e.monster ?? e.id ?? "enemy").replace(/_/g, " "), ...(e.count ? { count: e.count } : {}) }));
+    const enemies = (enc?.enemies ?? []).map((e) => ({ hint: charById.has(e.monster ?? e.id ?? "") ? nameOf(charById.get(e.monster ?? e.id ?? "")!) : (e.monster ?? e.id ?? "enemy").replace(/_/g, " "), ...(e.count ? { count: e.count } : {}) }));
     return [{ difficulty: (["easy", "medium", "hard", "deadly"] as Difficulty[]).includes(target) ? target : "medium", enemies: enemies.length ? enemies : [{ hint: meta?.summary ?? "enemies" }], tutorial: true, ...(PATH[b.path ?? "any"] ? { path: PATH[b.path ?? "any"]! } : {}) }];
   };
 
@@ -193,7 +196,7 @@ export function importStudioSources(files: Record<string, string>): ImportResult
     });
   }
 
-  const factions = [...new Set(characters.map((c) => c.faction).filter((f): f is string => !!f))].map((id) => ({ id, name: id }));
+  const factions = [...new Set(characters.map((c) => c.faction).filter((f): f is string => !!f))].map((id) => ({ id, name: factionName(id) }));
   const npcs: NpcDraft[] = characters.filter((c) => c.kind === "npc").map((c) => ({
     id: c.id, name: nameOf(c), ...(c.ancestry ? { ancestry: c.ancestry } : {}), ...(c.role && c.role !== "none" ? { role: c.role } : {}),
     ...(c.age ? { age: c.age } : {}), tags: c.tags ?? [],

@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
 import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
@@ -94,6 +95,7 @@ function parseFrontMatter(lines: string[], meta: SheetMeta): void {
       case "tone": meta.tone = val.split(/[,，]/).map((s) => s.trim()).filter(Boolean); break;
       case "themes": meta.themes = val.split(/[,，]/).map((s) => s.trim()).filter(Boolean); break;
       case "title": meta.title = val; break;
+      case "pc_name": case "pc": case "protagonist": meta.pc_name = val; break;
     }
   }
 }
@@ -215,7 +217,7 @@ export function screenNsfwTags(tags: string[], onRejected?: (rejected: string[])
 }
 
 function emptyMeta(): SheetMeta {
-  return { title: "Untitled chapter", pack_id: "untitled", version: "0.1.0", language: "en", chapter: 1, level: 1, party_size: 2, tone: [], themes: [], factions: [] };
+  return { title: "未命名章节", pack_id: "untitled", version: "0.1.0", language: DEFAULT_LANGUAGE, chapter: 1, level: 1, party_size: 2, tone: [], themes: [], factions: [] };
 }
 
 const OPTION_RE = /^(heroic|evil|neutral)(?:\s*\/\s*((?:lawful|chaotic|good|evil)(?:\s*\/\s*(?:lawful|chaotic|good|evil))*))?\s*[:=]\s*(.+)$/i;
@@ -361,7 +363,7 @@ export function analyzeOutline(src: string): BeatSheet {
   const beats: BeatDraft[] = [];
   let lastLocation: string | undefined;
   parsed.forEach((p, i) => {
-    const titleClean = p.titleText.replace(/^\[[a-z]+\]\s*/i, "").trim() || `Beat ${i + 1}`;
+    const titleClean = p.titleText.replace(/^\[[a-z]+\]\s*/i, "").trim() || `第${i + 1}幕`;
     const kind = inferKind(p.rb.title, p.rb.body, i, parsed.length);
     const id = uniqueId(slugify(`b${String(i + 1).padStart(2, "0")}_${titleClean}`, "beat").slice(0, 40), beatIds);
     const beat: BeatDraft = {
@@ -465,7 +467,7 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     id: b.id ?? `b${String(i + 1).padStart(2, "0")}`,
     order: b.order ?? i,
     kind: b.kind ?? "side",
-    title: b.title ?? `Beat ${i + 1}`,
+    title: b.title ?? `第${i + 1}幕`,
     summary: b.summary ?? b.title ?? "",
     tone: b.tone ?? [],
     optional: b.optional ?? b.kind === "side",
@@ -481,6 +483,8 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     ...(b.moral ? { moral: b.moral } : {}),
     branches: b.branches ?? [],
     variants: b.variants ?? [],
+    ...(b.key_points?.length ? { key_points: b.key_points } : {}),
+    ...(b.art?.length ? { art: b.art } : {}),
   })).map((b) => ({
     ...b,
     nsfw: b.nsfw.map((n) => ({
