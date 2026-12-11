@@ -7,6 +7,8 @@ import type { BeatKind, Difficulty, NsfwFraming, NsfwMechanicType, Path, Skill }
 import {
   analyze, editText, exportZip, generate, importFiles, intimateRows, moveBeat, newSession, removeBeat, setSheet, textRows, unzipText, updateBeat,
 } from "./session";
+import { $, download, h, toast } from "./dom";
+import { mountCampaign } from "./campaign";
 
 const KINDS: BeatKind[] = ["intro", "hook", "twist", "recruit", "side", "climax", "resolution"];
 const PATHS: (Path | "")[] = ["", "heroic", "evil", "neutral"];
@@ -46,36 +48,6 @@ const open = new Set<string>();
 let preview: string | undefined;
 let textScene: string | undefined;
 
-type Attrs = Record<string, string | boolean | number | EventListener | undefined>;
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: (Node | string | null | undefined | false)[]): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === false) continue;
-    if (typeof v === "function") el.addEventListener(k.replace(/^on/, ""), v);
-    else if (k === "value") (el as HTMLInputElement).value = String(v);
-    else if (k === "checked") (el as HTMLInputElement).checked = !!v;
-    else el.setAttribute(k, v === true ? "" : String(v));
-  }
-  for (const kid of kids) if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
-  return el;
-}
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-
-function toast(msg: string) {
-  const t = h("div", { class: "toast", role: "status" }, msg);
-  document.body.append(t);
-  setTimeout(() => t.remove(), 3500);
-}
-
-function download(name: string, data: BlobPart, type: string) {
-  const url = URL.createObjectURL(new Blob([data], { type }));
-  const a = h("a", { href: url, download: name });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function select<T extends string>(value: T | undefined, options: readonly T[], onchange: (v: T) => void, labels: Partial<Record<T, string>> = {}) {
   const el = h("select", { onchange: (e: Event) => onchange((e.target as HTMLSelectElement).value as T) });
   for (const o of options) el.append(h("option", { value: o, selected: o === (value ?? "") }, labels[o] ?? (o || L("任意", "any"))));
@@ -95,13 +67,17 @@ function shell() {
       h("label", { class: "field" }, L("生成方式", "Writer"), h("select", { id: "llm-mode", onchange: (e: Event) => { session.llm = (e.target as HTMLSelectElement).value === "ai" ? new ProxyClient() : undefined; session.stale = true; renderStatus(); } },
         h("option", { value: "offline", selected: true }, L("离线模板（无需密钥）", "Offline templates (no key)")),
         h("option", { value: "ai", id: "llm-ai", disabled: true }, L("AI 模型（检测中…）", "AI model (checking…)")))),
+      h("label", { class: "field" }, L("模式", "Mode"), h("select", { id: "mode", onchange: (e: Event) => setMode((e.target as HTMLSelectElement).value as "single" | "campaign") },
+        h("option", { value: "single", selected: true }, L("单章", "Single chapter")),
+        h("option", { value: "campaign" }, L("战役（多章）", "Campaign (chapters)")))),
       h("div", { class: "spacer" }),
-      h("span", { id: "state", class: "pill" }),
-      h("button", { id: "btn-generate", class: "primary", onclick: onGenerate }, L("生成内容包", "Generate pack")),
-      h("button", { id: "btn-zip", onclick: onZip }, L("导出 zip", "Export zip")),
-      h("button", { id: "btn-sheet", onclick: onSaveSheet }, L("保存节拍表", "Save beat sheet")),
+      h("span", { id: "state", class: "pill", "data-single": true }),
+      h("button", { id: "btn-generate", class: "primary", "data-single": true, onclick: onGenerate }, L("生成内容包", "Generate pack")),
+      h("button", { id: "btn-zip", "data-single": true, onclick: onZip }, L("导出 zip", "Export zip")),
+      h("button", { id: "btn-sheet", "data-single": true, onclick: onSaveSheet }, L("保存节拍表", "Save beat sheet")),
     ),
-    h("main", { class: "layout" },
+    h("div", { id: "campaign-root", hidden: true }),
+    h("main", { class: "layout", id: "single" },
       h("section", { class: "panel", id: "source-panel" },
         h("h2", {}, L("1 · 素材", "1 · Source")),
         h("div", { class: "stack" },
@@ -130,6 +106,14 @@ function shell() {
     drop.classList.remove("over");
     if (e.dataTransfer?.files.length) await loadFiles([...e.dataTransfer.files]);
   });
+}
+
+function setMode(mode: "single" | "campaign") {
+  const campaign = mode === "campaign";
+  $("single").hidden = campaign;
+  $("campaign-root").hidden = !campaign;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-single]")) el.hidden = campaign;
+  if (campaign) mountCampaign($("campaign-root"), { seed: () => session.seed, candidates: () => session.candidates, llm: () => session.llm });
 }
 
 async function onFile(e: Event) {

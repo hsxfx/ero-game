@@ -6,6 +6,7 @@ import { checkMoralTable, DEFAULT_MORAL_WEIGHTS } from "./moral";
 import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
 import { strings } from "../../i18n/strings";
 import { hashString } from "../../core/rng";
+import { shopLines } from "../../core/items";
 import { irSceneShape, shapeKey, type MenuKind } from "../../chain/prior";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
@@ -159,6 +160,17 @@ export const stubScene: SlotGenerator<"scene"> = {
       tail.push({ id: `recruit_${comp}`, kind: "line", speaker: comp, portrait_slot: ids.art(comp, "portrait"), text: fresh(S.recruitLine, beat.order + rng.int(0, 9)), effects, next: { node: hub } });
     }
 
+    if (beat.shop) {
+      const keeper = beat.shop.keeper ? nameOf(ctx, beat.shop.keeper) : undefined;
+      const line = shopLines(lang, beat.shop.name, keeper, ctx.sheet.meta.chapter - 1);
+      choices.push({ id: "c_shop", text: line.choice, once: true, goto: { node: "shop" } });
+      tail.push({
+        id: "shop", kind: "shop", speaker: beat.shop.keeper ?? "narrator", text: line.open,
+        shop: { id: beat.shop.id, name: beat.shop.name, ...(beat.shop.keeper ? { keeper: beat.shop.keeper } : {}), stock: beat.shop.stock },
+        next: { node: hub },
+      });
+    }
+
     // Beat shape: checks, adult beats and recruiting come in the order whose shape no earlier beat of this
     // pack or of an earlier chapter used (decisions stay first, leaving stays last).
     const menuKind = (c: Choice): MenuKind => (c.effects?.some((e) => e.op === "branch") ? "B" : c.check_id ? "C" : c.goto?.node?.endsWith("_play") ? "N" : c.id.startsWith("c_recruit_") ? "R" : "M");
@@ -237,7 +249,11 @@ export const stubScene: SlotGenerator<"scene"> = {
       }
     }
 
-    const outroEffects: Effect[] = [{ op: "flag", flag: r.done_flag, value: true }, ...beat.flags.map((f): Effect => ({ op: "flag", flag: f, value: true }))];
+    const outroEffects: Effect[] = [
+      { op: "flag", flag: r.done_flag, value: true },
+      ...beat.flags.map((f): Effect => ({ op: "flag", flag: f, value: true })),
+      ...(beat.rewards ?? []).map((w): Effect => (w.item ? { op: "item", item: w.item, count: w.count ?? 1 } : { op: "gold", delta: w.gold ?? 0 })),
+    ];
     nodes.push(r.final
       ? { id: "outro", kind: "end", text: fresh(S.chapterRests, beat.order), effects: outroEffects }
       : {

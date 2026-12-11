@@ -47,7 +47,7 @@ export function validateRuntimeFiles(files: Record<string, unknown>): string[] {
 }
 
 const KINDS = ["pc", "companion", "npc", "monster"];
-const NODE_TYPES = ["dialogue", "check", "moral", "combat", "intimate", "rest", "end"];
+const NODE_TYPES = ["dialogue", "check", "moral", "combat", "intimate", "rest", "end", "shop"];
 const NUMERIC_EFFECTS = ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation"];
 const SKILLS = ["acrobatics", "animal_handling", "arcana", "athletics", "deception", "history", "insight", "intimidation", "investigation", "medicine", "nature", "perception", "performance", "persuasion", "religion", "sleight_of_hand", "stealth", "survival"];
 const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
@@ -76,6 +76,18 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
   const factions = new Set((m.factions ?? []).map((f) => f.id));
   const encounters = new Set(p.encounters.map((e) => e.id));
   const tables = new Set(Object.keys(m.moral_tables ?? {}));
+  const shops = new Map((p.shops ?? []).map((sh) => [sh.id, sh]));
+  for (const sh of p.shops ?? []) {
+    const w = `shops.${sh.id}`;
+    if (!sh.name) errors.push(`${w}: needs a name`);
+    if (sh.keeper && !chars.has(sh.keeper)) errors.push(`${w}: keeper ${sh.keeper} is not a pack character`);
+    const seen = new Set<string>();
+    for (const st of sh.stock) {
+      if (!items.has(st.item)) errors.push(`${w}: stock item ${st.item} missing`);
+      if (seen.has(st.item)) errors.push(`${w}: stock lists ${st.item} twice`);
+      seen.add(st.item);
+    }
+  }
 
   for (const [name, t] of Object.entries(m.moral_tables ?? {})) {
     if (!t.length) errors.push(`manifest.moral_tables.${name}: moral table must be a non-empty array of bands`);
@@ -199,6 +211,9 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
         if (!n.moral_branches || !Object.keys(n.moral_branches).length) errors.push(`${w}: moral nodes need moral_branches`);
         moralCfg(n.moral, w);
         outcome({ moral_branches: n.moral_branches ?? {} }, w);
+        break;
+      case "shop":
+        if (!n.shop || !shops.has(n.shop)) errors.push(`${w}: shop ${n.shop ?? ""} missing`);
         break;
       case "intimate": {
         if (n.consent !== true) errors.push(`${w}: intimate nodes must declare consent: true`);

@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { canonicalJson } from "../export/pack-files";
 import { evaluateFixture, snapshotOf, type Fixture } from "../eval/harness";
+import { campaignSnapshot, evaluateCampaign, type CampaignFixture } from "../eval/campaign";
 
 const ROOT = new URL("../../evals/", import.meta.url).pathname;
 
@@ -20,6 +21,16 @@ export function loadFixtures(root = ROOT): Fixture[] {
       ...(config.llm ? { llm: JSON.parse(readFileSync(join(dir, config.llm.fixture), "utf8")) } : {}),
     };
   });
+}
+
+export function loadCampaigns(root = ROOT): CampaignFixture[] {
+  const base = join(root, "campaigns");
+  if (!existsSync(base)) return [];
+  return readdirSync(base).sort().map((name) => ({
+    name,
+    outline: readFileSync(join(base, name, "outline.md"), "utf8"),
+    config: JSON.parse(readFileSync(join(base, name, "config.json"), "utf8")),
+  }));
 }
 
 async function main() {
@@ -37,6 +48,19 @@ async function main() {
     else if (readFileSync(path, "utf8") !== snap) status = L("快照不一致", "snapshot drift");
     if (bad.length || !det || status !== "ok") failed++;
     console.log(L(`${fx.name}：摘要=${report.primary.digest} ${status === "ok" ? "通过" : status}${det ? "" : " 结果不确定"}`, `${fx.name}: digest=${report.primary.digest} ${status}${det ? "" : " DETERMINISM-FAIL"}`));
+    for (const i of bad) console.log(`  ✗ ${i.name}${i.detail ? `${L("：", ": ")}${localize(i.detail)}` : ""}`);
+  }
+  for (const fx of loadCampaigns()) {
+    const report = await evaluateCampaign(fx);
+    const snap = canonicalJson(campaignSnapshot(report));
+    const path = join(ROOT, "expected", `campaign-${fx.name}.json`);
+    const bad = report.invariants.filter((i) => !i.ok);
+    let status = "ok";
+    if (update) writeFileSync(path, snap);
+    else if (!existsSync(path)) status = L("缺少快照（请运行 eval:update）", "missing snapshot (run eval:update)");
+    else if (readFileSync(path, "utf8") !== snap) status = L("快照不一致", "snapshot drift");
+    if (bad.length || !report.deterministic || status !== "ok") failed++;
+    console.log(L(`战役 ${fx.name}：${report.plan.chapters.length} 章 摘要=${report.digests.join(",")} ${status === "ok" ? "通过" : status}${report.deterministic ? "" : " 结果不确定"}`, `campaign ${fx.name}: ${report.plan.chapters.length} chapters digests=${report.digests.join(",")} ${status}${report.deterministic ? "" : " DETERMINISM-FAIL"}`));
     for (const i of bad) console.log(`  ✗ ${i.name}${i.detail ? `${L("：", ": ")}${localize(i.detail)}` : ""}`);
   }
   if (failed) {

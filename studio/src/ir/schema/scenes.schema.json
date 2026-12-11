@@ -128,7 +128,7 @@
           "$ref": "common.schema.json#/$defs/id"
         },
         "kind": {
-          "description": "line = narration/dialogue then `next`; choice = player picks from `choices`; check = roll check_id then on_success/on_failure; encounter = start combat (exits defined on the encounter); nsfw = play nsfw_beat_id then on_success/on_failure; end = scene ends. switch = no UI; jump to the first case whose `when` holds, else `next` (used for per-path variants of a shared beat). moral = roll only the moral die (`moral_die`, else the beat's) and follow the matching row's goto, else `next`.",
+          "description": "line = narration/dialogue then `next`; choice = player picks from `choices`; check = roll check_id then on_success/on_failure; encounter = start combat (exits defined on the encounter); nsfw = play nsfw_beat_id then on_success/on_failure; end = scene ends. switch = no UI; jump to the first case whose `when` holds, else `next` (used for per-path variants of a shared beat). moral = roll only the moral die (`moral_die`, else the beat's) and follow the matching row's goto, else `next`. shop = open a shop (`shop`), then `next`.",
           "enum": [
             "line",
             "choice",
@@ -137,7 +137,8 @@
             "nsfw",
             "switch",
             "moral",
-            "end"
+            "end",
+            "shop"
           ]
         },
         "speaker": {
@@ -209,6 +210,47 @@
         },
         "moral_die": {
           "$ref": "common.schema.json#/$defs/moralDie"
+        },
+        "shop": {
+          "description": "shop nodes: the shop this node opens. The same id in several scenes or chapters is the same shop.",
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "stock"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "name": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "keeper": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "stock": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "item"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "item": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "price": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "allOf": [
@@ -312,6 +354,21 @@
           },
           "then": {
             "required": [
+              "next"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "shop"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "shop",
               "next"
             ]
           }

@@ -1,6 +1,7 @@
 // Compiles a Studio pack (internal model, src/ir) into the runtime content pack defined by
 // packs/schema/content-pack.schema.json. Everything the runtime loads goes through here.
 import { textOf } from "../core/ids";
+import { catalogItem } from "../core/items";
 import { isZh, strings, type Strings } from "../i18n/strings";
 import { bandsForWeights, sides, tableName, toBranch } from "../core/moral-die";
 import type {
@@ -9,7 +10,7 @@ import type {
 } from "../ir/types";
 import type {
   Axis, Branch, RtAttack, RtBand, RtBoss, RtBossAction, RtChapter, RtCharacter, RtCheck, RtChoice, RtEffect,
-  RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RuntimePack,
+  RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RtShop, RuntimePack,
 } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
 
@@ -58,6 +59,7 @@ class Compiler {
   private readonly branchGroup = new Map<string, string>();
   private readonly scenes = new Map<string, Scene>();
   private readonly items = new Set<string>();
+  private readonly shops = new Map<string, RtShop>();
   private readonly moralTables: Record<string, RtBand[]> = {};
   private readonly defaultDie: DieSize;
   private readonly S: Strings;
@@ -80,7 +82,7 @@ class Compiler {
     const encounters = this.t.encounters.map((e) => this.encounter(e));
     const inventory = this.opts.inventory ?? { potion_healing: 1 };
     for (const id of Object.keys(inventory)) this.items.add(id);
-    const items: RtItem[] = [...this.items].sort().map((id) => ({ id, ...(this.S.item[id] ?? { name: titleCase(id) }), ...(ITEM_RULES[id] ?? {}) }));
+    const items: RtItem[] = [...this.items].sort().map((id) => ({ id, ...(this.S.item[id] ?? catalogItem(id, this.lang) ?? { name: titleCase(id) }), ...(ITEM_RULES[id] ?? {}) }));
     const m = this.pack.manifest;
     const manifest: RtManifest = {
       schema_version: RUNTIME_SCHEMA_VERSION,
@@ -116,7 +118,8 @@ class Compiler {
         },
       } : {}),
     };
-    return { pack: { manifest, characters, chapters: [chapter], nodes, encounters, items }, notes: [...this.notes].sort() };
+    const shops = [...this.shops.values()].sort((a, b) => a.id.localeCompare(b.id));
+    return { pack: { manifest, characters, chapters: [chapter], nodes, encounters, items, ...(shops.length ? { shops } : {}) }, notes: [...this.notes].sort() };
   }
 
   private note(msg: string) {
@@ -427,6 +430,19 @@ class Compiler {
         case "end":
           out.push({ ...base, type: "end", text: this.text(n.text) || this.S.chapterEnds });
           break;
+        case "shop": {
+          if (!n.shop) break;
+          const prev = this.shops.get(n.shop.id);
+          const stock = [...(prev?.stock ?? [])];
+          for (const st of n.shop.stock) {
+            this.items.add(st.item);
+            if (!stock.some((x) => x.item === st.item)) stock.push({ item: st.item, ...(st.price !== undefined ? { price: st.price } : {}) });
+          }
+          const keeper = n.shop.keeper ?? prev?.keeper;
+          this.shops.set(n.shop.id, { id: n.shop.id, name: this.text(n.shop.name), ...(keeper ? { keeper } : {}), stock });
+          out.push({ ...base, type: "shop", text: this.text(n.text), shop: n.shop.id, ...(next ? { next } : {}) });
+          break;
+        }
       }
     }
     return out;
@@ -510,7 +526,8 @@ class Compiler {
   }
 
   private branchCommit(b: Pack["tables"]["branches"][number]): RtEffect[] {
-    const out = this.effects(b.on_commit);
+    // The group flag records the choice so a chapter that continues this pack can read it.
+    const out: RtEffect[] = [{ kind: "flag", flag: b.group_id, value: b.id }, ...this.effects(b.on_commit)];
     for (const r of b.companion_reactions ?? []) {
       out.push({ kind: "relationship", npc: r.companion, delta: r.delta });
       if (r.leaves_below !== undefined) {

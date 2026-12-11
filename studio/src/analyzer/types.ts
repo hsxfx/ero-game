@@ -163,6 +163,26 @@ export interface BeatDraft {
   /** Key story points the scene text must hit, in order. */
   key_points?: string[];
   art?: ArtRequest[];
+  /** `@shop(…)`: a shop the beat's hub opens. */
+  shop?: ShopRequest;
+  /** `@reward(…)`: items and gold handed out when the beat ends. */
+  rewards?: RewardRequest[];
+}
+
+export interface ShopRequest {
+  /** Shop id; the same id in several chapters is the same shop. */
+  id: string;
+  name: string;
+  /** npc id of the shopkeeper. */
+  keeper?: string;
+  /** Item ids from core/items.ts, with an optional base price. */
+  stock: { item: string; price?: number }[];
+}
+
+export interface RewardRequest {
+  item?: string;
+  count?: number;
+  gold?: number;
 }
 
 export interface LocationDraft {
