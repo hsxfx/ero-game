@@ -148,6 +148,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			if h.get("rect", []).size() != 4:
 				errors.append("%s.hotspot.%s: rect must be [x,y,w,h]" % [where, h.id])
 			_reqs(h.get("requires", []), "%s.hotspot.%s" % [where, h.id], ids, errors)
+		_journal(ch.get("journal", {}), where + ".journal", ids, errors)
 
 	for nid in nodes:
 		var n: Dictionary = nodes[nid]
@@ -549,6 +550,37 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 					errors.append("%s: unknown condition %s" % [where, e.get("condition", "")])
 
 
+static func _journal(j: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
+	var seen := {}
+	for q in j.get("quests", []):
+		var qw := "%s.quest.%s" % [where, q.get("id", "?")]
+		if str(q.get("id", "")) == "" or str(q.get("title", "")) == "":
+			errors.append("%s: quest needs id and title" % where)
+		elif seen.has(q.id):
+			errors.append("%s: duplicate quest id" % qw)
+		seen[q.get("id", "")] = true
+		for key in ["show_if", "done_if", "failed_if"]:
+			_reqs(q.get(key, []), "%s.%s" % [qw, key], ids, errors)
+		for i in q.get("steps", []).size():
+			var st: Dictionary = q.steps[i]
+			if str(st.get("text", "")) == "":
+				errors.append("%s.steps[%d]: step needs text" % [qw, i])
+			_reqs(st.get("show_if", []), "%s.steps[%d].show_if" % [qw, i], ids, errors)
+			_reqs(st.get("done_if", []), "%s.steps[%d].done_if" % [qw, i], ids, errors)
+	var bonds: Dictionary = j.get("bonds", {})
+	for cid in bonds:
+		if not ids.characters.has(cid):
+			errors.append("%s.bonds: unknown character %s" % [where, cid])
+		for i in bonds[cid].size():
+			var b: Dictionary = bonds[cid][i]
+			if str(b.get("line", "")) == "":
+				errors.append("%s.bonds.%s[%d]: bond needs a line" % [where, cid, i])
+			_reqs(b.get("requires", []), "%s.bonds.%s[%d]" % [where, cid, i], ids, errors)
+	for e in j.get("endings", []):
+		if str(e.get("value", "")) == "" or str(e.get("title", "")) == "":
+			errors.append("%s.endings: ending needs value and title" % where)
+
+
 static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[String]) -> void:
 	for r in list:
 		var k := str(r.get("kind", ""))
@@ -563,6 +595,8 @@ static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[Str
 				errors.append("%s: flag op %s must be one of %s" % [where, r.op, CMP_OPS])
 			if typeof(r.get("value")) not in [TYPE_INT, TYPE_FLOAT]:
 				errors.append("%s: numeric flag compare needs a number value" % where)
+		if k == "seen" and not ids.nodes.has(str(r.get("node", ""))):
+			errors.append("%s: seen node %s missing" % [where, r.get("node", "")])
 		if k in ["exclusive_open", "exclusive_is"] and str(r.get("group", "")) == "":
 			errors.append("%s: %s needs group" % [where, k])
 		if k == "class" and not ids._classes.has(str(r.get("class", ""))) and not Zh.CLASS.has(str(r.get("class", ""))):

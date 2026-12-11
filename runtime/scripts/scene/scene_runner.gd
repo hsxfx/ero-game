@@ -361,6 +361,7 @@ func choose(view_index: int) -> Dictionary:
 		shop_requested.emit(str(node.get("shop", "")))
 		return {"lines": [], "shop": str(node.get("shop", ""))}
 	var lines: Array[String] = []
+	var good_before := int(state.alignment.get("good_evil", 0))
 	var is_intimate := str(node.get("type", "")) == "intimate"
 	var cost := int(ch.get("stamina_cost", 0))
 	if cost != 0:
@@ -402,6 +403,7 @@ func choose(view_index: int) -> Dictionary:
 			tags[t] = int(tags.get(t, 0)) + 1
 		state.flags["_intimacy_tags"] = tags
 		lines.append_array(Effects.apply_all(state, node.get("afterglow", []), dice))
+	state.add_deed(deed_text(str(ch.get("text", ""))), int(state.alignment.get("good_evil", 0)) - good_before)
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
 	for l in lines:
@@ -411,6 +413,20 @@ func choose(view_index: int) -> Dictionary:
 	else:
 		_enter(nxt)
 	return {"lines": lines, "check": result}
+
+
+## Choice text as a deed, without check / die tags such as 「[察觉·难度10] 」 or 「  [道德骰]」.
+static func deed_text(t: String) -> String:
+	var s := t.strip_edges()
+	if s.begins_with("[") or s.begins_with("【"):
+		var close := s.find("]" if s.begins_with("[") else "】")
+		if close > 0:
+			s = s.substr(close + 1).strip_edges()
+	if s.ends_with("]") or s.ends_with("】"):
+		var open := s.rfind("[" if s.ends_with("]") else "【")
+		if open >= 0:
+			s = s.substr(0, open).strip_edges()
+	return s
 
 
 ## Applies an outcome, then the moral branch inside it (if a moral roll happened). Returns next node id.

@@ -27,6 +27,8 @@ var map_position := Vector2.ZERO
 var used_rules := {}
 var seen_nodes := {}
 var journal: Array = []
+## Choices that moved good/evil, newest last: [{text, delta, chapter}] (journal moral track).
+var deeds: Array = []
 var playtime_s := 0.0
 var rng_seed := 0
 ## Change class / multiclass is allowed once per long rest (ClassSystem).
@@ -63,6 +65,7 @@ func new_game(pc_id: String = "") -> void:
 	used_rules.clear()
 	seen_nodes.clear()
 	journal.clear()
+	deeds.clear()
 	playtime_s = 0.0
 	rng_seed = randi()
 	class_change_used = false
@@ -174,6 +177,17 @@ func add_journal(text: String) -> void:
 		journal = journal.slice(journal.size() - 200)
 
 
+const MAX_DEEDS := 40
+
+
+func add_deed(text: String, delta: int) -> void:
+	if text.strip_edges() == "" or delta == 0:
+		return
+	deeds.append({"text": text.strip_edges(), "delta": delta, "chapter": chapter_id})
+	if deeds.size() > MAX_DEEDS:
+		deeds = deeds.slice(deeds.size() - MAX_DEEDS)
+
+
 func long_rest() -> void:
 	class_change_used = false
 	for c in party():
@@ -216,7 +230,7 @@ func to_save() -> Dictionary:
 		"chapter_id": chapter_id, "node_id": node_id,
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
-		"journal": journal.duplicate(), "playtime_s": playtime_s, "rng_seed": rng_seed,
+		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
 		"class_change_used": class_change_used,
 		"pc_build": pc_build.duplicate(true),
 	}
@@ -266,6 +280,7 @@ func load_save(s: Dictionary) -> void:
 	for n in s.get("seen_nodes", []):
 		seen_nodes[n] = true
 	journal = s.get("journal", []).duplicate()
+	deeds = s.get("deeds", []).duplicate(true)
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))
 	class_change_used = bool(s.get("class_change_used", false))

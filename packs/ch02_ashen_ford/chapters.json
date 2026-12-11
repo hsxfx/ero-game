@@ -4,6 +4,361 @@
    "id": "ch02",
    "title": "第二章：灰烬渡口",
    "entry_node": "s01_recap__start",
+   "ending_flag": "chapter2_ending",
+   "journal": {
+    "quests": [
+     {
+      "id": "q_ashen_ford",
+      "title": "灰烬渡口",
+      "summary": "顺着银枝河往下，结界石的下落指向灰烬渡口和黑布帮的执事莫德雷。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter2_ending",
+         "value": ""
+        }
+       }
+      ],
+      "steps": [
+       {
+        "text": "抵达灰烬渡口",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s02_ford__arrive"
+         }
+        ]
+       },
+       {
+        "text": "去渡口税馆会一会灰执事",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "met_mordrey"
+         }
+        ]
+       },
+       {
+        "text": "处理葳恩的借据",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "wren_debt_resolved"
+         }
+        ]
+       },
+       {
+        "text": "撑过黑旗之夜",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s07_warehouse__approach"
+         }
+        ]
+       },
+       {
+        "text": "在渡口迎来清晨",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "chapter2_ending",
+           "value": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_wren_debt",
+      "title": "葳恩的借据",
+      "summary": "葳恩替她弟弟柯林签过一张借据，如今落在了黑布帮手里。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s05_wren__cabin"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_debt_resolved"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_left"
+       }
+      ],
+      "steps": [
+       {
+        "text": "听她把话说完",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "wren_fear_known"
+         }
+        ]
+       },
+       {
+        "text": "决定这张借据怎么了结",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "wren_debt_resolved"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_ivette",
+      "title": "渡船船长伊薇特",
+      "summary": "码头上那条红帆船的船长，好像跟黑布帮有旧账。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "ivette_met"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "ivette_joined"
+       }
+      ],
+      "steps": [
+       {
+        "text": "问清红椒号的事",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "knows_ivette_father"
+         }
+        ]
+       },
+       {
+        "text": "请她上船同行",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "ivette_joined"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_mordrey_job",
+      "title": "莫德雷的活",
+      "summary": "灰执事给了你一单活。干得漂亮，黑布帮的灰旗会为你让路。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "mordrey_job"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "chapter2_ending",
+        "value": "villain_mordrey_promoted"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "chapter2_ending",
+        "value": "villain_in_debt"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "wren": [
+      {
+       "kind": "bond",
+       "title": "侍从约",
+       "line": "老大，账本我记着呢。谁欠你的、谁欠我的，一笔都跑不了。",
+       "requires": [
+        {
+         "kind": "not_flag",
+         "flag": "wren_left"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "wren_leveraged"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "怕被赶走",
+       "line": "……你听出来了？我最怕的不是黑布帮，是哪天你说一句「葳恩，你走吧」。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_fear_known"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "wren_left"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "柯林的债",
+       "line": "柯林的债你替我还了。我欠你的那一笔，你不许记——我自己记。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_debt_paid"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "船舱里的一夜",
+       "line": "（小虎牙咬着下唇）侍从约还在。可今晚之后，我不只是你的侍从了，老大。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_bonded"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "再等一等",
+       "line": "今晚心里太乱……谢谢你没逼我。下次，我会自己来敲你的门。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_asked_no"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "今晚不行",
+       "line": "你说今晚不行，那我就等。我等人的本事，比记仇的本事还大。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_turned_down"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "被拿捏的借据",
+       "line": "拿我的借据压我……老大，你学得真快。我照做就是。别指望我笑。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_leveraged"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "wren_left"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "解约",
+       "line": "侍从约是我自己立的，也是我自己解的。别来找我，老大。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_left"
+        }
+       ]
+      }
+     ],
+     "aldina": [
+      {
+       "kind": "oath",
+       "title": "晨曦誓约",
+       "line": "旭日照不到的地方，才需要誓约。这条河再黑，我也陪你走到河口。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_sworn"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left_ch2"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "卸甲",
+       "line": "盔甲卸下来的时候，我才发现肩上一直压着东西。……是你替我放下的，人类。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_lover"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left_ch2"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "誓约到此为止",
+       "line": "我说过，你若向黑暗低头，我的誓约便到此为止。——它到此为止了。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_left_ch2"
+        }
+       ]
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "hero_mordrey_jailed",
+      "path": "hero",
+      "title": "灰执事落网",
+      "line": "黑布帮在银枝河下游的执事进了牢，你的名字会传到河口。"
+     },
+     {
+      "value": "hero_stones_secured",
+      "path": "hero",
+      "title": "守住了货，放走了人",
+      "line": "结界石回到了关税站。莫德雷逃了，但他知道你在找他。"
+     },
+     {
+      "value": "hero_stones_lost",
+      "path": "hero",
+      "title": "惨败而归",
+      "line": "结界石没了，莫德雷笑着走了。可你还站着，伙伴们也还在。"
+     },
+     {
+      "value": "villain_mordrey_promoted",
+      "path": "villain",
+      "title": "灰旗让路",
+      "line": "货安全送到。莫德雷在账本上给你添了一行。"
+     },
+     {
+      "value": "villain_in_debt",
+      "path": "villain",
+      "title": "一身债，一条命",
+      "line": "你从牢里出来了，欠着一笔算不清的账。"
+     }
+    ]
+   },
    "map": {
     "size": [
      1280,

@@ -4,6 +4,352 @@
    "id": "ch04",
    "title": "第四章：沉钟岛",
    "entry_node": "s01_recap__start",
+   "ending_flag": "chapter4_ending",
+   "journal": {
+    "quests": [
+     {
+      "id": "q_sunken_bell",
+      "title": "沉钟岛",
+      "summary": "岛上的渔村每年要交一个人给水底的钟。主持这件事的，是钟母玛尔塔。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter4_ending",
+         "value": ""
+        }
+       }
+      ],
+      "steps": [
+       {
+        "text": "登上沉钟岛",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s02_isle__arrive"
+         }
+        ]
+       },
+       {
+        "text": "去崖顶的庙里拜见钟母",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "met_marta"
+         }
+        ]
+       },
+       {
+        "text": "弄清钟里那第七个名字",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "nyx_arc_done"
+         }
+        ]
+       },
+       {
+        "text": "在大潮那夜下到钟边",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s07_bell__approach"
+         }
+        ]
+       },
+       {
+        "text": "等到涨潮",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "chapter4_ending",
+           "value": ""
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_find_wren",
+      "title": "找回葳恩",
+      "summary": "葳恩解约之后一路往南，有人在网角村见过一个替渔民记账的姑娘。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_left"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_found"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_stays_isle"
+       }
+      ],
+      "steps": [
+       {
+        "text": "在网角村找到她",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "wren_found"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_tithe",
+      "title": "钟税",
+      "summary": "今年轮到伊尔莎。村里没人敢说不，除非有人替她交。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s05_village__square"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "tithe_silver"
+         },
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "chapter4_ending",
+           "value": ""
+          }
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "text": "替伊尔莎把银子交上",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "tithe_silver"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q_seventh_name",
+      "title": "第七个名字",
+      "summary": "妮克丝的名字被铸进了钟里。她要你帮她拿回来——条件写在合同里。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s04_nyx__confess"
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_freed"
+       }
+      ],
+      "failed_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "nyx_sold"
+         },
+         {
+          "kind": "flag",
+          "flag": "nyx_leashed"
+         }
+        ]
+       }
+      ],
+      "steps": [
+       {
+        "text": "决定钟里换上谁的名字",
+        "done_if": [
+         {
+          "kind": "not",
+          "of": {
+           "kind": "flag",
+           "flag": "nyx_plan",
+           "value": ""
+          }
+         }
+        ]
+       },
+       {
+        "text": "把她的名字放出来",
+        "done_if": [
+         {
+          "kind": "flag",
+          "flag": "nyx_freed"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "wren": [
+      {
+       "kind": "bond",
+       "title": "侍从约",
+       "line": "往南就往南，钱袋我管。……老大，这座岛的钟声让人睡不着，你也别睡太沉。",
+       "requires": [
+        {
+         "kind": "not_flag",
+         "flag": "wren_left"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "重逢",
+       "line": "老大……你真的找来了。我就知道，记仇的人跑不远，记恩的人也一样。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_found"
+        }
+       ]
+      },
+      {
+       "kind": "romance",
+       "title": "潮线之夜",
+       "line": "浪一下一下拍上来，我数到第一百下就不数了。……反正今晚，你哪儿都别想去。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_devoted"
+        }
+       ]
+      },
+      {
+       "kind": "oath",
+       "title": "互换的誓言",
+       "line": "以前是我向你立约。这一次，是我们俩一起立的——你也得守，老大。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_oath_renewed"
+        }
+       ]
+      },
+      {
+       "kind": "bond",
+       "title": "自由",
+       "line": "你解了我的侍从约。那我现在跟着你，就只能是因为我想。……你最好习惯这件事。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_freed"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "wren_stays_isle"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "留在网角村",
+       "line": "网角村缺一个会记账的人。老大，你往南走吧，别回头看我——我会忍不住跟上去的。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "wren_stays_isle"
+        }
+       ]
+      }
+     ],
+     "aldina": [
+      {
+       "kind": "oath",
+       "title": "晨曦誓约",
+       "line": "钟声能让人低头，誓约不能。我在，人类——旭日在上，我一直在。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_sworn"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left_ch3"
+        },
+        {
+         "kind": "not_flag",
+         "flag": "aldina_left_ch4"
+        }
+       ]
+      },
+      {
+       "kind": "rift",
+       "title": "誓约的尽头",
+       "line": "你拿起了那只手铃。这一回，我不会再替你找理由了。",
+       "requires": [
+        {
+         "kind": "flag",
+         "flag": "aldina_left_ch4"
+        }
+       ]
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "hero_bell_silenced",
+      "path": "hero",
+      "title": "沉钟哑了",
+      "line": "网角村的人掏出了耳朵里的蜡，第一次听见自己村子的声音。"
+     },
+     {
+      "value": "hero_marta_fled",
+      "path": "hero",
+      "title": "钟裂了，人跑了",
+      "line": "钟母逃进了海里，带着她的手铃和三十年的耐心。"
+     },
+     {
+      "value": "hero_isle_lost",
+      "path": "hero",
+      "title": "钟声依旧",
+      "line": "今年的钟税被领走了。可你还活着。"
+     },
+     {
+      "value": "villain_bell_queen",
+      "path": "villain",
+      "title": "崖顶的新主人",
+      "line": "网角村的人每天清晨还会低一次头——只是现在，他们是冲你低的。"
+     },
+     {
+      "value": "villain_marta_hand",
+      "path": "villain",
+      "title": "钟母的手",
+      "line": "手铃一摇，全村的人都会低头。只有你知道，钟母也在等你低头。"
+     },
+     {
+      "value": "villain_isle_debt",
+      "path": "villain",
+      "title": "一身鱼腥，一身债",
+      "line": "你从沉钟岛走的时候，背着三个人的账。"
+     }
+    ]
+   },
    "map": {
     "size": [
      1280,

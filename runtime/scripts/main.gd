@@ -13,6 +13,7 @@ var dialogue: DialoguePanel
 var combat: CombatPanel
 var wiki_panel: WikiPanel
 var sheet: SheetPanel
+var journal: JournalPanel
 var shop_panel: ShopPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
@@ -52,6 +53,8 @@ func _ready() -> void:
 	combat.combat_done.connect(_on_combat_done)
 	sheet = SheetPanel.new()
 	root_ui.add_child(sheet)
+	journal = JournalPanel.new()
+	root_ui.add_child(journal)
 	shop_panel = ShopPanel.new()
 	root_ui.add_child(shop_panel)
 	shop_panel.closed.connect(func(): dialogue.visible = Game.runner != null and Game.runner.active; hud.refresh())
@@ -73,9 +76,9 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel, creation, shop_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, audio_panel, creation, shop_panel]:
 		p.visible = false
-	for p in _panels() + [audio_panel]:
+	for p in _panels() + [journal, audio_panel]:
 		p.set_meta("min_top", p.offset_top)
 	for p in _panels():
 		p.set_meta("side", p.offset_left)
@@ -88,6 +91,7 @@ func _ready() -> void:
 	_apply_orientation()
 	_layout_for_size()
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
+	hud.open_journal.connect(func(): journal.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
 	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
@@ -120,7 +124,7 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -199,7 +203,7 @@ func _input(event: InputEvent) -> void:
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in _panels() + [audio_panel]:
+	for p in _panels() + [journal, audio_panel]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 	_fit_world()
 
@@ -221,7 +225,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet, shop_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, shop_panel]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -288,7 +292,7 @@ func _resume_game() -> void:
 
 ## PC death is the only game over. The autosave from before the fatal scene is kept.
 func _show_game_over() -> void:
-	for p in [hud, dialogue, combat, sheet]:
+	for p in [hud, dialogue, combat, sheet, journal]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.name = "GameOver"
@@ -575,6 +579,10 @@ func _demo_tour() -> void:
 	sheet.open(Game.state)
 	await _wait(3.5)
 	sheet.visible = false
+	for t in JournalPanel.TABS:
+		journal.open(Game.state, t[0])
+		await _wait(2.0)
+	journal.visible = false
 	wiki_panel.open("ability_checks")
 	await _wait(3.5)
 	wiki_panel.visible = false
@@ -661,6 +669,10 @@ func _smoke_walk() -> void:
 	sheet.open(Game.state)
 	sheet.open(Game.state, "class")
 	sheet.show_tab("stats")
+	for t in JournalPanel.TABS:
+		journal.open(Game.state, t[0])
+	await get_tree().process_frame
+	journal.visible = false
 	wiki_panel.open()
 	audio_panel.open()
 	audio_panel.close()
