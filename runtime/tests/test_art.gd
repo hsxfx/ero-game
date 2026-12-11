@@ -79,8 +79,11 @@ func test_cg_slots() -> void:
 	var r := a.resolve("heroic_oath.cg")
 	eq(r.fallback, "exact", "selected cg resolves")
 	eq(str(r.slot.path), "heroic", "cg path field")
-	r = a.resolve("nyx_pact_sealed.cg")
-	eq(r.fallback, "placeholder", "needed explicit cg -> placeholder")
+	r = a.resolve("nyx_pact_sealed.cg.explicit")
+	eq(r.fallback, "default", "needed explicit variant -> non-explicit default")
+	eq(str(r.slot.rating), "suggestive", "default is the suggestive cut")
+	r = a.resolve("icon_d20.ui")
+	eq(r.fallback, "exact", "ui slot resolves")
 	var b := ArtResolver.new()
 	b.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [
 		{"id": "a.cg", "subject": "a", "type": "cg", "status": "selected", "file": "a.jpg", "rating": "sfw"},

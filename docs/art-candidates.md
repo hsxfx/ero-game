@@ -115,3 +115,27 @@ Explicit CG slots are declared as `needed` (rating `explicit`, `consent: true`):
 - Explicit CGs (`needed`) from a pipeline that supports them, with the same review.
 - Expressions: `annoyed`/`sad` for the new romanceables; `angry` for Rhaedric.
 - Bust slots for the new cast.
+
+## Round 9 — romance and path CGs, locations, UI
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `cg_{lyria_campfire,sera_backroom,maelis_after_hours,aldina_vigil_night,nyx_pact_sealed}_v1` | **Selected** as each beat's non-explicit default | Clothed, mutual, consensual; adult faces match portraits. The Nyx scene is power-play with both smiling |
+| `cg_heroic_duel_v1` | **Selected** | PC + Aldina vs Rhaedric on the burning palisade |
+| `cg_evil_raid_v1` | **Selected** | Non-sexual villainy: tax raid with Rhaedric |
+| `bg_{border_street,forest_edge,inn_room}_v1` | **Selected** (1080p upscales) | Consistent with the tavern backgrounds |
+| `ui_title_bg_v1` | **Selected** → `title_screen.ui` | Calm upper center for the logo |
+| `ui_dialogue_frame_v1` | **Selected** → transparent PNG | Gold leaf filigree, name plate top-left |
+| `ui_icons_v1` | **Selected** → 6 icons | d20, moral die (sun/thorn), charm, stamina, reputation, gold; greens kept after keying |
+
+Explicit cuts stay `needed` as `<beat>.cg.explicit`.
+
+## Round 10 — chapter art requests (cast from `studio/beats.json`)
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `tamsin_portrait_v1` | Rejected | Adult, but missing freckles and hair too orange |
+| `tamsin_portrait_v2` | **Selected** | Auburn ponytail, freckles, adult face |
+| `faelan_portrait_v1`, `gorrick_portrait_v1`, `thalorin_portrait_v1` | **Selected** | Match the chapter descriptions |
+| `vesna_bust_v1`, `vesna_portrait_v1` | **Selected** | Full-figured adult ~34; the portrait is drawn from the bust plus a framing reference |
+| `aerendil_portrait_v1` | Candidate (not committed) | On hold pending the cast mapping |

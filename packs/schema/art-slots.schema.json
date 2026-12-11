@@ -37,7 +37,7 @@
    "properties": {
     "id": {
      "type": "string",
-     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|cg|icon)(\\.[a-z0-9_]+)?$"
+     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|cg|ui|icon)(\\.[a-z0-9_]+)?$"
     },
     "subject": {
      "type": "string",
@@ -50,6 +50,7 @@
       "full",
       "scene_bg",
       "cg",
+      "ui",
       "icon"
      ]
     },
@@ -114,6 +115,15 @@
     "consent": {
      "type": "boolean",
      "description": "cg only: must be true when rating is suggestive or explicit (docs/art-bible.md section 6)"
+    },
+    "nine_slice": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "ui only: left, top, right, bottom margins in px"
     }
    },
    "allOf": [

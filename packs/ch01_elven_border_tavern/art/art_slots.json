@@ -634,7 +634,29 @@
       "id": "lyria_campfire.cg",
       "subject": "lyria_campfire",
       "type": "cg",
-      "variant": "default",
+      "variant": "suggestive",
+      "status": "selected",
+      "file": "cg/lyria_campfire__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "suggestive",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "lyria"
+      ],
+      "notes": "Romance payoff at the campfire after the first fight. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+    },
+    {
+      "id": "lyria_campfire.cg.explicit",
+      "subject": "lyria_campfire",
+      "type": "cg",
+      "variant": "explicit",
       "status": "needed",
       "prompt_template": "cg",
       "adult_verified": false,
@@ -645,13 +667,35 @@
         "pc_default",
         "lyria"
       ],
-      "notes": "Romance payoff at the campfire after the first fight. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
     },
     {
       "id": "sera_backroom.cg",
       "subject": "sera_backroom",
       "type": "cg",
-      "variant": "default",
+      "variant": "suggestive",
+      "status": "selected",
+      "file": "cg/sera_backroom__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "suggestive",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "sera"
+      ],
+      "notes": "Follows sera_dance; playful tease. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+    },
+    {
+      "id": "sera_backroom.cg.explicit",
+      "subject": "sera_backroom",
+      "type": "cg",
+      "variant": "explicit",
       "status": "needed",
       "prompt_template": "cg",
       "adult_verified": false,
@@ -662,13 +706,35 @@
         "pc_default",
         "sera"
       ],
-      "notes": "Follows sera_dance; playful tease. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
     },
     {
       "id": "maelis_after_hours.cg",
       "subject": "maelis_after_hours",
       "type": "cg",
-      "variant": "default",
+      "variant": "suggestive",
+      "status": "selected",
+      "file": "cg/maelis_after_hours__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "neutral",
+      "rating": "suggestive",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "maelis"
+      ],
+      "notes": "Slow, warm, older-partner romance after closing. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+    },
+    {
+      "id": "maelis_after_hours.cg.explicit",
+      "subject": "maelis_after_hours",
+      "type": "cg",
+      "variant": "explicit",
       "status": "needed",
       "prompt_template": "cg",
       "adult_verified": false,
@@ -679,13 +745,35 @@
         "pc_default",
         "maelis"
       ],
-      "notes": "Slow, warm, older-partner romance after closing. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
     },
     {
       "id": "aldina_vigil_night.cg",
       "subject": "aldina_vigil_night",
       "type": "cg",
-      "variant": "default",
+      "variant": "suggestive",
+      "status": "selected",
+      "file": "cg/aldina_vigil_night__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "heroic",
+      "rating": "suggestive",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "aldina"
+      ],
+      "notes": "Follows heroic_oath; tender, devoted. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+    },
+    {
+      "id": "aldina_vigil_night.cg.explicit",
+      "subject": "aldina_vigil_night",
+      "type": "cg",
+      "variant": "explicit",
       "status": "needed",
       "prompt_template": "cg",
       "adult_verified": false,
@@ -696,13 +784,35 @@
         "pc_default",
         "aldina"
       ],
-      "notes": "Follows heroic_oath; tender, devoted. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
     },
     {
       "id": "nyx_pact_sealed.cg",
       "subject": "nyx_pact_sealed",
       "type": "cg",
-      "variant": "default",
+      "variant": "suggestive",
+      "status": "selected",
+      "file": "cg/nyx_pact_sealed__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "evil",
+      "rating": "suggestive",
+      "consent": true,
+      "cast": [
+        "pc_default",
+        "nyx"
+      ],
+      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+    },
+    {
+      "id": "nyx_pact_sealed.cg.explicit",
+      "subject": "nyx_pact_sealed",
+      "type": "cg",
+      "variant": "explicit",
       "status": "needed",
       "prompt_template": "cg",
       "adult_verified": false,
@@ -713,7 +823,291 @@
         "pc_default",
         "nyx"
       ],
-      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Explicit art is produced outside the current generator, then reviewed with the art-bible checklist."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+    },
+    {
+      "id": "heroic_duel.cg",
+      "subject": "heroic_duel",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/heroic_duel__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "heroic",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "aldina",
+        "rhaedric"
+      ],
+      "notes": "Heroic-path climax on the burning palisade."
+    },
+    {
+      "id": "evil_raid.cg",
+      "subject": "evil_raid",
+      "type": "cg",
+      "variant": "default",
+      "status": "selected",
+      "file": "cg/evil_raid__cg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": true,
+      "path": "evil",
+      "rating": "sfw",
+      "cast": [
+        "pc_default",
+        "rhaedric"
+      ],
+      "notes": "Evil path: tax raid on a village. Non-sexual villainy."
+    },
+    {
+      "id": "border_street.scene_bg",
+      "subject": "border_street",
+      "type": "scene_bg",
+      "variant": "afternoon",
+      "status": "selected",
+      "file": "bg/border_street__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg"
+    },
+    {
+      "id": "forest_edge.scene_bg",
+      "subject": "forest_edge",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/forest_edge__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg"
+    },
+    {
+      "id": "inn_room.scene_bg",
+      "subject": "inn_room",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/inn_room__scene_bg__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg"
+    },
+    {
+      "id": "title_screen.ui",
+      "subject": "title_screen",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/title_screen__ui__v1.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "ui_title",
+      "notes": "Upper center left calm for the logo."
+    },
+    {
+      "id": "dialogue_frame.ui",
+      "subject": "dialogue_frame",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/dialogue_frame__ui__v1.png",
+      "size": [
+        1020,
+        464
+      ],
+      "prompt_template": "ui_frame",
+      "nine_slice": [
+        110,
+        70,
+        110,
+        70
+      ],
+      "notes": "Transparent PNG. Name plate at top-left; nine_slice = left, top, right, bottom px margins."
+    },
+    {
+      "id": "icon_d20.ui",
+      "subject": "icon_d20",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_d20__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "icon_moral_die.ui",
+      "subject": "icon_moral_die",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_moral_die__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "icon_charm.ui",
+      "subject": "icon_charm",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_charm__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "icon_stamina.ui",
+      "subject": "icon_stamina",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_stamina__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "icon_reputation.ui",
+      "subject": "icon_reputation",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_reputation__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "icon_gold.ui",
+      "subject": "icon_gold",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/icon_gold__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui_icon_sheet"
+    },
+    {
+      "id": "tamsin.portrait",
+      "subject": "tamsin",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/tamsin/tamsin__portrait__v2.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "faelan.portrait",
+      "subject": "faelan",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/faelan/faelan__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "gorrick.portrait",
+      "subject": "gorrick",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/gorrick/gorrick__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "thalorin.portrait",
+      "subject": "thalorin",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/thalorin/thalorin__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "vesna.bust",
+      "subject": "vesna",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/vesna/vesna__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+    },
+    {
+      "id": "vesna.portrait",
+      "subject": "vesna",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/vesna/vesna__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
     }
   ]
 }

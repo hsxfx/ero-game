@@ -3,18 +3,18 @@ extends RefCounted
 ## Resolves art slot ids through a pack's `art/art_slots.json` (contract: docs/art-slots.md,
 ## schema "ero-game.art_slots/1"). Game data references slot ids, never file paths.
 ##
-## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg | cg.
+## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg | cg | ui.
 ## A bare id (no variant) means the subject's default for that slot.
 ## Fallback order: exact variant -> slot default variant -> `full` of the same subject cropped
 ## (bust/portrait only) -> procedural color-block placeholder. Never fails hard.
 
 const SCHEMA := "ero-game.art_slots/1"
-const TYPES := ["portrait", "bust", "full", "scene_bg", "cg"]
+const TYPES := ["portrait", "bust", "full", "scene_bg", "cg", "ui"]
 ## Types that depict characters and so must be adult_verified before selection.
 const CHARACTER_TYPES := ["portrait", "bust", "full", "cg"]
 const CG_RATINGS := ["sfw", "suggestive", "explicit"]
 ## Which variant name counts as "default" per slot type when no bare-id slot exists.
-const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"]}
+const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"], "ui": ["default"]}
 ## Normalized crop rects inside a 3:4 `full` image used as a stand-in.
 const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6)}
 

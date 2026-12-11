@@ -11,8 +11,23 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `full` | Full-body sprite, character sheet, party screen | 3:4 | 864×1152 (min 768×1024) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
 | `scene_bg` | Location background behind sprites | 16:9 | 1920×1080 target (candidates 1280×720 accepted) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
 | `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 1920×1080 (candidates 1280×720 upscaled) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
+| `ui` | Title screen, dialogue frame, icons | any | Title 1920×1080 jpg; frames/icons transparent PNG (icons 256×256) | Frames carry `nine_slice` = [left, top, right, bottom] px | Transparent (generated on #00FF00, keyed) |
 
-Reserved: `icon` (1:1 item/skill).
+Reserved: `icon` (1:1 item/skill; current icons use `ui`).
+
+### CG variants
+
+A romance beat's bare id (`sera_backroom.cg`) is the selected **non-explicit**
+cut (`rating: suggestive`). The explicit cut is `<beat>.cg.explicit` with
+`status: needed`, and the runtime falls back to the bare id until it exists.
+
+### `ui` generation
+
+Generate UI pieces on a solid `#00FF00` background, then key out only near-pure
+green with a soft ramp and despill the edges. Icons may contain green (leaves,
+potions), so never key all greens. Split icon sheets per cell into 256×256
+transparent PNGs with a small margin. Ids: `icon_<name>.ui`,
+`dialogue_frame.ui`, `title_screen.ui`.
 
 ### `cg` extra fields
 
