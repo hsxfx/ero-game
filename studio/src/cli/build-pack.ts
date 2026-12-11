@@ -12,6 +12,8 @@
 //                         (default: the outline's `playtime:`/`时长:` front matter, else 30 minutes)
 // Usage: npm run pack -- --model <pack dir> [--out <dir>] [--zip <file>]
 //   recompile a pack from its edited _studio/model.json without regenerating anything
+import { zhDiff } from "../i18n/messages";
+import { fail, L, say } from "./out";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { analyzeWithLlm } from "../analyzer/llm";
@@ -41,14 +43,19 @@ function compileModel(dir: string) {
   const zip = arg("zip");
   if (zip) writeFileSync(zip, zipFiles(exp.files, pack.manifest.pack_id));
   const issues = validatePack(pack);
-  for (const e of issues.errors) console.error(`error studio ${e.code} ${e.path}: ${e.message}`);
-  for (const e of exp.report.errors) console.error(`error runtime ${e}`);
-  for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
-  for (const w of exp.style) console.warn(`warning ${w}`);
-  for (const b of exp.balance) console.log(`balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`);
-  console.log(`pack ${exp.runtime.manifest.id} compiled from ${join(dir, STUDIO_DIR, "model.json")} → ${out}`);
+  for (const e of issues.errors) say.error(`error studio ${e.code} ${e.path}: ${e.message}`);
+  for (const e of exp.report.errors) say.error(`error runtime ${e}`);
+  for (const w of exp.report.warnings) say.warn(`warning runtime ${w}`);
+  for (const w of exp.style) say.warn(`warning ${w}`);
+  for (const b of exp.balance) console.log(balanceLine(b));
+  console.log(L(`内容包 ${exp.runtime.manifest.id} 已从 ${join(dir, STUDIO_DIR, "model.json")} 编译 → ${out}`, `pack ${exp.runtime.manifest.id} compiled from ${join(dir, STUDIO_DIR, "model.json")} → ${out}`));
   if (!issues.ok || !exp.report.ok) process.exit(1);
 }
+
+const balanceLine = (b: ReturnType<typeof packToFiles>["balance"][number]) => L(
+  `战斗平衡 ${b.encounter} ${zhDiff(b.difficulty)} 胜率=${(b.winRate * 100).toFixed(1)}% 主角倒地=${(b.pcDownRate * 100).toFixed(1)}% 回合=${b.avgRounds.toFixed(1)}${b.fails.length ? " 不合格" : ""}`,
+  `balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`,
+);
 
 async function main() {
   const modelArg = arg("model");
@@ -105,33 +112,31 @@ async function main() {
     seed, candidates: config.candidates ?? 3, prior,
     ...(keep ? { keep } : {}),
     ...(client ? { generators: createLlmGenerators(client), candidatesByKind: config.llm?.candidates_by_kind ?? { scene: 3, nsfw_beat: 3, art_slot: 1, encounter: 1, creature: 1 } } : {}),
-    onSlot: (t) => { if (client) console.warn(`slot ${t.key}: ${t.fallback ? "fallback to stub" : `candidate ${t.chosen}`} (${t.candidates.filter((c) => !c.valid).length} rejected)`); },
+    onSlot: (t) => { if (client) console.warn(L(`槽位 ${t.key}：${t.fallback ? "退回离线模板" : `采用候选 ${t.chosen}`}（${t.candidates.filter((c) => !c.valid).length} 个未通过）`, `slot ${t.key}: ${t.fallback ? "fallback to stub" : `candidate ${t.chosen}`} (${t.candidates.filter((c) => !c.valid).length} rejected)`)); },
   });
   if (recorder && recordPath && llm === "env") writeFileSync(recordPath, `${JSON.stringify(recorder.fixture, null, 2)}\n`);
-  if (recorder && llm !== "env" && (recorder.misses.length || recorder.drift.length)) console.warn(`recording: ${recorder.misses.length} missing, ${recorder.drift.length} drifted prompts`);
-  if (result.edits.kept.length) console.warn(`kept ${result.edits.kept.length} hand-edited record(s) from ${keepDir}: ${result.edits.kept.join(", ")}`);
-  for (const d of result.edits.dropped) console.warn(`warning: hand-edited ${d} dropped: nothing in the beat sheet generates it any more`);
+  if (recorder && llm !== "env" && (recorder.misses.length || recorder.drift.length)) console.warn(L(`录制文件：缺少 ${recorder.misses.length} 条，提示词变化 ${recorder.drift.length} 条`, `recording: ${recorder.misses.length} missing, ${recorder.drift.length} drifted prompts`));
+  if (result.edits.kept.length) console.warn(L(`保留了 ${keepDir} 里 ${result.edits.kept.length} 条手改记录：${result.edits.kept.join(", ")}`, `kept ${result.edits.kept.length} hand-edited record(s) from ${keepDir}: ${result.edits.kept.join(", ")}`));
+  for (const d of result.edits.dropped) console.warn(L(`警告 手改的 ${d} 已丢弃：节拍表里已经没有生成它的内容`, `warning: hand-edited ${d} dropped: nothing in the beat sheet generates it any more`));
   const exp = packToFiles(result.pack, { existingArt: out ? readExistingArt(out) : undefined, beatSheet: sheet, trace: result.trace, prior });
   if (out) writeFiles(out, exp.files);
   const zip = arg("zip");
   if (zip) writeFileSync(zip, zipFiles(exp.files, result.pack.manifest.pack_id));
-  for (const w of sheet.warnings) console.warn(`analyzer: ${w}`);
-  for (const e of result.issues.errors) console.error(`error studio ${e.code} ${e.path}: ${e.message}`);
-  for (const w of result.issues.warnings) console.warn(`warning studio ${w.code} ${w.path}: ${w.message}`);
-  for (const n of exp.notes) console.warn(`compile: ${n}`);
-  for (const e of exp.report.errors) console.error(`error runtime ${e}`);
-  for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
-  for (const w of exp.style) console.warn(`warning ${w}`);
-  for (const b of exp.balance) console.log(`balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`);
-  if (result.scale?.added.length) console.warn(`playtime: outline ${result.scale.before} min → ${result.scale.after} min; added ${result.scale.added.join("、")}`);
+  for (const w of sheet.warnings) say.warn(`analyzer: ${w}`);
+  for (const e of result.issues.errors) say.error(`error studio ${e.code} ${e.path}: ${e.message}`);
+  for (const w of result.issues.warnings) say.warn(`warning studio ${w.code} ${w.path}: ${w.message}`);
+  for (const n of exp.notes) say.warn(`compile: ${n}`);
+  for (const e of exp.report.errors) say.error(`error runtime ${e}`);
+  for (const w of exp.report.warnings) say.warn(`warning runtime ${w}`);
+  for (const w of exp.style) say.warn(`warning ${w}`);
+  for (const b of exp.balance) console.log(balanceLine(b));
+  if (result.scale?.added.length) console.warn(L(`游玩时长：大纲 ${result.scale.before} 分钟 → ${result.scale.after} 分钟；补充了 ${result.scale.added.join("、")}`, `playtime: outline ${result.scale.before} min → ${result.scale.after} min; added ${result.scale.added.join(", ")}`));
   const pp = exp.playtime;
-  console.log(`playtime estimate=${pp.minutes}min${pp.target ? ` target=${pp.target}min` : ""} scenes=${pp.parts.scenes} checks=${pp.parts.checks} fights=${pp.parts.fights} intimate=${pp.parts.intimate} branches=${pp.parts.branches}`);
+  console.log(L(`游玩时长 预计 ${pp.minutes} 分钟${pp.target ? `，目标 ${pp.target} 分钟` : ""}；场景 ${pp.parts.scenes}、检定 ${pp.parts.checks}、战斗 ${pp.parts.fights}、亲密 ${pp.parts.intimate}、分支 ${pp.parts.branches}`, `playtime estimate=${pp.minutes}min${pp.target ? ` target=${pp.target}min` : ""} scenes=${pp.parts.scenes} checks=${pp.parts.checks} fights=${pp.parts.fights} intimate=${pp.parts.intimate} branches=${pp.parts.branches}`));
   const counts = (["characters", "nodes", "encounters", "items"] as const).map((k) => `${k}=${exp.runtime[k].length}`).join(" ");
-  console.log(`pack ${exp.runtime.manifest.id} seed=${seed} ${counts}${out ? ` → ${out}` : ""}`);
+  const r = exp.runtime;
+  console.log(L(`内容包 ${r.manifest.id} 种子=${seed} 角色 ${r.characters.length}、节点 ${r.nodes.length}、遭遇 ${r.encounters.length}、物品 ${r.items.length}${out ? ` → ${out}` : ""}`, `pack ${r.manifest.id} seed=${seed} ${counts}${out ? ` → ${out}` : ""}`));
   if (!result.issues.ok || !exp.report.ok) process.exit(1);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+main().catch((e) => fail(e));

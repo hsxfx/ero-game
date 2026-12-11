@@ -5,6 +5,7 @@ import { modelToPack, packToFiles, STUDIO_DIR, zipFiles, type ExportResult, type
 import type { ArtManifest, Pack, TableName, Text } from "../ir/types";
 import { isEdited, markEdited } from "../core/edits";
 import { textOf } from "../core/ids";
+import { L } from "../i18n/messages";
 import { runPipeline } from "../pipeline/run";
 import { MIN_CHAPTER_MINUTES } from "../core/playtime";
 import { createLlmGenerators } from "../llm/registry";
@@ -118,7 +119,7 @@ export function textRows(s: Session, sceneId: string): TextRow[] {
   });
   for (const c of pack.tables.checks.filter((x) => scene.nodes.some((n) => n.choices?.some((ch) => ch.check_id === x.id)))) {
     for (const k of ["success", "failure"] as const) {
-      if (c[k].text !== undefined) rows.push({ table: "checks", id: c.id, path: `${k}.text`, label: `${c.id} › ${k === "success" ? "成功" : "失败"}`, text: textOf(c[k].text, lang), edited: isEdited(c) });
+      if (c[k].text !== undefined) rows.push({ table: "checks", id: c.id, path: `${k}.text`, label: `${c.id} › ${k === "success" ? L("成功", "success") : L("失败", "failure")}`, text: textOf(c[k].text, lang), edited: isEdited(c) });
     }
   }
   return rows;

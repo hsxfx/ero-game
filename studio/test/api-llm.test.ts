@@ -48,6 +48,6 @@ describe("api/llm (published Studio's AI route)", () => {
     const ok = new ProxyClient("/api/llm", async () => Response.json({ reply: "好" }));
     expect(await ok.complete({ system: "s", user: "u", key: "k", seed: 1, temperature: 0 })).toBe("好");
     const off = new ProxyClient("/api/llm", async () => Response.json({ error: "not_configured" }, { status: 503 }));
-    await expect(off.complete({ system: "s", user: "u", key: "k", seed: 1, temperature: 0 })).rejects.toThrow(/AI 接口 503：not_configured/);
+    await expect(off.complete({ system: "s", user: "u", key: "k", seed: 1, temperature: 0 })).rejects.toThrow(/AI endpoint 503: not_configured/);
   });
 });

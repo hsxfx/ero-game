@@ -11897,6 +11897,22 @@
      "next": "s09_masque__rowena_dance"
     },
     {
+     "id": "mb_wren",
+     "text": "〔附加·露出〕「跟谁跳都行？」把一副白隼面具扣到葳恩脸上，牵着她走进舞池正中，正好停在罗薇娜的栏杆底下。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "ball_wren_done"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s09_masque__wren_floor"
+    },
+    {
      "id": "mb_leave",
      "text": "把面具放回侍从的托盘上。今夜真正要说的话，不在这里说。",
      "next": "s09_masque__ball_end"
@@ -13049,6 +13065,240 @@
      "next": "s02_city__hub"
     }
    ]
+  },
+  {
+   "id": "s09_masque__wren_floor",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "白隼面具遮住了她的半张脸，只露出嘴和下巴。她低头看了一眼自己那双补过的靴子，又抬头看满厅的白纱和银隼。",
+   "next": "s09_masque__wren_floor__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "ball_wren_done",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__wren_floor__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "老大……混血巷的人，连这扇门都进不来。现在我站在正中间。",
+   "next": "s09_masque__wren_floor__3"
+  },
+  {
+   "id": "s09_masque__wren_floor__3",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "舞池那头，戴银隼半面具的男人靠着柱子，冲你们举了举杯，嘴角一挑，像在说：跳吧，我看着。",
+   "next": "s09_masque__wren_floor__4"
+  },
+  {
+   "id": "s09_masque__wren_floor__4",
+   "type": "intimate",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "他看得见，就让他看。别人只看见两张面具，谁也认不出谁。你想离我近一点，就近一点；不想，我们就规规矩矩跳完这一支，我照样替你听楼上的动静。",
+   "choices": [
+    {
+     "id": "wren_close",
+     "text": "[表演] 手掌贴着她后腰收紧，在满厅的面具中间把她带进怀里：「那就让他看清楚。」",
+     "check": {
+      "id": "chk_masque_perform",
+      "dc": 13,
+      "skill": "performance"
+     },
+     "on_success": {
+      "next": "s09_masque__wren_seen"
+     },
+     "on_failure": {
+      "next": "s09_masque__wren_slip"
+     },
+     "role": "accept"
+    },
+    {
+     "id": "wren_proper",
+     "text": "规规矩矩搭着她的肩，转圈的时候侧过耳朵，听栏杆上的人说话。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": 1
+      }
+     ],
+     "next": "s09_masque__wren_proper_node",
+     "role": "alternate"
+    },
+    {
+     "id": "wren_door",
+     "text": "「你还是去看门吧。」把她的面具摘下来，放回侍从的托盘上。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "wren",
+       "delta": -1
+      }
+     ],
+     "next": "s09_masque__wren_door_node",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "wren"
+   ],
+   "tags": [
+    "public",
+    "teasing",
+    "dance",
+    "mod_side",
+    "mod_exhibition",
+    "mod_observed"
+   ],
+   "beat": "nsfw_mod_wren_masque"
+  },
+  {
+   "id": "s09_masque__wren_seen",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "乐声慢下来。你把她往怀里一带，她的胸口贴上来，隔着借来的薄礼服，心跳一下一下撞着你。\n她踮起脚，下巴搁在你肩上，等你点头。你点了头，她才把嘴唇贴到你颈侧，一路往上，停在耳根。",
+   "next": "s09_masque__wren_seen__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_tower_stair",
+     "value": true
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 2
+    },
+    {
+     "kind": "relationship",
+     "npc": "wren",
+     "delta": 3
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__wren_seen__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "……栏杆上。罗薇娜在说话。别停，老大，转慢一点，我听得见。",
+   "next": "s09_masque__wren_seen__3"
+  },
+  {
+   "id": "s09_masque__wren_seen__3",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "礼服侧面开着一道衩。你的手从衩口探进去，贴着她的大腿外侧往上走，她的膝盖软了一下，靠着你转完了半个圈。\n「弩机后面留葛文一个人就够了。暗梯从柴房上去。」——楼上的声音落下来，正好落在你们两张面具中间。\n柱子边上，银隼面具的男人慢慢鼓了三下掌，转身走开了，像看完了一出好戏。满厅的面具里，没有一个人认出这是谁。",
+   "next": "s09_masque__wren_seen__4"
+  },
+  {
+   "id": "s09_masque__wren_seen__4",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "柴房、暗梯、葛文。记住了。……这一支，我也记住了。",
+   "next": "s09_masque__ball"
+  },
+  {
+   "id": "s09_masque__wren_slip",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "你把她往怀里带得太急，她的靴跟踩住了礼服的下摆，两个人一起趔趄了一步，撞上了旁边一对黑鸦面具。\n她的面具歪了，露出半只烧红的耳朵。楼上那只白隼转过头来，盯了你们一眼。\n葳恩把面具扶正，拽着你退到柱子后面，喘了口气，忽然笑得肩膀直抖。",
+   "next": "s09_masque__wren_slip__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_tower_stair",
+     "value": true
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    },
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 1
+    },
+    {
+     "kind": "relationship",
+     "npc": "wren",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__wren_slip__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "丢人丢到摄政府了。……不过刚才撞过去那一下，我听见了。柴房，暗梯，还有一个叫葛文的。",
+   "next": "s09_masque__ball"
+  },
+  {
+   "id": "s09_masque__wren_proper_node",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "你们一板一眼地跳，她数着拍子，嘴唇动得比脚还快。\n转到栏杆底下的时候，她忽然不数了，眼睛往上一翻。",
+   "next": "s09_masque__wren_proper_node__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_tower_stair",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__wren_proper_node__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "柴房，暗梯，葛文。罗薇娜跟老学士说的。……老大，你踩我脚了。",
+   "next": "s09_masque__ball"
+  },
+  {
+   "id": "s09_masque__wren_door_node",
+   "type": "dialogue",
+   "background": "regent_ballroom.scene_bg",
+   "text": "她点点头，退回门边，背靠着门框站好，像一枚钉回原处的铁钩。\n过了一支曲子，她穿过人群挤回来，压低声音。",
+   "next": "s09_masque__wren_door_node__2",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "knows_tower_stair",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s09_masque__wren_door_node__2",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "regent_ballroom.scene_bg",
+   "text": "门口两个白隼卫在换岗，说今夜暗梯从柴房上去，塔上只留葛文一个。……我就是看门的，老大。看门的什么都听得见。",
+   "next": "s09_masque__ball"
   },
   {
    "id": "s10_tower__approach",

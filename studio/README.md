@@ -34,6 +34,8 @@ CLI:
 
 - `--playtime <30|45m|1h|off>` sets the target playtime (see [Playtime scale](#playtime-scale)). Without it, the outline's `playtime:` / `时长:` front matter applies, else 30 minutes.
 
+**界面语言。** 网页和 CLI 默认输出简体中文：按钮、提示、分析警告、校验/质检/平衡/文风报告和报错信息都会翻译。要用英文，CLI 加 `--lang en` 或设 `STUDIO_LANG=en`，网页在地址后加 `?lang=en`。内容包 id、节点路径、问题代码等标识符保持原样。报告内部仍是英文模板（测试和录制文件依赖它们）；`src/i18n/messages.ts` 在显示时把它们换成中文，`test/ui-i18n.test.ts` 会在新增的消息没有中文时失败。新增界面文字请写成 `L("中文", "English")`，新增报告消息请在 `messages.ts` 里补一条模板。
+
 Builds are deterministic: the same outline, config and seed always give byte-identical files. `manifest.build` records the tool version, seed, generator ids and the outline's SHA-256.
 
 ## Playtime scale

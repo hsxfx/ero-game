@@ -3,6 +3,8 @@
 //             rewrite the fixture's recording (only the primary seed; CI replays it offline)
 //   rehash    keep the recorded replies, refresh their prompt hashes after a deliberate prompt change
 //   requests  write <fixture>/requests.json: every prompt the run would send (for review or hand-authoring)
+import { localize } from "../i18n/messages";
+import { fail, L } from "./out";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { evaluateFixture, runFixture, type Fixture } from "../eval/harness";
@@ -47,17 +49,14 @@ async function main() {
   const summary = await runFixture(fx, config.seed, {}, true, client);
   if (mode === "requests") {
     writeFileSync(join(dir, "requests.json"), `${JSON.stringify(requests.map((r) => ({ key: r.key, system: r.system, user: r.user })), null, 2)}\n`);
-    console.log(`${requests.length} requests → ${join(dir, "requests.json")}`);
+    console.log(L(`${requests.length} 条请求 → ${join(dir, "requests.json")}`, `${requests.length} requests → ${join(dir, "requests.json")}`));
     return;
   }
   writeFileSync(fixturePath, `${JSON.stringify(recording, null, 2)}\n`);
-  console.log(`${mode}: ${Object.keys(recording.entries).length} entries → ${fixturePath}`);
+  console.log(L(`${mode === "record" ? "录制" : "重算哈希"}：${Object.keys(recording.entries).length} 条 → ${fixturePath}`, `${mode}: ${Object.keys(recording.entries).length} entries → ${fixturePath}`));
   const report = await evaluateFixture({ ...fx, llm: recording });
-  for (const i of report.primary.invariants.filter((x) => !x.ok)) console.log(`  ✗ ${i.name}${i.detail ? `: ${i.detail}` : ""}`);
-  console.log(`digest=${summary.digest} rejected=${report.primary.stats.llm?.rejected.join(",") || "none"}`);
+  for (const i of report.primary.invariants.filter((x) => !x.ok)) console.log(`  ✗ ${i.name}${i.detail ? `${L("：", ": ")}${localize(i.detail)}` : ""}`);
+  console.log(L(`摘要=${summary.digest} 未通过=${report.primary.stats.llm?.rejected.join(",") || "无"}`, `digest=${summary.digest} rejected=${report.primary.stats.llm?.rejected.join(",") || "none"}`));
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+main().catch((e) => fail(e));

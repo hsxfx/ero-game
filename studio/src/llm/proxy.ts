@@ -11,7 +11,7 @@ export class ProxyClient implements LlmClient {
       const body = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; retryable?: boolean };
       if (res.ok && typeof body.reply === "string") return body.reply;
       const retryable = res.status === 429 || res.status === 503 && body.error !== "not_configured" || !!body.retryable;
-      if (!retryable || attempt >= 2) throw new LlmError(`AI 接口 ${res.status}：${body.error ?? "无响应"}`, retryable);
+      if (!retryable || attempt >= 2) throw new LlmError(`AI endpoint ${res.status}: ${body.error ?? "no response"}`, retryable);
       await new Promise((r) => setTimeout(r, 1500 * 2 ** attempt));
     }
   }
