@@ -671,7 +671,8 @@ const files = {
 let stale = 0;
 for (const [name, data] of Object.entries(files)) {
   const p = join(outDir, name);
-  const text = `${JSON.stringify(data, null, 1)}\n`;
+  // nodes.json is the bulk of the Web build's index.pck (40 MiB budget), so it ships unindented.
+  const text = `${JSON.stringify(data, null, name === 'nodes.json' ? undefined : 1)}\n`;
   if (CHECK) {
     if (!existsSync(p) || readFileSync(p, 'utf8') !== text) {
       console.error(`stale: ${relative(process.cwd(), p)} (run node tools/pack-export/export.mjs)`);
