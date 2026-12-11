@@ -540,6 +540,63 @@ static func hit_chance(to_hit: int, ac: int) -> float:
 	return clampf((21.0 - (ac - to_hit)) / 20.0, 0.05, 0.95)
 
 
+# --- forecasts for the combat UI (read-only) ---------------------------------------
+
+## Advantage (+1), disadvantage (-1) or neither (0) the attack would most likely roll with.
+## Read-only approximation of Combat._attack_adv, which also spends reactions.
+static func adv_estimate(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> int:
+	var melee := int(atk.get("range", 5)) <= 5
+	var adv := t.has_condition("marked") or a.has_mode(["attack"], "adv") or a.has_condition("invisible")
+	var dis := a.has_mode(["attack"], "dis") or (t.has_condition("dodging") and t.can_take_actions()) or t.has_condition("invisible")
+	for cond in ["unconscious", "paralyzed", "stunned", "restrained", "petrified", "blinded"]:
+		if t.has_condition(cond):
+			adv = true
+	if t.has_condition("prone"):
+		if melee:
+			adv = true
+		else:
+			dis = true
+	for cond in ["poisoned", "prone", "blinded", "restrained", "frightened"]:
+		if a.has_condition(cond):
+			dis = true
+	if not melee and cb.is_engaged(a):
+		dis = true
+	if adv == dis:
+		return 0
+	return 1 if adv else -1
+
+
+## {hit, ev}: chance one swing hits and expected damage of the whole Attack action.
+static func attack_forecast(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
+	var p := hit_chance(cb.attack_to_hit(a, atk), t.ac())
+	match adv_estimate(cb, a, t, atk):
+		1:
+			p = 1.0 - (1.0 - p) * (1.0 - p)
+		-1:
+			p = p * p
+	var per := maxf(Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk), 0.0)
+	return {"hit": p, "ev": p * per * cb.attack_sequence(a, atk).size()}
+
+
+## The foe the PC most likely wants next: their last target while it stands, else the biggest threat.
+static func suggested_target(cb: Combat) -> Creature:
+	var pc := cb.pc()
+	if pc == null:
+		return null
+	var foes := cb.opponents_of(pc)
+	if foes.is_empty():
+		return null
+	var last := cb.by_id(cb.last_target_of.get(pc.id, ""))
+	if last != null and last in foes:
+		return last
+	return _most_threatening(cb, foes)
+
+
+## Party members whose last attack went at `t`.
+static func attackers_on(cb: Combat, t: Creature) -> Array:
+	return cb.living(cb.party()).filter(func(p): return cb.last_target_of.get(p.id, "") == t.id)
+
+
 static func best_attack(cb: Combat, a: Creature, t: Creature) -> Dictionary:
 	if a.attacks.is_empty():
 		return {}

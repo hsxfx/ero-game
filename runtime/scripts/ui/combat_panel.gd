@@ -30,7 +30,7 @@ func _init() -> void:
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(h)
 	var left := ScrollContainer.new()
-	left.custom_minimum_size.x = 420
+	left.custom_minimum_size.x = 580
 	left.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	h.add_child(left)
 	_roster = UiKit.vbox(6)
@@ -71,6 +71,8 @@ func _refresh() -> void:
 			col = "#ffb070"
 		elif l.contains("未命中"):
 			col = "#9a90a8"
+		elif l.contains("投降") or l.contains("认输") or l.contains("收住力道") or l.contains("死战令"):
+			col = "#f0d070"
 		_log.append_text("[color=%s]%s[/color]\n" % [col, l])
 	_log_shown = cb.combat_log.size()
 	_title.text = "战斗 —— %s —— 第 %d 轮" % [cb.encounter.get("name", ""), cb.round_num]
@@ -85,18 +87,68 @@ func _bar(c: Creature) -> ProgressBar:
 	pb.value = c.hp
 	pb.show_percentage = false
 	pb.custom_minimum_size = Vector2(120, 14)
+	pb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if c.is_party():
 		pb.add_theme_stylebox_override("fill", UiKit.style(Color("#5ac08a"), 6, Color.TRANSPARENT, 0))
 	return pb
 
 
+func _row_style(selected: bool, is_cur: bool) -> StyleBoxFlat:
+	if selected:
+		return UiKit.style(Color("#3d1f35"), 8, UiKit.ACCENT, 6)
+	if is_cur:
+		return UiKit.style(Color("#22323a"), 8, UiKit.ACCENT_2, 6)
+	return UiKit.style(Color(0, 0, 0, 0), 8, Color.TRANSPARENT, 6)
+
+
+## Threat per round, the PC's forecast against this foe, who is on it, and its surrender line.
+func _foe_detail(c: Creature, top_threat: float) -> String:
+	var parts: Array = []
+	var th := CompanionAI.threat_of(cb, c)
+	parts.append("%s威胁 %.1f/轮" % ["▲ " if th >= top_threat and th > 0.0 else "", th])
+	var pc := cb.pc()
+	if pc != null and pc.is_conscious() and not pc.attacks.is_empty():
+		var atk := CompanionAI.best_attack(cb, pc, c)
+		var fc := CompanionAI.attack_forecast(cb, pc, c, atk)
+		parts.append("命中 %d%% 期望 %.1f" % [roundi(fc.hit * 100.0), fc.ev])
+	var on: Array = CompanionAI.attackers_on(cb, c)
+	if not on.is_empty():
+		parts.append("◎ " + "、".join(on.map(func(p): return p.name.split("·")[0])))
+	if CompanionAI.surrender_target(cb) == c:
+		parts.append("生命 ≤ %d 投降" % (c.hp - CompanionAI.surrender_gap(cb, c)))
+	return " · ".join(parts)
+
+
+func _select(cid: String) -> void:
+	_selected_target = cid
+	_refresh()
+
+
 func _render_roster() -> void:
 	UiKit.clear(_roster)
 	var cur := cb.current()
+	if cb.is_player_turn() and not cb.opponents_of(cb.pc()).any(func(f): return f.id == _selected_target):
+		var sug := CompanionAI.suggested_target(cb)
+		_selected_target = sug.id if sug != null else ""
+	var top_threat := 0.0
+	for f in cb.living(cb.enemies()):
+		top_threat = maxf(top_threat, CompanionAI.threat_of(cb, f))
 	for cid in cb.order:
 		var c := cb.by_id(cid)
 		var row := UiKit.hbox(8)
 		var is_cur := cur == c and cb.outcome == ""
+		var targetable := not c.is_party() and c.is_conscious() and cb.is_player_turn()
+		var selected := targetable and _selected_target == c.id
+		var frame := PanelContainer.new()
+		frame.add_theme_stylebox_override("panel", _row_style(selected, is_cur))
+		frame.add_child(row)
+		if targetable:
+			frame.mouse_filter = Control.MOUSE_FILTER_STOP
+			frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			frame.tooltip_text = "点击设为目标"
+			frame.gui_input.connect(func(e):
+				if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
+					_select(c.id))
 		row.add_child(UiKit.token(state.pack, c.id.split("#")[0], 44, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious()))
 		var mark := "▶ " if is_cur else ""
 		var status := ""
@@ -115,14 +167,27 @@ func _render_roster() -> void:
 		if c.is_conscious() and not foes.is_empty():
 			status += " ⚔ " + "、".join(foes.map(func(o): return o.name.split(" ")[0]))
 		var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
-		var nm := UiKit.label("%s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(nm)
+		var role := "（%s）" % Zh.role(CompanionAI.role_of(c)) if c.is_party() and c.kind != "pc" else ""
+		var info := UiKit.vbox(2)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var nm := UiKit.label("%s%s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [mark, c.name, role, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
+		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		info.add_child(nm)
+		if not c.is_party() and c.is_conscious():
+			var det := UiKit.label(_foe_detail(c, top_threat), 13, UiKit.HEROIC if selected else UiKit.MUTED, true)
+			det.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			info.add_child(det)
+		row.add_child(info)
 		row.add_child(_bar(c))
-		if not c.is_party() and c.is_conscious() and cb.is_player_turn():
-			var sel := "◉" if _selected_target == c.id else "○"
-			row.add_child(UiKit.button(sel + " 目标", func(): _selected_target = c.id; _refresh(), 100))
-		_roster.add_child(row)
+		if targetable:
+			for ch in row.get_children():
+				ch.mouse_filter = Control.MOUSE_FILTER_PASS
+			var sel := "◉" if selected else "○"
+			var tb := UiKit.button(sel + " 目标", func(): _select(c.id), 84)
+			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(tb)
+		_roster.add_child(frame)
 
 
 func _render_modes() -> void:
@@ -155,7 +220,8 @@ func _target() -> String:
 	for f in foes:
 		if f.id == _selected_target:
 			return _selected_target
-	return foes[0].id if not foes.is_empty() else ""
+	var sug := CompanionAI.suggested_target(cb)
+	return sug.id if sug != null else ""
 
 
 func _render_actions() -> void:
@@ -170,9 +236,14 @@ func _render_actions() -> void:
 		_actions.add_child(UiKit.label("…", 16, UiKit.MUTED))
 		return
 	var pc := cb.current()
+	var tgt := cb.by_id(_target())
 	for atk in pc.attacks:
 		var to_hit := cb.attack_to_hit(pc, atk)
-		var b := UiKit.button("%s (%s, %s)" % [atk.get("name", atk.id), Srd.fmt_mod(to_hit), atk.damage], func(): cb.act_attack(pc, _target(), atk.id); _refresh())
+		var fc_txt := ""
+		if tgt != null:
+			var fc := CompanionAI.attack_forecast(cb, pc, tgt, atk)
+			fc_txt = "｜%d%%，期望 %.1f" % [roundi(fc.hit * 100.0), fc.ev]
+		var b := UiKit.button("%s (%s, %s%s)" % [atk.get("name", atk.id), Srd.fmt_mod(to_hit), atk.damage, fc_txt], func(): cb.act_attack(pc, _target(), atk.id); _refresh())
 		b.disabled = not cb.can_act("action")
 		_actions.add_child(b)
 	_add(UiKit.button("闪避", func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))

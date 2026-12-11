@@ -250,9 +250,11 @@ func _demo_fight(turn_pause: float) -> void:
 		n += 1
 		var cb := combat.cb
 		if cb.is_player_turn():
-			var foes := cb.opponents_of(cb.pc())
-			if not foes.is_empty():
-				cb.act_attack(cb.current(), foes[0].id)
+			combat._refresh()
+			await _wait(turn_pause)
+			var t := combat._target()
+			if t != "":
+				cb.act_attack(cb.current(), t)
 			combat._refresh()
 			await _wait(turn_pause)
 			cb.end_turn()

@@ -415,3 +415,71 @@ func test_ai_fights_end_and_log_is_zh() -> void:
 			if latin.search(stripped) != null:
 				fail("non-zh combat log line: " + l)
 	ok(wins >= 30, "party in mixed modes beats 2 bandits most of the time (won %d/40)" % wins)
+
+
+func test_attack_forecast_accounts_for_disadvantage() -> void:
+	var ctx := _brawl(17)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	var pc := s.pc()
+	var sword: Dictionary = pc.attacks[0]
+	var plain := CompanionAI.attack_forecast(cb, pc, enemies[0], sword)
+	ok(plain.hit > 0.5 and plain.hit < 0.95, "plain hit chance in range (%.2f)" % plain.hit)
+	ok(plain.ev > 0.0, "expected damage")
+	enemies[0].add_condition("dodging")
+	var dodged := CompanionAI.attack_forecast(cb, pc, enemies[0], sword)
+	ok(absf(dodged.hit - plain.hit * plain.hit) < 0.001, "dodging target: disadvantage squares the chance")
+	enemies[0].remove_condition("dodging")
+	enemies[0].add_condition("prone")
+	ok(CompanionAI.attack_forecast(cb, pc, enemies[0], sword).hit > plain.hit, "prone target: melee advantage")
+	ok(not cb.reaction_ready.has("mirelle") or cb.reaction_ready["mirelle"], "forecast spends no reactions")
+
+
+func test_suggested_target_and_attackers_on() -> void:
+	var ctx := _brawl(18)
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	enemies[1].attacks[0].damage = "4d6"
+	eq(CompanionAI.suggested_target(cb).id, enemies[1].id, "no PC target yet: the biggest threat")
+	cb.last_target_of[s.pc_id()] = enemies[0].id
+	cb.last_target_of["lyra"] = enemies[0].id
+	eq(CompanionAI.suggested_target(cb).id, enemies[0].id, "keeps the PC's last target")
+	eq(CompanionAI.attackers_on(cb, enemies[0]).size(), 2, "PC and Lyra are on it")
+	enemies[0].hp = 0
+	enemies[0].dead = true
+	eq(CompanionAI.suggested_target(cb).id, enemies[1].id, "falls back once it drops")
+
+
+func test_combat_panel_renders_threat_and_highlight() -> void:
+	var ctx := new_state(19)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	s.recruit("lyra")
+	r.start("brawl")
+	var panel := CombatPanel.new()
+	var cb := r.make_combat()
+	panel.start(cb, s)
+	var guard := 0
+	while not cb.is_player_turn() and cb.outcome == "" and guard < 20:
+		guard += 1
+		cb.run_until_player()
+	ok(cb.is_player_turn(), "reached the player's turn")
+	panel._refresh()
+	var texts: Array = []
+	var stack: Array = [panel]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Label:
+			texts.append(n.text)
+		elif n is Button:
+			texts.append(n.text)
+		stack.append_array(n.get_children())
+	var all := "\n".join(texts)
+	ok(all.contains("威胁"), "threat numbers shown")
+	ok(all.contains("命中") and all.contains("期望"), "PC forecast shown")
+	ok(all.contains("（治疗）"), "companion role shown")
+	ok(all.contains("◉ 目标"), "a target is preselected")
+	ok(panel._target() == panel._selected_target, "actions use the highlighted target")
+	panel.free()
