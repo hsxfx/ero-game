@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/flags.schema.json",
+  "title": "World-state flags (flags.json). Every flag referenced by an effect or condition must be declared here.",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "flags" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/flag" } }
+  },
+  "$defs": {
+    "flag": {
+      "type": "object",
+      "required": ["id", "type", "default"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "type": { "enum": ["bool", "int", "string"] },
+        "default": { "type": ["boolean", "integer", "string"] },
+        "scope": { "enum": ["chapter", "campaign"], "default": "chapter" },
+        "description": { "type": "string" },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "bool" } } }, "then": { "properties": { "default": { "type": "boolean" } } } },
+        { "if": { "properties": { "type": { "const": "int" } } }, "then": { "properties": { "default": { "type": "integer" } } } },
+        { "if": { "properties": { "type": { "const": "string" } } }, "then": { "properties": { "default": { "type": "string" } } } }
+      ]
+    }
+  }
+}

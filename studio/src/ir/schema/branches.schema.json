@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/branches.schema.json",
+  "title": "Moral branches (branches.json)",
+  "description": "Mutually exclusive decisions. Each group is one decision point; its branches are the options. Committing a branch (effect op=branch) sets the group flag to the branch id and locks the group's other branches forever. Later beats, scenes, choices and adult beats gate on {branch: id} or {path: heroic|evil}.",
+  "type": "object",
+  "required": ["table", "groups", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "branches" },
+    "groups": { "type": "array", "items": { "$ref": "#/$defs/group" } },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/branch" } }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "required": ["id", "beat_id", "title", "flag", "exclusive"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "beat_id": { "$ref": "common.schema.json#/$defs/id", "description": "Beat where the decision is offered." },
+        "title": { "$ref": "common.schema.json#/$defs/text" },
+        "flag": { "$ref": "common.schema.json#/$defs/id", "description": "String flag (default \"\") holding the committed branch id." },
+        "exclusive": { "const": true },
+        "default_branch": { "$ref": "common.schema.json#/$defs/id", "description": "Committed automatically if the beat ends undecided." },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["id", "group_id", "path", "title", "summary", "on_commit"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "group_id": { "$ref": "common.schema.json#/$defs/id" },
+        "path": { "$ref": "common.schema.json#/$defs/path" },
+        "alignment": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/alignmentTag" } },
+        "title": { "$ref": "common.schema.json#/$defs/text" },
+        "summary": { "$ref": "common.schema.json#/$defs/text" },
+        "requires": { "$ref": "common.schema.json#/$defs/condition", "description": "Branch is offered only if this holds (e.g. high charm, evil path so far)." },
+        "on_commit": {
+          "description": "Applied once when committed. Must move the alignment axis or a reputation (numbers, not just flags).",
+          "allOf": [
+            { "$ref": "common.schema.json#/$defs/effects" },
+            {
+              "type": "array",
+              "contains": { "type": "object", "required": ["op"], "properties": { "op": { "enum": ["stat", "relationship"] } } }
+            }
+          ]
+        },
+        "companion_reactions": {
+          "description": "How companions feel about this choice. Positive = approve.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["companion", "delta"],
+            "additionalProperties": false,
+            "properties": {
+              "companion": { "$ref": "common.schema.json#/$defs/id" },
+              "delta": { "type": "integer", "minimum": -10, "maximum": 10, "not": { "const": 0 } },
+              "line": { "$ref": "common.schema.json#/$defs/text" },
+              "leaves_below": { "type": "integer", "description": "Companion leaves the party if their relationship drops below this after the reaction." }
+            }
+          }
+        },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

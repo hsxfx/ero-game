@@ -1,0 +1,135 @@
+import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, MoralWeights, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+
+/** Moral-die request: weights and die; generators write the branch table. */
+export interface MoralRequest {
+  die?: DieSize;
+  weights: MoralWeights;
+}
+
+/**
+ * The beat sheet: the human-editable key-point table between analysis and generation.
+ * The analyzer only fills this; it never writes prose. Generators read it as their
+ * single source of intent, so anything an author edits here wins.
+ */
+export interface BeatSheet {
+  meta: SheetMeta;
+  beats: BeatDraft[];
+  locations: LocationDraft[];
+  npcs: NpcDraft[];
+  companions: CompanionDraft[];
+  warnings: string[];
+}
+
+export interface SheetMeta {
+  title: string;
+  pack_id: string;
+  version: string;
+  language: string;
+  chapter: number;
+  level: number;
+  party_size: number;
+  tone: string[];
+  themes: string[];
+  factions: FactionDraft[];
+}
+
+export interface FactionDraft {
+  id: string;
+  name: string;
+  /** Which path this faction rewards; heroic factions like heroic choices. */
+  favours?: Path;
+}
+
+/** One exclusive decision offered in a beat. */
+export interface BranchRequest {
+  title: string;
+  options: BranchOption[];
+}
+
+export interface BranchOption {
+  path: Path;
+  title: string;
+  alignment: AlignmentTag[];
+}
+
+export interface CheckRequest {
+  skill?: Skill;
+  ability?: Ability;
+  /** Explicit DC wins over difficulty. */
+  dc?: number;
+  difficulty?: "easy" | "medium" | "hard" | "very_hard";
+  label?: string;
+  path?: Path;
+  moral?: MoralRequest;
+}
+
+export interface FightRequest {
+  difficulty: Difficulty;
+  /** Free-form enemy hints, e.g. "bandit x3". */
+  enemies: { hint: string; count?: number }[];
+  tutorial?: boolean;
+  path?: Path;
+}
+
+export interface NsfwRequest {
+  tags: string[];
+  with: string[];
+  mechanic?: NsfwMechanicType;
+  intensity?: number;
+  framing: NsfwFraming;
+  path?: Path;
+  moral?: MoralRequest;
+}
+
+export interface BeatDraft {
+  id: string;
+  order: number;
+  kind: BeatKind;
+  title: string;
+  summary: string;
+  tone: string[];
+  optional: boolean;
+  location_ids: string[];
+  npc_ids: string[];
+  companion_ids: string[];
+  checks: CheckRequest[];
+  fights: FightRequest[];
+  nsfw: NsfwRequest[];
+  flags: string[];
+  notes: string;
+  /** Restrict the whole beat to one path. */
+  path?: Path;
+  /** Beat-level moral die: default for its checks and a moral roll at the beat's end. */
+  moral?: MoralRequest;
+  branches: BranchRequest[];
+  variants: { path: Path; summary: string }[];
+}
+
+export interface LocationDraft {
+  id: string;
+  name: string;
+  kind?: "interior" | "exterior" | "district" | "wilderness" | "dungeon";
+  parent_id?: string;
+  tags: string[];
+}
+
+export interface NpcDraft {
+  id: string;
+  name: string;
+  ancestry?: string;
+  role?: string;
+  age?: number;
+  tags: string[];
+}
+
+export interface CompanionDraft {
+  id: string;
+  name: string;
+  ancestry?: string;
+  class?: SrdClass;
+  roles: CombatRole[];
+  /** Moral leaning; drives companion reactions to branches. */
+  leaning?: Path;
+  age?: number;
+  tags: string[];
+}

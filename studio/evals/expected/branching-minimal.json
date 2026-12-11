@@ -1,0 +1,246 @@
+{
+  "fixture": "branching-minimal",
+  "seed": "branch-1",
+  "digest": "395f817df9937308",
+  "shape": {
+    "slot_keys": [
+      "location:gatehouse",
+      "location:gate_cells",
+      "npc:ilsa",
+      "npc:kerr",
+      "companion:brann",
+      "branch:br_b01_at_the_gate_0_heroic",
+      "branch:br_b01_at_the_gate_0_evil",
+      "branch:br_b01_at_the_gate_0_neutral",
+      "creature:cr_guard",
+      "check:chk_b01_at_the_gate_0",
+      "encounter:enc_b04_through_the_gate_0",
+      "nsfw_beat:nsfw_b02_the_smuggler_s_price_0",
+      "nsfw_beat:nsfw_b03_ilsa_s_thanks_0",
+      "scene:sc_b01_at_the_gate",
+      "scene:sc_b02_the_smuggler_s_price",
+      "scene:sc_b03_ilsa_s_thanks",
+      "scene:sc_b04_through_the_gate",
+      "art_slot:pc_default.portrait",
+      "art_slot:pc_default.bust",
+      "art_slot:pc_default.full",
+      "art_slot:ilsa.portrait",
+      "art_slot:ilsa.bust",
+      "art_slot:kerr.portrait",
+      "art_slot:kerr.bust",
+      "art_slot:brann.portrait",
+      "art_slot:brann.bust",
+      "art_slot:brann.full",
+      "art_slot:gatehouse.scene_bg",
+      "art_slot:gate_cells.scene_bg",
+      "art_slot:nsfw_b02_the_smuggler_s_price_0.cg",
+      "art_slot:nsfw_b03_ilsa_s_thanks_0.cg"
+    ],
+    "ids": {
+      "beats": [
+        "b01_at_the_gate",
+        "b02_the_smuggler_s_price",
+        "b03_ilsa_s_thanks",
+        "b04_through_the_gate"
+      ],
+      "locations": [
+        "gate_cells",
+        "gatehouse"
+      ],
+      "npcs": [
+        "ilsa",
+        "kerr"
+      ],
+      "companions": [
+        "brann"
+      ],
+      "encounters": [
+        "enc_b04_through_the_gate_0"
+      ],
+      "nsfw_beats": [
+        "nsfw_b02_the_smuggler_s_price_0",
+        "nsfw_b03_ilsa_s_thanks_0"
+      ],
+      "scenes": [
+        "sc_b01_at_the_gate",
+        "sc_b02_the_smuggler_s_price",
+        "sc_b03_ilsa_s_thanks",
+        "sc_b04_through_the_gate"
+      ],
+      "bestiary": [
+        "cr_guard"
+      ],
+      "branches": [
+        "br_b01_at_the_gate_0_evil",
+        "br_b01_at_the_gate_0_heroic",
+        "br_b01_at_the_gate_0_neutral"
+      ],
+      "relationships": [
+        "rel_pc_brann",
+        "rel_pc_ilsa",
+        "rel_pc_kerr"
+      ]
+    },
+    "branch_groups": [
+      "bg_b01_at_the_gate_0"
+    ]
+  },
+  "stats": {
+    "counts": {
+      "art_slots": 14,
+      "beats": 4,
+      "bestiary": 1,
+      "branches": 3,
+      "checks": 5,
+      "companions": 1,
+      "encounters": 1,
+      "flags": 13,
+      "locations": 2,
+      "npcs": 2,
+      "nsfw_beats": 2,
+      "relationships": 3,
+      "scenes": 4
+    },
+    "nsfw": {
+      "tags": [
+        "bargain",
+        "drinking",
+        "power_play",
+        "seduction"
+      ],
+      "mechanics": [
+        "check",
+        "resource"
+      ],
+      "framing": [
+        "dark",
+        "warm"
+      ]
+    },
+    "encounters": [
+      {
+        "id": "enc_b04_through_the_gate_0",
+        "difficulty": "hard",
+        "adjusted_xp": 525
+      }
+    ],
+    "moral_dice": 4,
+    "runtime": {
+      "nodes": {
+        "dialogue": 28,
+        "intimate": 2,
+        "combat": 1,
+        "moral": 1,
+        "end": 1
+      },
+      "characters": 5,
+      "hotspots": 3,
+      "moral_tables": [
+        "w0_1_3_d4",
+        "w1_1_4_d6",
+        "w2_2_2_d6"
+      ],
+      "compile_notes": 2
+    },
+    "mean_score": {
+      "art_slot": 0.901,
+      "branch": 0.918,
+      "check": 1,
+      "companion": 1,
+      "creature": 1,
+      "encounter": 0.993,
+      "location": 0.993,
+      "npc": 0.998,
+      "nsfw_beat": 0.975,
+      "scene": 0.86
+    },
+    "fallbacks": 0
+  },
+  "invariants": [
+    {
+      "name": "runtime_pack_valid",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_runtime_warnings",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_consensual",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_full_choice",
+      "ok": true
+    },
+    {
+      "name": "nsfw_proposals_visible",
+      "ok": true
+    },
+    {
+      "name": "runtime_pc_human",
+      "ok": true
+    },
+    {
+      "name": "runtime_exclusive_groups",
+      "ok": true
+    },
+    {
+      "name": "validator_ok",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_warnings",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_analyzer_warnings",
+      "ok": true
+    },
+    {
+      "name": "all_characters_adult",
+      "ok": true
+    },
+    {
+      "name": "protagonist_human_appearance",
+      "ok": true
+    },
+    {
+      "name": "nsfw_numeric_outcomes",
+      "ok": true
+    },
+    {
+      "name": "nsfw_all_consensual",
+      "ok": true
+    },
+    {
+      "name": "dark_nsfw_gated_with_consequences",
+      "ok": true
+    },
+    {
+      "name": "nsfw_reachable_from_scene",
+      "ok": true
+    },
+    {
+      "name": "scenes_reachable",
+      "ok": true
+    },
+    {
+      "name": "branch_groups_have_alternatives",
+      "ok": true
+    },
+    {
+      "name": "branches_committable",
+      "ok": true
+    },
+    {
+      "name": "encounters_in_band",
+      "ok": true
+    }
+  ],
+  "determinism": {
+    "same_seed_identical": true,
+    "alt_seed_same_shape": true,
+    "alt_seed_differs": true
+  }
+}

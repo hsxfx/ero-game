@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/locations.schema.json",
+  "title": "Locations (locations.json)",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "locations" },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/location" } }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "required": ["id", "name", "description", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "description": { "$ref": "common.schema.json#/$defs/text" },
+        "kind": { "enum": ["interior", "exterior", "district", "wilderness", "dungeon"] },
+        "parent_id": { "$ref": "common.schema.json#/$defs/id", "description": "Enclosing location, e.g. a room inside a tavern." },
+        "exits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["to"],
+            "additionalProperties": false,
+            "properties": {
+              "to": { "$ref": "common.schema.json#/$defs/id" },
+              "label": { "$ref": "common.schema.json#/$defs/text" },
+              "requires": { "$ref": "common.schema.json#/$defs/condition" }
+            }
+          }
+        },
+        "ambient_tags": { "type": "array", "items": { "type": "string" } },
+        "rest": { "enum": ["none", "short", "long"], "default": "none", "description": "Which rest the party may take here." },
+        "bg_art_slot": { "$ref": "common.schema.json#/$defs/artSlotRef" },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

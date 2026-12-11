@@ -1,0 +1,30 @@
+{
+  "name": "ero-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Authoring studio for ero-game content packs: outline → beats table → injected generators → pack export.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx src/cli/eval.ts",
+    "eval:update": "tsx src/cli/eval.ts --update",
+    "pack": "tsx src/cli/build-pack.ts",
+    "validate": "tsx src/cli/validate-pack.ts",
+    "example": "tsx src/cli/build-pack.ts --outline evals/fixtures/ch1-elven-border-tavern/outline.md --config evals/fixtures/ch1-elven-border-tavern/config.json --out out/studio_sample_moonlit_cup --zip out/studio_sample_moonlit_cup.zip"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

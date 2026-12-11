@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/companions.schema.json",
+  "title": "Recruitable companions (companions.json). Controlled by follower AI, never by the player directly.",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "companions" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/companion" } }
+  },
+  "$defs": {
+    "companion": {
+      "type": "object",
+      "required": [
+        "id", "name", "ancestry", "adult", "age", "class", "level", "abilities",
+        "hp_max", "ac", "speed", "proficiency_bonus", "saving_throws", "skills",
+        "attacks", "combat_role", "ai", "voice", "motivation", "recruit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "ancestry": { "type": "string" },
+        "adult": { "const": true },
+        "age": { "type": "integer", "minimum": 18, "maximum": 10000 },
+        "apparent_age": { "type": "integer", "minimum": 18, "maximum": 200 },
+        "pronouns": { "type": "string" },
+        "class": {
+          "description": "SRD class id.",
+          "enum": ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]
+        },
+        "background": { "type": "string" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "abilities": { "$ref": "common.schema.json#/$defs/abilityScores" },
+        "hp_max": { "type": "integer", "minimum": 1 },
+        "ac": { "type": "integer", "minimum": 5, "maximum": 30 },
+        "speed": { "type": "integer", "minimum": 0, "description": "Feet per round." },
+        "proficiency_bonus": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "saving_throws": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/ability" } },
+        "skills": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/skill" } },
+        "attacks": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "bestiary.schema.json#/$defs/attack" }
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "level"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/id", "description": "SRD spell id, e.g. 'cure_wounds'." },
+              "level": { "type": "integer", "minimum": 0, "maximum": 9 },
+              "slots_per_long_rest": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "combat_role": {
+          "description": "Follower-AI role tags: tank 坦 / striker 输出 / controller 控 / support 辅.",
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["tank", "striker", "controller", "support"] }
+        },
+        "ai": {
+          "description": "Follower AI tuning. The player issues stance orders (follow/attack/defend); these weights bias target and action choice.",
+          "type": "object",
+          "required": ["default_stance"],
+          "additionalProperties": false,
+          "properties": {
+            "default_stance": { "enum": ["follow", "attack", "defend"] },
+            "target_priority": {
+              "type": "array",
+              "items": { "enum": ["nearest", "lowest_hp", "highest_threat", "caster", "attacking_pc"] }
+            },
+            "heal_threshold": { "type": "number", "minimum": 0, "maximum": 1, "description": "Ally HP fraction under which support companions heal." },
+            "retreat_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "voice": { "$ref": "npcs.schema.json#/$defs/npc/properties/voice" },
+        "motivation": { "$ref": "common.schema.json#/$defs/text" },
+        "banter": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trigger", "line"],
+            "additionalProperties": false,
+            "properties": {
+              "trigger": { "enum": ["combat_start", "low_hp", "victory", "idle", "location_enter", "nsfw_after"] },
+              "location_id": { "$ref": "common.schema.json#/$defs/id" },
+              "line": { "$ref": "common.schema.json#/$defs/text" }
+            }
+          }
+        },
+        "recruit": {
+          "type": "object",
+          "required": ["beat_id"],
+          "additionalProperties": false,
+          "properties": {
+            "beat_id": { "$ref": "common.schema.json#/$defs/id" },
+            "requires": { "$ref": "common.schema.json#/$defs/condition" }
+          }
+        },
+        "relationship_id": { "$ref": "common.schema.json#/$defs/id", "description": "PC↔companion relationship track." },
+        "art_slot_ids": { "$ref": "common.schema.json#/$defs/artSlotRefList" },
+        "nsfw_prefs": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

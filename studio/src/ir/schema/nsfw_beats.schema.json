@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/nsfw_beats.schema.json",
+  "title": "Adult gameplay beats (nsfw_beats.json)",
+  "description": "Studio IR (not the pack format; compiled to runtime `intimate` nodes). Adult scenes are part of the main flow (no toggle). Each beat is a small game: it has a mechanic, may cost a resource, and its outcomes MUST change at least one number (charm/stamina, alignment/reputation, or a modifier 补正). All participants are adults and every beat is consensual (`consent: true`, matching the runtime validator). Evil-path beats use `framing: dark`: consensual but morally dark (manipulation, corruption, power play, sex-for-leverage) with alignment/reputation consequences. Every beat keeps full player choice: the proposal (resolved by a check and the partner's reaction, never hidden), a refusal with consequences, and a non-sexual alternate.",
+  "type": "object",
+  "required": [
+    "table",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "table": {
+      "const": "nsfw_beats"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nsfw_beat"
+      }
+    }
+  },
+  "$defs": {
+    "numericEffects": {
+      "description": "Effect list that contains at least one numeric stat/modifier change.",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/effects"
+        },
+        {
+          "type": "array",
+          "contains": {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "stat",
+                  "modifier",
+                  "relationship"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nsfw_beat": {
+      "type": "object",
+      "required": [
+        "id",
+        "beat_id",
+        "scene_id",
+        "location_id",
+        "title",
+        "participants",
+        "consent",
+        "tags",
+        "mechanic",
+        "outcomes",
+        "refusal",
+        "alternate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "beat_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "scene_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Scene graph that plays this beat."
+        },
+        "location_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "summary": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "participants": {
+          "description": "npc/companion ids besides the PC. All must be adults in their tables.",
+          "$ref": "common.schema.json#/$defs/idList",
+          "minItems": 1
+        },
+        "consent": {
+          "description": "Always true: every participant is an adult who consents. Non-consensual content is not supported.",
+          "const": true
+        },
+        "tags": {
+          "description": "Gameplay-flavour tags used for diversity scoring. Free-form but prefer the vocabulary in docs/content-pack.md.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "mechanic": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "description": "check = single roll; contest = roll against the partner's skill (compiled to a DC); choice = pick an approach, each with its own check/effects; resource = spend stamina/gold for a fixed result.",
+              "enum": [
+                "check",
+                "contest",
+                "choice",
+                "resource"
+              ]
+            },
+            "check_id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "approaches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "label": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  },
+                  "check_id": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "requires": {
+                    "$ref": "common.schema.json#/$defs/condition"
+                  },
+                  "effects": {
+                    "$ref": "common.schema.json#/$defs/effects"
+                  }
+                }
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "check",
+                      "contest"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "check_id"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "choice"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "approaches"
+                ],
+                "properties": {
+                  "approaches": {
+                    "minItems": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "requires": {
+          "$ref": "common.schema.json#/$defs/condition"
+        },
+        "costs": {
+          "description": "Applied when the beat starts, e.g. stamina spend.",
+          "$ref": "common.schema.json#/$defs/effects"
+        },
+        "outcomes": {
+          "type": "object",
+          "required": [
+            "success",
+            "failure"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "object",
+              "required": [
+                "effects"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text"
+                },
+                "effects": {
+                  "$ref": "#/$defs/numericEffects"
+                }
+              }
+            },
+            "failure": {
+              "type": "object",
+              "required": [
+                "effects"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text"
+                },
+                "effects": {
+                  "$ref": "#/$defs/numericEffects"
+                }
+              }
+            }
+          }
+        },
+        "repeatable": {
+          "enum": [
+            "once",
+            "per_long_rest",
+            "always"
+          ],
+          "default": "once"
+        },
+        "art_slot_ids": {
+          "$ref": "common.schema.json#/$defs/artSlotRefList"
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/path"
+        },
+        "branch_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Only playable once this branch is committed."
+        },
+        "victims_faction": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Faction whose reputation drops when a dark beat comes to light."
+        },
+        "moral_die": {
+          "$ref": "common.schema.json#/$defs/moralDie"
+        },
+        "framing": {
+          "description": "warm = affectionate/playful; dark = consensual but morally dark (manipulation, corruption, power play, sex-for-leverage). Dark beats must move alignment or a faction reputation.",
+          "enum": [
+            "warm",
+            "dark"
+          ],
+          "default": "warm"
+        },
+        "refusal": {
+          "description": "The player declines. Always offered; must carry consequences (numeric effects), e.g. the partner's disappointment or a lost opportunity.",
+          "type": "object",
+          "required": [
+            "text",
+            "effects"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "text": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "effects": {
+              "$ref": "#/$defs/numericEffects"
+            }
+          }
+        },
+        "alternate": {
+          "description": "A non-sexual way through the same beat (talk, deal, drink). Always offered alongside the proposal.",
+          "type": "object",
+          "required": [
+            "label",
+            "success",
+            "failure"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "check_id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "success": {
+              "type": "object",
+              "required": [
+                "effects"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text"
+                },
+                "effects": {
+                  "$ref": "#/$defs/numericEffects"
+                }
+              }
+            },
+            "failure": {
+              "type": "object",
+              "required": [
+                "effects"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "$ref": "common.schema.json#/$defs/text"
+                },
+                "effects": {
+                  "$ref": "#/$defs/numericEffects"
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "framing": {
+                "const": "dark"
+              }
+            },
+            "required": [
+              "framing"
+            ]
+          },
+          "then": {
+            "required": [
+              "victims_faction"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -142,6 +142,35 @@
    "additionalProperties": {
     "$ref": "#/$defs/moral_table"
    }
+  },
+  "build": {
+   "type": "object",
+   "description": "Optional provenance written by the Studio exporter (tool, generator versions, seed). Ignored by the runtime; lets a pack be rebuilt byte-for-byte.",
+   "required": [
+    "tool"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "tool": {
+     "type": "string"
+    },
+    "tool_version": {
+     "type": "string"
+    },
+    "seed": {
+     "type": "string"
+    },
+    "generators": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "source_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
   }
  },
  "additionalProperties": false,
@@ -1343,6 +1372,14 @@
      "items": {
       "type": "string"
      }
+    },
+    "role": {
+     "enum": [
+      "accept",
+      "refuse",
+      "alternate"
+     ],
+     "description": "Required on intimate-node choices. accept = take part; refuse = decline (always available, no roll, never routes into an intimate node); alternate = a non-sexual option."
     }
    }
   },

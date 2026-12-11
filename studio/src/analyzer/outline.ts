@@ -1,0 +1,489 @@
+import { slugify, uniqueId } from "../core/ids";
+import { SKILLS, ABILITIES } from "../core/srd";
+import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
+import type {
+  BeatDraft, BeatSheet, BranchOption, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
+} from "./types";
+
+export const ANALYZER_ID = "outline-analyzer@0.1.0";
+
+const KIND_KEYWORDS: [BeatKind, RegExp][] = [
+  ["intro", /\b(intro|opening|arrival)\b|出场|开场|登场/i],
+  ["hook", /\bhook\b|钩子/i],
+  ["recruit", /\b(recruit|joins?)\b|入队|结识/i],
+  ["twist", /\btwist\b|转折/i],
+  ["climax", /\b(climax|boss|showdown)\b|高潮/i],
+  ["resolution", /\b(resolution|ending|epilogue|aftermath)\b|收束|结局|尾声/i],
+  ["side", /\b(side|optional)\b|支线/i],
+];
+const BEAT_KINDS: BeatKind[] = ["intro", "hook", "twist", "climax", "resolution", "side", "recruit"];
+const CLASSES: SrdClass[] = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"];
+const ROLES: CombatRole[] = ["tank", "striker", "controller", "support"];
+const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard", "deadly"];
+const MECHANICS: NsfwMechanicType[] = ["check", "contest", "choice", "resource"];
+
+/** Tags that describe consensual but morally dark adult play; they put a beat on the dark framing. */
+export const DARK_NSFW_TAGS = ["manipulation", "corruption", "power_play", "leverage", "bargain", "temptation"];
+/** Anything that implies absent or compromised consent is rejected: every adult beat is consensual. */
+const NON_CONSENT_RE = /^(non_?con|non_?consensual|dub_?con|dubious|forced|force|rape|captive|prisoner|blackmail|coerc|drugged|unconscious|asleep|sleeping|mind_?control|helpless)/;
+
+interface Tag {
+  type: string;
+  positional: string[];
+  kv: Record<string, string>;
+}
+
+/** `@type(a, b, k=v; k2: v2)` — commas or semicolons separate args; `=` or `:` separate key/value. */
+const TAG_RE = /@([a-z_]+)\(([^)]*)\)/gi;
+const TAG_KEYS = new Set([
+  "tags", "tag", "with", "mechanic", "mode", "intensity", "class", "role", "roles",
+  "ancestry", "age", "kind", "in", "dc", "label", "enemies",
+  "consent", "framing", "path", "leaning", "favours", "title",
+  "good", "grey", "gray", "evil", "die", "moral",
+]);
+/** Tags whose options look like `heroic: text`; only `title` is a key there. */
+const OPTION_TAGS = new Set(["branch", "choice", "variant"]);
+const PATHS: Path[] = ["heroic", "evil", "neutral"];
+const asPath = (v: string | undefined): Path | undefined => (PATHS.includes(v?.toLowerCase() as Path) ? (v!.toLowerCase() as Path) : undefined);
+
+function parseTags(text: string): { tags: Tag[]; stripped: string } {
+  const tags: Tag[] = [];
+  const stripped = text.replace(TAG_RE, (_m, type: string, body: string) => {
+    const tag: Tag = { type: type.toLowerCase(), positional: [], kv: {} };
+    for (const raw of body.split(/[;,，；]/)) {
+      const part = raw.trim();
+      if (!part) continue;
+      const kv = /^([a-z_]+)\s*[=:]\s*(.+)$/i.exec(part);
+      const keys = OPTION_TAGS.has(tag.type) ? new Set(["title"]) : TAG_KEYS;
+      if (kv && keys.has(kv[1]!.toLowerCase())) tag.kv[kv[1]!.toLowerCase().replace("gray", "grey")] = kv[2]!.trim();
+      else tag.positional.push(part);
+    }
+    tags.push(tag);
+    // Keep the display name in the prose so summaries still read naturally.
+    const first = tag.positional[0];
+    return ["loc", "location", "npc", "companion", "pc"].includes(tag.type) && first ? nameAndId(first).name : "";
+  });
+  return { tags, stripped: stripped.replace(/[ \t]{2,}/g, " ").trim() };
+}
+
+/** "Lirael:lirael" → explicit id; "Lirael" → slug. */
+function nameAndId(s: string, prefix = "x"): { name: string; id: string } {
+  const m = /^(.+?):([a-z][a-z0-9_]*)$/.exec(s.trim());
+  if (m) return { name: m[1]!.trim(), id: m[2]! };
+  return { name: s.trim(), id: slugify(s, prefix) };
+}
+
+function splitList(v: string | undefined): string[] {
+  if (!v) return [];
+  return v.split(/[\s/|+&]+/).map((x) => x.trim()).filter(Boolean);
+}
+
+function parseFrontMatter(lines: string[], meta: SheetMeta): void {
+  for (const line of lines) {
+    const m = /^\s*([a-z_]+)\s*[:=]\s*(.+?)\s*$/i.exec(line);
+    if (!m) continue;
+    const key = m[1]!.toLowerCase();
+    const val = m[2]!;
+    switch (key) {
+      case "pack_id": meta.pack_id = slugify(val, "pack"); break;
+      case "version": meta.version = val; break;
+      case "language": case "lang": meta.language = val; break;
+      case "chapter": meta.chapter = Math.max(1, parseInt(val, 10) || 1); break;
+      case "level": meta.level = Math.min(20, Math.max(1, parseInt(val, 10) || 1)); break;
+      case "party_size": case "party": meta.party_size = Math.min(8, Math.max(1, parseInt(val, 10) || 2)); break;
+      case "tone": meta.tone = val.split(/[,，]/).map((s) => s.trim()).filter(Boolean); break;
+      case "themes": meta.themes = val.split(/[,，]/).map((s) => s.trim()).filter(Boolean); break;
+      case "title": meta.title = val; break;
+    }
+  }
+}
+
+function inferKind(title: string, body: string, index: number, total: number): BeatKind {
+  const explicit = /^\[([a-z]+)\]\s*/i.exec(title);
+  if (explicit && BEAT_KINDS.includes(explicit[1]!.toLowerCase() as BeatKind)) return explicit[1]!.toLowerCase() as BeatKind;
+  for (const [kind, re] of KIND_KEYWORDS) if (re.test(title)) return kind;
+  for (const [kind, re] of KIND_KEYWORDS) if (re.test(body)) return kind;
+  if (index === 0) return "intro";
+  if (index === 1) return "hook";
+  if (index === total - 1) return "resolution";
+  if (index === total - 2) return "climax";
+  return "side";
+}
+
+const DIES: DieSize[] = ["d4", "d6", "d8", "d10", "d12", "d20"];
+/** Keys that configure a tag rather than describe its subject. */
+const META_KEYS = new Set(["path", "good", "grey", "evil", "die", "moral", "label", "dc"]);
+
+/** Reads `d8`, `good=3`, `grey=2`, `evil=1` from any tag. Undefined when no moral keys present. */
+function parseMoral(tag: Tag): MoralRequest | undefined {
+  const die = [...tag.positional, tag.kv.die ?? "", tag.kv.moral ?? ""].map((x) => x.trim().toLowerCase()).find((x) => DIES.includes(x as DieSize)) as DieSize | undefined;
+  const has = ["good", "grey", "evil"].some((k) => tag.kv[k] !== undefined);
+  if (!has && !die && !tag.kv.moral) return undefined;
+  const n = (k: string, d: number) => Math.min(20, Math.max(0, parseInt(tag.kv[k] ?? "", 10) || (tag.kv[k] === "0" ? 0 : d)));
+  return { ...(die ? { die } : {}), weights: { good: n("good", 2), grey: n("grey", 2), evil: n("evil", 2) } };
+}
+
+function parseCheck(tag: Tag, warnings: string[], beatTitle: string): CheckRequest {
+  const req: CheckRequest = {};
+  for (const p of [...tag.positional, ...Object.entries(tag.kv).filter(([k]) => !META_KEYS.has(k)).map(([, v]) => v)]) {
+    for (const word of p.toLowerCase().split(/\s+/)) {
+      const w = word.replace(/-/g, "_");
+      if ((SKILLS as string[]).includes(w)) req.skill = w as Skill;
+      else if ((ABILITIES as string[]).includes(w)) req.ability = w as Ability;
+      else if (/^dc\d+$/.test(w)) req.dc = parseInt(w.slice(2), 10);
+      else if (/^\d+$/.test(w)) req.dc = parseInt(w, 10);
+      else if (["easy", "medium", "hard", "very_hard"].includes(w)) req.difficulty = w as CheckRequest["difficulty"];
+    }
+  }
+  if (tag.kv.dc) req.dc = parseInt(tag.kv.dc, 10);
+  if (tag.kv.label) req.label = tag.kv.label;
+  const path = asPath(tag.kv.path);
+  if (path) req.path = path;
+  const moral = parseMoral(tag);
+  if (moral) req.moral = moral;
+  if (!req.skill && !req.ability) warnings.push(`Beat "${beatTitle}": @check without skill/ability; generator will choose.`);
+  return req;
+}
+
+function parseFight(tag: Tag): FightRequest {
+  const req: FightRequest = { difficulty: "medium", enemies: [] };
+  const path = asPath(tag.kv.path);
+  if (path) req.path = path;
+  const parts = [...tag.positional, ...Object.entries(tag.kv).filter(([k]) => !META_KEYS.has(k)).map(([k, v]) => `${k}: ${v}`)];
+  for (const p of parts) {
+    const low = p.toLowerCase().trim();
+    const lead = low.split(/[\s:]+/)[0] ?? "";
+    if (DIFFICULTIES.includes(lead as Difficulty)) {
+      req.difficulty = lead as Difficulty;
+      const rest = p.slice(lead.length).replace(/^[\s:]+/, "");
+      if (rest) req.enemies.push(enemyHint(rest));
+    } else if (low === "tutorial") {
+      req.tutorial = true;
+    } else if (low.startsWith("enemies:") || low.startsWith("enemies =")) {
+      req.enemies.push(enemyHint(p.replace(/^enemies\s*[:=]\s*/i, "")));
+    } else if (low) {
+      req.enemies.push(enemyHint(p));
+    }
+  }
+  return req;
+}
+
+function enemyHint(s: string): { hint: string; count?: number } {
+  const m = /^(.+?)\s*[x×*]\s*(\d+)$/i.exec(s.trim());
+  if (m) return { hint: m[1]!.trim(), count: parseInt(m[2]!, 10) };
+  return { hint: s.trim() };
+}
+
+function isConsentValue(v: string): boolean {
+  return ["true", "yes", "consensual", "enthusiastic", "1"].includes(v.trim().toLowerCase());
+}
+
+function parseNsfw(tag: Tag, resolveChar: (name: string) => string | undefined, warn: (msg: string) => void): NsfwRequest | undefined {
+  if (tag.kv.consent !== undefined && !isConsentValue(tag.kv.consent)) {
+    warn(`@nsfw dropped: consent="${tag.kv.consent}" is not supported; every adult beat is consensual (consent: true).`);
+    return undefined;
+  }
+  const req: NsfwRequest = { tags: [], with: [], framing: "warm" };
+  const path = asPath(tag.kv.path);
+  if (path) req.path = path;
+  const tagsVal = tag.kv.tags ?? tag.kv.tag;
+  req.tags = splitList(tagsVal).map((t) => slugify(t, "tag"));
+  for (const p of tag.positional) if (!DIES.includes(p.trim().toLowerCase() as DieSize)) req.tags.push(slugify(p, "tag"));
+  const rejected = req.tags.filter((t) => NON_CONSENT_RE.test(t));
+  if (rejected.length) {
+    warn(`@nsfw tags removed (non-consensual content is not supported): ${rejected.join(", ")}.`);
+    req.tags = req.tags.filter((t) => !rejected.includes(t));
+  }
+  for (const name of (tag.kv.with ?? "").split(/[\s/|+&]+/).filter(Boolean)) {
+    const id = resolveChar(name);
+    if (id) req.with.push(id);
+  }
+  const mech = (tag.kv.mechanic ?? tag.kv.mode ?? "").toLowerCase();
+  if (MECHANICS.includes(mech as NsfwMechanicType)) req.mechanic = mech as NsfwMechanicType;
+  else if (mech === "rounds") warn(`@nsfw mechanic "rounds" is not supported by the runtime; using "check".`);
+  if (tag.kv.intensity) req.intensity = Math.min(5, Math.max(1, parseInt(tag.kv.intensity, 10) || 2));
+  req.tags = [...new Set(req.tags)];
+  const framing = (tag.kv.framing ?? "").toLowerCase();
+  if (framing === "dark" || framing === "warm") req.framing = framing as NsfwFraming;
+  else if (req.tags.some((t) => DARK_NSFW_TAGS.includes(t))) req.framing = "dark";
+  const moral = parseMoral(tag);
+  if (moral) req.moral = moral;
+  return req;
+}
+
+function emptyMeta(): SheetMeta {
+  return { title: "Untitled chapter", pack_id: "untitled", version: "0.1.0", language: "en", chapter: 1, level: 1, party_size: 2, tone: [], themes: [], factions: [] };
+}
+
+const OPTION_RE = /^(heroic|evil|neutral)(?:\s*\/\s*((?:lawful|chaotic|good|evil)(?:\s*\/\s*(?:lawful|chaotic|good|evil))*))?\s*[:=]\s*(.+)$/i;
+
+/** `@branch(title=Caravan's fate; heroic: Defend it; evil/chaotic: Sell it out)` */
+function parseBranch(tag: Tag, warnings: string[], beatTitle: string): BranchRequest | undefined {
+  const options: BranchOption[] = [];
+  for (const p of tag.positional) {
+    const m = OPTION_RE.exec(p.trim());
+    if (!m) { warnings.push(`Beat "${beatTitle}": @branch option "${p}" needs a heroic:/evil:/neutral: prefix.`); continue; }
+    options.push({
+      path: m[1]!.toLowerCase() as Path,
+      alignment: (m[2] ?? "").toLowerCase().split(/\s*\/\s*/).filter(Boolean) as AlignmentTag[],
+      title: m[3]!.trim(),
+    });
+  }
+  if (options.length < 2) {
+    warnings.push(`Beat "${beatTitle}": @branch needs at least two options; ignored.`);
+    return undefined;
+  }
+  if (!options.some((o) => o.path === "heroic") || !options.some((o) => o.path === "evil")) {
+    warnings.push(`Beat "${beatTitle}": @branch should offer both a heroic and an evil option.`);
+  }
+  return { title: tag.kv.title ?? beatTitle, options };
+}
+
+interface RawBeat {
+  title: string;
+  body: string;
+}
+
+function splitBeats(src: string): { title: string | undefined; front: string[]; beats: RawBeat[] } {
+  const lines = src.replace(/\r\n?/g, "\n").split("\n");
+  let title: string | undefined;
+  const front: string[] = [];
+  const beats: RawBeat[] = [];
+  let cur: RawBeat | undefined;
+  for (const line of lines) {
+    const h1 = /^#\s+(.+)$/.exec(line);
+    const h2 = /^#{2,3}\s+(.+)$/.exec(line);
+    if (h1 && !cur && title === undefined) { title = h1[1]!.trim(); continue; }
+    if (h2) { cur = { title: h2[1]!.trim(), body: "" }; beats.push(cur); continue; }
+    if (cur) cur.body += line + "\n";
+    else front.push(line);
+  }
+  if (beats.length === 0) {
+    // Plain prose: front-matter key lines stay as meta, every paragraph or list item becomes a beat.
+    const body = front.filter((l) => !/^\s*[a-z_]+\s*[:=]/i.test(l)).join("\n");
+    const metaLines = front.filter((l) => /^\s*[a-z_]+\s*[:=]/i.test(l));
+    const chunks = body.split(/\n\s*\n|\n(?=\s*(?:[-*]|\d+[.)])\s)/).map((c) => c.replace(/^\s*(?:[-*]|\d+[.)])\s+/, "").trim()).filter(Boolean);
+    return {
+      title,
+      front: metaLines,
+      beats: chunks.map((c) => {
+        const plain = parseTags(c).stripped;
+        const title = (/^(.{1,60}?)(?:[.。!！?？]|$)/.exec(plain)?.[1] ?? plain).trim();
+        return { title, body: c };
+      }),
+    };
+  }
+  return { title, front, beats };
+}
+
+/**
+ * Deterministic analyzer stub: parses an annotated outline into a BeatSheet.
+ * Supported input: Markdown with `## Beat` headings and inline `@tag(...)`s, plain
+ * paragraphs/list items, or a JSON BeatSheet (partial ok).
+ */
+export function analyzeOutline(src: string): BeatSheet {
+  const trimmed = src.trim();
+  if (trimmed.startsWith("{")) return normalizeSheet(JSON.parse(trimmed) as Partial<BeatSheet>);
+
+  const meta = emptyMeta();
+  const warnings: string[] = [];
+  const { title, front, beats: raw } = splitBeats(src);
+  if (title) meta.title = title;
+  parseFrontMatter(front, meta);
+  if (meta.pack_id === "untitled" && title) meta.pack_id = slugify(title, "pack");
+
+  const locations = new Map<string, LocationDraft>();
+  const npcs = new Map<string, NpcDraft>();
+  const companions = new Map<string, CompanionDraft>();
+  const nameIndex = new Map<string, string>();
+  const beatIds = new Set<string>();
+
+  const resolveChar = (name: string): string | undefined => {
+    const n = name.trim();
+    if (!n) return undefined;
+    if (n === "pc") return "pc";
+    const byName = nameIndex.get(n.toLowerCase());
+    if (byName) return byName;
+    if (npcs.has(n) || companions.has(n)) return n;
+    const slug = slugify(n, "npc");
+    if (npcs.has(slug) || companions.has(slug)) return slug;
+    warnings.push(`Unknown character "${n}" in @nsfw(with=…); declare it with @npc/@companion first.`);
+    return undefined;
+  };
+
+  // First pass registers characters so @nsfw(with=…) can reference later declarations.
+  const parsed = raw.map((rb) => {
+    const t = parseTags(rb.title);
+    const b = parseTags(rb.body);
+    return { rb, tags: [...t.tags, ...b.tags], titleText: t.stripped, summary: b.stripped };
+  });
+  for (const p of parsed) {
+    for (const tag of p.tags) {
+      const first = tag.positional[0];
+      if (!first) continue;
+      if (tag.type === "faction") {
+        const { name, id } = nameAndId(first, "faction");
+        if (!meta.factions.some((f) => f.id === id)) meta.factions.push({ id, name, ...(asPath(tag.kv.favours) ? { favours: asPath(tag.kv.favours) } : {}) });
+        continue;
+      }
+      if (tag.type === "npc" || tag.type === "companion") {
+        const { name, id } = nameAndId(first, tag.type);
+        nameIndex.set(name.toLowerCase(), id);
+        if (tag.type === "npc" && !npcs.has(id) && !companions.has(id)) {
+          npcs.set(id, {
+            id, name,
+            ancestry: tag.kv.ancestry ?? tag.positional[1],
+            role: tag.kv.role ?? tag.positional[2],
+            age: tag.kv.age ? parseInt(tag.kv.age, 10) : undefined,
+            tags: splitList(tag.kv.tags).map((s) => slugify(s, "tag")),
+          });
+        } else if (tag.type === "companion" && !companions.has(id)) {
+          npcs.delete(id);
+          const cls = (tag.kv.class ?? tag.positional.find((x) => CLASSES.includes(x.toLowerCase() as SrdClass)))?.toLowerCase();
+          const roles = splitList(tag.kv.role ?? tag.kv.roles).filter((r): r is CombatRole => ROLES.includes(r as CombatRole));
+          companions.set(id, {
+            id, name,
+            ancestry: tag.kv.ancestry,
+            class: CLASSES.includes(cls as SrdClass) ? (cls as SrdClass) : undefined,
+            roles,
+            ...(asPath(tag.kv.leaning) ? { leaning: asPath(tag.kv.leaning) } : {}),
+            age: tag.kv.age ? parseInt(tag.kv.age, 10) : undefined,
+            tags: splitList(tag.kv.tags).map((s) => slugify(s, "tag")),
+          });
+        }
+      }
+    }
+  }
+
+  const beats: BeatDraft[] = [];
+  let lastLocation: string | undefined;
+  parsed.forEach((p, i) => {
+    const titleClean = p.titleText.replace(/^\[[a-z]+\]\s*/i, "").trim() || `Beat ${i + 1}`;
+    const kind = inferKind(p.rb.title, p.rb.body, i, parsed.length);
+    const id = uniqueId(slugify(`b${String(i + 1).padStart(2, "0")}_${titleClean}`, "beat").slice(0, 40), beatIds);
+    const beat: BeatDraft = {
+      id, order: i, kind, title: titleClean, summary: p.summary || titleClean,
+      tone: [], optional: kind === "side", location_ids: [], npc_ids: [], companion_ids: [],
+      checks: [], fights: [], nsfw: [], flags: [], notes: "", branches: [], variants: [],
+    };
+    for (const tag of p.tags) {
+      const first = tag.positional[0];
+      switch (tag.type) {
+        case "loc": case "location": {
+          if (!first) break;
+          const { name, id: lid } = nameAndId(first, "loc");
+          if (!locations.has(lid)) {
+            const kindArg = (tag.kv.kind ?? tag.positional[1])?.toLowerCase();
+            locations.set(lid, {
+              id: lid, name,
+              kind: (["interior", "exterior", "district", "wilderness", "dungeon"] as const).find((k) => k === kindArg),
+              parent_id: tag.kv.in ? nameAndId(tag.kv.in, "loc").id : undefined,
+              tags: splitList(tag.kv.tags).map((s) => slugify(s, "tag")),
+            });
+          }
+          if (!beat.location_ids.includes(lid)) beat.location_ids.push(lid);
+          break;
+        }
+        case "npc": case "companion": {
+          if (!first) break;
+          const { id: cid } = nameAndId(first, tag.type);
+          if (companions.has(cid)) { if (!beat.companion_ids.includes(cid)) beat.companion_ids.push(cid); }
+          else if (!beat.npc_ids.includes(cid)) beat.npc_ids.push(cid);
+          break;
+        }
+        case "check": beat.checks.push(parseCheck(tag, warnings, titleClean)); break;
+        case "fight": case "encounter": beat.fights.push(parseFight(tag)); break;
+        case "nsfw": case "adult": {
+          const n = parseNsfw(tag, resolveChar, (m) => warnings.push(`Beat "${titleClean}": ${m}`));
+          if (n) beat.nsfw.push(n);
+          break;
+        }
+        case "branch": case "choice": { const br = parseBranch(tag, warnings, titleClean); if (br) beat.branches.push(br); break; }
+        case "path": { const pth = asPath(first); if (pth) beat.path = pth; break; }
+        case "variant":
+          for (const p of tag.positional) {
+            const m = /^(heroic|evil|neutral)\s*[:=]\s*(.+)$/i.exec(p.trim());
+            if (m) beat.variants.push({ path: m[1]!.toLowerCase() as Path, summary: m[2]!.trim() });
+          }
+          break;
+        case "faction": break;
+        case "moral": { const md = parseMoral(tag) ?? { weights: { good: 2, grey: 2, evil: 2 } }; beat.moral = md; break; }
+        case "flag": for (const f of tag.positional) beat.flags.push(slugify(f, "flag")); break;
+        case "tone": beat.tone.push(...tag.positional); break;
+        case "kind": if (first && BEAT_KINDS.includes(first as BeatKind)) beat.kind = first as BeatKind; break;
+        case "optional": beat.optional = true; break;
+        case "note": beat.notes += tag.positional.join(", "); break;
+        default: warnings.push(`Beat "${titleClean}": unknown tag @${tag.type}(…) ignored.`);
+      }
+    }
+    for (const n of beat.nsfw) {
+      if (!n.path && beat.path) n.path = beat.path;
+      if (n.path === "evil") n.framing = "dark";
+    }
+    if (beat.location_ids.length === 0) {
+      if (lastLocation) beat.location_ids.push(lastLocation);
+      else {
+        const lid = slugify(meta.title, "loc");
+        locations.set(lid, { id: lid, name: meta.title, tags: [] });
+        beat.location_ids.push(lid);
+        warnings.push(`Beat "${titleClean}": no @loc; created default location "${lid}".`);
+      }
+    }
+    lastLocation = beat.location_ids[0];
+    if (beat.kind === "recruit" && beat.companion_ids.length === 0) {
+      warnings.push(`Beat "${titleClean}" is a recruit beat but names no @companion.`);
+    }
+    beats.push(beat);
+  });
+
+  if (beats.length === 0) warnings.push("Outline produced no beats.");
+  if (!beats.some((b) => b.fights.length > 0)) warnings.push("No @fight in outline; Runtime minimum needs at least one encounter.");
+  if (!beats.some((b) => b.nsfw.length > 0)) warnings.push("No @nsfw beat in outline; chapter goal expects at least one adult side line with stat effects.");
+  if (companions.size === 0) warnings.push("No @companion declared; chapter goal expects a recruitable companion.");
+  if (!beats.some((b) => b.branches.some((br) => br.options.some((o) => o.path === "heroic") && br.options.some((o) => o.path === "evil")))) {
+    warnings.push("No @branch with both heroic and evil options; the design expects mutually exclusive moral paths.");
+  }
+
+  return {
+    meta,
+    beats,
+    locations: [...locations.values()],
+    npcs: [...npcs.values()],
+    companions: [...companions.values()],
+    warnings,
+  };
+}
+
+/** Fill defaults on a (possibly hand-edited or JSON-imported) sheet. */
+export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
+  const meta = { ...emptyMeta(), ...(input.meta ?? {}) };
+  const beats = (input.beats ?? []).map((b, i): BeatDraft => ({
+    id: b.id ?? `b${String(i + 1).padStart(2, "0")}`,
+    order: b.order ?? i,
+    kind: b.kind ?? "side",
+    title: b.title ?? `Beat ${i + 1}`,
+    summary: b.summary ?? b.title ?? "",
+    tone: b.tone ?? [],
+    optional: b.optional ?? b.kind === "side",
+    location_ids: b.location_ids ?? [],
+    npc_ids: b.npc_ids ?? [],
+    companion_ids: b.companion_ids ?? [],
+    checks: b.checks ?? [],
+    fights: b.fights ?? [],
+    nsfw: b.nsfw ?? [],
+    flags: b.flags ?? [],
+    notes: b.notes ?? "",
+    ...(b.path ? { path: b.path } : {}),
+    ...(b.moral ? { moral: b.moral } : {}),
+    branches: b.branches ?? [],
+    variants: b.variants ?? [],
+  })).map((b) => ({ ...b, nsfw: b.nsfw.map((n) => ({ ...n, framing: n.framing ?? "warm" })) }));
+  return {
+    meta,
+    beats,
+    locations: (input.locations ?? []).map((l) => ({ ...l, tags: l.tags ?? [] })),
+    npcs: (input.npcs ?? []).map((n) => ({ ...n, tags: n.tags ?? [] })),
+    companions: (input.companions ?? []).map((c) => ({ ...c, roles: c.roles ?? [], tags: c.tags ?? [] })),
+    warnings: input.warnings ?? [],
+  };
+}

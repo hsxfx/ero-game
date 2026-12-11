@@ -1,0 +1,54 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { modelToPack, PENDING_ART_FILE, STUDIO_DIR, type StudioModel } from "../export/pack-files";
+import type { ArtManifest, Pack } from "../ir/types";
+import type { RtManifest, RuntimePack } from "../runtime/types";
+import { RUNTIME_COLLECTIONS } from "../runtime/types";
+
+const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Record<string, unknown>;
+
+/** Load a pack folder the way the runtime does: manifest, then every file in manifest.content, merged. */
+export function readRuntimeDir(dir: string): { pack: RuntimePack; docs: Record<string, unknown> } {
+  const manifest = readJson(join(dir, "manifest.json")) as unknown as RtManifest;
+  const docs: Record<string, unknown> = { "manifest.json": manifest };
+  const pack = { manifest, characters: [], chapters: [], nodes: [], encounters: [], items: [] } as RuntimePack;
+  for (const k of RUNTIME_COLLECTIONS) {
+    const inline = (manifest as unknown as Record<string, unknown>)[k];
+    if (Array.isArray(inline)) (pack[k] as unknown[]).push(...inline);
+  }
+  for (const f of manifest.content ?? []) {
+    const doc = readJson(join(dir, f));
+    docs[f] = doc;
+    for (const k of RUNTIME_COLLECTIONS) if (Array.isArray(doc[k])) (pack[k] as unknown[]).push(...(doc[k] as unknown[]));
+  }
+  const art = readExistingArt(dir);
+  if (art) docs["art/art_slots.json"] = art;
+  return { pack, docs };
+}
+
+/** Reopen the Studio model saved next to an exported pack, if there is one. */
+export function readStudioModel(dir: string): Pack | undefined {
+  const p = join(dir, STUDIO_DIR, "model.json");
+  if (!existsSync(p)) return undefined;
+  const pending = join(dir, PENDING_ART_FILE);
+  const pendingArt = existsSync(pending) ? (readJson(pending).slots as ArtManifest["slots"]) : [];
+  return modelToPack(JSON.parse(readFileSync(p, "utf8")) as StudioModel, readExistingArt(dir), pendingArt);
+}
+
+export function readExistingArt(dir: string): ArtManifest | undefined {
+  const p = join(dir, "art", "art_slots.json");
+  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as ArtManifest) : undefined;
+}
+
+export function writeFiles(dir: string, files: Record<string, string>): void {
+  for (const [rel, text] of Object.entries(files)) {
+    const p = join(dir, rel);
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, text);
+  }
+}
+
+export function arg(name: string, fallback?: string): string | undefined {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 ? process.argv[i + 1] : fallback;
+}

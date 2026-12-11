@@ -1,0 +1,81 @@
+# Studio
+
+TypeScript tool that turns a chapter outline into a content pack the Godot runtime loads. The output targets the one shared contract in [`packs/schema/`](../packs/schema/README.md); Studio has no schema of its own on disk.
+
+```
+outline.md ──analyze──▶ beat sheet ──plan + generators──▶ Studio model (IR) ──compile──▶ packs/<pack_id>/
+                         (editable)    (seeded, injectable)    (_studio/model.json)        runtime JSON + art_slots
+```
+
+## Quick start
+
+```bash
+cd studio
+npm ci
+npm run example          # regenerates packs/ch01_elven_border_tavern from the golden fixture
+npm run validate -- ../packs/ch01_elven_border_tavern
+npm test && npm run typecheck && npm run eval
+```
+
+CLI:
+
+- `npm run pack -- --outline <file> [--config <json>] [--seed <s>] [--out <dir>] [--zip <file>] [--sheet <beat-sheet.json>]` builds a pack. `--sheet` starts from an edited beat sheet instead of an outline. The command prints compile notes and validation results, and exits 1 on any error.
+- `npm run validate -- <pack dir>` runs the `packs/schema` JSON Schemas, a port of `runtime/scripts/pack/pack_validator.gd`, and the IR validator when `_studio/model.json` exists.
+- `npm run eval` checks the fixtures in `evals/fixtures/` against invariants and snapshots. After an intended output change, run `npm run eval:update`.
+
+Builds are deterministic: the same outline, config and seed always give byte-identical files. `manifest.build` records the tool version, seed, generator ids and the outline's SHA-256.
+
+## Outline grammar
+
+A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level`, `party_size`, `tone`, `themes`, `language`), then one `## [kind] Title` heading per beat. Beat kinds: `intro`, `hook`, `recruit`, `side`, `climax`, `outro` and the others in `BEAT_KINDS`. Inside a beat, inline tags take `@tag(a, b, key=value; key2: value2)`:
+
+| Tag | Meaning |
+| --- | --- |
+| `@loc(Name:id, interior, in=parent)` | location |
+| `@npc(Name:id, ancestry, role, age=N)` / `@companion(Name:id, class=…, leaning=heroic, age=N)` | characters; every character must be 18 or older |
+| `@faction(Name:id, favours=heroic\|evil)` | reputation faction |
+| `@check(skill DC12 \| easy/medium/hard, label=…, good=…, evil=…)` | 5e skill check, optionally with moral-die weights |
+| `@fight(…)` / `@encounter(…)` | combat |
+| `@branch(title=…; heroic: …; evil/chaotic: …)` | exclusive heroic/evil choice (alignment tags after `/`) |
+| `@path(heroic\|evil)` | beat that only opens on that path |
+| `@variant(heroic: …; evil: …)` | path-specific summary |
+| `@moral(d6, good=2, grey=2, evil=2)` | moral modifier die beside the beat's checks |
+| `@nsfw(tags; with=Name; mechanic=choice\|check\|contest; intensity=1-5; framing=warm\|dark)` | consensual adult beat |
+| `@flag(id)`, `@optional`, `@tone(…)`, `@note(…)` | misc |
+
+A plain prose outline or a JSON beat sheet also works; the analyzer fills in gaps and reports warnings.
+
+### Adult content rules
+
+- Everything is consensual: intimate nodes carry `consent: true`. The analyzer drops non-consent tags such as `captive` or `forced`, along with any `consent=` value other than consensual, and warns.
+- Evil paths use non-sexual villainy plus dark-but-consensual framing (`manipulation`, `corruption`, `power_play`, `leverage`, `bargain`, `temptation`). Dark beats are gated to the evil path and must carry alignment and reputation consequences.
+- Every intimate beat keeps full player choice. The player can always propose (`role: "accept"`), and a check plus the NPC's reaction decides the result. The player can also refuse, which has consequences (`role: "refuse"`), or take a non-sexual alternate path (`role: "alternate"`). Locked proposals stay visible (`show_locked`). Both the schema and the validators enforce this.
+
+## Pack output
+
+`compile.ts` maps the IR onto runtime collections:
+
+- **Flow.** The first scene is `chapter.entry_node`. Every later scene is a map hotspot, unlocked by the previous main beat's flag and gated by path. Scenes end with `next: ""`, which returns the player to the map. The final main scene ends on an `end` node.
+- **Morality.** The `good_evil` and `law_chaos` alignment axes and `rep_<faction>` all run on ±100. Branch choices compile to `exclusive` groups. Moral-die weights compile to named band tables `w{good}_{grey}_{evil}_{die}` in `manifest.moral_tables`, fitted to the runtime's signed die. The runtime adds `trunc(alignment / 25)` to the roll.
+- **Studio state.** `_studio/model.json` holds the editable IR and `_studio/beat_sheet.json` the analyzed outline. The runtime and `validate_pack.py` ignore `_studio/`.
+- **Art.** `art/art_slots.json` (`ero-game.art_slots/1`) is merged append-only, so artist edits survive regeneration. Slot ids are `<subject>.<type>[.<variant>]`.
+- **Attribution.** `ATTRIBUTION.md` is a copy of the repo-root SRD 5.1 notice. The root file is canonical.
+
+Some IR constructs have no exact runtime equivalent. The compiler emits the closest match and lists a note: switch nodes, contest checks, conditional advantage, crits, `stat_bonus`, moral-die shifts, numeric flag comparisons and flag `add`.
+
+## Generators
+
+`src/generators/contracts.ts` defines one slot per content kind (world, characters, scene, mechanics, moral tables, prompts). The deterministic stubs in `generators/stub/` are the default. `createLlmGenerator(kind, client)` in `generators/llm.ts` builds a schema-checked LLM slot from any `LlmClient`; inject it through `PipelineOptions.generators`. Studio generates several candidates per slot and keeps the best by `scoring/scorers.ts`.
+
+## Layout
+
+```
+src/analyzer/    outline → beat sheet
+src/pipeline/    plan + run (seeded RNG, candidate scoring)
+src/generators/  slot contracts, stubs, LLM adapter
+src/ir/          Studio model types, IR schemas, IR validator
+src/runtime/     runtime pack types, compiler, validator port
+src/export/      file layout, art merge, zip
+src/eval/        fixture harness
+evals/           fixtures (outline + config with fixed seeds) and expected snapshots
+```

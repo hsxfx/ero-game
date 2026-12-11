@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/npcs.schema.json",
+  "title": "Non-player characters (npcs.json). All are adults.",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "npcs" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/npc" } }
+  },
+  "$defs": {
+    "npc": {
+      "type": "object",
+      "required": ["id", "name", "ancestry", "adult", "age", "role", "motivation", "voice"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "ancestry": { "type": "string", "description": "Pack-defined ancestry label, e.g. 'elf', 'human', 'half_orc'." },
+        "adult": { "const": true },
+        "age": { "type": "integer", "minimum": 18, "maximum": 10000 },
+        "apparent_age": {
+          "description": "How old the character looks. Must also be adult.",
+          "type": "integer", "minimum": 18, "maximum": 200
+        },
+        "pronouns": { "type": "string" },
+        "role": { "type": "string", "description": "Narrative role, e.g. 'tavern_keeper', 'informant'." },
+        "motivation": { "$ref": "common.schema.json#/$defs/text" },
+        "secret": { "$ref": "common.schema.json#/$defs/text" },
+        "voice": {
+          "type": "object",
+          "required": ["style"],
+          "additionalProperties": false,
+          "properties": {
+            "style": { "type": "string" },
+            "sample_lines": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" } }
+          }
+        },
+        "home_location_id": { "$ref": "common.schema.json#/$defs/id" },
+        "stat_block_id": { "$ref": "common.schema.json#/$defs/id", "description": "Bestiary entry if this NPC can fight." },
+        "attitude": { "enum": ["hostile", "unfriendly", "indifferent", "friendly", "helpful"], "default": "indifferent" },
+        "art_slot_ids": { "$ref": "common.schema.json#/$defs/artSlotRefList" },
+        "nsfw_prefs": {
+          "description": "Gameplay tags this character participates in (see nsfw_beats.tags).",
+          "type": "array", "items": { "type": "string" }
+        },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

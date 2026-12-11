@@ -15,7 +15,11 @@ packs/<pack_id>/
   encounters.json
   items.json
   art/art_slots.json     # art slot manifest + images
+  ATTRIBUTION.md         # copy of the repo-root SRD 5.1 notice (the root file is canonical)
+  _studio/               # optional Studio working state; ignored by the runtime and the validator
 ```
+
+`manifest.build` (optional) records provenance for generated packs: `{tool, tool_version, seed, generators, source_sha256}`.
 
 Collections, merged in order (manifest inline first): `characters`, `chapters`, `nodes`, `encounters`, `items`, `rules_entries`, `factions`. A pack can also be a single JSON file or a zip with `manifest.json` at its root.
 
@@ -27,9 +31,13 @@ Collections, merged in order (manifest inline first): `characters`, `chapters`, 
 - every node, encounter, item, companion, faction, moral table and wiki reference resolves
 - selected character art is `adult_verified: true`
 
+## Intimate beats keep full player choice
+
+Each intimate beat offers at least an `role: "accept"` choice (the proposal; its check and the NPC's reaction decide the outcome), an `role: "refuse"` choice with consequence `effects`, and an `role: "alternate"` non-sexual path. Never hide the proposal because a check might fail; show it locked instead. Refuse is always available (no `requires`, check or moral roll) and never routes into an intimate node. Aftermath nodes that only continue the scene are `dialogue`, not `intimate`.
+
 ## Nodes
 
-`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`) and `stamina_cost`. Text may use `{pc}` and `{<character_id>}` placeholders.
+`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost` and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
 Checks: `{skill | ability | save, dc, actor: pc|party_best|<id>, target: <npc for social bonuses>, advantage, group, passive, moral}`. A DC can be a number or an SRD name (`easy`, `medium`, `hard`...).
 

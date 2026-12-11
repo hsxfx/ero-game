@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/bestiary.schema.json",
+  "title": "Creature stat blocks (bestiary.json), 5e SRD-compatible",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "bestiary" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/creature" } }
+  },
+  "$defs": {
+    "attack": {
+      "type": "object",
+      "required": ["id", "name", "kind", "to_hit", "damage", "damage_type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "kind": { "enum": ["melee", "ranged", "spell"] },
+        "to_hit": { "type": "integer", "minimum": -5, "maximum": 20 },
+        "reach_ft": { "type": "integer", "minimum": 0 },
+        "range_ft": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "damage": { "$ref": "common.schema.json#/$defs/dice" },
+        "damage_type": {
+          "enum": ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]
+        },
+        "save": {
+          "description": "For save-based attacks instead of to-hit rolls.",
+          "type": "object",
+          "required": ["ability", "dc"],
+          "additionalProperties": false,
+          "properties": {
+            "ability": { "$ref": "common.schema.json#/$defs/ability" },
+            "dc": { "type": "integer", "minimum": 5, "maximum": 30 },
+            "half_on_success": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "creature": {
+      "type": "object",
+      "required": ["id", "name", "size", "type", "cr", "xp", "ac", "hp", "hp_dice", "speed", "abilities", "attacks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "size": { "enum": ["tiny", "small", "medium", "large", "huge", "gargantuan"] },
+        "type": { "type": "string" },
+        "cr": { "enum": ["0", "1/8", "1/4", "1/2", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] },
+        "xp": { "type": "integer", "minimum": 0 },
+        "ac": { "type": "integer", "minimum": 5, "maximum": 30 },
+        "hp": { "type": "integer", "minimum": 1 },
+        "hp_dice": { "$ref": "common.schema.json#/$defs/dice" },
+        "speed": { "type": "integer", "minimum": 0 },
+        "abilities": { "$ref": "common.schema.json#/$defs/abilityScores" },
+        "saving_throws": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "skills": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "attacks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/attack" } },
+        "multiattack": { "type": "integer", "minimum": 1, "default": 1 },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/id" },
+              "text": { "$ref": "common.schema.json#/$defs/text" }
+            }
+          }
+        },
+        "srd_source": {
+          "description": "If adapted from an SRD 5.1 stat block, the SRD creature name (for attribution).",
+          "type": "string"
+        },
+        "art_slot_ids": { "$ref": "common.schema.json#/$defs/artSlotRefList" },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

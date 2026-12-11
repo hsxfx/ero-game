@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/manifest.schema.json",
+  "title": "Content pack manifest (manifest.json)",
+  "type": "object",
+  "required": [
+    "format",
+    "schema_version",
+    "pack_id",
+    "version",
+    "title",
+    "language",
+    "content",
+    "entry",
+    "protagonist",
+    "stat_defs",
+    "files",
+    "attribution",
+    "morality",
+    "moral_die"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "ero-pack"
+    },
+    "schema_version": {
+      "description": "Major version of this schema. Runtimes refuse packs with a different major.",
+      "const": 1
+    },
+    "pack_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "version": {
+      "description": "Semver of the pack content itself.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      }
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "rating",
+        "all_characters_adult"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rating": {
+          "const": "adult"
+        },
+        "all_characters_adult": {
+          "const": true
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "title"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "level_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        }
+      }
+    },
+    "entry": {
+      "description": "Where a new game starts.",
+      "type": "object",
+      "required": [
+        "scene",
+        "location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "location": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "protagonist": {
+      "description": "Constraints on the player character. The PC is created in the runtime, not stored in the pack.",
+      "type": "object",
+      "required": [
+        "allowed_ancestries",
+        "appearance",
+        "start_level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "allowed_ancestries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "human",
+              "tiefling_bloodline"
+            ]
+          }
+        },
+        "appearance": {
+          "const": "human"
+        },
+        "default_ancestry": {
+          "enum": [
+            "human",
+            "tiefling_bloodline"
+          ]
+        },
+        "start_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "starting_stats": {
+          "description": "Initial values for custom stats, overriding stat_defs defaults.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "stat_defs": {
+      "description": "Custom (non-5e) stats the pack uses, e.g. charm, stamina. Effects with op=stat must reference one of these.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "min",
+          "max",
+          "default"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "default": {
+            "type": "integer"
+          },
+          "kind": {
+            "description": "'resource' is spent and refilled (stamina); 'score' accumulates (charm); 'alignment' is a moral axis (positive = heroic); 'reputation' is standing with one faction.",
+            "enum": [
+              "resource",
+              "score",
+              "alignment",
+              "reputation"
+            ],
+            "default": "score"
+          },
+          "recovers_on": {
+            "description": "For resources: when they refill to max.",
+            "enum": [
+              "short_rest",
+              "long_rest",
+              "never"
+            ]
+          },
+          "roll_bonus": {
+            "description": "Optional: this stat adds floor((value - pivot) / step) to the listed roll families.",
+            "type": "object",
+            "required": [
+              "applies_to",
+              "pivot",
+              "step"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "applies_to": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/modifierKey"
+                }
+              },
+              "pivot": {
+                "type": "integer"
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_bonus": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "faction": {
+            "$ref": "common.schema.json#/$defs/id",
+            "description": "For kind=reputation: the faction id from manifest.factions."
+          }
+        }
+      }
+    },
+    "files": {
+      "description": "Table name → relative path inside the pack. All listed tables are required.",
+      "type": "object",
+      "required": [
+        "beats",
+        "locations",
+        "npcs",
+        "companions",
+        "checks",
+        "encounters",
+        "flags",
+        "relationships",
+        "nsfw_beats",
+        "art_slots",
+        "scenes",
+        "bestiary",
+        "branches"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^[a-z0-9_./-]+\\.json$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "assets_dir": {
+      "description": "Relative directory holding art files referenced by art_slots[].file.",
+      "type": "string",
+      "default": "art"
+    },
+    "attribution": {
+      "description": "Relative path to the attribution file shipped inside the pack (SRD 5.1 CC-BY-4.0 notice).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_./-]+\\.md$"
+    },
+    "build": {
+      "description": "Studio build provenance. Informational; runtimes must not depend on it.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "string"
+        },
+        "generators": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "outline_sha256": {
+          "type": "string"
+        },
+        "built_at": {
+          "type": "string"
+        }
+      }
+    },
+    "factions": {
+      "description": "Groups whose opinion of the PC is tracked by a reputation stat.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "reputation_stat"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "reputation_stat": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "hostile_below": {
+            "type": "integer",
+            "description": "Reputation under which the faction turns hostile."
+          }
+        }
+      }
+    },
+    "morality": {
+      "description": "How the pack measures the heroic/evil axis.",
+      "type": "object",
+      "required": [
+        "axis_stat"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "axis_stat": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "stat_defs id with kind=alignment."
+        },
+        "heroic_at": {
+          "type": "integer",
+          "description": "axis >= this reads as heroic."
+        },
+        "evil_at": {
+          "type": "integer",
+          "description": "axis <= this reads as evil."
+        }
+      }
+    },
+    "moral_die": {
+      "description": "Pack-wide defaults for the moral-modifier die.",
+      "type": "object",
+      "required": [
+        "die",
+        "alignment_bias"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "die": {
+          "enum": [
+            "d4",
+            "d6",
+            "d8",
+            "d10",
+            "d12",
+            "d20"
+          ]
+        },
+        "alignment_bias": {
+          "type": "object",
+          "required": [
+            "step",
+            "max_shift"
+          ],
+          "additionalProperties": false,
+          "description": "shift = clamp(trunc(axis / step), -max_shift, max_shift). Positive shift moves that much weight from evil to good; negative from good to evil (never below 0).",
+          "properties": {
+            "step": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_shift": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

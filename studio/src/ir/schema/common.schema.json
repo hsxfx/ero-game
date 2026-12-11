@@ -1,0 +1,842 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/common.schema.json",
+  "title": "Shared definitions for ero-game content packs (v1)",
+  "$defs": {
+    "id": {
+      "description": "Stable snake_case identifier, unique within its table. Cross-table references use the bare id; the referencing field determines the table.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "artSlotRef": {
+      "description": "Art slot id from art/art_slots.json: <subject_id>.<type>[.<variant>]. A missing slot is never fatal; runtimes fall back per docs/art-slots.md.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}\\.(portrait|bust|full|scene_bg|cg|icon)(\\.[a-z][a-z0-9_]{0,31})?$"
+    },
+    "artSlotRefList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artSlotRef"
+      },
+      "uniqueItems": true
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "text": {
+      "description": "Player-facing text. Either a plain string (pack default language) or a locale map like {\"en\": \"...\", \"zh\": \"...\"}.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "ability": {
+      "type": "string",
+      "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "skill": {
+      "description": "5e SRD skill identifiers.",
+      "type": "string",
+      "enum": [
+        "acrobatics",
+        "animal_handling",
+        "arcana",
+        "athletics",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleight_of_hand",
+        "stealth",
+        "survival"
+      ]
+    },
+    "abilityScores": {
+      "type": "object",
+      "required": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "str": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "dex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "con": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "int": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "wis": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "cha": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      }
+    },
+    "dice": {
+      "description": "Dice expression, e.g. \"1d8+2\", \"2d6\", \"3\".",
+      "type": "string",
+      "pattern": "^(\\d+d(4|6|8|10|12|20|100)([+-]\\d+)?|\\d+)$"
+    },
+    "duration": {
+      "description": "How long a modifier lasts. 'scene' ends when the current scene ends; 'short_rest'/'long_rest' end at that rest; 'chapter' at chapter end; 'permanent' never.",
+      "type": "string",
+      "enum": [
+        "scene",
+        "encounter",
+        "short_rest",
+        "long_rest",
+        "chapter",
+        "permanent"
+      ]
+    },
+    "target": {
+      "description": "Whose state an effect changes. 'pc' is the protagonist; 'party' is PC + active companions; otherwise an npc or companion id.",
+      "type": "string",
+      "pattern": "^(pc|party|[a-z][a-z0-9_]{0,63})$"
+    },
+    "modifierKey": {
+      "description": "What a modifier applies to. ability:<ab>, skill:<skill>, save:<ab>, attack, damage, ac, initiative, stat:<custom stat id>.",
+      "type": "string",
+      "pattern": "^(ability:(str|dex|con|int|wis|cha)|skill:[a-z_]+|save:(str|dex|con|int|wis|cha)|attack|damage|ac|initiative|stat:[a-z][a-z0-9_]*)$"
+    },
+    "effect": {
+      "description": "A single deterministic state change. Runtimes apply effects in array order.",
+      "oneOf": [
+        {
+          "type": "object",
+          "title": "stat",
+          "description": "Add delta to a pack-declared custom stat (manifest.stat_defs), clamped to its min/max. Charm and stamina live here.",
+          "required": [
+            "op",
+            "target",
+            "stat",
+            "delta"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "stat"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "stat": {
+              "$ref": "#/$defs/id"
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -100,
+              "maximum": 100,
+              "not": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "modifier",
+          "description": "Temporary or permanent bonus/penalty (补正) on a d20 roll family, AC, damage, or a custom stat.",
+          "required": [
+            "op",
+            "target",
+            "key",
+            "delta",
+            "duration"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "modifier"
+            },
+            "id": {
+              "$ref": "#/$defs/id",
+              "description": "Optional; re-applying the same id refreshes instead of stacking."
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "key": {
+              "$ref": "#/$defs/modifierKey"
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 10,
+              "not": {
+                "const": 0
+              }
+            },
+            "duration": {
+              "$ref": "#/$defs/duration"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "advantage",
+          "required": [
+            "op",
+            "target",
+            "key",
+            "mode",
+            "duration"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "advantage"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "key": {
+              "$ref": "#/$defs/modifierKey"
+            },
+            "mode": {
+              "enum": [
+                "advantage",
+                "disadvantage"
+              ]
+            },
+            "duration": {
+              "$ref": "#/$defs/duration"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "flag",
+          "required": [
+            "op",
+            "flag",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "flag"
+            },
+            "flag": {
+              "$ref": "#/$defs/id"
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            },
+            "mode": {
+              "enum": [
+                "set",
+                "add"
+              ],
+              "default": "set",
+              "description": "'add' only for integer flags."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "relationship",
+          "required": [
+            "op",
+            "relationship",
+            "delta"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "relationship"
+            },
+            "relationship": {
+              "$ref": "#/$defs/id"
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -100,
+              "maximum": 100,
+              "not": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "hp",
+          "required": [
+            "op",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "hp"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "amount": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "not": {
+                    "const": 0
+                  }
+                },
+                {
+                  "$ref": "#/$defs/dice"
+                }
+              ]
+            },
+            "kind": {
+              "enum": [
+                "heal",
+                "damage",
+                "temp"
+              ],
+              "default": "heal"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "item",
+          "required": [
+            "op",
+            "item",
+            "count"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "item"
+            },
+            "item": {
+              "$ref": "#/$defs/id"
+            },
+            "count": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "gold",
+          "required": [
+            "op",
+            "delta"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "gold"
+            },
+            "delta": {
+              "type": "integer",
+              "not": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "xp",
+          "required": [
+            "op",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "xp"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "companion",
+          "description": "Recruit or dismiss a companion from the active party.",
+          "required": [
+            "op",
+            "companion",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "companion"
+            },
+            "companion": {
+              "$ref": "#/$defs/id"
+            },
+            "action": {
+              "enum": [
+                "join",
+                "leave"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "branch",
+          "description": "Commit to a branch. Sets its group's flag to the branch id and permanently locks every other branch in the same exclusive group. Committing an already-locked branch is a pack error.",
+          "required": [
+            "op",
+            "branch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "branch"
+            },
+            "branch": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      }
+    },
+    "condition": {
+      "description": "Boolean predicate over game state. Omitted condition = always true.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "flag"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "flag": {
+              "$ref": "#/$defs/id"
+            },
+            "eq": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "stat"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "stat": {
+              "$ref": "#/$defs/id"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "relationship"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "relationship": {
+              "$ref": "#/$defs/id"
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "companion_in_party"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "companion_in_party": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "branch"
+          ],
+          "additionalProperties": false,
+          "description": "True if the branch was committed (chosen=true, default) or was not committed (chosen=false).",
+          "properties": {
+            "branch": {
+              "$ref": "#/$defs/id"
+            },
+            "chosen": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "branch_group"
+          ],
+          "additionalProperties": false,
+          "description": "True if the exclusive group is still undecided (decided=false, default) or already decided (decided=true).",
+          "properties": {
+            "branch_group": {
+              "$ref": "#/$defs/id"
+            },
+            "decided": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false,
+          "description": "True if the player's dominant path matches: the path of the most recently committed branch, falling back to the sign of the manifest morality stat.",
+          "properties": {
+            "path": {
+              "enum": [
+                "heroic",
+                "evil"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          }
+        }
+      ]
+    },
+    "adultAttestation": {
+      "description": "Every character in a pack is an adult. Validators reject age < 18 or adult != true.",
+      "type": "object",
+      "required": [
+        "adult",
+        "age"
+      ],
+      "properties": {
+        "adult": {
+          "const": true
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 10000
+        }
+      }
+    },
+    "provenance": {
+      "description": "Which generator produced this record. Informational; runtimes must ignore it.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "edited": {
+          "type": "boolean"
+        }
+      }
+    },
+    "path": {
+      "description": "Moral path a branch, beat or choice belongs to (Wrath-style heroic vs evil). 'neutral' = available on any path.",
+      "enum": [
+        "heroic",
+        "evil",
+        "neutral"
+      ]
+    },
+    "alignmentTag": {
+      "description": "Optional secondary axis hint for UI/AI.",
+      "enum": [
+        "lawful",
+        "chaotic",
+        "good",
+        "evil"
+      ]
+    },
+    "moralResult": {
+      "enum": [
+        "good",
+        "grey",
+        "evil"
+      ]
+    },
+    "moralWeights": {
+      "type": "object",
+      "required": [
+        "good",
+        "grey",
+        "evil"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "good": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "grey": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "evil": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    "moralRow": {
+      "type": "object",
+      "required": [
+        "moral"
+      ],
+      "additionalProperties": false,
+      "description": "One row of a moral branch table. Runtimes pick the FIRST row whose `check` and `moral` both match; if none match only the normal check outcome applies.",
+      "properties": {
+        "check": {
+          "enum": [
+            "success",
+            "failure",
+            "crit_success",
+            "crit_failure",
+            "any"
+          ],
+          "default": "any",
+          "description": "d20 result this row applies to. crit_* rows match before plain success/failure rows only if listed first."
+        },
+        "moral": {
+          "enum": [
+            "good",
+            "grey",
+            "evil",
+            "any"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "effects": {
+          "$ref": "#/$defs/effects"
+        },
+        "goto": {
+          "$ref": "scenes.schema.json#/$defs/goto",
+          "description": "Overrides the jump the check/choice would otherwise take."
+        }
+      }
+    },
+    "moralDie": {
+      "type": "object",
+      "required": [
+        "weights",
+        "table"
+      ],
+      "additionalProperties": false,
+      "description": "Moral-modifier die rolled beside the d20. Faces are allocated to evil/grey/good in proportion to the effective weights (see docs/content-pack.md#moral-die for the exact algorithm); the face rolled selects a row of `table`.",
+      "properties": {
+        "die": {
+          "enum": [
+            "d4",
+            "d6",
+            "d8",
+            "d10",
+            "d12",
+            "d20"
+          ],
+          "description": "Defaults to manifest.moral_die.die."
+        },
+        "weights": {
+          "$ref": "#/$defs/moralWeights"
+        },
+        "alignment_bias": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply manifest.moral_die.alignment_bias (the PC's alignment shifts weight between evil and good)."
+        },
+        "shifts": {
+          "type": "array",
+          "description": "Conditional weight changes, applied after alignment bias; results clamp at 0.",
+          "items": {
+            "type": "object",
+            "required": [
+              "when"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/condition"
+              },
+              "good": {
+                "type": "integer"
+              },
+              "grey": {
+                "type": "integer"
+              },
+              "evil": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "table": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/moralRow"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/relationships.schema.json",
+  "title": "Relationship tracks (relationships.json)",
+  "type": "object",
+  "required": ["table", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "table": { "const": "relationships" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/relationship" } }
+  },
+  "$defs": {
+    "relationship": {
+      "type": "object",
+      "required": ["id", "a", "b", "kind", "initial", "min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "a": { "$ref": "common.schema.json#/$defs/target", "description": "Usually 'pc'." },
+        "b": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["affinity", "trust", "romance", "rivalry", "lust"] },
+        "initial": { "type": "integer" },
+        "min": { "type": "integer" },
+        "max": { "type": "integer" },
+        "thresholds": {
+          "description": "Crossing a threshold upward sets the flag (if any) once.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "integer" },
+              "label": { "$ref": "common.schema.json#/$defs/text" },
+              "sets_flag": { "$ref": "common.schema.json#/$defs/id" }
+            }
+          }
+        },
+        "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}

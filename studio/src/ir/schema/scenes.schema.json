@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/scenes.schema.json",
+  "title": "Scene graphs (scenes.json)",
+  "description": "Each scene is a small directed graph of nodes. The runtime walks nodes from `entry`, applying effects and following `next`/choice targets. Checks, encounters and adult beats are invoked from nodes so every table is reachable from play.",
+  "type": "object",
+  "required": [
+    "table",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "table": {
+      "const": "scenes"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "$defs": {
+    "goto": {
+      "description": "Jump target. {node} = same scene; {scene} = that scene's entry; {scene, node} = specific node; {end: true} = end the scene and return to free exploration.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "node": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "end": {
+          "const": true
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "requires": {
+          "$ref": "common.schema.json#/$defs/condition"
+        },
+        "show_locked": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show greyed-out when requires fails."
+        },
+        "once": {
+          "type": "boolean",
+          "default": false
+        },
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effects"
+        },
+        "goto": {
+          "$ref": "#/$defs/goto"
+        },
+        "check_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "on_success": {
+          "$ref": "#/$defs/goto"
+        },
+        "on_failure": {
+          "$ref": "#/$defs/goto"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/path",
+          "description": "UI hint: which path this choice leans toward."
+        },
+        "alignment": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/alignmentTag"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "goto"
+          ],
+          "not": {
+            "required": [
+              "check_id"
+            ]
+          }
+        },
+        {
+          "required": [
+            "check_id",
+            "on_success",
+            "on_failure"
+          ],
+          "not": {
+            "required": [
+              "goto"
+            ]
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "description": "line = narration/dialogue then `next`; choice = player picks from `choices`; check = roll check_id then on_success/on_failure; encounter = start combat (exits defined on the encounter); nsfw = play nsfw_beat_id then on_success/on_failure; end = scene ends. switch = no UI; jump to the first case whose `when` holds, else `next` (used for per-path variants of a shared beat). moral = roll only the moral die (`moral_die`, else the beat's) and follow the matching row's goto, else `next`.",
+          "enum": [
+            "line",
+            "choice",
+            "check",
+            "encounter",
+            "nsfw",
+            "switch",
+            "moral",
+            "end"
+          ]
+        },
+        "speaker": {
+          "description": "npc/companion id, 'pc', or 'narrator'.",
+          "type": "string",
+          "pattern": "^(pc|narrator|[a-z][a-z0-9_]{0,63})$"
+        },
+        "portrait_slot": {
+          "$ref": "common.schema.json#/$defs/artSlotRef"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effects"
+        },
+        "next": {
+          "$ref": "#/$defs/goto"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        },
+        "check_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "encounter_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "nsfw_beat_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "on_success": {
+          "$ref": "#/$defs/goto"
+        },
+        "on_failure": {
+          "$ref": "#/$defs/goto"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "goto"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "$ref": "common.schema.json#/$defs/condition"
+              },
+              "goto": {
+                "$ref": "#/$defs/goto"
+              }
+            }
+          }
+        },
+        "moral_die": {
+          "$ref": "common.schema.json#/$defs/moralDie"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "line"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text",
+              "next"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "choice"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "choices"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "check"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "check_id",
+              "on_success",
+              "on_failure"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "encounter"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "encounter_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "nsfw"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nsfw_beat_id",
+              "on_success",
+              "on_failure"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "switch"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cases",
+              "next"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "moral"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "next"
+            ]
+          }
+        }
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "beat_id",
+        "location_id",
+        "entry",
+        "nodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "beat_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "location_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "trigger": {
+          "description": "How the scene starts when not jumped to: 'enter' on entering location_id (if requires holds), 'talk' when talking to npc, 'manual' only via goto.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "enter",
+                "talk",
+                "manual"
+              ]
+            },
+            "npc_id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "requires": {
+              "$ref": "common.schema.json#/$defs/condition"
+            },
+            "once": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "bg_art_slot": {
+          "$ref": "common.schema.json#/$defs/artSlotRef"
+        },
+        "entry": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/path"
+        }
+      }
+    }
+  }
+}

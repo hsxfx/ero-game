@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ero-game.local/studio-ir/checks.schema.json",
+  "title": "Ability checks / saving throws (checks.json)",
+  "description": "A check is a reusable roll definition with outcome effects. Scene choices reference checks by id and decide where to jump on success/failure.",
+  "type": "object",
+  "required": [
+    "table",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "table": {
+      "const": "checks"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "effects": {
+          "$ref": "common.schema.json#/$defs/effects"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "ability",
+        "dc",
+        "success",
+        "failure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "skill",
+            "ability",
+            "save",
+            "contest",
+            "group"
+          ]
+        },
+        "ability": {
+          "$ref": "common.schema.json#/$defs/ability"
+        },
+        "skill": {
+          "$ref": "common.schema.json#/$defs/skill"
+        },
+        "dc": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "opponent": {
+          "description": "For contests: npc/companion id whose roll opposes the PC.",
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "roller": {
+          "description": "Who rolls. 'pc' default; 'best_in_party' lets the runtime pick the best active member; 'all' = group check.",
+          "enum": [
+            "pc",
+            "best_in_party",
+            "all"
+          ],
+          "default": "pc"
+        },
+        "advantage_if": {
+          "$ref": "common.schema.json#/$defs/condition"
+        },
+        "disadvantage_if": {
+          "$ref": "common.schema.json#/$defs/condition"
+        },
+        "stat_bonus": {
+          "description": "Custom stats that add to this roll, e.g. charm to persuasion.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "retry": {
+          "enum": [
+            "never",
+            "after_rest",
+            "always"
+          ],
+          "default": "never"
+        },
+        "success": {
+          "$ref": "#/$defs/outcome"
+        },
+        "failure": {
+          "$ref": "#/$defs/outcome"
+        },
+        "crit_success": {
+          "$ref": "#/$defs/outcome"
+        },
+        "crit_failure": {
+          "$ref": "#/$defs/outcome"
+        },
+        "beat_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "srd_rule": {
+          "type": "string",
+          "description": "Rules-encyclopedia entry id for the in-game SRD reference."
+        },
+        "provenance": {
+          "$ref": "common.schema.json#/$defs/provenance"
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/path"
+        },
+        "moral_die": {
+          "$ref": "common.schema.json#/$defs/moralDie"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "skill"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "skill"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "contest"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "opponent"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

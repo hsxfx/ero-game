@@ -1,0 +1,339 @@
+import { textOf } from "../../core/ids";
+import { adjustedXp, difficultyOf, partyThreshold, SKILL_ABILITY } from "../../core/srd";
+import type { Branch, Check, Condition, Difficulty, Effect, Encounter, NsfwBeat, NsfwMechanicType, Skill } from "../../ir/types";
+import { ids } from "../../pipeline/plan";
+import type { InjectedContext, SlotGenerator } from "../contracts";
+import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
+import { DARK_TAGS, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
+import { nameOf, STUB_VERSION, titleCase } from "./util";
+
+const DC_BY_DIFFICULTY = { easy: 10, medium: 13, hard: 15, very_hard: 18 } as const;
+const SOCIAL: Skill[] = ["persuasion", "deception", "performance", "intimidation"];
+const PHYSICAL: Skill[] = ["athletics", "acrobatics", "stealth", "sleight_of_hand"];
+
+function relEffect(ctx: InjectedContext, charId: string | undefined, delta: number): Effect[] {
+  if (!charId) return [];
+  const rel = ids.relPc(charId);
+  return ctx.canon.has("relationships", rel) ? [{ op: "relationship", relationship: rel, delta }] : [];
+}
+
+export const stubCheck: SlotGenerator<"check"> = {
+  id: "stub.check",
+  version: STUB_VERSION,
+  kind: "check",
+  generate(ctx, slot) {
+    const { req } = slot.request;
+    const rng = ctx.rng;
+    const beat = ctx.beat;
+    const skill: Skill | undefined = req.skill ?? (req.ability ? undefined : rng.pick(["persuasion", "insight", "perception", "athletics", "deception"] as Skill[]));
+    const ability = req.ability ?? (skill ? SKILL_ABILITY[skill] : "wis");
+    const scale = Math.floor((ctx.constraints.level - 1) / 4);
+    const dc = req.dc ?? (req.difficulty ? DC_BY_DIFFICULTY[req.difficulty] : rng.pick([10, 12, 13, 15])) + (req.dc ? 0 : scale);
+    const npc = beat?.npc_ids[0];
+    const success: Effect[] = [{ op: "xp", amount: 10 * ctx.constraints.level }];
+    const failure: Effect[] = [];
+    if (skill && SOCIAL.includes(skill)) {
+      success.push(...relEffect(ctx, npc, 2));
+      failure.push(...relEffect(ctx, npc, -1));
+    }
+    if (skill && PHYSICAL.includes(skill)) failure.push({ op: "stat", target: "pc", stat: "stamina", delta: -1 });
+    if (failure.length === 0) {
+      failure.push({ op: "modifier", id: `${slot.id}_rattled`, target: "pc", key: skill ? `skill:${skill}` : `ability:${ability}`, delta: -1, duration: "scene", label: "Rattled" });
+    }
+    // Moral die only where morality is in play: explicit request, a moral beat, a branch beat, or a path-locked check.
+    const moralReq = req.moral ?? beat?.moral ?? (beat && (beat.branches.length > 0 || req.path || beat.path) ? {
+      weights: req.path === "evil" || beat.path === "evil" ? { good: 1, grey: 2, evil: 3 }
+        : req.path === "heroic" || beat.path === "heroic" ? { good: 3, grey: 2, evil: 1 } : { good: 2, grey: 2, evil: 2 },
+    } : undefined);
+    const label = req.label ?? (skill ? titleCase(skill) : ability.toUpperCase());
+    const record: Check = {
+      id: slot.id,
+      kind: skill ? "skill" : "ability",
+      ability,
+      ...(skill ? { skill } : {}),
+      dc,
+      roller: "pc",
+      ...(skill && ["persuasion", "deception", "performance"].includes(skill) ? { stat_bonus: ["charm"] } : {}),
+      retry: "never",
+      success: { text: `${label} check succeeds.`, effects: success },
+      failure: { text: `${label} check fails.`, effects: failure },
+      ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
+      ...(req.path ? { path: req.path } : {}),
+      ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx)) } : {}),
+      srd_rule: skill ? `skill_${skill}` : "ability_checks",
+    };
+    return { record };
+  },
+};
+
+export const stubEncounter: SlotGenerator<"encounter"> = {
+  id: "stub.encounter",
+  version: STUB_VERSION,
+  kind: "encounter",
+  generate(ctx, slot) {
+    const { req, scene_id, creature_ids } = slot.request;
+    const { party_size: size, level } = ctx.constraints;
+    const requested: Difficulty = req.tutorial && req.difficulty === "medium" ? "easy" : req.difficulty;
+    const threshold = partyThreshold(size, level, requested);
+    const next: Record<Difficulty, Difficulty | undefined> = { easy: "medium", medium: "hard", hard: "deadly", deadly: undefined };
+    const ceiling = next[requested] ? partyThreshold(size, level, next[requested]!) : threshold * 2;
+    const notes: string[] = [];
+    const creatures = creature_ids.map((id) => ctx.canon.get("bestiary", id)).filter((c): c is NonNullable<typeof c> => !!c);
+    const fixed = req.enemies.map((e) => e.count);
+    // Enumerate small count combos, keep those inside the difficulty band, pick near the band's lower third.
+    const options: { counts: number[]; adjusted: number; raw: number; multiplier: number }[] = [];
+    const maxEach = 8;
+    let fixedAreMinimums = false;
+    const rec = (i: number, counts: number[]) => {
+      if (i === creatures.length) {
+        const xp = adjustedXp(creatures.map((c, k) => ({ xp: c.xp, count: counts[k]! })), size);
+        options.push({ counts: [...counts], adjusted: xp.adjusted, raw: xp.raw, multiplier: xp.multiplier });
+        return;
+      }
+      const f = fixed[i];
+      // Types without an author-fixed count may be dropped (0) when the budget cannot fit them all.
+      const min = f ?? (creatures.length > 1 ? 0 : 1);
+      const max = f === undefined ? maxEach : fixedAreMinimums ? Math.max(f, maxEach) : f;
+      for (let n = min; n <= max; n++) rec(i + 1, [...counts, n]);
+    };
+    rec(0, []);
+    // Author counts are exact unless they leave the fight below the requested band; then they are minimums.
+    if (fixed.some((f) => f !== undefined) && options.every((o) => o.adjusted < threshold)) {
+      fixedAreMinimums = true;
+      options.length = 0;
+      rec(0, []);
+      notes.push("author enemy counts raised to reach the requested difficulty");
+    }
+    const viable = options.filter((o) => o.counts.some((c) => c > 0));
+    const inBand = viable.filter((o) => o.adjusted >= threshold && o.adjusted < ceiling);
+    const target = threshold + (ceiling - threshold) / 3;
+    const allTypes = (o: (typeof options)[number]) => o.counts.every((c) => c > 0);
+    const pool = (inBand.length ? inBand : viable).sort((a, b) =>
+      Number(allTypes(b)) - Number(allTypes(a)) || Math.abs(a.adjusted - target) - Math.abs(b.adjusted - target));
+    const chosen = inBand.length ? ctx.rng.pick(pool.slice(0, Math.min(3, pool.length))) : pool[0]!;
+    const actual = difficultyOf(chosen.adjusted, size, level);
+    let difficulty = requested;
+    if (!inBand.length) {
+      difficulty = actual === "trivial" ? "easy" : actual;
+      notes.push(`no enemy mix fits ${requested} for ${size}×L${level}; declared ${difficulty}`);
+    }
+    const kept = creatures.filter((_, k) => chosen.counts[k]! > 0);
+    if (kept.length < creatures.length) notes.push(`dropped ${creatures.filter((_, k) => chosen.counts[k] === 0).map((c) => c.id).join(", ")} to fit budget`);
+    const loc = ctx.beat?.location_ids[0] ?? ctx.sheet.locations[0]?.id ?? "";
+    const record: Encounter = {
+      id: slot.id,
+      name: `${req.tutorial ? "Tutorial: " : ""}${kept.map((c) => textOf(c.name)).join(" & ")}`,
+      ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
+      location_id: loc,
+      ...(req.tutorial ? { tutorial: true } : {}),
+      difficulty,
+      party: { size, level },
+      budget: { threshold_xp: threshold, adjusted_xp: chosen.adjusted, raw_xp: chosen.raw, multiplier: chosen.multiplier },
+      enemies: creatures.map((c, k) => ({ creature_id: c.id, count: chosen.counts[k]! })).filter((e) => e.count > 0),
+      terrain: ctx.canon.get("locations", loc)?.kind === "interior" ? ["tables_half_cover", "narrow_aisles"] : ["open_ground", "trees_half_cover"],
+      surprise: "none",
+      can_flee: !req.tutorial,
+      ...(req.path ? { path: req.path } : {}),
+      on_victory: { goto: { scene: scene_id, node: `${slot.id}_won` }, effects: [{ op: "xp", amount: Math.max(1, chosen.raw) }, { op: "gold", delta: 5 * level * chosen.counts.reduce((a, b) => a + b, 0) }] },
+      on_defeat: { goto: { scene: scene_id, node: `${slot.id}_lost` }, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -2 }] },
+    };
+    return { record, notes };
+  },
+};
+
+const MECHANICS: NsfwMechanicType[] = ["check", "contest", "choice", "resource"];
+
+function leastUsed<T extends string>(ctx: InjectedContext, options: readonly T[], used: readonly string[]): T {
+  const counts = options.map((o) => used.filter((u) => u === o).length);
+  const min = Math.min(...counts);
+  return ctx.rng.pick(options.filter((_, i) => counts[i] === min));
+}
+
+export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
+  id: "stub.nsfw_beat",
+  version: STUB_VERSION,
+  kind: "nsfw_beat",
+  generate(ctx, slot) {
+    const { req, scene_id, check_id, gate_branch_id } = slot.request;
+    const beat = ctx.beat!;
+    const used = ctx.constraints.nsfw;
+    const participants = req.with.length ? req.with : [...beat.npc_ids, ...beat.companion_ids].slice(0, 1);
+    const prefs = participants.flatMap((p) => ctx.canon.get("npcs", p)?.nsfw_prefs ?? ctx.canon.get("companions", p)?.nsfw_prefs ?? []);
+    const framing = req.framing;
+    const vocab = framing === "dark" ? DARK_TAGS : WARM_TAGS;
+    const fitting = [...new Set(prefs)].filter((t) => vocab.includes(t));
+    const tags = req.tags.length ? [...req.tags] : [leastUsed(ctx, fitting.length ? fitting : vocab, used.used_tags)];
+    if (tags.length < 2 && ctx.rng.chance(0.5)) {
+      const extra = leastUsed(ctx, vocab.filter((t) => !tags.includes(t)), used.used_tags);
+      tags.push(extra);
+    }
+    const mechanic = req.mechanic ?? leastUsed(ctx, MECHANICS, used.used_mechanics);
+    const primary = NSFW_TAG_SKILL[tags[0]!] ?? { skill: "persuasion" as Skill, ability: "cha" as const, flavour: tags[0]!.replace(/_/g, " ") };
+    const who = participants.map((p) => nameOf(ctx, p)).join(" & ");
+    const intensity = req.intensity ?? ctx.rng.int(2, 4);
+    const lead = participants[0];
+    const factions = ctx.constraints.morality.factions;
+    const victims = framing === "warm" ? undefined : factions.find((f) => ctx.constraints.morality.favours[f.id] !== "evil") ?? factions[0];
+    const axis = ctx.constraints.morality.axis_stat;
+
+    const checks: Check[] = [];
+    const mkCheck = (id: string, skill: Skill, dc: number, opponent?: string): Check => ({
+      id, kind: opponent ? "contest" : "skill", ability: SKILL_ABILITY[skill], skill, dc,
+      ...(opponent ? { opponent } : {}),
+      stat_bonus: ["charm"], retry: "after_rest",
+      success: { effects: [{ op: "stat", target: "pc", stat: "charm", delta: 1 }] },
+      failure: { effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
+      beat_id: beat.id, srd_rule: `skill_${skill}`,
+    });
+    const dc = 10 + Math.floor(intensity / 2) + Math.floor((ctx.constraints.level - 1) / 4);
+    const mech: NsfwBeat["mechanic"] = { type: mechanic };
+    if (mechanic === "check" || mechanic === "contest" || mechanic === "resource") {
+      checks.push(mkCheck(check_id, primary.skill, dc, mechanic === "contest" ? lead : undefined));
+      mech.check_id = check_id;
+    }
+    if (mechanic === "choice") {
+      const approachTags = [tags[0]!, ...(tags[1] ? [tags[1]] : vocab.filter((t) => t !== tags[0]))].slice(0, 2);
+      mech.approaches = approachTags.map((t, i) => {
+        const info = NSFW_TAG_SKILL[t] ?? primary;
+        const cid = `${check_id}_${String.fromCharCode(97 + i)}`;
+        checks.push(mkCheck(cid, info.skill, dc - 1 + i * 2));
+        return {
+          id: `${slot.id}_${String.fromCharCode(97 + i)}`,
+          label: `${titleCase(t.replace(/_/g, " "))}: ${info.flavour}`,
+          check_id: cid,
+          effects: i === 0 ? [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] : [{ op: "stat", target: "pc", stat: "charm", delta: 1 }],
+        };
+      });
+    }
+    const consequences: Effect[] = framing === "warm" ? [] : [
+      { op: "stat", target: "pc", stat: axis, delta: -5 },
+      ...(victims ? [{ op: "stat" as const, target: "pc", stat: victims.reputation_stat, delta: -5 }] : []),
+    ];
+    // Full player choice on every beat: propose (check + partner's reaction), refuse, or take a non-sexual route.
+    const evilFaction = factions.find((f) => ctx.constraints.morality.favours[f.id] === "evil");
+    const altId = `${check_id}_alt`;
+    const altCheck = mkCheck(altId, framing === "dark" ? "persuasion" : "insight", Math.max(8, dc - 2));
+    altCheck.success = { effects: [] };
+    altCheck.failure = { effects: [] };
+    delete altCheck.stat_bonus;
+    checks.push(altCheck);
+    const rel = (d: number) => relEffect(ctx, lead, d);
+    const orCharm = (fx: Effect[], d: number): Effect[] => (fx.length ? fx : [{ op: "stat", target: "pc", stat: "charm", delta: d }]);
+    const refusal: NsfwBeat["refusal"] = framing === "dark"
+      ? {
+        label: `Turn ${who} down.`,
+        text: `You walk away from the offer. ${who} will not forget the snub, and neither will the people who wanted this deal.`,
+        effects: [{ op: "stat", target: "pc", stat: axis, delta: 5 }, ...rel(-2), ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: -5 }] : [])],
+      }
+      : {
+        label: `Not tonight — let ${who} down gently.`,
+        text: `${who} takes it with a rueful smile, but something cools between you.`,
+        effects: orCharm(rel(-1), -1),
+      };
+    const alternate: NsfwBeat["alternate"] = framing === "dark"
+      ? {
+        label: `Keep it to business with ${who}.`,
+        check_id: altId,
+        success: { text: "A deal on paper, nothing more. It pays.", effects: [{ op: "gold", delta: 10 * ctx.constraints.level }, ...(evilFaction ? [{ op: "stat" as const, target: "pc", stat: evilFaction.reputation_stat, delta: 3 }] : []), ...rel(1)] },
+        failure: { text: `${who} finds you dull and drives a harder bargain.`, effects: [{ op: "gold", delta: -5 * ctx.constraints.level }, ...rel(-1)] },
+      }
+      : {
+        label: `Share a drink with ${who} and just talk.`,
+        check_id: altId,
+        success: { text: `You learn more about ${who} in an hour than in a week.`, effects: orCharm(rel(2), 1).concat([{ op: "stat", target: "pc", stat: "stamina", delta: 1 }]) },
+        failure: { text: "The conversation never quite catches.", effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
+      };
+    const requires: Condition | undefined = gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined;
+    const record: NsfwBeat = {
+      id: slot.id,
+      beat_id: beat.id,
+      scene_id,
+      location_id: beat.location_ids[0]!,
+      title: `${titleCase(tags[0]!)} with ${who}`,
+      summary: `${primary.flavour} (${framing === "dark" ? "consensual, morally dark" : "consensual"}; adults only).`,
+      participants,
+      consent: true,
+      framing,
+      ...(req.path ? { path: req.path } : {}),
+      ...(gate_branch_id ? { branch_id: gate_branch_id } : {}),
+      ...(victims ? { victims_faction: victims.id } : {}),
+      tags,
+      intensity,
+      mechanic: mech,
+      ...(requires ? { requires } : {}),
+      costs: [{ op: "stat", target: "pc", stat: "stamina", delta: -Math.max(1, Math.round(intensity / 2)) }],
+      outcomes: {
+        success: {
+          text: `It goes your way with ${who}.`,
+          effects: [
+            { op: "stat", target: "pc", stat: "charm", delta: intensity >= 3 ? 2 : 1 },
+            { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: "Afterglow" },
+            ...relEffect(ctx, lead, framing === "warm" ? 3 : 1),
+            ...consequences,
+          ],
+        },
+        failure: {
+          text: `${who} is not won over and turns you down, for now.`,
+          effects: [
+            { op: "stat", target: "pc", stat: "stamina", delta: -1 },
+            { op: "modifier", id: `${slot.id}_flustered`, target: "pc", key: "skill:insight", delta: -1, duration: "scene", label: "Flustered" },
+            ...(framing === "warm" ? [] : relEffect(ctx, lead, -2)),
+          ],
+        },
+      },
+      refusal,
+      alternate,
+      repeatable: mechanic === "resource" ? "per_long_rest" : "once",
+      moral_die: moralDie(req.moral, nsfwMoralTable(ctx, framing, victims?.reputation_stat)),
+      art_slot_ids: [ids.art(slot.id, "cg")],
+    };
+    return { record, extras: { checks } };
+  },
+};
+
+/** Branch commit effects: alignment shift, faction reputation, companion approval. */
+export const stubBranch: SlotGenerator<"branch"> = {
+  id: "stub.branch",
+  version: STUB_VERSION,
+  kind: "branch",
+  generate(ctx, slot) {
+    const { group_id, option } = slot.request;
+    const rng = ctx.rng;
+    const m = ctx.constraints.morality;
+    const magnitude = rng.int(10, 20);
+    const axisDelta = option.path === "heroic" ? magnitude : option.path === "evil" ? -magnitude : 0;
+    const effects: Effect[] = [];
+    if (axisDelta !== 0) effects.push({ op: "stat", target: "pc", stat: m.axis_stat, delta: axisDelta });
+    const lawDelta = option.alignment.includes("lawful") ? 10 : option.alignment.includes("chaotic") ? -10 : 0;
+    if (lawDelta !== 0 && m.law_stat) effects.push({ op: "stat", target: "pc", stat: m.law_stat, delta: lawDelta });
+    for (const f of m.factions) {
+      const fav = m.favours[f.id];
+      const d = option.path === "neutral" ? (fav ? -5 : 5) : fav === option.path ? 10 : fav ? -10 : option.path === "heroic" ? 5 : -5;
+      effects.push({ op: "stat", target: "pc", stat: f.reputation_stat, delta: d });
+    }
+    if (!effects.some((e) => e.op === "stat")) effects.push({ op: "stat", target: "pc", stat: m.axis_stat, delta: rng.pick([-5, 5]) });
+    const reactions: NonNullable<Branch["companion_reactions"]> = [];
+    for (const c of ctx.sheet.companions) {
+      const lean = c.leaning ?? "neutral";
+      if (lean === "neutral" && option.path === "neutral") continue;
+      const delta = lean === option.path ? 2 : lean === "neutral" ? (option.path === "evil" ? -1 : 1) : -3;
+      reactions.push({
+        companion: c.id,
+        delta,
+        line: delta > 0 ? `${c.name} nods. "I'd have done the same."` : `${c.name} frowns. "I won't forget this."`,
+        ...(delta <= -3 ? { leaves_below: -5 } : {}),
+      });
+    }
+    const record: Branch = {
+      id: slot.id,
+      group_id,
+      path: option.path,
+      ...(option.alignment.length ? { alignment: option.alignment } : {}),
+      title: option.title,
+      summary: `${option.title}. (${option.path} path)`,
+      on_commit: effects,
+      ...(reactions.length ? { companion_reactions: reactions } : {}),
+    };
+    return { record };
+  },
+};

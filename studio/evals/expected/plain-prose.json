@@ -1,0 +1,170 @@
+{
+  "fixture": "plain-prose",
+  "seed": "prose-1",
+  "digest": "69deddcfd5aecc35",
+  "shape": {
+    "slot_keys": [
+      "location:night_market",
+      "scene:sc_b01_the_traveller_arrives_at_the_lantern",
+      "scene:sc_b02_a_fortune_teller_hints_that_the_thie",
+      "scene:sc_b03_the_chase_leads_through_the_stalls_t",
+      "scene:sc_b04_the_thief_is_cornered_and_the_market",
+      "art_slot:pc_default.portrait",
+      "art_slot:pc_default.bust",
+      "art_slot:pc_default.full",
+      "art_slot:night_market.scene_bg"
+    ],
+    "ids": {
+      "beats": [
+        "b01_the_traveller_arrives_at_the_lantern",
+        "b02_a_fortune_teller_hints_that_the_thie",
+        "b03_the_chase_leads_through_the_stalls_t",
+        "b04_the_thief_is_cornered_and_the_market"
+      ],
+      "locations": [
+        "night_market"
+      ],
+      "npcs": [],
+      "companions": [],
+      "encounters": [],
+      "nsfw_beats": [],
+      "scenes": [
+        "sc_b01_the_traveller_arrives_at_the_lantern",
+        "sc_b02_a_fortune_teller_hints_that_the_thie",
+        "sc_b03_the_chase_leads_through_the_stalls_t",
+        "sc_b04_the_thief_is_cornered_and_the_market"
+      ],
+      "bestiary": [],
+      "branches": [],
+      "relationships": []
+    },
+    "branch_groups": []
+  },
+  "stats": {
+    "counts": {
+      "art_slots": 4,
+      "beats": 4,
+      "bestiary": 0,
+      "branches": 0,
+      "checks": 0,
+      "companions": 0,
+      "encounters": 0,
+      "flags": 4,
+      "locations": 1,
+      "npcs": 0,
+      "nsfw_beats": 0,
+      "relationships": 0,
+      "scenes": 4
+    },
+    "nsfw": {
+      "tags": [],
+      "mechanics": [],
+      "framing": []
+    },
+    "encounters": [],
+    "moral_dice": 0,
+    "runtime": {
+      "nodes": {
+        "dialogue": 11,
+        "end": 1
+      },
+      "characters": 1,
+      "hotspots": 3,
+      "moral_tables": [],
+      "compile_notes": 0
+    },
+    "mean_score": {
+      "art_slot": 0.915,
+      "location": 1,
+      "scene": 0.758
+    },
+    "fallbacks": 0
+  },
+  "invariants": [
+    {
+      "name": "runtime_pack_valid",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_runtime_warnings",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_consensual",
+      "ok": true
+    },
+    {
+      "name": "runtime_intimate_full_choice",
+      "ok": true
+    },
+    {
+      "name": "nsfw_proposals_visible",
+      "ok": true
+    },
+    {
+      "name": "runtime_pc_human",
+      "ok": true
+    },
+    {
+      "name": "runtime_exclusive_groups",
+      "ok": true
+    },
+    {
+      "name": "validator_ok",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_warnings",
+      "ok": true
+    },
+    {
+      "name": "no_unexpected_analyzer_warnings",
+      "ok": true
+    },
+    {
+      "name": "all_characters_adult",
+      "ok": true
+    },
+    {
+      "name": "protagonist_human_appearance",
+      "ok": true
+    },
+    {
+      "name": "nsfw_numeric_outcomes",
+      "ok": true
+    },
+    {
+      "name": "nsfw_all_consensual",
+      "ok": true
+    },
+    {
+      "name": "dark_nsfw_gated_with_consequences",
+      "ok": true
+    },
+    {
+      "name": "nsfw_reachable_from_scene",
+      "ok": true
+    },
+    {
+      "name": "scenes_reachable",
+      "ok": true
+    },
+    {
+      "name": "branch_groups_have_alternatives",
+      "ok": true
+    },
+    {
+      "name": "branches_committable",
+      "ok": true
+    },
+    {
+      "name": "encounters_in_band",
+      "ok": true
+    }
+  ],
+  "determinism": {
+    "same_seed_identical": true,
+    "alt_seed_same_shape": true,
+    "alt_seed_differs": true
+  }
+}

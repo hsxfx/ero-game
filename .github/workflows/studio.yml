@@ -1,0 +1,56 @@
+name: studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "studio/**"
+      - "packs/**"
+      - ".github/workflows/studio.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      # actions/checkout@v4 can't fetch 64-char SHA-256 object ids, so fetch manually.
+      - name: Checkout (sha256 repo)
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Evals (fixed seeds, snapshots)
+        run: npm run eval
+
+      - name: Export the sample pack
+        run: npm run example
+
+      - name: Validate the export (shared schema + Studio validator)
+        run: |
+          pip install jsonschema
+          python3 ../packs/schema/validate_pack.py out/studio_sample_moonlit_cup
+          npm run validate -- out/studio_sample_moonlit_cup
