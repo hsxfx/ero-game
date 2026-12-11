@@ -1615,6 +1615,54 @@
     },
     "range": {
      "type": "integer"
+    },
+    "on_hit": {
+     "type": "object",
+     "required": [
+      "condition"
+     ],
+     "description": "Condition applied when the attack hits (optionally after a failed save).",
+     "properties": {
+      "condition": {
+       "enum": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "frightened",
+        "grappled",
+        "incapacitated",
+        "invisible",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "stunned",
+        "unconscious",
+        "exhaustion"
+       ]
+      },
+      "save": {
+       "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+       ]
+      },
+      "dc": {
+       "type": "integer"
+      },
+      "repeat_save": {
+       "type": "boolean"
+      },
+      "rounds": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
     }
    }
   },
@@ -1634,10 +1682,12 @@
     },
     "type": {
      "enum": [
-      "heal",
-      "save_attack",
+      "extra_attack",
       "guard",
-      "passive"
+      "heal",
+      "multiattack",
+      "passive",
+      "save_attack"
      ]
     },
     "action": {
@@ -1693,6 +1743,18 @@
     },
     "target": {
      "type": "string"
+    },
+    "attacks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "multiattack: attack ids made by one Attack action"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 2,
+     "description": "extra_attack: attacks per Attack action"
     }
    }
   },
@@ -1902,6 +1964,110 @@
     },
     "srd": {
      "type": "string"
+    },
+    "creature_type": {
+     "type": "string",
+     "description": "SRD creature type (humanoid, beast, undead...). Defaults: monsters without ancestry = beast, others = humanoid."
+    },
+    "spells": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "description": "SRD spell ids from runtime/data/srd/spells.json"
+    },
+    "spellcasting_ability": {
+     "enum": [
+      "str",
+      "dex",
+      "con",
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    "resistances": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "vulnerabilities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "immunities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "condition_immunities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "blinded",
+       "charmed",
+       "deafened",
+       "frightened",
+       "grappled",
+       "incapacitated",
+       "invisible",
+       "paralyzed",
+       "petrified",
+       "poisoned",
+       "prone",
+       "restrained",
+       "stunned",
+       "unconscious",
+       "exhaustion"
+      ]
+     }
     }
    },
    "allOf": [

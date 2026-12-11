@@ -632,7 +632,7 @@ func _spell_targets(a: Creature, f: Dictionary, primary: Creature, slot_level: i
 
 
 func _cast(a: Creature, f: Dictionary, t: Creature, slot_level: int) -> void:
-	_ref(["spellcasting"])
+	_ref(["spellcasting", "spell_" + str(f.spell)])
 	if slot_level > 0:
 		_ref(["spell_slots"])
 	var lvl_txt := " (level %d slot)" % slot_level if slot_level > int(f.get("spell_level", 0)) and slot_level > 0 else ""

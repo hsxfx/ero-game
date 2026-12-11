@@ -102,10 +102,16 @@ func _render_roster() -> void:
 			status = " ✝"
 		elif c.hp <= 0:
 			status = " (down %d/%d)" % [c.death_successes, c.death_failures]
-		if c.has_condition("dodging"):
-			status += " [dodging]"
+		for cond in c.conditions:
+			if cond != "unconscious":
+				status += " [%s]" % cond
 		if cb.guardian_of.has(c.id):
 			status += " [guarded]"
+		if not c.concentration.is_empty():
+			status += " {%s}" % c.concentration.name
+		var foes := cb.engaged_with(c)
+		if c.is_conscious() and not foes.is_empty():
+			status += " ⚔ " + ", ".join(foes.map(func(o): return o.name.split(" ")[0]))
 		var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
 		var nm := UiKit.label("%s%s  (%d)  AC %d  %d/%d%s" % [mark, c.name, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -154,16 +160,26 @@ func _render_actions() -> void:
 		var b := UiKit.button("%s (%s, %s)" % [atk.get("name", atk.id), Srd.fmt_mod(to_hit), atk.damage], func(): cb.act_attack(pc, _target(), atk.id); _refresh())
 		b.disabled = not cb.can_act("action")
 		_actions.add_child(b)
-	var dodge := UiKit.button("Dodge", func(): cb.act_dodge(pc); _refresh())
-	dodge.disabled = not cb.can_act("action")
-	_actions.add_child(dodge)
+	_add(UiKit.button("Dodge", func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))
+	_add(UiKit.button("Disengage", func(): cb.act_disengage(pc); _refresh()), cb.can_act("action") and cb.is_engaged(pc))
+	_add(UiKit.button("Withdraw", func(): cb.act_withdraw(pc); _refresh()), not cb.moved and cb.is_engaged(pc) and not pc.has_condition("grappled"))
+	_add(UiKit.button("Shove", func(): cb.act_shove(pc, _target()); _refresh()), cb.can_act("action") and _target() != "")
+	for ally in cb.living(cb.allies_of(pc)):
+		if ally != pc:
+			_add(UiKit.button("Help " + ally.name.split(" ")[0], func(): cb.act_help(pc, ally.id); _refresh()), cb.can_act("action"))
 	for f in pc.features:
-		if str(f.get("type", "")) in ["heal", "save_attack", "guard"]:
-			var kind := str(f.get("action", "action"))
-			var tgt := pc.id if str(f.get("type")) != "save_attack" else ""
-			var fb := UiKit.button("%s (%s)" % [f.get("name", f.id), kind], func(): cb.act_feature(pc, f.id, tgt if tgt != "" else _target()); _refresh())
-			fb.disabled = not (pc.can_use_feature(f.id) and cb.can_act(kind))
-			_actions.add_child(fb)
+		var ftype := str(f.get("type", ""))
+		if not ftype in ["heal", "save_attack", "guard", "spell_attack", "auto_damage", "buff", "save_condition"]:
+			continue
+		var kind := str(f.get("action", "action"))
+		var on_ally := ftype in ["heal", "guard", "buff"]
+		var levels: Array = pc.slots_at_or_above(int(f.slot_level)) if f.has("slot_level") else [0]
+		if levels.is_empty():
+			levels = [int(f.slot_level)]
+		for lvl in levels:
+			var tag := kind if lvl == 0 else "%s, L%d slot ×%d" % [kind, lvl, int(pc.spell_slots.get(str(lvl), 0))]
+			var fb := UiKit.button("%s (%s)" % [f.get("name", f.id), tag], func(): cb.act_feature(pc, f.id, pc.id if on_ally else _target(), lvl); _refresh())
+			_add(fb, pc.can_use_feature(f.id) and cb.can_act(kind))
 	for item_id in state.inventory:
 		var def := state.pack.item(item_id)
 		if def.has("use") and int(state.inventory[item_id]) > 0:
@@ -174,6 +190,11 @@ func _render_actions() -> void:
 	_actions.add_child(end)
 	var econ := UiKit.label("Action: %s  Bonus: %s" % ["used" if cb.action_used else "ready", "used" if cb.bonus_used else "ready"], 14, UiKit.MUTED)
 	_actions.add_child(econ)
+
+
+func _add(b: Button, enabled: bool) -> void:
+	b.disabled = not enabled
+	_actions.add_child(b)
 
 
 func _finish() -> void:

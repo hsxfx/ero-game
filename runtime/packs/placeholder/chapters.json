@@ -186,6 +186,30 @@
       ]
      },
      {
+      "id": "alley",
+      "label": "Shadow in the alley",
+      "rect": [
+       40,
+       300,
+       90,
+       120
+      ],
+      "node": "hexer_meet",
+      "kind": "door",
+      "color": "#5a3070",
+      "hostile": true,
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "brawl_done"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "hexer_done"
+       }
+      ]
+     },
+     {
       "id": "stairs",
       "label": "Rooms upstairs (rest)",
       "rect": [

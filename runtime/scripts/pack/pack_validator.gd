@@ -85,9 +85,31 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			warnings.append("%s: unknown combat_role %s" % [where, c.combat_role])
 		if kind == "companion" and not str(c.get("default_mode", "follow")) in Combat.MODES:
 			errors.append("%s: default_mode must be follow/attack/defend" % where)
+		var atk_ids: Array = []
 		for atk in c.get("attacks", []):
+			atk_ids.append(str(atk.get("id", "")))
 			if not atk.has("damage"):
 				errors.append("%s: attack %s missing damage" % [where, atk.get("id", "?")])
+			var oh: Dictionary = atk.get("on_hit", {})
+			if not oh.is_empty() and not str(oh.get("condition", "")) in Srd.CONDITIONS:
+				errors.append("%s: attack %s on_hit condition %s unknown" % [where, atk.get("id", "?"), oh.get("condition", "")])
+		for f in c.get("features", []):
+			if str(f.get("id", "")) == "multiattack" or str(f.get("type", "")) == "multiattack":
+				for aid in f.get("attacks", []):
+					if not str(aid) in atk_ids:
+						errors.append("%s: multiattack references unknown attack %s" % [where, aid])
+		var needs_slots := false
+		for sid in c.get("spells", []):
+			var sp := SpellBook.get_spell(str(sid))
+			if sp.is_empty():
+				errors.append("%s: unknown spell %s (see runtime/data/srd/spells.json)" % [where, sid])
+			elif int(sp.level) > 0:
+				needs_slots = true
+		if needs_slots and c.get("spell_slots", {}).is_empty():
+			warnings.append("%s: knows leveled spells but has no spell_slots" % where)
+		for cond in c.get("condition_immunities", []):
+			if not str(cond) in Srd.CONDITIONS:
+				errors.append("%s: condition immunity %s unknown" % [where, cond])
 	if not has_pc:
 		errors.append("characters: pack needs at least one kind=pc")
 

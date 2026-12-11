@@ -475,6 +475,114 @@
    }
   },
   {
+   "id": "hexer_meet",
+   "type": "dialogue",
+   "rules_refs": [
+    "spellcasting",
+    "concentration",
+    "opportunity_attacks"
+   ],
+   "text": "A woman in a thorn-stitched cloak waits where the bandits fell, a wolf at her heel. \"You cost me two blades. I'll take it out of your hide - or your purse.\"",
+   "choices": [
+    {
+     "text": "Draw steel.",
+     "next": "hexer_fight"
+    },
+    {
+     "id": "hexer_pay",
+     "text": "Pay 10 gold to settle it.",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 10
+      }
+     ],
+     "locked_text": "Needs 10 gold",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -10
+      },
+      {
+       "kind": "flag",
+       "flag": "hexer_done"
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": 5
+      }
+     ]
+    },
+    {
+     "id": "hexer_bluff",
+     "text": "\"The Wardens are a shout away.\" (Intimidation)",
+     "check": {
+      "skill": "intimidation",
+      "dc": 14
+     },
+     "on_success": {
+      "text": "She weighs it, spits, and melts into the rain.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "hexer_done"
+       },
+       {
+        "kind": "xp",
+        "amount": 25
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "\"Liar.\" Her fingers curl around a hex.",
+      "next": "hexer_fight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hexer_fight",
+   "type": "combat",
+   "encounter": "alley_hexer",
+   "text": "Combat!",
+   "rules_refs": [
+    "spellcasting",
+    "conditions"
+   ],
+   "on_victory": {
+    "text": "The hexer's charms go dark. Her purse is heavy.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "hexer_done"
+     },
+     {
+      "kind": "gold",
+      "delta": 15
+     },
+     {
+      "kind": "reputation",
+      "faction": "wardens",
+      "delta": 5
+     }
+    ]
+   },
+   "on_defeat": {
+    "text": "You come to with a hex-ache and an empty purse.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "hexer_done"
+     },
+     {
+      "kind": "gold",
+      "delta": -5
+     }
+    ]
+   }
+  },
+  {
    "id": "vessa_deal",
    "type": "dialogue",
    "speaker": "vessa",

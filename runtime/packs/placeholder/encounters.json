@@ -23,6 +23,35 @@
     "attack_rolls",
     "death_saving_throws"
    ]
+  },
+  {
+   "id": "alley_hexer",
+   "name": "Thornback hexer",
+   "difficulty": "hard",
+   "monsters": [
+    {
+     "ref": "thornback_hexer",
+     "count": 1
+    },
+    {
+     "ref": "wolf",
+     "count": 1
+    }
+   ],
+   "xp": 250,
+   "rewards": [
+    {
+     "kind": "item",
+     "item": "potion_healing",
+     "count": 1
+    }
+   ],
+   "rules_refs": [
+    "spellcasting",
+    "concentration",
+    "conditions",
+    "opportunity_attacks"
+   ]
   }
  ]
 }

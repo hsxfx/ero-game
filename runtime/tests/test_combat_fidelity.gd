@@ -262,3 +262,37 @@ func test_conditions_affect_attacks_and_saves() -> void:
 	ok(not RulesChecks.saving_throw(m, "str", 5, d).success, "stunned auto-fails STR saves")
 	m.condition_immunities = ["frightened"]
 	ok(not m.add_condition("frightened"), "condition immunity")
+
+
+func test_placeholder_hexer_fight_simulates_cleanly() -> void:
+	var cast_hold := 0
+	var lyra_bless := 0
+	var outcomes := {}
+	for seed_value in range(1, 31):
+		var ctx := new_state(seed_value)
+		var s: GameState = ctx[0]
+		s.recruit("lyra")
+		s.recruit("mirelle")
+		var cb := Combat.new(ctx[1])
+		cb.setup(s.party(), SceneRunner.build_enemies(s.pack, s.pack.encounter("alley_hexer")))
+		cb.companion_modes = s.companion_modes
+		cb.start()
+		var guard := 0
+		while cb.outcome == "" and guard < 300:
+			guard += 1
+			cb.run_until_player()
+			if cb.is_player_turn():
+				var foes := cb.opponents_of(cb.pc())
+				if not foes.is_empty():
+					cb.act_attack(cb.pc(), foes[0].id)
+				cb.end_turn()
+		ok(cb.outcome != "", "seed %d: fight ends" % seed_value)
+		outcomes[cb.outcome] = int(outcomes.get(cb.outcome, 0)) + 1
+		for l in cb.combat_log:
+			if l.contains("casts Hold Person"):
+				cast_hold += 1
+			if l.contains("Lyra Thistledown casts Bless"):
+				lyra_bless += 1
+	ok(cast_hold > 0, "hexer uses Hold Person")
+	ok(lyra_bless > 0, "Lyra opens with Bless")
+	ok(int(outcomes.get("victory", 0)) > 0, "party can win: %s" % str(outcomes))

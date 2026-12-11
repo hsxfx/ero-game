@@ -108,3 +108,18 @@ func test_wiki_has_attribution_and_refs() -> void:
 			"resting", "house_intimacy", "conditions", "contests", "combat_turns", "actions_in_combat", "armor_class",
 			"damage_rolls", "dropping_to_0_hp", "proficiency_bonus"]:
 		ok(w.entries.has(ref), "engine emits rule ref %s which must exist" % ref)
+
+
+func test_combat_fields_validated() -> void:
+	var docs := _min_docs()
+	var base: Dictionary = docs[0].characters[0]
+	docs[0].characters.append({"id": "bad_caster", "kind": "monster", "abilities": base.abilities, "hp": 5,
+		"spells": ["wish_upon_a_star", "bless"],
+		"attacks": [{"id": "bite", "damage": "1d4", "on_hit": {"condition": "sparkly"}}],
+		"features": [{"id": "multiattack", "type": "multiattack", "attacks": ["bite", "claw"]}]})
+	var r := PackLoader.from_documents(_min_manifest(), docs)
+	var errs := " ".join(r.errors)
+	ok(errs.contains("unknown spell wish_upon_a_star"), "unknown spell: %s" % errs)
+	ok(errs.contains("on_hit condition sparkly"), "unknown on_hit condition")
+	ok(errs.contains("multiattack references unknown attack claw"), "multiattack ref")
+	ok(" ".join(r.warnings).contains("no spell_slots"), "leveled spells without slots warns")
