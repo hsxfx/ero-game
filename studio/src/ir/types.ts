@@ -310,7 +310,7 @@ export interface Encounter {
 
 export interface TerrainFeature {
   id: Id;
-  kind: "fire" | "deep_water" | "cover";
+  kind: "fire" | "deep_water" | "pit" | "difficult" | "cover";
   name: Text;
   active?: boolean;
   damage?: string;

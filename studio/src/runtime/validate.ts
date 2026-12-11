@@ -301,7 +301,7 @@ export function artWarnings(p: RuntimePack, art: ArtManifest): string[] {
   return out;
 }
 
-const TERRAIN_KINDS = ["fire", "deep_water", "cover"];
+const TERRAIN_KINDS = ["fire", "deep_water", "pit", "difficult", "cover"];
 const PHASE_EFFECTS = ["modifier", "heal", "summon", "hazard", "legendary", "cleanse"];
 
 /** Port of pack_validator.gd `_battlefield` (Studio packs have no staged rosters or surrender rules). */

@@ -409,7 +409,7 @@ static func _best_ranged_attack(cb: Combat, a: Creature, t: Creature) -> Diction
 			continue
 		var ev := Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk)
 		if t != null:
-			ev *= hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk))
+			ev *= hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk, a))
 		if ev > best_ev:
 			best_ev = ev
 			best = atk
@@ -570,7 +570,7 @@ static func adv_estimate(cb: Combat, a: Creature, t: Creature, atk: Dictionary) 
 
 ## {hit, ev}: chance one swing hits and expected damage of the whole Attack action.
 static func attack_forecast(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
-	var p := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk))
+	var p := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk, a))
 	match adv_estimate(cb, a, t, atk):
 		1:
 			p = 1.0 - (1.0 - p) * (1.0 - p)
@@ -605,7 +605,7 @@ static func best_attack(cb: Combat, a: Creature, t: Creature) -> Dictionary:
 	var best: Dictionary = a.attacks[0]
 	var best_ev := -1.0
 	for atk in a.attacks:
-		var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
+		var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk, a)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
 		if ev > best_ev:
 			best_ev = ev
 			best = atk
@@ -613,7 +613,7 @@ static func best_attack(cb: Combat, a: Creature, t: Creature) -> Dictionary:
 
 
 static func _attack_ev(cb: Combat, a: Creature, t: Creature, atk: Dictionary) -> float:
-	var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
+	var ev := hit_chance(cb.attack_to_hit(a, atk), cb.effective_ac(t, atk, a)) * (Dice.average(str(atk.get("damage", "1"))) + cb.attack_damage_bonus(a, atk))
 	if int(atk.get("range", 5)) > 5 and cb.is_engaged(a):
 		ev *= 0.7
 	return ev

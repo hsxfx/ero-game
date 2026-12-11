@@ -52,7 +52,8 @@ var last_stand := false
 var ai_notes := {}
 ## Encounter `boss` block: {ref, intro_bark, phases[], legendary {per_round, actions[]}, lair {actions[]}}.
 var boss_rule := {}
-## Encounter `terrain`: [{id, kind: fire | deep_water | cover, name, active, ...}] (copied; phases toggle `active`).
+## Encounter `terrain`: [{id, kind: fire | deep_water | pit | difficult | cover, name, active, ...}] (copied; phases toggle `active`).
+const TRAPS := ["in_water", "in_pit"]
 var terrain: Array = []
 ## Character data for creatures a boss phase can summon (ref -> pack character dict).
 var bestiary := {}
@@ -340,15 +341,17 @@ func _next_turn() -> void:
 
 
 func _start_turn_effects(c: Creature) -> void:
-	if c.has_condition("in_water") and c.can_take_actions():
+	var trap := trapped_in(c)
+	if trap != "" and c.can_take_actions():
 		_ref(["house_terrain", "ability_checks"])
-		var r := RulesChecks.ability_check(c, "str", "athletics", water_dc(), dice)
+		var pit := trap == "in_pit"
+		var r := RulesChecks.ability_check(c, "str", "athletics", pit_dc() if pit else water_dc(), dice)
 		action_used = true
 		if r.success:
-			c.remove_condition("in_water")
-			_say("%s 爬回岸上（运动 %d 对难度 %d），用掉了动作。" % [c.name, r.total, r.dc])
+			c.remove_condition(trap)
+			_say("%s %s（运动 %d 对难度 %d），用掉了动作。" % [c.name, "爬出了坑" if pit else "爬回岸上", r.total, r.dc])
 		else:
-			_say("%s 在水里挣扎，没能爬上来（运动 %d 对难度 %d）。" % [c.name, r.total, r.dc])
+			_say("%s %s（运动 %d 对难度 %d）。" % [c.name, "在坑底攀爬，没能上来" if pit else "在水里挣扎，没能爬上来", r.total, r.dc])
 	if c.has_condition("prone") and not (c.has_condition("grappled") or c.has_condition("restrained")) and c.can_take_actions():
 		c.remove_condition("prone")
 		moved = true
@@ -579,7 +582,7 @@ func _leave_melee(c: Creature, keep: Creature = null) -> void:
 
 
 func _opportunity_attack(o: Creature, c: Creature) -> void:
-	if not reaction_ready.get(o.id, true) or not o.can_take_actions() or o.has_condition("in_water"):
+	if not reaction_ready.get(o.id, true) or not o.can_take_actions() or trapped_in(o) != "":
 		return
 	var atk := melee_attack_of(o)
 	if atk.is_empty():
@@ -673,10 +676,14 @@ func resolve_attack(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 	a.modifier_total(["attack", "attack." + str(atk.get("ability", "str"))], true)
 	var total := nat + to_hit
 	var melee := int(atk.get("range", 5)) <= 5
-	var ac := effective_ac(t, atk)
-	if ac > t.ac():
+	var ac := effective_ac(t, atk, a)
+	var cov := cover_bonus(t) if not melee else 0
+	if cov > 0:
 		_ref(["cover"])
-		bonus_txt += "（目标有掩护 +%d）" % (ac - t.ac())
+		bonus_txt += "（目标有掩护 +%d）" % cov
+	if ac - t.ac() - cov > 0:
+		_ref(["house_terrain"])
+		bonus_txt += "（踏过难行地接敌 +%d）" % (ac - t.ac() - cov)
 	var hit := nat != 1 and (nat == 20 or total >= ac)
 	var crit := nat == 20
 	if hit and melee and (t.has_condition("unconscious") or t.has_condition("paralyzed")):
@@ -1002,11 +1009,18 @@ func act_shove(a: Creature, target_id: String) -> bool:
 	var r := RulesChecks.contest(a, "str", "athletics", t, "dex" if t_skill == "acrobatics" else "str", t_skill, dice)
 	_engage(a, t)
 	var water := active_hazard("deep_water")
+	var pit := active_hazard("pit")
 	var fire := active_hazard("fire")
 	if r.attacker_wins and not water.is_empty() and t.add_condition("in_water"):
 		_ref(["house_terrain"])
 		_disengage_all(t)
 		_say("%s 把 %s 推进了%s（%d 对 %d）！" % [a.name, t.name, water.get("name", "深水"), r.attacker.total, r.defender.total], {"type": "condition", "id": t.id, "condition": "in_water"})
+	elif r.attacker_wins and not pit.is_empty() and t.add_condition("in_pit"):
+		_ref(["house_terrain"])
+		_disengage_all(t)
+		var fall: int = dice.roll(str(pit.get("damage", "1d6"))).total
+		_say("%s 把 %s 推进了%s（%d 对 %d），摔下去受到 %d 点%s伤害！" % [a.name, t.name, pit.get("name", "坑里"), r.attacker.total, r.defender.total, fall, Zh.damage(str(pit.get("damage_type", "bludgeoning")))], {"type": "condition", "id": t.id, "condition": "in_pit"})
+		deal_damage(a, t, fall, str(pit.get("damage_type", "bludgeoning")))
 	elif r.attacker_wins:
 		t.add_condition("prone")
 		_say("%s 把 %s 推倒在地（%d 对 %d）。" % [a.name, t.name, r.attacker.total, r.defender.total], {"type": "condition", "id": t.id, "condition": "prone"})
@@ -1098,6 +1112,21 @@ func water_dc() -> int:
 	return int(w.get("dc", 12)) if not w.is_empty() else 10
 
 
+func pit_dc() -> int:
+	for t in terrain:
+		if str(t.get("kind", "")) == "pit":
+			return int(t.get("dc", 12))
+	return 10
+
+
+## "in_water" or "in_pit" while `c` is stuck in a hazard it must climb out of, else "".
+func trapped_in(c: Creature) -> String:
+	for cond in TRAPS:
+		if c.has_condition(cond):
+			return cond
+	return ""
+
+
 ## One-line zh-CN description of a terrain feature for the log and the combat panel.
 func terrain_text(t: Dictionary) -> String:
 	var nm := str(t.get("name", ""))
@@ -1107,6 +1136,11 @@ func terrain_text(t: Dictionary) -> String:
 			return "%s%s：近战中的人每轮%s豁免难度 %d，失败受 %s 点%s伤害；被推倒者直接摔进火里" % [nm, off, Zh.ability(str(t.get("save", "dex"))), int(t.get("dc", 12)), t.get("damage", "1d6"), Zh.damage(str(t.get("damage_type", "fire")))]
 		"deep_water":
 			return "%s%s：被推撞者落水，须用动作通过运动检定（难度 %d）才能爬上岸" % [nm, off, int(t.get("dc", 12))]
+		"pit":
+			return "%s%s：被推撞者跌进坑里，受 %s 点%s伤害，须用动作通过运动检定（难度 %d）才能爬出" % [nm, off, t.get("damage", "1d6"), Zh.damage(str(t.get("damage_type", "bludgeoning"))), int(t.get("dc", 12))]
+		"difficult":
+			var side_d: String = {"party": "你方", "hostile": "敌方", "both": "双方"}.get(str(t.get("side", "both")), "双方")
+			return "%s%s：踏过难行地向%s接敌的近战攻击，目标护甲等级 +2（已缠斗的不受影响）" % [nm, off, side_d]
 		"cover":
 			var side: String = {"party": "你方", "hostile": "敌方", "both": "双方"}.get(str(t.get("side", "both")), "双方")
 			var grade := "四分之三掩护 +5" if str(t.get("grade", "half")) == "three_quarters" else "半身掩护 +2"
@@ -1128,10 +1162,24 @@ func cover_bonus(t: Creature) -> int:
 	return best
 
 
-func effective_ac(t: Creature, atk: Dictionary) -> int:
+## +2 when `a` closes into melee with `t` across active difficult ground protecting `t`'s side.
+func difficult_bonus(a: Creature, t: Creature) -> int:
+	if a == null or t in engaged_with(a):
+		return 0
+	for d in terrain:
+		if str(d.get("kind", "")) != "difficult" or not d.active:
+			continue
+		var side := str(d.get("side", "both"))
+		if side == "both" or (side == "party") == t.is_party():
+			return 2
+	return 0
+
+
+## AC `t` presents to `atk` (cover against ranged; difficult ground against `a` closing into melee).
+func effective_ac(t: Creature, atk: Dictionary, a: Creature = null) -> int:
 	if int(atk.get("range", 5)) > 5:
 		return t.ac() + cover_bonus(t)
-	return t.ac()
+	return t.ac() + difficult_bonus(a, t)
 
 
 ## Saving throw with terrain applied (cover adds to DEX saves).
@@ -1175,6 +1223,17 @@ func _set_hazard(id: String, on: bool) -> void:
 
 
 # --- boss fights -------------------------------------------------------------
+
+## zh-CN line on how the boss fight can end in surrender, given the 死战令; "" when the boss can't yield.
+func yield_text() -> String:
+	var b := boss()
+	if b == null or surrender_rule.is_empty() or str(surrender_rule.get("ref", "")) != str(b.data.get("id", b.id)):
+		return ""
+	var at := floori(float(b.max_hp) * float(surrender_rule.get("hp_fraction", 0.5)))
+	if last_stand_active():
+		return "死战令生效：同伴不再收手，%s 多半会战死而不是投降" % b.name
+	return "%s 生命降到 %d 及以下就会投降，同伴会收住致命一击" % [b.name, at]
+
 
 ## The standing creature the encounter's boss block is about (null when none or gone).
 func boss() -> Creature:
@@ -1236,6 +1295,10 @@ func _check_phases() -> void:
 func _enter_phase(b: Creature, ph: Dictionary, idx: int) -> void:
 	_ref(["house_boss_fights"])
 	_say("◆ " + str(ph.get("bark", "%s 改变了战法！" % b.name)), {"type": "phase", "id": b.id, "phase": str(ph.get("id", str(idx)))})
+	if not phases_done.has("yield_hint") and yield_text() != "":
+		phases_done["yield_hint"] = true
+		_ref(["house_boss_yield"])
+		_say("提示：" + yield_text() + "。", {"type": "hint", "id": b.id})
 	var n := 0
 	for e in ph.get("effects", []):
 		n += 1
@@ -1350,11 +1413,11 @@ func _save_effect(src: Creature, t: Creature, act: Dictionary) -> void:
 		var meta := {"source": src.id}
 		if int(act.get("rounds", 0)) > 0:
 			meta.rounds = int(act.rounds)
-		elif cond != "in_water" and cond != "prone":
+		elif not cond in TRAPS and cond != "prone":
 			meta.repeat_save = ability
 			meta.dc = dc
 		if t.add_condition(cond, meta if meta.size() > 1 else {}):
-			if cond == "in_water":
+			if cond in TRAPS:
 				_disengage_all(t)
 			_ref(["conditions"])
 			_say("%s 陷入%s！" % [t.name, Zh.condition(cond)], {"type": "condition", "id": t.id, "condition": cond})
@@ -1443,12 +1506,12 @@ func _monster_control(c: Creature, targets: Array) -> bool:
 	return victim != null and act_feature(c, f.id, victim.id)
 
 
-## Shoves an engaged foe into deep water or fire about a third of the time when the terrain
+## Shoves an engaged foe into deep water, a pit or fire about a third of the time when the terrain
 ## allows it and the Athletics odds clearly favour `c`.
 func hazard_shove(c: Creature, t: Creature) -> bool:
-	if active_hazard("deep_water").is_empty() and active_hazard("fire").is_empty():
+	if active_hazard("deep_water").is_empty() and active_hazard("pit").is_empty() and active_hazard("fire").is_empty():
 		return false
-	if not t in engaged_with(c) or t.has_condition("in_water") or not can_act("action"):
+	if not t in engaged_with(c) or trapped_in(t) != "" or not can_act("action"):
 		return false
 	var mine: int = RulesChecks.check_bonus(c, "str", "athletics").total
 	var theirs: int = maxi(RulesChecks.check_bonus(t, "str", "athletics").total, RulesChecks.check_bonus(t, "dex", "acrobatics").total)

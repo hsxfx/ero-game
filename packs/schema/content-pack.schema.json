@@ -3930,7 +3930,7 @@
   },
   "terrain": {
    "type": "array",
-   "description": "Battlefield features: fire (melee brawlers save each round from round 2; shoved-prone creatures fall in), deep_water (successful shoves knock foes in; climbing out takes an action and an Athletics check), cover (bonus AC vs ranged and DEX saves while not in melee).",
+   "description": "Battlefield features: fire (melee brawlers save each round from round 2; shoved-prone creatures fall in), deep_water (successful shoves knock foes in; climbing out takes an action and an Athletics check), pit (successful shoves drop foes in for `damage`; climbing out as for water), difficult (+2 AC against melee attackers closing in across it toward `side`), cover (bonus AC vs ranged and DEX saves while not in melee).",
    "items": {
     "type": "object",
     "required": [
@@ -3947,6 +3947,8 @@
       "enum": [
        "fire",
        "deep_water",
+       "pit",
+       "difficult",
        "cover"
       ]
      },

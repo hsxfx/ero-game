@@ -174,6 +174,12 @@ function coverOf(field, c) {
   return best;
 }
 const hazard = (field, kind) => field.terrain.find((t) => t.kind === kind && t.active);
+// +2 AC when `attacker` closes into melee with a new target across difficult ground protecting the target's side.
+function difficultOf(field, attacker, target) {
+  if (attacker.meleeWith === target) return 0;
+  const g = field.terrain.find((t) => t.kind === 'difficult' && t.active && ((t.side ?? 'both') === 'both' || (t.side === 'party') === (target.side === 'party')));
+  return g ? 2 : 0;
+}
 function rollSave(field, c, ability, dc, ignoresCover = false) {
   const cov = ability === 'dex' && !ignoresCover ? coverOf(field, c) : 0;
   return d(20) + saveBonus(c, ability) + cov >= dc;
@@ -193,7 +199,8 @@ function attackMode(attacker, target, adv0, dis0) {
 function strike(field, attacker, target, atk, { adv = false, dis = false, toHitBonus = 0, damageBonus = 0 } = {}) {
   const m = attackMode(attacker, target, adv, dis);
   const r = rollAttack(m.adv, m.dis);
-  const ac = target.ac + (atk.ranged ? coverOf(field, target) : 0);
+  const ac = target.ac + (atk.ranged ? coverOf(field, target) : difficultOf(field, attacker, target));
+  if (!atk.ranged) attacker.meleeWith = target;
   const bless = attacker.blessedBy && !attacker.blessedBy.down && !attacker.blessedBy.dead ? d(4) : 0;
   const hit = r === 20 || (r !== 1 && r + atk.toHit + toHitBonus + bless >= ac);
   if (!hit) return 0;
@@ -202,10 +209,10 @@ function strike(field, attacker, target, atk, { adv = false, dis = false, toHitB
   applyDamage(target, rollDice(atk.damage, crit) + damageBonus, atk.damageType);
   return Math.max(0, before - (target.hp + target.tempHp));
 }
-// Start of a creature's turn: climbing out of deep water or being incapacitated uses it up.
+// Start of a creature's turn: climbing out of deep water or a pit, or being incapacitated, uses it up.
 function turnLost(field, c) {
   if (c.inWater) {
-    if (d(20) + mod(c.abilities?.str ?? 10) >= (hazard(field, 'deep_water')?.dc ?? 10)) c.inWater = false;
+    if (d(20) + mod(c.abilities?.str ?? 10) >= (c.trapDc ?? hazard(field, 'deep_water')?.dc ?? 10)) c.inWater = false;
     return true;
   }
   if (c.cond?.caster && (c.cond.caster.down || c.cond.caster.dead)) c.cond = null;
@@ -216,17 +223,24 @@ function endTurn(field, c) {
   if (c.cond.save && rollSave(field, c, c.cond.save, c.cond.dc)) c.cond = null;
   else if (c.cond.rounds !== undefined && --c.cond.rounds <= 0) c.cond = null;
 }
-// Shove an engaged foe into active deep water or fire about a third of the time when Athletics clearly favours it.
+// Shove an engaged foe into active deep water, a pit or fire about a third of the time when Athletics clearly favours it.
 function hazardShove(field, actor, target) {
   const water = hazard(field, 'deep_water');
+  const pit = hazard(field, 'pit');
   const fire = hazard(field, 'fire');
-  if ((!water && !fire) || target.ranged || target.inWater || actor.ranged) return false;
+  if ((!water && !pit && !fire) || target.ranged || target.inWater || actor.ranged) return false;
   const mine = mod(actor.abilities?.str ?? 10);
   const theirs = Math.max(mod(target.abilities?.str ?? 10), mod(target.abilities?.dex ?? 10));
   if (mine - theirs < 2 || rand() >= 1 / 3) return false;
   if (d(20) + mine >= d(20) + theirs) {
-    if (water) target.inWater = true;
-    else {
+    if (water) {
+      target.inWater = true;
+      target.trapDc = water.dc;
+    } else if (pit) {
+      target.inWater = true;
+      target.trapDc = pit.dc;
+      applyDamage(target, rollDice(pit.damage ?? '1d6'), pit.damageType ?? 'bludgeoning');
+    } else {
       addCondition(target, { kind: 'prone', rounds: 1 });
       applyDamage(target, rollDice(fire.damage ?? '1d6'), fire.damageType ?? 'fire');
     }
@@ -341,7 +355,10 @@ function bossAction(field, act, party, settings) {
         field.pcDamage(t, Math.max(0, before - (t.hp + t.tempHp)));
       }
       if (act.condition && !ok) {
-        if (act.condition === 'in_water') t.inWater = true;
+        if (act.condition === 'in_water' || act.condition === 'in_pit') {
+          t.inWater = true;
+          t.trapDc = hazard(field, act.condition === 'in_pit' ? 'pit' : 'deep_water')?.dc;
+        }
         else addCondition(t, { kind: act.condition, ...(act.rounds ? { rounds: act.rounds } : { save: act.save, dc: act.dc ?? 12 }) });
       }
     }

@@ -378,7 +378,8 @@ function crossCheck(pack) {
       hazards.add(t.id);
       if (!t.name || !ZH.test(t.name)) errors.push(`${where}: terrain ${t.id} needs a zh-CN name`);
       if (t.kind === 'fire' && (!t.damage || t.dc == null)) errors.push(`${where}: fire ${t.id} needs damage and dc`);
-      if (t.kind === 'deep_water' && t.dc == null) errors.push(`${where}: deep_water ${t.id} needs a dc`);
+      if ((t.kind === 'deep_water' || t.kind === 'pit') && t.dc == null) errors.push(`${where}: ${t.kind} ${t.id} needs a dc`);
+      if (t.kind === 'pit' && !t.damage) errors.push(`${where}: pit ${t.id} needs damage`);
     }
     if (!boss) return;
     const mon = (pack.monsters?.monsters ?? []).find((m) => m.id === boss.monster);

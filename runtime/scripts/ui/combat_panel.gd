@@ -87,6 +87,8 @@ func _refresh() -> void:
 			col = "#e86a92"
 		elif l.begins_with("◆"):
 			col = "#ff8ad8"
+		elif l.begins_with("提示："):
+			col = "#9fd0f0"
 		elif l.contains("传奇动作") or l.contains("巢穴动作") or l.begins_with("地形"):
 			col = "#b8a0ff"
 		elif l.contains("重击") or l.contains("死") or l.contains("倒下"):
@@ -114,6 +116,8 @@ static func field_text(p_cb: Combat) -> String:
 	var b := p_cb.boss()
 	if b != null and p_cb.legendary_max > 0:
 		parts.append("%s 传奇动作 %d/%d" % [b.name, p_cb.legendary_points, p_cb.legendary_max])
+	if p_cb.yield_text() != "":
+		parts.append(p_cb.yield_text())
 	return "　｜　".join(parts)
 
 
@@ -267,7 +271,7 @@ func _render_modes() -> void:
 			_refresh(), 96)
 		ls.toggle_mode = true
 		ls.button_pressed = cb.last_stand
-		ls.tooltip_text = "同伴死战到底：不撤退、不认输。"
+		ls.tooltip_text = "同伴死战到底：不撤退、不认输，也不再对可逼降的敌人或首领收手。"
 		_modes.add_child(ls)
 
 

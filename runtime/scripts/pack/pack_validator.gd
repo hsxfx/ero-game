@@ -799,7 +799,7 @@ static func _roster(monsters: Array, surrender: Dictionary, where: String, chars
 			errors.append("%s: surrender next %s missing" % [where, nx])
 
 
-const TERRAIN_KINDS := ["fire", "deep_water", "cover"]
+const TERRAIN_KINDS := ["fire", "deep_water", "pit", "difficult", "cover"]
 const PHASE_EFFECTS := ["modifier", "heal", "summon", "hazard", "legendary", "cleanse"]
 const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
 

@@ -218,7 +218,7 @@ export interface RtEncounter {
 /** packs/schema/content-pack.schema.json $defs/terrain items. */
 export interface RtTerrain {
   id: string;
-  kind: "fire" | "deep_water" | "cover";
+  kind: "fire" | "deep_water" | "pit" | "difficult" | "cover";
   name: string;
   active?: boolean;
   damage?: string;

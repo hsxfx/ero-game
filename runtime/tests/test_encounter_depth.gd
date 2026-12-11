@@ -314,3 +314,84 @@ func test_late_boss_barks_on_arrival_and_phase_precedes_surrender() -> void:
 		if lines[i].contains("投降") and yielded < 0:
 			yielded = i
 	ok(bark >= 0 and yielded > bark, "phase bark logged before the surrender (%d, %d)" % [bark, yielded])
+
+
+func test_shove_into_pit_deals_fall_damage_and_climb_uses_pit_dc() -> void:
+	var ctx := _hexer(9, {"terrain": [{"id": "sinkhole", "kind": "pit", "name": "塌陷的坑洞", "dc": 13, "damage": "2d6"}]})
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var wolf: Creature = ctx[2][1]
+	var pc := s.pc()
+	pc.add_modifier({"id": "strong", "key": "check.all", "value": 40})
+	var hp := wolf.hp
+	_fresh_turn(cb)
+	cb.act_shove(pc, wolf.id)
+	ok(wolf.has_condition("in_pit") or wolf.dead, "shoved into the pit")
+	ok(wolf.hp < hp, "fall damage")
+	ok(not cb.is_engaged(wolf), "out of melee")
+	eq(_count(cb, "推进了塌陷的坑洞"), 1, "zh pit line")
+	eq(Zh.condition("in_pit"), "落坑", "zh condition name")
+	if wolf.dead:
+		return
+	cb.reaction_ready[wolf.id] = true
+	cb._opportunity_attack(wolf, pc)
+	ok(cb.reaction_ready[wolf.id], "no opportunity attacks from the pit")
+	eq(cb.pit_dc(), 13, "pit dc")
+	wolf.add_modifier({"id": "strong", "key": "check.all", "value": 40})
+	_fresh_turn(cb)
+	cb._start_turn_effects(wolf)
+	ok(cb.action_used and not wolf.has_condition("in_pit"), "climbing out uses the action")
+	ok(_count(cb, "爬出了坑") == 1, "zh climb line")
+
+
+func test_difficult_ground_guards_against_closing_melee_only() -> void:
+	var ctx := _hexer(10, {"terrain": [{"id": "rubble", "kind": "difficult", "name": "碎石滩", "side": "party"}]})
+	var s: GameState = ctx[0]
+	var cb: Combat = ctx[1]
+	var enemies: Array = ctx[2]
+	var pc := s.pc()
+	var wolf: Creature = enemies[1]
+	eq(cb.effective_ac(pc, {"range": 5}, wolf), pc.ac() + 2, "closing on the party across rubble")
+	eq(cb.effective_ac(pc, {"range": 80}, wolf), pc.ac(), "ranged unaffected")
+	eq(cb.effective_ac(wolf, {"range": 5}, pc), wolf.ac(), "only the party's side is guarded")
+	cb._engage(pc, wolf)
+	eq(cb.effective_ac(pc, {"range": 5}, wolf), pc.ac(), "already engaged: no bonus")
+	ok(cb.terrain_text(cb.terrain[0]).contains("护甲等级 +2"), "zh field text")
+
+
+func test_yield_hint_on_first_phase_and_last_stand() -> void:
+	var ctx := _hexer(11)
+	var cb: Combat = ctx[1]
+	var boss := cb.boss()
+	eq(cb.yield_text(), "", "no surrender rule, no hint")
+	cb.surrender_rule = {"ref": "thornback_hexer", "hp_fraction": 0.25}
+	var at := floori(boss.max_hp * 0.25)
+	ok(cb.yield_text().contains("降到 %d 及以下就会投降" % at), "threshold in hp")
+	ok(CombatPanel.field_text(cb).contains("投降"), "panel shows the yield line")
+	cb.evil_track = true
+	cb.last_stand = true
+	ok(cb.yield_text().contains("死战令生效"), "last stand changes the line")
+	cb.last_stand = false
+	cb.deal_damage(null, boss, boss.max_hp - boss.max_hp / 2, "piercing")
+	eq(_count(cb, "提示："), 1, "hint after the first phase bark")
+	ok(cb.rule_refs.has("house_boss_yield"), "codex entry referenced")
+	cb.deal_damage(null, boss, 1, "piercing")
+	eq(_count(cb, "提示："), 1, "hint only once")
+
+
+func test_boss_yield_codex_entry_is_zh() -> void:
+	var wiki: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/srd/rules_wiki.json"))
+	var found := false
+	for e in wiki.entries:
+		if e.id == "house_boss_yield":
+			found = true
+			ok(str(e.body).contains("死战令") and str(e.body).contains("阶段"), "entry covers 死战令 and phases")
+		if e.id == "house_terrain":
+			ok(str(e.body).contains("陷坑") and str(e.body).contains("难行地"), "terrain entry covers pits and difficult ground")
+	ok(found, "house_boss_yield present")
+
+
+func test_validator_accepts_pit_and_difficult() -> void:
+	var errors: Array[String] = []
+	PackValidator._battlefield({}, [{"id": "p", "kind": "pit", "name": "坑", "dc": 12, "damage": "1d6"}, {"id": "r", "kind": "difficult", "name": "碎石", "side": "hostile"}], [], {}, "enc", {}, errors)
+	eq(errors.size(), 0, "pit and difficult are valid kinds: %s" % [errors])
