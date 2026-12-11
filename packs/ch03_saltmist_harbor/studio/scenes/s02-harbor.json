@@ -591,7 +591,8 @@
           "text": "「改天再来。你那条桅杆腿，替我多站一会儿。」",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "anchor_chandlery.scene_bg"
     },
     {
       "id": "m3_job",
@@ -718,7 +719,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "sunken_wreck.scene_bg"
     },
     {
       "id": "m3_win",
@@ -730,7 +732,8 @@
           "text": "港务厅的书记官当着所有人的面开箱：两百银。一半归你，折成一百金，一个子儿不少。那个渔妇在人群里冲你吹了声口哨。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "sunken_wreck.scene_bg"
     },
     {
       "id": "m3_part",
@@ -742,7 +745,8 @@
           "text": "书记官把那袋银币折成二十五金给你：「剩下的，等下一个不怕夹手的人吧。」"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "sunken_wreck.scene_bg"
     },
     {
       "id": "m3_lose",
@@ -754,7 +758,8 @@
           "text": "趴在礁石上吐了半天海水，你才发现腰间的钱袋被礁石刮破了，也不知道漏了多少。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "sunken_wreck.scene_bg"
     },
     {
       "id": "al3_camp",
@@ -895,7 +900,8 @@
           ],
           "goto": "al3_stung"
         }
-      ]
+      ],
+      "art": "harbor_lodging.scene_bg.dusk"
     },
     {
       "id": "al3_cleared",
@@ -917,7 +923,8 @@
           "text": "我欠你一句对不起，和一顿饭。饭我请。对不起……我说不好，你先收着这一句。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "harbor_lodging.scene_bg.dusk"
     },
     {
       "id": "al3_close",
@@ -957,7 +964,8 @@
           "text": "那天晚上她守夜，离你的房门比平时远了三步。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "harbor_lodging.scene_bg.dusk"
     },
     {
       "id": "al3_stung",
@@ -982,7 +990,8 @@
           "text": "你看了，经手人是别人。她听完，点了点头，耳根一直红到她转身走掉。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "harbor_lodging.scene_bg.dusk"
     },
     {
       "id": "al3_cross",
@@ -1168,7 +1177,8 @@
           ],
           "goto": "al3c_share_n"
         }
-      ]
+      ],
+      "art": "lighthouse_rocks.scene_bg"
     },
     {
       "id": "al3c_let_n",
@@ -1188,7 +1198,8 @@
           "text": "她走了。你低头看自己的手，掌心里还留着她护手上的凉气。你一个字都没说，可这比撒谎还坏——你自己知道。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "lighthouse_rocks.scene_bg"
     },
     {
       "id": "al3c_truth_n",
@@ -1210,7 +1221,8 @@
           "text": "那下次见面，我就不问了。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "lighthouse_rocks.scene_bg"
     },
     {
       "id": "al3c_dark_n",
@@ -1230,7 +1242,8 @@
           "text": "她说这句话的时候，看的是你的嘴。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "lighthouse_rocks.scene_bg"
     },
     {
       "id": "al3c_share_n",
@@ -1249,7 +1262,8 @@
           "text": "旅人，你和那些人不一样。这句话我很少说。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "lighthouse_rocks.scene_bg"
     }
   ]
 }

@@ -503,7 +503,8 @@
           "goto": "natalia_refused",
           "role": "refuse"
         }
-      ]
+      ],
+      "art": "toll_house.scene_bg.night"
     },
     {
       "id": "natalia_counter",
@@ -596,7 +597,8 @@
           "goto": "natalia_refused",
           "role": "refuse"
         }
-      ]
+      ],
+      "art": "toll_house.scene_bg.night"
     },
     {
       "id": "natalia_night",
@@ -734,7 +736,8 @@
           ],
           "goto": "s02_ford:hub"
         }
-      ]
+      ],
+      "art": "toll_house.scene_bg.night"
     },
     {
       "id": "natalia_refused",
@@ -761,7 +764,8 @@
           ],
           "goto": "s02_ford:hub"
         }
-      ]
+      ],
+      "art": "toll_house.scene_bg.night"
     }
   ]
 }

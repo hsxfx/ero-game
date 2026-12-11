@@ -401,7 +401,8 @@
           ],
           "goto": "s02_harbor:hub"
         }
-      ]
+      ],
+      "art": "lighthouse_gallery.scene_bg.night"
     },
     {
       "id": "lamp_shadow",
@@ -475,7 +476,8 @@
           }
         }
       ],
-      "next": "s02_harbor:hub"
+      "next": "s02_harbor:hub",
+      "art": "lighthouse_gallery.scene_bg.night"
     },
     {
       "id": "lamp_wind",
@@ -529,7 +531,8 @@
           "delta": 1
         }
       ],
-      "next": "s02_harbor:hub"
+      "next": "s02_harbor:hub",
+      "art": "lighthouse_gallery.scene_bg.night"
     },
     {
       "id": "lamp_side",
@@ -553,7 +556,8 @@
           "delta": 1
         }
       ],
-      "next": "s02_harbor:hub"
+      "next": "s02_harbor:hub",
+      "art": "lighthouse_gallery.scene_bg.night"
     },
     {
       "id": "tow_flirted",

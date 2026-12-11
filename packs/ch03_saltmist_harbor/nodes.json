@@ -5630,7 +5630,7 @@
   {
    "id": "s02_harbor__m3_shop",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "anchor_chandlery.scene_bg",
    "text": "「老锚头船具铺」的招牌是一只真的锚，锈得只剩一半。铺子主人只有一条腿，另一条是一截磨得发亮的桅杆。\n老锚头：要药酒、要刀油、要一件挨得住鱼叉的衣裳——都有。要命？命不卖，自己留着。\n柜台上摆着一排泡在酒里的海藻，绿得发黑。",
    "choices": [
     {
@@ -5845,7 +5845,7 @@
   {
    "id": "s02_harbor__m3_job2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "sunken_wreck.scene_bg",
    "text": "灰鸥号侧躺在礁石之间，船舱门被海草糊住了。税银箱就在船长室的地板上，用铁链锁着——还有一只机关锁，锁眼边上刻着黑潮号的浪纹。\n你只剩半口气。",
    "choices": [
     {
@@ -5908,28 +5908,28 @@
   {
    "id": "s02_harbor__m3_win",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "sunken_wreck.scene_bg",
    "text": "锁舌弹开的那一声，在水底下听起来像骨头断了。你拖着箱子浮上来的时候，眼前全是金星。\n港务厅的书记官当着所有人的面开箱：两百银。一半归你，折成一百金，一个子儿不少。那个渔妇在人群里冲你吹了声口哨。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__m3_part",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "sunken_wreck.scene_bg",
    "text": "机关夹住了你的手指。你硬拽出来，拽掉了一块皮，箱子没打开，只扯下了一截铁链和一袋散落的银币。\n书记官把那袋银币折成二十五金给你：「剩下的，等下一个不怕夹手的人吧。」",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__m3_lose",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "sunken_wreck.scene_bg",
    "text": "你在水底找不到桅杆了。海水灌进鼻子，你凭着最后一口气蹬上了水面。\n趴在礁石上吐了半天海水，你才发现腰间的钱袋被礁石刮破了，也不知道漏了多少。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__al3_camp",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "傍晚，阿尔蒂娜在住处门口拦住你。她没穿铠甲，只穿着一件洗得发白的亚麻衬衣，手里攥着一张纸。",
    "next": "s02_harbor__al3_camp__2"
   },
@@ -5938,7 +5938,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "今天下午，栈桥尽头。你从黑潮号的小艇上下来，手里拿着维萨的钱袋。我看见了。",
    "choices": [
     {
@@ -6001,7 +6001,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "圣武士姐姐，那钱袋是——",
    "choices": [
     {
@@ -6036,7 +6036,7 @@
   {
    "id": "s02_harbor__al3_camp__4",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "葳恩话没说完，阿尔蒂娜抬手止住了她。葳恩冲你挤了挤眼睛：这事，你自己说。",
    "next": "s02_harbor__al3_camp__5"
   },
@@ -6045,14 +6045,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "我不想听别人替你解释。",
    "next": "s02_harbor__al3_camp__6"
   },
   {
    "id": "s02_harbor__al3_camp__6",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她把那张纸摊开：一张黑布帮的收据，盖着维萨的浪纹火漆。经手人一栏，写着一个和你的名字很像的名字。",
    "next": "s02_harbor__al3_camp__7"
   },
@@ -6061,14 +6061,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "晨曦堂的堂主当年也是这样。白天替孤儿院募捐，晚上收黑布帮的钱。圣盘丢的那一夜，守夜的名单是他排的。……我不想再看错一个人。",
    "next": "s02_harbor__al3_camp__8"
   },
   {
    "id": "s02_harbor__al3_camp__8",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她的声音很平，可攥着收据的手指，把纸都攥破了。",
    "choices": [
     {
@@ -6167,7 +6167,7 @@
   {
    "id": "s02_harbor__al3_cleared",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她看着你，看了很久，然后又低头看了一遍那张收据，好像第一次看清上面的字。",
    "next": "s02_harbor__al3_cleared__2"
   },
@@ -6176,14 +6176,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "……经手人写的是「布里安」。不是你。",
    "next": "s02_harbor__al3_cleared__3"
   },
   {
    "id": "s02_harbor__al3_cleared__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她把收据撕成两半，又撕成四半，扔进了海里。",
    "next": "s02_harbor__al3_cleared__4"
   },
@@ -6192,7 +6192,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "我欠你一句对不起，和一顿饭。饭我请。对不起……我说不好，你先收着这一句。",
    "next": "s02_harbor__hub"
   },
@@ -6233,21 +6233,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "好。",
    "next": "s02_harbor__al3_unresolved__2"
   },
   {
    "id": "s02_harbor__al3_unresolved__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她只说了一个字，转身走了。那张收据被她留在门槛上，被风吹得一翻一翻。\n那天晚上她守夜，离你的房门比平时远了三步。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__al3_stung",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "她的脸红了。气的，又不全是气的。",
    "next": "s02_harbor__al3_stung__2"
   },
@@ -6256,21 +6256,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "我没有跟你一下午。我跟了你……半下午。\n我在跟黑潮号的人。恰好你也在。",
    "next": "s02_harbor__al3_stung__3"
   },
   {
    "id": "s02_harbor__al3_stung__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "harbor_lodging.scene_bg.dusk",
    "text": "这个谎她自己都说不下去。她把收据塞进你手里：「你自己看。看完告诉我，是不是你。」\n你看了，经手人是别人。她听完，点了点头，耳根一直红到她转身走掉。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__al3_cross",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "灯塔下的礁石上，有人在等你。蓝披风被海风吹得猎猎响，盾斜背在背上。",
    "next": "s02_harbor__al3_cross__2"
   },
@@ -6279,7 +6279,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "我从灰烬渡口一路跟着黑布帮的货到这里。",
    "choices": [
     {
@@ -6429,7 +6429,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "我看见你和维萨同桌吃饭了。她手上那枚戒指，你也戴着。",
    "choices": [
     {
@@ -6534,7 +6534,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "告诉我，他们拿什么拴住了你？钱？还是你在乎的人？……我可以帮你解开。",
    "choices": [
     {
@@ -6600,7 +6600,7 @@
   {
    "id": "s02_harbor__al3_cross__5",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她看着你的样子，像看一个被锁在船底的人。她以为你身不由己。",
    "choices": [
     {
@@ -6639,14 +6639,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "圣盘的线索指向白隼城，可那批货先到了这里。你也在追黑潮号？",
    "next": "s02_harbor__al3_cross__7"
   },
   {
    "id": "s02_harbor__al3_cross__7",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "浪头打上礁石，溅湿了你们两个人的靴子。",
    "choices": [
     {
@@ -6784,7 +6784,7 @@
   {
    "id": "s02_harbor__al3c_let_n",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她松了一口气，好像终于找到了答案。",
    "next": "s02_harbor__al3c_let_n__2"
   },
@@ -6793,21 +6793,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "我就知道。",
    "next": "s02_harbor__al3c_let_n__3"
   },
   {
    "id": "s02_harbor__al3c_let_n__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她握了一下你的手，握得很紧：「等我。等我找到圣盘，我回来接你。」\n她走了。你低头看自己的手，掌心里还留着她护手上的凉气。你一个字都没说，可这比撒谎还坏——你自己知道。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__al3c_truth_n",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她的脸一点点白下去。",
    "next": "s02_harbor__al3c_truth_n__2"
   },
@@ -6816,14 +6816,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "……是吗。",
    "next": "s02_harbor__al3c_truth_n__3"
   },
   {
    "id": "s02_harbor__al3c_truth_n__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她退了一步，又退了一步，手按上剑柄，又松开。",
    "next": "s02_harbor__al3c_truth_n__4"
   },
@@ -6832,14 +6832,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "那下次见面，我就不问了。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s02_harbor__al3c_dark_n",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她没有退。她的呼吸乱了一拍，然后抬手——一巴掌打在你脸上，很响。\n打完了，她也没走。你们就这么站着，浪一下一下打上来。",
    "next": "s02_harbor__al3c_dark_n__2"
   },
@@ -6848,14 +6848,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "……别再这么跟我说话。",
    "next": "s02_harbor__al3c_dark_n__3"
   },
   {
    "id": "s02_harbor__al3c_dark_n__3",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她说这句话的时候，看的是你的嘴。",
    "next": "s02_harbor__hub"
   },
@@ -6864,14 +6864,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "今夜子时。好。",
    "next": "s02_harbor__al3c_share_n__2"
   },
   {
    "id": "s02_harbor__al3c_share_n__2",
    "type": "dialogue",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "她用小刀把这个时辰刻在了盾背面，刻在那九行誓词旁边。",
    "next": "s02_harbor__al3c_share_n__3"
   },
@@ -6880,7 +6880,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "saltmist_harbor.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "旅人，你和那些人不一样。这句话我很少说。",
    "next": "s02_harbor__hub"
   },
@@ -8146,7 +8146,7 @@
   {
    "id": "s03_vessa__din_after",
    "type": "dialogue",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "回到码头，伙伴们各有各的脸色。",
    "choices": [
     {
@@ -8838,7 +8838,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "你还算没让我失望。",
    "choices": [
     {
@@ -9353,7 +9353,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "……戒指很配你。配得让我恶心。",
    "choices": [
     {
@@ -9711,7 +9711,7 @@
    "type": "dialogue",
    "speaker": "ivette",
    "portrait": "ivette.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "弄沉那条船的时候，叫上我。",
    "choices": [
     {
@@ -10015,7 +10015,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "合伙人，贝壳戒指和你真搭。下次给我也弄一枚。",
    "choices": [
     {
@@ -10208,7 +10208,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "你戴上了那枚戒指。我的誓约，不给黑布帮。",
    "choices": [
     {
@@ -10304,7 +10304,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "老大，不管你站哪边，钱袋我替你看着。……就是别让我替那个女人数钱。",
    "choices": [
     {
@@ -10367,7 +10367,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "那个人叫卡兰。……回头再说。",
    "choices": [
     {
@@ -10402,14 +10402,14 @@
   {
    "id": "s03_vessa__din_after__9",
    "type": "dialogue",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "布洛姆的声音压得很低，低得不像他。",
    "next": "s03_vessa__din_after__10"
   },
   {
    "id": "s03_vessa__din_after__10",
    "type": "dialogue",
-   "background": "blacktide_cabin.scene_bg",
+   "background": "saltmist_harbor.scene_bg",
    "text": "海鸥又在头顶吵起来了。",
    "choices": [
     {
@@ -12131,7 +12131,7 @@
   {
    "id": "s05_lighthouse__lamp_offer",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "回廊很窄，铁栏杆上结着一层盐霜。大灯在你们背后转，每转一圈，光就从你们身上扫过去，把两个人的影子投进雾里，投得比帆还大。",
    "next": "s05_lighthouse__lamp_offer__2"
   },
@@ -12140,14 +12140,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "在荆幕镇，我贴着墙根走了三年，生怕谁多看我一眼。",
    "next": "s05_lighthouse__lamp_offer__3"
   },
   {
    "id": "s05_lighthouse__lamp_offer__3",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "她背靠栏杆，银色的侧辫被海风吹到你脸上。",
    "next": "s05_lighthouse__lamp_offer__4"
   },
@@ -12156,7 +12156,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "这里没人认识我。我想让整个港口看见一个影子——看不清脸，只看得见我不躲。你愿意陪我站在灯里吗？不愿意就直说，我自己站一会儿也行。",
    "next": "s05_lighthouse__lamp_offer__5"
   },
@@ -12165,7 +12165,7 @@
    "type": "intimate",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "门是玻璃的，我会看见。我什么都看得见，也不介意。别碰我的灯就行。",
    "choices": [
     {
@@ -12230,7 +12230,7 @@
   {
    "id": "s05_lighthouse__lamp_shadow",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "光扫过来，你吻她。光扫过去，你们在黑里喘一口气；再扫过来，她的短披肩已经搭在了栏杆上。\n十二息一圈。暗下来的那几息，她解你的扣子；亮起来的那几息，她仰起脸，让光照满全身。雾里两个巨大的影子贴在一起，分开，又贴在一起。",
    "next": "s05_lighthouse__lamp_shadow__2",
    "effects": [
@@ -12272,14 +12272,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "……码头上有人停下来了。",
    "next": "s05_lighthouse__lamp_shadow__3"
   },
   {
    "id": "s05_lighthouse__lamp_shadow__3",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "她说这句时声音发颤，可那一点也不像害怕。你把她转过去，让她双手扶住栏杆，正对着整片港口。盐霜在她掌心里化开，长耳朵尖红得发亮，每一次光扫过来，她都不肯低头。\n灯室里，赛琳的炭笔一直没停。等你们推门进去，她头也不抬，在本子边上添了一行小字。",
    "next": "s05_lighthouse__lamp_shadow__4"
   },
@@ -12288,7 +12288,7 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "黑潮号甲板上有六个人朝灯塔看了好一阵。能打的那九个里，有四个看得最久——他们站在哪儿，我都记下了。",
    "next": "s05_lighthouse__lamp_shadow__5"
   },
@@ -12297,14 +12297,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "……下次换个地方。不对，还是这儿。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s05_lighthouse__lamp_wind",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "你刚把她拉过来，一阵海风横着撞上回廊，卷起她的披肩，糊了你一脸。\n你们俩在栏杆边手忙脚乱地抢披肩，雾里的影子张牙舞爪，像两只打架的海鸟。",
    "next": "s05_lighthouse__lamp_wind__2",
    "effects": [
@@ -12335,14 +12335,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "……这下全港口都看见了。看见两个笨蛋。",
    "next": "s05_lighthouse__lamp_wind__3"
   },
   {
    "id": "s05_lighthouse__lamp_wind__3",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "她笑得直不起腰，笑够了又把你拽回去，赶在下一圈光扫过来之前吻了你一下，很短，很用力。",
    "next": "s05_lighthouse__lamp_wind__4"
   },
@@ -12351,14 +12351,14 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "黑潮号上有人笑了。我数了，七个。",
    "next": "s02_harbor__hub"
   },
   {
    "id": "s05_lighthouse__lamp_side",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "你们并肩靠着栏杆。光每扫过来一次，雾里就多出两个并排的影子，一高一矮，谁也没挨着谁。",
    "next": "s05_lighthouse__lamp_side__2",
    "effects": [
@@ -12374,14 +12374,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "……原来被人看见是这种感觉。也没什么大不了。",
    "next": "s05_lighthouse__lamp_side__3"
   },
   {
    "id": "s05_lighthouse__lamp_side__3",
    "type": "dialogue",
-   "background": "lighthouse.scene_bg",
+   "background": "lighthouse_gallery.scene_bg.night",
    "text": "她的小指勾住你的小指，一直勾到光扫过去才松开。",
    "next": "s02_harbor__hub"
   },
@@ -15788,7 +15788,7 @@
   {
    "id": "s07_blacktide__hero_chase",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "breakwater.scene_bg.night",
    "text": "你落进一条渔船，抓起船桨。雾很浓，只听得见前面的桨声。",
    "choices": [
     {
@@ -15854,7 +15854,7 @@
   {
    "id": "s07_blacktide__hero_caught_vessa",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "breakwater.scene_bg.night",
    "text": "你们在防波堤的尽头追上了她。维萨坐在小艇上，慢慢地把锡杯里最后一口酒喝完，然后举起双手。",
    "next": "s07_blacktide__hero_caught_vessa__2",
    "effects": [
@@ -15875,21 +15875,21 @@
    "type": "dialogue",
    "speaker": "vessa",
    "portrait": "vessa.portrait",
-   "background": "blacktide_deck.scene_bg",
+   "background": "breakwater.scene_bg.night",
    "text": "潮水总会回来的，孩子。",
    "next": "s07_blacktide__hero_caught_vessa__3"
   },
   {
    "id": "s07_blacktide__hero_caught_vessa__3",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "breakwater.scene_bg.night",
    "text": "巡夜队把她押上岸的时候，整个码头都安静了。",
    "next": "s08_tide__dawn"
   },
   {
    "id": "s07_blacktide__hero_vessa_escapes",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "breakwater.scene_bg.night",
    "text": "雾吞掉了桨声。你停下来，四周只有浪。\n至少，黑潮号还在你身后，底舱里的东西跑不了。",
    "next": "s08_tide__dawn",
    "effects": [
@@ -15903,7 +15903,7 @@
   {
    "id": "s07_blacktide__hero_lost",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "一记鱼叉柄砸在你后脑。你从船舷上翻下去，海水灌进鼻子和嘴里。\n你再睁眼的时候，躺在灯塔底下的礁石上，浑身裹着一件厚羊毛衫。",
    "choices": [
     {
@@ -15966,7 +15966,7 @@
    "type": "dialogue",
    "speaker": "selin",
    "portrait": "selin.portrait",
-   "background": "blacktide_deck.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "你喝了四口海水。我数了。",
    "choices": [
     {
@@ -16003,14 +16003,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "blacktide_deck.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "老大……你再这样，我就真的去找别的主人了。",
    "next": "s07_blacktide__hero_lost__4"
   },
   {
    "id": "s07_blacktide__hero_lost__4",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "lighthouse_rocks.scene_bg",
    "text": "港外，黑潮号的帆正在升起。",
    "choices": [
     {
@@ -16630,7 +16630,7 @@
   {
    "id": "s07_blacktide__villain_lost",
    "type": "dialogue",
-   "background": "blacktide_deck.scene_bg",
+   "background": "saltmist_harbor.scene_bg.night",
    "text": "长矛杆横扫过来，你的膝盖一软。等你再抬头，已经被按在了湿漉漉的栈桥上，双手反绑。\n黑潮号的帆在雾里越来越远。没人回来接你。\n你被扔进了港务厅的地牢，墙上全是盐霜。",
    "choices": [
     {

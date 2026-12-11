@@ -662,6 +662,68 @@
       "note": "round 23 CG redraw for the redesigned heroine",
       "at": "2026-12-11T13:35:38.465Z",
       "status": "picked"
+    },
+    {
+      "id": "cliff_reef.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_cliff_reef_c1.jpg",
+      "sha256": "ade790c2630d948f61cc51cd52597e0f0813298bb9f878dcdf1e5d619f4ad9f6",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. Jagged black reef rocks at the foot of a sea cliff, rising tide washing in, barnacles and seaweed, the cliff wall towering above. Time: day. Lighting: grey overcast light. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T14:02:05.004Z",
+      "status": "picked"
+    },
+    {
+      "id": "cliff_edge.scene_bg.dusk",
+      "file": "/opt/cursor/artifacts/assets/r25_cliff_edge_dusk_c1.jpg",
+      "sha256": "17ab4508e6169a8889a5661b098b33e431020cefd288129a0e01799be906aab9",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same polished painted anime background style as the reference image, but at afternoon at low tide: wind-swept grey daylight, pale sea glare. Keep every prop; add atmosphere for that time (light shafts, lantern glow, haze or mist). Open foreground for character sprites. No people, no text.",
+      "references": [
+        "bg/cliff_edge__scene_bg__v1.jpg"
+      ],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T14:02:34.577Z",
+      "status": "picked"
+    },
+    {
+      "id": "net_shed.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_net_shed_c1.jpg",
+      "sha256": "8654d227f1874f39154a78d17050782baac88fecbc53fa8d2af1fd480fd7cf4d",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. A fisherwoman's net-drying shed: mended fishing nets hanging everywhere with dried starfish caught in them, clay jars stacked in a corner, a low counter. Time: day. Lighting: light through gaps in the thatch. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T14:03:04.320Z",
+      "status": "picked"
+    },
+    {
+      "id": "tide_cave.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_tide_cave_c1.jpg",
+      "sha256": "83674220d90477323a053f211d78143ca65a76c955b65e1c675aeb9f1ed2d985",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. A deep tide cave under a sea cliff, seawater waist-deep, slippery shells, at the far end a stone ledge with a row of old wooden chests. Time: day. Lighting: pale light from the cave mouth, wet reflections. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T14:03:33.342Z",
+      "status": "picked"
     }
   ]
 }

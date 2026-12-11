@@ -778,6 +778,113 @@
       "note": "round 23 CG redraw for the redesigned heroine",
       "at": "2026-12-11T13:34:09.043Z",
       "status": "picked"
+    },
+    {
+      "id": "fish_market_den.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_fish_market_den_c1.jpg",
+      "sha256": "5bc76809539ea1316b322361420324cf4ff9988a0a5ddfcb5b179b70c8965dc8",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. A ramshackle gambling shed behind a riverside fish market: an upturned crate used as a dice table, scattered dice and copper coins, fishing baskets and drying fish, plank walls with gaps. Time: day. Lighting: dim light through plank gaps, one oil lamp. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:55:06.246Z",
+      "status": "picked"
+    },
+    {
+      "id": "toll_house.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_toll_house_night_c2.jpg",
+      "sha256": "bf69fee85cbff88c2013d65596ab440c4665dac57938fcd7b5448c5211e4dfe7",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same polished painted anime background style as the reference image, but at night: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Keep every prop; add atmosphere for that time (light shafts, lantern glow, haze or mist). Open foreground for character sprites. No people, no text.",
+      "references": [
+        "bg/toll_house__scene_bg__v1.jpg"
+      ],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:55:36.000Z",
+      "status": "picked"
+    },
+    {
+      "id": "river_rapids.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_river_rapids_c1.jpg",
+      "sha256": "090e29c83fc391489fdce9f41858997121e883bd2c42411a103caa43fcf5666c",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. A wide river rapids at night: churning white water between dark rocks, reeds on the banks, mist drifting downstream. Time: night. Lighting: moonlight on white water, river mist. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:56:06.175Z",
+      "status": "picked"
+    },
+    {
+      "id": "toll_jail.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_toll_jail_c1.jpg",
+      "sha256": "cad196942085dd7da0070f52bc216deb320cb47169fe14476f28ca32201f2d14",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. A small dungeon cell under an elven toll station: white stone walls, iron bars, straw on the floor, shackles on the wall, a guard's stool and key ring outside. Time: day. Lighting: grey light from a barred window. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:56:36.355Z",
+      "status": "picked"
+    },
+    {
+      "id": "toll_steps.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_toll_steps_c1.jpg",
+      "sha256": "4768565608c11843de4f1b1cdee26d3d07057ad87757a11e03be4a45975032f0",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. The white stone steps of an elven toll station going down to the river, a black barge moored at the bottom with its hold pried open and wood splinters scattered on the deck, grey rag flags on mooring posts. Time: day. Lighting: overcast daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:57:05.722Z",
+      "status": "picked"
+    },
+    {
+      "id": "pip_stall.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/r25_pip_stall_c1.jpg",
+      "sha256": "008f154c4e95dd23b409e6438af4ee22036eae1dad3cf276f4e8da64bd2794d9",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. A tiny halfling riverside stall made from an old upturned rowing boat used as a counter, crowded with bottles, jars and little pots, a striped awning, river docks behind. Time: day. Lighting: warm daylight. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:57:35.484Z",
+      "status": "picked"
+    },
+    {
+      "id": "reed_marsh.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/r25_reed_marsh_c1.jpg",
+      "sha256": "1ca3d5ea6c5a0acb0e7061c233e022a3b3d80157a3990048e5df69fed189be59",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. A reed marsh channel at night with three narrow black-painted fast boats tied up among the reeds, dark water. Time: night. Lighting: moonlight and one lantern on a boat. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "round 25 scene coverage",
+      "at": "2026-12-11T13:58:05.542Z",
+      "status": "picked"
     }
   ]
 }

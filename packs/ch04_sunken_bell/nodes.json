@@ -2852,7 +2852,7 @@
   {
    "id": "s02_isle__m4_shop",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "net_shed.scene_bg",
    "text": "赫达的晒网棚里挂满了补了又补的渔网，网眼里卡着干透的海星。棚子一角堆着几个陶罐，罐口用油布扎着。",
    "next": "s02_isle__m4_shop__2"
   },
@@ -2861,14 +2861,14 @@
    "type": "dialogue",
    "speaker": "hedda",
    "portrait": "hedda.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "net_shed.scene_bg",
    "text": "岛上不兴用钱。不过外乡人的钱，我收。",
    "next": "s02_isle__m4_shop__3"
   },
   {
    "id": "s02_isle__m4_shop__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "net_shed.scene_bg",
    "text": "她嚼着海带，眼睛一直盯着你的钱袋，嘴角往下撇。",
    "choices": [
     {
@@ -2999,7 +2999,7 @@
   {
    "id": "s02_isle__m4_job",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "net_village.scene_bg",
    "text": "晒网场边上，一个缺了门牙的老渔夫拉住你，压着嗓子：「崖下的潮洞里，钟母藏着三十年的供奉箱。大潮前那一退，洞口会露出来半个时辰。」\n「我老了，游不动了。你捞上来，分我一成就行。……别让钟母知道是我说的。」\n洞口那一圈礁石上，挂着几截被浪泡白的绳子。",
    "choices": [
     {
@@ -3044,7 +3044,7 @@
   {
    "id": "s02_isle__m4_job2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "tide_cave.scene_bg",
    "text": "洞里比你想的深。海水退到你的腰，脚底下全是滑溜溜的贝壳。尽头的石台上摆着一排木箱，每只箱子上都刻着一个名字——三十年里被钟领走的人。\n海水已经开始往回涨了。",
    "choices": [
     {
@@ -3107,28 +3107,28 @@
   {
    "id": "s02_isle__m4_win",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "tide_cave.scene_bg",
    "text": "你挑中了第三只箱子：它底下没有绊绳。箱子里是银鱼钩、铜戒指、一枚枚磨得发亮的金币——三十年的供奉，沉得你差点浮不上来。\n老渔夫拿了他的一成，剩下的一百二十金，他看都没多看一眼：「你拿走吧。那些东西，本来就不该给钟。」",
    "next": "s02_isle__hub"
   },
   {
    "id": "s02_isle__m4_part",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "tide_cave.scene_bg",
    "text": "你拖错了箱子。绊绳一拉，洞顶落下一阵碎石，你抓起手边的一把东西就往外游。\n攥在手里的是三十金和一只小小的铜铃。老渔夫看着那只铃，什么都没说。",
    "next": "s02_isle__hub"
   },
   {
    "id": "s02_isle__m4_lose",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "tide_cave.scene_bg",
    "text": "你算错了潮水。洞口在你眼前合上，你被浪推回礁石上，后背刮出一道血口子。\n老渔夫远远地看着你，摇摇头，走了。",
    "next": "s02_isle__hub"
   },
   {
    "id": "s02_isle__al4_camp",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "崖顶风很大。阿尔蒂娜跪在灰石庙对面的空地上，面朝大海，在做晚祷。旭日盾立在她身前，替她挡着风。",
    "choices": [
     {
@@ -3163,14 +3163,14 @@
   {
    "id": "s02_isle__al4_camp__2",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "下崖的石阶半路上，葳恩提着灯在等你。她冲你比了个「去吧」的手势，自己坐在石阶上数起了星星。",
    "next": "s02_isle__al4_camp__3"
   },
   {
    "id": "s02_isle__al4_camp__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "你在她身后站了很久，她才开口，没有回头。",
    "next": "s02_isle__al4_camp__4"
   },
@@ -3179,14 +3179,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "晨曦誓约一共九句。我每天晚上念一遍，念了十一年，从来没有念错过。\n今天念到第七句，我卡住了。",
    "next": "s02_isle__al4_camp__5"
   },
   {
    "id": "s02_isle__al4_camp__5",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "你知道第七句是什么。她刻在盾背面，刻得最深的那一句。",
    "next": "s02_isle__al4_camp__6"
   },
@@ -3195,14 +3195,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "「誓者不偏私。」……我偏了。",
    "next": "s02_isle__al4_camp__7"
   },
   {
    "id": "s02_isle__al4_camp__7",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "水底的钟响了一下。她的肩膀动了动，没有转过来。",
    "choices": [
     {
@@ -3283,7 +3283,7 @@
   {
    "id": "s02_isle__al4_half",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她终于转过头。风把她的金发吹得乱七八糟，有几缕粘在嘴角上。",
    "next": "s02_isle__al4_half__2"
   },
@@ -3292,14 +3292,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "……盾带。你还记得。\n我还没找到圣盘。我欠晨曦堂一个夜，欠了十一年。等我把它还上，等我能站直了跟你说——我再把这句话说完。",
    "next": "s02_isle__al4_half__3"
   },
   {
    "id": "s02_isle__al4_half__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她伸出手，又缩回去，最后只是把你衣领上的一粒沙子弹掉了。",
    "next": "s02_isle__al4_half__4"
   },
@@ -3308,21 +3308,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "你等得了吗？",
    "next": "s02_isle__al4_half__5"
   },
   {
    "id": "s02_isle__al4_half__5",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "你说等得了。她笑了，笑得像是终于卸下了一面很重的盾。",
    "next": "s02_isle__hub"
   },
   {
    "id": "s02_isle__al4_finish_n",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她深吸一口气，从第七句重新念起。「誓者不偏私。」念得很稳。第八句，第九句。\n念完了，她把额头抵在盾沿上，抵了很久。",
    "next": "s02_isle__al4_finish_n__2"
   },
@@ -3331,14 +3331,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "……谢谢。你让我念完了。",
    "next": "s02_isle__al4_finish_n__3"
   },
   {
    "id": "s02_isle__al4_finish_n__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她没说谢什么。你们都知道。",
    "next": "s02_isle__hub"
   },
@@ -3361,7 +3361,7 @@
   {
    "id": "s02_isle__al4_release_n",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她沉默了很久。",
    "next": "s02_isle__al4_release_n__2"
   },
@@ -3370,14 +3370,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "……你总是这样。把最难的那一半自己背走。",
    "next": "s02_isle__al4_release_n__3"
   },
   {
    "id": "s02_isle__al4_release_n__3",
    "type": "dialogue",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "她站起来，把盾背好。从你身边走过的时候，肩膀轻轻碰了你一下。",
    "next": "s02_isle__al4_release_n__4"
   },
@@ -3386,7 +3386,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "sunken_bell_isle.scene_bg",
+   "background": "cliff_edge.scene_bg.dusk",
    "text": "好。我不偏。……我试试。",
    "next": "s02_isle__hub"
   },
@@ -5156,7 +5156,7 @@
   {
    "id": "s03_marta__aud_after",
    "type": "dialogue",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "回到网角村，伙伴们各有各的脸色。",
    "choices": [
     {
@@ -5677,7 +5677,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "那个女人看人的样子，像在看一块肉。你没有点头，很好。",
    "choices": [
     {
@@ -6041,7 +6041,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "你跪下去了。……我记住了。",
    "choices": [
     {
@@ -6268,7 +6268,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "一个老太婆，一个铃铛，一庙子人跪着。我宁可回斗坑。",
    "choices": [
     {
@@ -6448,7 +6448,7 @@
    "type": "dialogue",
    "speaker": "ivette",
    "portrait": "ivette.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "后天大潮。水底那座庙，船进得去。",
    "choices": [
     {
@@ -6588,7 +6588,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "你在那口钟面前跪下了。我的誓约，不向倒挂的钟低头。",
    "choices": [
     {
@@ -6651,7 +6651,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "……她叫我小七。我已经十年没听过这个名字了。",
    "choices": [
     {
@@ -6688,14 +6688,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "老大，那个铃铛一响，我脑子里就有个声音问我：「你侍奉谁？」……我回答得很快。别问我回答了什么。",
    "next": "s03_marta__aud_after__9"
   },
   {
    "id": "s03_marta__aud_after__9",
    "type": "dialogue",
-   "background": "cliff_temple.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "崖顶又传来一声手铃。全村的人都停下了手里的活，低了一下头。",
    "choices": [
     {
@@ -9790,7 +9790,7 @@
   {
    "id": "s05_village__boats_burned_node",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "sunken_bell_isle.scene_bg.night",
    "text": "柏油烧起来是蓝色的。一条，两条，十一条——网角村所有的船，在半夜里烧成了一排火把。\n全村人光着脚跑到码头上，没有人去救火。他们只是站着，看着。有个孩子哭了，被他娘捂住了嘴。",
    "next": "s05_village__boats_burned_node__2"
   },
@@ -9799,14 +9799,14 @@
    "type": "dialogue",
    "speaker": "hedda",
    "portrait": "hedda.portrait",
-   "background": "net_village.scene_bg",
+   "background": "sunken_bell_isle.scene_bg.night",
    "text": "……没有船，谁也走不了。你和钟母，想的是一样的事。",
    "next": "s05_village__boats_burned_node__3"
   },
   {
    "id": "s05_village__boats_burned_node__3",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "sunken_bell_isle.scene_bg.night",
    "text": "海面上漂着烧黑的船板，一直漂到天亮。",
    "next": "s05_village__vil_after"
   },
@@ -9882,7 +9882,7 @@
   {
    "id": "s05_village__vil_after",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "回到住处，伙伴们都听说了晒网场的事。",
    "choices": [
     {
@@ -10712,7 +10712,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "老大……伊尔莎教过我补网。",
    "choices": [
     {
@@ -11374,7 +11374,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "那些船……老大，我小时候就住在一个渔村里。",
    "choices": [
     {
@@ -11887,7 +11887,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "老大，你今天做的事，我会记一辈子。……是好的那种记。",
    "choices": [
     {
@@ -12270,7 +12270,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "烧船？那不是打仗，那是屠户的活。",
    "choices": [
     {
@@ -12542,7 +12542,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "一个老太婆的钱箱。你可真行。",
    "choices": [
     {
@@ -12722,7 +12722,7 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "你救了她。我看见了。",
    "choices": [
     {
@@ -12829,7 +12829,7 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "烧得真漂亮。蓝色的火，我都没见过。",
    "choices": [
     {
@@ -12882,14 +12882,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "一个老太婆的秘密，换一整个村子。合伙人，你学得真快。",
    "next": "s05_village__vil_after__10"
   },
   {
    "id": "s05_village__vil_after__10",
    "type": "dialogue",
-   "background": "net_village.scene_bg",
+   "background": "isle_lodging.scene_bg",
    "text": "窗外，晒网场上的网还在风里飘，一片灰。",
    "choices": [
     {
@@ -16232,7 +16232,7 @@
   {
    "id": "s07_bell__hero_lost",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "cliff_reef.scene_bg",
    "text": "钟杵扫中了你的胸口。你向后飞出去，跌进积水，水灌进了鼻子。\n你再睁眼的时候，躺在崖下的礁石上。潮水正在回涨，那座庙又一点点沉回去。",
    "choices": [
     {
@@ -16269,14 +16269,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "drowned_nave.scene_bg",
+   "background": "cliff_reef.scene_bg",
    "text": "老大……你再这样吓我，我就真解约了。",
    "next": "s07_bell__hero_lost__3"
   },
   {
    "id": "s07_bell__hero_lost__3",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "cliff_reef.scene_bg",
    "text": "水底传来钟声。今年的钟税，钟母已经领走了。",
    "choices": [
     {
@@ -18566,7 +18566,7 @@
   {
    "id": "s07_bell__res_villain_debt",
    "type": "dialogue",
-   "background": "drowned_nave.scene_bg",
+   "background": "cliff_reef.scene_bg",
    "text": "你在崖下的礁石上坐到天黑，身上的鱼腥味怎么也洗不掉。\n潮水涨回来了，把你的脚印一个一个抹平。",
    "next": "s08_lowtide__dawn",
    "effects": [

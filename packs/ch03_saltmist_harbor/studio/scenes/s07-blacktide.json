@@ -585,7 +585,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "breakwater.scene_bg.night"
     },
     {
       "id": "hero_caught_vessa",
@@ -614,7 +615,8 @@
           "text": "巡夜队把她押上岸的时候，整个码头都安静了。"
         }
       ],
-      "next": "s08_tide:dawn"
+      "next": "s08_tide:dawn",
+      "art": "breakwater.scene_bg.night"
     },
     {
       "id": "hero_vessa_escapes",
@@ -633,7 +635,8 @@
           "text": "至少，黑潮号还在你身后，底舱里的东西跑不了。"
         }
       ],
-      "next": "s08_tide:dawn"
+      "next": "s08_tide:dawn",
+      "art": "breakwater.scene_bg.night"
     },
     {
       "id": "hero_lost",
@@ -710,7 +713,8 @@
           "text": "躺回礁石上，听着潮水退下去：「……让它走吧。今晚。」",
           "goto": "hero_ship_lost"
         }
-      ]
+      ],
+      "art": "lighthouse_rocks.scene_bg"
     },
     {
       "id": "hero_ship_lost",
@@ -1153,7 +1157,8 @@
           ],
           "goto": "villain_bailed"
         }
-      ]
+      ],
+      "art": "saltmist_harbor.scene_bg.night"
     },
     {
       "id": "villain_bailed",

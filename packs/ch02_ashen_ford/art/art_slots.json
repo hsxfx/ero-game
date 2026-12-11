@@ -747,7 +747,112 @@
       ],
       "consent": true,
       "adult_verified": true,
-      "label": "渡口擦盾"
+      "label": "码头守夜"
+    },
+    {
+      "id": "fish_market_den.scene_bg",
+      "subject": "fish_market_den",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/fish_market_den__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "鱼市赌棚"
+    },
+    {
+      "id": "toll_house.scene_bg.night",
+      "subject": "toll_house",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/toll_house__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 25: scene coverage pass",
+      "label": "渡口税馆（夜）"
+    },
+    {
+      "id": "river_rapids.scene_bg.night",
+      "subject": "river_rapids",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/river_rapids__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "急流口（夜）"
+    },
+    {
+      "id": "toll_jail.scene_bg",
+      "subject": "toll_jail",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/toll_jail__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "关税站地牢"
+    },
+    {
+      "id": "toll_steps.scene_bg",
+      "subject": "toll_steps",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/toll_steps__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "关税站台阶"
+    },
+    {
+      "id": "pip_stall.scene_bg",
+      "subject": "pip_stall",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/pip_stall__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "皮普的铺子"
+    },
+    {
+      "id": "reed_marsh.scene_bg.night",
+      "subject": "reed_marsh",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/reed_marsh__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "芦苇荡（夜）"
     }
   ]
 }

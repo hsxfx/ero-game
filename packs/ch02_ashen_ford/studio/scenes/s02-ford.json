@@ -779,7 +779,8 @@
           "text": "「先不买了。鱼留着，我惹完事回来吃。」",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "pip_stall.scene_bg"
     },
     {
       "id": "m2_job",
@@ -833,7 +834,8 @@
           "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "m2_job2",
@@ -906,7 +908,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "reed_marsh.scene_bg.night"
     },
     {
       "id": "m2_win",
@@ -918,7 +921,8 @@
           "text": "天亮时，关税站的精灵从河底捞起了五只箱子。赏金是一个银叶纹的钱袋，八十金，钱袋口系得一丝不苟。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "reed_marsh.scene_bg.night"
     },
     {
       "id": "m2_part",
@@ -930,7 +934,8 @@
           "text": "箱子里是二十金和一堆泡烂的货单。关税站把赏金折成了「协助费」，又塞给你一条干毯子。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "reed_marsh.scene_bg.night"
     },
     {
       "id": "m2_lose",
@@ -942,7 +947,8 @@
           "text": "缠绷带的船夫看见你一瘸一拐地回来，什么都没说，递给你一条烤鱼。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "reed_marsh.scene_bg.night"
     },
     {
       "id": "al2_camp",
@@ -1114,7 +1120,8 @@
           "text": "她把软布叠成一个整整齐齐的方块，放在你手心里，起身回了船舱。走到舱门口，又回头看了你一眼。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "ford_docks.scene_bg.night"
     },
     {
       "id": "al2_promise_n",
@@ -1136,7 +1143,8 @@
           "text": "……当真了。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "ford_docks.scene_bg.night"
     },
     {
       "id": "al2_seen",
@@ -1176,7 +1184,8 @@
           "text": "她把盾背到背上，回了船舱。码头上只剩下那块软布，被风吹进了河里。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "ford_docks.scene_bg.night"
     },
     {
       "id": "al2_tease_n",
@@ -1198,7 +1207,8 @@
           "text": "她抱着盾走了，走得很快，铠甲叮叮当当响了一路。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "ford_docks.scene_bg.night"
     },
     {
       "id": "al2_cross",
@@ -1464,7 +1474,8 @@
           ],
           "goto": "al2c_spark_n"
         }
-      ]
+      ],
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_found",
@@ -1486,7 +1497,8 @@
           "text": "我叫阿尔蒂娜。欠你一次。圣武士欠的东西，会还。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_nothing",
@@ -1500,7 +1512,8 @@
           "text": "阿尔蒂娜。……谢谢你没笑。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_met",
@@ -1514,7 +1527,8 @@
           "text": "她转身去撬下一块船板。撬棍的声音一下一下，像在数年头。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_lied",
@@ -1531,7 +1545,8 @@
           "text": "她把撬棍扔进河里，走了。走出十步，又回过头：「下次，我会查清楚你是谁。」"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_caught",
@@ -1553,7 +1568,8 @@
           "text": "她走了以后，关税站的精灵守卫看你的眼神也变了。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_honest",
@@ -1573,7 +1589,8 @@
           "text": "你没有拦。她搜完船，冲你点了一下头。那一下点得很不情愿。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     },
     {
       "id": "al2c_spark_n",
@@ -1593,7 +1610,8 @@
           "text": "然后她像是被自己吓到了，抓起盾，快步走进了雾里。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "toll_steps.scene_bg"
     }
   ]
 }

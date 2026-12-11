@@ -1103,7 +1103,8 @@
           "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
           "goto": "hub"
         }
-      ]
+      ],
+      "art": "thornveil_gate.scene_bg"
     },
     {
       "id": "m1_job2",
@@ -1176,7 +1177,8 @@
             }
           }
         }
-      ]
+      ],
+      "art": "forest_edge.scene_bg.night"
     },
     {
       "id": "m1_win",
@@ -1188,7 +1190,8 @@
           "text": "萨洛林亲自来点的赏金。他数钱的时候第一次正眼看你：「人类。六十金，一个子儿不少。下次有活，我还贴在这儿。」"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "forest_edge.scene_bg.night"
     },
     {
       "id": "m1_part",
@@ -1200,7 +1203,8 @@
           "text": "萨洛林看着那半截斗篷，扔给你十五金：「算你把他吓出了边境。下次，抓人。」"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "forest_edge.scene_bg.night"
     },
     {
       "id": "m1_lose",
@@ -1212,7 +1216,8 @@
           "text": "回来的时候，靴子里灌满了泥。告示板上的悬赏被人用炭笔画了个叉——不是你画的。"
         }
       ],
-      "next": "hub"
+      "next": "hub",
+      "art": "forest_edge.scene_bg.night"
     }
   ]
 }

@@ -200,7 +200,7 @@
   {
    "id": "s01_recap__regroup",
    "type": "dialogue",
-   "background": "river_barge.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "船舱里，葳恩正在给你的剑上油。她抬头看了你一眼，又低下头，嘴角带着笑。",
    "next": "s01_recap__regroup__2"
   },
@@ -209,14 +209,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "river_barge.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "少爷——不，现在该叫你老大了吧？到渡口还有半个时辰。",
    "next": "s01_recap__regroup__3"
   },
   {
    "id": "s01_recap__regroup__3",
    "type": "dialogue",
-   "background": "river_barge.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "葳恩说话时，有人掀开了舱帘。",
    "choices": [
     {
@@ -2554,7 +2554,7 @@
   {
    "id": "s02_ford__m2_shop",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "pip_stall.scene_bg",
    "text": "半身人皮普的「铺子」是一条倒扣过来的旧舢板，船底朝天当柜台，摆满了瓶瓶罐罐。每个罐子上都贴着他亲手画的标签——画得比写得好。\n皮普：渡口的规矩：先吃饱，再惹事，惹完事回来找我买药。\n一只黑猫蹲在舢板顶上，盯着你的钱袋。",
    "choices": [
     {
@@ -2745,7 +2745,7 @@
   {
    "id": "s02_ford__m2_job",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "关税站的白石柱上贴着一张告示，盖着精灵的银叶印：「急流下游有水贼割渡船缆绳，劫货沉船。剿灭者，赏八十金。」\n告示底下坐着一个缠着绷带的船夫，冲你摇头：「他们的快船藏在芦苇荡里。去的人都是游着回来的——游得回来的。」\n天黑以后，急流的声音比白天响一倍。",
    "choices": [
     {
@@ -2790,7 +2790,7 @@
   {
    "id": "s02_ford__m2_job2",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "reed_marsh.scene_bg.night",
    "text": "芦苇荡里拴着三条快船，船头都刷着黑漆。一条船上有人在打呼噜，另一条船上有人在数钱，数到一半骂了一声。\n赃物箱用麻绳吊在船底下，泡在水里——只有贴着船底摸过去，才够得着。",
    "choices": [
     {
@@ -2853,21 +2853,21 @@
   {
    "id": "s02_ford__m2_win",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "reed_marsh.scene_bg.night",
    "text": "第三只箱子割下来的时候，数钱的那个水贼探出头来往水里看了一眼。你憋着气，贴着船底一动不动。他看了一会儿，缩回去了。\n天亮时，关税站的精灵从河底捞起了五只箱子。赏金是一个银叶纹的钱袋，八十金，钱袋口系得一丝不苟。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__m2_part",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "reed_marsh.scene_bg.night",
    "text": "第二只箱子刚割下来，船上的人就醒了。你抱着一只箱子顺着急流漂了半里地，才敢爬上岸。\n箱子里是二十金和一堆泡烂的货单。关税站把赏金折成了「协助费」，又塞给你一条干毯子。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__m2_lose",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "reed_marsh.scene_bg.night",
    "text": "急流把你卷进了芦苇根里。你挣出来的时候，快船已经不见了，你的一只靴子也是。\n缠绷带的船夫看见你一瘸一拐地回来，什么都没说，递给你一条烤鱼。",
    "next": "s02_ford__hub"
   },
@@ -3070,7 +3070,7 @@
   {
    "id": "s02_ford__al2_oath_n",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她的手停了一下。然后她点点头，好像这正是她想听的答案——又好像不是。",
    "next": "s02_ford__al2_oath_n__2"
   },
@@ -3079,21 +3079,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "……好。我记住了。",
    "next": "s02_ford__al2_oath_n__3"
   },
   {
    "id": "s02_ford__al2_oath_n__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她把软布叠成一个整整齐齐的方块，放在你手心里，起身回了船舱。走到舱门口，又回头看了你一眼。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2_promise_n",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她转过头看你。月光底下，她的眼睛是很浅的灰，像受封那天早上还没亮透的天。",
    "next": "s02_ford__al2_promise_n__2"
   },
@@ -3102,14 +3102,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "别随便答应圣武士。我们会当真的。",
    "next": "s02_ford__al2_promise_n__3"
   },
   {
    "id": "s02_ford__al2_promise_n__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "可她把盾带上那枚铜扣解下来，扣在了你的手腕上。扣了好一会儿，才又解下来，扣回盾上。",
    "next": "s02_ford__al2_promise_n__4"
   },
@@ -3118,7 +3118,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "……当真了。",
    "next": "s02_ford__hub"
   },
@@ -3157,7 +3157,7 @@
   {
    "id": "s02_ford__al2_guarded",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她看了你一眼，那一眼像盾一样把你挡在外面。",
    "next": "s02_ford__al2_guarded__2"
   },
@@ -3166,14 +3166,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "你想多了。我问的就是誓言。",
    "next": "s02_ford__al2_guarded__3"
   },
   {
    "id": "s02_ford__al2_guarded__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她把盾背到背上，回了船舱。码头上只剩下那块软布，被风吹进了河里。",
    "next": "s02_ford__hub"
   },
@@ -3182,14 +3182,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "我没——",
    "next": "s02_ford__al2_tease_n__2"
   },
   {
    "id": "s02_ford__al2_tease_n__2",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "软布砸在你脸上，一股擦盾油的味道。",
    "next": "s02_ford__al2_tease_n__3"
   },
@@ -3198,21 +3198,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "我看见了。她倒酒的样子很好看。我只是在想，誓词里也没写圣武士不能……算了。",
    "next": "s02_ford__al2_tease_n__4"
   },
   {
    "id": "s02_ford__al2_tease_n__4",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "她抱着盾走了，走得很快，铠甲叮叮当当响了一路。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2_cross",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "关税站的白石台阶底下停着一条黑布帮的驳船。船舱被人撬开了，木屑撒了一地。\n撬船的人回过头。蓝披风，旭日盾，金发在脑后扎成一束——一个人类圣武士，手里拎着一根撬棍，拎得像一把剑。",
    "choices": [
     {
@@ -3280,7 +3280,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "你也来找东西？……不对。你是跟着这条船来的。",
    "choices": [
     {
@@ -3319,7 +3319,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "你是荆幕镇那个旅人。你也在查黑布帮？",
    "next": "s02_ford__al2_cross__4"
   },
@@ -3328,14 +3328,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "我在找一只银盘子，巴掌大，刻着旭日。十一年前它从白隼城的晨曦堂被人偷走。那一夜是我守夜。我睡着了。",
    "next": "s02_ford__al2_cross__5"
   },
   {
    "id": "s02_ford__al2_cross__5",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她说最后半句的时候，下巴抬得很高，像是在等你笑。",
    "choices": [
     {
@@ -3573,7 +3573,7 @@
   {
    "id": "s02_ford__al2c_found",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "夹层里没有圣盘，只有一摞货单。她一张一张翻，翻到最后一张，手停住了：签收人一栏写着「白隼城」。",
    "next": "s02_ford__al2c_found__2"
   },
@@ -3582,14 +3582,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "十一年。终于有个地名了。",
    "next": "s02_ford__al2c_found__3"
   },
   {
    "id": "s02_ford__al2c_found__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她把那张货单折好塞进护手里，冲你行了一个很旧的礼：右拳贴心口，低头。",
    "next": "s02_ford__al2c_found__4"
   },
@@ -3598,14 +3598,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "我叫阿尔蒂娜。欠你一次。圣武士欠的东西，会还。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2c_nothing",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "夹层里只有老鼠屎。她叹了口气，却还是冲你点点头。",
    "next": "s02_ford__al2c_nothing__2"
   },
@@ -3614,7 +3614,7 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "阿尔蒂娜。……谢谢你没笑。",
    "next": "s02_ford__hub"
   },
@@ -3623,21 +3623,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "我会找到的。",
    "next": "s02_ford__al2c_met__2"
   },
   {
    "id": "s02_ford__al2c_met__2",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她转身去撬下一块船板。撬棍的声音一下一下，像在数年头。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2c_lied",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她盯着你看了很久。",
    "next": "s02_ford__al2c_lied__2"
   },
@@ -3646,14 +3646,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "税吏不会站得离赃物这么近。……可你说话的时候，没有躲我的眼睛。",
    "next": "s02_ford__al2c_lied__3"
   },
   {
    "id": "s02_ford__al2c_lied__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她把撬棍扔进河里，走了。走出十步，又回过头：「下次，我会查清楚你是谁。」",
    "next": "s02_ford__hub"
   },
@@ -3662,14 +3662,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "撒谎。",
    "next": "s02_ford__al2c_caught__2"
   },
   {
    "id": "s02_ford__al2c_caught__2",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "撬棍的一头抵在你胸口，不重，刚好让你知道她随时可以加力。",
    "next": "s02_ford__al2c_caught__3"
   },
@@ -3678,21 +3678,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "黑布帮的人。我记住你的脸了。",
    "next": "s02_ford__al2c_caught__4"
   },
   {
    "id": "s02_ford__al2c_caught__4",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她走了以后，关税站的精灵守卫看你的眼神也变了。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2c_honest",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她愣了一下，像是没想到你会说实话。",
    "next": "s02_ford__al2c_honest__2"
   },
@@ -3701,21 +3701,21 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "……至少你不撒谎。",
    "next": "s02_ford__al2c_honest__3"
   },
   {
    "id": "s02_ford__al2c_honest__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她把撬棍横过来，挡在你和船中间：「今晚这条船我搜定了。你要拦，就动手。你不拦，我欠你一次没打起来的人情。」\n你没有拦。她搜完船，冲你点了一下头。那一下点得很不情愿。",
    "next": "s02_ford__hub"
   },
   {
    "id": "s02_ford__al2c_spark_n",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她的脸一下子红了，红到脖子根。撬棍差点脱手。",
    "next": "s02_ford__al2c_spark_n__2"
   },
@@ -3724,14 +3724,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "你——黑布帮的人，都这么跟圣武士说话？",
    "next": "s02_ford__al2c_spark_n__3"
   },
   {
    "id": "s02_ford__al2c_spark_n__3",
    "type": "dialogue",
-   "background": "ashen_ford.scene_bg",
+   "background": "toll_steps.scene_bg",
    "text": "她瞪着你，可没有走。过了一会儿，她低声说：「……守夜确实很长。」\n然后她像是被自己吓到了，抓起盾，快步走进了雾里。",
    "next": "s02_ford__hub"
   },
@@ -10916,7 +10916,7 @@
   {
    "id": "s05_wren__corin",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "柯林躲在鱼市后面的赌棚里，看见葳恩，手里的骰子掉了。",
    "next": "s05_wren__corin__2"
   },
@@ -10925,7 +10925,7 @@
    "type": "dialogue",
    "speaker": "corin",
    "portrait": "corin.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "葳恩？！我……我本来能赢回来的！就差一把！",
    "next": "s05_wren__corin__3"
   },
@@ -10934,7 +10934,7 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "哥。别说了。",
    "choices": [
     {
@@ -11203,7 +11203,7 @@
   {
    "id": "s05_wren__corin_good",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "柯林哭了。他把骰子扔进河里，答应去关税站扛货，一个铜子一个铜子地还。",
    "next": "s05_wren__corin_good__2"
   },
@@ -11212,14 +11212,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "……谢谢你。不是谢你救他。是谢你没让我一个人。",
    "next": "s05_wren__wren_after"
   },
   {
    "id": "s05_wren__corin_grey",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "柯林答应去码头扛货抵债。他没看葳恩，葳恩也没看他。",
    "next": "s05_wren__corin_grey__2"
   },
@@ -11228,21 +11228,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "至少他肯干活了。",
    "next": "s05_wren__wren_after"
   },
   {
    "id": "s05_wren__corin_evil",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "你让柯林把债转到了你名下。他千恩万谢——还不知道自己换了个债主。\n葳恩看着那张新借据，很久没说话。",
    "next": "s05_wren__wren_after"
   },
   {
    "id": "s05_wren__corin_scared",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "柯林吓得连连点头，第二天一早就去码头扛货了。",
    "next": "s05_wren__corin_scared__2"
   },
@@ -11251,14 +11251,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "……你吓到他了。也许他就需要被吓一下。",
    "next": "s05_wren__wren_after"
   },
   {
    "id": "s05_wren__corin_ran",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "柯林挣开你，钻进人群跑了。整个鱼市都看见你扑了个空。",
    "next": "s05_wren__corin_ran__2"
   },
@@ -11267,14 +11267,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "他会回来的。……他总会回来的。",
    "next": "s05_wren__corin_ran__3"
   },
   {
    "id": "s05_wren__corin_ran__3",
    "type": "dialogue",
-   "background": "barge_cabin.scene_bg",
+   "background": "fish_market_den.scene_bg",
    "text": "这件事没完，但今晚只能这样了。",
    "next": "s05_wren__wren_after"
   },
@@ -12144,7 +12144,7 @@
   {
    "id": "s06_night__natalia_office",
    "type": "dialogue",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "税馆后屋堆满账本。娜塔莉亚摘下金丝眼镜，用铅笔敲了敲桌面。",
    "next": "s06_night__natalia_office__2"
   },
@@ -12153,7 +12153,7 @@
    "type": "intimate",
    "speaker": "natalia",
    "portrait": "natalia.portrait",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "莫德雷老了。关税站的账，有三成可以「走丢」，只要押货的人愿意闭嘴。\n我们二八分——我二你八，前提是你站我这边，不站他那边。\n至于怎么「签字画押」……我想要你，你看起来也不讨厌我。我们都清楚这不是爱。你愿意，就关上门；不愿意，我们照样谈生意。",
    "choices": [
     {
@@ -12323,7 +12323,7 @@
    "type": "intimate",
    "speaker": "natalia",
    "portrait": "natalia.portrait",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "三七？你很敢要。\n二八，门由我关。你愿意就留下，不愿意我们还是二八。",
    "choices": [
     {
@@ -12506,14 +12506,14 @@
    "type": "dialogue",
    "speaker": "natalia",
    "portrait": "natalia.portrait",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "聪明。生意归生意。",
    "next": "s06_night__natalia_business__2"
   },
   {
    "id": "s06_night__natalia_business__2",
    "type": "dialogue",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "你们握手。她的手很凉。",
    "choices": [
     {
@@ -12535,14 +12535,14 @@
    "type": "dialogue",
    "speaker": "natalia",
    "portrait": "natalia.portrait",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "忠心。真稀罕。",
    "next": "s06_night__natalia_refused__2"
   },
   {
    "id": "s06_night__natalia_refused__2",
    "type": "dialogue",
-   "background": "ford_docks.scene_bg.night",
+   "background": "toll_house.scene_bg.night",
    "text": "她重新戴上眼镜。你出门时，听见她在账本上划了一笔——你的名字。",
    "choices": [
     {
@@ -13031,7 +13031,7 @@
   {
    "id": "s07_warehouse__hero_river",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "river_rapids.scene_bg.night",
    "text": "你跳上码头边的小船，往下游追。",
    "choices": [
     {
@@ -13079,7 +13079,7 @@
   {
    "id": "s07_warehouse__hero_caught_mordrey",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "river_rapids.scene_bg.night",
    "text": "你们在急流口追上了那条船。莫德雷站在船头，黑手套举了起来——投降。",
    "next": "s07_warehouse__hero_caught_mordrey__2",
    "effects": [
@@ -13100,21 +13100,21 @@
    "type": "dialogue",
    "speaker": "mordrey",
    "portrait": "mordrey.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "river_rapids.scene_bg.night",
    "text": "我们会再见面的。在牢里，或者在法庭上。",
    "next": "s07_warehouse__hero_caught_mordrey__3"
   },
   {
    "id": "s07_warehouse__hero_caught_mordrey__3",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "river_rapids.scene_bg.night",
    "text": "关税站的人把他押走时，他一直在笑。",
    "next": "s08_dawn__dawn"
   },
   {
    "id": "s07_warehouse__hero_mordrey_escapes",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "river_rapids.scene_bg.night",
    "text": "急流太急了。你看着那条船消失在下游的雾里。\n至少，仓库里的结界石保住了。",
    "next": "s08_dawn__dawn",
    "effects": [
@@ -13128,7 +13128,7 @@
   {
    "id": "s07_warehouse__hero_lost",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "你醒过来时，躺在一条船的船舱里，浑身是水。",
    "choices": [
     {
@@ -13191,7 +13191,7 @@
    "type": "dialogue",
    "speaker": "ivette",
    "portrait": "ivette.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "你沉下去的时候，我还以为要给你收尸。",
    "choices": [
     {
@@ -13228,14 +13228,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "老大……你吓死我了。",
    "next": "s07_warehouse__hero_lost__4"
   },
   {
    "id": "s07_warehouse__hero_lost__4",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "barge_cabin.scene_bg",
    "text": "仓库空了。结界石和莫德雷一起，消失在了下游。",
    "choices": [
     {
@@ -13672,7 +13672,7 @@
   {
    "id": "s07_warehouse__villain_won",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "货船离岸了。你站在码头上，看着它消失在雾里。",
    "choices": [
     {
@@ -13716,14 +13716,14 @@
    "type": "dialogue",
    "speaker": "mordrey",
    "portrait": "mordrey.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "漂亮。我们没有看错人。",
    "next": "s07_warehouse__villain_won__3"
   },
   {
    "id": "s07_warehouse__villain_won__3",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "ford_docks.scene_bg.night",
    "text": "河风很冷。你口袋里的金币很暖。",
    "next": "s08_dawn__dawn"
   },
@@ -13819,7 +13819,7 @@
    "type": "dialogue",
    "speaker": "natalia",
    "portrait": "natalia.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "toll_jail.scene_bg",
    "text": "你欠我两次了。",
    "next": "s07_warehouse__villain_bailed__2",
    "effects": [
@@ -13833,14 +13833,14 @@
   {
    "id": "s07_warehouse__villain_bailed__2",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "toll_jail.scene_bg",
    "text": "她没说怎么打开的牢门。你也没问。",
    "next": "s08_dawn__dawn"
   },
   {
    "id": "s07_warehouse__villain_escaped",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "toll_jail.scene_bg",
    "text": "看守犹豫了一下，去找队长了。你用藏在靴子里的铁丝，在他回来之前打开了镣铐。",
    "next": "s08_dawn__dawn",
    "effects": [
@@ -13854,7 +13854,7 @@
   {
    "id": "s07_warehouse__villain_bailed_mordrey",
    "type": "dialogue",
-   "background": "toll_warehouse.scene_bg",
+   "background": "toll_jail.scene_bg",
    "text": "第二天中午，莫德雷亲自来接你。他替你交了保释金，又在账本上记了一笔。",
    "next": "s07_warehouse__villain_bailed_mordrey__2",
    "effects": [
@@ -13875,7 +13875,7 @@
    "type": "dialogue",
    "speaker": "mordrey",
    "portrait": "mordrey.portrait",
-   "background": "toll_warehouse.scene_bg",
+   "background": "toll_jail.scene_bg",
    "text": "我们的账，越来越长了。",
    "next": "s08_dawn__dawn"
   },

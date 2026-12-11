@@ -668,7 +668,67 @@
       ],
       "consent": true,
       "adult_verified": true,
-      "label": "崖顶之吻"
+      "label": "崖边之吻"
+    },
+    {
+      "id": "cliff_reef.scene_bg",
+      "subject": "cliff_reef",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/cliff_reef__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "崖下礁石"
+    },
+    {
+      "id": "cliff_edge.scene_bg.dusk",
+      "subject": "cliff_edge",
+      "type": "scene_bg",
+      "variant": "dusk",
+      "status": "selected",
+      "file": "bg/cliff_edge__scene_bg__dusk__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 25: scene coverage pass",
+      "label": "崖边（黄昏）"
+    },
+    {
+      "id": "net_shed.scene_bg",
+      "subject": "net_shed",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/net_shed__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "赫达的晒网棚"
+    },
+    {
+      "id": "tide_cave.scene_bg",
+      "subject": "tide_cave",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/tide_cave__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 25: scene coverage pass",
+      "label": "崖下潮洞"
     }
   ]
 }

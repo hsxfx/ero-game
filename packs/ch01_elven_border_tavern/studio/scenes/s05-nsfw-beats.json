@@ -103,7 +103,8 @@
           "delta": 5
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "bathhouse.scene_bg"
     },
     {
       "id": "massage_gossip",
@@ -154,7 +155,8 @@
           "delta": 5
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "bathhouse.scene_bg"
     },
     {
       "id": "massage_tease",
@@ -201,7 +203,8 @@
           "delta": 3
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "bathhouse.scene_bg"
     },
     {
       "id": "massage_intimate",
@@ -281,7 +284,8 @@
           "value": true
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "bathhouse.scene_bg"
     },
     {
       "id": "dance_start",
@@ -574,7 +578,8 @@
           "delta": 4
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_interior.scene_bg.night"
     },
     {
       "id": "dance_watch",
@@ -666,7 +671,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "tavern_interior.scene_bg.night"
     },
     {
       "id": "wager_start",
@@ -1095,7 +1101,8 @@
             "unit": "long_rest"
           }
         }
-      ]
+      ],
+      "art": "inn_room.scene_bg.night"
     },
     {
       "id": "wager_won_gentle",
@@ -1423,7 +1430,8 @@
           "target": "stamina",
           "delta": -1
         }
-      ]
+      ],
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_win_kiss",
@@ -1477,7 +1485,8 @@
           "value": true
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_win_arrow",
@@ -1520,7 +1529,8 @@
           "note": "pc and lyria"
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_lose",
@@ -1591,7 +1601,8 @@
           "target": "stamina",
           "delta": -2
         }
-      ]
+      ],
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_lose_reward",
@@ -1641,7 +1652,8 @@
           },
           "note": "pc and lyria"
         }
-      ]
+      ],
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_lose_dodge",
@@ -1679,7 +1691,8 @@
           "delta": 1
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "dream_start",
@@ -1820,7 +1833,8 @@
           }
         }
       ],
-      "next": "s06_cellar_fight:descend"
+      "next": "s06_cellar_fight:descend",
+      "art": "ember_dream.scene_bg"
     },
     {
       "id": "dream_refused",
@@ -1914,7 +1928,8 @@
           }
         }
       ],
-      "next": "s06_cellar_fight:descend"
+      "next": "s06_cellar_fight:descend",
+      "art": "ember_dream.scene_bg"
     },
     {
       "id": "honey_start",
@@ -2209,11 +2224,12 @@
           "goto": "s04_evening:hub"
         }
       ],
-      "lines": []
+      "lines": [],
+      "art": "tavern_interior.scene_bg.night"
     },
     {
       "id": "tamsin_start",
-      "art": "tavern_interior.scene_bg.night",
+      "art": "tavern_kitchen.scene_bg.night",
       "onEnter": [
         {
           "op": "flag",
@@ -2312,7 +2328,8 @@
           "id": "tamsin_lover",
           "value": true
         }
-      ]
+      ],
+      "art": "tavern_kitchen.scene_bg.night"
     },
     {
       "id": "tamsin_declined",
@@ -2359,7 +2376,8 @@
             "unit": "long_rest"
           }
         }
-      ]
+      ],
+      "art": "tavern_kitchen.scene_bg.night"
     },
     {
       "id": "dance_talk",
@@ -2388,7 +2406,8 @@
           "value": true
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "sera_dressing_room.scene_bg.night"
     },
     {
       "id": "wager_won_waive",
@@ -2422,7 +2441,8 @@
           "text": "她把木棍靠回墙角，拍掉膝上的草屑，先一步走回了酒馆的灯光里。"
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "spar_lose_part",
@@ -2439,7 +2459,8 @@
           "text": "她转身回了酒馆，背影绷得很直。你知道她其实有点在意。"
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "dance_ask_refused",
@@ -2456,7 +2477,8 @@
           "text": "她转身回到灯光里，铃铛响了一路。"
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_interior.scene_bg.night"
     },
     {
       "id": "brom_direct",
@@ -2581,7 +2603,8 @@
           "text": "她推开你，耳尖红透了，捡起木棍就走：「明天还比。不许让我。」"
         }
       ],
-      "next": "s04_evening:hub"
+      "next": "s04_evening:hub",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "lyria_ask_refused",
@@ -2598,7 +2621,8 @@
           "text": "她退后两步，摆好架势。"
         }
       ],
-      "next": "spar_start"
+      "next": "spar_start",
+      "art": "tavern_courtyard.scene_bg.night"
     },
     {
       "id": "dream_terms_night",
@@ -2629,7 +2653,8 @@
           "text": "醒来时，你掌心多了一个很淡的印记，像一枚被你亲手按下的火漆。"
         }
       ],
-      "next": "s06_cellar_fight:descend"
+      "next": "s06_cellar_fight:descend",
+      "art": "ember_dream.scene_bg"
     },
     {
       "id": "dream_bargain",
@@ -2644,7 +2669,8 @@
           "text": "醒来时你想不起来那年夏天的河是什么颜色了。可你的血是暖的。"
         }
       ],
-      "next": "s06_cellar_fight:descend"
+      "next": "s06_cellar_fight:descend",
+      "art": "ember_dream.scene_bg"
     },
     {
       "id": "dream_scorned",
@@ -2659,7 +2685,8 @@
           "text": "你醒来，满身冷汗，但心里出奇地清醒。"
         }
       ],
-      "next": "s06_cellar_fight:descend"
+      "next": "s06_cellar_fight:descend",
+      "art": "ember_dream.scene_bg"
     }
   ]
 }

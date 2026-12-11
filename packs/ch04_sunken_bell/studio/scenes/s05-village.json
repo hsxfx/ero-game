@@ -895,7 +895,8 @@
           "text": "海面上漂着烧黑的船板，一直漂到天亮。"
         }
       ],
-      "next": "vil_after"
+      "next": "vil_after",
+      "art": "sunken_bell_isle.scene_bg.night"
     },
     {
       "id": "ilsa_let_go",
@@ -1098,7 +1099,8 @@
           ],
           "goto": "s02_isle:hub"
         }
-      ]
+      ],
+      "art": "isle_lodging.scene_bg"
     },
     {
       "id": "nets_offer",
