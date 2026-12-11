@@ -39,6 +39,11 @@ var combat_log: Array[String] = []
 var events: Array = []
 var rule_refs := {}
 var encounter := {}
+## Pending waves: [{round, creature}], joined at the start of that round.
+var reinforcements: Array = []
+## {ref, hp_fraction, next}: the fight ends in "surrender" when that foe is bloodied enough.
+var surrender_rule := {}
+var surrendered_id := ""
 
 
 func _init(p_dice: Dice) -> void:
@@ -64,6 +69,51 @@ func by_id(cid: String) -> Creature:
 		if c.id == cid:
 			return c
 	return null
+
+
+func add_reinforcement(c: Creature, arrives_round: int) -> void:
+	c.faction = "hostile"
+	reinforcements.append({"round": arrives_round, "creature": c})
+
+
+func _arrive(c: Creature) -> void:
+	combatants.append(c)
+	engaged[c.id] = []
+	var r := dice.d20()
+	initiative[c.id] = r.natural + c.ability_mod("dex")
+	var pos := order.size()
+	for i in order.size():
+		if int(initiative[order[i]]) < int(initiative[c.id]):
+			pos = i
+			break
+	order.insert(pos, c.id)
+	if pos <= turn_index:
+		turn_index += 1
+	_say("%s arrives! (initiative %d)" % [c.name, initiative[c.id]], {"type": "arrive", "id": c.id})
+
+
+## Brings in every wave due by `rnd`.
+func _arrivals(rnd: int) -> void:
+	var keep: Array = []
+	for w in reinforcements:
+		if int(w.round) <= rnd:
+			_arrive(w.creature)
+		else:
+			keep.append(w)
+	reinforcements = keep
+
+
+func _check_surrender(t: Creature) -> void:
+	if surrender_rule.is_empty() or outcome != "" or t.is_party() or not t.is_conscious():
+		return
+	if str(t.data.get("id", t.id)) != str(surrender_rule.get("ref", "")):
+		return
+	if float(t.hp) <= float(t.max_hp) * float(surrender_rule.get("hp_fraction", 0.5)):
+		surrendered_id = t.id
+		outcome = "surrender"
+		_say("%s throws down their weapon and surrenders!" % t.name, {"type": "surrender", "id": t.id})
+		_say("Combat ends: SURRENDER.", {"type": "end", "outcome": outcome})
+		_finish()
 
 
 func pc() -> Creature:
@@ -146,6 +196,12 @@ func start() -> void:
 func _check_outcome() -> bool:
 	if outcome != "":
 		return true
+	if living(enemies()).is_empty() and not reinforcements.is_empty():
+		var next_round := 999
+		for w in reinforcements:
+			next_round = mini(next_round, int(w.round))
+		_say("The next wave arrives early!")
+		_arrivals(next_round)
 	if living(enemies()).is_empty():
 		outcome = "victory"
 	elif living(party()).is_empty():
@@ -167,7 +223,7 @@ func _finish() -> void:
 			c.remove_condition(cond)
 		c.remove_condition("prone")
 		c.expire("encounter")
-		if outcome == "victory" and not c.dead and c.hp <= 0:
+		if outcome in ["victory", "surrender"] and not c.dead and c.hp <= 0:
 			# House rule: after a won fight, downed allies are stabilized and regain 1 HP.
 			c.heal(1)
 			_say("%s is patched up (1 HP)." % c.name)
@@ -189,6 +245,7 @@ func _next_turn() -> void:
 			turn_index = 0
 			round_num += 1
 			_say("-- Round %d --" % round_num)
+			_arrivals(round_num)
 		var c := current()
 		if c == null or c.dead:
 			continue
@@ -323,6 +380,7 @@ func deal_damage(src: Creature, t: Creature, amount: int, damage_type: String, c
 		_say("%s %s to %s (%d -> %d)." % [t.name, how, damage_type, amount, adj])
 	var was_up := t.is_conscious()
 	var dealt := t.take_damage(adj, crit)
+	_check_surrender(t)
 	if src != null:
 		last_target_of[src.id] = t.id
 		last_attacker_of[t.id] = src.id
@@ -739,6 +797,17 @@ func attack_sequence(a: Creature, atk: Dictionary) -> Array:
 				seq.append(x)
 		if not seq.is_empty():
 			return seq
+	var ma_data = a.data.get("multiattack", null)
+	if ma_data is Array and not ma_data.is_empty():
+		var listed: Array = []
+		for aid in ma_data:
+			listed.append(_pick_attack(a, str(aid)))
+		return listed
+	if (ma_data is int or ma_data is float) and int(ma_data) > 1:
+		var reps: Array = []
+		for _i in int(ma_data):
+			reps.append(atk)
+		return reps
 	var ea := a.feature("extra_attack")
 	var n := int(ea.get("count", 2)) if not ea.is_empty() else 1
 	var out: Array = []

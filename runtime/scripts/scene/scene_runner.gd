@@ -14,6 +14,7 @@ signal lines_emitted(lines: Array)
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
 
+var last_plan := {}
 var state: GameState
 var dice: Dice
 var node := {}
@@ -57,10 +58,6 @@ func _enter(node_id: String) -> void:
 			lines_emitted.emit(r)
 		"intimate":
 			state.mark_rules(["house_intimacy"])
-			var tags: Dictionary = state.flags.get("_intimacy_tags", {})
-			for t in node.get("tags", []):
-				tags[t] = int(tags.get(t, 0)) + 1
-			state.flags["_intimacy_tags"] = tags
 		"end":
 			state.flags["chapter_complete:" + state.chapter_id] = true
 	node_changed.emit(view())
@@ -256,7 +253,12 @@ func choose(view_index: int) -> Dictionary:
 		lines.append(MoralDie.describe(result.moral))
 		nxt = _apply_outcome({"moral_branches": ch.get("moral_branches", {})}, result.moral, lines, nxt)
 		last_check = result
-	if is_intimate:
+	# A refusal means the scene didn't happen: no afterglow, no tag tally.
+	if is_intimate and str(ch.get("role", "")) != "refuse":
+		var tags: Dictionary = state.flags.get("_intimacy_tags", {})
+		for t in node.get("tags", []):
+			tags[t] = int(tags.get(t, 0)) + 1
+		state.flags["_intimacy_tags"] = tags
 		lines.append_array(Effects.apply_all(state, node.get("afterglow", []), dice))
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
@@ -287,25 +289,62 @@ func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt:
 
 
 static func build_enemies(pack: ContentPack, enc: Dictionary) -> Array:
+	return build_roster(pack, enc.get("monsters", []))
+
+
+## Creatures for a roster entry list ({ref, count, arrives_round}). Ids get #n suffixes
+## when a ref appears more than once across the whole roster; each creature remembers
+## its arrival round in data._arrives_round.
+static func build_roster(pack: ContentPack, monsters: Array) -> Array:
+	var totals := {}
+	for m in monsters:
+		totals[str(m.ref)] = int(totals.get(str(m.ref), 0)) + int(m.get("count", 1))
+	var seen := {}
 	var out: Array = []
-	for m in enc.get("monsters", []):
-		var base := pack.character(str(m.ref))
-		var n := int(m.get("count", 1))
-		for i in n:
+	for m in monsters:
+		var ref := str(m.ref)
+		var base := pack.character(ref)
+		for _i in int(m.get("count", 1)):
 			var c := Creature.from_dict(base)
-			if n > 1:
-				c.id = "%s#%d" % [base.id, i + 1]
-				c.name = "%s %s" % [base.get("name", base.id), char(65 + i)]
+			var k := int(seen.get(ref, 0))
+			seen[ref] = k + 1
+			if int(totals[ref]) > 1:
+				c.id = "%s#%d" % [base.get("id", ref), k + 1]
+				c.name = "%s %s" % [base.get("name", ref), char(65 + k)]
 			c.faction = "hostile"
+			c.data["_arrives_round"] = maxi(int(m.get("arrives_round", 1)), 1)
 			out.append(c)
 	return out
 
 
-## Builds a ready-to-start Combat for the current combat node.
+## Roster plan for an encounter. `staged` (waves, surrender, companion variants) wins
+## over the flat `monsters` list; the first variant whose requires pass replaces it.
+static func encounter_plan(state: GameState, enc: Dictionary) -> Dictionary:
+	var plan := {"monsters": enc.get("monsters", []), "surrender": {}, "variant": ""}
+	var st: Dictionary = enc.get("staged", {})
+	if st.is_empty():
+		return plan
+	plan.monsters = st.get("monsters", plan.monsters)
+	plan.surrender = st.get("surrender", {})
+	for v in st.get("variants", []):
+		if state != null and Effects.check_all(state, v.get("requires", [])):
+			plan.monsters = v.get("monsters", plan.monsters)
+			plan.surrender = v.get("surrender", plan.surrender)
+			plan.variant = str(v.get("id", ""))
+			break
+	return plan
+
+
 func make_combat() -> Combat:
 	var enc := state.pack.encounter(str(node.get("encounter", "")))
+	last_plan = encounter_plan(state, enc)
 	var cb := Combat.new(dice)
-	cb.setup(state.party().filter(func(c): return not c.dead), build_enemies(state.pack, enc), enc)
+	var roster := build_roster(state.pack, last_plan.monsters)
+	cb.setup(state.party().filter(func(c): return not c.dead), roster.filter(func(c): return int(c.data._arrives_round) <= 1), enc)
+	for c in roster:
+		if int(c.data._arrives_round) > 1:
+			cb.add_reinforcement(c, int(c.data._arrives_round))
+	cb.surrender_rule = last_plan.surrender
 	cb.companion_modes = state.companion_modes
 	cb.inventory = state.inventory
 	cb.item_defs = state.pack.items
@@ -317,8 +356,10 @@ func resolve_combat(outcome: String) -> Array[String]:
 	var lines: Array[String] = []
 	var enc := state.pack.encounter(str(node.get("encounter", "")))
 	var o: Dictionary
-	if outcome == "victory":
-		o = node.get("on_victory", {})
+	if outcome == "victory" or outcome == "surrender":
+		o = node.get("on_victory", {}).duplicate(true)
+		if outcome == "surrender" and str(last_plan.get("surrender", {}).get("next", "")) != "":
+			o.next = str(last_plan.surrender.next)
 		lines.append_array(Effects.apply_all(state, enc.get("rewards", []), dice))
 		var xp := int(enc.get("xp", 0))
 		if xp > 0:

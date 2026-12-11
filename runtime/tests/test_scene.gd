@@ -145,3 +145,21 @@ func test_locked_choice_reason() -> void:
 	ok(not v.choices[0].enabled and v.choices[0].reason == "Needs 2 gold", "locked text shown")
 	r.start("mirelle_intro")
 	eq(r.view().choices.size(), 2, "hidden_if_locked hides choice")
+
+
+func test_refusing_intimacy_skips_afterglow_and_tags() -> void:
+	var ctx := new_state(4)
+	var s: GameState = ctx[0]
+	var sr: SceneRunner = ctx[2]
+	s.recruit("lyra")
+	var before := int(s.relationships.get("lyra", 0))
+	sr.start("lyra_backroom")
+	var v := sr.view()
+	var idx := -1
+	for i in v.choices.size():
+		if str(sr._choices_raw()[v.choices[i].index].get("role", "")) == "refuse":
+			idx = i
+	ok(idx >= 0, "refuse option offered")
+	sr.choose(idx)
+	ok(not s.flags.get("_intimacy_tags", {}).has("playful"), "no tag tally on refusal")
+	eq(int(s.relationships.get("lyra", 0)), before, "no afterglow affinity on refusal")

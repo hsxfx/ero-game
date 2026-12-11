@@ -296,3 +296,94 @@ func test_placeholder_hexer_fight_simulates_cleanly() -> void:
 	ok(cast_hold > 0, "hexer uses Hold Person")
 	ok(lyra_bless > 0, "Lyra opens with Bless")
 	ok(int(outcomes.get("victory", 0)) > 0, "party can win: %s" % str(outcomes))
+
+
+func _staged_state(seed_value: int) -> Array:
+	var ctx := new_state(seed_value)
+	var s: GameState = ctx[0]
+	s.pack.encounters["staged_test"] = {"id": "staged_test", "name": "Staged", "monsters": [{"ref": "bandit"}], "xp": 10,
+		"staged": {
+			"monsters": [{"ref": "bandit", "count": 1}, {"ref": "wolf", "count": 1, "arrives_round": 3}],
+			"surrender": {"ref": "bandit", "hp_fraction": 0.5, "next": "after_brawl"},
+			"variants": [{"id": "with_lyra", "requires": [{"kind": "in_party", "companion": "lyra"}],
+				"monsters": [{"ref": "bandit", "count": 1}, {"ref": "bandit", "count": 1, "arrives_round": 2}]}]}}
+	s.pack.nodes["staged_fight"] = {"id": "staged_fight", "type": "combat", "encounter": "staged_test",
+		"on_victory": {"next": "chapter_end"}, "on_defeat": {}}
+	return ctx
+
+
+func test_staged_variant_selection_and_ids() -> void:
+	var ctx := _staged_state(20)
+	var s: GameState = ctx[0]
+	var enc := s.pack.encounter("staged_test")
+	var plan := SceneRunner.encounter_plan(s, enc)
+	eq(plan.variant, "", "base staged roster without lyra")
+	eq(plan.monsters.size(), 2, "staged monsters")
+	s.recruit("lyra")
+	plan = SceneRunner.encounter_plan(s, enc)
+	eq(plan.variant, "with_lyra", "companion variant chosen")
+	var roster := SceneRunner.build_roster(s.pack, plan.monsters)
+	eq(roster.map(func(c): return c.id), ["bandit#1", "bandit#2"], "ids unique across roster entries")
+	eq(int(roster[1].data._arrives_round), 2, "arrival round kept")
+	eq(str(plan.surrender.get("ref", "")), "bandit", "variant inherits base surrender")
+
+
+func test_waves_arrive_on_their_round_and_early_when_field_clears() -> void:
+	var ctx := _staged_state(21)
+	var sr: SceneRunner = ctx[2]
+	sr.start("staged_fight")
+	var cb := sr.make_combat()
+	cb.surrender_rule = {}
+	eq(cb.combatants.size(), 2, "PC + bandit at the start")
+	eq(cb.reinforcements.size(), 1, "wolf waits")
+	cb.start()
+	var guard := 0
+	while cb.round_num < 3 and cb.outcome == "" and guard < 50:
+		guard += 1
+		cb.run_until_player()
+		if cb.is_player_turn():
+			cb.act_dodge(cb.current())
+			cb.end_turn()
+	ok(cb.by_id("wolf") != null or cb.outcome != "", "wolf joined by round 3")
+	if cb.by_id("wolf") != null:
+		ok(cb.order.has("wolf"), "wolf in initiative order")
+	var ctx2 := _staged_state(22)
+	var sr2: SceneRunner = ctx2[2]
+	sr2.start("staged_fight")
+	var cb2 := sr2.make_combat()
+	cb2.surrender_rule = {}
+	cb2.start()
+	var bandit := cb2.by_id("bandit")
+	cb2.deal_damage(cb2.pc(), bandit, 999, "")
+	cb2._check_outcome()
+	ok(cb2.by_id("wolf") != null, "next wave arrives early when the field is clear")
+	eq(cb2.outcome, "", "fight continues")
+
+
+func test_surrender_ends_fight_and_routes_next() -> void:
+	var ctx := _staged_state(23)
+	var s: GameState = ctx[0]
+	var sr: SceneRunner = ctx[2]
+	sr.start("staged_fight")
+	var cb := sr.make_combat()
+	cb.start()
+	var bandit := cb.by_id("bandit")
+	cb.deal_damage(cb.pc(), bandit, bandit.max_hp - 2, "")
+	eq(cb.outcome, "surrender", "bloodied leader yields")
+	eq(cb.surrendered_id, "bandit", "who surrendered")
+	ok(bandit.is_conscious(), "surrendered foe is alive")
+	var gold_before := s.gold
+	sr.resolve_combat(cb.outcome)
+	eq(sr.node.get("id", ""), "after_brawl", "surrender.next overrides on_victory.next")
+	ok(s.xp > 0, "xp awarded on surrender")
+	eq(s.gold, gold_before, "no gold reward configured")
+
+
+func test_character_level_multiattack_count() -> void:
+	var cb := Combat.new(Dice.new(24))
+	var thug := _monster("thug", {"multiattack": 2})
+	var a := creature({"hp": 40})
+	cb.setup([a], [thug])
+	eq(cb.attack_sequence(thug, thug.attacks[0]).size(), 2, "integer multiattack repeats the attack")
+	var lister := _monster("lister", {"multiattack": ["claw", "claw", "claw"]})
+	eq(cb.attack_sequence(lister, lister.attacks[0]).size(), 3, "list multiattack")

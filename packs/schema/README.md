@@ -27,7 +27,7 @@ Collections, merged in order (manifest inline first): `characters`, `chapters`, 
 
 - `adult_only: true`; every `pc` / `companion` / `npc` has `age >= 18`
 - PC `ancestry` is `human` or `tiefling_bloodline`, with `appearance: "human"`
-- intimate nodes: `consent: true`, at least 2 adult participants, `tags`, and at least one numeric effect
+- intimate nodes: `consent: true`, at least 2 adult participants, `tags`, and at least one numeric effect; at least 2 choices, each with `role` `accept` / `refuse` / `alternate` (accept and refuse required; refuse has no `requires` or roll and never routes into an intimate node)
 - every node, encounter, item, companion, faction, moral table and wiki reference resolves
 - selected character art is `adult_verified: true`
 

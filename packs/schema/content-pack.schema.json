@@ -1517,6 +1517,76 @@
        },
        "participants": {
         "minItems": 2
+       },
+       "choices": {
+        "minItems": 2,
+        "items": {
+         "required": [
+          "role"
+         ],
+         "if": {
+          "properties": {
+           "role": {
+            "const": "refuse"
+           }
+          },
+          "required": [
+           "role"
+          ]
+         },
+         "then": {
+          "not": {
+           "anyOf": [
+            {
+             "required": [
+              "requires"
+             ]
+            },
+            {
+             "required": [
+              "check"
+             ]
+            },
+            {
+             "required": [
+              "moral"
+             ]
+            },
+            {
+             "required": [
+              "moral_branches"
+             ]
+            }
+           ]
+          }
+         }
+        },
+        "allOf": [
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "accept"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
+         },
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "refuse"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
+         }
+        ]
        }
       }
      }
@@ -2068,6 +2138,22 @@
        "exhaustion"
       ]
      }
+    },
+    "multiattack": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 2
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2
+      }
+     ],
+     "description": "Attacks per Attack action: a count (repeats the chosen attack) or a list of attack ids."
     }
    },
    "allOf": [
@@ -2248,6 +2334,11 @@
        "count": {
         "type": "integer",
         "minimum": 1
+       },
+       "arrives_round": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Round the creature joins (1 = at the start)."
        }
       }
      }
@@ -2262,6 +2353,123 @@
      "type": "array",
      "items": {
       "type": "string"
+     }
+    },
+    "staged": {
+     "type": "object",
+     "description": "Waves, surrender and companion variants. When present the runtime uses it instead of monsters.",
+     "properties": {
+      "monsters": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "ref"
+        ],
+        "properties": {
+         "ref": {
+          "type": "string"
+         },
+         "count": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "arrives_round": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Round the creature joins (1 = at the start)."
+         }
+        }
+       }
+      },
+      "surrender": {
+       "type": "object",
+       "required": [
+        "ref",
+        "hp_fraction"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string",
+         "description": "Monster character id; any instance of it can surrender."
+        },
+        "hp_fraction": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 1
+        },
+        "next": {
+         "type": "string",
+         "description": "Node to continue at instead of on_victory.next."
+        }
+       }
+      },
+      "variants": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "requires"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "requires": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "monsters": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "ref"
+           ],
+           "properties": {
+            "ref": {
+             "type": "string"
+            },
+            "count": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "arrives_round": {
+             "type": "integer",
+             "minimum": 1,
+             "description": "Round the creature joins (1 = at the start)."
+            }
+           }
+          }
+         },
+         "surrender": {
+          "type": "object",
+          "required": [
+           "ref",
+           "hp_fraction"
+          ],
+          "properties": {
+           "ref": {
+            "type": "string",
+            "description": "Monster character id; any instance of it can surrender."
+           },
+           "hp_fraction": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+           },
+           "next": {
+            "type": "string",
+            "description": "Node to continue at instead of on_victory.next."
+           }
+          }
+         }
+        }
+       }
+      }
      }
     }
    }

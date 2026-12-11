@@ -14,8 +14,12 @@ Node `type: "intimate"`, part of the main flow with no toggle. The validator req
 - `consent: true`, at least 2 `participants`, all of them adult characters (age 18+, never monsters)
 - play-style `tags` (e.g. `playful`, `game`, `power_play`, `corruption`), counted per run in `flags._intimacy_tags` so the Studio can measure variety
 - at least one numeric effect somewhere: stamina cost, charm/stat changes, modifiers, affinity, reputation or alignment
+- real choice: at least two choices, each with a `role`:
+  - `accept`: take part (at least one required);
+  - `refuse`: decline (at least one required). It is always available (no `requires`), never depends on a roll, costs no stamina, and its `next` must not lead into an intimate node, even through forced single-path nodes. Refusing never skips into a sex scene;
+  - `alternate`: a non-sexual option such as talking, cuddling or business. Missing it is a warning.
 
-Options may cost `stamina_cost` (the PC pays it, and so does any participating companion), may call for a check, and may branch on the moral die. `afterglow` effects apply after any option. Affinity of 10+ with a partner gives advantage on checks in that scene.
+Options may cost `stamina_cost` (the PC pays it, and so does any participating companion), may call for a check, and may branch on the moral die. `afterglow` effects and the play-style tag tally apply after any option except a refusal, since a refused scene didn't happen. Affinity of 10+ with a partner gives advantage on checks in that scene.
 
 ## Morality
 

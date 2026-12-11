@@ -98,6 +98,11 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				for aid in f.get("attacks", []):
 					if not str(aid) in atk_ids:
 						errors.append("%s: multiattack references unknown attack %s" % [where, aid])
+		var ma_list = c.get("multiattack", null)
+		if ma_list is Array:
+			for aid in ma_list:
+				if not str(aid) in atk_ids:
+					errors.append("%s: multiattack references unknown attack %s" % [where, aid])
 		var needs_slots := false
 		for sid in c.get("spells", []):
 			var sp := SpellBook.get_spell(str(sid))
@@ -164,7 +169,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				_outcome(n.get("on_victory", {}), where + ".on_victory", ids, errors)
 				_outcome(n.get("on_defeat", {}), where + ".on_defeat", ids, errors)
 			"intimate":
-				_intimate(n, where, ids, errors)
+				_intimate(n, where, ids, errors, warnings)
 			"moral":
 				if n.get("moral_branches", {}).is_empty():
 					errors.append("%s: moral nodes need moral_branches" % where)
@@ -182,6 +187,16 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			if not chars.has(mon.get("ref", "")):
 				errors.append("encounters.%s: monster %s missing" % [eid, mon.get("ref", "")])
 		_effects(e.get("rewards", []), "encounters.%s.rewards" % eid, ids, errors)
+		var st: Dictionary = e.get("staged", {})
+		if not st.is_empty():
+			var ew := "encounters.%s.staged" % eid
+			_roster(st.get("monsters", []), st.get("surrender", {}), ew, chars, nodes, errors)
+			for v in st.get("variants", []):
+				var vw := "%s.variants.%s" % [ew, v.get("id", "?")]
+				if str(v.get("id", "")) == "":
+					errors.append("%s: variant needs an id" % vw)
+				_reqs(v.get("requires", []), vw + ".requires", ids, errors)
+				_roster(v.get("monsters", st.get("monsters", [])), v.get("surrender", st.get("surrender", {})), vw, chars, nodes, errors)
 
 	return {"errors": errors, "warnings": warnings}
 
@@ -385,7 +400,7 @@ static func _has_numeric(list: Array) -> bool:
 	return false
 
 
-static func _intimate(n: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
+static func _intimate(n: Dictionary, where: String, ids: Dictionary, errors: Array[String], warnings: Array[String]) -> void:
 	if not n.get("consent", false):
 		errors.append("%s: intimate nodes must declare consent: true" % where)
 	var parts: Array = n.get("participants", [])
@@ -404,6 +419,7 @@ static func _intimate(n: Dictionary, where: String, ids: Dictionary, errors: Arr
 	var choices: Array = n.get("choices", [])
 	if choices.is_empty():
 		errors.append("%s: intimate nodes need choices" % where)
+	_intimate_paths(n, choices, where, ids, errors, warnings)
 	var numeric := _has_numeric(n.get("afterglow", []))
 	for ch in choices:
 		if _outcome_numeric(ch) or _outcome_numeric(ch.get("on_success", {})) or _outcome_numeric(ch.get("on_failure", {})) or int(ch.get("stamina_cost", 0)) != 0:
@@ -411,3 +427,80 @@ static func _intimate(n: Dictionary, where: String, ids: Dictionary, errors: Arr
 	if not numeric:
 		errors.append("%s: intimate nodes must apply numeric effects (charm/stamina/modifiers...)" % where)
 	_effects(n.get("afterglow", []), where + ".afterglow", ids, errors)
+
+
+const INTIMATE_ROLES := ["accept", "refuse", "alternate"]
+
+
+## Intimate beats must offer real choice: an accept path, an always-available refuse
+## path that never routes into another intimate node, and ideally a non-sexual alternate.
+static func _intimate_paths(n: Dictionary, choices: Array, where: String, ids: Dictionary, errors: Array[String], warnings: Array[String]) -> void:
+	if choices.size() < 2:
+		errors.append("%s: intimate nodes need more than one path (accept / refuse / alternate)" % where)
+	var roles := {}
+	for i in choices.size():
+		var ch: Dictionary = choices[i]
+		var cw := "%s.choices[%d]" % [where, i]
+		var role := str(ch.get("role", ""))
+		if not role in INTIMATE_ROLES:
+			errors.append("%s: intimate choices need role accept / refuse / alternate" % cw)
+			continue
+		roles[role] = true
+		if role != "refuse":
+			continue
+		if not ch.get("requires", []).is_empty():
+			errors.append("%s: refuse must always be available (no requires)" % cw)
+		if ch.has("check") or ch.has("moral") or ch.has("moral_branches"):
+			errors.append("%s: refuse must not depend on a roll" % cw)
+		if int(ch.get("stamina_cost", 0)) > 0:
+			errors.append("%s: refuse must not cost stamina" % cw)
+		var bad := _refusal_reaches_intimate(str(ch.get("next", "")), ids.nodes)
+		if bad != "":
+			errors.append("%s: refusal must not lead into intimate node %s" % [cw, bad])
+	for r in ["accept", "refuse"]:
+		if not roles.has(r):
+			errors.append("%s: intimate nodes need a %s choice" % [where, r])
+	if not roles.has("alternate"):
+		warnings.append("%s: intimate node has no alternate (non-sexual) choice" % where)
+
+
+## Follows a refusal's `next` through forced single-path nodes; returns the first
+## intimate node id reached, or "".
+static func _refusal_reaches_intimate(start: String, nodes: Dictionary) -> String:
+	var cur := start
+	var seen := {}
+	while cur != "" and not seen.has(cur) and nodes.has(cur):
+		seen[cur] = true
+		var nd: Dictionary = nodes[cur]
+		if str(nd.get("type", "")) == "intimate":
+			return cur
+		var chs: Array = nd.get("choices", [])
+		if chs.size() > 1 or str(nd.get("type", "")) in ["check", "moral", "combat"]:
+			return ""
+		cur = str(chs[0].get("next", "")) if chs.size() == 1 else str(nd.get("next", ""))
+	return ""
+
+
+static func _roster(monsters: Array, surrender: Dictionary, where: String, chars: Dictionary, nodes: Dictionary, errors: Array[String]) -> void:
+	var refs := {}
+	var at_start := 0
+	for mon in monsters:
+		var ref := str(mon.get("ref", ""))
+		refs[ref] = true
+		if not chars.has(ref):
+			errors.append("%s: monster %s missing" % [where, ref])
+		if int(mon.get("arrives_round", 1)) < 1:
+			errors.append("%s: arrives_round must be >= 1" % where)
+		if int(mon.get("arrives_round", 1)) <= 1:
+			at_start += 1
+	if not monsters.is_empty() and at_start == 0:
+		errors.append("%s: at least one monster must be present in round 1" % where)
+	if not surrender.is_empty():
+		if not refs.has(str(surrender.get("ref", ""))):
+			errors.append("%s: surrender ref %s is not in the roster" % [where, surrender.get("ref", "")])
+		var f := float(surrender.get("hp_fraction", 0.0))
+		if f <= 0.0 or f > 1.0:
+			errors.append("%s: surrender hp_fraction must be in (0, 1]" % where)
+		var nx := str(surrender.get("next", ""))
+		if nx != "" and not nodes.has(nx):
+			errors.append("%s: surrender next %s missing" % [where, nx])

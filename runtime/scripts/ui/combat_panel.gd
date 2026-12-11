@@ -146,7 +146,7 @@ func _target() -> String:
 func _render_actions() -> void:
 	UiKit.clear(_actions)
 	if cb.outcome != "":
-		var txt := "Victory! Continue" if cb.outcome == "victory" else "Defeat… Continue"
+		var txt: String = {"victory": "Victory! Continue", "surrender": "They yield! Continue"}.get(cb.outcome, "Defeat… Continue")
 		var b := UiKit.button(txt, _finish, 220)
 		_actions.add_child(b)
 		UiKit.focus_later(b)

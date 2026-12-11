@@ -189,7 +189,7 @@ func _smoke_test() -> void:
 	Game.state.flags["brawl_done"] = true
 	Game.runner.start("lyra_backroom")
 	if Game.runner.active:
-		Game.runner.choose(Game.runner.view().choices.size() - 1)
+		Game.runner.choose(0)
 	steps.append("charm:%d" % Game.state.pc().charm)
 	sheet.open(Game.state)
 	wiki_panel.open("house_moral_die")
