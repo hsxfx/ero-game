@@ -174,8 +174,8 @@ function coverOf(field, c) {
   return best;
 }
 const hazard = (field, kind) => field.terrain.find((t) => t.kind === kind && t.active);
-function rollSave(field, c, ability, dc) {
-  const cov = ability === 'dex' ? coverOf(field, c) : 0;
+function rollSave(field, c, ability, dc, ignoresCover = false) {
+  const cov = ability === 'dex' && !ignoresCover ? coverOf(field, c) : 0;
   return d(20) + saveBonus(c, ability) + cov >= dc;
 }
 function addCondition(c, cond) {
@@ -315,7 +315,7 @@ function castSpell(field, actor, allies, foes, round, settings) {
   else {
     for (const v of [t, ...foes.filter((f) => f !== t)].slice(0, pick.targets ?? 1)) {
       const dmg = rollDice(avg);
-      if (!rollSave(field, v, pick.save, actor.spellDc)) applyDamage(v, dmg, pick.damage_type);
+      if (!rollSave(field, v, pick.save, actor.spellDc, pick.ignores_cover)) applyDamage(v, dmg, pick.damage_type);
       else if (pick.half_on_save) applyDamage(v, Math.floor(dmg / 2), pick.damage_type);
     }
   }
