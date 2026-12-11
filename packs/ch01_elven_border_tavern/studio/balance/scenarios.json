@@ -29,10 +29,10 @@
       }
     },
     {
-      "id": "draft_v0_mara",
-      "label": "初稿 v0：3 喽啰 + 戈里克同时出场（玛拉）",
+      "id": "draft_v0_brom",
+      "label": "初稿 v0：3 喽啰 + 戈里克同时出场（布洛姆）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "encounterOverride": {
         "enemies": [
           {
@@ -74,10 +74,10 @@
       }
     },
     {
-      "id": "draft_v2_mara",
-      "label": "v2：玛拉路线戈里克第 3 轮（PC AC 18→16 后 PC 倒地率超标）",
+      "id": "draft_v2_brom",
+      "label": "v2：布洛姆路线戈里克第 3 轮（PC AC 18→16 后 PC 倒地率超标）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "encounterOverride": {
         "enemies": [
           {
@@ -97,10 +97,10 @@
       }
     },
     {
-      "id": "baseline_mara",
-      "label": "定稿基线（玛拉路线）",
+      "id": "baseline_brom",
+      "label": "定稿基线（布洛姆路线）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "gate": true
     },
     {
@@ -111,10 +111,10 @@
       "gate": true
     },
     {
-      "id": "spotted_mara",
-      "label": "察觉伏击成功：敌方突袭轮失效（玛拉）",
+      "id": "spotted_brom",
+      "label": "察觉伏击成功：敌方突袭轮失效（布洛姆）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "surprised": "enemy"
     },
     {
@@ -135,10 +135,10 @@
       }
     },
     {
-      "id": "wager_lost_mara",
-      "label": "赌约全输：PC 体力 0（脱力）、玛拉（运行时：脱力不影响攻击）",
+      "id": "wager_lost_brom",
+      "label": "赌约全输：PC 体力 0（脱力）、布洛姆（运行时：脱力不影响攻击）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "stamina": {
         "pc": 0,
         "companion": 0
@@ -151,7 +151,7 @@
     },
     {
       "id": "wager_lost_lyria",
-      "label": "与玛拉赌约全输后仍选莉瑞娅：PC 体力 0（脱力）",
+      "label": "与布洛姆赌约全输后仍选莉瑞娅：PC 体力 0（脱力）",
       "encounter": "enc_cellar_ambush",
       "companion": "lyria",
       "stamina": {
@@ -164,10 +164,10 @@
       }
     },
     {
-      "id": "massage_mara",
-      "label": "薇丝娜按摩：PC 临时生命 +5（玛拉）",
+      "id": "massage_brom",
+      "label": "薇丝娜按摩：PC 临时生命 +5（布洛姆）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "modifiers": [
         {
           "who": "pc",
@@ -178,7 +178,7 @@
     },
     {
       "id": "dance_lyria",
-      "label": "瑟里埃之舞成功：PC 先攻 +2（莉瑞娅）",
+      "label": "瑟拉之舞成功：PC 先攻 +2（莉瑞娅）",
       "encounter": "enc_cellar_ambush",
       "companion": "lyria",
       "modifiers": [
@@ -233,10 +233,10 @@
       }
     },
     {
-      "id": "stacked_best_mara",
-      "label": "全部正面补正叠满 + 察觉成功（玛拉）——检查不过于简单",
+      "id": "stacked_best_brom",
+      "label": "全部正面补正叠满 + 察觉成功（布洛姆）——检查不过于简单",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "surprised": "enemy",
       "modifiers": [
         {
@@ -268,10 +268,10 @@
       "encounter": "enc_cellar_ambush"
     },
     {
-      "id": "villain_draft_v0_mara",
-      "label": "恶徒线初稿：3 卫兵同时出场（玛拉）",
+      "id": "villain_draft_v0_brom",
+      "label": "恶徒线初稿：3 卫兵同时出场（布洛姆）",
       "encounter": "enc_cellar_patrol",
-      "companion": "mara",
+      "companion": "brom",
       "encounterOverride": {
         "enemies": [
           {
@@ -282,10 +282,10 @@
       }
     },
     {
-      "id": "villain_baseline_mara",
-      "label": "恶徒线定稿基线（玛拉）",
+      "id": "villain_baseline_brom",
+      "label": "恶徒线定稿基线（布洛姆）",
       "encounter": "enc_cellar_patrol",
-      "companion": "mara",
+      "companion": "brom",
       "gate": true
     },
     {
@@ -296,10 +296,10 @@
       "gate": true
     },
     {
-      "id": "villain_claimed_mara",
-      "label": "恶徒线 + 宿醉体力 0（脱力）（玛拉）",
+      "id": "villain_claimed_brom",
+      "label": "恶徒线 + 宿醉体力 0（脱力）（布洛姆）",
       "encounter": "enc_cellar_patrol",
-      "companion": "mara",
+      "companion": "brom",
       "stamina": {
         "pc": 0,
         "companion": 0
@@ -311,10 +311,10 @@
       }
     },
     {
-      "id": "runtime_hero_mara",
-      "label": "当前运行时规则：英雄线引导战（玛拉，同时出场、无投降）",
+      "id": "runtime_hero_brom",
+      "label": "当前运行时规则：英雄线引导战（布洛姆，同时出场、无投降）",
       "encounter": "enc_cellar_ambush",
-      "companion": "mara",
+      "companion": "brom",
       "runtime": true,
       "gate": true
     },
@@ -327,10 +327,10 @@
       "gate": true
     },
     {
-      "id": "runtime_villain_mara",
-      "label": "当前运行时规则：恶徒线引导战（玛拉）",
+      "id": "runtime_villain_brom",
+      "label": "当前运行时规则：恶徒线引导战（布洛姆）",
       "encounter": "enc_cellar_patrol",
-      "companion": "mara",
+      "companion": "brom",
       "runtime": true,
       "gate": true
     },

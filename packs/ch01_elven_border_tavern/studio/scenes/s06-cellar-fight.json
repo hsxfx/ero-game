@@ -23,11 +23,11 @@
         {
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             }
           ],
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "闻到了吗？汗味和钢。今晚有架打。"
         },
         {
@@ -222,7 +222,7 @@
         {
           "speaker": "「铁颚」戈里克",
           "portrait": "gorrick.portrait",
-          "text": "停、停手！石头在那个箱子里！我只是个跑腿的——买家是门卫队的伊尔薇恩，她什么都知道！"
+          "text": "停、停手！石头在那个箱子里！我只是个跑腿的——买家是边境统领雷德里克，他什么都知道！"
         },
         {
           "requires": [
@@ -231,7 +231,7 @@
               "eq": "infiltrator"
             }
           ],
-          "text": "他认出了你：「你、你是副官的人？！」你没回答。"
+          "text": "他认出了你：「你、你是统领的人？！」你没回答。"
         },
         {
           "text": "他抬起头，等你决定他的命运。"
@@ -270,7 +270,7 @@
                   },
                   {
                     "op": "flag",
-                    "id": "knows_ilvaine_buyer",
+                    "id": "knows_rhaedric_buyer",
                     "value": true
                   }
                 ]
@@ -295,7 +295,7 @@
                   },
                   {
                     "op": "flag",
-                    "id": "knows_ilvaine_buyer",
+                    "id": "knows_rhaedric_buyer",
                     "value": true
                   }
                 ]
@@ -320,7 +320,7 @@
                   },
                   {
                     "op": "flag",
-                    "id": "knows_ilvaine_buyer",
+                    "id": "knows_rhaedric_buyer",
                     "value": true
                   }
                 ]
@@ -403,12 +403,12 @@
       "id": "gorrick_jailed",
       "lines": [
         {
-          "text": "他全招了：地道通向巡林队旧哨所，伊尔薇恩收钱放行，巡林队长法伦负责在林子里接货。你把他捆好，交给闻声赶来的费兰军士。"
+          "text": "他全招了：地道通向巡林队旧哨所，雷德里克统领收钱放行，巡林队长法伦负责在林子里接货。你把他捆好，交给闻声赶来的费兰军士。"
         },
         {
           "speaker": "费兰军士",
           "portrait": "faelan.portrait",
-          "text": "……我早就觉得副官不对劲。谢谢你，人类。我会作证。"
+          "text": "……我早就觉得统领不对劲。谢谢你，人类。我会作证。"
         },
         {
           "text": "【道德骰·善】戈里克入狱，费兰成为证人。"
@@ -473,11 +473,11 @@
         {
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             }
           ],
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "……干净利落。灰獠团的老头子会喜欢你。"
         },
         {
@@ -502,7 +502,7 @@
         },
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 3
         }
       ],
@@ -524,10 +524,10 @@
       "id": "hero_defeat",
       "lines": [
         {
-          "text": "你倒在酒桶之间，视野发黑。最后听见的是箱子被拖走的声音，和妮娜瑞尔的尖叫。"
+          "text": "你倒在酒桶之间，视野发黑。最后听见的是箱子被拖走的声音，和梅莉丝的尖叫。"
         },
         {
-          "text": "你在吧台后面醒来。薇丝娜在给你包扎，妮娜瑞尔脸色惨白：走私者带着灯芯石跑了，但费兰军士在地道口截下了一半人。"
+          "text": "你在吧台后面醒来。薇丝娜在给你包扎，梅莉丝脸色惨白：走私者带着灯芯石跑了，但费兰军士在地道口截下了一半人。"
         }
       ],
       "onEnter": [
@@ -568,7 +568,7 @@
       "choices": [
         {
           "id": "villain_bluff",
-          "text": "[欺瞒] 「妮娜瑞尔让我来帮你们守夜。」（趁他们放松时动手）",
+          "text": "[欺瞒] 「梅莉丝让我来帮你们守夜。」（趁他们放松时动手）",
           "check": {
             "id": "chk_villain_bluff",
             "skill": "deception",
@@ -719,7 +719,7 @@
               "eq": true
             }
           ],
-          "text": "伊尔薇恩说过：费兰的脑袋，另加十金。"
+          "text": "雷德里克说过：费兰的脑袋，另加十金。"
         },
         {
           "text": "他抬起头，等你决定他的命运。"
@@ -757,7 +757,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ilvaine",
+                    "npc": "rhaedric",
                     "delta": 10
                   }
                 ]
@@ -802,7 +802,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ilvaine",
+                    "npc": "rhaedric",
                     "delta": -10
                   }
                 ]
@@ -837,7 +837,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ilvaine",
+                    "npc": "rhaedric",
                     "delta": 10
                   },
                   {
@@ -906,11 +906,11 @@
         {
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             }
           ],
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "一个精灵卫兵。……老头子，这一个算我替你收的。"
         },
         {
@@ -968,7 +968,7 @@
           "text": "你倒下了。醒来时手腕上是卫队的镣铐，费兰站在牢门外，一言不发。"
         },
         {
-          "text": "天亮前，伊尔薇恩来了。她用钥匙打开牢门，弯腰在你耳边说：「你欠我一次。我会慢慢收。」"
+          "text": "天亮前，雷德里克来了。他用钥匙打开牢门，弯腰在你耳边说：「你欠我一次。我会慢慢收。」"
         }
       ],
       "onEnter": [
@@ -979,7 +979,7 @@
         },
         {
           "op": "flag",
-          "id": "owes_ilvaine",
+          "id": "owes_rhaedric",
           "value": true
         }
       ],

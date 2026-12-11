@@ -20,7 +20,7 @@
           "text": "大堂里大多是精灵，也有几个矮人商贩、一桌喝得满脸通红的人类车夫。小舞台上，一个耳尖缀铃的精灵青年正伴着竖琴舒展腰身，薄纱下的线条随灯光起伏。"
         },
         {
-          "text": "门边坐着一个银金色侧辫的精灵女人，鲁特琴抱在怀里，长弓靠在腿边，眼睛一直盯着门。吧台尽头，一个高大的半兽人女人正单手把一个醉汉拎起来，扔出了侧门，引来一片掌声。"
+          "text": "门边坐着一个银金色侧辫的精灵女人，鲁特琴抱在怀里，长弓靠在腿边，眼睛一直盯着门。吧台尽头，一个满脸胡茬、肩膀宽得像门板的人类男人正单手把一个醉汉拎起来，扔出了侧门，引来一片掌声。"
         },
         {
           "text": "壁炉边，一个戴满戒指的精灵丝绸商懒洋洋地靠着软垫，钱袋鼓得像要裂开，正冲每一个经过的人抛媚眼。"
@@ -32,14 +32,14 @@
       "id": "barkeep",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "新面孔。人类。……而且是活着走过边门的人类，萨洛林今天心情不错？"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
-          "text": "我是妮娜瑞尔，这棵树归我管。房间一晚四银，热水另算，后院浴房找薇丝娜。想喝什么？"
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "我是梅莉丝，这棵树归我管。房间一晚四银，热水另算，后院浴房找薇丝娜。想喝什么？"
         }
       ],
       "choices": [
@@ -54,7 +54,7 @@
             },
             {
               "op": "relationship",
-              "npc": "ninaril",
+              "npc": "maelis",
               "delta": 3
             }
           ],
@@ -83,7 +83,7 @@
           "goto": "lanterns"
         },
         {
-          "id": "flirt_ninaril",
+          "id": "flirt_maelis",
           "text": "[调情] 「我想喝的，是老板娘亲手调的那种。」",
           "requires": [
             {
@@ -91,7 +91,7 @@
               "gte": 10
             }
           ],
-          "goto": "flirt_ninaril"
+          "goto": "flirt_maelis"
         }
       ]
     },
@@ -99,8 +99,8 @@
       "id": "drink_frost",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "「晚霜」。喝慢点。你们人类总喝太快，好像怕杯子先老。"
         },
         {
@@ -113,8 +113,8 @@
       "id": "drink_strong",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "「熊吻」。矮人酿的。上一个点它的人类，现在在后院跟一棵树求婚。"
         },
         {
@@ -127,35 +127,35 @@
       "id": "lanterns",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "结界灯。整片边境林子靠它们隔开「里面的东西」。每盏灯都连着镇中心那盏母灯。"
         },
         {
           "text": "她擦杯子的手停了一下，手腕上的符文刺青闪过一丝微光，又熄了。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "……母灯最近不太亮。你走过边门的时候，有没有觉得灯光有点「凉」？"
         }
       ],
       "next": "rumors"
     },
     {
-      "id": "flirt_ninaril",
+      "id": "flirt_maelis",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "亲手？"
         },
         {
           "text": "她笑出声，伸手越过吧台，用指尖把你领口的灰尘掸掉，动作慢得刚好让你注意到她指尖的温度。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "三百年来，敢跟我这么说话的人类，你是第四个。前三个都死了——寿终正寝。"
         },
         {
@@ -170,7 +170,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ninaril",
+          "npc": "maelis",
           "delta": 6
         }
       ],
@@ -193,8 +193,8 @@
       ],
       "choices": [
         {
-          "id": "read_ninaril",
-          "text": "[洞察] 观察妮娜瑞尔听到「地窖」时的表情。",
+          "id": "read_maelis",
+          "text": "[洞察] 观察梅莉丝听到「地窖」时的表情。",
           "check": {
             "id": "chk_rumor_insight",
             "skill": "insight",
@@ -204,12 +204,12 @@
               "effects": [
                 {
                   "op": "flag",
-                  "id": "ninaril_trust",
+                  "id": "maelis_trust",
                   "value": true
                 },
                 {
                   "op": "relationship",
-                  "npc": "ninaril",
+                  "npc": "maelis",
                   "delta": 5
                 }
               ]
@@ -221,7 +221,7 @@
         },
         {
           "id": "mention_deputy",
-          "text": "「边门的黑发副官，收钱收得比你还勤。她袋子里有块黑布。」",
+          "text": "「边门那个统领，收钱收得比你还勤。他袋子里有块黑布。」",
           "requires": [
             {
               "flag": "suspects_deputy",
@@ -232,12 +232,12 @@
           "effects": [
             {
               "op": "flag",
-              "id": "ninaril_trust",
+              "id": "maelis_trust",
               "value": true
             },
             {
               "op": "relationship",
-              "npc": "ninaril",
+              "npc": "maelis",
               "delta": 10
             }
           ],
@@ -266,7 +266,7 @@
           "text": "又是你们？这周的我已经给了！"
         },
         {
-          "text": "另一个人揪住她的马尾往后一扯。精灵客人们纷纷移开目光——人类之间的事，与长命种无关。妮娜瑞尔的手停在吧台下面，却没有动：她不能在卫队的人面前和走私贩子翻脸。"
+          "text": "另一个人揪住她的马尾往后一扯。精灵客人们纷纷移开目光——人类之间的事，与长命种无关。梅莉丝的手停在吧台下面，却没有动：她不能在卫队的人面前和走私贩子翻脸。"
         },
         {
           "text": "整个酒馆，只有你也是人类。"
@@ -305,7 +305,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ninaril",
+                    "npc": "maelis",
                     "delta": 5
                   },
                   {
@@ -480,7 +480,7 @@
                   },
                   {
                     "op": "flag",
-                    "id": "ilvaine_contact",
+                    "id": "rhaedric_contact",
                     "value": true
                   },
                   {
@@ -560,8 +560,8 @@
           "text": "那人没松手，你也没耐心。你抓住他的手腕一拧，他撞翻了一张桌子，酒杯碎了一地。两个人骂骂咧咧地跑了。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "桌子三银。……不过，干得不坏。"
         }
       ],
@@ -625,7 +625,7 @@
         },
         {
           "speaker": "走私喽啰",
-          "text": "有意思。你这种人类，戈里克喜欢。门口那个黑发副官也喜欢——去二楼包厢找她，就说是我们推荐的。"
+          "text": "有意思。你这种人类，戈里克喜欢。边门那个统领也喜欢——去二楼包厢找他，就说是我们推荐的。"
         },
         {
           "text": "塔姆辛一句话都没说。她只是拿起炭笔，在账本上记下了你。"
@@ -652,19 +652,19 @@
           "text": "夜色压下来。大堂的灯调暗了一档，有两个人几乎同时朝你走来。"
         },
         {
-          "text": "妮娜瑞尔放下了抹布，示意你到吧台尽头说话。"
+          "text": "梅莉丝放下了抹布，示意你到吧台尽头说话。"
         },
         {
-          "text": "楼梯上，一个换了墨绿开衩长裙的黑发精灵女人倚着扶手，冲你勾了勾手指——是边门那个副官。"
+          "text": "楼梯上，一个卸了甲、只穿黑色丝衬衫的精灵男人倚着扶手，冲你勾了勾手指——是边门那个统领。"
         },
         {
           "requires": [
             {
-              "flag": "ilvaine_contact",
+              "flag": "rhaedric_contact",
               "eq": true
             }
           ],
-          "text": "她袖口露出一角黑布，和你怀里那块一模一样。"
+          "text": "他袖口露出一角黑布，和你怀里那块一模一样。"
         },
         {
           "requires": [
@@ -673,7 +673,7 @@
               "gte": 25
             }
           ],
-          "text": "【互斥】妮娜瑞尔看了你一眼，又重新拿起了抹布。你的恶名已经让守灯人不愿开口。"
+          "text": "【互斥】梅莉丝看了你一眼，又重新拿起了抹布。你的恶名已经让守灯人不愿开口。"
         },
         {
           "requires": [
@@ -682,7 +682,7 @@
               "gte": 25
             }
           ],
-          "text": "【互斥】副官和你的目光一碰就移开了。你太「干净」了，她不会冒险。"
+          "text": "【互斥】统领和你的目光一碰就移开了。你太「干净」了，他不会冒险。"
         },
         {
           "text": "两边都在等你的回答。"
@@ -690,7 +690,7 @@
       ],
       "choices": [
         {
-          "id": "pivot_ninaril",
+          "id": "pivot_maelis",
           "text": "[关键选择·道德骰↑善] 走向吧台，听守灯人怎么说。",
           "requires": [
             {
@@ -699,7 +699,7 @@
             }
           ],
           "check": {
-            "id": "chk_hook_ninaril",
+            "id": "chk_hook_maelis",
             "moralOnly": true,
             "moralDie": {
               "weight": 1,
@@ -731,7 +731,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ninaril",
+                    "npc": "maelis",
                     "delta": 5
                   }
                 ]
@@ -776,7 +776,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ninaril",
+                    "npc": "maelis",
                     "delta": 5
                   }
                 ]
@@ -785,7 +785,7 @@
           }
         },
         {
-          "id": "pivot_ilvaine",
+          "id": "pivot_rhaedric",
           "text": "[关键选择·道德骰↓恶] 上楼，跟着那条墨绿裙摆进包厢。",
           "requires": [
             {
@@ -794,7 +794,7 @@
             }
           ],
           "check": {
-            "id": "chk_hook_ilvaine",
+            "id": "chk_hook_rhaedric",
             "moralOnly": true,
             "moralDie": {
               "weight": 1,
@@ -821,7 +821,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ilvaine",
+                    "npc": "rhaedric",
                     "delta": 5
                   }
                 ]
@@ -881,7 +881,7 @@
                   },
                   {
                     "op": "relationship",
-                    "npc": "ilvaine",
+                    "npc": "rhaedric",
                     "delta": 10
                   }
                 ]
@@ -906,13 +906,13 @@
       ],
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "母灯里少了一枚灯芯石。三天前被偷的，从我的地窖——树根下面有条老地道，通到林子里。偷的人知道我是守灯人，也知道卫队里有人替他们看门。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "我不能报卫队。可你是人类，刚进镇，谁都不会怀疑你。帮我找回来。房钱免，二十金，外加一个精灵的人情。"
         },
         {
@@ -936,12 +936,12 @@
       ],
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "母灯少了一枚灯芯石，从我地窖底下的老地道被偷的。卫队里有人收了钱。找回来，房钱免，二十金。"
         },
         {
-          "text": "你先谈了价钱，又要了五金定金。她付得很爽快——爽快得让你知道，这事比她说的大。【道德骰·灰】英雄线（佣兵心态）：做好事，但先收钱。"
+          "text": "你先谈了价钱，又要了五金定金。他付得很爽快——爽快得让你知道，这事比他说的大。【道德骰·灰】英雄线（佣兵心态）：做好事，但先收钱。"
         }
       ],
       "next": "hook_accept"
@@ -961,15 +961,15 @@
       ],
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "母灯少了一枚灯芯石。帮我找回来，二十金。"
         },
         {
           "text": "你笑着点头，心里算的却是另一笔账：一枚能让整片结界熄灭的石头，在黑市上值多少个二十金？"
         },
         {
-          "text": "楼梯上的黑发副官冲你举了举杯。你也举杯回敬。【道德骰·恶】恶徒线（双面人）：你接下守灯人的委托，打算把石头卖给出价更高的人。"
+          "text": "楼梯上的统领冲你举了举杯。你也举杯回敬。【道德骰·恶】恶徒线（双面人）：你接下守灯人的委托，打算把石头卖给出价更高的人。"
         }
       ],
       "next": "hook_accept"
@@ -986,20 +986,20 @@
       ],
       "lines": [
         {
-          "text": "包厢很小，挂着厚帘。伊尔薇恩侧坐在软榻上，长裙开衩一直到大腿根，匕首就搁在膝头。"
+          "text": "包厢很小，挂着厚帘。雷德里克侧坐在软榻上，丝衬衫敞到胸口，弯刀就横在膝头。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "灯芯石还在地窖里——今晚午夜才运进林子。卫队有个老实头子在盯地窖，我需要一个不是精灵、不是卫兵、不怕脏手的人，帮戈里克的人把货送出去。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "十金定金。事成四十金，外加……我。如果你想要的话。善良很贵的，亲爱的。你付得起吗？"
         },
         {
-          "text": "你接过了钱袋。她的手指顺势滑进你的袖口，在你手腕内侧画了一个圈。【道德骰·恶】恶徒线确立。"
+          "text": "你接过了钱袋。他的手指顺势滑进你的袖口，在你手腕内侧画了一个圈。【道德骰·恶】恶徒线确立。"
         }
       ],
       "next": "hook_accept"
@@ -1016,8 +1016,8 @@
       ],
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "午夜，地窖，帮戈里克的人把一块石头送进林子。十金定金，四十金尾款。"
         },
         {
@@ -1045,15 +1045,15 @@
       ],
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "午夜，地窖，帮戈里克的人把一块灯芯石送进林子。十金定金。"
         },
         {
-          "text": "灯芯石。你听过妮娜瑞尔和客人说起结界灯——这块石头被送出去，整片边境都会暗下来。"
+          "text": "灯芯石。你听过梅莉丝和客人说起结界灯——这块石头被送出去，整片边境都会暗下来。"
         },
         {
-          "text": "你笑着说「成交」，却没收定金：「事成再说。」她眯起眼，觉得你更有意思了。你下楼时，已经决定要在午夜把这群人一锅端。【道德骰·善】英雄线（卧底）：她以为你是她的人。"
+          "text": "你笑着说「成交」，却没收定金：「事成再说。」他眯起眼，觉得你更有意思了。你下楼时，已经决定要在午夜把这群人一锅端。【道德骰·善】英雄线（卧底）：他以为你是他的人。"
         }
       ],
       "next": "hook_accept"
@@ -1074,7 +1074,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "ninaril",
+              "npc": "maelis",
               "delta": 3
             },
             {
@@ -1094,7 +1094,7 @@
               "eq": "hero"
             },
             {
-              "relationship": "ninaril",
+              "relationship": "maelis",
               "gte": 8
             }
           ],
@@ -1102,7 +1102,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "ninaril",
+              "npc": "maelis",
               "delta": 8
             },
             {
@@ -1112,7 +1112,7 @@
             },
             {
               "op": "flag",
-              "id": "ninaril_flirted",
+              "id": "maelis_flirted",
               "value": true
             }
           ],
@@ -1139,7 +1139,7 @@
         },
         {
           "id": "accept_villain_flirty",
-          "text": "[调情] 握住伊尔薇恩那只不老实的手：「尾款里的「你」，能不能先付一点？」",
+          "text": "[调情] 握住雷德里克那只不老实的手：「尾款里的「你」，能不能先付一点？」",
           "requires": [
             {
               "flag": "path",
@@ -1154,7 +1154,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "ilvaine",
+              "npc": "rhaedric",
               "delta": 8
             },
             {
@@ -1163,7 +1163,7 @@
               "delta": 2
             }
           ],
-          "goto": "ilvaine_tease"
+          "goto": "rhaedric_tease"
         }
       ],
       "lines": []
@@ -1172,31 +1172,31 @@
       "id": "flirty_answer",
       "lines": [
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "守灯人有一种仪式，能把结界的余温分一点给别人。很热。很慢。需要两个人都脱得干干净净。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "先把石头找回来，短命种。然后我们再谈「怎么还」。"
         }
       ],
       "next": "need_help"
     },
     {
-      "id": "ilvaine_tease",
+      "id": "rhaedric_tease",
       "lines": [
         {
-          "text": "她没回答，只是把你的手拉过去，按在她大腿外侧那道开衩上，让你摸到匕首鞘和匕首鞘上面温热的皮肤。"
+          "text": "他没回答，只是把你的手拉过去，按在他敞开的衬衫底下，让你摸到刀疤，和刀疤底下又快又稳的心跳。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "先付一点。剩下的，等石头进了林子。"
         },
         {
-          "text": "她咬了一下你的下唇，不轻，然后把你推出了包厢。"
+          "text": "他咬了一下你的下唇，不轻，然后把你推出了包厢。"
         }
       ],
       "next": "need_help"
@@ -1214,9 +1214,9 @@
               "eq": "hero"
             }
           ],
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
-          "text": "地道里不会只有老鼠。门边那个吟游诗人是莉瑞娅，前巡林员，被除名了，正缺一个证明自己的理由。吧台那头的大个子是玛拉，我的看场人，她跟走私贩子有私仇。两个都靠得住——就是都不好说话。"
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
+          "text": "地道里不会只有老鼠。门边那个吟游诗人是莉瑞娅，前巡林员，被除名了，正缺一个证明自己的理由。吧台那头的大个子是布洛姆，我的看场人，他跟走私贩子有私仇。两个都靠得住——就是都不好说话。"
         },
         {
           "requires": [
@@ -1225,9 +1225,9 @@
               "eq": "villain"
             }
           ],
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
-          "text": "地窖里会有卫兵。带个帮手。那个半兽人看场人恨精灵恨到骨子里，给钱就会来。门边那个唱歌的精灵……除非你骗得过她。她鼻子很灵。"
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
+          "text": "地窖里会有卫兵。带个帮手。吧台那个人类佣兵恨精灵恨到骨子里，给钱就会来。门边那个唱歌的精灵……除非你骗得过她。她鼻子很灵。"
         },
         {
           "text": "你环顾大堂，把能用的人一个个看过去。"

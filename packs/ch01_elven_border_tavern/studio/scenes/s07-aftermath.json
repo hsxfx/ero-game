@@ -19,7 +19,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ninaril",
+          "npc": "maelis",
           "delta": 10
         },
         {
@@ -30,11 +30,11 @@
       ],
       "lines": [
         {
-          "text": "妮娜瑞尔把灯芯石捧在手心，手腕上的符文刺青一道一道亮起来。镇中心传来一声低沉的嗡鸣——母灯重新亮了。窗外的结界灯一盏接一盏，由凉转暖。"
+          "text": "梅莉丝把灯芯石捧在手心，手腕上的符文刺青一道一道亮起来。镇中心传来一声低沉的嗡鸣——母灯重新亮了。窗外的结界灯一盏接一盏，由凉转暖。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "三千年来，第一次有短命种替守灯人把灯点回去。……镇上会记住你的名字。"
         },
         {
@@ -53,16 +53,16 @@
               "eq": "infiltrator"
             }
           ],
-          "text": "你把伊尔薇恩给你的黑布放在吧台上。妮娜瑞尔看了很久：「你骗了那条毒蛇？……天亮之前，你得离二楼包厢远一点。」"
+          "text": "你把雷德里克给你的黑布放在吧台上。梅莉丝看了很久：「你骗了那条毒蛇？……天亮之前，你得离二楼包厢远一点。」"
         },
         {
           "requires": [
             {
-              "flag": "knows_ilvaine_buyer",
+              "flag": "knows_rhaedric_buyer",
               "eq": true
             }
           ],
-          "text": "【第二章钩子】副官伊尔薇恩与巡林队长法伦——灯芯石的买家，还在林子里。"
+          "text": "【第二章钩子】边境统领雷德里克与巡林队长法伦——灯芯石的买家，还在林子里。"
         },
         {
           "text": "大堂里有人先鼓起了掌，然后是所有人。"
@@ -74,7 +74,7 @@
           "text": "[守灯人之礼] 「你说过的『怎么还』……」",
           "requires": [
             {
-              "relationship": "ninaril",
+              "relationship": "maelis",
               "gte": 15
             }
           ],
@@ -100,19 +100,19 @@
           "goto": "night_lyria"
         },
         {
-          "id": "hero_night_mara",
-          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "id": "hero_night_brom",
+          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
-              "relationship": "mara",
+              "relationship": "brom",
               "gte": 10
             }
           ],
           "hidden": true,
-          "goto": "night_mara"
+          "goto": "night_brom"
         },
         {
           "id": "hero_end_choice",
@@ -126,11 +126,11 @@
       "art": "tavern_private_room.scene_bg.night",
       "lines": [
         {
-          "text": "妮娜瑞尔带你走进树心深处的一间圆室。墙上爬满发光的根须，正中一池温水，水底沉着细碎的结界石屑。"
+          "text": "梅莉丝带你走进树心深处的一间圆室。墙上爬满发光的根须，正中一池温水，水底沉着细碎的结界石屑。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "守灯人把结界的余温分给信得过的人。很热，很慢，你得一直撑着，不能先松开。……愿意吗？你随时可以喊停。"
         }
       ],
@@ -164,7 +164,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "ninaril",
+              "npc": "maelis",
               "delta": -2
             },
             {
@@ -197,8 +197,8 @@
           "text": "她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。"
         },
         {
-          "speaker": "妮娜瑞尔",
-          "portrait": "ninaril.portrait",
+          "speaker": "梅莉丝",
+          "portrait": "maelis.portrait",
           "text": "……三百年里，你是撑得最久的那个。"
         }
       ],
@@ -223,19 +223,19 @@
           "goto": "night_lyria"
         },
         {
-          "id": "rite_night_mara",
-          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "id": "rite_night_brom",
+          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
-              "relationship": "mara",
+              "relationship": "brom",
               "gte": 10
             }
           ],
           "hidden": true,
-          "goto": "night_mara"
+          "goto": "night_brom"
         },
         {
           "id": "rite_end",
@@ -256,7 +256,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ninaril",
+          "npc": "maelis",
           "delta": 15
         },
         {
@@ -307,19 +307,19 @@
           "goto": "night_lyria"
         },
         {
-          "id": "overwhelm_night_mara",
-          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "id": "overwhelm_night_brom",
+          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
-              "relationship": "mara",
+              "relationship": "brom",
               "gte": 10
             }
           ],
           "hidden": true,
-          "goto": "night_mara"
+          "goto": "night_brom"
         },
         {
           "id": "overwhelm_end",
@@ -340,7 +340,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ninaril",
+          "npc": "maelis",
           "delta": 10
         },
         {
@@ -372,7 +372,7 @@
       ],
       "lines": [
         {
-          "text": "母灯只亮回了一半。妮娜瑞尔没有怪你，可她手腕上的符文一直在发烫。"
+          "text": "母灯只亮回了一半。梅莉丝没有怪你，可她手腕上的符文一直在发烫。"
         },
         {
           "text": "【第二章钩子】去林子里，把剩下的灯芯石追回来。"
@@ -428,7 +428,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ilvaine",
+          "npc": "rhaedric",
           "delta": 10
         },
         {
@@ -438,17 +438,17 @@
         },
         {
           "op": "flag",
-          "id": "ninaril_hostile",
+          "id": "maelis_hostile",
           "value": true
         }
       ],
       "lines": [
         {
-          "text": "包厢的帘子拉得严严实实。伊尔薇恩把一袋金币扔到你怀里，沉得让你手腕一沉。"
+          "text": "包厢的帘子拉得严严实实。雷德里克把一袋金币扔到你怀里，沉得让你手腕一沉。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "石头进林子了。母灯撑不过下个月圆。到时候，林子里的东西会来，镇子会乱，乱了才有钱赚。"
         },
         {
@@ -462,7 +462,7 @@
               "eq": true
             }
           ],
-          "text": "她又扔来一小袋：「费兰的。说好的十金。」"
+          "text": "他又扔来一小袋：「费兰的。说好的十金。」"
         },
         {
           "requires": [
@@ -471,16 +471,16 @@
               "eq": "double_agent"
             }
           ],
-          "text": "楼下传来妮娜瑞尔压抑的哭声。她今晚还给你免了房钱。"
+          "text": "楼下传来梅莉丝压抑的哭声。她今晚还给你免了房钱。"
         },
         {
-          "text": "窗外，一盏结界灯闪了闪，熄了。【结算】金币 +40，恶名 +5；妮娜瑞尔从此敌视你。"
+          "text": "窗外，一盏结界灯闪了闪，熄了。【结算】金币 +40，恶名 +5；梅莉丝从此敌视你。"
         }
       ],
       "choices": [
         {
           "id": "villain_pact",
-          "text": "[共谋] 把金币袋扔到一边，扯开她领口的系带。",
+          "text": "[共谋] 把金币袋扔到一边：「金币以外，我还想要别的。」",
           "goto": "villain_pact_offer"
         },
         {
@@ -503,19 +503,19 @@
           "goto": "night_lyria"
         },
         {
-          "id": "villain_night_mara",
-          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "id": "villain_night_brom",
+          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
-              "relationship": "mara",
+              "relationship": "brom",
               "gte": 10
             }
           ],
           "hidden": true,
-          "goto": "night_mara"
+          "goto": "night_brom"
         },
         {
           "id": "villain_lyria_leaves",
@@ -543,16 +543,16 @@
       "id": "villain_pact_offer",
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "终于。我还以为你只对钱有兴趣。"
         },
         {
-          "text": "她握住你的手腕，没推开，也没拉近——等你自己决定。"
+          "text": "他握住你的手腕，没推开，也没拉近——等你自己决定。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "我要的是同伙，不是玩具。你要是想要我，就拿出抢东西时的那股劲来。"
         }
       ],
@@ -568,7 +568,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "ilvaine",
+              "npc": "rhaedric",
               "delta": 5
             },
             {
@@ -595,14 +595,14 @@
       },
       "lines": [
         {
-          "text": "金币撒了一地。她把你按在软榻上，你又把她翻过来压在金币上，硬币硌得她笑出声，笑声又变成了别的声音。"
+          "text": "金币撒了一地。他把你按在软榻上，你又把他翻过来压在金币上，硬币硌得他笑出声，笑声又变成了别的声音。"
         },
         {
-          "text": "你们像在分赃——谁也不让谁，谁都想多拿一点。她咬你，你掐着她的腰让她别动；她骂你，你用吻堵她的嘴。匕首一直挂在她大腿上，冰凉地贴着你，提醒你这是一个随时可能捅你一刀的女人。这让一切都更烫了。"
+          "text": "你们像在分赃——谁也不让谁，谁都想多拿一点。他咬你，你按住他的手腕让他别动；他骂你，你用吻堵他的嘴。弯刀一直挂在软榻边，冰凉地贴着你的小腿，提醒你这是一个随时可能捅你一刀的男人。这让一切都更烫了。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "……好。你是我的了。我也是你的。在我们其中一个卖掉另一个之前。"
         }
       ],
@@ -627,19 +627,19 @@
           "goto": "night_lyria"
         },
         {
-          "id": "pact_night_mara",
-          "text": "玛拉扛着斧头靠在你房门上：「说好的。」",
+          "id": "pact_night_brom",
+          "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
-              "relationship": "mara",
+              "relationship": "brom",
               "gte": 10
             }
           ],
           "hidden": true,
-          "goto": "night_mara"
+          "goto": "night_brom"
         },
         {
           "id": "pact_end",
@@ -665,7 +665,7 @@
         },
         {
           "op": "relationship",
-          "npc": "ilvaine",
+          "npc": "rhaedric",
           "delta": 15
         },
         {
@@ -690,7 +690,7 @@
         },
         {
           "op": "flag",
-          "id": "ilvaine_lover",
+          "id": "rhaedric_lover",
           "value": true
         }
       ]
@@ -699,12 +699,12 @@
       "id": "villain_pact_tease",
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "会。但不是今晚。"
         },
         {
-          "text": "她把一枚金币塞进你嘴里，舔掉你嘴角的血，然后把你推出了门。「等你想好了再来。」"
+          "text": "他把一枚金币塞进你嘴里，舔掉你嘴角的血，然后把你推出了门。「等你想好了再来。」"
         }
       ],
       "next": "villain_end"
@@ -841,7 +841,7 @@
       "next": "night_end"
     },
     {
-      "id": "night_mara",
+      "id": "night_brom",
       "nsfw": {
         "beat": "nsfw_companion_night",
         "tags": [
@@ -854,7 +854,7 @@
       "onEnter": [
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 15
         },
         {
@@ -875,24 +875,24 @@
       ],
       "lines": [
         {
-          "text": "她把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。"
+          "text": "他把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
-          "text": "别管床。妮娜瑞尔会记账的。"
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "别管床。梅莉丝会记账的。"
         },
         {
           "requires": [
             {
-              "flag": "mara_tender",
+              "flag": "brom_tender",
               "eq": true
             }
           ],
-          "text": "可等她真的压住你，动作却慢了下来，慢得笨拙，像在搬一件易碎的东西。「……温柔点的那种，我不太会。你教我。」"
+          "text": "可等他真的压住你，动作却慢了下来，慢得笨拙，像在搬一件易碎的东西。「……温柔点的那种，我不太会。你教我。」"
         },
         {
-          "text": "她很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，她蜷在你身边，用獠牙轻轻蹭你的肩膀。"
+          "text": "他很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，他蜷在你身边，用胡子轻轻蹭你的肩膀。"
         }
       ],
       "next": "night_end"

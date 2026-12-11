@@ -4,8 +4,8 @@
   "note": "Slots referenced by chapter 1 game data that art/art_slots.json does not provide yet. Same entry shape as the art manifest with status=needed; the art pipeline moves an entry into art/art_slots.json when it selects a file, and pack-lint warns on duplicates.",
   "slots": [
     {
-      "id": "aerendil.portrait",
-      "subject": "aerendil",
+      "id": "oswin.portrait",
+      "subject": "oswin",
       "type": "portrait",
       "status": "needed",
       "prompt_template": "character_portrait",
@@ -50,8 +50,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ilvaine.bust",
-      "subject": "ilvaine",
+      "id": "rhaedric.bust",
+      "subject": "rhaedric",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -60,8 +60,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ilvaine.portrait",
-      "subject": "ilvaine",
+      "id": "rhaedric.portrait",
+      "subject": "rhaedric",
       "type": "portrait",
       "status": "needed",
       "prompt_template": "character_portrait",
@@ -70,8 +70,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "mara.bust",
-      "subject": "mara",
+      "id": "brom.bust",
+      "subject": "brom",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -80,8 +80,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "mara.full",
-      "subject": "mara",
+      "id": "brom.full",
+      "subject": "brom",
       "type": "full",
       "status": "needed",
       "prompt_template": "character_full",
@@ -90,8 +90,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "mara.portrait",
-      "subject": "mara",
+      "id": "brom.portrait",
+      "subject": "brom",
       "type": "portrait",
       "status": "needed",
       "prompt_template": "character_portrait",
@@ -100,8 +100,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ninaril.bust",
-      "subject": "ninaril",
+      "id": "maelis.bust",
+      "subject": "maelis",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -110,8 +110,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "ninaril.portrait",
-      "subject": "ninaril",
+      "id": "maelis.portrait",
+      "subject": "maelis",
       "type": "portrait",
       "status": "needed",
       "prompt_template": "character_portrait",
@@ -120,8 +120,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "seliel.bust",
-      "subject": "seliel",
+      "id": "sera.bust",
+      "subject": "sera",
       "type": "bust",
       "status": "needed",
       "prompt_template": "character_bust",
@@ -130,8 +130,8 @@
       "notes": "Adult character; must pass the art-bible adult checklist before selection."
     },
     {
-      "id": "seliel.portrait",
-      "subject": "seliel",
+      "id": "sera.portrait",
+      "subject": "sera",
       "type": "portrait",
       "status": "needed",
       "prompt_template": "character_portrait",

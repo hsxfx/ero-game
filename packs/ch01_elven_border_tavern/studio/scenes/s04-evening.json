@@ -8,7 +8,7 @@
       "id": "hub",
       "lines": [
         {
-          "text": "飞蛾灯一盏盏调暗了。妮娜瑞尔说，走私贩子总在午夜以后从地道上来，「那时候连树都睡了」。"
+          "text": "飞蛾灯一盏盏调暗了。梅莉丝说，走私贩子总在午夜以后从地道上来，「那时候连树都睡了」。"
         },
         {
           "text": "离午夜还有几个时辰。酒馆的夜，才刚刚开始。"
@@ -63,7 +63,7 @@
         },
         {
           "id": "hub_stage",
-          "text": "舞台上的铃声在叫你。去看瑟里埃跳舞。",
+          "text": "舞台上的铃声在叫你。去看瑟拉跳舞。",
           "requires": [
             {
               "flag": "done_dance",
@@ -75,10 +75,10 @@
         },
         {
           "id": "hub_wager",
-          "text": "后院的赌局。玛拉在等着。",
+          "text": "后院的赌局。布洛姆在等着。",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": true
             },
             {
@@ -125,11 +125,11 @@
           "goto": "talk_lyria"
         },
         {
-          "id": "hub_talk_mara",
-          "text": "和玛拉聊聊她的旧团。",
+          "id": "hub_talk_brom",
+          "text": "和布洛姆聊聊他的旧团。",
           "requires": [
             {
-              "companion": "mara"
+              "companion": "brom"
             },
             {
               "flag": "talked_companion",
@@ -137,7 +137,7 @@
             }
           ],
           "hidden": true,
-          "goto": "talk_mara"
+          "goto": "talk_brom"
         },
         {
           "id": "hub_tamsin",
@@ -180,20 +180,20 @@
           "goto": "s05_nsfw_beats:honey_start"
         },
         {
-          "id": "hub_ilvaine",
-          "text": "上楼，去包厢和伊尔薇恩对一下午夜的计划。",
+          "id": "hub_rhaedric",
+          "text": "上楼，去包厢和雷德里克对一下午夜的计划。",
           "requires": [
             {
               "flag": "path",
               "eq": "villain"
             },
             {
-              "flag": "ilvaine_briefed",
+              "flag": "rhaedric_briefed",
               "eq": false
             }
           ],
           "hidden": true,
-          "goto": "ilvaine_brief"
+          "goto": "rhaedric_brief"
         },
         {
           "id": "hub_rest",
@@ -319,7 +319,7 @@
       "next": "hub"
     },
     {
-      "id": "talk_mara",
+      "id": "talk_brom",
       "onEnter": [
         {
           "op": "flag",
@@ -329,48 +329,48 @@
       ],
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "灰獠团的团长叫老霍尔特。对，我跟他姓——他把我从斗兽场里买出来那年我十六。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "他教我的第一件事：先把最吵的那个打趴下，剩下的就会安静。"
         }
       ],
       "choices": [
         {
-          "id": "talk_mara_honor",
+          "id": "talk_brom_honor",
           "text": "「那今晚我们替他打。」",
           "effects": [
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 6
             },
             {
               "op": "flag",
-              "id": "mara_honor",
+              "id": "brom_honor",
               "value": true
             }
           ],
-          "goto": "talk_mara_end"
+          "goto": "talk_brom_end"
         },
         {
-          "id": "talk_mara_touch",
-          "text": "伸手碰了碰她肩上那圈褪色的团徽。",
+          "id": "talk_brom_touch",
+          "text": "伸手碰了碰他肩上那圈褪色的团徽。",
           "effects": [
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 8
             }
           ],
-          "goto": "talk_mara_touch"
+          "goto": "talk_brom_touch"
         },
         {
-          "id": "talk_mara_tactics",
+          "id": "talk_brom_tactics",
           "text": "「打起来你听我的，还是我听你的？」",
           "effects": [
             {
@@ -378,44 +378,44 @@
               "entry": "house_companion_modes"
             }
           ],
-          "goto": "talk_mara_tactics"
+          "goto": "talk_brom_tactics"
         }
       ]
     },
     {
-      "id": "talk_mara_touch",
+      "id": "talk_brom_touch",
       "lines": [
         {
-          "text": "她浑身一僵，像是要把你的手甩开——然后没有。她的皮肤很烫，团徽下面的肌肉轻轻跳了一下。"
+          "text": "他浑身一僵，像是要把你的手甩开——然后没有。他的皮肤很烫，团徽下面的肌肉轻轻跳了一下。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "……很久没人敢碰这儿了。你胆子真不小。"
         }
       ],
-      "next": "talk_mara_end"
+      "next": "talk_brom_end"
     },
     {
-      "id": "talk_mara_tactics",
+      "id": "talk_brom_tactics",
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "你喊「防守」我就站你前面挨揍，你喊「进攻」我就去砍最大的那个。你不喊，我就砍离我最近的。简单。"
         },
         {
           "text": "【伙伴指令】跟随 / 进攻 / 防守 —— 防守时伙伴会吸引更多敌人的攻击。"
         }
       ],
-      "next": "talk_mara_end"
+      "next": "talk_brom_end"
     },
     {
-      "id": "talk_mara_end",
+      "id": "talk_brom_end",
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "行了，去玩你的。午夜我会去敲你的门——用斧头。"
         }
       ],
@@ -462,28 +462,28 @@
       ]
     },
     {
-      "id": "ilvaine_brief",
+      "id": "rhaedric_brief",
       "art": "tavern_private_room.scene_bg.night",
       "onEnter": [
         {
           "op": "flag",
-          "id": "ilvaine_briefed",
+          "id": "rhaedric_briefed",
           "value": true
         }
       ],
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "午夜一过，戈里克的人从地道上来取石头。地窖口会有费兰——卫队里唯一一个不收钱的蠢货——带两个卫兵守着。"
         },
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "你的活儿：拖住他们，让石头出去。别留活口最省事，但我不强求。我只要结果。"
         },
         {
-          "text": "她扔给你一件带兜帽的黑斗篷，布料上有和那块黑布一样的暗纹。"
+          "text": "他扔给你一件带兜帽的黑斗篷，布料上有和那块黑布一样的暗纹。"
         }
       ],
       "choices": [
@@ -520,7 +520,7 @@
             },
             {
               "op": "relationship",
-              "npc": "ilvaine",
+              "npc": "rhaedric",
               "delta": -3
             }
           ],
@@ -537,7 +537,7 @@
             },
             {
               "op": "relationship",
-              "npc": "ilvaine",
+              "npc": "rhaedric",
               "delta": 5
             },
             {
@@ -554,12 +554,12 @@
       "id": "brief_faelan",
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "一个妻子，一个刚满百岁的儿子。……你问这个干什么？心软了？"
         },
         {
-          "text": "她盯着你看了一会儿，然后笑了：「心软的恶人最有意思。他们堕落得最慢，也最彻底。」"
+          "text": "他盯着你看了一会儿，然后笑了：「心软的恶人最有意思。他们堕落得最慢，也最彻底。」"
         }
       ],
       "next": "hub"
@@ -568,12 +568,12 @@
       "id": "brief_price",
       "lines": [
         {
-          "speaker": "伊尔薇恩副官",
-          "portrait": "ilvaine.portrait",
+          "speaker": "雷德里克统领",
+          "portrait": "rhaedric.portrait",
           "text": "不一样。费兰的脑袋，另加十金。"
         },
         {
-          "text": "她说这话时，脚尖在桌下沿着你的小腿慢慢往上滑。你分不清哪个更让你心跳加速。"
+          "text": "他说这话时，靴尖在桌下轻轻抵住你的靴尖，一点点往前压。你分不清哪个更让你心跳加速。"
         }
       ],
       "next": "hub"

@@ -8,7 +8,7 @@
       "id": "choose",
       "lines": [
         {
-          "text": "门边的银发弓手，吧台尽头的半兽人看场人。你端着杯子，想好先去哪张桌子。"
+          "text": "门边的银发弓手，吧台尽头的人类看场人。你端着杯子，想好先去哪张桌子。"
         }
       ],
       "choices": [
@@ -25,16 +25,16 @@
           "goto": "lyria_intro"
         },
         {
-          "id": "go_mara",
-          "text": "走向吧台尽头的玛拉。",
+          "id": "go_brom",
+          "text": "走向吧台尽头的布洛姆。",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": false
             }
           ],
           "hidden": true,
-          "goto": "mara_intro"
+          "goto": "brom_intro"
         },
         {
           "id": "decide",
@@ -45,7 +45,7 @@
               "eq": true
             },
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": true
             }
           ],
@@ -225,7 +225,7 @@
           ],
           "speaker": "莉瑞娅",
           "portrait": "lyria.portrait.smile",
-          "text": "……你是第一个注意到这伤口的人。连妮娜瑞尔都以为我只是酒喝多了手抖。"
+          "text": "……你是第一个注意到这伤口的人。连梅莉丝都以为我只是酒喝多了手抖。"
         },
         {
           "speaker": "莉瑞娅",
@@ -323,7 +323,7 @@
       "choices": [
         {
           "id": "lyria_confirm",
-          "text": "带莉瑞娅走。（玛拉将留在酒馆）",
+          "text": "带莉瑞娅走。（布洛姆将留在酒馆）",
           "effects": [
             {
               "op": "recruit",
@@ -415,22 +415,22 @@
         },
         {
           "id": "lyria_wait",
-          "text": "「先等等，我还想跟玛拉聊聊。」",
+          "text": "「先等等，我还想跟布洛姆聊聊。」",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": false
             }
           ],
           "hidden": true,
-          "goto": "mara_intro"
+          "goto": "brom_intro"
         },
         {
           "id": "lyria_to_decide",
           "text": "「让我想一下。」",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": true
             }
           ],
@@ -440,43 +440,43 @@
       ]
     },
     {
-      "id": "mara_intro",
+      "id": "brom_intro",
       "onEnter": [
         {
           "op": "flag",
-          "id": "met_mara",
+          "id": "met_brom",
           "value": true
         }
       ],
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
-          "text": "哟，人类！这镇上终于来了个不用低头才能看见我下巴的。"
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "哟，人类！这镇上终于来了个不用仰着脖子跟精灵说话的。"
         },
         {
-          "text": "她把一只空酒桶踢过来当凳子，自己一屁股坐在吧台上，大腿上的肌肉把皮裤绷得紧紧的。"
+          "text": "他把一只空酒桶踢过来当凳子，自己一屁股坐在吧台上，大腿上的肌肉把皮裤绷得紧紧的。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
-          "text": "妮娜瑞尔让你来的？想雇我？先说好，我很贵，而且我只给打得过我、或者喝得过我的人干活。"
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "梅莉丝让你来的？想雇我？先说好，我很贵，而且我只给打得过我、或者喝得过我的人干活。"
         }
       ],
       "choices": [
         {
-          "id": "mara_armwrestle",
+          "id": "brom_armwrestle",
           "text": "[运动] 把手肘放到吧台上：「那就先打。」",
           "check": {
-            "id": "chk_mara_athletics",
+            "id": "chk_brom_athletics",
             "skill": "athletics",
             "dc": 13,
             "success": {
-              "goto": "mara_impressed",
+              "goto": "brom_impressed",
               "effects": [
                 {
                   "op": "relationship",
-                  "npc": "mara",
+                  "npc": "brom",
                   "delta": 10
                 },
                 {
@@ -492,11 +492,11 @@
               ]
             },
             "failure": {
-              "goto": "mara_amused",
+              "goto": "brom_amused",
               "effects": [
                 {
                   "op": "relationship",
-                  "npc": "mara",
+                  "npc": "brom",
                   "delta": 4
                 },
                 {
@@ -509,28 +509,28 @@
           }
         },
         {
-          "id": "mara_insight",
+          "id": "brom_insight",
           "text": "[洞察] 「你肩上那个团徽，褪色褪得很不均匀。你一直在搓它。」",
           "check": {
-            "id": "chk_mara_insight",
+            "id": "chk_brom_insight",
             "skill": "insight",
             "dc": 11,
             "success": {
-              "goto": "mara_opens",
+              "goto": "brom_opens",
               "effects": [
                 {
                   "op": "relationship",
-                  "npc": "mara",
+                  "npc": "brom",
                   "delta": 8
                 }
               ]
             },
             "failure": {
-              "goto": "mara_amused",
+              "goto": "brom_amused",
               "effects": [
                 {
                   "op": "relationship",
-                  "npc": "mara",
+                  "npc": "brom",
                   "delta": -2
                 }
               ]
@@ -538,12 +538,12 @@
           }
         },
         {
-          "id": "mara_flirt",
+          "id": "brom_flirt",
           "text": "[调情] 「打得过、喝得过……睡得过算不算？」",
           "effects": [
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 5
             },
             {
@@ -552,85 +552,85 @@
               "delta": 2
             }
           ],
-          "goto": "mara_flirted"
+          "goto": "brom_flirted"
         }
       ]
     },
     {
-      "id": "mara_flirted",
+      "id": "brom_flirted",
       "lines": [
         {
-          "text": "玛拉愣了一秒，然后爆出一阵大笑，笑得整个吧台都在震。"
+          "text": "布洛姆愣了一秒，然后爆出一阵大笑，笑得整个吧台都在震。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "算！当然算！但那得等我先看看你别的本事——我可不想睡到一半发现你是个只会耍嘴的。"
         },
         {
-          "text": "她俯身过来，獠牙几乎擦到你的耳朵，声音突然压低：「今晚收工以后，后院有个赌局。敢来的话，赌注你定。」"
+          "text": "他俯身过来，胡子几乎擦到你的耳朵，声音突然压低：「今晚收工以后，后院有个赌局。敢来的话，赌注你定。」"
         }
       ],
       "onEnter": [
         {
           "op": "flag",
-          "id": "mara_wager_invited",
+          "id": "brom_wager_invited",
           "value": true
         }
       ],
-      "next": "mara_opens"
+      "next": "brom_opens"
     },
     {
-      "id": "mara_impressed",
+      "id": "brom_impressed",
       "lines": [
         {
-          "text": "她的手臂像铁铸的，但你找到了那一瞬间的松动——她的手背砸在吧台上，围观的车夫们欢呼起来。"
+          "text": "他的手臂像铁铸的，但你找到了那一瞬间的松动——他的手背砸在吧台上，围观的车夫们欢呼起来。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "……哈！哈哈！你们谁看见了？人类！把我按下去了！"
         },
         {
-          "text": "她甩着手腕，眼睛亮得吓人，看你的眼神像看一块好肉。"
+          "text": "他甩着手腕，眼睛亮得吓人，看你的眼神像看一块好肉。"
         }
       ],
-      "next": "mara_opens"
+      "next": "brom_opens"
     },
     {
-      "id": "mara_amused",
+      "id": "brom_amused",
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "不行啊，人类。不过你没哭，这就比上一个强。"
         },
         {
-          "text": "她揉了一把你的头发，手掌又大又热。"
+          "text": "他揉了一把你的头发，手掌又大又热。"
         }
       ],
-      "next": "mara_opens"
+      "next": "brom_opens"
     },
     {
-      "id": "mara_opens",
+      "id": "brom_opens",
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "我原来那个团，「灰獠」，二十三个人。四年前在这片林子边上扎营，被巡林队当成走私贩子射成了刺猬。就剩我一个。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "后来我才知道，那天林子里真正的走私贩子拿钱买通了巡林队，让他们往我们这边射。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "所以，你要下地道抓走私贩子？"
         },
         {
-          "text": "她咧开嘴，那个笑一点都不好看，但很真。"
+          "text": "他咧开嘴，那个笑一点都不好看，但很真。"
         },
         {
           "requires": [
@@ -639,15 +639,15 @@
               "eq": "villain"
             }
           ],
-          "text": "你没告诉她，今晚你是去帮走私贩子的。你只说：「地窖里有精灵卫兵。打他们，有钱拿。」她舔了舔獠牙。"
+          "text": "你没告诉他，今晚你是去帮走私贩子的。你只说：「地窖里有精灵卫兵。打他们，有钱拿。」他咧嘴一笑，眉骨上的旧疤跟着动了一下。"
         },
         {
-          "text": "她把一只空酒杯推到你面前，等你开口。"
+          "text": "他把一只空酒杯推到你面前，等你开口。"
         }
       ],
       "choices": [
         {
-          "id": "mara_back_choose",
+          "id": "brom_back_choose",
           "text": "「我去门边那位那儿看看。」",
           "requires": [
             {
@@ -659,18 +659,18 @@
           "goto": "choose"
         },
         {
-          "id": "mara_recruit",
+          "id": "brom_recruit",
           "text": "「我要一个能挡在前面的人。来不来？」",
-          "goto": "mara_joins"
+          "goto": "brom_joins"
         }
       ]
     },
     {
-      "id": "mara_joins",
+      "id": "brom_joins",
       "lines": [
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "站我身后。……不是因为你弱，是因为我想让你看着。"
         },
         {
@@ -680,27 +680,27 @@
               "eq": "villain"
             }
           ],
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "打精灵卫兵？还给钱？……你可真会挑我喜欢的活儿。"
         },
         {
-          "text": "【伙伴可入队】玛拉·霍尔特（野蛮人 1 级，前排坦克）。两条线都会跟你走。"
+          "text": "【伙伴可入队】布洛姆·霍尔特（野蛮人 1 级，前排坦克）。两条线都会跟你走。"
         }
       ],
       "choices": [
         {
-          "id": "mara_confirm",
-          "text": "带玛拉走。（莉瑞娅将留在酒馆）",
+          "id": "brom_confirm",
+          "text": "带布洛姆走。（莉瑞娅将留在酒馆）",
           "effects": [
             {
               "op": "recruit",
-              "companion": "mara"
+              "companion": "brom"
             },
             {
               "op": "flag",
               "id": "companion_chosen",
-              "value": "mara"
+              "value": "brom"
             },
             {
               "op": "codex",
@@ -708,14 +708,14 @@
             },
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 3
             }
           ],
           "goto": "s04_evening:hub"
         },
         {
-          "id": "mara_wait",
+          "id": "brom_wait",
           "text": "「先等等，我还想跟门边那位聊聊。」",
           "requires": [
             {
@@ -731,7 +731,7 @@
           "goto": "lyria_intro"
         },
         {
-          "id": "mara_to_decide",
+          "id": "brom_to_decide",
           "text": "「让我想一下。」",
           "requires": [
             {
@@ -752,7 +752,7 @@
       "id": "decide",
       "lines": [
         {
-          "text": "地道窄，人多了反而碍事。妮娜瑞尔说得对：只能带一个。"
+          "text": "地道窄，人多了反而碍事。梅莉丝说得对：只能带一个。"
         }
       ],
       "choices": [
@@ -800,21 +800,21 @@
           "goto": "lyria_test"
         },
         {
-          "id": "decide_mara",
-          "text": "带玛拉：前排、抗揍、打起来最痛快。",
+          "id": "decide_brom",
+          "text": "带布洛姆：前排、抗揍、打起来最痛快。",
           "effects": [
             {
               "op": "recruit",
-              "companion": "mara"
+              "companion": "brom"
             },
             {
               "op": "flag",
               "id": "companion_chosen",
-              "value": "mara"
+              "value": "brom"
             },
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 3
             },
             {
@@ -852,7 +852,7 @@
         {
           "speaker": "莉瑞娅",
           "portrait": "lyria.portrait.smile",
-          "text": "你身上有伊尔薇恩的香水味。……滚吧，短命种。今晚别让我在地窖里看见你。"
+          "text": "你身上有雷德里克的香水味。……滚吧，短命种。今晚别让我在地窖里看见你。"
         },
         {
           "text": "【互斥】莉瑞娅不会再和你同行（本章）。"
@@ -860,28 +860,28 @@
       ],
       "choices": [
         {
-          "id": "lyria_refused_to_mara",
-          "text": "去找玛拉。",
+          "id": "lyria_refused_to_brom",
+          "text": "去找布洛姆。",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": false
             }
           ],
           "hidden": true,
-          "goto": "mara_intro"
+          "goto": "brom_intro"
         },
         {
-          "id": "lyria_refused_mara_known",
-          "text": "回到吧台尽头，找玛拉。",
+          "id": "lyria_refused_brom_known",
+          "text": "回到吧台尽头，找布洛姆。",
           "requires": [
             {
-              "flag": "met_mara",
+              "flag": "met_brom",
               "eq": true
             }
           ],
           "hidden": true,
-          "goto": "mara_opens"
+          "goto": "brom_opens"
         }
       ]
     }

@@ -292,23 +292,23 @@
       ],
       "lines": [
         {
-          "text": "舞台上的铃声换了节奏。瑟里埃一个旋身，薄纱长裤擦过你面前的桌沿，他俯下身，铃铛几乎碰到你的鼻尖。"
+          "text": "舞台上的铃声换了节奏。瑟拉一个旋身，薄纱长裤擦过你面前的桌沿，她俯下身，铃铛几乎碰到你的鼻尖。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "上台来吧，短命种。舞台和床一样，犹豫的人永远只能看。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "跳得好，我告诉你一个地窖里的暗号。跳得不好……你就得留在台上，让大家看个够。"
         }
       ],
       "choices": [
         {
           "id": "dance_perform",
-          "text": "[表演] 抓住他伸来的手，跟上他的节奏。",
+          "text": "[表演] 抓住她伸来的手，跟上她的节奏。",
           "check": {
             "id": "chk_dance_performance",
             "skill": "performance",
@@ -324,7 +324,7 @@
         },
         {
           "id": "dance_acro",
-          "text": "[杂技] 不跟他的节奏——把他整个人托起来，转一圈。",
+          "text": "[杂技] 不跟她的节奏——把她整个人托起来，转一圈。",
           "check": {
             "id": "chk_dance_acrobatics",
             "skill": "acrobatics",
@@ -339,7 +339,7 @@
         },
         {
           "id": "dance_watch",
-          "text": "摇头，往他腰间的银链里塞一枚银币，坐着看。",
+          "text": "摇头，往她腰间的银链里塞一枚银币，坐着看。",
           "effects": [
             {
               "op": "stat",
@@ -354,32 +354,32 @@
     {
       "id": "dance_win",
       "nsfw": {
-        "beat": "nsfw_seliel_dance",
+        "beat": "nsfw_sera_dance",
         "tags": [
           "exhibition",
           "dance",
-          "male_partner",
+          "female_partner",
           "public"
         ]
       },
       "lines": [
         {
-          "text": "一开始是他在领。他的腰贴着你的腰，手指顺着你的脊柱往下滑，在全场的口哨声里带你转圈。"
+          "text": "一开始是她在领。她的腰贴着你的腰，手指顺着你的脊柱往下滑，在全场的口哨声里带你转圈。"
         },
         {
-          "text": "然后你找到了节奏，反过来扣住他的手腕，把他转进怀里。他的铃铛乱响了一阵，呼吸撞在你颈窝里，又烫又急。台下爆发出欢呼。"
+          "text": "然后你找到了节奏，反过来扣住她的手腕，把她转进怀里。她的铃铛乱响了一阵，呼吸撞在你颈窝里，又烫又急。台下爆发出欢呼。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "……铃响三声，就该换人领舞了。你学得真快。"
         },
         {
-          "text": "他贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。"
+          "text": "她贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "演出结束后来后台找我。我还有别的想教你。"
         }
       ],
@@ -412,7 +412,7 @@
         },
         {
           "op": "relationship",
-          "npc": "seliel",
+          "npc": "sera",
           "delta": 10
         }
       ],
@@ -424,7 +424,7 @@
         },
         {
           "id": "dance_leave",
-          "text": "朝他眨眨眼，回到大堂。",
+          "text": "朝她眨眨眼，回到大堂。",
           "goto": "s04_evening:hub"
         }
       ]
@@ -432,7 +432,7 @@
     {
       "id": "dance_backstage",
       "nsfw": {
-        "beat": "nsfw_seliel_dance",
+        "beat": "nsfw_sera_dance",
         "tags": [
           "switch",
           "teasing",
@@ -441,18 +441,18 @@
       },
       "lines": [
         {
-          "text": "后台很窄，挂满薄纱和铃铛。瑟里埃解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。"
+          "text": "后台很窄，挂满薄纱和铃铛。瑟拉解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "台上你领。台下……轮到我了。"
         },
         {
-          "text": "他不急。他用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求他的时候停下来，笑着看你。铃铛一直在响，响到你分不清是他的还是你的。"
+          "text": "她不急。她用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求她的时候停下来，笑着看你。铃铛一直在响，响到你分不清是她的还是你的。"
         },
         {
-          "text": "最后他终于解开银链，被你按进那堆柔软的薄纱里。"
+          "text": "最后她终于解开银链，被你按进那堆柔软的薄纱里。"
         }
       ],
       "onEnter": [
@@ -488,12 +488,12 @@
         },
         {
           "op": "relationship",
-          "npc": "seliel",
+          "npc": "sera",
           "delta": 10
         },
         {
           "op": "flag",
-          "id": "seliel_lover",
+          "id": "sera_lover",
           "value": true
         }
       ],
@@ -502,7 +502,7 @@
     {
       "id": "dance_lose",
       "nsfw": {
-        "beat": "nsfw_seliel_dance",
+        "beat": "nsfw_sera_dance",
         "tags": [
           "exhibition",
           "humiliation_light",
@@ -511,18 +511,18 @@
       },
       "lines": [
         {
-          "text": "你踩到了他的脚。然后是自己的脚。然后你们俩一起摔在舞台上，他压在你身上，薄纱缠住了你的腰带。"
+          "text": "你踩到了她的脚。然后是自己的脚。然后你们俩一起摔在舞台上，她压在你身上，薄纱缠住了你的腰带。"
         },
         {
-          "text": "全场哄笑。瑟里埃没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。"
+          "text": "全场哄笑。瑟拉没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。"
         },
         {
-          "speaker": "瑟里埃",
-          "portrait": "seliel.portrait",
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
           "text": "愿赌服输。诸位，今晚的「道具」！"
         },
         {
-          "text": "你在口哨声里被他「展示」了一整首曲子。说真的，没那么糟——甚至有点太不糟了。结束时，他把腰带还给你，顺手塞了张纸条：「灰烬叶」。"
+          "text": "你在口哨声里被她「展示」了一整首曲子。说真的，没那么糟——甚至有点太不糟了。结束时，她把腰带还给你，顺手塞了张纸条：「灰烬叶」。"
         }
       ],
       "onEnter": [
@@ -538,7 +538,7 @@
         },
         {
           "op": "relationship",
-          "npc": "seliel",
+          "npc": "sera",
           "delta": 4
         }
       ],
@@ -547,7 +547,7 @@
     {
       "id": "dance_watch",
       "nsfw": {
-        "beat": "nsfw_seliel_dance",
+        "beat": "nsfw_sera_dance",
         "tags": [
           "voyeur",
           "dance"
@@ -555,7 +555,7 @@
       },
       "lines": [
         {
-          "text": "他接住银币，含在唇间，然后为你一个人跳完了剩下的半首——近得你能数清他睫毛上的汗珠。"
+          "text": "她接住银币，含在唇间，然后为你一个人跳完了剩下的半首——近得你能数清她睫毛上的汗珠。"
         }
       ],
       "onEnter": [
@@ -566,7 +566,7 @@
         },
         {
           "op": "relationship",
-          "npc": "seliel",
+          "npc": "sera",
           "delta": 2
         }
       ],
@@ -587,13 +587,13 @@
           "text": "后院的火盆边围了一圈人：车夫、矮人商贩、两个下了班的卫兵。中间一张橡木桌，一排小杯子，一瓶「熊吻」。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "规矩简单：先掰手腕，再喝三杯。每输一局，脱一件。三局打完，输的人今晚听赢的人的——床上床下都算，前提是两个人都乐意。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "……当然，你现在走还来得及。这酒是甜蜜酒，喝不倒人，只会让人话多。"
         }
       ],
@@ -609,7 +609,7 @@
           "effects": [
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": -2
             },
             {
@@ -626,7 +626,7 @@
       "id": "wager_arm",
       "lines": [
         {
-          "text": "她的手握上来，滚烫，指节硬得像石头。周围的人开始拍桌子。"
+          "text": "他的手握上来，滚烫，指节硬得像石头。周围的人开始拍桌子。"
         }
       ],
       "choices": [
@@ -689,7 +689,7 @@
               "eq": 1
             }
           ],
-          "text": "她的手背砸在桌上。哄笑声里，她咧嘴一笑，单手把上衣扯过头顶扔进人群——底下只剩一条裹胸布，绷着一身结实的肌肉。"
+          "text": "他的手背砸在桌上。哄笑声里，他咧嘴一笑，单手把上衣扯过头顶扔进人群——底下是一身结实的、伤疤纵横的肌肉。"
         },
         {
           "requires": [
@@ -698,11 +698,11 @@
               "eq": -1
             }
           ],
-          "text": "你的手背砸在桌上。「脱！」周围一片起哄。你解开外衣，玛拉吹了一声口哨，眼睛毫不客气地上下打量你。"
+          "text": "你的手背砸在桌上。「脱！」周围一片起哄。你解开外衣，布洛姆吹了一声口哨，眼睛毫不客气地上下打量你。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "第二局。喝。"
         }
       ],
@@ -742,11 +742,11 @@
       "id": "wager_drink2",
       "lines": [
         {
-          "text": "你稳稳放下杯子。玛拉的脸已经红了——半兽人的红是一种很深的、发紫的颜色。她骂了句粗话，把靴子踢掉了。"
+          "text": "你稳稳放下杯子。布洛姆胡子底下的脸已经红透了。他骂了句粗话，把靴子踢掉了。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "最后一杯。赢了的人，挑。"
         }
       ],
@@ -789,8 +789,8 @@
           "text": "酒在你喉咙里炸开，你呛了一下，眼泪都出来了。又一件衣服落地，人群的起哄声更大了。你只剩最后一层。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "最后一杯，人类。别吐我桌上。"
         }
       ],
@@ -841,7 +841,7 @@
     {
       "id": "wager_won",
       "nsfw": {
-        "beat": "nsfw_mara_wager",
+        "beat": "nsfw_brom_wager",
         "tags": [
           "wager",
           "strength_contest",
@@ -851,15 +851,15 @@
       },
       "lines": [
         {
-          "text": "玛拉瞪着空杯子看了好一会儿，然后大笑着站起来，在全场的口哨声里把最后的裹胸布解下来，甩到你脸上。"
+          "text": "布洛姆瞪着空杯子看了好一会儿，然后大笑着站起来，在全场的口哨声里把红腰带解下来，甩到你脸上。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "愿赌服输！今晚我听你的。说吧，人类——你想让我怎么样？"
         },
         {
-          "text": "她俯身撑在桌上，獠牙闪着火光。那不是认输的姿态。那是邀请。"
+          "text": "他俯身撑在桌上，灰白的胡子里映着火光。那不是认输的姿态。那是邀请。"
         }
       ],
       "onEnter": [
@@ -870,12 +870,12 @@
         },
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 10
         },
         {
           "op": "flag",
-          "id": "mara_owes_night",
+          "id": "brom_owes_night",
           "value": true
         }
       ],
@@ -888,16 +888,16 @@
         },
         {
           "id": "wager_won_gentle",
-          "text": "把外衣披回她肩上：「我想让你今晚好好睡一觉。明天再兑现。」",
+          "text": "把外衣披回他肩上：「我想让你今晚好好睡一觉。明天再兑现。」",
           "effects": [
             {
               "op": "relationship",
-              "npc": "mara",
+              "npc": "brom",
               "delta": 12
             },
             {
               "op": "flag",
-              "id": "mara_tender",
+              "id": "brom_tender",
               "value": true
             }
           ],
@@ -908,7 +908,7 @@
     {
       "id": "wager_won_night",
       "nsfw": {
-        "beat": "nsfw_mara_wager",
+        "beat": "nsfw_brom_wager",
         "tags": [
           "rough",
           "size_difference",
@@ -917,13 +917,13 @@
       },
       "lines": [
         {
-          "text": "楼梯才爬到一半，她就把你按在了墙上——然后想起来今晚该听你的，咬着牙松开手，任你把她推进房间。"
+          "text": "楼梯才爬到一半，他就把你按在了墙上——然后想起来今晚该听你的，咬着牙松开手，任你把他推进房间。"
         },
         {
-          "text": "她很大，很烫，很吵。她习惯了做压在上面的那一个，所以当你不让她这么做的时候，她发出的声音让隔壁的矮人敲了三次墙。"
+          "text": "他很大，很烫，很吵。他习惯了做压在上面的那一个，所以当你不让他这么做的时候，他发出的声音让隔壁的矮人敲了三次墙。"
         },
         {
-          "text": "最后她瘫在床上，喘着气笑：「……灰獠团的人要是知道我被一个人类这么收拾，能笑醒过来。」"
+          "text": "最后他瘫在床上，喘着气笑：「……灰獠团的人要是知道我被一个人类这么收拾，能笑醒过来。」"
         }
       ],
       "next": "s04_evening:hub",
@@ -935,7 +935,7 @@
         },
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 8
         },
         {
@@ -953,7 +953,7 @@
     {
       "id": "wager_won_gentle",
       "nsfw": {
-        "beat": "nsfw_mara_wager",
+        "beat": "nsfw_brom_wager",
         "tags": [
           "tender",
           "contrast"
@@ -961,21 +961,21 @@
       },
       "lines": [
         {
-          "text": "玛拉愣住了。她攥着你的外衣，看了你很久，像是第一次见到这种生物。"
+          "text": "布洛姆愣住了。他攥着你的外衣，看了你很久，像是第一次见到这种生物。"
         },
         {
-          "speaker": "玛拉",
-          "portrait": "mara.portrait",
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
           "text": "……你这个人，真的很烦。"
         },
         {
-          "text": "她把脸埋进你的外衣里，声音闷闷的：「明天。说好了。我会记账的。」"
+          "text": "他把脸埋进你的外衣里，声音闷闷的：「明天。说好了。我会记账的。」"
         }
       ],
       "onEnter": [
         {
           "op": "modifier",
-          "id": "mara_devoted",
+          "id": "brom_devoted",
           "label": "被惦记",
           "applies": "attack",
           "value": 1,
@@ -983,7 +983,7 @@
             "unit": "encounter",
             "count": 1
           },
-          "note": "applies to mara only"
+          "note": "applies to brom only"
         }
       ],
       "next": "s04_evening:hub"
@@ -995,11 +995,11 @@
           "text": "最后一件衣服落在桌上。你站在火盆的光里，一丝不挂，全后院的人都在欢呼、吹口哨、敲杯子。"
         },
         {
-          "text": "玛拉绕着你走了一圈，慢悠悠的，像在验货。然后她凑到你耳边，压低声音，只让你一个人听见。"
+          "text": "布洛姆绕着你走了一圈，慢悠悠的，像在验货。然后他凑到你耳边，压低声音，只让你一个人听见。"
         },
         {
-          "speaker": "玛拉",
-          "text": "愿赌服输——但我玛拉不睡不情愿的人。你要是不想，现在说，我就让这帮人散了，赌账一笔勾销。"
+          "speaker": "布洛姆",
+          "text": "愿赌服输——但我布洛姆不睡不情愿的人。你要是不想，现在说，我就让这帮人散了，赌账一笔勾销。"
         }
       ],
       "onEnter": [],
@@ -1019,7 +1019,7 @@
     {
       "id": "wager_lost_night",
       "nsfw": {
-        "beat": "nsfw_mara_wager",
+        "beat": "nsfw_brom_wager",
         "tags": [
           "strip_game",
           "submission",
@@ -1029,13 +1029,13 @@
       },
       "lines": [
         {
-          "text": "她弯腰，一把把你扛上肩，在全场的口哨声里大步走向后院的干草棚。"
+          "text": "他弯腰，一把把你扛上肩，在全场的口哨声里大步走向后院的干草棚。"
         },
         {
-          "text": "她做事跟她打架一样：直接、用力、不留余地，并且非常、非常吵。每换一个姿势，她都要喘着气问一句「还行？」——听到你说行，就笑得更凶。"
+          "text": "他做事跟他打架一样：直接、用力、不留余地，并且非常、非常吵。每换一个姿势，他都要喘着气问一句「还行？」——听到你说行，就笑得更凶。"
         },
         {
-          "text": "最后她把你裹进她的斗篷，亲了一下你的额头：「人类真不经折腾。……下回还来。」"
+          "text": "最后他把你裹进他的斗篷，亲了一下你的额头：「人类真不经折腾。……下回还来。」"
         }
       ],
       "onEnter": [
@@ -1051,7 +1051,7 @@
         },
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 12
         },
         {
@@ -1076,7 +1076,7 @@
         },
         {
           "op": "flag",
-          "id": "mara_claimed_pc",
+          "id": "brom_claimed_pc",
           "value": true
         }
       ],
@@ -1086,10 +1086,10 @@
       "id": "wager_lost_out",
       "lines": [
         {
-          "text": "玛拉哼了一声，把你的衣服一件件扔回你怀里，转身冲人群吼：「看什么看！散了！」"
+          "text": "布洛姆哼了一声，把你的衣服一件件扔回你怀里，转身冲人群吼：「看什么看！散了！」"
         },
         {
-          "speaker": "玛拉",
+          "speaker": "布洛姆",
           "text": "……你倒是有种，光着屁股还敢说不。我喜欢。"
         }
       ],
@@ -1101,7 +1101,7 @@
         },
         {
           "op": "relationship",
-          "npc": "mara",
+          "npc": "brom",
           "delta": 4
         }
       ],
@@ -1641,16 +1641,16 @@
       ],
       "lines": [
         {
-          "speaker": "艾伦迪尔",
-          "portrait": "aerendil.portrait",
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
           "text": "哦？一个人类。亲爱的，你们人类的手怎么总是这么热？"
         },
         {
           "text": "他没等你回答，就把你的手拉过去，放在他膝头，戒指一枚一枚硌着你的指节。他的钱袋就挂在腰带上，沉甸甸的，袋口的绳结打得很松。"
         },
         {
-          "speaker": "艾伦迪尔",
-          "portrait": "aerendil.portrait",
+          "speaker": "奥斯温",
+          "portrait": "oswin.portrait",
           "text": "我在楼上有个房间。比这儿暖和。……你想看看我的收藏吗？"
         }
       ],
@@ -1683,12 +1683,12 @@
                   },
                   {
                     "op": "flag",
-                    "id": "robbed_aerendil",
+                    "id": "robbed_oswin",
                     "value": true
                   },
                   {
                     "op": "flag",
-                    "id": "ilvaine_contact",
+                    "id": "rhaedric_contact",
                     "value": true
                   },
                   {
@@ -1761,7 +1761,7 @@
           "text": "你让他尽兴。你让他精疲力竭。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。"
         },
         {
-          "text": "钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交伊尔薇恩。」"
+          "text": "钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交雷德里克。」"
         },
         {
           "text": "你吻了一下他的额头，关门时连门轴都没响。"
@@ -1829,7 +1829,7 @@
         },
         {
           "op": "relationship",
-          "npc": "aerendil",
+          "npc": "oswin",
           "delta": 10
         }
       ]
@@ -1870,7 +1870,7 @@
         },
         {
           "op": "relationship",
-          "npc": "aerendil",
+          "npc": "oswin",
           "delta": 8
         }
       ]
