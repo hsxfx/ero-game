@@ -3,7 +3,7 @@ import type { Choice, Condition, Effect, MoralDie, Scene, SceneNode } from "../.
 import { ids } from "../../pipeline/plan";
 import type { SlotGenerator } from "../contracts";
 import { checkMoralTable, DEFAULT_MORAL_WEIGHTS } from "./moral";
-import { nameOf, STUB_VERSION } from "./util";
+import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
 import { strings } from "../../i18n/strings";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
@@ -32,6 +32,15 @@ export const stubScene: SlotGenerator<"scene"> = {
     const loc = beat.location_ids[0]!;
     const npc = beat.npc_ids[0];
     const hub = "hub";
+    // Lines earlier scenes already use; rotating pools skip them so no two beats share an exit or outro.
+    const taken = countLines(ctx.canon.all("scenes").flatMap((s) => s.nodes.flatMap((n) => [
+      textOf(n.text, lang), textOf(n.default_label, lang), ...(n.cases ?? []).map((c) => textOf(c.label, lang)), ...(n.choices ?? []).map((c) => textOf(c.text, lang)),
+    ])));
+    const fresh = (line: (i: number) => string, start: number): string => {
+      const t = leastUsed20(line, start, taken);
+      taken.set(t, (taken.get(t) ?? 0) + 1);
+      return t;
+    };
 
     // Intro, with per-path tellings of the same beat.
     const introText = `${beat.summary}`;
@@ -39,8 +48,10 @@ export const stubScene: SlotGenerator<"scene"> = {
     if (beat.variants.length) {
       nodes.push({
         id: "intro", kind: "switch",
-        cases: beat.variants.filter((v) => v.path !== "neutral").map((v) => ({ when: { path: v.path as "heroic" | "evil" }, goto: { node: `intro_${v.path}` } })),
+        text: fresh((i) => S.hubPrompt(nameOf(ctx, loc), i), beat.order + 1),
+        cases: beat.variants.filter((v) => v.path !== "neutral").map((v) => ({ when: { path: v.path as "heroic" | "evil" }, goto: { node: `intro_${v.path}` }, label: S.recallPath(v.path, beat.order) })),
         next: { node: "intro_default" },
+        default_label: S.recallPath("neutral", beat.order),
       });
       for (const v of beat.variants.filter((x) => x.path !== "neutral")) {
         nodes.push({ id: `intro_${v.path}`, kind: "line", speaker: "narrator", text: v.summary, next: { node: greetOrHub } });
@@ -51,10 +62,10 @@ export const stubScene: SlotGenerator<"scene"> = {
     }
     if (npc) {
       const n = ctx.canon.get("npcs", npc) ?? ctx.canon.get("companions", npc);
-      const line = n?.voice.sample_lines?.[0];
+      const lines = (n?.voice.sample_lines ?? []).map((l) => textOf(l, lang)).filter(Boolean);
       nodes.push({
         id: "greet", kind: "line", speaker: npc, portrait_slot: ids.art(npc, "portrait"),
-        text: line ? textOf(line, lang) : S.greetFallback(nameOf(ctx, npc)),
+        text: lines.find((l) => !taken.has(l)) ?? fresh((i) => S.greetFallback(nameOf(ctx, npc), i), beat.order),
         effects: [{ op: "flag", flag: ids.metFlag(npc), value: true }],
         next: { node: hub },
       });
@@ -139,11 +150,11 @@ export const stubScene: SlotGenerator<"scene"> = {
     const firstFight = r.encounter_ids[0];
     choices.push({
       id: "c_move_on",
-      text: firstFight ? S.faceFight : S.moveOn(nameOf(ctx, loc), beat.order),
+      text: firstFight ? fresh(S.faceFight, beat.order) : npc ? fresh((i) => S.moveOnNpc(nameOf(ctx, npc), nameOf(ctx, loc), i), beat.order) : fresh((i) => S.moveOn(nameOf(ctx, loc), i), beat.order),
       ...(r.branch_group_ids.length ? { requires: and(...r.branch_group_ids.map((g) => ({ branch_group: g, decided: true }))), show_locked: true } : {}),
       goto: { node: firstFight ? `fight_${firstFight}` : afterFights },
     });
-    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: S.hubPrompt(nameOf(ctx, loc), beat.order, npc ? nameOf(ctx, npc) : undefined), choices });
+    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: fresh((i) => S.hubPrompt(nameOf(ctx, loc), i, npc ? nameOf(ctx, npc) : undefined), beat.order), choices });
     nodes.push(...tail);
 
     r.encounter_ids.forEach((eid, i) => {
@@ -153,7 +164,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       if (p && p !== "neutral") {
         // Path-locked fight: players on other paths skip straight past it.
         const when: Condition = r.path_branches[p] ? { branch: r.path_branches[p]! } : { path: p };
-        nodes.push({ id: `fight_${eid}`, kind: "switch", cases: [{ when, goto: { node: `start_${eid}` } }], next: { node: after } });
+        nodes.push({ id: `fight_${eid}`, kind: "switch", text: fresh(S.fightLooms, beat.order + i), cases: [{ when, goto: { node: `start_${eid}` }, label: fresh(S.faceFight, beat.order + i + 1) }], next: { node: after }, default_label: fresh(S.skipFight, beat.order + i) });
         nodes.push({ id: `start_${eid}`, kind: "encounter", encounter_id: eid });
       } else {
         nodes.push({ id: `fight_${eid}`, kind: "encounter", encounter_id: eid });
@@ -181,7 +192,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       ? { id: "outro", kind: "end", text: S.chapterRests, effects: outroEffects }
       : {
         id: "outro", kind: "line", speaker: "narrator",
-        text: r.next_scene_id ? S.outroMore(nameOf(ctx, loc), beat.order) : S.outroDone(nameOf(ctx, loc), beat.order),
+        text: r.next_scene_id ? fresh((i) => S.outroMore(nameOf(ctx, loc), i), beat.order) : fresh((i) => S.outroDone(nameOf(ctx, loc), i), beat.order),
         effects: outroEffects,
         next: { end: true },
       });

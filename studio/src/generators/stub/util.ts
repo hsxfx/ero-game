@@ -31,3 +31,21 @@ export function colorFor(id: string): string {
 export function titleCase(s: string): string {
   return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+export function countLines(lines: string[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const l of lines) if (l) m.set(l, (m.get(l) ?? 0) + 1);
+  return m;
+}
+
+/** The first of `line(start)`, `line(start + 1)`, … that the pack uses least (20 tries). */
+export function leastUsed20(line: (i: number) => string, start: number, used: ReadonlyMap<string, number>): string {
+  let best = line(start);
+  let bestN = used.get(best) ?? 0;
+  for (let k = 1; k < 20 && bestN > 0; k++) {
+    const t = line(start + k);
+    const n = used.get(t) ?? 0;
+    if (n < bestN) { best = t; bestN = n; }
+  }
+  return best;
+}

@@ -315,6 +315,28 @@
       "type": "string",
       "pattern": "^[A-Za-z0-9_./-]+\\.md$"
     },
+    "continues": {
+      "description": "Previous chapter this pack continues. Carried characters are compiled in verbatim so the runtime pack stays standalone; carried flags keep their values from the save.",
+      "type": "object",
+      "required": ["from_pack", "characters", "flags", "party", "inherited"],
+      "additionalProperties": false,
+      "properties": {
+        "from_pack": { "$ref": "common.schema.json#/$defs/id" },
+        "characters": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "default"],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "common.schema.json#/$defs/id" }, "default": {} }
+          }
+        },
+        "party": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
+        "inherited": { "type": "array", "items": { "type": "object", "required": ["id", "kind"] } },
+        "art": { "type": "array", "items": { "type": "object" } }
+      }
+    },
     "build": {
       "description": "Studio build provenance. Informational; runtimes must not depend on it.",
       "type": "object",

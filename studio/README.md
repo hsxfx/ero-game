@@ -41,7 +41,7 @@ A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level
 | Tag | Meaning |
 | --- | --- |
 | `@loc(Name:id, interior, in=parent)` | location |
-| `@npc(Name:id, ancestry, role, age=N)` / `@companion(Name:id, class=…, leaning=heroic, age=N)` | characters; every character must be 18 or older |
+| `@npc(Name:id, ancestry, role, age=N)` / `@companion(Name:id, class=…, leaning=heroic, age=N)` | characters; every character must be 18 or older. Add `existing` (`@companion(布洛姆:brom, existing)`) for someone met in an earlier chapter: no recruit scene or recruit choice |
 | `@faction(Name:id, favours=heroic\|evil)` | reputation faction |
 | `@check(skill DC12 \| easy/medium/hard, label=…, good=…, evil=…)` | 5e skill check, optionally with moral-die weights |
 | `@fight(…)` / `@encounter(…)` | combat |
@@ -53,6 +53,15 @@ A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level
 | `@flag(id)`, `@optional`, `@tone(…)`, `@note(…)` | misc |
 
 A plain prose outline or a JSON beat sheet also works; the analyzer fills in gaps and reports warnings.
+
+### Chapter chaining
+
+Front matter `continues: ../ch01_elven_border_tavern` (a runtime pack folder, relative to the outline) makes the chapter a sequel. Optional `carry_characters:`, `carry_flags:` and `carry_party:` list ids to carry; by default the PC, every companion, every flag in the previous `start.flags` and its starting party are carried.
+
+- **Characters.** Carried characters join the beat sheet as `existing`. Beats can name them (`@companion(葳恩)`, `@nsfw(…; with=布洛姆·霍尔特)`) without declaring them, and they never get a recruit scene. Their previous runtime records are compiled in verbatim, so the pack stays standalone.
+- **Flags and party.** Carried flags keep the previous pack's defaults (`scope: "campaign"`). The runtime manifest gets `start.party` and `start.carry {from_pack, flags, characters}`, the same shape `tools/pack-common/chain.mjs` writes.
+- **Studio-built parents.** Studio packs list every flag in `start.flags`, defaults included, so a later Studio chapter can carry them.
+- **Where the parent comes from.** `npm run pack` resolves `continues:` from disk. In the web UI, drop the previous chapter's runtime folder first (it loads as 上一章), then analyze the outline. Without the parent, the analyzer warns and nothing is carried.
 
 ### Adult content rules
 
@@ -83,7 +92,9 @@ Chapters written by hand (format `ero-pack`, compiled by `tools/pack-export`) ca
 - beats keep their order, path (`hero`/`villain` become `heroic`/`evil`) and required flag;
 - checks go to the beat whose moral die names them, otherwise to the first beat of their scene;
 - adult beats go to the beat on the same path in their scene;
-- tutorial encounters become fights, and the chapter's hero/villain split becomes an exclusive branch on its hook beat.
+- tutorial encounters become fights, and the chapter's hero/villain split becomes an exclusive branch on its hook beat;
+- factions come from `manifest.chapter.factions` (role `town` favours heroic, `underworld` evil) and from characters' `faction`;
+- `manifest.continues` is followed: the previous chapter's runtime pack (`continues.studio` + `/..`) supplies the carried companions and flags, marked `existing`. A recruit beat with nobody new to recruit becomes a side beat. `npm run import` reads the parent from disk. In the web UI, drop the whole `packs/` folder; the latest chapter (the one no other tree continues) is imported.
 
 The same consent screen as outlines applies, so non-consent tags are dropped. Tags that need an author's review (`predatory`, `deception`, `overwhelm`, ...) raise a warning.
 
@@ -112,7 +123,7 @@ What the model does, and what stays rules-only:
 - **Character generator** (`generators/character.ts`) for NPCs and companions: ability spread (standard array or 27-point buy), skills, background, alignment (companions may be grey or evil unless the outline fixes a leaning), voice, bio, banter, and an English `appearance` that feeds art prompts. HP, AC and attack bonuses are recomputed from the chosen scores.
 - Encounters, creatures and art slots stay on the 5e rules engine.
 
-Every prompt carries the locked writing rules (`llm/rules.ts#STYLE_RULES_ZH`): Simplified Chinese; imagery and a speaking voice; no 「你来到……然后……」 itinerary narration; every choice states a stance; check success and failure describe concrete consequences, never 「检定成功」 or "check succeeds". `llm/screen.ts#screenStyle` rejects candidates that break the checkable parts. The stub follows the same rules: check results name what changed (relationships, reputation, a status) without quoting the choice back, check choices default to a stanced action (「好言相劝，说动对方」), and hub prompts, exits, outros, moral-die lines and intimate outcomes rotate per beat. Every export also runs the rules over the whole model, whoever wrote it (`export/style-report.ts`): itinerary narration, generic results, stance-less choices and any line repeated 3+ times are listed as `style:` warnings in the CLI and the web UI. They never block the export; the eval fixtures require zero.
+Every prompt carries the locked writing rules (`llm/rules.ts#STYLE_RULES_ZH`): Simplified Chinese; imagery and a speaking voice; no 「你来到……然后……」 itinerary narration; every choice states a stance; check success and failure describe concrete consequences, never 「检定成功」 or "check succeeds". `llm/screen.ts#screenStyle` rejects candidates that break the checkable parts. The stub follows the same rules: check results name what changed (relationships, reputation, a status) without quoting the choice back, check choices default to a stanced action (「好言相劝，说动对方」), and hub prompts, exits, outros, moral-die lines and intimate outcomes rotate per beat. Rotating lines (exits, hub prompts, outros, greetings, check consequences) skip wording an earlier scene already uses, so no two beats share an exit. Exits name the beat's NPC when there is one. Intimate titles are tag-specific and never reuse another partner's template (「陪布洛姆把旧伤说出口」 next to 「在灯塔顶上陪赛琳守夜」, not 「与X共度良宵」 twice). The accept choice is the PC's move, not the title again. Path switches show a line per route (the PC recalls the path they took; a path-locked fight offers 「握紧兵刃…」 or a way around it) instead of 「继续」. Every export also runs the rules over the whole model, whoever wrote it (`export/style-report.ts`): itinerary narration, generic results, stance-less choices and any line repeated 3+ times are listed as `style:` warnings in the CLI and the web UI. They never block the export; the eval fixtures require zero.
 
 **Language.** Studio defaults to zh-CN: generator output, placeholder text and UI labels are Simplified Chinese. Set `language: en` in the outline front matter for an English pack, and `pc_name:` to name the protagonist. For zh packs, export fails on any Latin word in a player-visible string (`export/language-gate.ts`, the same rule as `tools/pack-export`); dice notation such as `2d4+2` is the only exception, and check tags read 「[说服·难度12]」. Author notes in beat summaries are cleaned before they become narration, with an analyzer warning for each removal: id lists like 「（hero_lantern_restored / hero_pyrrhic）」 are dropped, `DC14` becomes 「难度14」, and other Latin words are removed. ASCII spaces around Chinese text (「在 @loc(渡口税馆) ，」) are removed too.
 

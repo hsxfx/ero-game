@@ -109,7 +109,7 @@ export function planSlots(sheet: BeatSheet): Plan {
     planned.companions.add(c.id);
     planned.relationships.add(ids.relPc(c.id));
     const appearances = beatsWith(c.id);
-    const recruitBeat = beats.find((b) => b.kind === "recruit" && b.companion_ids.includes(c.id))
+    const recruitBeat = (c.existing ? undefined : beats.find((b) => b.kind === "recruit" && b.companion_ids.includes(c.id)))
       ?? beats.find((b) => b.companion_ids.includes(c.id))
       ?? beats[0];
     push<"companion">({
@@ -216,7 +216,7 @@ export function planSlots(sheet: BeatSheet): Plan {
         branch_group_ids: groupsByBeat.get(b.id) ?? [],
         ...(b.path ? { path: b.path } : {}),
         path_branches: Object.fromEntries((["heroic", "evil"] as const).map((p) => [p, latestBranch(b.order, p)]).filter(([, v]) => v)),
-        recruit_ids: sheet.companions.filter((c) => slots.some((s) => s.kind === "companion" && s.id === c.id && (s as SlotSpec<"companion">).request.recruit_beat_id === b.id)).map((c) => c.id),
+        recruit_ids: sheet.companions.filter((c) => !c.existing && slots.some((s) => s.kind === "companion" && s.id === c.id && (s as SlotSpec<"companion">).request.recruit_beat_id === b.id)).map((c) => c.id),
       },
     });
   }

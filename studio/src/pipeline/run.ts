@@ -1,4 +1,4 @@
-import type { BeatSheet } from "../analyzer/types";
+import type { BeatSheet, ChainInfo } from "../analyzer/types";
 import { textOf } from "../core/ids";
 import { Rng } from "../core/rng";
 import type {
@@ -94,6 +94,14 @@ function storySoFar(sheet: BeatSheet, order: number | undefined): string {
   return s.length > 600 ? `…${s.slice(-600)}` : s;
 }
 
+function carriedManifest(c: ChainInfo): NonNullable<Manifest["continues"]> {
+  return {
+    from_pack: c.from_pack, characters: c.characters,
+    flags: c.flags.map((f) => ({ id: f.id, default: f.default === null || typeof f.default === "object" ? false : f.default })),
+    party: c.party, inherited: c.inherited, ...(c.art?.length ? { art: c.art } : {}),
+  };
+}
+
 function deriveFlags(pack: Pack): Flag[] {
   const types = new Map<string, Flag["type"]>();
   const note = (id: string, t: Flag["type"]) => { if (!types.has(id)) types.set(id, t); };
@@ -107,9 +115,15 @@ function deriveFlags(pack: Pack): Flag[] {
     if ("flag" in c) note(c.flag, c.eq !== undefined ? (typeof c.eq === "boolean" ? "bool" : typeof c.eq === "number" ? "int" : "string") : "int");
   }
   for (const b of pack.tables.beats) b.sets_flags?.forEach((f) => note(f, "bool"));
-  return [...types.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, type]) => ({
-    id, type, default: type === "bool" ? false : type === "int" ? 0 : "", scope: "chapter",
-  }));
+  const carried = new Map((pack.manifest.continues?.flags ?? []).map((f) => [f.id, f.default]));
+  const typeOf = (v: unknown): Flag["type"] => (typeof v === "boolean" ? "bool" : typeof v === "number" ? "int" : "string");
+  for (const [id, v] of carried) types.set(id, typeOf(v));
+  return [...types.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, type]) => {
+    const v = carried.get(id);
+    return carried.has(id) && typeOf(v) === type
+      ? { id, type, default: v as Flag["default"], scope: "campaign" as const }
+      : { id, type, default: type === "bool" ? false : type === "int" ? 0 : "", scope: "chapter" as const };
+  });
 }
 
 /**
@@ -289,6 +303,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
       files: Object.fromEntries(TABLE_NAMES.map((t) => [t, { path: TABLE_PATHS[t] }])) as Manifest["files"],
       assets_dir: "art",
       attribution: "ATTRIBUTION.md",
+      ...(sheet.meta.continues?.from_pack ? { continues: carriedManifest(sheet.meta.continues) } : {}),
       build: {
         tool: "ero-studio",
         tool_version: STUDIO_VERSION,

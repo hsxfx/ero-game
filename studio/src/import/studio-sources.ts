@@ -1,5 +1,7 @@
 import { cleanAuthorNote, DARK_NSFW_TAGS, normalizeSheet, screenNsfwTags } from "../analyzer/outline";
 import { isZh } from "../i18n/strings";
+import { applyChain, joinRel, resolveChain, type ChainSource } from "../chain/chain";
+import type { RtCharacter } from "../runtime/types";
 import type { BeatDraft, BeatSheet, CheckRequest, CompanionDraft, FightRequest, MoralRequest, NpcDraft, NsfwRequest } from "../analyzer/types";
 import type { BeatKind, CombatRole, Difficulty, Path, Skill, SrdClass } from "../ir/types";
 
@@ -33,6 +35,8 @@ const PATH: Record<string, Path | undefined> = { any: undefined, neutral: "neutr
 
 const ROLE: Record<string, CombatRole> = { dps: "striker", striker: "striker", tank: "tank", support: "support", healer: "support", control: "controller", controller: "controller" };
 
+/** Faction roles in studio manifests → the path whose choices that faction rewards. */
+const FACTION_FAVOURS: Record<string, Path> = { town: "heroic", law: "heroic", guard: "heroic", underworld: "evil", criminal: "evil", cult: "evil" };
 const SRD_CLASSES: SrdClass[] = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"];
 
 interface SrcBeat {
@@ -54,7 +58,23 @@ interface SrcCharacter {
 interface SrcScene { id: string; location?: string; nodes?: unknown[] }
 interface SrcEncounter { id: string; title?: string; location?: string; tutorial?: boolean; enemies?: { id?: string; monster?: string; count?: number }[]; budget?: { target?: string } }
 
-export function importStudioSources(files: Record<string, string>): ImportResult {
+interface SrcContinues { pack?: string; studio?: string; characters?: string[]; flags?: string[]; party?: string[] }
+
+/** The `continues` block of a studio manifest: which previous pack to load (its runtime dir is `studio/..`). */
+export function studioContinues(files: Record<string, string>): (SrcContinues & { runtime_dir?: string }) | undefined {
+  try {
+    const c = (JSON.parse(files["manifest.json"] ?? "{}") as { continues?: SrcContinues }).continues;
+    return c ? { ...c, ...(c.studio ? { runtime_dir: joinRel(c.studio, "..") } : {}) } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * `parent` is the previous chapter's runtime pack when the manifest `continues` one;
+ * without it, carried characters are missing and the result warns.
+ */
+export function importStudioSources(files: Record<string, string>, opts: { parent?: ChainSource } = {}): ImportResult {
   const warnings: string[] = [];
   const json = <T>(path: string): T | undefined => {
     const text = files[path];
@@ -66,7 +86,10 @@ export function importStudioSources(files: Record<string, string>): ImportResult
       return undefined;
     }
   };
-  const manifest = json<{ id: string; version?: string; title?: string; locale?: string; files?: Record<string, string | string[]> }>("manifest.json");
+  const manifest = json<{
+    id: string; version?: string; title?: string; locale?: string; files?: Record<string, string | string[]>;
+    chapter?: { factions?: { id: string; name?: string; role?: string }[] };
+  }>("manifest.json");
   const src = json<SrcBeats>("beats.json");
   if (!manifest || !src) throw new Error("not a studio source tree: manifest.json and beats.json are required");
   const listed = (key: string, dir: string) => {
@@ -78,8 +101,17 @@ export function importStudioSources(files: Record<string, string>): ImportResult
   const characters = listed("characters", "characters").map((p) => json<SrcCharacter>(p)).filter((c): c is SrcCharacter => !!c);
   const scenes = new Map(listed("scenes", "scenes").map((p) => json<SrcScene>(p)).filter((s): s is SrcScene => !!s).map((s) => [s.id, s]));
   const encounters = listed("encounters", "encounters").map((p) => json<SrcEncounter>(p)).filter((e): e is SrcEncounter => !!e);
-  const npcIds = new Set(characters.filter((c) => c.kind === "npc").map((c) => c.id));
-  const companionIds = new Set(characters.filter((c) => c.kind === "companion").map((c) => c.id));
+  const cont = studioContinues(files);
+  const chain = cont && opts.parent
+    ? resolveChain(opts.parent, { characters: cont.characters, flags: cont.flags, party: cont.party }, cont.runtime_dir)
+    : undefined;
+  if (chain) warnings.push(...chain.warnings);
+  else if (cont) warnings.push(`continues: previous pack ${cont.pack ?? cont.studio ?? "?"} was not loaded; carried companions and flags are missing`);
+  const carried = (chain?.info.inherited ?? []) as unknown as RtCharacter[];
+  const ownIds = new Set(characters.map((c) => c.id));
+  const npcIds = new Set([...characters.filter((c) => c.kind === "npc").map((c) => c.id), ...carried.filter((c) => c.kind === "npc" && !ownIds.has(c.id)).map((c) => c.id)]);
+  const newCompanions = characters.filter((c) => c.kind === "companion").map((c) => c.id);
+  const companionIds = new Set([...newCompanions, ...carried.filter((c) => c.kind === "companion" && !ownIds.has(c.id)).map((c) => c.id)]);
   const nameOf = (c: SrcCharacter) => c.name || c.nameEn || c.id;
   const charById = new Map(characters.map((c) => [c.id, c]));
   const resources = json<{ reputation?: { factions?: Record<string, string> } }>("rules/resources.json");
@@ -135,7 +167,9 @@ export function importStudioSources(files: Record<string, string>): ImportResult
   const language = manifest.locale ?? "zh-CN";
   const note = (text: string, where: string) => (isZh(language) ? cleanAuthorNote(text, (w) => warnings.push(`${where}: removed author notes ${w} (player text must be ${language})`)) : text);
   const drafts: BeatDraft[] = beats.map((b) => {
-    const kind = b.kind === "branch" ? (b.required === false ? "side" : "twist") : KIND[b.kind] ?? "side";
+    const mapped = b.kind === "branch" ? (b.required === false ? "side" : "twist") : KIND[b.kind] ?? "side";
+    // Nobody new to recruit: carried companions are already in the party.
+    const kind = mapped === "recruit" && newCompanions.length === 0 ? "side" : mapped;
     if (!KIND[b.kind] && b.kind !== "branch") warnings.push(`beats.${b.id}: kind "${b.kind}" mapped to "side"`);
     const path = PATH[b.path ?? "any"];
     const moral = moralOf(b.moral_die);
@@ -172,7 +206,7 @@ export function importStudioSources(files: Record<string, string>): ImportResult
       optional: b.required === false,
       location_ids: loc ? [loc] : [],
       npc_ids: [...new Set([...cast.npcs, ...nsfw.flatMap((n) => n.with.filter((w) => npcIds.has(w)))])],
-      companion_ids: kind === "recruit" ? [...companionIds] : cast.companions,
+      companion_ids: kind === "recruit" ? [...new Set([...newCompanions, ...cast.companions])] : cast.companions,
       checks,
       fights: fightFor(b),
       nsfw,
@@ -199,7 +233,11 @@ export function importStudioSources(files: Record<string, string>): ImportResult
     });
   }
 
-  const factions = [...new Set(characters.map((c) => c.faction).filter((f): f is string => !!f))].map((id) => ({ id, name: factionName(id) }));
+  const declared = (manifest.chapter?.factions ?? []).map((f) => ({
+    id: f.id, name: f.name ? f.name.replace(/[（(][^）)]*[）)]\s*$/, "").trim() : factionName(f.id),
+    ...(FACTION_FAVOURS[f.role ?? ""] ? { favours: FACTION_FAVOURS[f.role ?? ""]! } : {}),
+  }));
+  const factions = [...declared, ...[...new Set(characters.map((c) => c.faction).filter((f): f is string => !!f))].filter((id) => !declared.some((d) => d.id === id)).map((id) => ({ id, name: factionName(id) }))];
   const npcs: NpcDraft[] = characters.filter((c) => c.kind === "npc").map((c) => ({
     id: c.id, name: nameOf(c), ...(c.ancestry ? { ancestry: c.ancestry } : {}), ...(c.role && c.role !== "none" ? { role: c.role } : {}),
     ...(c.age ? { age: c.age } : {}), tags: c.tags ?? [],
@@ -225,5 +263,6 @@ export function importStudioSources(files: Record<string, string>): ImportResult
     companions,
     warnings,
   });
+  if (chain) applyChain(sheet, chain.info);
   return { sheet, warnings: sheet.warnings };
 }

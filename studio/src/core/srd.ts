@@ -1,6 +1,8 @@
 // Numeric rules tables from the 5e System Reference Document 5.1 (CC-BY-4.0).
 // See ATTRIBUTION-SRD.md at the repo root.
-import type { Ability, CR, Difficulty, Skill } from "../ir/types";
+import type { Ability, CR, Difficulty, Skill, SrdClass } from "../ir/types";
+
+export const SRD_CLASSES: readonly SrdClass[] = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"];
 
 export const ABILITIES: readonly Ability[] = ["str", "dex", "con", "int", "wis", "cha"];
 

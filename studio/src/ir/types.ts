@@ -205,7 +205,8 @@ export interface Companion {
   /** English visual description for art prompts (not shown to players). */
   appearance?: string;
   banter?: { trigger: "combat_start" | "low_hp" | "victory" | "idle" | "location_enter" | "nsfw_after"; location_id?: Id; line: Text }[];
-  recruit: { beat_id: Id; requires?: Condition };
+  /** `carried`: already in the party from an earlier chapter; nothing in this pack recruits them. */
+  recruit: { beat_id: Id; requires?: Condition; carried?: true };
   relationship_id?: Id;
   art_slot_ids?: Id[];
   nsfw_prefs?: string[];
@@ -438,7 +439,10 @@ export interface SceneNode {
   nsfw_beat_id?: Id;
   on_success?: Goto;
   on_failure?: Goto;
-  cases?: { when: Condition; goto: Goto }[];
+  /** `label`: the line the player clicks on that route (switch nodes compile to hidden-if-locked choices). */
+  cases?: { when: Condition; goto: Goto; label?: Text }[];
+  /** Switch nodes: the label of the fall-through route (`next`). */
+  default_label?: Text;
   moral_die?: MoralDie;
 }
 
@@ -556,6 +560,16 @@ export interface Manifest {
   files: Record<TableName, FileEntry>;
   assets_dir?: string;
   attribution: string;
+  /** Previous chapter this pack continues: carried characters, flags and starting party. */
+  continues?: {
+    from_pack: Id;
+    characters: Id[];
+    flags: { id: Id; default: unknown }[];
+    party: Id[];
+    /** Runtime character records copied verbatim from the previous pack. */
+    inherited: Record<string, unknown>[];
+    art?: Record<string, unknown>[];
+  };
   build?: {
     tool?: string;
     tool_version?: string;

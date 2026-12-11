@@ -20,7 +20,8 @@ import { packToFiles, zipFiles } from "../export/pack-files";
 import { runPipeline } from "../pipeline/run";
 import { STUDIO_DIR } from "../export/pack-files";
 import { validatePack } from "../ir/validate";
-import { arg, readExistingArt, readStudioModel, writeFiles } from "./fs-pack";
+import { applyChain, resolveChain } from "../chain/chain";
+import { arg, readChainSource, readExistingArt, readStudioModel, writeFiles } from "./fs-pack";
 
 /** `packs/x`, `packs/x/_studio` or `packs/x/_studio/model.json` → `packs/x`. */
 const packDir = (p: string) => (p.endsWith(".json") ? dirname(dirname(p)) : p.replace(/[/\\]_studio[/\\]?$/, ""));
@@ -63,11 +64,21 @@ async function main() {
     recorder = new RecordedClient(JSON.parse(readFileSync(llm, "utf8")), { mode: "replay" });
     client = recorder;
   }
-  const sheet = sheetPath
+  let sheet = sheetPath
     ? normalizeSheet(JSON.parse(readFileSync(sheetPath, "utf8")))
     : client && arg("analyzer") === "llm"
       ? await analyzeWithLlm(readFileSync(outline!, "utf8"), client, { seed: Number.parseInt(seed, 36) || 1 })
       : analyzeOutline(readFileSync(outline!, "utf8"));
+  const cont = sheet.meta.continues;
+  if (cont?.source && !cont.from_pack) {
+    const parent = readChainSource(join(dirname(sheetPath ?? outline!), cont.source));
+    if (parent && outline && !sheetPath && arg("analyzer") !== "llm") sheet = analyzeOutline(readFileSync(outline, "utf8"), { chain: parent });
+    else if (parent) {
+      const { info, warnings } = resolveChain(parent, { characters: cont.characters, flags: cont.flags.map((f) => f.id), party: cont.party }, cont.source);
+      sheet.warnings = sheet.warnings.filter((w) => !w.startsWith("continues:")).concat(warnings);
+      applyChain(sheet, info);
+    }
+  }
   const out = arg("out");
   const keepDir = process.argv.includes("--fresh") ? undefined : arg("keep") ? packDir(arg("keep")!) : out;
   const keep = keepDir ? readStudioModel(keepDir) : undefined;

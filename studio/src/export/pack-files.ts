@@ -75,7 +75,9 @@ export interface ExportResult {
 export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult {
   const { pack: runtime, notes } = compileRuntimePack(pack, opts);
   const style = opts.existingArt?.style ?? pack.art_style;
-  const ready = pack.tables.art_slots.filter(runtimeArt);
+  // Carried characters keep the previous chapter's slots (same prompts, same files).
+  const carriedArt = (pack.manifest.continues?.art ?? []) as unknown as ArtSlot[];
+  const ready = [...carriedArt, ...pack.tables.art_slots.filter((s) => runtimeArt(s) && !carriedArt.some((c) => c.id === s.id))];
   const pending = pack.tables.art_slots.filter((s) => !runtimeArt(s));
   if (pending.length) notes.push(`${pending.length} art slot(s) of reserved types (${[...new Set(pending.map((s) => s.type))].join(", ")}) kept in ${PENDING_ART_FILE} until the runtime loads them`);
   const art: ArtManifest = opts.existingArt

@@ -8,7 +8,8 @@ import { textOf } from "../core/ids";
 import { runPipeline } from "../pipeline/run";
 import type { PipelineResult } from "../generators/contracts";
 import type { RuntimePack } from "../runtime/types";
-import { importStudioSources, isStudioSourceTree } from "../import/studio-sources";
+import { importStudioSources, isStudioSourceTree, studioContinues } from "../import/studio-sources";
+import { chainSourceFromFiles, joinRel, subtree, type ChainSource } from "../chain/chain";
 
 /** Browser-side Studio state: everything the UI does goes through here, so it is testable without a DOM. */
 export interface Session {
@@ -24,6 +25,8 @@ export interface Session {
   keep?: Pick<Pack, "tables">;
   /** The beat sheet changed since the last generate. */
   stale: boolean;
+  /** Previous chapter's runtime pack, for outlines whose front matter says `continues:`. */
+  chain?: ChainSource;
 }
 
 export function newSession(seed = "1"): Session {
@@ -32,7 +35,7 @@ export function newSession(seed = "1"): Session {
 
 export function analyze(s: Session, text: string): BeatSheet {
   s.source = text;
-  s.sheet = analyzeOutline(text);
+  s.sheet = analyzeOutline(text, s.chain ? { chain: s.chain } : {});
   s.stale = true;
   return s.sheet;
 }
@@ -141,8 +144,13 @@ export function exportZip(s: Session): { name: string; bytes: Uint8Array } {
  * source tree (beats.json + scenes/ ...), a beat-sheet JSON, or an outline.
  * Paths are relative; a shared top folder is stripped.
  */
-export function importFiles(s: Session, files: Record<string, string>): { kind: "studio_pack" | "studio_sources" | "beat_sheet" | "outline"; warnings: string[] } {
+export function importFiles(s: Session, files: Record<string, string>): { kind: "studio_pack" | "studio_sources" | "beat_sheet" | "outline" | "chain_parent"; warnings: string[] } {
   const rel = stripCommonRoot(files);
+  if (isRuntimePack(rel)) {
+    s.chain = chainSourceFromFiles(rel);
+    if (s.source) analyze(s, s.source);
+    return { kind: "chain_parent", warnings: [] };
+  }
   const art = rel["art/art_slots.json"];
   s.existingArt = art ? (JSON.parse(art) as ArtManifest) : undefined;
   const saved = rel[`${STUDIO_DIR}/beat_sheet.json`];
@@ -152,9 +160,13 @@ export function importFiles(s: Session, files: Record<string, string>): { kind: 
     setSheet(s, JSON.parse(saved));
     return { kind: "studio_pack", warnings: [] };
   }
-  const sources = isStudioSourceTree(rel) ? rel : isStudioSourceTree(subtree(rel, "studio")) ? subtree(rel, "studio") : undefined;
-  if (sources) {
-    const { sheet, warnings } = importStudioSources(sources);
+  const prefix = studioSourcePrefix(rel);
+  if (prefix !== undefined) {
+    const sources = subtree(rel, prefix);
+    const cont = studioContinues(sources);
+    const parentFiles = cont?.runtime_dir ? subtree(rel, joinRel(prefix, cont.runtime_dir)) : {};
+    const parent = parentFiles["manifest.json"] ? chainSourceFromFiles(parentFiles) : undefined;
+    const { sheet, warnings } = importStudioSources(sources, { parent });
     s.sheet = sheet;
     s.stale = true;
     return { kind: "studio_sources", warnings };
@@ -218,8 +230,28 @@ function stripCommonRoot(files: Record<string, string>): Record<string, string> 
   return out;
 }
 
-function subtree(files: Record<string, string>, dir: string): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [p, t] of Object.entries(files)) if (p.startsWith(`${dir}/`)) out[p.slice(dir.length + 1)] = t;
-  return out;
+/**
+ * Folder of the studio/ source tree to import ("" for the root). With several (a whole packs/
+ * folder dropped), the latest chapter wins: the one no other tree `continues`.
+ */
+function studioSourcePrefix(rel: Record<string, string>): string | undefined {
+  const roots = Object.keys(rel)
+    .filter((p) => p === "beats.json" || p.endsWith("/beats.json"))
+    .map((p) => p.slice(0, -"beats.json".length).replace(/\/$/, ""))
+    .filter((d) => isStudioSourceTree(subtree(rel, d)));
+  const parents = new Set(roots.map((d) => {
+    const c = studioContinues(subtree(rel, d));
+    return c?.studio ? joinRel(d, c.studio) : "";
+  }));
+  return roots.find((d) => !parents.has(d)) ?? roots[0];
+}
+
+/** A runtime pack folder without Studio sources: loaded as the previous chapter for `continues:`. */
+function isRuntimePack(rel: Record<string, string>): boolean {
+  if (!rel["manifest.json"] || !rel["characters.json"] || rel[`${STUDIO_DIR}/beat_sheet.json`] || studioSourcePrefix(rel) !== undefined) return false;
+  try {
+    return !!(JSON.parse(rel["manifest.json"]) as { schema_version?: string }).schema_version;
+  } catch {
+    return false;
+  }
 }

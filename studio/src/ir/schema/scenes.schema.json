@@ -195,9 +195,17 @@
               },
               "goto": {
                 "$ref": "#/$defs/goto"
+              },
+              "label": {
+                "description": "Line shown on this route's choice; switch nodes compile to hidden-if-locked choices.",
+                "$ref": "common.schema.json#/$defs/text"
               }
             }
           }
+        },
+        "default_label": {
+          "description": "Switch nodes: line shown on the fall-through route.",
+          "$ref": "common.schema.json#/$defs/text"
         },
         "moral_die": {
           "$ref": "common.schema.json#/$defs/moralDie"

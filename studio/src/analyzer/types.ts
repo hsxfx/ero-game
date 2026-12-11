@@ -33,6 +33,31 @@ export interface SheetMeta {
   factions: FactionDraft[];
   /** Default player-character name (front matter `pc_name:`). */
   pc_name?: string;
+  /** This chapter continues an earlier pack; see `chain/`. */
+  continues?: ChainInfo;
+}
+
+/**
+ * Chapter chaining. The analyzer records only what the author asked for
+ * (`source`, optional character/flag/party lists); `applyChain` resolves it
+ * against the previous chapter's runtime pack and fills the rest, so a saved
+ * beat sheet rebuilds without the parent on disk.
+ */
+export interface ChainInfo {
+  /** Path to the previous chapter's runtime pack dir, relative to the outline or studio dir. */
+  source?: string;
+  /** Previous pack id; empty until resolved. */
+  from_pack: string;
+  /** Carried character ids (PC included). */
+  characters: string[];
+  /** Carried flags with the defaults the previous pack declared. */
+  flags: { id: string; default: unknown }[];
+  /** Companions in the party when the chapter starts. */
+  party: string[];
+  /** Runtime character records copied verbatim from the previous pack. */
+  inherited: Record<string, unknown>[];
+  /** Art slots of inherited characters, from the previous pack's art manifest. */
+  art?: Record<string, unknown>[];
 }
 
 export interface FactionDraft {
@@ -134,6 +159,8 @@ export interface NpcDraft {
   role?: string;
   age?: number;
   tags: string[];
+  /** Met in an earlier chapter: no introduction. */
+  existing?: boolean;
 }
 
 export interface CompanionDraft {
@@ -146,4 +173,6 @@ export interface CompanionDraft {
   leaning?: Path;
   age?: number;
   tags: string[];
+  /** Already in the party from an earlier chapter: no recruit scene or recruit choice. */
+  existing?: boolean;
 }

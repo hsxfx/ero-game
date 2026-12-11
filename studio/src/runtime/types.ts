@@ -242,6 +242,8 @@ export interface RtManifest {
     gold?: number;
     flags?: Record<string, unknown>;
     alignment?: { good_evil?: number; law_chaos?: number };
+    /** Chapter chaining: what the runtime copies from the previous chapter's save. */
+    carry?: { from_pack: string; flags: string[]; characters: string[] };
   };
   content?: string[];
   moral_die?: string;

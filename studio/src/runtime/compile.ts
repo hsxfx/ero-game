@@ -95,11 +95,12 @@ class Compiler {
       entry: { chapter: chapter.id },
       start: {
         pc: PC_ID,
-        party: [],
+        party: m.continues?.party.filter((id) => characters.some((c) => c.id === id && c.kind === "companion")) ?? [],
         inventory,
         gold: this.opts.gold ?? 10,
         flags: this.startFlags(),
         alignment: { good_evil: 0, law_chaos: 0 },
+        ...(m.continues ? { carry: { from_pack: m.continues.from_pack, flags: m.continues.flags.map((f) => f.id), characters: m.continues.characters } } : {}),
       },
       content: CONTENT_FILES,
       moral_die: `1${this.defaultDie}`,
@@ -127,9 +128,8 @@ class Compiler {
   }
 
   private startFlags(): Record<string, unknown> {
-    const out: Record<string, unknown> = {};
-    for (const f of this.t.flags) if (f.default !== false && f.default !== "" && f.default !== 0) out[f.id] = f.default;
-    return out;
+    // Every flag, defaults included: a later chapter that continues this pack reads its flag list from here.
+    return Object.fromEntries(this.t.flags.map((f) => [f.id, f.default]));
   }
 
   // ---------------------------------------------------------------- characters
@@ -164,7 +164,12 @@ class Compiler {
     const npcs = this.t.npcs.map((n) => this.npc(n));
     const companions = this.t.companions.map((c) => this.companion(c, resources));
     const monsters = this.t.bestiary.map((c) => this.monster(c));
-    return [pc, ...companions, ...npcs, ...monsters];
+    const own = [pc, ...companions, ...npcs, ...monsters];
+    // Carried characters keep their previous-chapter record (level, kit, bio); the runtime pack stays standalone.
+    const carried = new Map(((m.continues?.inherited ?? []) as unknown as RtCharacter[]).map((c) => [c.id, c]));
+    const merged = own.map((c) => carried.get(c.id) ?? c);
+    const extra = [...carried.values()].filter((c) => !own.some((o) => o.id === c.id));
+    return [...merged, ...extra];
   }
 
   private artOf(subject: string, slotIds: string[] | undefined): Record<string, string> | undefined {
@@ -417,11 +422,11 @@ class Compiler {
       const requires = [...own, ...earlier.map((r) => negate(and(r)))];
       earlier.push(own);
       const next = this.goto(sc.id, cs.goto);
-      out.push({ id: `${n.id}_case${i}`, text: this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(next ? { next } : {}) });
+      out.push({ id: `${n.id}_case${i}`, text: this.text(cs.label) || this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(next ? { next } : {}) });
     });
     const fallback = this.goto(sc.id, n.next);
     const requires = earlier.map((r) => negate(and(r)));
-    out.push({ id: `${n.id}_default`, text: this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(fallback ? { next: fallback } : {}) });
+    out.push({ id: `${n.id}_default`, text: this.text(n.default_label) || this.S.continue, ...(requires.length ? { requires } : {}), hidden_if_locked: true, ...(fallback ? { next: fallback } : {}) });
     return out;
   }
 
@@ -594,7 +599,9 @@ class Compiler {
     if (nb.mechanic.type === "choice" && nb.mechanic.approaches?.length) {
       for (const a of nb.mechanic.approaches) choices.push(make(a.id, this.text(a.label), a.check_id, a.effects, a.requires));
     } else {
-      choices.push(make(`${nb.id}_go`, this.text(nb.title), nb.mechanic.check_id, undefined));
+      // The hub already showed the title; the accept choice is the PC's move.
+      const label = this.text(this.t.checks.find((x) => x.id === nb.mechanic.check_id)?.label);
+      choices.push(make(`${nb.id}_go`, label || this.text(nb.title), nb.mechanic.check_id, undefined));
     }
     const back = this.goto(sc.id, n.next);
     const alt = nb.alternate;

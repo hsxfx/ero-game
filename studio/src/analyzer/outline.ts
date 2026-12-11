@@ -1,9 +1,10 @@
 import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
+import { applyChain, inheritedDrafts, resolveChain, type ChainSource } from "../chain/chain";
 import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
 import type {
-  BeatDraft, BeatSheet, BranchOption, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
+  BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, SheetMeta,
 } from "./types";
 
 export const ANALYZER_ID = "outline-analyzer@0.1.0";
@@ -110,6 +111,20 @@ function splitList(v: string | undefined): string[] {
   return v.split(/[\s/|+&]+/).map((x) => x.trim()).filter(Boolean);
 }
 
+const EXISTING = new Set(["existing", "returning", "已有", "老同伴", "旧识"]);
+/** `@companion(Brom, existing)` / `existing=true`: met in an earlier chapter. Strips the marker from the positionals. */
+function isExisting(tag: Tag): boolean {
+  const hit = tag.positional.some((p) => EXISTING.has(p.trim().toLowerCase())) || /^(1|true|yes|是)$/i.test(tag.kv.existing ?? "");
+  tag.positional = tag.positional.filter((p) => !EXISTING.has(p.trim().toLowerCase()));
+  return hit;
+}
+
+const idList = (v: string): string[] => v.split(/[\s,，、|]+/).map((x) => x.trim()).filter(Boolean);
+
+function chainOf(meta: SheetMeta): ChainInfo {
+  return (meta.continues ??= { from_pack: "", characters: [], flags: [], party: [], inherited: [] });
+}
+
 function parseFrontMatter(lines: string[], meta: SheetMeta): void {
   for (const line of lines) {
     const m = /^\s*([a-z_]+)\s*[:=]\s*(.+?)\s*$/i.exec(line);
@@ -127,6 +142,10 @@ function parseFrontMatter(lines: string[], meta: SheetMeta): void {
       case "themes": meta.themes = val.split(/[,，]/).map((s) => s.trim()).filter(Boolean); break;
       case "title": meta.title = val; break;
       case "pc_name": case "pc": case "protagonist": meta.pc_name = val; break;
+      case "continues": case "previous": chainOf(meta).source = val; break;
+      case "carry_characters": chainOf(meta).characters = idList(val); break;
+      case "carry_flags": chainOf(meta).flags = idList(val).map((id) => ({ id, default: false })); break;
+      case "carry_party": case "start_party": chainOf(meta).party = idList(val); break;
     }
   }
 }
@@ -317,7 +336,7 @@ function splitBeats(src: string): { title: string | undefined; front: string[]; 
  * Supported input: Markdown with `## Beat` headings and inline `@tag(...)`s, plain
  * paragraphs/list items, or a JSON BeatSheet (partial ok).
  */
-export function analyzeOutline(src: string): BeatSheet {
+export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}): BeatSheet {
   const trimmed = src.trim();
   if (trimmed.startsWith("{")) return normalizeSheet(JSON.parse(trimmed) as Partial<BeatSheet>);
 
@@ -333,6 +352,22 @@ export function analyzeOutline(src: string): BeatSheet {
   const companions = new Map<string, CompanionDraft>();
   const nameIndex = new Map<string, string>();
   const beatIds = new Set<string>();
+
+  // Carried characters are known before any tag is read, so beats can name them without redeclaring.
+  const chain = opts.chain && meta.continues
+    ? resolveChain(opts.chain, { characters: meta.continues.characters, flags: meta.continues.flags.map((f) => f.id), party: meta.continues.party }, meta.continues.source)
+    : undefined;
+  if (chain) {
+    warnings.push(...chain.warnings);
+    const seed = inheritedDrafts(chain.info);
+    for (const d of seed.npcs) { npcs.set(d.id, d); nameIndex.set(d.name.toLowerCase(), d.id); }
+    for (const d of seed.companions) { companions.set(d.id, d); nameIndex.set(d.name.toLowerCase(), d.id); }
+  }
+  /** `Name:id` wins; a bare name that matches a known (e.g. carried) character reuses its id. */
+  const charRef = (s: string, prefix: string) => {
+    const r = nameAndId(s, prefix);
+    return s.includes(":") ? r : { name: r.name, id: nameIndex.get(r.name.toLowerCase()) ?? r.id };
+  };
 
   const resolveChar = (name: string): string | undefined => {
     const n = name.trim();
@@ -363,7 +398,8 @@ export function analyzeOutline(src: string): BeatSheet {
         continue;
       }
       if (tag.type === "npc" || tag.type === "companion") {
-        const { name, id } = nameAndId(first, tag.type);
+        const existing = isExisting(tag);
+        const { name, id } = charRef(first, tag.type);
         nameIndex.set(name.toLowerCase(), id);
         if (tag.type === "npc" && !npcs.has(id) && !companions.has(id)) {
           npcs.set(id, {
@@ -372,6 +408,7 @@ export function analyzeOutline(src: string): BeatSheet {
             role: tag.kv.role ?? tag.positional[2],
             age: tag.kv.age ? parseInt(tag.kv.age, 10) : undefined,
             tags: splitList(tag.kv.tags).map((s) => slugify(s, "tag")),
+            ...(existing ? { existing: true } : {}),
           });
         } else if (tag.type === "companion" && !companions.has(id)) {
           npcs.delete(id);
@@ -385,6 +422,7 @@ export function analyzeOutline(src: string): BeatSheet {
             ...(asPath(tag.kv.leaning) ? { leaning: asPath(tag.kv.leaning) } : {}),
             age: tag.kv.age ? parseInt(tag.kv.age, 10) : undefined,
             tags: splitList(tag.kv.tags).map((s) => slugify(s, "tag")),
+            ...(existing ? { existing: true } : {}),
           });
         }
       }
@@ -423,7 +461,7 @@ export function analyzeOutline(src: string): BeatSheet {
         }
         case "npc": case "companion": {
           if (!first) break;
-          const { id: cid } = nameAndId(first, tag.type);
+          const { id: cid } = charRef(first, tag.type);
           if (companions.has(cid)) { if (!beat.companion_ids.includes(cid)) beat.companion_ids.push(cid); }
           else if (!beat.npc_ids.includes(cid)) beat.npc_ids.push(cid);
           break;
@@ -481,7 +519,7 @@ export function analyzeOutline(src: string): BeatSheet {
     warnings.push("No @branch with both heroic and evil options; the design expects mutually exclusive moral paths.");
   }
 
-  return {
+  const sheet: BeatSheet = {
     meta,
     beats,
     locations: [...locations.values()],
@@ -489,6 +527,9 @@ export function analyzeOutline(src: string): BeatSheet {
     companions: [...companions.values()],
     warnings,
   };
+  if (chain) applyChain(sheet, chain.info);
+  else if (meta.continues?.source) warnings.push(`continues: ${meta.continues.source} was not loaded; carried characters and flags are missing`);
+  return sheet;
 }
 
 /** Fill defaults on a (possibly hand-edited or JSON-imported) sheet. */

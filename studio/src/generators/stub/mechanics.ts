@@ -5,8 +5,8 @@ import { ids } from "../../pipeline/plan";
 import type { InjectedContext, SlotGenerator } from "../contracts";
 import { checkMoralTable, moralDie, nsfwMoralTable } from "./moral";
 import { DARK_TAGS, NSFW_TAG_SKILL, WARM_TAGS } from "./pools";
-import { nameOf, STUB_VERSION } from "./util";
-import { strings } from "../../i18n/strings";
+import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
+import { hashOf, strings } from "../../i18n/strings";
 
 const textOfName = (t: import("../../ir/types").Text) => textOf(t);
 
@@ -52,22 +52,27 @@ export const stubCheck: SlotGenerator<"check"> = {
     const label = req.label ?? S.skillAction(skill ?? ability);
     const npcName = npc ? nameOf(ctx, npc) : undefined;
     const factionName = (statId: string) => ctx.constraints.morality.factions.find((f) => f.reputation_stat === statId)?.name;
-    const describe = (fx: Effect[], ok: boolean) => {
-      const out = describeEach(fx);
+    const describe = (fx: Effect[], ok: boolean, i: number) => {
+      const out = describeEach(fx, i);
       const social = fx.some((e) => e.op === "relationship" || e.op === "gold" || (e.op === "stat" && e.stat !== "stamina" && e.stat !== "charm"));
       const named = out.length > 1 ? out.filter((t) => t !== S.fx.xp) : out;
-      return social ? named : [S.fx.edge(ok, `${slot.id}:${ok}`, (!!skill && (SOCIAL.includes(skill) || skill === "insight")) || ability === "cha"), ...named.filter((t) => t !== S.fx.xp)];
+      return social ? named : [S.fx.edge(ok, i, (!!skill && (SOCIAL.includes(skill) || skill === "insight")) || ability === "cha"), ...named.filter((t) => t !== S.fx.xp)];
     };
-    const describeEach = (fx: Effect[]) => fx.map((e): string => {
+    const describeEach = (fx: Effect[], i: number) => fx.map((e): string => {
       switch (e.op) {
         case "xp": return S.fx.xp;
         case "gold": return S.fx.gold(e.delta);
-        case "relationship": return npcName ? (e.delta > 0 ? S.fx.relUp(npcName) : S.fx.relDown(npcName)) : "";
+        case "relationship": return npcName ? (e.delta > 0 ? S.fx.relUp(npcName, i) : S.fx.relDown(npcName, i)) : "";
         case "stat": return S.fx.stat(e.stat, e.delta, factionName(e.stat) ? textOfName(factionName(e.stat)!) : undefined);
         case "modifier": return S.fx.modifier(e.label ? textOfName(e.label) : S.rattled, e.key, e.delta);
         default: return "";
       }
     }).filter(Boolean);
+    // Consequence lines earlier checks already use; the wording rotates until it is new to the pack.
+    const lang = ctx.constraints.language;
+    const taken = countLines(ctx.canon.all("checks").flatMap((c) => [textOf(c.success.text, lang), textOf(c.failure.text, lang)]));
+    const outcome = (ok: boolean, fx: Effect[]) =>
+      leastUsed20((i) => (ok ? S.checkOk(label, describe(fx, ok, i)) : S.checkFail(label, describe(fx, ok, i))), hashOf(`${slot.id}:${ok}`), taken);
     const record: Check = {
       id: slot.id,
       kind: skill ? "skill" : "ability",
@@ -78,8 +83,8 @@ export const stubCheck: SlotGenerator<"check"> = {
       ...(skill && ["persuasion", "deception", "performance"].includes(skill) ? { stat_bonus: ["charm"] } : {}),
       retry: "never",
       label,
-      success: { text: S.checkOk(label, describe(success, true)), effects: success },
-      failure: { text: S.checkFail(label, describe(failure, false)), effects: failure },
+      success: { text: outcome(true, success), effects: success },
+      failure: { text: outcome(false, failure), effects: failure },
       ...(slot.beat_id ? { beat_id: slot.beat_id } : {}),
       ...(req.path ? { path: req.path } : {}),
       ...(moralReq ? { moral_die: moralDie(moralReq, checkMoralTable(ctx)) } : {}),
@@ -213,7 +218,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const dc = 10 + Math.floor(intensity / 2) + Math.floor((ctx.constraints.level - 1) / 4);
     const mech: NsfwBeat["mechanic"] = { type: mechanic };
     if (mechanic === "check" || mechanic === "contest" || mechanic === "resource") {
-      checks.push(mkCheck(check_id, primary.skill, dc, mechanic === "contest" ? lead : undefined));
+      checks.push({ ...mkCheck(check_id, primary.skill, dc, mechanic === "contest" ? lead : undefined), label: S.approach(tags[0]!, who, hashOf(slot.id)) });
       mech.check_id = check_id;
     }
     if (mechanic === "choice") {
@@ -269,12 +274,17 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         failure: { text: S.altWarm.fail, effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       };
     const requires: Condition | undefined = gate_branch_id ? { branch: gate_branch_id } : req.path && req.path !== "neutral" ? { path: req.path } : undefined;
+    // Compared with the partner's name masked out, so two partners never share one title template.
+    const mask = (title: string, name: string) => title.split(name).join("\u0000");
+    const taken = new Set(ctx.canon.all("nsfw_beats").map((n) => mask(textOf(n.title, lang), n.participants.map((p) => nameOf(ctx, p)).join(S.and))));
+    const titles = S.nsfwTitles(tags, who);
+    const title = titles.find((t) => !taken.has(mask(t, who))) ?? titles[0]!;
     const record: NsfwBeat = {
       id: slot.id,
       beat_id: beat.id,
       scene_id,
       location_id: beat.location_ids[0]!,
-      title: S.nsfwTitle(tags[0]!, who),
+      title,
       summary: S.nsfwSummary(S.flavour(tags[0]!), framing === "dark", who),
       participants,
       consent: true,

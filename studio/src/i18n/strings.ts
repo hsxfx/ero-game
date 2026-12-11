@@ -16,8 +16,16 @@ export interface Strings {
   /** `i` rotates the wording per beat so scenes don't repeat each other. */
   hubPrompt(loc: string, i: number, npc?: string): string;
   moveOn(loc: string, i: number): string;
-  faceFight: string;
-  greetFallback(name: string): string;
+  /** Exit choice addressed to the beat's NPC. */
+  moveOnNpc(npc: string, loc: string, i: number): string;
+  /** Route line of a path switch: the player recalls the path they chose. */
+  recallPath(path: string, i: number): string;
+  /** Route line for players whose path skips a path-locked fight. */
+  skipFight(i: number): string;
+  /** Narration before a path-locked fight's routes. */
+  fightLooms(i: number): string;
+  faceFight(i: number): string;
+  greetFallback(name: string, i: number): string;
   recruitAsk(name: string): string;
   recruitLines: string[];
   outroMore(loc: string, i: number): string;
@@ -33,10 +41,10 @@ export interface Strings {
   /** Default check choice: an action with a stance, built from the skill. */
   skillAction(skill: string): string;
   fx: {
-    xp: string; gold(n: number): string; relUp(name: string): string; relDown(name: string): string;
+    xp: string; gold(n: number): string; relUp(name: string, i: number): string; relDown(name: string, i: number): string;
     stat(stat: string, delta: number, faction?: string): string; modifier(label: string, key: string, delta: number): string; join: string; none: string;
     /** Used when no effect names a social or stat change, so the result still says what shifted. */
-    edge(ok: boolean, seed: string, social: boolean): string;
+    edge(ok: boolean, i: number, social: boolean): string;
   };
   itWorks: string;
   itFails: string;
@@ -52,7 +60,8 @@ export interface Strings {
   branchSummary(title: string, path: string): string;
   reactPos(name: string): string;
   reactNeg(name: string): string;
-  nsfwTitle(tag: string, who: string): string;
+  /** Intimate titles in preference order: tag-specific first, then partner-rotated fallbacks; callers take the first one the pack hasn't used. */
+  nsfwTitles(tags: string[], who: string): string[];
   nsfwSummary(flavour: string, dark: boolean, who: string): string;
   /** `i` rotates the wording so partners don't share one line. */
   nsfwSuccess(who: string, i: number): string;
@@ -105,7 +114,7 @@ const SKILL_ACTION_ZH: Record<string, string> = {
 const ABILITY_ZH: Record<string, string> = { str: "力量", dex: "敏捷", con: "体质", int: "智力", wis: "感知", cha: "魅力" };
 
 export const rot = <T>(xs: T[], i: number): T => xs[((i % xs.length) + xs.length) % xs.length]!;
-const hashOf = (s: string): number => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+export const hashOf = (s: string): number => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 const TAG_ACTION_ZH: Record<string, (who: string) => string> = {
   seduction: (w) => `压低声音，凑到${w}耳边说一句只有两人懂的话。`,
@@ -138,7 +147,13 @@ const TAG_TITLE_ZH: Record<string, (who: string) => string> = {
   corruption: (w) => `哄${w}放纵一回`, power_play: (w) => `与${w}立下主从之约`, leverage: (w) => `用一夜温存换${w}的秘密`,
   flirt: (w) => `与${w}调情`, performance: (w) => `请${w}为你表演`, tender: (w) => `与${w}温存`, romance: (w) => `与${w}共度良宵`,
   devotion: (w) => `向${w}许下心意`, confession: (w) => `向${w}表白`, comfort: (w) => `留下来陪着${w}`, kiss: (w) => `吻${w}`,
+  grief: (w) => `陪${w}把旧伤说出口`, rough_tender: (w) => `任${w}粗手粗脚地把你拥紧`, slow_burn: (w) => `和${w}把没说完的话说到天亮`,
+  rooftop: (w) => `和${w}爬上屋顶吹夜风`, lighthouse: (w) => `在灯塔顶上陪${w}守夜`, temptation: (w) => `接下${w}递来的那杯酒`,
 };
+const TITLE_FALLBACK_ZH = [
+  (w: string) => `留下来陪${w}到天亮`, (w: string) => `跟${w}去没人打扰的地方`, (w: string) => `吹熄灯，把${w}拉近`,
+  (w: string) => `答应${w}今晚不走`, (w: string) => `把今夜交给${w}`, (w: string) => `与${w}共度良宵`,
+];
 
 const TAG_ZH: Record<string, [string, string]> = {
   seduction: ["引诱", "一场眼神与承诺交织的慢游戏"],
@@ -214,8 +229,31 @@ export const ZH: Strings = {
     `今晚到此为止，${loc}跑不了。`,
     `丢下一枚铜币，头也不回地离开。`,
   ], i),
-  faceFight: "拔出武器，迎上前去。",
-  greetFallback: (name) => `${name}上下打量着你。`,
+  moveOnNpc: (npc, loc, i) => rot([
+    `朝${npc}点点头，起身离开${loc}。`,
+    `把${npc}的话记在心里，先走一步。`,
+    `「改天再聊。」你冲${npc}抬了抬下巴，转身出门。`,
+    `留${npc}一个人在${loc}，你还有别处要去。`,
+    `不等${npc}再开口，你已经走到了门边。`,
+    `你没接${npc}的话茬，丢下一句「回头见」便走。`,
+  ], i),
+  recallPath: (path, i) => rot(path === "heroic" ? [
+    "你没忘记自己为什么走到这里：护住该护的人。",
+    "想起自己许下的承诺，你挺直了背。",
+    "心里那杆秤还在，你朝该站的那一边走去。",
+  ] : path === "evil" ? [
+    "你记得自己要的是什么，也记得为此付过的代价。",
+    "这一路你没心软过，今天也不打算。",
+    "别人的规矩是别人的；你只认自己开的价。",
+  ] : [
+    "你定了定神，把心思收回眼前。",
+    "深吸一口气，你迈步向前。",
+    "先看清局面，再决定站哪一边。",
+  ], i),
+  fightLooms: (i) => rot(["空气一下子绷紧了，有人的手按上了刀柄。", "对面的人慢慢围了上来。", "灯影里亮起一线刀光。"], i),
+  skipFight: (i) => rot(["这场架不归你打，你绕了过去。", "刀光留给别人，你从侧门溜走。", "你看了一眼混战，转身走另一条路。"], i),
+  faceFight: (i) => rot(["拔出武器，迎上前去。", "把同伴挡在身后，先动手的人是你。", "握紧兵刃，等对方先露破绽。", "不跟他们废话了，动手。", "深吸一口气，踏进刀光里。"], i),
+  greetFallback: (name, i) => rot([`${name}上下打量着你。`, `${name}抬眼看你，没先开口。`, `${name}朝你点了点头，等你说话。`, `${name}放下手里的活，转过身来。`], i),
   recruitAsk: (name) => `开口邀请${name}与你同行。`,
   recruitLines: ["行吧，总得有人看着你别送命。", "我正等你开口呢。", "带路吧，后背交给我。"],
   outroMore: (loc, i) => rot([
@@ -241,8 +279,8 @@ export const ZH: Strings = {
   fx: {
     xp: "你从中长了见识",
     gold: (n) => (n >= 0 ? `钱袋里多了${n}枚金币` : `你赔进去${-n}枚金币`),
-    relUp: (name) => `${name}看你的眼神暖了几分`,
-    relDown: (name) => `${name}对你冷淡下来`,
+    relUp: (name, i) => rot([`${name}看你的眼神暖了几分`, `${name}嘴角一松，算是认下了你`, `${name}往你这边挪了挪`, `${name}头一回冲你笑了笑`, `${name}把你的好记在了心里`], i),
+    relDown: (name, i) => rot([`${name}对你冷淡下来`, `${name}别过脸去，不再看你`, `${name}的语气里结了一层霜`, `${name}把这笔账记在了你头上`, `${name}退开半步，和你拉开了距离`], i),
     stat: (stat, d, faction) => {
       if (stat === "charm") return d > 0 ? "你的风采更惹人注目" : "你的魅力打了折扣";
       if (stat === "stamina") return d > 0 ? "你缓过一口气" : "你累得够呛";
@@ -254,13 +292,13 @@ export const ZH: Strings = {
     modifier: (label, key, d) => `「${label}」让你接下来的${SKILL_ZH[key.split(":")[1] ?? ""] ?? ABILITY_ZH[key.split(":")[1] ?? ""] ?? "行动"}${d > 0 ? "更顺手" : "更吃力"}`,
     join: "，",
     none: "",
-    edge: (ok, seed, social) => rot(social
+    edge: (ok, i, social) => rot(social
       ? ok
         ? ["对方的防备松动了，你抢到了先机", "对方愣了一下，随即让开了半步", "话说到了点子上，对方的眼神变了", "对方沉默片刻，终于点了头"]
         : ["对方看穿了你的意图，局面一下子僵住", "对方冷笑一声，把话头生生掐断", "话一出口你就知道说错了，对方的脸沉了下来", "对方摆摆手，再不肯多说一个字"]
       : ok
         ? ["手上稳稳当当，一切比预想的顺利", "没有人察觉，你已经得手", "你抢在最后一刻做成了，心还在怦怦跳", "动静压得极低，连自己都快听不见"]
-        : ["脚下一滑，弄出的声响让所有人都回过头来", "差了那么一点，机会从指缝间溜走", "你用力过猛，反倒把事情弄得更糟", "有人喝了一声，你只得先缩回暗处"], hashOf(seed)),
+        : ["脚下一滑，弄出的声响让所有人都回过头来", "差了那么一点，机会从指缝间溜走", "你用力过猛，反倒把事情弄得更糟", "有人喝了一声，你只得先缩回暗处"], i),
   },
   itWorks: "成功了。",
   itFails: "没能成功。",
@@ -276,7 +314,10 @@ export const ZH: Strings = {
   branchSummary: (title, path) => `${title}（${path === "heroic" ? "善之路" : path === "evil" ? "恶之路" : "中立之路"}）`,
   reactPos: (name) => `${name}点点头：「换我也会这么做。」`,
   reactNeg: (name) => `${name}皱起眉：「这笔账我记下了。」`,
-  nsfwTitle: (tag, who) => TAG_TITLE_ZH[tag]?.(who) ?? `与${who}共度良宵`,
+  nsfwTitles: (tags, who) => [
+    ...tags.map((t) => TAG_TITLE_ZH[t]?.(who)).filter((x): x is string => !!x),
+    ...TITLE_FALLBACK_ZH.map((_, k) => rot(TITLE_FALLBACK_ZH, hashOf(who) + k)(who)),
+  ],
   nsfwSummary: (flavour, dark, who) => (dark
     ? `${who}把条件摆在你面前——${flavour}。两个成年人，各取所需，答不答应全在你。`
     : `${who}的目光在你身上停了片刻——${flavour}，只等你一句话。`),
@@ -374,8 +415,16 @@ export const EN: Strings = {
   you: "you",
   hubPrompt: (loc, i, npc) => rot(npc ? [`${npc} waits for you to speak; the noise of ${loc} fades.`, `${npc} watches you, weighing you up.`] : [`Lamplight wavers across ${loc}; every corner hides a word unsaid.`, `${loc} is quiet. Too quiet.`], i),
   moveOn: (loc, i) => rot([`Leave ${loc} behind for now.`, `Nod to the shadows and slip out of ${loc}.`, `You've heard enough. Walk away.`, `Flip a copper on the table and go.`], i),
-  faceFight: "Face what's coming.",
-  greetFallback: (name) => `${name} looks you over.`,
+  moveOnNpc: (npc, loc, i) => rot([`Nod to ${npc} and leave ${loc}.`, `Keep ${npc}'s words in mind and go.`, `"Another time," you tell ${npc}, and walk out.`, `Leave ${npc} to ${loc}; you have elsewhere to be.`], i),
+  recallPath: (path, i) => rot(path === "heroic"
+    ? ["You remember why you came: to protect the people who need it.", "You think of the promise you made and stand a little straighter."]
+    : path === "evil"
+      ? ["You remember what you're after, and what it has already cost.", "You haven't gone soft so far. Today won't be the day."]
+      : ["You steady yourself and look at what's in front of you.", "One breath, and you step forward."], i),
+  fightLooms: (i) => rot(["The air tightens; a hand drifts to a hilt.", "They start to close in.", "Steel glints in the lamplight."], i),
+  skipFight: (i) => rot(["This fight isn't yours; you go around it.", "You leave the blades to others and slip past."], i),
+  faceFight: (i) => rot(["Face what's coming.", "Step in front of your companions and strike first.", "Grip your weapon and wait for an opening."], i),
+  greetFallback: (name, i) => rot([`${name} looks you over.`, `${name} glances up and waits.`, `${name} nods and lets you speak first.`], i),
   recruitAsk: (name) => `Ask ${name} to join you.`,
   recruitLines: ["Fine. Someone has to keep you alive.", "I was hoping you'd ask.", "Lead on — I'll watch your back."],
   outroMore: (loc, i) => rot([`${loc}'s door swings shut behind you; the night is long.`, `You turn what you heard over in your head and keep walking.`, `The noise of ${loc} fades behind you.`], i),
@@ -391,15 +440,15 @@ export const EN: Strings = {
   fx: {
     xp: "you learn from it",
     gold: (n) => (n >= 0 ? `${n} gold richer` : `${-n} gold poorer`),
-    relUp: (name) => `${name} warms to you`,
-    relDown: (name) => `${name} cools toward you`,
+    relUp: (name, i) => rot([`${name} warms to you`, `${name} almost smiles`, `${name} will remember the favour`], i),
+    relDown: (name, i) => rot([`${name} cools toward you`, `${name} looks away`, `${name} won't forget this`], i),
     stat: (stat, d, faction) => (faction ? `${faction} ${d > 0 ? "thinks better of you" : "marks it against you"}` : `${SKILL_EN(stat)} ${d > 0 ? "rises" : "drops"}`),
     modifier: (label, key, d) => `"${label}" makes your next ${SKILL_EN(key.split(":")[1] ?? "action")} ${d > 0 ? "easier" : "harder"}`,
     join: "; ",
     none: "",
-    edge: (ok, seed, social) => rot(social
+    edge: (ok, i, social) => rot(social
       ? ok ? ["their guard drops and you seize the initiative", "they hesitate, then give a little ground", "that lands; something changes in their eyes"] : ["they see through you and the moment hardens", "a cold laugh cuts you off", "they wave you away and won't say another word"]
-      : ok ? ["steady hands; it goes better than planned", "nobody notices a thing", "you make it with a heartbeat to spare"] : ["a slip, a noise, and every head turns your way", "so close, and the chance slides away", "you push too hard and make it worse"], hashOf(seed)),
+      : ok ? ["steady hands; it goes better than planned", "nobody notices a thing", "you make it with a heartbeat to spare"] : ["a slip, a noise, and every head turns your way", "so close, and the chance slides away", "you push too hard and make it worse"], i),
   },
   itWorks: "It works.",
   itFails: "It doesn't work.",
@@ -415,7 +464,10 @@ export const EN: Strings = {
   branchSummary: (title, path) => `${title}. (${path} path)`,
   reactPos: (name) => `${name} nods. "I'd have done the same."`,
   reactNeg: (name) => `${name} frowns. "I won't forget this."`,
-  nsfwTitle: (tag, who) => `${SKILL_EN(tag).replace(/\b\w/g, (c) => c.toUpperCase())} with ${who}`,
+  nsfwTitles: (tags, who) => [
+    ...tags.map((t) => `${SKILL_EN(t).replace(/\b\w/g, (c) => c.toUpperCase())} with ${who}`),
+    `Stay with ${who} until dawn`, `Find somewhere quiet with ${who}`, `Blow out the lamp and pull ${who} close`,
+  ],
   nsfwSummary: (flavour, dark, who) => (dark ? `${who} lays out the terms: ${flavour}. Two adults, each after something; the answer is yours.` : `${who}'s gaze lingers on you: ${flavour}. One word from you is all it takes.`),
   nsfwSuccess: (who, i) => rot([`${who} doesn't pull away; the night grows long.`, `${who} dims the lamp with a low laugh; after tonight nothing is quite the same.`, `${who} won't let go of your hand until dawn.`], i),
   nsfwFailure: (who, i) => rot([`${who} stills your hand and shakes their head: "Not tonight." Kind, but final.`, `${who} steps back with a smile: "You haven't convinced me yet."`], i),

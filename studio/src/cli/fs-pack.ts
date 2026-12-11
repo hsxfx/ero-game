@@ -4,6 +4,7 @@ import { modelToPack, PENDING_ART_FILE, STUDIO_DIR, type StudioModel } from "../
 import type { ArtManifest, Pack } from "../ir/types";
 import type { RtManifest, RuntimePack } from "../runtime/types";
 import { RUNTIME_COLLECTIONS } from "../runtime/types";
+import type { ChainSource } from "../chain/chain";
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Record<string, unknown>;
 
@@ -24,6 +25,14 @@ export function readRuntimeDir(dir: string): { pack: RuntimePack; docs: Record<s
   const art = readExistingArt(dir);
   if (art) docs["art/art_slots.json"] = art;
   return { pack, docs };
+}
+
+/** The previous chapter's runtime pack for chaining, or undefined when the folder has no manifest. */
+export function readChainSource(dir: string): ChainSource | undefined {
+  if (!existsSync(join(dir, "manifest.json"))) return undefined;
+  const { pack, docs } = readRuntimeDir(dir);
+  const art = docs["art/art_slots.json"] as ArtManifest | undefined;
+  return { pack, ...(art ? { art } : {}) };
 }
 
 /** Reopen the Studio model saved next to an exported pack, if there is one. */

@@ -100,7 +100,8 @@
           "additionalProperties": false,
           "properties": {
             "beat_id": { "$ref": "common.schema.json#/$defs/id" },
-            "requires": { "$ref": "common.schema.json#/$defs/condition" }
+            "requires": { "$ref": "common.schema.json#/$defs/condition" },
+            "carried": { "const": true, "description": "Already in the party from an earlier chapter (manifest.continues); no recruit scene." }
           }
         },
         "relationship_id": { "$ref": "common.schema.json#/$defs/id", "description": "PC↔companion relationship track." },

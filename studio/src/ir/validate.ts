@@ -116,7 +116,7 @@ export function validatePack(pack: Pack): ValidationReport {
     need("relationships", c.relationship_id, `${p}.relationship_id`);
     needAll("art_slots", c.art_slot_ids, `${p}.art_slot_ids`);
     c.banter?.forEach((b, i) => need("locations", b.location_id, `${p}.banter[${i}].location_id`));
-    if (!t.scenes.some((s) => s.nodes.some((n) =>
+    if (!c.recruit.carried && !t.scenes.some((s) => s.nodes.some((n) =>
       [...(n.effects ?? []), ...(n.choices ?? []).flatMap((ch) => ch.effects ?? [])]
         .some((e) => e.op === "companion" && e.companion === c.id && e.action === "join")))) {
       warn("unrecruitable", p, "no scene effect recruits this companion");

@@ -142,7 +142,7 @@ export const stubCompanion: SlotGenerator<"companion"> = {
       motivation: fill(rng.pick(S.motivations), { loc: isZh(lang) ? "边境" : "border" }),
       banter: (["combat_start", "low_hp", "victory", "nsfw_after"] as const).map((trigger) => ({ trigger, line: rng.pick(S.banter[trigger]) })),
       alignment: { lean: draft.leaning ?? "neutral", tags: draft.leaning === "heroic" ? ["good"] : draft.leaning === "evil" ? ["evil"] : [] },
-      recruit: { beat_id: recruit_beat_id },
+      recruit: { beat_id: recruit_beat_id, ...(draft.existing ? { carried: true as const } : {}) },
       relationship_id: ids.relPc(slot.id),
       art_slot_ids: [ids.art(slot.id, "portrait"), ids.art(slot.id, "bust"), ids.art(slot.id, "full")],
       nsfw_prefs: nsfw_tags,

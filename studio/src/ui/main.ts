@@ -22,7 +22,7 @@ const MECHANIC_ZH: Record<NsfwMechanicType, string> = { choice: "选择", check:
 const DIFFICULTY_ZH: Record<Difficulty, string> = { easy: "简单", medium: "中等", hard: "困难", deadly: "致命" };
 const FRAMING_ZH: Record<NsfwFraming, string> = { warm: "温情", dark: "暗黑（双方自愿）" };
 const ROLE_ZH: Record<string, string> = { accept: "接受", refuse: "拒绝", alternate: "另辟蹊径" };
-const IMPORT_ZH: Record<string, string> = { studio_pack: "Studio 导出包", studio_sources: "studio/ 源目录", beat_sheet: "节拍表", outline: "大纲" };
+const IMPORT_ZH: Record<string, string> = { studio_pack: "Studio 导出包", studio_sources: "studio/ 源目录", beat_sheet: "节拍表", outline: "大纲", chain_parent: "上一章（供 continues: 继承角色与旗标）" };
 
 const session = newSession("1");
 const open = new Set<string>();
