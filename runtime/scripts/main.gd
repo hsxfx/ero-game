@@ -365,7 +365,7 @@ func _enter_chapter() -> void:
 	dialogue.visible = false
 	combat.abandon()
 	shop_panel.visible = false
-	var cc := root_ui.get_node_or_null("ChapterComplete")
+	var cc := root_ui.get_node_or_null("ChapterComplete")  # zh-ok: node name
 	if cc != null:
 		cc.queue_free()
 	dialogue.bind(Game.runner, Game.pack)
