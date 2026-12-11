@@ -7,6 +7,8 @@ extends RefCounted
 ## A bare id (no variant) means the subject's default for that slot.
 ## Fallback order: exact variant -> slot default variant -> (token only) the subject's portrait ->
 ## `full` of the same subject cropped (bust/portrait/token) -> procedural color-block placeholder.
+## A pack that continues another (manifest `start.carry.from_pack`) gets that pack's art as `parent`:
+## ids this pack can't satisfy resolve there, so inherited characters keep their art.
 ## Never fails hard.
 
 const SCHEMA := "ero-game.art_slots/1"
@@ -25,6 +27,7 @@ var slots := {}
 var errors: Array[String] = []
 var warnings: Array[String] = []
 var _tex_cache := {}
+var parent: ArtResolver = null
 
 
 static func load_dir(pack_dir: String) -> ArtResolver:
@@ -102,6 +105,23 @@ func _default_slot(subject: String, type: String) -> Dictionary:
 ## Returns {"path", "slot", "fallback", "crop" (Rect2, normalized; empty when none), "placeholder_color"}.
 ## fallback: "exact" | "default" | "portrait" (token only) | "crop_full" | "placeholder".
 func resolve(slot_id: String) -> Dictionary:
+	var own := _resolve_own(slot_id)
+	if own.fallback == "placeholder" and parent != null:
+		var inherited := parent.resolve(slot_id)
+		if inherited.fallback != "placeholder":
+			return inherited
+	return own
+
+
+## True when this pack (or its parent) declares the slot id or any slot of that subject and type.
+func declares(slot_id: String) -> bool:
+	var id := parse_id(slot_id)
+	if slots.has(slot_id) or (not id.is_empty() and slots.values().any(func(s): return str(s.get("subject", "")) == id.subject and str(s.get("type", "")) == id.type)):
+		return true
+	return parent != null and parent.declares(slot_id)
+
+
+func _resolve_own(slot_id: String) -> Dictionary:
 	var id := parse_id(slot_id)
 	var out := {"id": slot_id, "path": "", "slot": {}, "fallback": "placeholder", "crop": Rect2(), "placeholder_color": ""}
 	var exact: Dictionary = slots.get(slot_id, {})

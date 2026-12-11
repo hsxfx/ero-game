@@ -828,7 +828,11 @@
     }
    ],
    "multiattack": 2,
-   "srd": "Thug (SRD 5.1)"
+   "srd": "Thug (SRD 5.1)",
+   "art": {
+    "portrait": "gorrick.portrait",
+    "token": "gorrick.token"
+   }
   },
   {
    "id": "cellar_rat",
@@ -934,7 +938,11 @@
      "type": "passive"
     }
    ],
-   "srd": "Guard (SRD 5.1)"
+   "srd": "Guard (SRD 5.1)",
+   "art": {
+    "portrait": "faelan.portrait",
+    "token": "faelan.token"
+   }
   }
  ]
 }

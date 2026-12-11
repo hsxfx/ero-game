@@ -9,7 +9,7 @@
 //   node tools/art-pipeline/art.mjs sync      <pack>
 //   node tools/art-pipeline/art.mjs check     <pack>
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +21,8 @@ import {
 const here = dirname(fileURLToPath(import.meta.url));
 const DOCS = resolve(here, '../../docs/art-slots.md');
 const UPSCALE = 'lanczos,unsharp=3:3:0.3';
+// realesrgan-ncnn-vulkan binary (models dir next to it). Upscales go through it, then Lanczos to the exact size.
+const ESRGAN = process.env.ART_ESRGAN && existsSync(process.env.ART_ESRGAN) ? process.env.ART_ESRGAN : null;
 // 256 px token; the portrait disc (radius `inner`) sits under the ring's inner edge (radius 109).
 // zoom/top: square crop of the portrait (fraction of width, offset from the top) that keeps the face.
 const TOKEN = { size: 256, inner: 111, zoom: 0.72, top: 0.04 };
@@ -46,7 +48,7 @@ const state = loadPack(packDir, flags.docs ? resolve(flags.docs) : DOCS);
 const save = () => {
   if (flags['dry-run']) return;
   writeFileSync(state.paths.manifest, canonicalJson(state.manifest));
-  writeFileSync(state.paths.requests, canonicalJson(state.requests));
+  if (existsSync(dirname(state.paths.requests))) writeFileSync(state.paths.requests, canonicalJson(state.requests));
   writeFileSync(state.paths.candidates, canonicalJson(state.candidates));
 };
 const prompt = (id) => renderPrompt(findSlot(state, id), state.templates, state.fieldsDoc, slotsById(state));
@@ -99,7 +101,16 @@ switch (cmd) {
       const [w, h] = String(flags.resize).split('x').map(Number);
       tmp = mkdtempSync(join(tmpdir(), 'art-'));
       const out = join(tmp, `out.${ext}`);
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', resolve(imageArg), '-vf', `scale=${w}:${h}:flags=${UPSCALE}`, '-q:v', '2', out]);
+      let src = resolve(imageArg);
+      let filter = UPSCALE;
+      const [sw, sh] = imageSize(srcBuf);
+      if (ESRGAN && (w > sw || h > sh)) {
+        const scale = Math.max(w / sw, h / sh) > 2 ? 4 : 2;
+        src = join(tmp, 'sr.png');
+        execFileSync(ESRGAN, ['-i', resolve(imageArg), '-o', src, '-n', scale === 4 ? 'realesrgan-x4plus-anime' : 'realesr-animevideov3', '-s', String(scale)], { stdio: 'ignore' });
+        filter = 'lanczos';
+      }
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', `scale=${w}:${h}:flags=${filter}`, '-q:v', '2', out]);
       buf = readFileSync(out);
     }
     const slot = applyPick(state, {
@@ -121,7 +132,12 @@ switch (cmd) {
     const ring = flags.ring ?? die('--ring party|enemy (the token_ring_<name>.ui slot)');
     const byId = slotsById(state);
     const portrait = byId.get(`${subject}.portrait`);
-    const frame = byId.get(`token_ring_${ring}.ui`);
+    let frame = byId.get(`token_ring_${ring}.ui`);
+    let frameDir = packDir;
+    if (frame?.status !== 'selected' && state.parentDir) {
+      frameDir = state.parentDir;
+      frame = slotsById(loadPack(frameDir, flags.docs ? resolve(flags.docs) : DOCS)).get(`token_ring_${ring}.ui`);
+    }
     if (portrait?.status !== 'selected') die(`${subject}.portrait is not selected`);
     if (frame?.status !== 'selected') die(`token_ring_${ring}.ui is not selected`);
     const id = `${subject}.token`;
@@ -132,7 +148,7 @@ switch (cmd) {
     const tmp = mkdtempSync(join(tmpdir(), 'token-'));
     const out = join(tmp, 'token.png');
     const { size: d, inner, zoom, top } = TOKEN;
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(packDir, 'art', portrait.file), '-i', join(packDir, 'art', frame.file), '-filter_complex',
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(packDir, 'art', portrait.file), '-i', join(frameDir, 'art', frame.file), '-filter_complex',
       `[0]crop=iw*${zoom}:iw*${zoom}:(iw-iw*${zoom})/2:ih*${top},scale=${inner * 2}:${inner * 2}:flags=lanczos,format=rgba,` +
       `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(${inner}-hypot(X-${inner},Y-${inner}),0,1)'[p];` +
       `color=c=black@0:s=${d}x${d}:d=1,format=rgba[bg];[bg][p]overlay=${d / 2 - inner}:${d / 2 - inner}[b];[b][1]overlay=0:0,format=rgba`,

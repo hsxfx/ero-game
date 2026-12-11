@@ -250,8 +250,7 @@ static func art_warnings(m: Dictionary, art: ArtResolver) -> Array[String]:
 		if id.is_empty() or not id.type in ArtResolver.TYPES:
 			out.append("%s: '%s' is not a slot id (<subject>.<type>[.<variant>])" % r)
 			continue
-		var declared := art.slots.values().any(func(s): return str(s.get("subject", "")) == id.subject and str(s.get("type", "")) == id.type)
-		if not art.slots.has(r[1]) and not declared:
+		if not art.declares(r[1]):
 			out.append("%s: art slot %s not declared in art_slots.json" % r)
 	for sid in art.slots:
 		var s: Dictionary = art.slots[sid]

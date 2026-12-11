@@ -11,10 +11,10 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | 类型 | 用途 | 规格 |
 | --- | --- | --- |
 | `portrait` 头像 | 对话框头像、队伍栏、存档 | 1:1，1024×1024 |
-| `bust` 半身 | 对话立绘 | 3:4，864×1152，头到腰 |
-| `full` 全身 | 全身立绘、角色面板 | 3:4，864×1152，头到脚 |
-| `scene_bg` 背景 | 场景背景，画面中不出现人物 | 16:9，1920×1080 |
-| `cg` 事件图 | 关键剧情、恋爱／成人剧情 | 16:9，1920×1080 |
+| `bust` 半身 | 对话立绘 | 3:4，1296×1728，头到腰 |
+| `full` 全身 | 全身立绘、角色面板 | 3:4，1296×1728，头到脚 |
+| `scene_bg` 背景 | 场景背景，画面中不出现人物 | 16:9，2560×1440 |
+| `cg` 事件图 | 关键剧情、恋爱／成人剧情 | 16:9，2560×1440 |
 | `ui` 界面 | 标题画面、对话框、状态图标、头像框 | 透明 PNG，图标 256×256 |
 | `token` 战斗头像 | 队友与敌人的圆形战斗头像 | 256×256 透明 PNG，由头像自动生成 |
 | `icon` 图标 | 物品图标、地图热点标记 | 256×256 透明 PNG |
@@ -55,10 +55,10 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | Type | Purpose | Aspect | Master size (px) | Framing | Background |
 | --- | --- | --- | --- | --- | --- |
 | `portrait` | Dialogue box face, party HUD, save slots | 1:1 | 1024×1024 (min 512) | Head + top of shoulders, face centered, eyes ~40% from top | Flat neutral or transparent |
-| `bust` | Dialogue / VN standing-in-scene | 3:4 | 864×1152 (min 768×1024) | Head to waist, slight three-quarter view | Flat neutral or transparent |
-| `full` | Full-body sprite, character sheet, party screen | 3:4 | 864×1152 (min 768×1024) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
-| `scene_bg` | Location background behind sprites | 16:9 | 1920×1080 target (candidates 1280×720 accepted) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
-| `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 1920×1080 (candidates 1280×720 upscaled) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
+| `bust` | Dialogue / VN standing-in-scene | 3:4 | 1296×1728 (min 768×1024; older picks 864×1152) | Head to waist, slight three-quarter view | Flat neutral or transparent |
+| `full` | Full-body sprite, character sheet, party screen | 3:4 | 1296×1728 (min 768×1024; older picks 864×1152) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
+| `scene_bg` | Location background behind sprites | 16:9 | 2560×1440 target (older picks 1920×1080) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
+| `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 2560×1440 (older picks 1920×1080) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
 | `ui` | Title screen, dialogue frame, icons | any | Title 1920×1080 jpg; frames/icons transparent PNG (icons 256×256) | Frames carry `nine_slice` = [left, top, right, bottom] px | Transparent (generated on #00FF00, keyed) |
 | `token` | Round combat token for party members and enemies | 1:1 | 256×256 transparent PNG | Face disc inside a ring frame (`token_ring_party.ui` / `token_ring_enemy.ui`); built from the portrait | Transparent |
 | `icon` | Inventory items and map hotspot markers | 1:1 | 256×256 transparent PNG | Object centered, ~10% margin | Transparent (generated on #00FF00, keyed) |
@@ -189,10 +189,14 @@ adult block verbatim; they encode the art bible.
 
 **Style block (characters)** — `STYLE_CHAR`:
 
-> Modern anime gacha-game character art. Very clean thin lineart, flat cel
-> shading with two soft shadow tones like clean masks, minimal texture, soft
-> pastel-leaning palette, subtle soft rim light. Cute stylized proportions about
-> 6 heads tall with a slightly larger head, soft rounded shapes.
+> Polished high-end anime gacha-game character art, finished splash-art
+> quality. Clean thin lineart with fine detail, cel shading with two soft
+> shadow tones cut like clean masks plus gentle highlights, layered outfit with
+> visible fabric, leather and metal materials, trims, stitching, buckles and
+> small accessories, richly rendered eyes with catchlights, soft warm key light
+> on the face and a subtle colored rim light. Soft pastel-leaning palette.
+> Stylized proportions about 6.5 heads tall with a slightly larger head, soft
+> rounded shapes.
 
 **Adult block** — `ADULT`:
 
@@ -201,9 +205,12 @@ adult block verbatim; they encode the art bible.
 
 **Style block (backgrounds)** — `STYLE_BG`:
 
-> Anime visual novel background, clean and simplified. Clean flat-shaded anime
-> background style with simple soft gradients and clean shape blocks, reduced
-> fine texture and clutter, soft pastel palette.
+> Polished anime visual novel background, finished key-art quality. Clean
+> painted anime background style with soft gradients and clean shape blocks,
+> rich environmental storytelling props, layered depth (foreground framing,
+> midground set, distant background), atmospheric light: volumetric light
+> shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft
+> pastel-leaning palette, less contrast than the characters.
 
 ### `character_full`
 
@@ -261,9 +268,11 @@ mask-like shadow tones. No text.
 Use the selected `scene_bg` as the reference image:
 
 ```
-Same location, same building, same composition and same clean flat-shaded
+Same location, same building, same composition and same polished painted
 anime background style as the reference image, but at {time_of_day}:
-{lighting}. Open foreground for character sprites. No people, no text.
+{lighting}. Keep every prop; add atmosphere for that time (light shafts,
+lantern glow, haze or mist). Open foreground for character sprites. No people,
+no text.
 ```
 
 ### `cg`
@@ -314,7 +323,18 @@ builds `<subject>.token` from the selected `<subject>.portrait` (square crop
 from the top, 72% of the width, as a disc of radius 111 px) under the
 `token_ring_<ring>.ui` frame, as a 256×256 transparent PNG. Re-run it after a
 portrait changes. The runtime falls back to the portrait when a token is
-missing.
+missing. If the pack has no selected ring frame, the command uses the ring from
+the pack it continues (`studio/manifest.json` `continues.pack`).
+
+### Continued packs (art inheritance)
+
+A chapter that continues an earlier one (`start.carry.from_pack` in the runtime
+manifest) only declares new cast, locations and CGs. The runtime resolver
+checks the pack's own slots first, then the parent pack's: in chapter 2,
+`ivette.portrait` comes from `packs/ch02_ashen_ford/art/` and `wren.portrait.smile`
+from `packs/ch01_elven_border_tavern/art/`. Slots declared by the parent do not
+count as "not declared" art warnings. Re-declare a slot in the child pack only
+to override it for that chapter.
 
 ### Species traits (Chapter 1)
 
@@ -358,7 +378,7 @@ into 256×256 transparent icons before `pick`:
 ```bash
 node tools/art-pipeline/art.mjs prompt packs/ch01_elven_border_tavern tavern_cellar.scene_bg
 node tools/art-pipeline/art.mjs pick packs/ch01_elven_border_tavern tavern_cellar.scene_bg \
-  <media>/candidates/bg_tavern_cellar_v1.jpg --resize 1920x1080
+  <media>/candidates/bg_tavern_cellar_v1.jpg --resize 2560x1440
 node tools/art-pipeline/art.mjs pick packs/ch01_elven_border_tavern tamsin.portrait.sad \
   <media>/candidates/tamsin_portrait_sad_v1.jpg --adult-verified
 ```
@@ -369,8 +389,14 @@ so editing a template here changes the next render. Template choice: a
 custom `prompt_template` on the slot wins; otherwise a variant whose bare slot
 is selected uses `expression_variant` / `scene_bg_time_variant` (with the bare
 slot's file as reference), and anything else uses `character_<type>` or
-`scene_bg`. `--resize` uses the same Lanczos + light unsharp upscale as the
-existing 1080p backgrounds (needs `ffmpeg`).
+`scene_bg`. `--resize` needs `ffmpeg`. With `ART_ESRGAN` set to a
+[realesrgan-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
+binary (its `models/` next to it; a CPU Vulkan driver such as lavapipe works,
+about 35 s per 1280×720 image), upscales go through Real-ESRGAN
+(`realesr-animevideov3` ×2, `realesrgan-x4plus-anime` above ×2), then Lanczos to
+the exact size. Without it, Lanczos + light unsharp. Use the ESRGAN path for
+the 2560×1440 and 1296×1728 targets; the generator outputs 1280×720 and
+864×1152.
 
 Template fields come from `art/prompt_fields.json`:
 

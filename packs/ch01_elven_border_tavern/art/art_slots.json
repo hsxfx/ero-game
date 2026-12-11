@@ -2318,6 +2318,115 @@
       "prompt_template": "icon",
       "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
       "label": "黑布信物"
+    },
+    {
+      "id": "inn_room.scene_bg.night",
+      "subject": "inn_room",
+      "type": "scene_bg",
+      "variant": "night",
+      "status": "selected",
+      "file": "bg/inn_room__scene_bg__night__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 13: rest / wren_room / companion nights.",
+      "label": "客房（夜）"
+    },
+    {
+      "id": "tavern_exterior.scene_bg.dawn",
+      "subject": "tavern_exterior",
+      "type": "scene_bg",
+      "variant": "dawn",
+      "status": "selected",
+      "file": "bg/tavern_exterior__scene_bg__dawn__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg_time_variant",
+      "notes": "Round 13: aldina_oath / hero_end.",
+      "label": "银枝酒馆（清晨）"
+    },
+    {
+      "id": "old_tunnel.scene_bg",
+      "subject": "old_tunnel",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/old_tunnel__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 13: location had no background of its own.",
+      "label": "老地道"
+    },
+    {
+      "id": "thornveil_jail.scene_bg",
+      "subject": "thornveil_jail",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/thornveil_jail__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 13: location had no background of its own.",
+      "label": "荆幕镇牢房"
+    },
+    {
+      "id": "thornveil_square.scene_bg",
+      "subject": "thornveil_square",
+      "type": "scene_bg",
+      "variant": "default",
+      "status": "selected",
+      "file": "bg/thornveil_square__scene_bg__v1.jpg",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt_template": "scene_bg",
+      "notes": "Round 13: location had no background of its own.",
+      "label": "母灯广场"
+    },
+    {
+      "id": "aldina.token",
+      "subject": "aldina",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/aldina/aldina__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/aldina/aldina__portrait__v2.jpg with ui/token_ring_party__ui__v1.png.",
+      "label": "阿尔蒂娜",
+      "ring": "party"
+    },
+    {
+      "id": "nyx.token",
+      "subject": "nyx",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/nyx/nyx__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/nyx/nyx__portrait__v2.jpg with ui/token_ring_party__ui__v1.png.",
+      "label": "妮克丝",
+      "ring": "party"
     }
   ]
 }

@@ -175,3 +175,27 @@ onto cast that is already drawn.
 | `<subject>.token` ×10 | **Built** with `art.mjs token` | Party: pc_default, lyria, brom, wren. Enemies (every chapter 1 encounter monster): bandit, thug, gorrick, cellar_rat, guard, faelan |
 | `icons_items_v1`, `icon_potion_healing_v1` | **Selected** → 5 item icons | smuggler_token, guard_badge, buyer_ledger, oswin_ledger (from PR #15), potion_healing |
 | `icons_hotspots_v1` | **Selected** → 4 hotspot markers | `hotspot_{npc,object,door,hostile}.icon`, all on a matching gold-rim badge |
+
+## Round 13 — Chapter 2 cast and scenes, chapter 1 scene coverage, finish upgrade
+
+All picks use the upgraded finish styles (splash-art characters, atmospheric
+backgrounds) and Real-ESRGAN upscaling: full and bust at 1296×1728, scene
+backgrounds and CGs at 2560×1440.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `ivette_full_v1`–`v5` | Rejected | c2 had elf ears (Lyria reference leak); c5 had a floating second pole; the rest used the older outline look |
+| `ivette_full_v6` | **Selected** | Round human ears, red bandana, rope scars, teal sash, pole and short bow |
+| `mordrey_full_v1`/`v2`, `natalia_full_v1`/`v2` | Rejected | Older outline look, off the upgraded finish |
+| `mordrey_full_v3`, `natalia_full_v3`, `corin_full_v1` | **Selected** | Mordrey's single black glove is on his left hand |
+| `{mordrey,ivette,natalia}_bust_v2`, `{mordrey,ivette,natalia,corin}_portrait_*` | **Selected** | Drawn from the selected fulls |
+| `{ivette,natalia}_portrait_{smile,blush,annoyed,sad,surprised}_v1` | **Selected** | Full six-expression set, same face and outfit |
+| `hook_dorn_portrait_v1`, `warden_sergeant_portrait_v1` | **Selected** | New enemy looks (hook on the left hand; elven heron-crest sergeant) |
+| `{ivette,hook_dorn,warden_sergeant}.token` | **Built** | Ivette on the party ring; the two enemies on the enemy ring (ring frames inherited from chapter 1) |
+| `ford_docks_v1` | Rejected | Motor tug in the harbour: anachronistic |
+| ch02 backgrounds `v1`/`v2` (outline round) | Rejected | Re-rolled in the atmospheric style |
+| `river_barge` c1, `toll_house` c3, `ford_docks` c4, `barge_cabin` c3, `toll_warehouse` c3, `ashen_ford` c3 | **Selected** | One scene background per visited chapter 2 location |
+| `ford_docks.scene_bg.night`, `ashen_ford.scene_bg.dawn` | **Selected** | Same layout as the day picks |
+| `{wren_cabin_night,ivette_river_night,natalia_ledger_night}.cg` | **Selected** (suggestive, consensual, clothed) | Their `.cg.explicit` slots stay `needed`: this lane does not generate explicit images |
+| ch01 `inn_room.scene_bg.night`, `tavern_exterior.scene_bg.dawn`, `old_tunnel.scene_bg`, `thornveil_jail.scene_bg`, `thornveil_square.scene_bg` | **Selected** | Fill chapter 1 locations that had no background; wired into the room, dawn-oath, tunnel-chase, jail and ending nodes |
+| ch01 `aldina.token`, `nyx.token` | **Built** | Party ring |

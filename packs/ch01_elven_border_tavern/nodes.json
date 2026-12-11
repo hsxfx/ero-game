@@ -3989,7 +3989,7 @@
   {
    "id": "s04_evening__rest",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "房间在树的二层，窗外就是结界灯的青光。床铺是苔藓和羊毛的，软得不像话。\n青光透过眼皮，像有人在很远的地方提着灯走来走去。你闭上眼睛。",
    "choices": [
     {
@@ -9221,7 +9221,7 @@
   {
    "id": "s07_aftermath__hero_end",
    "type": "end",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_square.scene_bg",
    "text": "第一章完。荆幕镇的结界灯重新亮起，而你——一个人类——的名字第一次被精灵们记进了歌里。",
    "tags": [
     "chapter_complete"
@@ -9237,7 +9237,7 @@
   {
    "id": "s07_aftermath__hero_end_pyrrhic",
    "type": "end",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_square.scene_bg",
    "text": "第一章完。你输了一场仗，但还没输掉这片林子。",
    "tags": [
     "chapter_complete"
@@ -10025,7 +10025,7 @@
   {
    "id": "s07_aftermath__night_brom",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "他把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。",
    "next": "s07_aftermath__night_brom__2",
    "effects": [
@@ -10057,7 +10057,7 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "别管床。梅莉丝会记账的。",
    "choices": [
     {
@@ -10092,14 +10092,14 @@
   {
    "id": "s07_aftermath__night_brom__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "可等他真的压住你，动作却慢了下来，慢得笨拙，像在搬一件易碎的东西。「……温柔点的那种，我不太会。你教我。」",
    "next": "s07_aftermath__night_brom__4"
   },
   {
    "id": "s07_aftermath__night_brom__4",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "他很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，他蜷在你身边，用胡子轻轻蹭你的肩膀。",
    "next": "s07_aftermath__night_end"
   },
@@ -10140,7 +10140,7 @@
   {
    "id": "s07_aftermath__night_lyria_refused",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "门开了一条缝。",
    "next": "s07_aftermath__night_lyria_refused__2"
   },
@@ -10149,14 +10149,14 @@
    "type": "dialogue",
    "speaker": "lyria",
    "portrait": "lyria.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "今晚不行。我得先想清楚——想清楚你到底是什么人。……别这样看我，我没说「永远不行」。",
    "next": "s07_aftermath__night_lyria_refused__3"
   },
   {
    "id": "s07_aftermath__night_lyria_refused__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "门轻轻关上了。",
    "choices": [
     {
@@ -10190,7 +10190,7 @@
   {
    "id": "s07_aftermath__night_brom_refused",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "门开了一条缝。",
    "next": "s07_aftermath__night_brom_refused__2"
   },
@@ -10199,14 +10199,14 @@
    "type": "dialogue",
    "speaker": "brom",
    "portrait": "brom.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "酒我收下了，人就算了。今晚我只想睡觉——砍了一晚上，胳膊都抬不起来。明天，明天你再来敲。",
    "next": "s07_aftermath__night_brom_refused__3"
   },
   {
    "id": "s07_aftermath__night_brom_refused__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "门轻轻关上了。",
    "choices": [
     {
@@ -10860,7 +10860,7 @@
   {
    "id": "s08_side_quests__aldina_after_oath",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "tavern_exterior.scene_bg.dawn",
    "text": "誓言立完，她没有立刻松开你的手。你看见她的耳根一点点红了。",
    "next": "s08_side_quests__aldina_after_oath__2"
   },
@@ -10869,14 +10869,14 @@
    "type": "dialogue",
    "speaker": "aldina",
    "portrait": "aldina.portrait.blush",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "tavern_exterior.scene_bg.dawn",
    "text": "……按规矩，新立誓的人要陪守一夜。我守，你陪。你要是累了，也可以不陪——誓言不会因为这个作废。",
    "next": "s08_side_quests__aldina_after_oath__3"
   },
   {
    "id": "s08_side_quests__aldina_after_oath__3",
    "type": "intimate",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "tavern_exterior.scene_bg.dawn",
    "text": "她低头看着你们交握的手，像是在等你说点别的。",
    "choices": [
     {
@@ -12114,7 +12114,7 @@
   {
    "id": "s08_side_quests__wren_room",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "房间里，葳恩已经把行李摊了一床，正对着烛光一枚一枚数你的钱。看见你进来，她把钱袋往身后一藏，笑出一颗小虎牙。",
    "next": "s08_side_quests__wren_room__2",
    "effects": [
@@ -12130,14 +12130,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "主人回来啦。钱一个子儿没少，我发誓。……你今天在边门那副样子，我在后面看得心都要跳出来了。",
    "next": "s08_side_quests__wren_room__3"
   },
   {
    "id": "s08_side_quests__wren_room__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她把床上的东西推到一边，拍了拍空出来的地方。",
    "next": "s08_side_quests__wren_room__4"
   },
@@ -12146,7 +12146,7 @@
    "type": "intimate",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "侍从约上写着：管行李，管钱袋，管你的背。没写管别的。……可我想管。你愿意的话。不愿意，我就接着数钱。",
    "choices": [
     {
@@ -12241,7 +12241,7 @@
   {
    "id": "s08_side_quests__wren_night",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她的脸一下子红到了耳根，却没有躲开你的眼睛。",
    "next": "s08_side_quests__wren_night__2",
    "effects": [
@@ -12278,21 +12278,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "我说：我要。侍从约是我自己签的，这件事也是我自己选的。……你可别后悔。",
    "next": "s08_side_quests__wren_night__3"
   },
   {
    "id": "s08_side_quests__wren_night__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她笨手笨脚地解你的扣子，解到一半就笑场了。你们笑着滚进那堆还没收好的行李里，钱袋掉在地上，银币滚了一地，谁也没去捡。\n后来她蜷在你怀里，小声问：「明天……我还是你的侍从吧？」你说是。她满意地睡着了。",
    "next": "s04_evening__hub"
   },
   {
    "id": "s08_side_quests__wren_night_turn",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她愣住了，手里的银币掉回钱袋里。",
    "next": "s08_side_quests__wren_night_turn__2",
    "effects": [
@@ -12329,21 +12329,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "主、主人？……这不合规矩。——好吧。好吧！侍从约里也没写不行。",
    "next": "s08_side_quests__wren_night_turn__3"
   },
   {
    "id": "s08_side_quests__wren_night_turn__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "你替她解靴带、解皮甲、解开那条细辫，一样一样，像她每天替你做的那样。她一开始紧张得一直道谢，后来就顾不上道谢了。\n最后她把脸埋在枕头里，闷闷地说：「……被侍奉原来是这种感觉。我以后要更用心侍奉你。」",
    "next": "s04_evening__hub"
   },
   {
    "id": "s08_side_quests__wren_shy",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她张了张嘴，又闭上，脸红得说不出话。",
    "next": "s08_side_quests__wren_shy__2"
   },
@@ -12352,21 +12352,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "我……我想的。可是被你这么认真地问，我反而……让我缓一缓，好不好？明天，明天我一定说。",
    "next": "s08_side_quests__wren_shy__3"
   },
   {
    "id": "s08_side_quests__wren_shy__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她把脸埋进你的外衣里，过了很久才抬起头，冲你笑了笑。",
    "next": "s04_evening__hub"
   },
   {
    "id": "s08_side_quests__wren_talk_only",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "你们一边数钱一边聊。她把今天每个精灵的白眼都学了一遍，学得惟妙惟肖，你笑得肚子疼。",
    "next": "s08_side_quests__wren_talk_only__2"
   },
@@ -12375,21 +12375,21 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "能跟着主人真好。……这句不许告诉别人。",
    "next": "s08_side_quests__wren_talk_only__3"
   },
   {
    "id": "s08_side_quests__wren_talk_only__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "钱数完了，一个子儿没少。她满意地把钱袋塞到你枕头底下。",
    "next": "s04_evening__hub"
   },
   {
    "id": "s08_side_quests__wren_goodnight",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "她鼓了鼓腮帮子，又笑了。",
    "next": "s08_side_quests__wren_goodnight__2"
   },
@@ -12398,14 +12398,14 @@
    "type": "dialogue",
    "speaker": "wren",
    "portrait": "wren.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "好嘛。那我接着数钱。主人晚安。",
    "next": "s08_side_quests__wren_goodnight__3"
   },
   {
    "id": "s08_side_quests__wren_goodnight__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "inn_room.scene_bg.night",
    "text": "烛光下，她数钱的声音像雨，你听着听着就困了。",
    "next": "s04_evening__hub"
   },
@@ -13667,7 +13667,7 @@
   {
    "id": "s08_side_quests__hero_chase_won",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "old_tunnel.scene_bg",
    "text": "地道的岔口，一个走私喽啰被箱子压得直喘气。他看见你，扔下箱子就跑。\n你把灯芯石扛回了酒馆。天还没亮——还来得及。\n【软失败】你输了地窖那一仗，但赢回了石头。",
    "next": "s07_aftermath__hero_return"
   },
@@ -13697,14 +13697,14 @@
   {
    "id": "s08_side_quests__hero_chase_lost",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "old_tunnel.scene_bg",
    "text": "拖痕在地道岔口消失了。你在黑暗里站了很久，最后一个人爬了回去。\n天亮后，镇上的人看你的眼神变了：那个夸下海口的人类，连一块石头都没守住。\n【软失败】石头没追回来——目标推迟到第二章。",
    "next": "s07_aftermath__hero_pyrrhic"
   },
   {
    "id": "s08_side_quests__villain_jail",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "雷德里克倚在牢门外，转着钥匙，一点都不着急。",
    "next": "s08_side_quests__villain_jail__2"
   },
@@ -13713,7 +13713,7 @@
    "type": "dialogue",
    "speaker": "rhaedric",
    "portrait": "rhaedric.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "石头还在箱子里，费兰的人一个时辰后来提审你。我可以开门——也可以不开。",
    "choices": [
     {
@@ -13764,14 +13764,14 @@
   {
    "id": "s08_side_quests__villain_jail__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "牢房的窗口闪过一点紫色的火星。",
    "next": "s08_side_quests__villain_jail__4"
   },
   {
    "id": "s08_side_quests__villain_jail__4",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "钥匙在他指间转了一圈，又一圈。",
    "choices": [
     {
@@ -13977,7 +13977,7 @@
   {
    "id": "s08_side_quests__villain_jail_late",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "雷德里克想了想，开了门。",
    "next": "s08_side_quests__villain_jail_late__2"
   },
@@ -13986,21 +13986,21 @@
    "type": "dialogue",
    "speaker": "rhaedric",
    "portrait": "rhaedric.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "石头我替你送进林子了。钱少一半——剩下一半，算你的学费。",
    "next": "s08_side_quests__villain_jail_late__3"
   },
   {
    "id": "s08_side_quests__villain_jail_late__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "【软失败】你被抓了，但活儿还是办成了（打了折扣）。",
    "next": "s07_aftermath__villain_deliver"
   },
   {
    "id": "s08_side_quests__villain_jail_framed",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "雷德里克的眼睛亮了。",
    "next": "s08_side_quests__villain_jail_framed__2"
   },
@@ -14009,21 +14009,21 @@
    "type": "dialogue",
    "speaker": "rhaedric",
    "portrait": "rhaedric.portrait",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "费兰……好。我喜欢。",
    "next": "s08_side_quests__villain_jail_framed__3"
   },
   {
    "id": "s08_side_quests__villain_jail_framed__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "天亮时，被押进这间牢房的是费兰军士。你从他身边走过，他一句话都没说。\n【软失败】你被抓了——然后让别人替你坐了牢。",
    "next": "s07_aftermath__villain_deliver"
   },
   {
    "id": "s08_side_quests__villain_jail_nyx",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "牢房的锁从里面烧化了，铁水滴在稻草上，嗤嗤作响。",
    "next": "s08_side_quests__villain_jail_nyx__2"
   },
@@ -14032,14 +14032,14 @@
    "type": "dialogue",
    "speaker": "nyx",
    "portrait": "nyx.portrait.smile",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "欠我一次，小东西。我记账，雷德里克不用知道。",
    "next": "s08_side_quests__villain_jail_nyx__3"
   },
   {
    "id": "s08_side_quests__villain_jail_nyx__3",
    "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
+   "background": "thornveil_jail.scene_bg",
    "text": "你从窗口翻了出去，箱子就在巷子里——她替你把它也弄了出来。\n【软失败】你被抓了，但有人更想要你自由。",
    "next": "s07_aftermath__villain_deliver"
   }

@@ -380,6 +380,7 @@ const monstersOut = monsters.map((m) => {
   if (feats.length) out.features = feats;
   if (m.multiattack) out.multiattack = m.multiattack;
   out.srd = `${m.srdName} (SRD 5.1)`;
+  if (charIds.has(m.id)) out.art = { portrait: `${m.id}.portrait`, token: `${m.id}.token` };
   return out;
 });
 

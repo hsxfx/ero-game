@@ -119,6 +119,22 @@ func test_token_and_icon_slots() -> void:
 	ok(p.art.texture("lyra.portrait") == null, "no texture for needed slot")
 
 
+func test_continued_pack_inherits_art() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/ch02_ashen_ford"))
+	ok(r.pack != null, "ch02 loads: %s" % str(r.errors))
+	if r.pack == null:
+		return
+	var a: ArtResolver = r.pack.art
+	ok(a.parent != null, "ch01 art attached as parent")
+	eq(a.resolve("ivette.portrait").fallback, "exact", "own slot")
+	ok(a.resolve("ivette.portrait").path.contains("ch02_ashen_ford"), "own slot from ch02")
+	eq(a.resolve("wren.portrait.smile").fallback, "exact", "inherited character variant")
+	ok(a.resolve("wren.portrait.smile").path.contains("ch01_elven_border_tavern"), "inherited from ch01")
+	ok(a.texture("wren.portrait") != null, "inherited texture loads")
+	eq(a.resolve("ghost.portrait").fallback, "placeholder", "unknown subject stays a placeholder")
+	eq(r.warnings.filter(func(w): return w.contains("not declared")), [], "inherited refs count as declared")
+
+
 func test_bad_art_refs_warn() -> void:
 	var a := ArtResolver.new()
 	a.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [{"id": "p.portrait", "subject": "p", "type": "portrait", "status": "needed"}]})

@@ -583,6 +583,7 @@
     },
     {
       "id": "hero_end",
+      "art": "thornveil_square.scene_bg",
       "onEnter": [
         {
           "op": "flag",
@@ -599,6 +600,7 @@
     },
     {
       "id": "hero_end_pyrrhic",
+      "art": "thornveil_square.scene_bg",
       "onEnter": [
         {
           "op": "flag",
@@ -1203,6 +1205,7 @@
     },
     {
       "id": "night_brom",
+      "art": "inn_room.scene_bg.night",
       "nsfw": {
         "beat": "nsfw_companion_night",
         "tags": [
@@ -1290,6 +1293,7 @@
     },
     {
       "id": "night_lyria_refused",
+      "art": "inn_room.scene_bg.night",
       "lines": [
         {
           "text": "门开了一条缝。"
@@ -1332,6 +1336,7 @@
     },
     {
       "id": "night_brom_refused",
+      "art": "inn_room.scene_bg.night",
       "lines": [
         {
           "text": "门开了一条缝。"

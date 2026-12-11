@@ -1071,6 +1071,85 @@
       "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
       "at": "2026-12-11T11:00:15.978Z",
       "status": "picked"
+    },
+    {
+      "id": "old_tunnel.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/old_tunnel__scene_bg__c1.jpg",
+      "sha256": "5808545fa67f9ff704a28eacb6f535f7f5a126a9b9f69f87b1c03c48d4a830fd",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. The old smugglers' tunnel under the tavern cellar: a narrow earthen passage braced with old timber and living tree roots, fresh boot prints and a drag mark in the mud, a dropped lantern, dripping water, a faint teal ward-light far ahead. Time: night. Lighting: dark, a single warm dropped lantern on the ground, faint teal glow far down the tunnel, drifting dust. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Round 13: location had no background of its own.",
+      "at": "2026-12-11T11:34:14.313Z",
+      "status": "picked"
+    },
+    {
+      "id": "thornveil_jail.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/thornveil_jail__scene_bg__c1.jpg",
+      "sha256": "fe3334dfa37686a5d6c0aa186a96fc1fb9f7e4d05923b4ab0cc4c4b3847bce71",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide interior shot, no characters. An elven town jail cell seen from inside: pale stone walls grown through with thorny vines, a heavy living-wood barred door, a straw pallet and a bucket, a high narrow barred window with moonlight, a key ring hanging on a hook outside the bars. Time: night. Lighting: cold moonlight through the high window, warm torchlight from the corridor beyond the bars. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Round 13: location had no background of its own.",
+      "at": "2026-12-11T11:34:44.478Z",
+      "status": "picked"
+    },
+    {
+      "id": "thornveil_square.scene_bg",
+      "file": "/opt/cursor/artifacts/assets/thornveil_square__scene_bg__c1.jpg",
+      "sha256": "414c0ba603cafdab40b7a96cb3b1f6b4b45c8948388353de284ec07396d9b0dd",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg",
+      "prompt": "Polished anime visual novel background, finished key-art quality. Clean painted anime background style with soft gradients and clean shape blocks, rich environmental storytelling props, layered depth (foreground framing, midground set, distant background), atmospheric light: volumetric light shafts, glowing lanterns, haze or mist where it fits, soft bloom. Soft pastel-leaning palette, less contrast than the characters. Wide exterior shot, no characters. Thornveil town square: a round plaza of pale stone around a great ancient tree whose branches cradle the huge mother ward-lantern, elven timber houses with curved leaf-carved roofs, strings of small teal ward-lanterns leading off into the streets, a carved fountain. Time: night. Lighting: the mother lantern blazing warm gold, teal ward-lanterns glowing along the streets, deep blue night sky with stars. Open floor space in the center foreground for character sprites. Empty scene, no people, no text, no watermark.",
+      "references": [],
+      "note": "Round 13: location had no background of its own.",
+      "at": "2026-12-11T11:35:14.921Z",
+      "status": "picked"
+    },
+    {
+      "id": "inn_room.scene_bg.night",
+      "file": "/opt/cursor/artifacts/assets/inn_room__scene_bg__night__c1.jpg",
+      "sha256": "ca1b1e6566fb3d06a17c655b7b38344c5c541f4fe89c40b756c419aa9b94eccc",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same polished painted anime background style as the reference image, but at night: deep blue night, warm lantern and fire glow, cool teal ward-lantern accents. Keep every prop; add atmosphere for that time (light shafts, lantern glow, haze or mist). Open foreground for character sprites. No people, no text.",
+      "references": [
+        "bg/inn_room__scene_bg__v1.jpg"
+      ],
+      "note": "Round 13: rest / wren_room / companion nights.",
+      "at": "2026-12-11T11:35:44.999Z",
+      "status": "picked"
+    },
+    {
+      "id": "tavern_exterior.scene_bg.dawn",
+      "file": "/opt/cursor/artifacts/assets/tavern_exterior__scene_bg__dawn__c1.jpg",
+      "sha256": "13af9ace32896f2a6558dcb7b9ed6865e804513eded38ecd9a89b3dd1d253d58",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "scene_bg_time_variant",
+      "prompt": "Same location, same building, same composition and same polished painted anime background style as the reference image, but at early dawn: pale gold first light, long soft shadows, morning mist, ward-lanterns fading. Keep every prop; add atmosphere for that time (light shafts, lantern glow, haze or mist). Open foreground for character sprites. No people, no text.",
+      "references": [
+        "bg/tavern_exterior__scene_bg__v3.jpg"
+      ],
+      "note": "Round 13: aldina_oath / hero_end.",
+      "at": "2026-12-11T11:36:14.996Z",
+      "status": "picked"
     }
   ]
 }

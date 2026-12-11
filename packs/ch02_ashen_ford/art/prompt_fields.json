@@ -1,0 +1,112 @@
+{
+  "schema": "ero-game.art_prompt_fields/1",
+  "note": "Fields that fill the docs/art-slots.md §4 templates, read by tools/art-pipeline. Look anchors follow docs/art-bible.md §5 (Chapter 2). Every subject is an adult.",
+  "defaults": {
+    "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+  },
+  "expressions": {
+    "neutral": "calm neutral, relaxed mouth",
+    "smile": "warm smile, eyes slightly crinkled",
+    "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
+    "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
+    "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
+    "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth"
+  },
+  "times": {
+    "default": {
+      "time_of_day": "late afternoon",
+      "lighting": "soft warm daylight"
+    },
+    "dusk": {
+      "time_of_day": "dusk",
+      "lighting": "warm orange-pink sunset sky, first lanterns lit"
+    },
+    "night": {
+      "time_of_day": "night",
+      "lighting": "deep blue night, warm lantern and fire glow, cool teal ward-lantern accents"
+    },
+    "dawn": {
+      "time_of_day": "early dawn",
+      "lighting": "pale gold sunrise over the river, soft mist on the water, cool blue shadows"
+    }
+  },
+  "subjects": {
+    "mordrey": {
+      "gender": "man",
+      "age": 54,
+      "adult_cues": "deep smile lines, crow's feet, clean-shaven lean mature face, tall thin build",
+      "hair": "Short grey-white hair combed perfectly neat",
+      "eyes": "pale grey eyes",
+      "outfit": "long grey standing-collar robe-coat with fine darker grey embroidery along the hem and spotless white cuffs, black cloth sash at the waist, a single black leather glove on the left hand only, right hand bare with a silver signet ring",
+      "outfit_collar": "grey standing collar of a long robe-coat, black cloth sash visible",
+      "props": "a porcelain teacup held in his bare right hand, gloved left hand resting behind his back"
+    },
+    "ivette": {
+      "gender": "woman",
+      "age": 31,
+      "adult_cues": "mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms",
+      "hair": "Dark brown curly hair tied up under a red bandana headscarf, loose curls framing her face",
+      "eyes": "amber-brown eyes",
+      "outfit": "cream linen shirt with rolled-up sleeves under a worn brown leather vest with stitched pockets and brass buckles, dark teal waist sash, wide leather belt with a short bow hanging at the hip and a skinning knife in a sheath, rolled canvas trousers, scuffed knee boots",
+      "outfit_collar": "open cream linen collar under a worn brown leather vest, red bandana headscarf",
+      "props": "holding a long wooden ferry pole"
+    },
+    "natalia": {
+      "gender": "woman",
+      "age": 36,
+      "adult_cues": "mature elegant adult face, womanly figure",
+      "hair": "Black hair wound in a neat bun with a pencil stuck through it",
+      "eyes": "dark eyes behind thin gold-rimmed spectacles",
+      "outfit": "fitted deep crimson tailored long coat cinched at the waist with gold buttons over a high-necked ivory blouse, black cloth armband, long dark skirt, small brass pen case on the belt, ink stains on her fingertips",
+      "outfit_collar": "high-necked ivory blouse under a deep crimson tailored coat collar",
+      "props": "an open ledger in one hand, a pencil in the other"
+    },
+    "corin": {
+      "gender": "man",
+      "age": 27,
+      "adult_cues": "adult man's face with light stubble, lean adult build",
+      "hair": "Messy chestnut hair",
+      "eyes": "hazel eyes with tired dark circles underneath, freckles across the nose and cheeks",
+      "outfit": "rumpled cream shirt with an open collar, worn brown waistcoat missing a button, frayed green scarf",
+      "outfit_collar": "rumpled open cream shirt collar, frayed green scarf",
+      "props": "nervously rolling a bone die between his fingers"
+    },
+    "hook_dorn": {
+      "gender": "man",
+      "age": 40,
+      "adult_cues": "burly adult build, thick black beard, scar across the nose",
+      "hair": "Shaved sides with slicked-back black hair",
+      "eyes": "small hard dark eyes",
+      "outfit": "studded black leather jerkin, black cloth tied around the upper arm, an iron hook in place of his left hand",
+      "outfit_collar": "studded black leather jerkin collar, black cloth armband, iron hook raised near his face"
+    },
+    "warden_sergeant": {
+      "gender": "elven woman",
+      "age": 35,
+      "adult_cues": "mature adult face, stern composed expression lines",
+      "species_traits": "Long pointed elf ears",
+      "hair": "Short silver-blue hair",
+      "eyes": "cool blue eyes",
+      "outfit": "river-warden blue-grey scale armor with a white heron crest on the breastplate (no text), short blue cape, spear",
+      "outfit_collar": "blue-grey scale armor collar with a white heron crest, short blue cape"
+    },
+    "ashen_ford": {
+      "setting": "exterior"
+    },
+    "toll_house": {
+      "setting": "interior"
+    },
+    "ford_docks": {
+      "setting": "exterior"
+    },
+    "barge_cabin": {
+      "setting": "interior"
+    },
+    "toll_warehouse": {
+      "setting": "interior"
+    },
+    "river_barge": {
+      "setting": "exterior"
+    }
+  }
+}

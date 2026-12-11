@@ -54,6 +54,10 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	if source_path != "":
 		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
 		art = ArtResolver.load_dir(pack_dir)
+		var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
+		var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
+		if from_pack != "" and FileAccess.file_exists(parent_dir.path_join("art/art_slots.json")):
+			art.parent = ArtResolver.load_dir(parent_dir)
 	var v := PackValidator.validate(manifest, merged)
 	v.errors.append_array(art.errors)
 	v.warnings.append_array(PackValidator.art_warnings(merged, art))

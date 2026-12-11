@@ -24,6 +24,10 @@
     "night": {
       "time_of_day": "night",
       "lighting": "deep blue night, warm lantern and fire glow, cool teal ward-lantern accents"
+    },
+    "dawn": {
+      "time_of_day": "early dawn",
+      "lighting": "pale gold first light, long soft shadows, morning mist, ward-lanterns fading"
     }
   },
   "subjects": {
@@ -206,6 +210,15 @@
       "props": "hand crossbow slung on the back",
       "outfit_collar": "forest-green tabard collar over leather armor",
       "species_traits": "Round human ears, no horns, no tail, no pointed ears"
+    },
+    "old_tunnel": {
+      "setting": "interior"
+    },
+    "thornveil_jail": {
+      "setting": "interior"
+    },
+    "thornveil_square": {
+      "setting": "exterior"
     }
   }
 }

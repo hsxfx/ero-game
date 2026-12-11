@@ -47,6 +47,7 @@ jobs:
         run: |
           node --test tools/art-pipeline/art.test.mjs
           node tools/art-pipeline/art.mjs check packs/ch01_elven_border_tavern
+          node tools/art-pipeline/art.mjs check packs/ch02_ashen_ford
       - name: Balancer gates
         run: |
           node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000

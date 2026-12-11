@@ -173,8 +173,10 @@ export function loadPack(packDir, docsPath) {
   const candidatesPath = join(packDir, 'art/candidates.json');
   const fieldsPath = join(packDir, 'art/prompt_fields.json');
   const manifest = read(manifestPath, { schema: SCHEMA, pack_id: packDir.split('/').filter(Boolean).pop(), slots: [] });
+  const parent = studioManifest?.continues?.pack ? join(packDir, '..', studioManifest.continues.pack) : null;
   return {
     packDir,
+    parentDir: parent && existsSync(join(parent, 'art/art_slots.json')) ? parent : null,
     paths: { requests: requestsPath, manifest: manifestPath, candidates: candidatesPath, fields: fieldsPath },
     requests: read(requestsPath, { schema: SCHEMA, slots: [] }),
     manifest,

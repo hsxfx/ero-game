@@ -22,6 +22,9 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
 - 线条干净：细而均匀的线稿，形体闭合，剪影简洁。
 - 柔和的“面具式”阴影：平涂底色，加一到两层边缘干净的柔和阴影，再加一道柔和轮廓光。
 - 可爱比例：头部略大、形体圆润、表情温暖。不画 Q 版或超变形身体，也不画显幼的身材。
+- 精致完成度：服饰分层（内外衣、镶边、缝线、扣件、小饰品），材质可辨（布、皮、金属），眼睛有高光，脸部有暖色主光，表情有光影。
+- 场景完整有氛围：前景遮挡、中景主体、远景纵深，带叙事道具；光束、灯火、雾气、柔光。几乎每个可进入的地点都有自己的场景图，白天／夜间版本按剧情需要提供。
+- 分辨率：背景与 CG 2560×1440，全身与半身 1296×1728，经 Real-ESRGAN 放大。
 
 **比例：可爱与成年的平衡**
 
@@ -68,6 +71,8 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
 | Clean | Thin even lineart, closed shapes, uncluttered silhouettes | Sketchy lines, heavy texture, noise, painterly smudging on characters |
 | Soft mask-like shading | Flat cel base + 1–2 soft shadow tones cut as clean shape "masks", one soft rim light | Airbrushed gradients on characters, hard black shadows, glossy specular overload |
 | Cute proportions | Slightly enlarged head, rounded forms, soft faces, warm expressions | Comedic chibi, super-deformed (SD) bodies, youthful body types |
+| Finished detail | Splash-art finish: layered costumes (under/over garments, trims, stitching, buckles, small accessories), readable materials (fabric, leather, metal), rendered eyes with catchlights, warm key light on faces and expressions | Flat unfinished sprites, outfits that are one color block, dead-eyed faces |
+| Atmospheric scenes | Complete locations with foreground framing, midground set and distant depth; story props; light shafts, lanterns, haze, bloom; day/night versions where the story needs them | Empty boxes, single-plane backdrops, flat even lighting |
 
 ### Proportions: the cute/adult balance
 
@@ -90,6 +95,13 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 - Mature facial structure: defined jaw, cheekbones, mature eye shape (less round).
 - Age-coded details: stubble, adult hairstyle, confident posture.
 - Explicit age in the prompt ("27 years old", "around 28").
+
+### Scene coverage
+
+Every location the player can enter has its own `scene_bg`; scenes don't borrow
+another room's background. Add `.night` / `.dusk` / `.dawn` variants when the
+story visits the place at that time. New chapters declare a `scene_bg` for each
+location by default.
 
 ## 3. Palette and lighting
 
@@ -139,6 +151,25 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 
 Current selected references: see the manifest
 [`packs/ch01_elven_border_tavern/art/art_slots.json`](../packs/ch01_elven_border_tavern/art/art_slots.json).
+
+### Chapter 2 cast and locations (Ashen Ford)
+
+Chapter 2 reuses every chapter 1 character from the chapter 1 slots; only new
+cast and locations live in
+[`packs/ch02_ashen_ford/art/art_slots.json`](../packs/ch02_ashen_ford/art/art_slots.json).
+
+| Id | Role | Look anchors |
+| --- | --- | --- |
+| `mordrey` | Toll master, chapter antagonist (human) | Adult man ~55, short neat grey-white hair, clean-shaven, grey standing-collar robe-coat, a single black glove on the left hand, teacup |
+| `ivette` | Ferry captain, recruitable + romanceable (human) | Adult woman ~29, tan skin, dark brown curls under a red bandana, round human ears, rope scars on the forearms, leather vest, teal sash, ferry pole, short bow, skinning knife |
+| `natalia` | Toll-house clerk, romanceable (human) | Adult woman ~31, black bun with a pencil through it, gold spectacles, crimson cinched coat, ink-stained fingers, ledger |
+| `corin` | Debt-ridden dock gambler (human) | Adult man ~33, chestnut hair, freckles, dark circles, stubble, worn vest, a die |
+| `hook_dorn` | Dock enforcer (enemy) | Adult man ~40, black beard, iron hook on the left hand, studded jerkin |
+| `warden_sergeant` | River-watch sergeant (elf, enemy) | Adult elven woman, silver-blue hair, blue-grey scale armour, heron crest |
+| `river_barge`, `barge_cabin` | Scenes | Wide river barge on misty water; lantern-lit wooden cabin with a round porthole |
+| `ashen_ford` (+ `.dawn`) | Scene | Grey-shingled river town on a ford, ash-pale stone, ferry ropes, mountains |
+| `toll_house`, `toll_warehouse` | Scenes | Stone toll office with ledgers and a weighing scale; crate-stacked bonded warehouse |
+| `ford_docks` (+ `.night`) | Scene | Plank docks with red lanterns and moored barges; the night variant is moonlit with mist |
 
 ## 6. NSFW and event CGs
 
