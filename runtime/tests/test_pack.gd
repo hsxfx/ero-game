@@ -99,8 +99,13 @@ func test_intimate_choice_roles_and_refusal_paths() -> void:
 	r = PackLoader.from_documents(_min_manifest(), _intimate_docs([accept, {"role": "refuse", "text": "r", "next": "bridge"}]))
 	ok(" ".join(r.errors).contains("must not lead into intimate node y"), "refusal through a forced bridge rejected")
 	r = PackLoader.from_documents(_min_manifest(), _intimate_docs([accept, {"role": "refuse", "text": "r"}]))
-	ok(r.pack != null, "accept + refuse is valid")
-	ok(" ".join(r.warnings).contains("no alternate"), "missing alternate warns")
+	ok(r.pack == null and " ".join(r.errors).contains("need an alternate"), "missing alternate is an error: %s" % str(r.errors))
+	r = PackLoader.from_documents(_min_manifest(), _intimate_docs([accept, {"role": "refuse", "text": "r"}, {"role": "alternate", "text": "t"}]))
+	ok(r.pack != null, "accept + refuse + alternate is valid: %s" % str(r.errors))
+	var docs := _intimate_docs([accept, {"role": "refuse", "text": "r", "next": "sw"}, {"role": "alternate", "text": "t"}])
+	docs[0].nodes.append({"id": "sw", "type": "switch", "cases": [{"requires": [{"kind": "flag", "flag": "q"}], "next": "y"}], "next": ""})
+	r = PackLoader.from_documents(_min_manifest(), docs)
+	ok(" ".join(r.errors).contains("must not lead into intimate node y"), "refusal through a switch branch rejected")
 
 
 func test_staged_encounter_validation() -> void:

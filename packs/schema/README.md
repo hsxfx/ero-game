@@ -27,7 +27,7 @@ Collections, merged in order (manifest inline first): `characters`, `chapters`, 
 
 - `adult_only: true`; every `pc` / `companion` / `npc` has `age >= 18`
 - PC `ancestry` is `human` or `tiefling_bloodline`, with `appearance: "human"`
-- intimate nodes: `consent: true`, at least 2 adult participants, `tags`, and at least one numeric effect; at least 2 choices, each with `role` `accept` / `refuse` / `alternate` (accept and refuse required; refuse has no `requires` or roll and never routes into an intimate node)
+- intimate nodes: `consent: true`, at least 2 adult participants, `tags`, and at least one numeric effect; at least 2 choices, each with `role` `accept` / `refuse` / `alternate` (accept, refuse and alternate all required; refuse has no `requires` or roll and never routes into an intimate node, even through forced single-path or `switch` nodes)
 - every node, encounter, item, companion, faction, moral table and wiki reference resolves
 - selected character art is `adult_verified: true`
 
@@ -37,9 +37,20 @@ Each intimate beat offers at least an `role: "accept"` choice (the proposal; its
 
 ## Nodes
 
-`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost` and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
+`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost` and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
-Checks: `{skill | ability | save, dc, actor: pc|party_best|<id>, target: <npc for social bonuses>, advantage, group, passive, moral}`. A DC can be a number or an SRD name (`easy`, `medium`, `hard`...).
+Checks: `{skill | ability | save, dc, actor: pc|party_best|<id>, target: <npc for social bonuses>, advantage, group, passive, moral}`. A DC can be a number or an SRD name (`easy`, `medium`, `hard`...). Optional extras:
+
+- `contest: {opponent, skill | ability}`: an SRD contest against a pack character; the actor must beat the opponent's total, a tie goes to the opponent, and `dc` is ignored. Can't be combined with `save`, `group` or `passive`.
+- `advantage_if` / `disadvantage_if`: requirement lists; when all pass, the roll gets (dis)advantage, shown with `advantage_label` / `disadvantage_label`.
+- `stat_bonus: [stat, ...]`: ability ids add their modifier, `charm` adds the charm bonus (it is already part of every CHA check, so it isn't added twice there), other stats add stat/20 capped at ±3.
+- Crits (house rule): a natural 20 that succeeds uses `on_crit_success` and a natural 1 that fails uses `on_crit_failure`, when present; otherwise the normal outcome applies. A natural 20 never turns a miss into a success.
+
+Moral die config also takes `alignment_bias: false` (skip alignment/25) and `shifts: [{requires, shift, label}]` (added to the moral total when requires pass).
+
+Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset/false = 0, true = 1; string flags never match). Effect `{kind: "flag", flag, add: n}` uses the flag as a counter.
+
+`manifest.build` (optional, written by the Studio): `{tool, tool_version, seed, generators: {name: version}, source_sha256}`. The runtime ignores it but rejects a malformed block.
 
 ## Effects
 

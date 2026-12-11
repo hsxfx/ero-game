@@ -9,7 +9,8 @@ extends RefCounted
 const SUPPORTED_SCHEMA_MAJOR_MINOR := "0.1"
 const KINDS := ["pc", "companion", "npc", "monster"]
 const PC_ANCESTRIES := ["human", "tiefling_bloodline"]
-const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest", "end"]
+const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest", "end", "switch"]
+const CMP_OPS := [">=", ">", "<=", "<", "==", "!="]
 const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condition", "heal", "damage",
 	"flag", "relationship", "item", "gold", "xp", "recruit", "dismiss", "rest", "journal",
 	"alignment", "reputation", "exclusive", "if"]
@@ -43,6 +44,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				errors.append("%s: duplicate id '%s'" % [k, o.id])
 			ids[k][o.id] = o
 
+	_build_info(manifest.get("build", null), errors)
 	ids["_moral_tables"] = manifest.get("moral_tables", {})
 	for tname in ids._moral_tables:
 		_moral_table(ids._moral_tables[tname], "manifest.moral_tables.%s" % tname, errors)
@@ -159,10 +161,27 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			_choice(ch, where, ids, errors)
 		match t:
 			"check":
-				_check(n.get("check", {}), where, errors)
+				_check(n.get("check", {}), where, ids, errors)
 				_moral_cfg(n.get("check", {}).get("moral", {}), where, ids, errors)
 				_outcome(n.get("on_success", {}), where + ".on_success", ids, errors)
 				_outcome(n.get("on_failure", {}), where + ".on_failure", ids, errors)
+				for k in ["on_crit_success", "on_crit_failure"]:
+					if n.has(k):
+						_outcome(n[k], "%s.%s" % [where, k], ids, errors)
+			"switch":
+				var cases = n.get("cases", [])
+				if typeof(cases) != TYPE_ARRAY or cases.is_empty():
+					errors.append("%s: switch nodes need a non-empty cases list" % where)
+				else:
+					for i in cases.size():
+						var cw := "%s.cases[%d]" % [where, i]
+						if typeof(cases[i]) != TYPE_DICTIONARY or not cases[i].has("next"):
+							errors.append("%s: case needs next (\"\" returns to the map)" % cw)
+							continue
+						_reqs(cases[i].get("requires", []), cw, ids, errors)
+						_next(cases[i].next, cw, nodes, errors)
+				if not n.get("choices", []).is_empty():
+					errors.append("%s: switch nodes pick their branch automatically; remove choices" % where)
 			"combat":
 				if not ids.encounters.has(n.get("encounter", "")):
 					errors.append("%s: encounter %s missing" % [where, n.get("encounter", "")])
@@ -178,7 +197,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			"rest":
 				if not str(n.get("rest", "long")) in ["short", "long"]:
 					errors.append("%s: rest must be short or long" % where)
-		if t != "end" and t != "combat" and t != "check" and t != "moral" and not n.has("next") and n.get("choices", []).is_empty():
+		if not t in ["end", "combat", "check", "moral", "switch"] and not n.has("next") and n.get("choices", []).is_empty():
 			warnings.append("%s: dead end (no next/choices) — returns to map" % where)
 
 	for eid in ids.encounters:
@@ -261,6 +280,18 @@ static func _moral_cfg(cfg: Dictionary, where: String, ids: Dictionary, errors: 
 		_moral_table(t, where + ".table", errors)
 	elif str(t) != "default" and not ids.get("_moral_tables", {}).has(str(t)):
 		errors.append("%s: unknown moral table %s" % [where, t])
+	if cfg.has("alignment_bias") and typeof(cfg.alignment_bias) != TYPE_BOOL:
+		errors.append("%s: moral alignment_bias must be true/false" % where)
+	var shifts = cfg.get("shifts", [])
+	if typeof(shifts) != TYPE_ARRAY:
+		errors.append("%s: moral shifts must be a list" % where)
+		return
+	for i in shifts.size():
+		var sw := "%s.moral.shifts[%d]" % [where, i]
+		if typeof(shifts[i]) != TYPE_DICTIONARY or typeof(shifts[i].get("shift")) not in [TYPE_INT, TYPE_FLOAT]:
+			errors.append("%s: shift needs an integer shift" % sw)
+			continue
+		_reqs(shifts[i].get("requires", []), sw, ids, errors)
 
 
 static func _branches(b: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
@@ -271,7 +302,7 @@ static func _branches(b: Dictionary, where: String, ids: Dictionary, errors: Arr
 		_outcome(b[k], "%s.%s" % [where, k], ids, errors)
 
 
-static func _check(c: Dictionary, where: String, errors: Array[String]) -> void:
+static func _check(c: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
 	if c.is_empty():
 		errors.append("%s: check missing" % where)
 		return
@@ -287,6 +318,37 @@ static func _check(c: Dictionary, where: String, errors: Array[String]) -> void:
 		errors.append("%s: check needs dc" % where)
 	if c.has("save") and not str(c.save) in Srd.ABILITIES:
 		errors.append("%s: unknown save %s" % [where, c.save])
+	if c.has("contest"):
+		var ct = c.contest
+		if typeof(ct) != TYPE_DICTIONARY:
+			errors.append("%s: contest must be an object {opponent, skill|ability}" % where)
+		else:
+			if not ids.characters.has(str(ct.get("opponent", ""))):
+				errors.append("%s: contest opponent %s unknown" % [where, ct.get("opponent", "")])
+			var cs := str(ct.get("skill", ""))
+			var ca := str(ct.get("ability", ""))
+			if cs == "" and ca == "":
+				errors.append("%s: contest needs the opponent's skill or ability" % where)
+			if cs != "" and not Srd.SKILLS.has(cs):
+				errors.append("%s: contest: unknown skill %s" % [where, cs])
+			if ca != "" and not ca in Srd.ABILITIES:
+				errors.append("%s: contest: unknown ability %s" % [where, ca])
+		for k in ["save", "group", "passive"]:
+			if c.get(k, false):
+				errors.append("%s: contest checks can't also be %s" % [where, k])
+	for k in ["advantage_if", "disadvantage_if"]:
+		if c.has(k):
+			if typeof(c[k]) != TYPE_ARRAY:
+				errors.append("%s: %s must be a requirement list" % [where, k])
+			else:
+				_reqs(c[k], "%s.%s" % [where, k], ids, errors)
+	if c.has("stat_bonus"):
+		if typeof(c.stat_bonus) != TYPE_ARRAY:
+			errors.append("%s: stat_bonus must be a list of stats" % where)
+		else:
+			for st in c.stat_bonus:
+				if not (str(st) in Effects.STATS or str(st) in Srd.ABILITIES):
+					errors.append("%s: stat_bonus: unknown stat %s" % [where, st])
 
 
 static func _choice(ch: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
@@ -305,10 +367,15 @@ static func _choice(ch: Dictionary, where: String, ids: Dictionary, errors: Arra
 	if ch.has("moral_branches"):
 		_branches(ch.moral_branches, w, ids, errors)
 	if ch.has("check"):
-		_check(ch.check, w, errors)
+		_check(ch.check, w, ids, errors)
 		_moral_cfg(ch.check.get("moral", {}), w, ids, errors)
 		_outcome(ch.get("on_success", {}), w + ".on_success", ids, errors)
 		_outcome(ch.get("on_failure", {}), w + ".on_failure", ids, errors)
+	for k in ["on_crit_success", "on_crit_failure"]:
+		if ch.has(k):
+			if not ch.has("check"):
+				errors.append("%s: %s needs a check" % [w, k])
+			_outcome(ch[k], "%s.%s" % [w, k], ids, errors)
 
 
 static func _outcome(o: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
@@ -357,6 +424,13 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 				_reqs(e.get("requires", []), where + ".if", ids, errors)
 				_effects(e.get("then", []), where + ".then", ids, errors)
 				_effects(e.get("else", []), where + ".else", ids, errors)
+			"flag":
+				if str(e.get("flag", "")) == "":
+					errors.append("%s: flag effect needs flag" % where)
+				if e.has("add") and typeof(e.add) not in [TYPE_INT, TYPE_FLOAT]:
+					errors.append("%s: flag add must be a number" % where)
+				if e.has("add") and e.has("value"):
+					errors.append("%s: flag effect takes value or add, not both" % where)
 			"exclusive":
 				if str(e.get("group", "")) == "":
 					errors.append("%s: exclusive effect needs group" % where)
@@ -374,6 +448,11 @@ static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[Str
 			errors.append("%s: unknown alignment axis %s" % [where, r.get("axis", "")])
 		if k == "reputation" and not ids.factions.has(r.get("faction", "")):
 			errors.append("%s: unknown faction %s" % [where, r.get("faction", "")])
+		if k == "flag" and r.has("op"):
+			if not str(r.op) in CMP_OPS:
+				errors.append("%s: flag op %s must be one of %s" % [where, r.op, CMP_OPS])
+			if typeof(r.get("value")) not in [TYPE_INT, TYPE_FLOAT]:
+				errors.append("%s: numeric flag compare needs a number value" % where)
 		if k in ["exclusive_open", "exclusive_is"] and str(r.get("group", "")) == "":
 			errors.append("%s: %s needs group" % [where, k])
 		if k == "any":
@@ -433,7 +512,7 @@ const INTIMATE_ROLES := ["accept", "refuse", "alternate"]
 
 
 ## Intimate beats must offer real choice: an accept path, an always-available refuse
-## path that never routes into another intimate node, and ideally a non-sexual alternate.
+## path that never routes into another intimate node, and a non-sexual alternate.
 static func _intimate_paths(n: Dictionary, choices: Array, where: String, ids: Dictionary, errors: Array[String], warnings: Array[String]) -> void:
 	if choices.size() < 2:
 		errors.append("%s: intimate nodes need more than one path (accept / refuse / alternate)" % where)
@@ -461,23 +540,33 @@ static func _intimate_paths(n: Dictionary, choices: Array, where: String, ids: D
 		if not roles.has(r):
 			errors.append("%s: intimate nodes need a %s choice" % [where, r])
 	if not roles.has("alternate"):
-		warnings.append("%s: intimate node has no alternate (non-sexual) choice" % where)
+		errors.append("%s: intimate nodes need an alternate (non-sexual) choice" % where)
 
 
-## Follows a refusal's `next` through forced single-path nodes; returns the first
-## intimate node id reached, or "".
+## Follows a refusal's `next` through forced single-path nodes and every branch of
+## switch nodes (the player has no say there); returns the first intimate node id
+## reached, or "".
 static func _refusal_reaches_intimate(start: String, nodes: Dictionary) -> String:
-	var cur := start
+	var todo: Array = [start]
 	var seen := {}
-	while cur != "" and not seen.has(cur) and nodes.has(cur):
+	while not todo.is_empty():
+		var cur := str(todo.pop_back())
+		if cur == "" or seen.has(cur) or not nodes.has(cur):
+			continue
 		seen[cur] = true
 		var nd: Dictionary = nodes[cur]
-		if str(nd.get("type", "")) == "intimate":
+		var t := str(nd.get("type", ""))
+		if t == "intimate":
 			return cur
+		if t == "switch":
+			todo.append(str(nd.get("next", "")))
+			for cs in nd.get("cases", []):
+				todo.append(str(cs.get("next", "")))
+			continue
 		var chs: Array = nd.get("choices", [])
-		if chs.size() > 1 or str(nd.get("type", "")) in ["check", "moral", "combat"]:
-			return ""
-		cur = str(chs[0].get("next", "")) if chs.size() == 1 else str(nd.get("next", ""))
+		if chs.size() > 1 or t in ["check", "moral", "combat"]:
+			continue
+		todo.append(str(chs[0].get("next", "")) if chs.size() == 1 else str(nd.get("next", "")))
 	return ""
 
 
@@ -504,3 +593,33 @@ static func _roster(monsters: Array, surrender: Dictionary, where: String, chars
 		var nx := str(surrender.get("next", ""))
 		if nx != "" and not nodes.has(nx):
 			errors.append("%s: surrender next %s missing" % [where, nx])
+
+
+## Optional Studio provenance (manifest.build). The runtime ignores it but rejects a
+## malformed block so a broken exporter is caught at load time.
+static func _build_info(b, errors: Array[String]) -> void:
+	if b == null:
+		return
+	if typeof(b) != TYPE_DICTIONARY:
+		errors.append("manifest.build: must be an object")
+		return
+	for k in b:
+		if not k in ["tool", "tool_version", "seed", "generators", "source_sha256"]:
+			errors.append("manifest.build: unknown field %s" % k)
+	if typeof(b.get("tool")) != TYPE_STRING or str(b.tool) == "":
+		errors.append("manifest.build: tool must be a non-empty string")
+	for k in ["tool_version", "seed"]:
+		if b.has(k) and typeof(b[k]) != TYPE_STRING:
+			errors.append("manifest.build: %s must be a string" % k)
+	if b.has("generators"):
+		if typeof(b.generators) != TYPE_DICTIONARY:
+			errors.append("manifest.build: generators must be an object of name -> version")
+		else:
+			for g in b.generators:
+				if typeof(b.generators[g]) != TYPE_STRING:
+					errors.append("manifest.build: generators.%s must be a string" % g)
+	if b.has("source_sha256"):
+		var h := str(b.source_sha256)
+		var re := RegEx.create_from_string("^[0-9a-f]{64}$")
+		if typeof(b.source_sha256) != TYPE_STRING or re.search(h) == null:
+			errors.append("manifest.build: source_sha256 must be 64 lowercase hex chars")

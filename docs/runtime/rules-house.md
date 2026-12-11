@@ -17,7 +17,7 @@ Node `type: "intimate"`, part of the main flow with no toggle. The validator req
 - real choice: at least two choices, each with a `role`:
   - `accept`: take part (at least one required);
   - `refuse`: decline (at least one required). It is always available (no `requires`), never depends on a roll, costs no stamina, and its `next` must not lead into an intimate node, even through forced single-path nodes. Refusing never skips into a sex scene;
-  - `alternate`: a non-sexual option such as talking, cuddling or business. Missing it is a warning.
+  - `alternate`: a non-sexual option such as talking, cuddling or business (at least one required).
 
 Options may cost `stamina_cost` (the PC pays it, and so does any participating companion), may call for a check, and may branch on the moral die. `afterglow` effects and the play-style tag tally apply after any option except a refusal, since a refused scene didn't happen. Affinity of 10+ with a partner gives advantage on checks in that scene.
 
@@ -60,3 +60,7 @@ The total is looked up in a band table: inline `moral.table`, a named table in m
 ## Defeat
 
 A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.
+
+## Check crits
+
+SRD 5.1 gives natural 20s and 1s no special effect on ability checks. Packs may opt in per check with `on_crit_success` / `on_crit_failure`. A natural 20 that also meets the DC uses the crit success outcome, and a natural 1 that also misses uses the crit failure outcome. The roll itself is never changed: a natural 20 that misses the DC is still a failure. Saving throws and contests use the same rule; group and passive checks have no crits.

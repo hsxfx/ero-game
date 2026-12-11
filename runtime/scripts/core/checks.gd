@@ -104,9 +104,9 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 	var adv_src: Array = []
 	var dis_src: Array = []
 	if opts.get("advantage", false):
-		adv_src.append("Situation")
+		adv_src.append(str(opts.get("advantage_source", "Situation")))
 	if opts.get("disadvantage", false):
-		dis_src.append("Situation")
+		dis_src.append(str(opts.get("disadvantage_source", "Situation")))
 	if c.has_mode(keys, "adv"):
 		adv_src.append("Effect")
 	if c.has_mode(keys, "dis"):
@@ -125,6 +125,11 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 		var extra: int = dice.roll(str(md.die)).total
 		total += extra
 		parts.append({"label": "%s %s" % [md.label, md.die], "value": extra})
+	var bonus_extra := 0
+	for p in opts.get("bonus_parts", []):
+		parts.append(p)
+		bonus_extra += int(p.value)
+	total += bonus_extra
 	var dc_i := Srd.resolve_dc(dc)
 	# Paralyzed/stunned/unconscious/petrified creatures automatically fail STR and DEX saves.
 	var auto_fail := false
@@ -134,15 +139,15 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 				auto_fail = true
 	return {
 		"type": "save", "actor": c.id, "ability": ability, "natural": r.natural, "rolls": r.rolls,
-		"adv": mode, "bonus": b.total, "parts": parts, "total": total, "dc": dc_i,
+		"adv": mode, "bonus": b.total + bonus_extra, "parts": parts, "advantage_sources": adv_src, "disadvantage_sources": dis_src, "total": total, "dc": dc_i,
 		"success": total >= dc_i and not auto_fail, "auto_fail": auto_fail,
 		"rule_refs": ["saving_throws"],
 	}
 
 
 ## Contest: higher total wins; ties keep the status quo (defender wins).
-static func contest(a: Creature, a_ability: String, a_skill: String, b: Creature, b_ability: String, b_skill: String, dice: Dice) -> Dictionary:
-	var ra := ability_check(a, a_ability, a_skill, 0, dice)
+static func contest(a: Creature, a_ability: String, a_skill: String, b: Creature, b_ability: String, b_skill: String, dice: Dice, a_opts: Dictionary = {}) -> Dictionary:
+	var ra := ability_check(a, a_ability, a_skill, 0, dice, a_opts)
 	var rb := ability_check(b, b_ability, b_skill, 0, dice)
 	return {"type": "contest", "attacker": ra, "defender": rb, "attacker_wins": ra.total > rb.total, "rule_refs": ["contests"]}
 

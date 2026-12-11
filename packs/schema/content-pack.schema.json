@@ -534,7 +534,17 @@
        "flag": {
         "type": "string"
        },
-       "value": {}
+       "value": {},
+       "add": {
+        "type": "integer",
+        "description": "Add to the flag as a counter (unset = 0); excludes value"
+       }
+      },
+      "not": {
+       "required": [
+        "add",
+        "value"
+       ]
       }
      }
     },
@@ -839,7 +849,35 @@
      "then": {
       "required": [
        "flag"
-      ]
+      ],
+      "properties": {
+       "op": {
+        "enum": [
+         ">=",
+         ">",
+         "<=",
+         "<",
+         "==",
+         "!="
+        ],
+        "description": "Numeric compare against value (unset/false = 0, true = 1)"
+       }
+      },
+      "if": {
+       "required": [
+        "op"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "value"
+       ]
+      }
      }
     },
     {
@@ -1165,6 +1203,34 @@
        "$ref": "#/$defs/moral_table"
       }
      ]
+    },
+    "alignment_bias": {
+     "type": "boolean",
+     "description": "false = ignore alignment/25 for this roll"
+    },
+    "shifts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "shift"
+      ],
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "shift": {
+        "type": "integer"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Added to the moral total when requires pass"
     }
    }
   },
@@ -1307,6 +1373,89 @@
     },
     "moral": {
      "$ref": "#/$defs/moral"
+    },
+    "contest": {
+     "type": "object",
+     "required": [
+      "opponent"
+     ],
+     "description": "Opposed check (SRD contest): the actor must beat the opponent's roll; ties go to the opponent. dc is ignored.",
+     "properties": {
+      "opponent": {
+       "type": "string"
+      },
+      "skill": {
+       "enum": [
+        "acrobatics",
+        "animal_handling",
+        "arcana",
+        "athletics",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleight_of_hand",
+        "stealth",
+        "survival"
+       ]
+      },
+      "ability": {
+       "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+       ]
+      }
+     },
+     "anyOf": [
+      {
+       "required": [
+        "skill"
+       ]
+      },
+      {
+       "required": [
+        "ability"
+       ]
+      }
+     ]
+    },
+    "advantage_if": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "Roll with advantage when all requirements pass"
+    },
+    "disadvantage_if": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "Roll with disadvantage when all requirements pass"
+    },
+    "advantage_label": {
+     "type": "string"
+    },
+    "disadvantage_label": {
+     "type": "string"
+    },
+    "stat_bonus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Pack stats added to the roll: ability ids add their modifier, charm adds the charm bonus (already included on CHA checks), other stats add stat/20 capped at ±3"
     }
    }
   },
@@ -1380,6 +1529,14 @@
       "alternate"
      ],
      "description": "Required on intimate-node choices. accept = take part; refuse = decline (always available, no roll, never routes into an intimate node); alternate = a non-sexual option."
+    },
+    "on_crit_success": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_success when the d20 shows a natural 20 and the check succeeds"
+    },
+    "on_crit_failure": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_failure when the d20 shows a natural 1 and the check fails"
     }
    }
   },
@@ -1401,7 +1558,8 @@
       "combat",
       "intimate",
       "rest",
-      "end"
+      "end",
+      "switch"
      ]
     },
     "speaker": {
@@ -1489,6 +1647,36 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/effect"
+     }
+    },
+    "on_crit_success": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_success when the d20 shows a natural 20 and the check succeeds"
+    },
+    "on_crit_failure": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_failure when the d20 shows a natural 1 and the check fails"
+    },
+    "cases": {
+     "type": "array",
+     "minItems": 1,
+     "description": "switch nodes: the first case whose requires pass picks next; otherwise the node's next. No UI is shown.",
+     "items": {
+      "type": "object",
+      "required": [
+       "next"
+      ],
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "next": {
+        "type": "string"
+       }
+      }
      }
     }
    },
@@ -1585,6 +1773,18 @@
             "role"
            ]
           }
+         },
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "alternate"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
          }
         ]
        }
@@ -1639,6 +1839,23 @@
      "then": {
       "required": [
        "moral_branches"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "switch"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "cases"
       ]
      }
     }

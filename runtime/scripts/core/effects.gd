@@ -127,7 +127,10 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 				lines4.append("%s takes %d damage" % [c.name, amt])
 			return "; ".join(lines4)
 		"flag":
-			state.flags[str(e.flag)] = e.get("value", true)
+			if e.has("add"):
+				state.flags[str(e.flag)] = flag_number(state, str(e.flag)) + int(e.add)
+			else:
+				state.flags[str(e.flag)] = e.get("value", true)
 			return ""
 		"relationship":
 			var npc := str(e.npc)
@@ -193,6 +196,14 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 	return ""
 
 
+## Flags double as counters: unset / false read as 0, true as 1.
+static func flag_number(state: GameState, flag: String) -> int:
+	var v = state.flags.get(flag, 0)
+	if typeof(v) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
+		return int(v)
+	return 0
+
+
 static func _cmp(op: String, a, b) -> bool:
 	match op:
 		">": return a > b
@@ -213,6 +224,11 @@ static func check_all(state: GameState, reqs: Array) -> bool:
 static func check(state: GameState, r: Dictionary) -> bool:
 	match str(r.get("kind", "")):
 		"flag":
+			if r.has("op"):
+				var v = state.flags.get(str(r.flag), 0)
+				if not typeof(v) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
+					return false
+				return _cmp(str(r.op), int(v), int(r.get("value", 0)))
 			return state.flags.get(str(r.flag), false) == r.get("value", true)
 		"not_flag":
 			return not state.flags.get(str(r.flag), false)
