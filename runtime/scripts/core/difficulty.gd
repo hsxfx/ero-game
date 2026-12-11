@@ -1,6 +1,6 @@
 class_name Difficulty
 extends RefCounted
-## Difficulty presets (house rule, docs/runtime/settings.md). The preset id lives in
+## Difficulty presets (house rule). The preset id lives in
 ## GameState.difficulty and is saved with the run; Settings holds the default for new games.
 ##   hp    enemy hit points multiplier (applied when a fight starts, minimum 1)
 ##   dc    added to story check DCs (skill checks, saves, group and passive checks; not contests)

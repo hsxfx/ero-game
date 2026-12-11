@@ -104,13 +104,9 @@ Every build embeds `runtime/fonts/ui_font.tres`: a Noto Sans SC subset (GB2312 p
 
 Game data references art slot ids (`lyria.portrait.smile`), resolved through `art/art_slots.json` per [`docs/art-slots.md`](../art-slots.md). A bare id means the default variant; missing art falls back to the default variant, then a crop of the subject's `full` image, then a color-block placeholder.
 
-## Settings and difficulty
-
-设置 (title screen or top bar) holds difficulty (剧情 / 标准 / 困难), text speed, auto-advance, font size, skip-read-text and audio; see [`settings.md`](settings.md) (zh-CN). Reading preferences live in the `Settings` autoload (`user://settings.cfg`, plus a cross-run read log in `user://read_log.json`). Difficulty is saved per run in `GameState.difficulty`; `core/difficulty.gd` scales enemy HP when a fight starts, story check DCs and gold gains.
-
 ## Audio
 
-Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; the 音频 section of 设置 (title screen or top bar; see [`settings.md`](settings.md)) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
+Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; the 音频 section of 设置 (title screen or top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
 
 ## Loading and build size
 
