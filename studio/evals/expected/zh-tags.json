@@ -1,7 +1,7 @@
 {
   "fixture": "zh-tags",
   "seed": "zh-1",
-  "digest": "296b03588b9225fb",
+  "digest": "ace0baef73201b9a",
   "shape": {
     "slot_keys": [
       "location:tavern_exterior",
@@ -159,14 +159,14 @@
     "mean_score": {
       "art_slot": 0.914,
       "branch": 0.996,
-      "check": 0.962,
+      "check": 0.991,
       "companion": 1,
       "creature": 1,
       "encounter": 0.896,
       "location": 0.988,
       "npc": 1,
-      "nsfw_beat": 0.984,
-      "scene": 0.92
+      "nsfw_beat": 0.986,
+      "scene": 0.933
     },
     "fallbacks": 0
   },
@@ -253,6 +253,10 @@
     },
     {
       "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "style_clean",
       "ok": true
     }
   ],

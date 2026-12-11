@@ -341,7 +341,7 @@ function renderPack() {
   if (!exp) return box.replaceChildren(h("div", { class: "empty" }, "点击生成，把节拍表编译成运行时内容包，并按 packs/schema 校验。"));
   const studio = session.result?.issues;
   const errors = [...(studio?.errors ?? []).map((e) => `studio ${e.code} ${e.path}: ${e.message}`), ...exp.report.errors];
-  const warnings = [...(studio?.warnings ?? []).map((w) => `studio ${w.code} ${w.path}: ${w.message}`), ...exp.report.warnings];
+  const warnings = [...(studio?.warnings ?? []).map((w) => `studio ${w.code} ${w.path}: ${w.message}`), ...exp.report.warnings, ...exp.style];
   const rows = intimateRows(exp.runtime);
   const rt = exp.runtime;
   box.replaceChildren(...[

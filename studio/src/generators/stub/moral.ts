@@ -1,7 +1,7 @@
 import type { MoralRequest } from "../../analyzer/types";
 import type { Effect, MoralDie, MoralRow, NsfwFraming } from "../../ir/types";
 import type { InjectedContext } from "../contracts";
-import { strings } from "../../i18n/strings";
+import { rot, strings } from "../../i18n/strings";
 
 export const DEFAULT_MORAL_WEIGHTS = { good: 2, grey: 2, evil: 2 };
 
@@ -22,7 +22,9 @@ export function checkMoralTable(ctx: InjectedContext): MoralRow[] {
   const good = factionFor(ctx, "heroic");
   const evil = factionFor(ctx, "evil");
   const lvl = ctx.constraints.level;
-  const t = strings(ctx.constraints.language).checkMoral;
+  const all = strings(ctx.constraints.language).checkMoral;
+  const i = ctx.beat?.order ?? 0;
+  const t = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, rot(v, i)])) as Record<keyof typeof all, string>;
   return [
     { check: "success", moral: "good", text: t.good, effects: [...stat(ctx, axis, 5), ...stat(ctx, good, 5)] },
     { check: "success", moral: "grey", text: t.grey, effects: [{ op: "gold", delta: 5 * lvl }] },

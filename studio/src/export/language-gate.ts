@@ -1,9 +1,8 @@
 import { isZh } from "../i18n/strings";
-import { cjkRatio } from "../llm/screen";
 import type { RuntimePack } from "../runtime/types";
 
 /** Runtime fields a player reads. Ids, tags, art keys, rules refs and stat ids are never checked. */
-const PLAYER_KEYS = new Set(["text", "name", "title", "bio", "description", "label", "locked_text", "roll_text", "lean_label", "prompt"]);
+const PLAYER_KEYS = new Set(["text", "name", "title", "bio", "description", "label", "locked_text", "roll_text", "lean_label", "prompt", "summary", "reason", "body"]);
 
 function walk(value: unknown, path: string, out: { path: string; text: string }[], player = false): void {
   if (typeof value === "string") {
@@ -18,11 +17,13 @@ function walk(value: unknown, path: string, out: { path: string; text: string }[
   }
 }
 
-/** Latin-script prose left in a Chinese pack: `[说服 DC 12]` tags and dice notation are allowed. */
+/** Latin words in a Chinese string. Dice notation (1d6, d20, 2d8+3) is the only Latin allowed, as in tools/pack-export. */
+export function foreignWords(text: string): string[] {
+  return (text.match(/[A-Za-z]+/g) ?? []).filter((w) => !/^\d*d\d+$/.test(w) && !/^d\d+$/.test(w));
+}
+
 export function foreignText(text: string): boolean {
-  const body = text.replace(/\[[^\]]*\]/g, "").replace(/\b\d*d\d+([+-]\d+)?\b/g, "").replace(/\b(DC|HP|AC|SRD|XP)\b/g, "");
-  const latin = body.match(/[A-Za-z]/g)?.length ?? 0;
-  return latin >= 3 && cjkRatio(body) < 0.5;
+  return foreignWords(text.replace(/\b\d*d\d+(?:[+-]\d+)?\b/g, "")).length > 0;
 }
 
 /**
@@ -34,5 +35,5 @@ export function languageGate(pack: RuntimePack): string[] {
   if (!isZh(lang)) return [];
   const fields: { path: string; text: string }[] = [];
   for (const [k, v] of Object.entries(pack)) walk(v, k, fields);
-  return fields.filter((f) => foreignText(f.text)).map((f) => `language: ${f.path} is not ${lang}: "${f.text.slice(0, 60)}"`);
+  return fields.filter((f) => foreignText(f.text)).map((f) => `language: ${f.path} has English ${foreignWords(f.text.replace(/\b\d*d\d+(?:[+-]\d+)?\b/g, "")).slice(0, 4).join(" ")}: "${f.text.slice(0, 60)}"`);
 }

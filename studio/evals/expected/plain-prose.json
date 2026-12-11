@@ -1,7 +1,7 @@
 {
   "fixture": "plain-prose",
   "seed": "prose-1",
-  "digest": "b80e2744f2b8e033",
+  "digest": "5be9760b12f2d46f",
   "shape": {
     "slot_keys": [
       "location:night_market",
@@ -76,7 +76,7 @@
     "mean_score": {
       "art_slot": 0.915,
       "location": 1,
-      "scene": 0.831
+      "scene": 0.841
     },
     "fallbacks": 0
   },
@@ -163,6 +163,10 @@
     },
     {
       "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "style_clean",
       "ok": true
     }
   ],

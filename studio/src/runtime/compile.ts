@@ -221,7 +221,7 @@ class Compiler {
         values: { ...(lean && lean !== "neutral" ? { good_evil: lean === "heroic" ? 1 : -1 } : {}), ...(law ? { law_chaos: law } : {}) },
       } : {}),
       ...(this.artOf(c.id, c.art_slot_ids) ? { art: this.artOf(c.id, c.art_slot_ids)! } : {}),
-      bio: [this.text(c.bio), this.text(c.motivation)].filter(Boolean).join(" "),
+      bio: [this.text(c.bio), this.text(c.motivation)].filter(Boolean).join(isZh(this.lang) ? "" : " "),
     };
   }
 

@@ -1,4 +1,5 @@
-import { DARK_NSFW_TAGS, normalizeSheet, screenNsfwTags } from "../analyzer/outline";
+import { cleanAuthorNote, DARK_NSFW_TAGS, normalizeSheet, screenNsfwTags } from "../analyzer/outline";
+import { isZh } from "../i18n/strings";
 import type { BeatDraft, BeatSheet, CheckRequest, CompanionDraft, FightRequest, MoralRequest, NpcDraft, NsfwRequest } from "../analyzer/types";
 import type { BeatKind, CombatRole, Difficulty, Path, Skill, SrdClass } from "../ir/types";
 
@@ -131,6 +132,8 @@ export function importStudioSources(files: Record<string, string>): ImportResult
     return { npcs: [...npcIds].filter(hit), companions: [...companionIds].filter(hit) };
   };
 
+  const language = manifest.locale ?? "zh-CN";
+  const note = (text: string, where: string) => (isZh(language) ? cleanAuthorNote(text, (w) => warnings.push(`${where}: removed author notes ${w} (player text must be ${language})`)) : text);
   const drafts: BeatDraft[] = beats.map((b) => {
     const kind = b.kind === "branch" ? (b.required === false ? "side" : "twist") : KIND[b.kind] ?? "side";
     if (!KIND[b.kind] && b.kind !== "branch") warnings.push(`beats.${b.id}: kind "${b.kind}" mapped to "side"`);
@@ -163,8 +166,8 @@ export function importStudioSources(files: Record<string, string>): ImportResult
       id: b.id,
       order: b.order,
       kind,
-      title: b.title,
-      summary: b.summary,
+      title: note(b.title, `beats.${b.id}.title`),
+      summary: note(b.summary, `beats.${b.id}.summary`),
       tone: [],
       optional: b.required === false,
       location_ids: loc ? [loc] : [],
@@ -213,7 +216,7 @@ export function importStudioSources(files: Record<string, string>): ImportResult
   const chapter = Number(/ch(\d+)/.exec(manifest.id)?.[1] ?? 1) || 1;
   const sheet = normalizeSheet({
     meta: {
-      title: manifest.title ?? manifest.id, pack_id: manifest.id, version: manifest.version ?? "0.1.0", language: manifest.locale ?? "en",
+      title: manifest.title ?? manifest.id, pack_id: manifest.id, version: manifest.version ?? "0.1.0", language,
       chapter, level: 1, party_size: 2, tone: [], themes: [], factions,
     },
     beats: drafts,

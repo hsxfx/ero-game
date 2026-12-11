@@ -18,7 +18,7 @@ export interface TextSlot {
   /** Inside an intimate beat: consent screening applies. */
   adult: boolean;
   source: string;
-  /** Mechanics tag kept verbatim in front of the written text, e.g. "[说服 DC 12]". */
+  /** Mechanics tag kept verbatim in front of the written text, e.g. "[说服·难度12]". */
   prefix?: string;
 }
 
@@ -36,7 +36,7 @@ function roleOf(path: string, key: string): string {
 }
 
 function mechanicsPrefix(source: string): string | undefined {
-  return /^\[[^\]]*DC \d+[^\]]*\]/.exec(source)?.[0];
+  return /^\[[^\]]*(?:DC \d+|难度\d+)[^\]]*\]/.exec(source)?.[0];
 }
 
 /** Collect every prose field under `value` (a slot's primary record and extras). */

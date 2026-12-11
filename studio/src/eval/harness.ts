@@ -134,6 +134,7 @@ function invariantsOf(pack: Pack, sheet: BeatSheet, cfg: FixtureConfig, issues: 
     ...(c.label ? screenStyle(textOf(c.label, sheet.meta.language), "choice") : []),
   ].map((h) => `${c.id}: ${h.rule} "${h.match.slice(0, 30)}"`));
   add("checks_concrete_and_stanced", styleHits.length === 0, styleHits.slice(0, 3).join("; "));
+  add("style_clean", exp.style.length === 0, exp.style.slice(0, 3).join("; "));
   return inv;
 }
 

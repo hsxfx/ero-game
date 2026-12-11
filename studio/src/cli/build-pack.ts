@@ -56,6 +56,7 @@ async function main() {
   for (const n of exp.notes) console.warn(`compile: ${n}`);
   for (const e of exp.report.errors) console.error(`error runtime ${e}`);
   for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
+  for (const w of exp.style) console.warn(`warning ${w}`);
   const counts = (["characters", "nodes", "encounters", "items"] as const).map((k) => `${k}=${exp.runtime[k].length}`).join(" ");
   console.log(`pack ${exp.runtime.manifest.id} seed=${seed} ${counts}${out ? ` → ${out}` : ""}`);
   if (!result.issues.ok || !exp.report.ok) process.exit(1);

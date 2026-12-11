@@ -1,7 +1,7 @@
 {
   "fixture": "llm-zh-mini",
   "seed": "fog-1",
-  "digest": "013ff20d79e42616",
+  "digest": "dd9740e2e46856fb",
   "shape": {
     "slot_keys": [
       "location:fog_docks",
@@ -240,6 +240,10 @@
     },
     {
       "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "style_clean",
       "ok": true
     },
     {

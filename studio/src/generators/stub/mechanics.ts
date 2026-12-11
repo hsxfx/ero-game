@@ -54,7 +54,9 @@ export const stubCheck: SlotGenerator<"check"> = {
     const factionName = (statId: string) => ctx.constraints.morality.factions.find((f) => f.reputation_stat === statId)?.name;
     const describe = (fx: Effect[], ok: boolean) => {
       const out = describeEach(fx);
-      return fx.some((e) => e.op === "relationship" || e.op === "stat" || e.op === "gold") ? out : [S.fx.edge(ok, label), ...out];
+      const social = fx.some((e) => e.op === "relationship" || e.op === "gold" || (e.op === "stat" && e.stat !== "stamina" && e.stat !== "charm"));
+      const named = out.length > 1 ? out.filter((t) => t !== S.fx.xp) : out;
+      return social ? named : [S.fx.edge(ok, `${slot.id}:${ok}`, (!!skill && (SOCIAL.includes(skill) || skill === "insight")) || ability === "cha"), ...named.filter((t) => t !== S.fx.xp)];
     };
     const describeEach = (fx: Effect[]) => fx.map((e): string => {
       switch (e.op) {
@@ -222,7 +224,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         checks.push(mkCheck(cid, info.skill, dc - 1 + i * 2));
         return {
           id: `${slot.id}_${String.fromCharCode(97 + i)}`,
-          label: S.approach(t, S.flavour(t)),
+          label: S.approach(t, who, i),
           check_id: cid,
           effects: i === 0 ? [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] : [{ op: "stat", target: "pc", stat: "charm", delta: 1 }],
         };
@@ -273,7 +275,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       scene_id,
       location_id: beat.location_ids[0]!,
       title: S.nsfwTitle(tags[0]!, who),
-      summary: S.nsfwSummary(S.flavour(tags[0]!), framing === "dark"),
+      summary: S.nsfwSummary(S.flavour(tags[0]!), framing === "dark", who),
       participants,
       consent: true,
       framing,
@@ -287,7 +289,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       costs: [{ op: "stat", target: "pc", stat: "stamina", delta: -Math.max(1, Math.round(intensity / 2)) }],
       outcomes: {
         success: {
-          text: S.nsfwSuccess(who),
+          text: S.nsfwSuccess(who, beat.order),
           effects: [
             { op: "stat", target: "pc", stat: "charm", delta: intensity >= 3 ? 2 : 1 },
             { op: "modifier", id: `${slot.id}_afterglow`, target: "pc", key: "skill:persuasion", delta: 1, duration: "long_rest", label: S.afterglow },
@@ -296,7 +298,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
           ],
         },
         failure: {
-          text: S.nsfwFailure(who),
+          text: S.nsfwFailure(who, beat.order),
           effects: [
             { op: "stat", target: "pc", stat: "stamina", delta: -1 },
             { op: "modifier", id: `${slot.id}_flustered`, target: "pc", key: "skill:insight", delta: -1, duration: "scene", label: S.flustered },

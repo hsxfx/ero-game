@@ -139,11 +139,11 @@ export const stubScene: SlotGenerator<"scene"> = {
     const firstFight = r.encounter_ids[0];
     choices.push({
       id: "c_move_on",
-      text: firstFight ? S.faceFight : S.moveOn,
+      text: firstFight ? S.faceFight : S.moveOn(nameOf(ctx, loc), beat.order),
       ...(r.branch_group_ids.length ? { requires: and(...r.branch_group_ids.map((g) => ({ branch_group: g, decided: true }))), show_locked: true } : {}),
       goto: { node: firstFight ? `fight_${firstFight}` : afterFights },
     });
-    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: S.hubPrompt(nameOf(ctx, loc)), choices });
+    nodes.push({ id: hub, kind: "choice", speaker: "narrator", text: S.hubPrompt(nameOf(ctx, loc), beat.order, npc ? nameOf(ctx, npc) : undefined), choices });
     nodes.push(...tail);
 
     r.encounter_ids.forEach((eid, i) => {
@@ -181,7 +181,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       ? { id: "outro", kind: "end", text: S.chapterRests, effects: outroEffects }
       : {
         id: "outro", kind: "line", speaker: "narrator",
-        text: r.next_scene_id ? S.outroMore : S.outroDone,
+        text: r.next_scene_id ? S.outroMore(nameOf(ctx, loc), beat.order) : S.outroDone(nameOf(ctx, loc), beat.order),
         effects: outroEffects,
         next: { end: true },
       });

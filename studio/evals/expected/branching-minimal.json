@@ -1,7 +1,7 @@
 {
   "fixture": "branching-minimal",
   "seed": "branch-1",
-  "digest": "aa0b202ac31fec8a",
+  "digest": "81735bb830c6364c",
   "shape": {
     "slot_keys": [
       "location:gatehouse",
@@ -151,8 +151,8 @@
       "encounter": 0.993,
       "location": 0.994,
       "npc": 0.999,
-      "nsfw_beat": 0.958,
-      "scene": 0.883
+      "nsfw_beat": 0.96,
+      "scene": 0.894
     },
     "fallbacks": 0
   },
@@ -239,6 +239,10 @@
     },
     {
       "name": "checks_concrete_and_stanced",
+      "ok": true
+    },
+    {
+      "name": "style_clean",
       "ok": true
     }
   ],

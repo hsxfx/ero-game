@@ -1,5 +1,6 @@
 import { strToU8, zipSync } from "fflate";
 import { languageGate } from "./language-gate";
+import { styleReport } from "./style-report";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
 import { tableFile } from "../ir/validate";
 import { compileRuntimePack, type CompileOptions } from "../runtime/compile";
@@ -62,6 +63,8 @@ export interface ExportResult {
   notes: string[];
   /** packs/schema/ validation plus the pack_validator.gd port. */
   report: RuntimeReport;
+  /** Locked writing-rule warnings (export/style-report.ts); they never block the export. */
+  style: string[];
 }
 
 /**
@@ -97,7 +100,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign],
     warnings: semantic.warnings,
   };
-  return { files, runtime, notes, report };
+  return { files, runtime, notes, report, style: styleReport(pack) };
 }
 
 export interface StudioModel {

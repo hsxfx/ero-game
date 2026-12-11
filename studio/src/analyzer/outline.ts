@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGE } from "../i18n/strings";
+import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
 import type { Ability, AlignmentTag, BeatKind, CombatRole, NsfwFraming, DieSize, Difficulty, NsfwMechanicType, Path, Skill, SrdClass } from "../ir/types";
@@ -47,6 +47,37 @@ const OPTION_TAGS = new Set(["branch", "choice", "variant"]);
 const PATHS: Path[] = ["heroic", "evil", "neutral"];
 const asPath = (v: string | undefined): Path | undefined => (PATHS.includes(v?.toLowerCase() as Path) ? (v!.toLowerCase() as Path) : undefined);
 
+const CJK_SPACE = /(?<=[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef])[ \t]+|[ \t]+(?=[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef])/g;
+/** Chinese prose has no spaces around words; drop the ones left behind by `在 @loc(...) ，`. */
+export function tightenCjk(text: string): string {
+  return text.replace(CJK_SPACE, "");
+}
+
+const ID_NOTE = /[（(]\s*[a-z][a-z0-9]*_[a-z0-9_]*(?:\s*[/、,，|]\s*[a-z][a-z0-9]*_[a-z0-9_]*)*\s*[）)]/g;
+const DICE = /\b\d*d\d+(?:[+-]\d+)?\b/;
+/**
+ * Chinese packs ship no Latin words, so author notes left in a beat summary are cleaned before
+ * the summary becomes narration: 「（hero_lantern_restored / hero_pyrrhic）」 is dropped, 「DC14」
+ * becomes 「难度14」, and any other Latin word is removed. Dice notation stays. Each removal is reported.
+ */
+export function cleanAuthorNote(text: string, warn: (removed: string) => void): string {
+  const removed: string[] = [];
+  const out = text
+    .replace(ID_NOTE, (m) => (removed.push(m), ""))
+    .replace(/\bDC\s*(\d+)/g, "难度$1")
+    .replace(/[A-Za-z][A-Za-z0-9_]*/g, (w, off: number, all: string) => {
+      const around = all.slice(Math.max(0, off - 3), off + w.length + 3);
+      if (DICE.test(around) && /^d\d+/.test(w)) return w;
+      removed.push(w);
+      return "";
+    })
+    .replace(/[（(]\s*[）)]/g, "")
+    .replace(/[ \t]+([，。；、）])/g, "$1")
+    .replace(/[ \t]{2,}/g, " ");
+  if (removed.length) warn(removed.join(" "));
+  return tightenCjk(out).trim();
+}
+
 function parseTags(text: string): { tags: Tag[]; stripped: string } {
   const tags: Tag[] = [];
   const stripped = text.replace(TAG_RE, (_m, type: string, body: string) => {
@@ -64,7 +95,7 @@ function parseTags(text: string): { tags: Tag[]; stripped: string } {
     const first = tag.positional[0];
     return ["loc", "location", "npc", "companion", "pc"].includes(tag.type) && first ? nameAndId(first).name : "";
   });
-  return { tags, stripped: stripped.replace(/[ \t]{2,}/g, " ").trim() };
+  return { tags, stripped: tightenCjk(stripped.replace(/[ \t]{2,}/g, " ")).trim() };
 }
 
 /** "Lirael:lirael" → explicit id; "Lirael" → slug. */
@@ -366,8 +397,9 @@ export function analyzeOutline(src: string): BeatSheet {
     const titleClean = p.titleText.replace(/^\[[a-z]+\]\s*/i, "").trim() || `第${i + 1}幕`;
     const kind = inferKind(p.rb.title, p.rb.body, i, parsed.length);
     const id = uniqueId(slugify(`b${String(i + 1).padStart(2, "0")}_${titleClean}`, "beat").slice(0, 40), beatIds);
+    const summary = isZh(meta.language) ? cleanAuthorNote(p.summary, (w) => warnings.push(`${id}: removed author notes ${w} from the summary (player text must be ${meta.language})`)) : p.summary;
     const beat: BeatDraft = {
-      id, order: i, kind, title: titleClean, summary: p.summary || titleClean,
+      id, order: i, kind, title: titleClean, summary: summary || titleClean,
       tone: [], optional: kind === "side", location_ids: [], npc_ids: [], companion_ids: [],
       checks: [], fights: [], nsfw: [], flags: [], notes: "", branches: [], variants: [],
     };
