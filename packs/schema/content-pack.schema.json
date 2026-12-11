@@ -3280,6 +3280,110 @@
      "items": {
       "$ref": "#/$defs/class_skill"
      }
+    },
+    "start": {
+     "type": "object",
+     "description": "Character-creation starting kit (runtime CharacterBuilder): hit die, proficiencies, armor, weapons, combat role and the suggested 27-point spread. Classes without one are not offered at creation.",
+     "properties": {
+      "hit_die": {
+       "type": "integer",
+       "minimum": 4
+      },
+      "saves": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "str",
+         "dex",
+         "con",
+         "int",
+         "wis",
+         "cha"
+        ]
+       }
+      },
+      "skills": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "armor": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "base": {
+         "type": "integer"
+        },
+        "dex_cap": {
+         "type": "integer"
+        },
+        "shield": {
+         "type": "integer"
+        }
+       }
+      },
+      "attacks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "name",
+         "damage"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "ability": {
+          "enum": [
+           "str",
+           "dex",
+           "con",
+           "int",
+           "wis",
+           "cha"
+          ]
+         },
+         "damage": {
+          "type": "string"
+         },
+         "damage_type": {
+          "type": "string"
+         },
+         "range": {
+          "type": "integer"
+         }
+        }
+       }
+      },
+      "role": {
+       "type": "string"
+      },
+      "suggested": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 8,
+        "maximum": 15
+       }
+      },
+      "primary": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "str",
+         "dex",
+         "con",
+         "int",
+         "wis",
+         "cha"
+        ]
+       }
+      }
+     }
     }
    }
   }

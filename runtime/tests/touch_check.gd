@@ -1,8 +1,8 @@
 extends SceneTree
 ## Touch / orientation check: boots the real main scene in touch mode inside SubViewports sized
-## like phones held upright and sideways, opens every screen (title, dialogue, character sheet,
-## wiki, cloud sync, save / load, combat), and fails when a tap target is under 44 px tall, a control leaves
-## the screen horizontally, or a finger drag does not scroll a long text.
+## like phones held upright and sideways, opens every screen (title, each new-game creation step,
+## dialogue, character sheet, wiki, cloud sync, save / load, combat), and fails when a tap target is
+## under 44 px tall, a control leaves the screen horizontally, or a finger drag does not scroll a long text.
 ##
 ## Usage (from runtime/): godot --headless --path . -s res://tests/touch_check.gd -- [--pack=<dir>]
 
@@ -45,6 +45,13 @@ func _check_size(sz: Vector2i) -> void:
 	_check_screen(tag + " title", main.title, sz)
 
 	main._new_game()
+	await _frames(3)
+	var creation: CreationPanel = main.creation
+	creation.select_origin("tiefling_bloodline")
+	for i in CreationPanel.STEPS.size():
+		await _frames(2)
+		_check_screen("%s creation %s" % [tag, creation.step_key()], creation, sz)
+		creation._go_next()
 	await _frames(4)
 	if main.dialogue.visible:
 		_check_screen(tag + " dialogue", main.dialogue, sz, true)

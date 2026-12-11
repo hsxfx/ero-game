@@ -22,7 +22,7 @@ DEV_ONLY = {"scripts/pack/pack_validator.gd", "scripts/pack/pack_loader.gd", "sc
             "scripts/pack/audio_resolver.gd"}
 VISIBLE_KEYS = {"text", "name", "title", "label", "description", "body", "bio", "lean_label",
                 "locked_text", "roll_text", "reason", "summary", "notes_visible"}
-JSON_SCOPES = ["data/srd/rules_wiki.json", "data/srd/spells.json", "data/classes.json", "packs/placeholder"]
+JSON_SCOPES = ["data/srd/rules_wiki.json", "data/srd/spells.json", "data/classes.json", "data/creation.json", "packs/placeholder"]
 
 STR_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 DEV_CALL = re.compile(r"\b(print|printerr|push_warning|push_error|assert|print_debug)\s*\(")

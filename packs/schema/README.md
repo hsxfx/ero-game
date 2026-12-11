@@ -66,7 +66,7 @@ Targets: `pc` (default), `party`, `companions`, or a character id.
 
 ## Classes
 
-Simplified class building: [`docs/runtime/class-system.md`](../../docs/runtime/class-system.md). Characters take `class` + `level` and optionally `class_levels`, `current_class`, `learned_skills` and `alignment_track` (`auto` | `pc` | `good` | `neutral` | `evil`). The default class catalog is `runtime/data/classes.json`; a pack's top-level `classes` collection adds or overrides classes by id. Learned skills are permanent.
+Simplified class building: [`docs/runtime/class-system.md`](../../docs/runtime/class-system.md). Characters take `class` + `level` and optionally `class_levels`, `current_class`, `learned_skills` and `alignment_track` (`auto` | `pc` | `good` | `neutral` | `evil`). The default class catalog is `runtime/data/classes.json`; a pack's top-level `classes` collection adds or overrides classes by id. Learned skills are permanent. A class's optional `start` block (hit die, proficiencies, armor, weapons, role, suggested 27-point spread) offers it on the new-game creation screen; see [`docs/runtime/character-creation.md`](../../docs/runtime/character-creation.md).
 
 ## Rewards and shops
 

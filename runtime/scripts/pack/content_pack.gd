@@ -22,10 +22,25 @@ var factions := {}
 ## Class catalog: runtime defaults (res://data/classes.json) with the pack's `classes` merged over them.
 var classes := {}
 var class_skills := {}
+## The current run's character-creation result, merged over the pack PC (GameState owns it).
+var _overridden := {}
 
 
 func character(cid: String) -> Dictionary:
-	return characters.get(cid, {})
+	return _overridden.get(cid, characters.get(cid, {}))
+
+
+func set_character_override(cid: String, over: Dictionary) -> void:
+	if over.is_empty():
+		_overridden.erase(cid)
+		return
+	var d: Dictionary = characters.get(cid, {}).duplicate(true)
+	d.merge(over.duplicate(true), true)
+	_overridden[cid] = d
+
+
+func clear_character_overrides() -> void:
+	_overridden.clear()
 
 
 func chapter(cid: String) -> Dictionary:

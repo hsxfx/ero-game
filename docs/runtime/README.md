@@ -37,13 +37,14 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 
 | Path | What |
 | --- | --- |
-| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `game_state.gd`, `rules_wiki.gd` |
+| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `character_builder.gd`, `game_state.gd`, `rules_wiki.gd` |
 | `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd`, `audio_resolver.gd` |
 | `scripts/audio/audio_synth.gd`, `scripts/autoload/audio_bus.gd` | Procedural placeholder audio; the `AudioBus` autoload mixer (Music / Ambience / SFX buses, cross-fades, settings) |
 | `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
 | `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sync with [`server/`](../../server), settings in `user://sync.cfg`) |
 | `scripts/ui/`, `scripts/world/`, `scripts/main.gd` | Code-built UI and the exploration map |
-| `data/classes.json` | Default class catalog (classes, good/evil skill tracks); see [`class-system.md`](class-system.md) |
+| `data/classes.json` | Default class catalog (classes, good/evil skill tracks, creation starting kits); see [`class-system.md`](class-system.md) |
+| `data/creation.json`, `scripts/core/character_builder.gd`, `scripts/ui/creation_panel.gd` | New-game character creation (origin, class, SRD point buy, name, portrait); see [`character-creation.md`](character-creation.md) |
 | `data/srd/rules_wiki.json` | In-game rules reference (SRD 5.1 paraphrase, CC-BY-4.0) + house rules |
 | `packs/placeholder/` | Bundled placeholder chapter |
 | `tests/` | Headless unit tests, plus `layout_check.gd` / `touch_check.gd` UI checks |

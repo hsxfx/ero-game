@@ -16,6 +16,7 @@ var sheet: SheetPanel
 var sync_panel: SyncPanel
 var audio_panel: AudioPanel
 var save_panel: SavePanel
+var creation: CreationPanel
 var title: Control
 var toast: Label
 var _toast_t := 0.0
@@ -60,12 +61,15 @@ func _ready() -> void:
 	root_ui.add_child(save_panel)
 	save_panel.loaded.connect(_enter_chapter)
 	save_panel.closed.connect(func(): if title != null and title.visible: _show_title())
+	creation = CreationPanel.new()
+	root_ui.add_child(creation)
+	creation.finished.connect(_start_new_game)
 	toast = UiKit.label("", 16, UiKit.ACCENT_2)
 	toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel]:
+	for p in [hud, dialogue, combat, sheet, wiki_panel, sync_panel, save_panel, audio_panel, creation]:
 		p.visible = false
 	for p in _panels() + [audio_panel]:
 		p.set_meta("min_top", p.offset_top)
@@ -112,7 +116,7 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not sheet.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -307,11 +311,23 @@ func _show_game_over() -> void:
 
 
 func _new_game() -> void:
+	creation.open(Game.pack, Game.pack.default_pc_id())
+
+
+## `choices` from the creation screen; {} keeps the pack's default PC.
+func _start_new_game(choices: Dictionary) -> void:
 	Game.new_game()
+	if not choices.is_empty():
+		_apply_creation(choices)
 	_enter_chapter()
 	var entry := str(Game.pack.chapter(Game.state.chapter_id).get("entry_node", ""))
 	if entry != "":
 		Game.runner.start(entry)
+
+
+func _apply_creation(choices: Dictionary) -> void:
+	var pid := Game.state.pc_id()
+	Game.state.apply_build(CharacterBuilder.build(Game.pack, pid, choices), CharacterBuilder.flags_for(Game.pack, pid, choices))
 
 
 func _enter_chapter() -> void:
@@ -575,6 +591,17 @@ func _demo_next_hotspot() -> Dictionary:
 func _smoke_walk() -> void:
 	SaveManager.save_dir = "user://smoke_saves"
 	Game.new_game(42)
+	creation.open(Game.pack, Game.state.pc_id())
+	creation.select_origin("tiefling_bloodline")
+	for i in CreationPanel.STEPS.size() - 1:
+		creation._go_next()
+	if creation.step != CreationPanel.STEPS.size() - 1 or creation.step_block() != "":
+		print("SMOKE FAILED: creation stuck at step %d: %s" % [creation.step, creation.step_block()])  # zh-ok: smoke-test log
+		get_tree().quit(1)
+		return
+	creation.visible = false
+	_apply_creation(creation.choices)
+	print("smoke creation: %s %s/%s hp:%d ac:%d" % [Game.state.pc().name, Game.state.pc().data.get("ancestry", ""), Game.state.pc().current_class, Game.state.pc().max_hp, Game.state.pc().ac()])  # zh-ok: smoke-test log
 	_enter_chapter()
 	var last := {"reason": ""}
 	Game.runner.ended.connect(func(reason): last.reason = reason)

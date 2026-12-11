@@ -4,6 +4,7 @@
  "classes": [
   {
    "id": "fighter",
+   "start": {"hit_die": 10, "saves": ["str", "con"], "skills": ["athletics", "perception"], "armor": {"name": "链衫与盾牌", "base": 13, "dex_cap": 2, "shield": 2}, "attacks": [{"name": "长剑", "ability": "str", "damage": "1d8", "damage_type": "slashing", "range": 5}, {"name": "标枪", "ability": "str", "damage": "1d6", "damage_type": "piercing", "range": 30}], "role": "tank", "suggested": {"str": 15, "con": 14, "dex": 13, "cha": 12, "wis": 10, "int": 8}, "primary": ["str", "con"]},
    "name": "战士",
    "description": "披甲持刃的前线。善途成为守护同伴的守誓者，恶途成为以恐惧开路的掠夺者。",
    "hp_per_level": 6,
@@ -44,6 +45,7 @@
   },
   {
    "id": "rogue",
+   "start": {"hit_die": 8, "saves": ["dex", "int"], "skills": ["stealth", "sleight_of_hand", "deception", "perception"], "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "短剑", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 5}, {"name": "短弓", "ability": "dex", "damage": "1d6", "damage_type": "piercing", "range": 80}], "role": "damage", "suggested": {"dex": 15, "con": 14, "cha": 13, "wis": 12, "int": 10, "str": 8}, "primary": ["dex", "cha"]},
    "name": "游荡者",
    "description": "身手灵巧的潜行者。善途是劫富济贫的义贼，恶途是一刀封喉的割喉者。",
    "hp_per_level": 5,
@@ -75,6 +77,7 @@
   },
   {
    "id": "wizard",
+   "start": {"hit_die": 6, "saves": ["int", "wis"], "skills": ["arcana", "investigation"], "armor": {"name": "无甲", "base": 10, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}], "role": "control", "suggested": {"int": 15, "con": 14, "dex": 13, "wis": 12, "cha": 10, "str": 8}, "primary": ["int", "con"]},
    "name": "法师",
    "description": "钻研秘法的施法者。善途修守护秘法，恶途修支配秘法。",
    "hp_per_level": 4,
@@ -104,6 +107,7 @@
   },
   {
    "id": "cleric",
+   "start": {"hit_die": 8, "saves": ["wis", "cha"], "skills": ["religion", "insight", "medicine"], "armor": {"name": "鳞甲与盾牌", "base": 14, "dex_cap": 2, "shield": 2}, "attacks": [{"name": "硬头锤", "ability": "str", "damage": "1d6", "damage_type": "bludgeoning", "range": 5}], "role": "healer", "suggested": {"wis": 15, "con": 14, "str": 13, "cha": 12, "dex": 10, "int": 8}, "primary": ["wis", "con"]},
    "name": "牧师",
    "description": "侍奉光明之神的祭司。神恩只眷顾善良或中立者：倾向转恶时无法再获得新的牧师技能，已学会的仍然保留。",
    "hp_per_level": 5,
@@ -126,6 +130,7 @@
   },
   {
    "id": "warlock",
+   "start": {"hit_die": 8, "saves": ["wis", "cha"], "skills": ["deception", "intimidation", "arcana"], "armor": {"name": "皮甲", "base": 11, "dex_cap": 99, "shield": 0}, "attacks": [{"name": "匕首", "ability": "dex", "damage": "1d4", "damage_type": "piercing", "range": 5}], "role": "damage", "suggested": {"cha": 15, "con": 14, "dex": 13, "wis": 12, "int": 10, "str": 8}, "primary": ["cha", "con"]},
    "name": "邪术师",
    "description": "与深渊存在立约的施法者。契约只接纳邪恶或中立者：倾向转善时无法再获得新的邪术师技能，已学会的仍然保留。",
    "hp_per_level": 5,

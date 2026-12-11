@@ -117,7 +117,7 @@ func fmt(text: String) -> String:
 		out = out.replace("{pc}", pc.name)
 	for cid in state.pack.characters:
 		if out.contains("{" + cid + "}"):
-			out = out.replace("{" + cid + "}", str(state.pack.characters[cid].get("name", cid)))
+			out = out.replace("{" + cid + "}", str(state.pack.character(cid).get("name", cid)))
 	return out
 
 

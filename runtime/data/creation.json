@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "note": "New-game character creation (5e SRD point buy + origins). Origins are limited to human-looking PCs: human or a hidden tiefling bloodline.",
+ "point_buy": {
+  "budget": 27,
+  "min": 8,
+  "max": 15,
+  "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9},
+  "rules": "购点法（5e SRD）：你有 27 点可以分配。每项能力从 8 起步，购点阶段最高 15（出身加值另算）。9～13 每升 1 级花 1 点，14 和 15 每级花 2 点：8→0，9→1，10→2，11→3，12→4，13→5，14→7，15→9。调整值 =（能力值 − 10）÷ 2，向下取整：8–9 为 −1，10–11 为 +0，12–13 为 +1，14–15 为 +2，16–17 为 +3。"
+ },
+ "abilities": {
+  "str": "力量：近战攻击与伤害（力量武器）、运动检定、负重。战士、牧师的主属性之一。",
+  "dex": "敏捷：护甲等级、先攻、灵巧武器与远程攻击、隐匿与巧手检定。游荡者的主属性。",
+  "con": "体质：每级生命值（生命骰 + 体质调整值）、专注豁免。所有职业都需要。",
+  "int": "智力：奥秘、调查、历史检定。法师的施法属性。",
+  "wis": "感知：察觉、洞悉、医疗检定，很多豁免靠它。牧师的施法属性。",
+  "cha": "魅力：说服、欺瞒、威吓检定和魅惑值加成。邪术师的施法属性，也是本作亲密场景的关键。"
+ },
+ "origins": [
+  {
+   "id": "human",
+   "name": "人类",
+   "summary": "边境上最常见的短命种。精灵看不起你们，可你们学什么都快。",
+   "bonuses": {"str": 1, "dex": 1, "con": 1, "int": 1, "wis": 1, "cha": 1},
+   "bonus_text": "所有能力值 +1（5e SRD 人类特性）",
+   "perk": {"name": "多才多艺", "description": "额外获得一项你选择的技能熟练。"},
+   "extra_skill": true
+  },
+  {
+   "id": "tiefling_bloodline",
+   "name": "隐性魔裔血脉",
+   "summary": "外表与人类无异：圆耳、无角、无尾。只有情绪翻涌时，瞳孔深处会闪过一线余烬色。",
+   "bonuses": {"cha": 2, "int": 1},
+   "bonus_text": "魅力 +2、智力 +1（5e SRD 提夫林特性）",
+   "perk": {"name": "炼狱余烬", "description": "火焰伤害抗性（伤害减半）；对话中解锁 [血统] 选项，血统也会在梦里找上你。"},
+   "resistances": ["fire"],
+   "bloodline": true
+  }
+ ],
+ "extra_skill_options": ["persuasion", "deception", "insight", "perception", "stealth", "athletics", "intimidation", "investigation", "medicine", "survival"],
+ "name_max": 12,
+ "tendency_rules": "你以中立倾向出发。剧情里的选择会推动善恶值：≥ +10 走善途，≤ −10 走恶途，各职业在两条路上学到的技能截然不同。学会的技能永久保留。"
+}
