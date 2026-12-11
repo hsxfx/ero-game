@@ -2098,6 +2098,122 @@
       "note": "round 22 main-heroine CG redraw",
       "at": "2026-12-11T13:20:06.265Z",
       "status": "picked"
+    },
+    {
+      "id": "arrival.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_arrival_cg_c1.jpg",
+      "sha256": "e5acb9311b3d583077bee0a3514b9fbf78e4c4708568b5c938853dcece86a83c",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. {rating_clause} {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/maelis/maelis__full__v2.jpg",
+        "char/maelis/maelis__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:30:34.314Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera_dance.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_sera_dance_cg_c2.jpg",
+      "sha256": "f6d22938d47159cc147f41716dc0ba5e257800277cfca8b2afbec7f459d8f893",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/sera/sera__full__v3.jpg",
+        "char/sera/sera__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:31:10.816Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx_pact.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_nyx_pact_cg_c2.jpg",
+      "sha256": "4d87e27560fa8cea810abe5cccebe81810197fcf89c20a4f8d52b63435793e25",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/nyx/nyx__full__v2.jpg",
+        "char/nyx/nyx__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:31:41.435Z",
+      "status": "picked"
+    },
+    {
+      "id": "sera_backroom.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_sera_backroom_cg_c1.jpg",
+      "sha256": "431eb099e921b6300b6e838c3c9e4c1202cc858705fbe51de444fdc0c39b9fa9",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/sera/sera__full__v3.jpg",
+        "char/sera/sera__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:32:11.448Z",
+      "status": "picked"
+    },
+    {
+      "id": "maelis_after_hours.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_maelis_after_hours_cg_c1.jpg",
+      "sha256": "5cc14fb0fb794c2ebcfd1236d03c3c9e129fcce758509698baca72cb1eae6a81",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/maelis/maelis__full__v2.jpg",
+        "char/maelis/maelis__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:32:41.039Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx_pact_sealed.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_nyx_pact_sealed_cg_c2.jpg",
+      "sha256": "0cec19a9d6eb7f20916c6db7464440d0f35a276b06f781b9a415da51a6812471",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/nyx/nyx__full__v2.jpg",
+        "char/nyx/nyx__portrait__v3.jpg"
+      ],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:33:10.518Z",
+      "status": "picked"
     }
   ]
 }

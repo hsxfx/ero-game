@@ -434,7 +434,7 @@
       "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark. Brief: 葳恩与主角在潮线边，她裹着主角的斗篷，海水没过膝盖（成人向，双方成年且自愿，见 art bible）。",
       "references": [],
       "at": "2026-12-11T12:30:47.124Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "nyx_contract_night.cg",
@@ -448,7 +448,7 @@
       "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark. Brief: 妮克丝与主角在她的屋子里，空气里浮着一行行紫火写的合同（成人向，双方成年且自愿）。",
       "references": [],
       "at": "2026-12-11T12:31:16.547Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "marta.full",
@@ -631,6 +631,36 @@
       "references": [],
       "note": "round 22 main-heroine romance CG",
       "at": "2026-12-11T13:21:57.360Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren_oath_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_wren_oath_night_cg_c1.jpg",
+      "sha256": "af04694bcc91091fe11310fe1d2e8e3d5a2b7bbeeaec52b70e1207b5059e56b4",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:35:07.830Z",
+      "status": "picked"
+    },
+    {
+      "id": "nyx_contract_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r23_nyx_contract_night_cg_c1.jpg",
+      "sha256": "4ef96e5ff70b915877d174c1ba982028807a64acab843bdd2aca9ed8266ad1a7",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 23 CG redraw for the redesigned heroine",
+      "at": "2026-12-11T13:35:38.465Z",
       "status": "picked"
     }
   ]
