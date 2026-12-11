@@ -407,6 +407,12 @@ static func _choice(ch: Dictionary, where: String, ids: Dictionary, errors: Arra
 		errors.append("%s: choice needs text" % w)
 	_reqs(ch.get("requires", []), w, ids, errors)
 	_effects(ch.get("effects", []), w, ids, errors)
+	if ch.has("price") and (typeof(ch.price) not in [TYPE_INT, TYPE_FLOAT] or int(ch.price) < 0):
+		errors.append("%s: price must be a number >= 0" % w)
+	for d in ch.get("discounts", []):
+		if not ch.has("price"):
+			errors.append("%s: discounts need a price" % w)
+		_reqs(d.get("requires", []), w + ".discount", ids, errors)
 	_next(ch.get("next", ""), w, ids.nodes, errors)
 	if ch.has("moral"):
 		_moral_cfg(ch.moral, w, ids, errors)
@@ -466,6 +472,9 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 			"reputation":
 				if not ids.factions.has(e.get("faction", "")):
 					errors.append("%s: unknown faction %s" % [where, e.get("faction", "")])
+			"gold", "xp":
+				for b in e.get("bonuses", []):
+					_reqs(b.get("requires", []), where + ".bonus", ids, errors)
 			"learn_skill":
 				if not ids._skills.has(str(e.get("skill", ""))):
 					errors.append("%s: unknown class skill %s" % [where, e.get("skill", "")])

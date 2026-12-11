@@ -23,6 +23,52 @@
    "name": "奥斯温的账簿",
    "description": "皮面账簿，记着荆幕镇每个人欠谁多少、睡过谁、收过谁的钱。能救人，也能毁人。",
    "value": 10
+  },
+  {
+   "id": "silverbough_draught",
+   "name": "银枝药酒",
+   "description": "梅莉丝自酿的药酒，泡着银枝树的嫩芽。一口下去，伤口发烫，然后收拢。",
+   "value": 8,
+   "use": {
+    "action": "bonus",
+    "heal": "2d4+2"
+   }
+  },
+  {
+   "id": "moonsilver_charm",
+   "name": "月银护符",
+   "description": "守灯人祝福过的月银小盾。握住它时，刀锋总会偏开一寸。",
+   "value": 12,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "moonsilver_ward",
+      "key": "ac",
+      "label": "月银护符",
+      "duration": "encounter",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "viper_oil",
+   "name": "蝰蛇油",
+   "description": "黑布帮从南边运来的毒油，抹在刃上会发出淡淡的甜味。",
+   "value": 10,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "viper_oil_coat",
+      "key": "damage",
+      "label": "蝰蛇油",
+      "duration": "encounter",
+      "value": 2
+     }
+    ]
+   }
   }
  ]
 }

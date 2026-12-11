@@ -446,7 +446,18 @@
             {
               "op": "stat",
               "target": "gold",
-              "delta": 25
+              "delta": 25,
+              "bonuses": [
+                {
+                  "requires": [
+                    {
+                      "class": "rogue"
+                    }
+                  ],
+                  "delta": 10,
+                  "label": "贼眼识货"
+                }
+              ]
             },
             {
               "op": "stat",

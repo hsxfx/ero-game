@@ -38,7 +38,7 @@ Each intimate beat offers at least an `role: "accept"` choice (the proposal; its
 
 ## Nodes
 
-`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost` and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
+`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter map; a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
 Combat nodes take `on_victory`, `on_defeat` (add `injury: false` to skip the default Injured penalty) and optional `on_yield`. Only PC death is game over; see `docs/runtime/rules-house.md`.
 
@@ -56,7 +56,7 @@ Requirement `{kind: "flag", flag, op, value}` compares a flag numerically (unset
 
 ## Effects
 
-`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp`, `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `learn_skill` (`{skill, target}`: learn a class skill permanently, ignoring class and tendency), `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
+`stat` (charm, stamina, stamina_max, hp, max_hp, temp_hp), `ability`, `modifier` (key: `check.all|check.<ab>|skill.<skill>|save.all|save.<ab>|attack|damage|ac|initiative|moral|moral.<axis>`; numeric `value` or `mode: adv|dis`; `duration`: permanent | long_rest | short_rest | encounter | scene; optional `uses`), `remove_modifier`, `condition`, `heal`, `damage`, `flag`, `relationship`, `item`, `gold`, `xp` (both take optional `bonuses`, see Rewards), `recruit`, `dismiss`, `rest`, `journal`, `alignment`, `reputation`, `exclusive`, `if`, `learn_skill` (`{skill, target}`: learn a class skill permanently, ignoring class and tendency), `injury` (`{target, value: 1, label, duration: long_rest}`: −value to checks and attacks).
 
 Targets: `pc` (default), `party`, `companions`, or a character id.
 
@@ -67,6 +67,12 @@ Targets: `pc` (default), `party`, `companions`, or a character id.
 ## Classes
 
 Simplified class building: [`docs/runtime/class-system.md`](../../docs/runtime/class-system.md). Characters take `class` + `level` and optionally `class_levels`, `current_class`, `learned_skills` and `alignment_track` (`auto` | `pc` | `good` | `neutral` | `evil`). The default class catalog is `runtime/data/classes.json`; a pack's top-level `classes` collection adds or overrides classes by id. Learned skills are permanent.
+
+## Rewards and shops
+
+- Gold / XP gains (`gold` with positive `delta`, `xp`) take optional `bonuses: [{requires, delta, label}]`: each bonus whose requirements pass adds a flat amount. PC modifiers `reward.gold` / `reward.xp` then add a percent of the base (class skills grant them). Losses are never scaled. The journal line names every bonus, e.g. 「金币 +30（掠夺凶威 +5）」.
+- A choice with `price: n` is a purchase: it is locked while gold < price (「需要 n 金币」), the label shows 「[n 金]」, and taking it spends the gold before its effects run. `discounts: [{requires, delta, label}]` lowers the price when their requirements pass (never below 0; the label shows the original price). Gate goods by class / tendency / skill with the choice's normal `requires` (plus `hidden_if_locked` to keep them off the shelf).
+- Items with `use` (`heal`, `modifiers`, `action`) are usable in combat.
 
 ## Art references
 

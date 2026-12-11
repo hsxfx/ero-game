@@ -3773,6 +3773,18 @@
      "next": "s08_side_quests__wren_room"
     },
     {
+     "id": "hub_shop",
+     "text": "去吧台看看梅莉丝的货柜。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "done_shop"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop"
+    },
+    {
      "id": "hub_rest",
      "text": "回房间躺一会儿，等午夜。",
      "next": "s04_evening__rest"
@@ -4143,6 +4155,336 @@
    "background": "tavern_interior.scene_bg.night",
    "text": "他说这话时，靴尖在桌下轻轻抵住你的靴尖，一点点往前压。你分不清哪个更让你心跳加速。",
    "next": "s04_evening__hub"
+  },
+  {
+   "id": "s04_evening__shop",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "「酒馆不是杂货铺，不过边境上的人总得备点东西。」她把一只上了锁的小柜推到你面前。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "good"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop__2"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "track",
+        "track": "good"
+       }
+      },
+      {
+       "kind": "track",
+       "track": "evil"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop__3"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "track",
+        "track": "good"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "track",
+        "track": "evil"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop__4"
+    }
+   ],
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "done_shop",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "s04_evening__shop__2",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "「守灯人说你是个讲理的人。给你算便宜些。」",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "evil"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "track",
+        "track": "evil"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s04_evening__shop__4"
+    }
+   ]
+  },
+  {
+   "id": "s04_evening__shop__3",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她压低声音：「有些货我只卖给不怕脏手的人。别在我店里用。」",
+   "next": "s04_evening__shop__4"
+  },
+  {
+   "id": "s04_evening__shop__4",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "柜子里码着几样东西，标价用炭笔写在木签上。",
+   "choices": [
+    {
+     "id": "shop_draught",
+     "text": "买一瓶银枝药酒（战斗中使用，恢复生命）。",
+     "price": 8,
+     "discounts": [
+      {
+       "requires": [
+        {
+         "kind": "track",
+         "track": "good"
+        }
+       ],
+       "delta": 3,
+       "label": "梅莉丝的好感"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "item",
+       "item": "silverbough_draught",
+       "count": 1
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_moon_charm",
+     "text": "[善途] 买下那枚月银护符（战斗中使用，护甲等级 +1）。",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "good"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_moon_charm"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 12,
+     "effects": [
+      {
+       "kind": "item",
+       "item": "moonsilver_charm",
+       "count": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_moon_charm",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_viper_oil",
+     "text": "[恶途] 要柜底那瓶蝰蛇油（战斗中涂刃，伤害 +2）。",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "evil"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_viper_oil"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 10,
+     "effects": [
+      {
+       "kind": "item",
+       "item": "viper_oil",
+       "count": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_viper_oil",
+       "value": true
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 1
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -1
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_leave",
+     "text": "合上柜子，回到酒馆里。（今晚不再营业）",
+     "next": "s04_evening__hub"
+    }
+   ]
+  },
+  {
+   "id": "s04_evening__shop_counter",
+   "type": "dialogue",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "她把东西用油纸包好，推到你手边。「还要别的吗？」",
+   "choices": [
+    {
+     "id": "shop_draught_again",
+     "text": "买一瓶银枝药酒（战斗中使用，恢复生命）。",
+     "price": 8,
+     "discounts": [
+      {
+       "requires": [
+        {
+         "kind": "track",
+         "track": "good"
+        }
+       ],
+       "delta": 3,
+       "label": "梅莉丝的好感"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "item",
+       "item": "silverbough_draught",
+       "count": 1
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_moon_charm_again",
+     "text": "[善途] 买下那枚月银护符（战斗中使用，护甲等级 +1）。",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "good"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_moon_charm"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 12,
+     "effects": [
+      {
+       "kind": "item",
+       "item": "moonsilver_charm",
+       "count": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_moon_charm",
+       "value": true
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_viper_oil_again",
+     "text": "[恶途] 要柜底那瓶蝰蛇油（战斗中涂刃，伤害 +2）。",
+     "requires": [
+      {
+       "kind": "track",
+       "track": "evil"
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_viper_oil"
+      }
+     ],
+     "hidden_if_locked": true,
+     "price": 10,
+     "effects": [
+      {
+       "kind": "item",
+       "item": "viper_oil",
+       "count": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_viper_oil",
+       "value": true
+      },
+      {
+       "kind": "reputation",
+       "faction": "black_cloth",
+       "delta": 1
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": -1
+      }
+     ],
+     "next": "s04_evening__shop_counter"
+    },
+    {
+     "id": "shop_leave_again",
+     "text": "合上柜子，回到酒馆里。（今晚不再营业）",
+     "next": "s04_evening__hub"
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__massage_start",
@@ -7571,7 +7913,19 @@
      "effects": [
       {
        "kind": "gold",
-       "delta": 25
+       "delta": 25,
+       "bonuses": [
+        {
+         "requires": [
+          {
+           "kind": "class",
+           "class": "rogue"
+          }
+         ],
+         "delta": 10,
+         "label": "贼眼识货"
+        }
+       ]
       },
       {
        "kind": "reputation",

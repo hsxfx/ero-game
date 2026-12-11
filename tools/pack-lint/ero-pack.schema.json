@@ -172,6 +172,31 @@
             },
             "note": {
               "type": "string"
+            },
+            "bonuses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "delta"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "requires": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/condition"
+                    }
+                  },
+                  "delta": {
+                    "type": "integer"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "gold / xp only: flat extra [{requires, delta, label}] on gains when the conditions pass. Class skills can add a percent on top (reward.gold / reward.xp)."
             }
           },
           "required": [
@@ -650,6 +675,36 @@
             "alternate"
           ],
           "description": "Required on choices of an nsfw node that offers more than one path (exported as a runtime intimate proposal node)."
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Purchase price in gold: locked while gold < price, spent when taken. Combine with requires (class / track / learnedSkill) for shop gates."
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "delta"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "requires": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/condition"
+                }
+              },
+              "delta": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Price cuts [{requires, delta, label}] when their conditions pass (e.g. track or class). Needs price."
         }
       }
     },
@@ -2382,6 +2437,62 @@
               "value": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "use": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Makes the item usable in combat (runtime item use): heal dice and/or modifiers on the target.",
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "action",
+                      "bonus"
+                    ]
+                  },
+                  "heal": {
+                    "$ref": "#/$defs/dice"
+                  },
+                  "modifiers": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "id": {
+                          "$ref": "#/$defs/id"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "applies": {
+                          "type": "string",
+                          "pattern": "^(attack|damage|ac|initiative|temp_hp|check:all|skill:[a-z_]+|save:(str|dex|con|int|wis|cha|all)|ability:(str|dex|con|int|wis|cha))$"
+                        },
+                        "mode": {
+                          "enum": [
+                            "bonus",
+                            "advantage",
+                            "disadvantage"
+                          ]
+                        },
+                        "value": {
+                          "type": "integer"
+                        },
+                        "duration": {
+                          "$ref": "#/$defs/duration"
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "applies",
+                        "duration"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
               }
             }
           }

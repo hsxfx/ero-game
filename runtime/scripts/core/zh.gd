@@ -88,6 +88,7 @@ const CREATURE_TYPE := {
 const MOD_KEY := {
 	"check.all": "所有检定", "save.all": "所有豁免", "attack": "攻击检定", "damage": "伤害",
 	"ac": "护甲等级", "initiative": "先攻", "moral": "道德骰",
+	"reward.gold": "金币收入（%）", "reward.xp": "经验收入（%）",
 }
 
 

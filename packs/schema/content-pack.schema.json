@@ -616,6 +616,30 @@
       "properties": {
        "delta": {
         "type": "integer"
+       },
+       "bonuses": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "delta"
+         ],
+         "properties": {
+          "requires": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/requirement"
+           }
+          },
+          "delta": {
+           "type": "integer"
+          },
+          "label": {
+           "type": "string"
+          }
+         }
+        },
+        "description": "Flat reward bonuses [{requires, delta, label}] on gains; PC modifiers reward.gold / reward.xp add a percent on top."
        }
       }
      }
@@ -635,6 +659,30 @@
       "properties": {
        "amount": {
         "type": "integer"
+       },
+       "bonuses": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "delta"
+         ],
+         "properties": {
+          "requires": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/requirement"
+           }
+          },
+          "delta": {
+           "type": "integer"
+          },
+          "label": {
+           "type": "string"
+          }
+         }
+        },
+        "description": "Flat reward bonuses [{requires, delta, label}] on gains; PC modifiers reward.gold / reward.xp add a percent on top."
        }
       }
      }
@@ -1680,6 +1728,35 @@
     "on_crit_failure": {
      "$ref": "#/$defs/outcome",
      "description": "House rule: used instead of on_failure when the d20 shows a natural 1 and the check fails"
+    },
+    "price": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Purchase price in gold: the choice is locked while gold < price and spends it when taken. Combine with requires (class / track / learned_skill) for shop gates."
+    },
+    "discounts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "delta"
+      ],
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "delta": {
+        "type": "integer"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Price reductions [{requires, delta, label}] applied when their requirements pass; the price never drops below 0."
     }
    }
   },

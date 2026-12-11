@@ -61,7 +61,7 @@ func test_villain_path_consequences() -> void:
 	eq(s.alignment_name(), "中立邪恶", "alignment label")
 	eq(s.reputation.lantern_leaf, -30, "tavern hates you")
 	eq(s.reputation.thornback, 15, "bandits like you")
-	eq(s.gold, 35, "loot")
+	eq(s.gold, 39, "loot (evil fighter: +20% from 掠夺凶威)")
 	eq(s.relationships.lyra, -3, "lyra disapproves (conditional effect)")
 	ok(not ("mirelle" in s.party_ids), "lawful warden leaves")
 	ok(s.flags.get("robbed_tavern", false), "flag")
