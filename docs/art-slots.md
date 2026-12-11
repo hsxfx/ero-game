@@ -59,7 +59,7 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `full` | Full-body sprite, character sheet, party screen | 3:4 | 1296×1728 (min 768×1024; older picks 864×1152) | Head to toe, centered, ~5% margin | Flat neutral or transparent |
 | `scene_bg` | Location background behind sprites | 16:9 | 2560×1440 target (older picks 1920×1080) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
 | `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 2560×1440 (older picks 1920×1080) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
-| `ui` | Title screen, dialogue frame, icons | any | Title 1920×1080 jpg; frames/icons transparent PNG (icons 256×256) | Frames carry `nine_slice` = [left, top, right, bottom] px | Transparent (generated on #00FF00, keyed) |
+| `ui` | Title screen, dialogue frame, icons | any | Title 1920×1080 jpg; frames/icons transparent PNG (icons 256×256) | Frames carry `nine_slice` = [left, top, right, bottom] px, wide enough that every corner flourish sits in an unstretched corner piece; optional `content_inset` (same order) = text-safe padding clear of all ornaments (default: `nine_slice` + 12) and `name_plate` = [x, y, w, h] plate interior | Transparent (generated on #00FF00, keyed) |
 | `token` | Round combat token for party members and enemies | 1:1 | 256×256 transparent PNG | Face disc inside a ring frame (`token_ring_party.ui` / `token_ring_enemy.ui`); built from the portrait | Transparent |
 | `icon` | Inventory items and map hotspot markers | 1:1 | 256×256 transparent PNG | Object centered, ~10% margin | Transparent (generated on #00FF00, keyed) |
 

@@ -243,7 +243,7 @@ export function applyPick(state, { id, file, size, adultVerified = false, consen
     size,
     prompt_template: templateFor({ ...prior, id }, selectedIds),
   };
-  for (const k of ['path', 'rating', 'cast', 'consent', 'nine_slice']) if (prior[k] !== undefined) slot[k] = prior[k];
+  for (const k of ['path', 'rating', 'cast', 'consent', 'nine_slice', 'content_inset', 'name_plate']) if (prior[k] !== undefined) slot[k] = prior[k];
   if (consent !== undefined) slot.consent = consent;
   if (CHARACTER_TYPES.includes(type) || (type === 'cg' && (slot.cast ?? []).length)) {
     if (!(adultVerified || prior.adult_verified === true)) throw new Error(`${id}: character art needs --adult-verified (art bible: adults only)`);

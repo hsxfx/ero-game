@@ -205,27 +205,45 @@ static func stat_chip(pack: ContentPack, name: String, text: String, color: Colo
 	return h
 
 
+const FRAME_PAD := 12
+
+
 ## Dialogue box style: the pack's nine-slice `dialogue_frame.ui` when present, else a flat panel.
 ## Intimate scenes tint the frame toward the accent color.
+## Text stays inside the slot's `content_inset` (left, top, right, bottom px clear of all
+## ornaments); without one it stays inside the nine-slice margins, never under a corner piece.
 static func dialogue_style(pack: ContentPack, intimate: bool) -> StyleBox:
 	var tex := ui_texture(pack, "dialogue_frame")
 	if tex == null:
 		return style(Color("#3a1d36") if intimate else PANEL, 14, ACCENT if intimate else Color("#4a3560"))
 	var slot: Dictionary = pack.art_slot("dialogue_frame.ui").slot
 	var m: Array = slot.get("nine_slice", [64, 48, 64, 48])
+	var inset: Array = slot.get("content_inset", [])
+	if inset.size() != 4:
+		inset = m.map(func(v): return float(v) + FRAME_PAD)
 	var sb := StyleBoxTexture.new()
 	sb.texture = tex
 	sb.texture_margin_left = float(m[0])
 	sb.texture_margin_top = float(m[1])
 	sb.texture_margin_right = float(m[2])
 	sb.texture_margin_bottom = float(m[3])
-	sb.content_margin_left = float(m[0]) * 0.55
-	sb.content_margin_top = float(m[1]) * 0.6
-	sb.content_margin_right = float(m[2]) * 0.55
-	sb.content_margin_bottom = float(m[3]) * 0.5
+	sb.content_margin_left = float(inset[0])
+	sb.content_margin_top = float(inset[1])
+	sb.content_margin_right = float(inset[2])
+	sb.content_margin_bottom = float(inset[3])
 	if intimate:
 		sb.modulate_color = Color("#ffc4dc")
 	return sb
+
+
+## Interior of the dialogue frame's name plate (x, y, w, h in frame px), or an empty rect.
+## The plate starts in the unstretched top-left corner piece, so x/y are also on-screen offsets;
+## its width only grows when the frame is drawn wider than the texture.
+static func dialogue_plate(pack: ContentPack) -> Rect2:
+	if ui_texture(pack, "dialogue_frame") == null:
+		return Rect2()
+	var p: Array = pack.art_slot("dialogue_frame.ui").slot.get("name_plate", [])
+	return Rect2(float(p[0]), float(p[1]), float(p[2]), float(p[3])) if p.size() == 4 else Rect2()
 
 
 ## Circular combat token from the character's portrait (cached per pack/char/size), with a

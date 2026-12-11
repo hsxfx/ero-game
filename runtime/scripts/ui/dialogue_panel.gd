@@ -5,6 +5,10 @@ extends PanelContainer
 
 signal wiki_requested(entry_id: String)
 
+const TEXT_MIN_H := 96.0
+const TEXT_MAX_H := 240.0
+const BASE_TOP := -356.0
+
 var runner: SceneRunner
 var pack: ContentPack
 var _portrait_box: Control
@@ -15,45 +19,70 @@ var _results: RichTextLabel
 var _choices: VBoxContainer
 var _pending_lines: Array = []
 var _plate: MarginContainer
+var _scroll: ScrollContainer
+var _inner: VBoxContainer
 
 
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	custom_minimum_size = Vector2(0, 300)
-	offset_top = -330
+	custom_minimum_size = Vector2(0, 340)
+	offset_top = BASE_TOP
 	offset_left = 16
 	offset_right = -16
 	offset_bottom = -16
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var outer := UiKit.vbox(6)
+	add_child(outer)
+	_plate = MarginContainer.new()
+	_plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_speaker = UiKit.label("", 20, UiKit.ACCENT_2)
+	_speaker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_speaker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_plate.add_child(_speaker)
+	outer.add_child(_plate)
 	var h := UiKit.hbox(16)
-	add_child(h)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(h)
 	_portrait_box = UiKit.vbox()
 	h.add_child(_portrait_box)
 	var v := UiKit.vbox(6)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	_plate = MarginContainer.new()
-	var top := UiKit.hbox()
-	_plate.add_child(top)
-	_speaker = UiKit.label("", 20, UiKit.ACCENT_2)
-	top.add_child(_speaker)
-	_tags = UiKit.label("", 14, UiKit.ACCENT)
-	_tags.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_tags)
-	v.add_child(_plate)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size.y = TEXT_MIN_H
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var inner := UiKit.vbox(6)
 	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(inner)
+	_scroll = scroll
+	_inner = inner
+	_tags = UiKit.label("", 14, UiKit.ACCENT, true)
+	inner.add_child(_tags)
 	_results = UiKit.rich()
 	inner.add_child(_results)
 	_text = UiKit.rich()
 	inner.add_child(_text)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
+
+
+## Grow the box upward to fit the text (up to a cap) so lines are not cut at the scroll edge.
+## Rich text only knows its wrapped height after a layout pass at its final width, so this
+## re-checks every frame instead of trusting the first measurement.
+func _process(_delta: float) -> void:
+	if not visible:
+		return
+	var h := clampf(_inner.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H)
+	if not is_equal_approx(h, _scroll.custom_minimum_size.y):
+		_scroll.custom_minimum_size.y = h
+		_reflow()
+
+
+## A control that grew past its offsets keeps that size; reset so the box can shrink again.
+func _reflow() -> void:
+	offset_top = BASE_TOP
 
 
 func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
@@ -93,15 +122,12 @@ func _render(v: Dictionary) -> void:
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	var shown := Zh.tags(v.tags)
-	_tags.text = ("  ♥ " + " · ".join(shown)) if intimate and not shown.is_empty() else ""
+	_tags.text = ("♥ " + " · ".join(shown)) if intimate and not shown.is_empty() else ""
+	_tags.visible = _tags.text != ""
 	var sb := UiKit.dialogue_style(pack, intimate)
 	add_theme_stylebox_override("panel", sb)
-	# With the framed kit, lift the speaker row onto the frame's name plate.
-	var lift := int(sb.content_margin_top * 0.85) if sb is StyleBoxTexture and _speaker.text != "" else 0
-	_plate.add_theme_constant_override("margin_top", -lift)
-	_plate.add_theme_constant_override("margin_bottom", maxi(lift - 24, 0))
-	_plate.add_theme_constant_override("margin_left", 14 if lift > 0 else 0)
-	_plate.visible = _speaker.text != "" or _tags.text != ""
+	_place_speaker(sb)
+	_reflow()
 	_results.clear()
 	var d20 := UiKit.icon_texture(pack, "d20")
 	var mdie := UiKit.icon_texture(pack, "moral_die")
@@ -135,6 +161,22 @@ func _render(v: Dictionary) -> void:
 		_choices.add_child(b)
 	if _choices.get_child_count() > 0:
 		UiKit.focus_later(_choices.get_child(0) as Button)
+
+
+## With a framed kit the speaker row is pulled out of the content area onto the frame's name
+## plate and takes no layout height; otherwise it is an ordinary first row.
+func _place_speaker(sb: StyleBox) -> void:
+	_plate.visible = _speaker.text != ""
+	var plate := UiKit.dialogue_plate(pack)
+	var on_plate := _plate.visible and plate.has_area()
+	var ml := int(plate.position.x - sb.content_margin_left) if on_plate else 0
+	var mt := int(plate.position.y - sb.content_margin_top) if on_plate else 0
+	_plate.add_theme_constant_override("margin_left", ml)
+	_plate.add_theme_constant_override("margin_top", mt)
+	_plate.add_theme_constant_override("margin_bottom", maxi(-(int(plate.size.y) + mt), 0) if on_plate else 0)
+	_speaker.custom_minimum_size = plate.size if on_plate else Vector2.ZERO
+	_speaker.clip_text = on_plate
+	_speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if on_plate else HORIZONTAL_ALIGNMENT_LEFT
 
 
 func _choose(view_index: int) -> void:

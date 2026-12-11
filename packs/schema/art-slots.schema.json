@@ -126,6 +126,26 @@
      "maxItems": 4,
      "description": "ui only: left, top, right, bottom margins in px"
     },
+    "content_inset": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "ui frames only: left, top, right, bottom text padding in px, clear of every ornament (default: nine_slice + 12)"
+    },
+    "name_plate": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "ui frames only: name plate interior x, y, w, h in px; the speaker name is drawn there"
+    },
     "label": {
      "type": "string",
      "description": "Player-visible name in the pack language (zh-CN), e.g. for the CG gallery; written by tools/art-pipeline from studio names and art/labels.json"

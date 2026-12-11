@@ -992,12 +992,24 @@
       ],
       "prompt_template": "ui_frame",
       "nine_slice": [
-        110,
-        70,
-        110,
-        70
+        140,
+        92,
+        140,
+        40
       ],
-      "notes": "Transparent PNG. Name plate at top-left; nine_slice = left, top, right, bottom px margins.",
+      "content_inset": [
+        84,
+        100,
+        84,
+        48
+      ],
+      "name_plate": [
+        46,
+        20,
+        212,
+        44
+      ],
+      "notes": "Transparent PNG. Name plate at top-left; nine_slice = left, top, right, bottom px margins (corner pieces hold every flourish); content_inset = text-safe padding clear of all ornaments; name_plate = plate interior x, y, w, h.",
       "label": "对话框"
     },
     {
