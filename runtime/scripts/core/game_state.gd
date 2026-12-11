@@ -81,7 +81,7 @@ func new_game(pc_id: String = "") -> void:
 ## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
 ## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
 ## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
-## playtime. Sets `<previous chapter>_imported` so the recap is skipped. Returns
+## playtime. The party then takes a long rest. Sets `<previous chapter>_imported` so the recap is skipped. Returns
 ## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
 func carry_from(prev: GameState) -> Dictionary:
 	var carry: Dictionary = pack.start.get("carry", {})
@@ -144,6 +144,10 @@ func carry_from(prev: GameState) -> Dictionary:
 	playtime_s = prev.playtime_s
 	rng_seed = prev.rng_seed
 	Gear.reapply_all(self)
+	# Chapter packs have no rest nodes: without this, HP, spell slots, feature uses, stamina and
+	# injuries would never recover across the campaign.
+	long_rest()
+	add_journal("章节之间，队伍得到了休整：生命值、法术位与体力已恢复。")
 	changed.emit()
 	return out
 
