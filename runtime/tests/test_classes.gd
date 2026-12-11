@@ -170,6 +170,33 @@ func test_sheet_class_tab_builds() -> void:
 	panel.free()
 
 
+func _buttons(n: Node, out: Array) -> Array:
+	for c in n.get_children():
+		if c is Button:
+			out.append(c)
+		_buttons(c, out)
+	return out
+
+
+func test_sheet_compact_layout_for_phones() -> void:
+	var s: GameState = new_state()[0]
+	var panel := SheetPanel.new()
+	panel.scale_override = 1.7
+	panel.open(s, "class")
+	eq(panel.offset_left, 10.0, "narrow margins")
+	var row_buttons := _buttons(panel._class_v, []).filter(func(b): return b.text in ["转职", "兼修"])
+	ok(not row_buttons.is_empty(), "class rows have buttons")
+	for b in row_buttons:
+		ok(b.custom_minimum_size.y >= 64 and b.size_flags_horizontal == Control.SIZE_EXPAND_FILL, "touch-sized full-width button %s" % str(b.custom_minimum_size))
+	ok(panel._body.get_theme_font_size("normal_font_size") >= 30, "stats text scaled")
+	panel.free()
+	var desk := SheetPanel.new()
+	desk.scale_override = 1.0
+	desk.open(s, "class")
+	eq(desk.offset_left, 60.0, "desktop margins unchanged")
+	desk.free()
+
+
 func _choice(v: Dictionary, contains: String) -> Dictionary:
 	for c in v.choices:
 		if str(c.text).contains(contains):

@@ -83,6 +83,27 @@ static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
 	return b
 
 
+## Text and touch-target scale for phones and portrait windows. The project stretches with
+## aspect "expand", so a portrait screen keeps a 1280-wide viewport and shrinks everything to
+## roughly half size; panels that should stay readable multiply their sizes by this.
+static func text_scale(node: Node) -> float:
+	if "--compact-ui" in OS.get_cmdline_user_args():
+		return 1.7
+	var size := Vector2(1280, 720)
+	if node != null and node.is_inside_tree():
+		size = node.get_viewport().get_visible_rect().size
+	if size.y > size.x:
+		return 1.7
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		return 1.3
+	return 1.0
+
+
+static func rich_font_size(r: RichTextLabel, size: int) -> void:
+	for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
+		r.add_theme_font_size_override(k, size)
+
+
 static func rich(min_h: int = 0) -> RichTextLabel:
 	var r := RichTextLabel.new()
 	r.bbcode_enabled = true
