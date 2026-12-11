@@ -49,6 +49,15 @@ func test_carry_from_previous_chapter() -> void:
 	ClassSystem.learn(prev, pc, skill, true)
 	var lvl := pc.level
 	var hp := pc.max_hp
+	var brom := prev.creature("brom")
+	pc.hp = 1
+	pc.stamina = 0
+	Effects.apply(prev, {"kind": "injury", "target": "pc"}, Dice.new(1))
+	for f in brom.features:
+		if f.has("uses"):
+			brom.feature_uses[f.id] = 0
+	for k in brom.spell_slots_max:
+		brom.spell_slots[k] = 0
 
 	var now := GameState.new(_pack("ch02_ashen_ford"))
 	now.new_game()
@@ -66,5 +75,12 @@ func test_carry_from_previous_chapter() -> void:
 	eq(now.party_ids, ["pc_default", "wren", "brom"], "party")
 	eq(now.pc().level, lvl, "level")
 	eq(now.pc().max_hp, hp, "max HP")
+	eq(now.pc().hp, hp, "rested: HP")
+	eq(now.pc().stamina, now.pc().stamina_max, "rested: stamina")
+	eq(now.pc().modifier_total(["attack"]), pc.modifier_total(["attack"]) + 1, "rested: injury gone")
+	for f in now.creature("brom").features:
+		if f.has("uses"):
+			eq(int(now.creature("brom").feature_uses.get(f.id, 0)), int(f.uses), "rested: %s uses" % f.id)
+	eq(now.creature("brom").spell_slots, now.creature("brom").spell_slots_max, "rested: spell slots")
 	ok(skill in now.pc().learned_skills, "class skill %s carried" % skill)
 	eq(now.creature("brom").faction, "party", "companion stays in the party")
