@@ -874,6 +874,11 @@
           "goto": "shop_counter"
         },
         {
+          "id": "shop_gear",
+          "text": "「柜子后面墙上挂的那些刀剑和护具呢？也卖吗？」",
+          "goto": "shop_gear"
+        },
+        {
           "id": "shop_leave",
           "text": "合上柜子，回到酒馆里。（今晚不再营业）",
           "goto": "hub"
@@ -886,6 +891,23 @@
           "value": true
         }
       ]
+    },
+    {
+      "id": "shop_gear",
+      "lines": [
+        {
+          "speaker": "梅莉丝",
+          "text": "她回头瞥了一眼墙上的架子：「边境巡林人押在这儿抵酒钱的。成色一般，比空着手强。」",
+          "portrait": "maelis.portrait"
+        },
+        {
+          "speaker": "梅莉丝",
+          "text": "「挑吧。穿得上的才卖你——有几件带着祝圣的印，有几件沾过不干净的血，它们自己会挑主人。」",
+          "portrait": "maelis.portrait"
+        }
+      ],
+      "shop": "ch01_gear",
+      "next": "shop"
     },
     {
       "id": "shop_counter",
@@ -1147,6 +1169,15 @@
                   "op": "flag",
                   "id": "m1_job_done",
                   "value": true
+                },
+                {
+                  "op": "reward",
+                  "tier": "major",
+                  "label": "灰狐的悬赏",
+                  "loot": {
+                    "tier": 1,
+                    "rolls": 1
+                  }
                 }
               ]
             },

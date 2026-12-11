@@ -19,6 +19,8 @@ var reputation := {}
 ## exclusive group -> chosen choice id (mutually exclusive branches)
 var exclusive := {}
 var inventory := {}
+## creature id -> {slot: item id}; see Gear.
+var equipment := {}
 var gold := 0
 var xp := 0
 var chapter_id := ""
@@ -55,6 +57,7 @@ func new_game(pc_id: String = "") -> void:
 		reputation[f] = int(pack.factions[f].get("initial", 0))
 	exclusive.clear()
 	inventory = pack.start.get("inventory", {}).duplicate(true)
+	equipment = pack.start.get("equipment", {}).duplicate(true)
 	gold = int(pack.start.get("gold", 0))
 	xp = 0
 	var pid := pc_id if pc_id != "" else pack.default_pc_id()
@@ -71,6 +74,7 @@ func new_game(pc_id: String = "") -> void:
 	playtime_s = 0.0
 	rng_seed = randi()
 	class_change_used = false
+	Gear.reapply_all(self)
 	changed.emit()
 
 
@@ -120,12 +124,26 @@ func carry_from(prev: GameState) -> Dictionary:
 			out.dropped_items.append(iid)
 		else:
 			inventory[iid] = prev.inventory[iid]
+	equipment = {}
+	for cid in prev.equipment:
+		var worn: Dictionary = prev.equipment[cid]
+		for slot in worn:
+			var iid := str(worn[slot])
+			if pack.item(iid).is_empty():
+				out.dropped_items.append(iid)
+			elif cid in party_ids:
+				if not equipment.has(cid):
+					equipment[cid] = {}
+				equipment[cid][slot] = iid
+			else:
+				inventory[iid] = int(inventory.get(iid, 0)) + 1
 	gold = prev.gold
 	xp = prev.xp
 	used_rules = prev.used_rules.duplicate()
 	journal = prev.journal.duplicate()
 	playtime_s = prev.playtime_s
 	rng_seed = prev.rng_seed
+	Gear.reapply_all(self)
 	changed.emit()
 	return out
 
@@ -188,6 +206,7 @@ func recruit(cid: String) -> void:
 
 func dismiss(cid: String) -> void:
 	if party_ids.find(cid) > 0:
+		Gear.strip(self, cid)
 		party_ids.erase(cid)
 		changed.emit()
 
@@ -292,7 +311,7 @@ func to_save() -> Dictionary:
 		"party_ids": party_ids.duplicate(), "companion_modes": companion_modes.duplicate(),
 		"creatures": cs, "flags": flags.duplicate(true), "relationships": relationships.duplicate(),
 		"alignment": alignment.duplicate(), "reputation": reputation.duplicate(), "exclusive": exclusive.duplicate(),
-		"inventory": inventory.duplicate(), "gold": gold, "xp": xp,
+		"inventory": inventory.duplicate(), "equipment": equipment.duplicate(true), "gold": gold, "xp": xp,
 		"chapter_id": chapter_id, "node_id": node_id,
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
@@ -333,6 +352,8 @@ func load_save(s: Dictionary) -> void:
 		reputation[f] = int(rep[f])
 	exclusive = s.get("exclusive", {}).duplicate()
 	inventory = s.get("inventory", {}).duplicate()
+	equipment = s.get("equipment", {}).duplicate(true)
+	Gear.reapply_all(self)
 	gold = int(s.get("gold", 0))
 	xp = int(s.get("xp", 0))
 	chapter_id = str(s.get("chapter_id", pack.entry_chapter_id()))

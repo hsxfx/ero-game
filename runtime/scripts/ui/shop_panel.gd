@@ -25,7 +25,7 @@ func _init() -> void:
 	var v := UiKit.vbox(10)
 	add_child(v)
 	var top := UiKit.hbox(12)
-	_title = UiKit.label("", 24, UiKit.ACCENT)
+	_title = UiKit.label("", 24, UiKit.ACCENT, true)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_title)
 	var g := UiKit.hbox(4)
@@ -120,7 +120,7 @@ func _row(r: Dictionary, buying: bool) -> Control:
 		h.add_child(tr)
 	var count := int(r.count)
 	var qty := ("库存 不限" if count < 0 else "库存 %d" % count) if buying else "持有 %d" % count
-	var nm := UiKit.label(str(r.name), 17, UiKit.TEXT)
+	var nm := UiKit.label(str(r.name), 17, UiKit.TEXT, true)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(nm)
 	h.add_child(UiKit.label(qty, 13, UiKit.MUTED))
@@ -130,7 +130,17 @@ func _row(r: Dictionary, buying: bool) -> Control:
 	if not r.enabled:
 		b.tooltip_text = str(r.reason)
 	h.add_child(b)
-	if str(r.description) != "":
+	var def := state.pack.item(str(r.item))
+	if Gear.is_gear(def) or def.has("tier"):
+		v.add_child(UiKit.label(Gear.tag_text(def), 12, UiKit.MUTED, true))
+	if Gear.is_gear(def):
+		v.add_child(UiKit.label(Gear.mods_text(def), 13, UiKit.ACCENT_2, true))
+		if buying:
+			var cmp := Gear.compare(state, state.pc_id(), str(r.item))
+			var cl := UiKit.label(cmp.text, 13, UiKit.MUTED, true)
+			v.add_child(cl)
+			card.tooltip_text = "%s\n%s" % [str(r.description), cmp.text]
+	elif str(r.description) != "":
 		v.add_child(UiKit.label(str(r.description), 13, UiKit.MUTED, true))
 	if not r.enabled:
 		v.add_child(UiKit.label(str(r.reason), 13, Color("#f09090"), true))

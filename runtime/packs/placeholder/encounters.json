@@ -22,7 +22,17 @@
     "initiative",
     "attack_rolls",
     "death_saving_throws"
-   ]
+   ],
+   "loot": {
+    "items": [
+     {
+      "item": "gear_tonic_minor",
+      "chance": 100
+     }
+    ],
+    "tier": 1,
+    "chance": 50
+   }
   },
   {
    "id": "alley_hexer",

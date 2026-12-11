@@ -12,7 +12,7 @@ func _init(p_main: Node) -> void:
 ## Full campaign: plays the booted pack's chapter, then every pack that continues it, in a
 ## chain. At each boundary: a save/load round trip must restore the state exactly, then the next
 ## chapter must start with the created PC and the carried flags, gold, XP, inventory, party,
-## levels, class skills and relationships (manifest `start.carry`), and survive another round trip.
+## levels, class skills, relationships and worn gear (manifest `start.carry`), and survive another round trip.
 func run() -> void:
 	SaveManager.save_dir = "user://campaign_saves"
 	main._clear_saves()
@@ -33,6 +33,8 @@ func run() -> void:
 		var st := Game.state
 		var pc := st.pc()
 		print("campaign %s: nodes:%d fights:%d gold:%d xp:%d level:%d party:%s skills:%s relationships:%s" % [pid, r.visited, r.fights, st.gold, st.xp, pc.level, ",".join(st.party_ids), ",".join(pc.learned_skills), JSON.stringify(st.relationships)])
+		var gear: int = main._smoke_gear()
+		print("campaign %s: equipped %d, worn %s" % [pid, gear, JSON.stringify(st.equipment)])
 		round_trip(pid + " end", problems)
 		if Game.next_pack_paths().is_empty():
 			break
@@ -100,6 +102,9 @@ func carry_problems(prev: GameState, now: GameState) -> Array:
 	for iid in prev.inventory:
 		if now.inventory.get(iid) != prev.inventory[iid] and not now.pack.item(iid).is_empty():
 			out.append("%s: item %s x%s, was x%s" % [tag, iid, now.inventory.get(iid), prev.inventory[iid]])
+	for cid in prev.equipment:
+		if cid in now.party_ids and JSON.stringify(now.equipment.get(cid, {})) != JSON.stringify(prev.equipment[cid]):
+			out.append("%s: %s equipment %s, was %s" % [tag, cid, now.equipment.get(cid, {}), prev.equipment[cid]])
 	for cid in prev.party_ids:
 		var a: Creature = prev.creatures.get(cid)
 		var b: Creature = now.creatures.get(cid)

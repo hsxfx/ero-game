@@ -13,7 +13,7 @@ const NODE_TYPES := ["dialogue", "check", "moral", "combat", "intimate", "rest",
 const CMP_OPS := [">=", ">", "<=", "<", "==", "!="]
 const EFFECT_KINDS := ["stat", "ability", "modifier", "remove_modifier", "condition", "heal", "damage",
 	"flag", "relationship", "item", "gold", "xp", "recruit", "dismiss", "rest", "journal",
-	"alignment", "reputation", "exclusive", "if", "injury", "learn_skill", "reward"]
+	"alignment", "reputation", "exclusive", "if", "injury", "learn_skill", "reward", "loot"]
 const NUMERIC_EFFECTS := ["stat", "ability", "modifier", "relationship", "heal", "damage", "xp", "gold", "alignment", "reputation", "reward"]
 const REQ_KINDS := ["flag", "not_flag", "stat", "relationship", "item", "gold", "in_party", "not_in_party", "seen", "any", "not",
 	"alignment", "reputation", "exclusive_open", "exclusive_is", "class", "track", "learned_skill"]
@@ -126,6 +126,12 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 	var start_pc := str(manifest.get("start", {}).get("pc", ""))
 	if start_pc != "" and not chars.has(start_pc):
 		errors.append("manifest.start.pc: unknown character %s" % start_pc)
+	var start_eq: Dictionary = manifest.get("start", {}).get("equipment", {})
+	for cid in start_eq:
+		for slot in start_eq[cid]:
+			var def: Dictionary = ids.items.get(str(start_eq[cid][slot]), {})
+			if not slot in Gear.SLOTS or not slot in Gear.slots_for(def):
+				errors.append("manifest.start.equipment.%s.%s: %s does not fit that slot" % [cid, slot, start_eq[cid][slot]])
 	for cid in manifest.get("start", {}).get("party", []):
 		if not chars.has(cid) or chars[cid].get("kind") != "companion":
 			errors.append("manifest.start.party: %s is not a companion" % cid)
@@ -216,6 +222,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			if not chars.has(mon.get("ref", "")):
 				errors.append("encounters.%s: monster %s missing" % [eid, mon.get("ref", "")])
 		_effects(e.get("rewards", []), "encounters.%s.rewards" % eid, ids, errors)
+		if e.has("loot"):
+			_loot(e.loot, "encounters.%s.loot" % eid, ids, errors)
 		var st: Dictionary = e.get("staged", {})
 		var base_roster: Array = st.get("monsters", e.get("monsters", []))
 		_battlefield(e.get("boss", {}), e.get("terrain", []), base_roster, st.get("surrender", {}), "encounters.%s" % eid, chars, errors)
@@ -262,8 +270,44 @@ static func _shops(ids: Dictionary, errors: Array[String]) -> void:
 			if int(e.get("count", -1)) < -1 or int(e.get("count", -1)) == 0:
 				errors.append("%s: stock %s count must be >= 1 (omit for unlimited)" % [where, iid])
 			_reqs(e.get("requires", []), "%s.stock.%s" % [where, iid], ids, errors)
+	for sid in ids.shops:
+		var st = ids.shops[sid].get("tier", 1)
+		if not (st is float or st is int) or int(st) < 1 or int(st) > Gear.MAX_TIER:
+			errors.append("shops.%s: tier must be 1..%d" % [sid, Gear.MAX_TIER])
 	for iid in ids.items:
-		_reqs(ids.items[iid].get("requires", []), "items.%s" % iid, ids, errors)
+		var it: Dictionary = ids.items[iid]
+		_reqs(it.get("requires", []), "items.%s" % iid, ids, errors)
+		_reqs(it.get("equip_requires", []), "items.%s.equip_requires" % iid, ids, errors)
+		_gear_item(it, "items.%s" % iid, ids, errors)
+
+
+static func _gear_item(it: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
+	if it.has("slot") and not str(it.slot) in Gear.SLOT_KINDS:
+		errors.append("%s: slot must be one of %s" % [where, ", ".join(Gear.SLOT_KINDS)])
+	if it.has("tier") and (int(it.tier) < 1 or int(it.tier) > Gear.MAX_TIER):
+		errors.append("%s: tier must be 1..%d" % [where, Gear.MAX_TIER])
+	if it.has("mods") and not it.has("slot"):
+		errors.append("%s: mods only apply to equipment (needs slot)" % where)
+	for m in it.get("mods", []):
+		if str(m.get("key", "")) == "" or not (m.has("value") or str(m.get("mode", "")) in ["adv", "dis"]):
+			errors.append("%s: mods need key plus value or mode adv/dis" % where)
+	if not str(it.get("aligned", "")) in ["", "good", "evil"]:
+		errors.append("%s: aligned must be good or evil" % where)
+	if it.get("two_handed", false) and str(it.get("slot", "")) != "weapon":
+		errors.append("%s: only weapons can be two_handed" % where)
+	_effects(it.get("on_equip", []), where + ".on_equip", ids, errors)
+
+
+static func _loot(l: Dictionary, where: String, ids: Dictionary, errors: Array[String]) -> void:
+	if l.has("tier") and (int(l.tier) < 1 or int(l.tier) > Gear.MAX_TIER):
+		errors.append("%s: loot tier must be 1..%d" % [where, Gear.MAX_TIER])
+	if l.has("slot") and not str(l.slot) in Gear.SLOT_KINDS:
+		errors.append("%s: loot slot must be one of %s" % [where, ", ".join(Gear.SLOT_KINDS)])
+	for e in l.get("items", []):
+		if not ids.items.has(str(e.get("item", ""))):
+			errors.append("%s: loot item %s unknown" % [where, e.get("item", "")])
+	if not l.has("tier") and l.get("items", []).is_empty():
+		errors.append("%s: loot needs a tier or items" % where)
 
 
 ## True when any effect anywhere in the pack is a reward with tier "major".
@@ -512,6 +556,10 @@ static func _effects(list: Array, where: String, ids: Dictionary, errors: Array[
 					errors.append("%s: reward gold and xp must be >= 0" % where)
 				if not str(e.get("tier", "normal")) in ["normal", "major"]:
 					errors.append("%s: reward tier must be normal or major" % where)
+				if e.has("loot"):
+					_loot(e.loot, where + ".loot", ids, errors)
+			"loot":
+				_loot(e, where, ids, errors)
 			"recruit", "dismiss":
 				var cc: Dictionary = ids.characters.get(e.get("companion", ""), {})
 				if cc.get("kind", "") != "companion":

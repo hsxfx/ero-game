@@ -405,6 +405,9 @@
             },
             "note": {
               "type": "string"
+            },
+            "loot": {
+              "$ref": "#/$defs/loot"
             }
           },
           "required": [
@@ -1510,6 +1513,9 @@
               "items": {
                 "$ref": "#/$defs/effect"
               }
+            },
+            "loot": {
+              "$ref": "#/$defs/loot"
             }
           }
         },
@@ -2663,6 +2669,67 @@
               },
               "lockedText": {
                 "type": "string"
+              },
+              "slot": {
+                "enum": [
+                  "weapon",
+                  "armor",
+                  "shield",
+                  "accessory"
+                ]
+              },
+              "tier": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "mods": {
+                "type": "array",
+                "description": "runtime modifier format while equipped: {key: ac|attack|damage|initiative|save.<ab>|save.all|skill.<skill>|check.all, value | mode: adv|dis}",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "key"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "enum": [
+                        "adv",
+                        "dis"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "twoHanded": {
+                "type": "boolean"
+              },
+              "aligned": {
+                "enum": [
+                  "good",
+                  "evil"
+                ]
+              },
+              "equipRequires": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/condition"
+                },
+                "description": "checked against the wearer; also gates use"
+              },
+              "onEquip": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/effect"
+                },
+                "description": "applied the first time the item is worn"
               }
             }
           }
@@ -2742,6 +2809,65 @@
                     }
                   }
                 }
+              },
+              "tier": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "adds runtime gear-catalog stock for this tier"
+              }
+            }
+          }
+        }
+      }
+    },
+    "loot": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Runtime loot table: listed items drop on their own chance (percent); each of `rolls` draws a runtime gear-catalog item of `tier` (optionally one slot kind) on `chance`.",
+      "properties": {
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "rolls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "slot": {
+          "enum": [
+            "weapon",
+            "armor",
+            "shield",
+            "accessory"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "item"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "$ref": "#/$defs/id"
+              },
+              "chance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
               }
             }
           }

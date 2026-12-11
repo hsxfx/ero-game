@@ -930,12 +930,32 @@
           }
         },
         {
+          "id": "m2_shop_gear",
+          "text": "「舢板底下压着的那些家伙什儿，拿出来看看。」",
+          "goto": "m2_shop_gear"
+        },
+        {
           "id": "m2_leave",
           "text": "「先不买了。鱼留着，我惹完事回来吃。」",
           "goto": "hub"
         }
       ],
       "art": "pip_stall.scene_bg"
+    },
+    {
+      "id": "m2_shop_gear",
+      "lines": [
+        {
+          "speaker": "皮普",
+          "text": "皮普咧嘴一笑，掀开舢板下的油布：一排刀剑、几件皮甲，还有一只用鱼线串起来的护符。"
+        },
+        {
+          "speaker": "皮普",
+          "text": "「渡口捡的、换的、赢的。来路别问，价钱好商量——不，价钱不商量。」"
+        }
+      ],
+      "shop": "ch02_gear",
+      "next": "m2_shop"
     },
     {
       "id": "m2_job",
@@ -1033,6 +1053,15 @@
                   "op": "flag",
                   "id": "m2_job_done",
                   "value": true
+                },
+                {
+                  "op": "reward",
+                  "tier": "major",
+                  "label": "急流下的河盗",
+                  "loot": {
+                    "tier": 2,
+                    "rolls": 1
+                  }
                 }
               ]
             },

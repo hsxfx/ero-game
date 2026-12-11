@@ -185,7 +185,7 @@ function mapEffect(e, refs) {
       return [{ kind: 'learn_skill', skill: e.skill }];
     case 'reward': {
       const out = { kind: 'reward' };
-      for (const k of ['tier', 'label', 'gold', 'xp', 'items']) if (e[k] !== undefined) out[k] = e[k];
+      for (const k of ['tier', 'label', 'gold', 'xp', 'items', 'loot']) if (e[k] !== undefined) out[k] = e[k];
       return [out];
     }
     default:
@@ -488,6 +488,7 @@ const encountersOut = encounters.map((e) => {
     xp: e.rewards?.xp ?? 0,
     monsters: roster.map((en) => ({ ref: monsterId.get(en.monster), count: en.count })),
     rewards: mapEffects(e.rewards?.effects, refs0),
+    ...(e.rewards?.loot ? { loot: e.rewards.loot } : {}),
     rules_refs: [...new Set((e.tutorialSteps ?? []).map((s) => s.codex).filter(Boolean))],
   };
   // Forward-compatible extension: the staged design (waves, surrender, companion variants) for when the runtime supports it.
@@ -590,10 +591,15 @@ const itemUse = (i) => ({
   ...(i.use.heal ? { heal: i.use.heal } : {}),
   ...(i.use.modifiers?.length ? { modifiers: i.use.modifiers.flatMap((m) => mapEffect({ op: 'modifier', ...m }, null)).filter((x) => x.kind === 'modifier').map((x) => x.modifier) } : {}),
 });
-const itemIds = new Set(items.map((i) => i.id));
+const gearCatalog = JSON.parse(readFileSync(join(import.meta.dirname, '../../runtime/data/gear.json'), 'utf8')).items;
+const itemIds = new Set([...items.map((i) => i.id), ...gearCatalog.map((i) => i.id)]);
+const scanLoot = (where, loot) => {
+  for (const l of loot?.items ?? []) if (!itemIds.has(l.item)) errors.push(`${where}: loot item ${l.item} not in items.json or the gear catalog`);
+};
 const scanEffects = (where, list = []) => {
   for (const e of list) if (e.kind === 'item' && !itemIds.has(e.item)) errors.push(`${where}: item ${e.item} not in items.json`);
   for (const e of list) for (const id of Object.keys(e.kind === 'reward' ? e.items ?? {} : {})) if (!itemIds.has(id)) errors.push(`${where}: reward item ${id} not in items.json`);
+  for (const e of list) if (e.kind === 'reward' || e.kind === 'loot') scanLoot(where, e.kind === 'loot' ? e : e.loot);
 };
 const SHOP_FACTION = { town: TOWN, underworld: UNDERWORLD };
 const itemsOut = items.map((i) => {
@@ -601,6 +607,9 @@ const itemsOut = items.map((i) => {
   if (i.sellable !== undefined) out.sellable = i.sellable;
   if (i.requires?.length) out.requires = mapConditions(i.requires);
   if (i.lockedText) out.locked_text = i.lockedText;
+  for (const [k, v] of [['slot', i.slot], ['tier', i.tier], ['mods', i.mods], ['aligned', i.aligned], ['two_handed', i.twoHanded]]) if (v !== undefined) out[k] = v;
+  if (i.equipRequires?.length) out.equip_requires = mapConditions(i.equipRequires);
+  if (i.onEquip?.length) out.on_equip = mapEffects(i.onEquip, refs0);
   return out;
 });
 const shopsOut = (itemsDoc.shops ?? []).map((s) => {
@@ -611,6 +620,7 @@ const shopsOut = (itemsDoc.shops ?? []).map((s) => {
   if (s.markup !== undefined) out.markup = s.markup;
   if (s.sellRate !== undefined) out.sell_rate = s.sellRate;
   if (s.buys !== undefined) out.buys = s.buys;
+  if (s.tier !== undefined) out.tier = s.tier;
   out.stock = s.stock.map((st) => {
     const e = { item: st.item };
     if (st.count !== undefined) e.count = st.count;

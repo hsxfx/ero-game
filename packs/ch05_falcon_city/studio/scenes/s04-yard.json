@@ -258,6 +258,16 @@
               "op": "stat",
               "target": "xp",
               "delta": 200
+            },
+            {
+              "op": "reward",
+              "tier": "major",
+              "label": "斗技场的冠军彩头",
+              "loot": {
+                "tier": 5,
+                "rolls": 1,
+                "slot": "weapon"
+              }
             }
           ]
         },

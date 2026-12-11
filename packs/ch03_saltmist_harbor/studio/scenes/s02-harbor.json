@@ -827,12 +827,32 @@
           }
         },
         {
+          "id": "m3_shop_gear",
+          "text": "「后屋那几口箱子里，是不是还有正经家伙？」",
+          "goto": "m3_shop_gear"
+        },
+        {
           "id": "m3_leave",
           "text": "「改天再来。你那条桅杆腿，替我多站一会儿。」",
           "goto": "hub"
         }
       ],
       "art": "anchor_chandlery.scene_bg"
+    },
+    {
+      "id": "m3_shop_gear",
+      "lines": [
+        {
+          "speaker": "老锚头",
+          "text": "老锚头用桅杆腿敲了敲地板，后屋的帘子掀开：几口海盗箱，箱盖上还留着刀痕。"
+        },
+        {
+          "speaker": "老锚头",
+          "text": "「船沉了，货没沉。好东西都在这儿，就看你的钱袋够不够沉。」"
+        }
+      ],
+      "shop": "ch03_gear",
+      "next": "m3_shop"
     },
     {
       "id": "m3_job",
@@ -929,6 +949,15 @@
                   "op": "flag",
                   "id": "m3_job_done",
                   "value": true
+                },
+                {
+                  "op": "reward",
+                  "tier": "major",
+                  "label": "灰鸥号的税箱",
+                  "loot": {
+                    "tier": 3,
+                    "rolls": 1
+                  }
                 }
               ]
             },

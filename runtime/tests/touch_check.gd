@@ -105,6 +105,14 @@ func _check_size(sz: Vector2i) -> void:
 		_check_screen(tag + " shop", main.shop_panel, sz)
 		main.shop_panel.visible = false
 
+	for id in ["gear_steel_shortsword", "gear_padded_jack", "gear_wooden_buckler", "gear_lucky_coin", "gear_tonic_minor"]:
+		if game.pack.items.has(id) and not game.state.inventory.has(id):
+			game.state.inventory[id] = 1
+	main.inventory_panel.open(game.state)
+	await _frames(3)
+	_check_screen(tag + " inventory", main.inventory_panel, sz)
+	main.inventory_panel.visible = false
+
 	var enc_ids: Array = game.pack.encounters.keys()
 	if not enc_ids.is_empty():
 		game.runner.node = {"encounter": enc_ids[0]}

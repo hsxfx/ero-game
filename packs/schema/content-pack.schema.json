@@ -124,6 +124,25 @@
        "type": "integer"
       }
      }
+    },
+    "equipment": {
+     "type": "object",
+     "description": "creature id -> {slot: item id}; slots weapon, armor, shield, accessory_1, accessory_2",
+     "additionalProperties": {
+      "type": "object",
+      "propertyNames": {
+       "enum": [
+        "weapon",
+        "armor",
+        "shield",
+        "accessory_1",
+        "accessory_2"
+       ]
+      },
+      "additionalProperties": {
+       "type": "string"
+      }
+     }
     }
    }
   },
@@ -335,7 +354,8 @@
       "if",
       "injury",
       "learn_skill",
-      "reward"
+      "reward",
+      "loot"
      ]
     }
    },
@@ -966,8 +986,23 @@
        "label": {
         "type": "string",
         "description": "zh-CN name of the reward, e.g. 荆棘咒术师的悬赏"
+       },
+       "loot": {
+        "$ref": "#/$defs/loot"
        }
       }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "loot"
+       }
+      }
+     },
+     "then": {
+      "$ref": "#/$defs/loot"
      }
     }
    ]
@@ -3242,6 +3277,9 @@
     },
     "terrain": {
      "$ref": "#/$defs/terrain"
+    },
+    "loot": {
+     "$ref": "#/$defs/loot"
     }
    }
   },
@@ -3300,6 +3338,53 @@
     "locked_text": {
      "type": "string",
      "description": "zh-CN reason shown while requires fail"
+    },
+    "slot": {
+     "enum": [
+      "weapon",
+      "armor",
+      "shield",
+      "accessory"
+     ],
+     "description": "equipment slot kind; accessories fill either of two accessory slots"
+    },
+    "tier": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5,
+     "description": "gear / consumable tier; tiered shops stock their tier and the one below"
+    },
+    "mods": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/modifier"
+     },
+     "description": "modifiers while equipped (key + value or mode)"
+    },
+    "two_handed": {
+     "type": "boolean",
+     "description": "weapon only; cannot be used with a shield"
+    },
+    "equip_requires": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "checked against the wearer (stat/class/track/learned_skill default to the wearer); also gates use"
+    },
+    "aligned": {
+     "enum": [
+      "good",
+      "evil"
+     ],
+     "description": "display tag: 圣化 / 血契"
+    },
+    "on_equip": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/effect"
+     },
+     "description": "applied the first time the item is worn in a run (e.g. blood-price alignment shift)"
     }
    }
   },
@@ -3724,6 +3809,12 @@
        }
       }
      }
+    },
+    "tier": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5,
+     "description": "adds runtime gear-catalog stock: gear of this tier and the one below (1 each), consumables up to this tier (3 each)"
     }
    }
   },
@@ -4023,6 +4114,57 @@
        "hostile",
        "both"
       ]
+     }
+    }
+   }
+  },
+  "loot": {
+   "type": "object",
+   "description": "Loot table (Gear.roll_loot): each listed item drops on its own chance (percent); each of `rolls` draws one runtime-catalog item of `tier` (optionally one slot kind) on `chance`.",
+   "properties": {
+    "tier": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "rolls": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "chance": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "slot": {
+     "enum": [
+      "weapon",
+      "armor",
+      "shield",
+      "accessory"
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "item"
+      ],
+      "properties": {
+       "item": {
+        "$ref": "#/$defs/id"
+       },
+       "chance": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
      }
     }
    }

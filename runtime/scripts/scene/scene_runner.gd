@@ -549,6 +549,10 @@ func resolve_combat(outcome: String) -> Array[String]:
 		if outcome == "surrender" and str(last_plan.get("surrender", {}).get("next", "")) != "":
 			o.next = str(last_plan.surrender.next)
 		lines.append_array(Effects.apply_all(state, enc.get("rewards", []), dice))
+		if enc.has("loot"):
+			var loot := Gear.roll_loot(state, enc.loot, dice)
+			if loot != "":
+				lines.append(loot)
 		var xp := int(enc.get("xp", 0))
 		if xp > 0:
 			lines.append_array(Effects.apply_all(state, [{"kind": "xp", "amount": xp}], dice))

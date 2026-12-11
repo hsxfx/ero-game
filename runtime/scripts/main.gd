@@ -16,6 +16,7 @@ var wiki_panel: WikiPanel
 var sheet: SheetPanel
 var journal: JournalPanel
 var shop_panel: ShopPanel
+var inventory_panel: InventoryPanel
 var sync_panel: SyncPanel
 var settings_panel: SettingsPanel
 var save_panel: SavePanel
@@ -60,6 +61,9 @@ func _ready() -> void:
 	shop_panel = ShopPanel.new()
 	root_ui.add_child(shop_panel)
 	shop_panel.closed.connect(func(): dialogue.visible = Game.runner != null and Game.runner.active; hud.refresh())
+	inventory_panel = InventoryPanel.new()
+	root_ui.add_child(inventory_panel)
+	inventory_panel.closed.connect(func(): hud.refresh())
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
@@ -79,7 +83,7 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel, inventory_panel]:
 		p.visible = false
 	for p in _panels() + [journal]:
 		p.set_meta("min_top", p.offset_top)
@@ -96,6 +100,7 @@ func _ready() -> void:
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_journal.connect(func(): journal.open(Game.state))
 	hud.open_levelup.connect(func(): sheet.open(Game.state, "levelup"))
+	hud.open_inventory.connect(func(): inventory_panel.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
 	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
@@ -133,8 +138,8 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
-		dialogue.paused = combat.visible or shop_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
+		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -149,7 +154,7 @@ func _apply_orientation() -> void:
 
 
 func _panels() -> Array:
-	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel]
+	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel, inventory_panel]
 
 
 func is_compact() -> bool:
@@ -165,6 +170,7 @@ func _layout_for_size() -> void:
 	combat.set_compact(compact)
 	wiki_panel.set_compact(compact)
 	shop_panel.set_compact(compact)
+	inventory_panel.set_compact(compact)
 	_fit_world()
 	if title != null and title.visible and title.get_meta("compact", false) != compact:
 		_show_title()
@@ -235,7 +241,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet, journal, shop_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -684,12 +690,17 @@ func _smoke_walk() -> void:
 	settings_panel.close()
 	var audio_ok := _smoke_audio(r.fights)
 	var game_over: bool = r.reason == "game_over"
+	var gear := _smoke_gear()
+	var worn: Dictionary = Game.state.equipment.duplicate(true)
 	var sr := Game.save_game("smoke") if not game_over else {"ok": true}
 	var lr := Game.load_game("smoke") if not game_over else {"ok": true}
+	if not game_over and Game.state.equipment != worn:
+		print("SMOKE FAILED: equipment changed across save/load")  # zh-ok: smoke-test log
+		lr.ok = false
 	_clear_saves()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	print("smoke walk: nodes:%d/%d fights:%d trades:%d steps:%d map:%d end:%s save:%s load:%s" % [r.visited, Game.pack.nodes.size(), r.fights, r.trades, r.steps, r.map, r.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
+	print("smoke walk: nodes:%d/%d fights:%d trades:%d gear:%d steps:%d map:%d end:%s save:%s load:%s" % [r.visited, Game.pack.nodes.size(), r.fights, r.trades, gear, r.steps, r.map, r.reason, sr.ok, lr.ok])  # zh-ok: smoke-test log
 	var ok: bool = audio_ok and sr.ok and lr.ok and r.visited >= mini(3, Game.pack.nodes.size()) and r.reason in ["chapter_end", "game_over"]
 	print("SMOKE OK" if ok else "SMOKE FAILED")
 	get_tree().quit(0 if ok else 1)
@@ -761,6 +772,18 @@ func _smoke_play_chapter() -> Dictionary:
 			return {"error": "no enabled choice at node %s" % Game.runner.node.get("id", "?")}  # zh-ok: smoke-test log
 		Game.runner.choose(pick)
 	return {"reason": last.reason, "visited": visited.size(), "fights": fights, "trades": trades, "steps": steps, "map": map_visits}
+
+
+## Opens the bag and equips every piece of gear the PC can wear; returns how many were equipped.
+func _smoke_gear() -> int:
+	inventory_panel.open(Game.state)
+	var n := 0
+	for iid in Game.state.inventory.keys():
+		if Gear.equip_block(Game.state, Game.state.pc_id(), str(iid)) == "":
+			inventory_panel._equip(str(iid))
+			n += 1
+	inventory_panel.close()
+	return n
 
 
 ## Buys and sells one of whatever the open shop allows; returns the number of trades made.
