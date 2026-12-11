@@ -69,7 +69,8 @@ func close() -> void:
 
 ## Centered card on landscape; near full screen on portrait or compact UI.
 func _layout() -> void:
-	var vp := get_viewport().get_visible_rect().size
+	var parent := get_parent() as Control
+	var vp := parent.size if parent != null else get_viewport().get_visible_rect().size
 	var top := 0.0
 	if top_bar != null and top_bar.visible:
 		top = top_bar.position.y + top_bar.size.y + 6.0
@@ -77,10 +78,10 @@ func _layout() -> void:
 	var narrow := vp.y > vp.x or _k > 1.0
 	var w := room.x - 16.0 if narrow else minf(720.0, room.x - 32.0)
 	var h := room.y - 16.0 if narrow else minf(640.0, room.y - 24.0)
-	set_anchors_preset(Control.PRESET_TOP_LEFT)
-	size = Vector2(w, h)
-	position = Vector2((vp.x - w) / 2.0, top + (room.y - h) / 2.0)
 	_scroll.custom_minimum_size = Vector2(w - 40.0, h - 40.0)
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = Vector2((vp.x - w) / 2.0, top + (room.y - h) / 2.0)
+	size = Vector2(w, h)
 
 
 func _build() -> void:
