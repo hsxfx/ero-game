@@ -50,8 +50,64 @@
     "spellcasting",
     "concentration",
     "conditions",
-    "opportunity_attacks"
-   ]
+    "opportunity_attacks",
+    "house_boss_fights",
+    "house_terrain",
+    "legendary_actions",
+    "cover"
+   ],
+   "terrain": [
+    {
+     "id": "crates",
+     "kind": "cover",
+     "name": "倒塌的货箱",
+     "grade": "half",
+     "side": "party"
+    },
+    {
+     "id": "lamp_oil",
+     "kind": "fire",
+     "name": "泼洒的灯油",
+     "active": false,
+     "damage": "1d6",
+     "damage_type": "fire",
+     "save": "dex",
+     "dc": 11
+    }
+   ],
+   "boss": {
+    "ref": "thornback_hexer",
+    "intro_bark": "咒术师舔了舔匕首：「又来几个送上门的。」",
+    "phases": [
+     {
+      "id": "oil",
+      "name": "灯油",
+      "at_hp_fraction": 0.5,
+      "bark": "咒术师一脚踢翻油灯：「那就一起烧成灰吧！」",
+      "effects": [
+       {
+        "kind": "hazard",
+        "hazard": "lamp_oil"
+       },
+       {
+        "kind": "legendary",
+        "per_round": 1
+       }
+      ]
+     }
+    ],
+    "legendary": {
+     "per_round": 0,
+     "actions": [
+      {
+       "id": "quick_stab",
+       "name": "反手一刺",
+       "cost": 1,
+       "attack": "dagger"
+      }
+     ]
+    }
+   }
   }
  ]
 }

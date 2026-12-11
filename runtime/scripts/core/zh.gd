@@ -17,7 +17,7 @@ const SKILL := {
 
 const CONDITION := {
 	"blinded": "目盲", "charmed": "魅惑", "deafened": "耳聋", "frightened": "恐慌",
-	"grappled": "受擒", "incapacitated": "失能", "invisible": "隐形", "paralyzed": "麻痹",
+	"grappled": "受擒", "incapacitated": "失能", "invisible": "隐形", "paralyzed": "麻痹", "in_water": "落水",
 	"petrified": "石化", "poisoned": "中毒", "prone": "倒地", "restrained": "束缚",
 	"stunned": "震慑", "unconscious": "昏迷", "dodging": "闪避", "marked": "被标记",
 	"exhaustion": "力竭",

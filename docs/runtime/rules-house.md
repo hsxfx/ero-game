@@ -86,6 +86,38 @@ All companions:
 - When the PC is down and dying, nobody in the party can heal them, the fight is being lost (expected rounds to win > rounds to lose) and the surrender foe is not one round from giving up, a companion **yields** for the party; the scene takes `on_yield`.
 - A PC on an evil track (good/evil ≤ −25) gets the **死战令** toggle in the combat panel: companions then never retreat, yield or pull blows. The order is a run flag (`_order_last_stand`) and is ignored while the PC is not on an evil track.
 
+## Boss fights and terrain
+
+Encounters (and staged variants) may carry a `boss` block and a `terrain` list. The runtime schema is `$defs/boss` and `$defs/terrain` in `packs/schema/content-pack.schema.json`; the validator checks every reference.
+
+```json
+"terrain": [
+  {"id": "crates", "kind": "cover", "name": "倒塌的货箱", "grade": "half", "side": "party"},
+  {"id": "lamp_oil", "kind": "fire", "name": "泼洒的灯油", "active": false, "damage": "1d6", "damage_type": "fire", "save": "dex", "dc": 11}
+],
+"boss": {
+  "ref": "thornback_hexer",
+  "intro_bark": "咒术师舔了舔匕首：「又来几个送上门的。」",
+  "phases": [{"id": "oil", "at_hp_fraction": 0.5, "bark": "咒术师一脚踢翻油灯：「那就一起烧成灰吧！」",
+              "effects": [{"kind": "hazard", "hazard": "lamp_oil"}, {"kind": "legendary", "per_round": 1}]}],
+  "legendary": {"per_round": 0, "actions": [{"id": "quick_stab", "name": "反手一刺", "cost": 1, "attack": "dagger"}]},
+  "lair": {"actions": [{"id": "smoke", "name": "浓烟", "save": "con", "dc": 12, "condition": "blinded", "rounds": 1, "targets": 1}]}
+}
+```
+
+- **Phases** trigger once, at `at_hp_fraction` of the boss's max HP or at `at_round`, and always log their zh-CN `bark` (prefixed ◆). Effects: `modifier` (a creature modifier on the boss for the rest of the fight), `heal`, `summon` (`ref`, `count`; the character must exist in the pack), `hazard` (switch a terrain id on, or off with `active: false`), `legendary` (set legendary actions per round), `cleanse` (drop conditions). A phase's HP threshold must sit above the surrender `hp_fraction` for the same monster, so the party sees every phase before the boss gives up.
+- **Legendary actions**: the boss gets `per_round` points, refreshed at the start of its turn. After each party member's turn it spends points on the costliest affordable action.
+- **Lair actions**: one per round at the top of the round, rotating through the list, while the boss can act.
+- An action is one of: `attack` (an attack id from the boss's stat block), `save` (with `dc`, optional `damage`/`damage_type`/`half_on_save`, `condition` with `rounds` or a repeat save, `targets` as a count or `"all"`), `kind: "heal"` (`amount`), `kind: "withdraw"` (leave melee without provoking), or `hazard` (switch terrain).
+- **Fire**: from round 2, every creature engaged in melee saves at the start of each round or takes the damage. A creature shoved prone falls into the fire and takes the damage at once.
+- **Deep water**: a successful shove knocks the target into the water (落水) instead of prone, out of melee. In the water it takes no opportunity attacks and spends its action on a STR (Athletics) check against `dc` to climb out.
+- **Cover**: `half` (+2) or `three_quarters` (+5) to AC against ranged attacks and to DEX saves, for the chosen `side`, only while the creature is not engaged in melee. Companion and monster forecasts use the covered AC.
+- Monsters and companion tanks shove foes into active water or fire about a third of the time when their Athletics clearly beats the target's.
+
+### Enemy spellcasting
+
+Hostile casters heal an ally under 40% HP, open with a concentration buff in rounds 1–2 when they have allies, and cast condition spells at the foe with the best threat × chance to fail the save. They skip immune or already-affected targets and favour concentrating casters. They target concentrating foes first with damage too, and don't spend leveled slots on a target their weapon is likely to finish.
+
 ## Defeat
 
 A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.

@@ -50,6 +50,16 @@ var evil_track := false
 var last_stand := false
 ## Once-per-fight AI remarks already logged, keyed "<creature id>:<topic>".
 var ai_notes := {}
+## Encounter `boss` block: {ref, intro_bark, phases[], legendary {per_round, actions[]}, lair {actions[]}}.
+var boss_rule := {}
+## Encounter `terrain`: [{id, kind: fire | deep_water | cover, name, active, ...}] (copied; phases toggle `active`).
+var terrain: Array = []
+## Character data for creatures a boss phase can summon (ref -> pack character dict).
+var bestiary := {}
+var legendary_max := 0
+var legendary_points := 0
+var phases_done := {}
+var _summoned := 0
 
 
 func _init(p_dice: Dice) -> void:
@@ -68,6 +78,14 @@ func setup(party: Array, enemies: Array, p_encounter: Dictionary = {}) -> void:
 	for c in combatants:
 		c.remove_condition("dodging")
 		engaged[c.id] = []
+	boss_rule = encounter.get("boss", {})
+	terrain = []
+	for t in encounter.get("terrain", []):
+		var tt: Dictionary = t.duplicate(true)
+		tt.active = bool(t.get("active", true))
+		terrain.append(tt)
+	legendary_max = int(boss_rule.get("legendary", {}).get("per_round", 0))
+	legendary_points = legendary_max
 
 
 func by_id(cid: String) -> Creature:
@@ -213,6 +231,15 @@ func start() -> void:
 	round_num = 1
 	turn_index = -1
 	_say("—— 第 1 轮 ——")
+	var b := boss()
+	if b != null:
+		_ref(["house_boss_fights"])
+		if str(boss_rule.get("intro_bark", "")) != "":
+			_say("◆ " + str(boss_rule.intro_bark), {"type": "bark", "id": b.id})
+	if not terrain.is_empty():
+		_ref(["house_terrain"])
+		_say("地形：" + "；".join(terrain.map(func(t): return terrain_text(t))))
+	_round_start()
 	_next_turn()
 
 
@@ -265,6 +292,9 @@ func _next_turn() -> void:
 		_end_turn_effects(prev)
 		if _check_outcome():
 			return
+		_legendary_after(prev)
+		if _check_outcome():
+			return
 	for _i in order.size() + 1:
 		turn_index += 1
 		if turn_index >= order.size():
@@ -272,6 +302,9 @@ func _next_turn() -> void:
 			round_num += 1
 			_say("—— 第 %d 轮 ——" % round_num)
 			_arrivals(round_num)
+			_round_start()
+			if _check_outcome():
+				return
 		var c := current()
 		if c == null or c.dead:
 			continue
@@ -281,6 +314,8 @@ func _next_turn() -> void:
 		reaction_ready[c.id] = true
 		disengaged.erase(c.id)
 		c.remove_condition("dodging")
+		if c == boss():
+			legendary_points = legendary_max
 		if guardian_of.values().has(c.id):
 			for k in guardian_of.keys():
 				if guardian_of[k] == c.id:
@@ -308,6 +343,15 @@ func _next_turn() -> void:
 
 
 func _start_turn_effects(c: Creature) -> void:
+	if c.has_condition("in_water") and c.can_take_actions():
+		_ref(["house_terrain", "ability_checks"])
+		var r := RulesChecks.ability_check(c, "str", "athletics", water_dc(), dice)
+		action_used = true
+		if r.success:
+			c.remove_condition("in_water")
+			_say("%s 爬回岸上（运动 %d 对难度 %d），用掉了动作。" % [c.name, r.total, r.dc])
+		else:
+			_say("%s 在水里挣扎，没能爬上来（运动 %d 对难度 %d）。" % [c.name, r.total, r.dc])
 	if c.has_condition("prone") and not (c.has_condition("grappled") or c.has_condition("restrained")) and c.can_take_actions():
 		c.remove_condition("prone")
 		moved = true
@@ -410,6 +454,7 @@ func deal_damage(src: Creature, t: Creature, amount: int, damage_type: String, c
 		_say("%s 收住力道，给 %s 留了一条活路。" % [src.name, t.name], {"type": "pulled_blow", "id": t.id})
 	var dealt := t.take_damage(adj, crit)
 	_check_surrender(t)
+	_check_phases()
 	if src != null:
 		last_target_of[src.id] = t.id
 		last_attacker_of[t.id] = src.id
@@ -537,7 +582,7 @@ func _leave_melee(c: Creature, keep: Creature = null) -> void:
 
 
 func _opportunity_attack(o: Creature, c: Creature) -> void:
-	if not reaction_ready.get(o.id, true) or not o.can_take_actions():
+	if not reaction_ready.get(o.id, true) or not o.can_take_actions() or o.has_condition("in_water"):
 		return
 	var atk := melee_attack_of(o)
 	if atk.is_empty():
@@ -630,13 +675,17 @@ func resolve_attack(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 		bonus_txt += " +%d %s" % [extra, md.label]
 	a.modifier_total(["attack", "attack." + str(atk.get("ability", "str"))], true)
 	var total := nat + to_hit
-	var hit := nat != 1 and (nat == 20 or total >= t.ac())
-	var crit := nat == 20
 	var melee := int(atk.get("range", 5)) <= 5
+	var ac := effective_ac(t, atk)
+	if ac > t.ac():
+		_ref(["cover"])
+		bonus_txt += "（目标有掩护 +%d）" % (ac - t.ac())
+	var hit := nat != 1 and (nat == 20 or total >= ac)
+	var crit := nat == 20
 	if hit and melee and (t.has_condition("unconscious") or t.has_condition("paralyzed")):
 		crit = true
 	var res := {"type": "attack", "attacker": a.id, "target": t.id, "attack": atk.get("id", ""),
-		"natural": nat, "rolls": r.rolls, "to_hit": to_hit, "total": total, "ac": t.ac(),
+		"natural": nat, "rolls": r.rolls, "to_hit": to_hit, "total": total, "ac": ac,
 		"hit": hit, "crit": crit, "damage": 0, "adv": advinfo}
 	var advtxt := bonus_txt
 	if advinfo.mode == Dice.Adv.ADVANTAGE:
@@ -652,13 +701,13 @@ func resolve_attack(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 		var dmg: int = maxi(dr.total + attack_damage_bonus(a, atk), 0)
 		a.modifier_total(["damage"], true)
 		_say("%s 用%s%s %s：%d%s 对护甲 %d —— %d 点%s伤害。" % [
-			a.name, atk.get("name", "攻击"), "重击" if crit else "命中", t.name, total, advtxt, t.ac(),
+			a.name, atk.get("name", "攻击"), "重击" if crit else "命中", t.name, total, advtxt, ac,
 			dmg, Zh.damage(str(atk.get("damage_type", "")))], res)
 		res.damage = deal_damage(a, t, dmg, str(atk.get("damage_type", "")), crit)
 		if t.is_conscious() and atk.has("on_hit"):
 			_apply_on_hit(a, t, atk.on_hit)
 	else:
-		_say("%s 用%s攻击 %s 未命中：%d%s 对护甲 %d。" % [a.name, atk.get("name", "攻击"), t.name, total, advtxt, t.ac()], res)
+		_say("%s 用%s攻击 %s 未命中：%d%s 对护甲 %d。" % [a.name, atk.get("name", "攻击"), t.name, total, advtxt, ac], res)
 		last_target_of[a.id] = t.id
 		last_attacker_of[t.id] = a.id
 	return res
@@ -692,7 +741,7 @@ func resolve_save_feature(a: Creature, t: Creature, f: Dictionary, slot_level: i
 	_ref(["saving_throws", "spellcasting"])
 	var ab := str(f.get("ability", "wis"))
 	var dc := a.spell_save_dc(ab)
-	var sv := RulesChecks.saving_throw(t, str(f.save), dc, dice)
+	var sv := save_throw(t, str(f.save), dc)
 	var expr := SpellBook.dice_for(f, "damage", a.level, slot_level)
 	var dmg := 0
 	if not sv.success:
@@ -781,7 +830,7 @@ func _cast(a: Creature, f: Dictionary, t: Creature, slot_level: int) -> void:
 				if f.has("creature_type") and tt.creature_type != str(f.creature_type):
 					_say("%s 对 %s 施放「%s」—— 无效（对方不是%s）。" % [a.name, tt.name, f.get("name", f.id), Zh.creature_type(str(f.creature_type))])
 					continue
-				var sv := RulesChecks.saving_throw(tt, str(f.save), dc, dice)
+				var sv := save_throw(tt, str(f.save), dc)
 				_ref(["saving_throws", "conditions"])
 				if sv.success:
 					_say("%s 对 %s 施放「%s」：%s豁免 %d 对难度 %d —— 被抵抗。" % [a.name, tt.name, f.get("name", f.id), Zh.ability(str(f.save)), sv.total, dc])
@@ -955,9 +1004,20 @@ func act_shove(a: Creature, target_id: String) -> bool:
 	var t_skill := "acrobatics" if t.ability_mod("dex") > t.ability_mod("str") else "athletics"
 	var r := RulesChecks.contest(a, "str", "athletics", t, "dex" if t_skill == "acrobatics" else "str", t_skill, dice)
 	_engage(a, t)
-	if r.attacker_wins:
+	var water := active_hazard("deep_water")
+	var fire := active_hazard("fire")
+	if r.attacker_wins and not water.is_empty() and t.add_condition("in_water"):
+		_ref(["house_terrain"])
+		_disengage_all(t)
+		_say("%s 把 %s 推进了%s（%d 对 %d）！" % [a.name, t.name, water.get("name", "深水"), r.attacker.total, r.defender.total], {"type": "condition", "id": t.id, "condition": "in_water"})
+	elif r.attacker_wins:
 		t.add_condition("prone")
 		_say("%s 把 %s 推倒在地（%d 对 %d）。" % [a.name, t.name, r.attacker.total, r.defender.total], {"type": "condition", "id": t.id, "condition": "prone"})
+		if not fire.is_empty():
+			_ref(["house_terrain"])
+			var dmg: int = dice.roll(str(fire.get("damage", "1d6"))).total
+			_say("%s 摔进%s，受到 %d 点%s伤害！" % [t.name, fire.get("name", "火中"), dmg, Zh.damage(str(fire.get("damage_type", "fire")))], {"type": "hazard", "id": t.id})
+			deal_damage(a, t, dmg, str(fire.get("damage_type", "fire")))
 	else:
 		_say("%s 没能推倒 %s（%d 对 %d）。" % [a.name, t.name, r.attacker.total, r.defender.total])
 	changed.emit()
@@ -1027,6 +1087,283 @@ func _pick_attack(a: Creature, attack_id: String) -> Dictionary:
 	return a.attacks[0]
 
 
+# --- terrain -----------------------------------------------------------------
+
+func active_hazard(kind: String) -> Dictionary:
+	for t in terrain:
+		if str(t.get("kind", "")) == kind and t.active:
+			return t
+	return {}
+
+
+func water_dc() -> int:
+	var w := active_hazard("deep_water")
+	return int(w.get("dc", 12)) if not w.is_empty() else 10
+
+
+## One-line zh-CN description of a terrain feature for the log and the combat panel.
+func terrain_text(t: Dictionary) -> String:
+	var nm := str(t.get("name", ""))
+	var off := "" if t.active else "（尚未出现）"
+	match str(t.get("kind", "")):
+		"fire":
+			return "%s%s：近战中的人每轮%s豁免难度 %d，失败受 %s 点%s伤害；被推倒者直接摔进火里" % [nm, off, Zh.ability(str(t.get("save", "dex"))), int(t.get("dc", 12)), t.get("damage", "1d6"), Zh.damage(str(t.get("damage_type", "fire")))]
+		"deep_water":
+			return "%s%s：被推撞者落水，须用动作通过运动检定（难度 %d）才能爬上岸" % [nm, off, int(t.get("dc", 12))]
+		"cover":
+			var side: String = {"party": "你方", "hostile": "敌方", "both": "双方"}.get(str(t.get("side", "both")), "双方")
+			var grade := "四分之三掩护 +5" if str(t.get("grade", "half")) == "three_quarters" else "半身掩护 +2"
+			return "%s%s：%s未陷入近战时，远程攻击与敏捷豁免享有%s" % [nm, off, side, grade]
+	return nm
+
+
+## Cover bonus `t` has against ranged attacks and DEX saves (0 while engaged in melee).
+func cover_bonus(t: Creature) -> int:
+	if is_engaged(t):
+		return 0
+	var best := 0
+	for c in terrain:
+		if str(c.get("kind", "")) != "cover" or not c.active:
+			continue
+		var side := str(c.get("side", "both"))
+		if side == "both" or (side == "party") == t.is_party():
+			best = maxi(best, 5 if str(c.get("grade", "half")) == "three_quarters" else 2)
+	return best
+
+
+func effective_ac(t: Creature, atk: Dictionary) -> int:
+	if int(atk.get("range", 5)) > 5:
+		return t.ac() + cover_bonus(t)
+	return t.ac()
+
+
+## Saving throw with terrain applied (cover adds to DEX saves).
+func save_throw(t: Creature, ability: String, dc: int) -> Dictionary:
+	var cov := cover_bonus(t) if ability == "dex" else 0
+	if cov > 0:
+		_ref(["cover"])
+		t.add_modifier({"id": "_cover_save", "key": "save.dex", "value": cov, "label": "掩护"})
+	var sv := RulesChecks.saving_throw(t, ability, dc, dice)
+	if cov > 0:
+		t.remove_modifier("_cover_save")
+	return sv
+
+
+## Fire hits everyone brawling in melee at the start of each round after the first.
+func _hazard_tick() -> void:
+	var fire := active_hazard("fire")
+	if fire.is_empty() or round_num <= 1:
+		return
+	var ability := str(fire.get("save", "dex"))
+	var dc := int(fire.get("dc", 12))
+	for c in living(combatants):
+		if outcome != "":
+			return
+		if not is_engaged(c):
+			continue
+		var sv := save_throw(c, ability, dc)
+		if sv.success:
+			_say("%s 避开了%s的火舌（%s豁免 %d 对难度 %d）。" % [c.name, fire.get("name", "火焰"), Zh.ability(ability), sv.total, dc])
+			continue
+		var dmg: int = dice.roll(str(fire.get("damage", "1d6"))).total
+		_say("%s 被%s燎到（%s豁免 %d 对难度 %d），受到 %d 点%s伤害。" % [c.name, fire.get("name", "火焰"), Zh.ability(ability), sv.total, dc, dmg, Zh.damage(str(fire.get("damage_type", "fire")))], {"type": "hazard", "id": c.id})
+		deal_damage(null, c, dmg, str(fire.get("damage_type", "fire")))
+
+
+func _set_hazard(id: String, on: bool) -> void:
+	for t in terrain:
+		if str(t.get("id", "")) == id and t.active != on:
+			t.active = on
+			_say("地形变化：%s" % terrain_text(t), {"type": "terrain", "id": id})
+
+
+# --- boss fights -------------------------------------------------------------
+
+## The standing creature the encounter's boss block is about (null when none or gone).
+func boss() -> Creature:
+	if boss_rule.is_empty():
+		return null
+	var ref := str(boss_rule.get("ref", ""))
+	for c in combatants:
+		if not c.dead and not c.is_party() and str(c.data.get("id", c.id)) == ref:
+			return c
+	return null
+
+
+func _round_start() -> void:
+	if outcome != "":
+		return
+	_hazard_tick()
+	var b := boss()
+	if b == null or not b.is_conscious() or outcome != "":
+		return
+	_check_phases()
+	var lair: Array = boss_rule.get("lair", {}).get("actions", [])
+	if not lair.is_empty() and b.can_take_actions():
+		_ref(["lair_actions"])
+		var act: Dictionary = lair[(round_num - 1) % lair.size()]
+		_say("巢穴动作「%s」%s" % [act.get("name", ""), "：" + str(act.bark) if str(act.get("bark", "")) != "" else "。"], {"type": "lair", "id": str(act.get("id", ""))})
+		_boss_action(b, act)
+
+
+func _check_phases() -> void:
+	var b := boss()
+	if b == null or not b.is_conscious() or outcome != "":
+		return
+	var phases: Array = boss_rule.get("phases", [])
+	for i in phases.size():
+		if phases_done.has(i):
+			continue
+		var ph: Dictionary = phases[i]
+		var due := false
+		if ph.has("at_hp_fraction"):
+			due = float(b.hp) <= float(b.max_hp) * float(ph.at_hp_fraction)
+		elif ph.has("at_round"):
+			due = round_num >= int(ph.at_round)
+		if due:
+			phases_done[i] = true
+			_enter_phase(b, ph, i)
+
+
+func _enter_phase(b: Creature, ph: Dictionary, idx: int) -> void:
+	_ref(["house_boss_fights"])
+	_say("◆ " + str(ph.get("bark", "%s 改变了战法！" % b.name)), {"type": "phase", "id": b.id, "phase": str(ph.get("id", str(idx)))})
+	var n := 0
+	for e in ph.get("effects", []):
+		n += 1
+		match str(e.get("kind", "")):
+			"modifier":
+				var m: Dictionary = e.duplicate(true)
+				m.erase("kind")
+				m.id = "phase_%d_%d" % [idx, n]
+				m.duration = "encounter"
+				if not m.has("label"):
+					m.label = str(ph.get("name", "阶段"))
+				b.add_modifier(m)
+			"heal":
+				var amt := b.heal(dice.roll(str(e.get("amount", "1d6"))).total)
+				_say("%s 恢复了 %d 点生命值。" % [b.name, amt])
+			"cleanse":
+				for cond in b.conditions.duplicate():
+					if cond != "unconscious":
+						b.remove_condition(cond)
+				_say("%s 挣脱了身上的一切束缚。" % b.name)
+			"summon":
+				for _k in int(e.get("count", 1)):
+					_summon(str(e.get("ref", "")))
+			"hazard":
+				_set_hazard(str(e.get("hazard", "")), bool(e.get("active", true)))
+			"legendary":
+				legendary_max = int(e.get("per_round", 1))
+				legendary_points = legendary_max
+				_say("%s 每轮可以发动 %d 次传奇动作了。" % [b.name, legendary_max])
+	changed.emit()
+
+
+func _summon(ref: String) -> void:
+	var d: Dictionary = bestiary.get(ref, {})
+	if d.is_empty():
+		return
+	_summoned += 1
+	var c := Creature.from_dict(d)
+	c.id = "%s#援%d" % [ref, _summoned]
+	c.name = "%s（援兵%s）" % [c.name, "甲乙丙丁戊己庚辛壬癸"[(_summoned - 1) % 10]]
+	c.faction = "hostile"
+	_arrive(c)
+
+
+## Legendary actions: after each of the party's turns the boss may spend points on one action.
+func _legendary_after(prev: Creature) -> void:
+	var b := boss()
+	if b == null or prev == b or not prev.is_party() or legendary_points <= 0 or not b.can_take_actions() or outcome != "":
+		return
+	var best := {}
+	for act in boss_rule.get("legendary", {}).get("actions", []):
+		var cost := int(act.get("cost", 1))
+		if cost > legendary_points:
+			continue
+		if best.is_empty() or cost > int(best.get("cost", 1)):
+			best = act
+	if best.is_empty():
+		return
+	legendary_points -= int(best.get("cost", 1))
+	_ref(["legendary_actions"])
+	_say("%s 发动传奇动作「%s」！" % [b.name, best.get("name", "")], {"type": "legendary", "id": b.id})
+	_boss_action(b, best)
+
+
+## Resolves one legendary or lair action: an attack from the boss's stat block, a save effect on
+## party members (damage, condition), a self heal, a retreat out of melee, or a terrain change.
+func _boss_action(b: Creature, act: Dictionary) -> void:
+	var foes := opponents_of(b)
+	if act.has("hazard"):
+		_set_hazard(str(act.hazard), bool(act.get("active", true)))
+	if act.has("attack") and not foes.is_empty():
+		resolve_attack(b, smart_target(b, foes), _pick_attack(b, str(act.attack)))
+	elif act.has("save") and not foes.is_empty():
+		var n := foes.size() if str(act.get("targets", "1")) == "all" else mini(int(act.get("targets", 1)), foes.size())
+		var pool := foes.duplicate()
+		var picked: Array = []
+		while picked.size() < n and not pool.is_empty():
+			var t: Creature = smart_target(b, pool)
+			pool.erase(t)
+			picked.append(t)
+		for t in picked:
+			if outcome != "":
+				break
+			_save_effect(b, t, act)
+	elif str(act.get("kind", "")) == "heal":
+		var amt := b.heal(dice.roll(str(act.get("amount", "1d6"))).total)
+		_say("%s 恢复了 %d 点生命值。" % [b.name, amt])
+	elif str(act.get("kind", "")) == "withdraw" and is_engaged(b):
+		disengaged[b.id] = true
+		_leave_melee(b, null)
+	_check_outcome()
+
+
+func _save_effect(src: Creature, t: Creature, act: Dictionary) -> void:
+	var ability := str(act.save)
+	var dc := int(act.get("dc", 12))
+	var sv := save_throw(t, ability, dc)
+	_ref(["saving_throws"])
+	var dmg := 0
+	if act.has("damage") and (not sv.success or act.get("half_on_save", false)):
+		dmg = dice.roll(str(act.damage)).total
+		if sv.success:
+			dmg = floori(dmg / 2.0)
+	var cond := str(act.get("condition", ""))
+	var txt := "%s %s豁免 %d 对难度 %d —— %s" % [t.name, Zh.ability(ability), sv.total, dc, "成功" if sv.success else "失败"]
+	if act.has("damage"):
+		txt += "，%d 点%s伤害" % [dmg, Zh.damage(str(act.get("damage_type", "")))]
+	_say(txt + "。", {"type": "save_attack", "attacker": src.id, "target": t.id, "save": sv, "damage": dmg})
+	if dmg > 0:
+		deal_damage(src, t, dmg, str(act.get("damage_type", "")))
+	if cond != "" and not sv.success and t.is_conscious():
+		var meta := {"source": src.id}
+		if int(act.get("rounds", 0)) > 0:
+			meta.rounds = int(act.rounds)
+		elif cond != "in_water" and cond != "prone":
+			meta.repeat_save = ability
+			meta.dc = dc
+		if t.add_condition(cond, meta if meta.size() > 1 else {}):
+			if cond == "in_water":
+				_disengage_all(t)
+			_ref(["conditions"])
+			_say("%s 陷入%s！" % [t.name, Zh.condition(cond)], {"type": "condition", "id": t.id, "condition": cond})
+
+
+## Casters and bosses go after concentration first (to break it), then whoever is engaged with
+## them, then anyone.
+func smart_target(c: Creature, pool: Array) -> Creature:
+	for o in pool:
+		if not o.concentration.is_empty():
+			return o
+	var near := engaged_with(c).filter(func(o): return o in pool)
+	if not near.is_empty():
+		return near[dice.die(near.size()) - 1]
+	return pool[dice.die(pool.size()) - 1]
+
+
 # --- AI --------------------------------------------------------------------
 
 func _ai_turn(c: Creature) -> void:
@@ -1043,28 +1380,70 @@ func _monster_turn(c: Creature) -> void:
 	var targets := opponents_of(c)
 	if targets.is_empty():
 		return
+	if _monster_heal(c) or not can_act("action"):
+		return
+	if c.concentration.is_empty() and (_monster_buff(c) or _monster_control(c, targets)):
+		return
 	var t: Creature = null
 	var grudge: String = last_attacker_of.get(c.id, "")
 	var near := engaged_with(c)
-	if not near.is_empty() and dice.die(4) > 1:
+	if MonsterSpells.is_caster(c):
+		t = smart_target(c, targets)
+	elif not near.is_empty() and dice.die(4) > 1:
 		t = near[dice.die(near.size()) - 1]
 	elif grudge != "" and by_id(grudge) != null and by_id(grudge).is_conscious() and dice.die(2) == 1:
 		t = by_id(grudge)
 	else:
 		t = targets[dice.die(targets.size()) - 1]
-	if c.concentration.is_empty():
-		for f in c.features:
-			if str(f.get("type", "")) == "save_condition" and c.can_use_feature(f.id) and can_act(str(f.get("action", "action"))):
-				var victim := t
-				for o in targets:
-					if (not f.has("creature_type") or o.creature_type == str(f.creature_type)) and not o.has_condition(str(f.condition)):
-						victim = o
-						break
-				if not f.has("creature_type") or victim.creature_type == str(f.creature_type):
-					act_feature(c, f.id, victim.id)
-					return
-	var choice := CompanionAI.best_offense(self, c, t, true)
+	if not MonsterSpells.is_caster(c) and hazard_shove(c, t):
+		return
+	var choice := CompanionAI.best_offense(self, c, t, MonsterSpells.worth_a_slot(self, c, t))
 	if choice.kind == "feature":
 		act_feature(c, choice.id, t.id)
 	else:
 		act_attack(c, t.id, choice.id)
+
+
+## Healers patch up an ally under 40% HP.
+func _monster_heal(c: Creature) -> bool:
+	var f := MonsterSpells.feature_of(self, c, "heal")
+	if f.is_empty():
+		return false
+	var hurt: Creature = null
+	for a in living(allies_of(c)):
+		if a.hp < a.max_hp * 0.4 and (hurt == null or float(a.hp) / a.max_hp < float(hurt.hp) / hurt.max_hp):
+			hurt = a
+	if hurt == null or (str(f.get("target", "")) == "self" and hurt != c):
+		return false
+	return act_feature(c, f.id, hurt.id)
+
+
+## Opens with a concentration buff while it has allies to share it with.
+func _monster_buff(c: Creature) -> bool:
+	if round_num > 2 or living(allies_of(c)).size() < 2:
+		return false
+	var f := MonsterSpells.feature_of(self, c, "buff")
+	return not f.is_empty() and act_feature(c, f.id, c.id)
+
+
+## Condition spells go to the most dangerous foe that is likely to fail the save.
+func _monster_control(c: Creature, targets: Array) -> bool:
+	var f := MonsterSpells.feature_of(self, c, "save_condition")
+	if f.is_empty():
+		return false
+	var victim := MonsterSpells.control_target(self, c, f, targets)
+	return victim != null and act_feature(c, f.id, victim.id)
+
+
+## Shoves an engaged foe into deep water or fire about a third of the time when the terrain
+## allows it and the Athletics odds clearly favour `c`.
+func hazard_shove(c: Creature, t: Creature) -> bool:
+	if active_hazard("deep_water").is_empty() and active_hazard("fire").is_empty():
+		return false
+	if not t in engaged_with(c) or t.has_condition("in_water") or not can_act("action"):
+		return false
+	var mine: int = RulesChecks.check_bonus(c, "str", "athletics").total
+	var theirs: int = maxi(RulesChecks.check_bonus(t, "str", "athletics").total, RulesChecks.check_bonus(t, "dex", "acrobatics").total)
+	if mine - theirs < 2 or dice.die(3) != 1:
+		return false
+	return act_shove(c, t.id)

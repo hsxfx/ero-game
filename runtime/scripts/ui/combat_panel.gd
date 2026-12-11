@@ -12,6 +12,7 @@ var _log: RichTextLabel
 var _actions: HFlowContainer
 var _modes: HFlowContainer
 var _title: Label
+var _field: Label
 var _selected_target := ""
 var _log_shown := 0
 var _split: BoxContainer
@@ -30,6 +31,8 @@ func _init() -> void:
 	add_child(v)
 	_title = UiKit.label("战斗", 24, UiKit.ACCENT)
 	v.add_child(_title)
+	_field = UiKit.label("", 14, UiKit.MUTED, true)
+	v.add_child(_field)
 	_split = BoxContainer.new()
 	_split.add_theme_constant_override("separation", 16)
 	_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -82,6 +85,10 @@ func _refresh() -> void:
 		var col := "#d8cce0"
 		if l.begins_with("——"):
 			col = "#e86a92"
+		elif l.begins_with("◆"):
+			col = "#ff8ad8"
+		elif l.contains("传奇动作") or l.contains("巢穴动作") or l.begins_with("地形"):
+			col = "#b8a0ff"
 		elif l.contains("重击") or l.contains("死") or l.contains("倒下"):
 			col = "#ffb070"
 		elif l.contains("未命中"):
@@ -91,9 +98,23 @@ func _refresh() -> void:
 		_log.append_text("[color=%s]%s[/color]\n" % [col, l])
 	_log_shown = cb.combat_log.size()
 	_title.text = "战斗 —— %s —— 第 %d 轮" % [cb.encounter.get("name", ""), cb.round_num]
+	_field.text = field_text(cb)
+	_field.visible = _field.text != ""
 	_render_roster()
 	_render_modes()
 	_render_actions()
+
+
+## Active terrain and the boss's remaining legendary actions, for the line under the title.
+static func field_text(p_cb: Combat) -> String:
+	var parts: Array = []
+	for t in p_cb.terrain:
+		if t.active:
+			parts.append(p_cb.terrain_text(t))
+	var b := p_cb.boss()
+	if b != null and p_cb.legendary_max > 0:
+		parts.append("%s 传奇动作 %d/%d" % [b.name, p_cb.legendary_points, p_cb.legendary_max])
+	return "　｜　".join(parts)
 
 
 func _bar(c: Creature) -> ProgressBar:
@@ -119,6 +140,8 @@ func _row_style(selected: bool, is_cur: bool) -> StyleBoxFlat:
 ## Threat per round, the PC's forecast against this foe, who is on it, and its surrender line.
 func _foe_detail(c: Creature, top_threat: float) -> String:
 	var parts: Array = []
+	if cb.boss() == c:
+		parts.append("首领")
 	var th := CompanionAI.threat_of(cb, c)
 	parts.append("%s威胁 %.1f/轮" % ["▲ " if th >= top_threat and th > 0.0 else "", th])
 	var pc := cb.pc()
