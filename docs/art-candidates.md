@@ -236,3 +236,33 @@ backgrounds and CGs at 2560×1440.
 | 11 other scene backgrounds `c1` | **Selected** (2560×1440) | The requested open_sea, cliff_temple, cliff_edge, net_village and drowned_nave, plus sub-locations the scenes visit: tideline, nyx_room, isle_lodging, temple_steps, sea_cave, stone_hut |
 | `wren_oath_night_cg_c1` | Rejected | Cloak on the PC instead of Wren; Wren read young |
 | `wren_oath_night_cg_c2`, `nyx_contract_night_cg_c1` | **Selected** (suggestive, consensual, clothed) | Their `.cg.explicit` slots stay `needed` |
+
+## Rounds 17–21 — Heroine identity redesign (Wren, Nyx, Maelis, Sera, Ivette, Selin, Marta)
+
+Feedback: the leads looked generic, like villagers. Each now has a signature
+color pair, a silhouette hook and a unique piece (art bible § Heroine
+identity). The face reference is the old portrait only, so the old outfit and
+pose don't carry over.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `r16_*_full_c1` (costume enrichment from the v1 fulls) | Rejected | Same poses and silhouettes as v1; added detail without identity |
+| `r17_wren_full_c1` | Rejected | Sword hilt over the shoulder; the chapter data puts both swords at the waist |
+| `r17_wren_full_c2` | **Selected** | Scarlet scarf, asymmetric hooded green half-cape, copper oak-leaf clip, swords at the hips |
+| `r17_nyx_full_c1` | **Selected** | Gold-ringed swept horns, bat-wing collar, orbiting violet fire-script, floating grimoire |
+| `r17_maelis_full_c1`, `c2` | Rejected | Still a rustic tavern bodice; c2 better but plainer than c3 |
+| `r17_maelis_full_c3` | **Selected** | High-elf hostess in burgundy velvet, sheer bell sleeves, silver-branch hairpin, wine tray |
+| `r17_sera_full_c1` | **Selected** | Teal and gold veil scarves mid-turn, coin brow chain and hip belt, tambourine |
+| `r17_ivette_full_c1` | **Selected** | Streaming red bandana, ochre fringed sash, rope coil, red ferry lantern, ferry pole |
+| `r17_selin_full_c1`–`c3` | Rejected | Face read boyish next to the other leads |
+| `r17_selin_full_c4` | **Selected** | Navy storm coat, glowing brass lantern, softer adult face |
+| `r18_*_portrait_c1` | **Selected** | From the selected fulls (Selin: `c2`; `c1` was a circular cutout) |
+| `r19_{wren,maelis,sera,ivette,selin}_bust_c1` | **Selected** | Match the redesigned fulls |
+| `r20_*_{smile,blush,annoyed,sad,surprised,determined,smirk,worried}` | **Selected** | 48 expressions from the new portraits; `determined`, `smirk` and `worried` are new lead-only variants |
+| `{wren,nyx,ivette}.token` (party), `selin.token` (enemy) | **Rebuilt** | From the new portraits |
+| `r21_marta_full_c1` | Rejected | Mantle reads well but the robe hangs straight; weaker silhouette |
+| `r21_marta_full_c2` | **Selected** | Inverted-bell mantle with votive bells, trailing blue finger strips, raised handbell |
+| `r21_marta_{portrait,bust}_c1`, `r21_marta_{smile,annoyed,sad,surprised,determined,smirk,worried}` | **Selected** | Portrait, bust and seven expressions (no `blush` for the antagonist) |
+
+The superseded v1/v2 files are removed. CGs that show these heroines still use
+the earlier designs.

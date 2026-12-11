@@ -132,14 +132,14 @@
       "type": "full",
       "variant": "default",
       "status": "selected",
-      "file": "char/selin/selin__full__v1.jpg",
+      "file": "char/selin/selin__full__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "c1 rejected: softer painterly rendering. c2 tall, adult face, lantern badge, crossbow and logbook.",
+      "notes": "Round 17 redesign: navy storm coat, glowing brass lantern, softer adult face",
       "label": "赛琳"
     },
     {
@@ -148,14 +148,14 @@
       "type": "bust",
       "variant": "default",
       "status": "selected",
-      "file": "char/selin/selin__bust__v1.jpg",
+      "file": "char/selin/selin__bust__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "From the selected full.",
+      "notes": "Round 19: bust matching the round 17 redesign",
       "label": "赛琳"
     },
     {
@@ -164,14 +164,14 @@
       "type": "portrait",
       "variant": "default",
       "status": "selected",
-      "file": "char/selin/selin__portrait__v1.jpg",
+      "file": "char/selin/selin__portrait__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "From the selected full.",
+      "notes": "Round 18: portrait from the round 17 redesign full",
       "label": "赛琳"
     },
     {
@@ -180,13 +180,14 @@
       "type": "portrait",
       "variant": "smile",
       "status": "selected",
-      "file": "char/selin/selin__portrait__smile__v1.jpg",
+      "file": "char/selin/selin__portrait__smile__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "赛琳（微笑）"
     },
     {
@@ -195,13 +196,14 @@
       "type": "portrait",
       "variant": "blush",
       "status": "selected",
-      "file": "char/selin/selin__portrait__blush__v1.jpg",
+      "file": "char/selin/selin__portrait__blush__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "赛琳（害羞）"
     },
     {
@@ -210,13 +212,14 @@
       "type": "portrait",
       "variant": "annoyed",
       "status": "selected",
-      "file": "char/selin/selin__portrait__annoyed__v1.jpg",
+      "file": "char/selin/selin__portrait__annoyed__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "赛琳（不满）"
     },
     {
@@ -225,13 +228,14 @@
       "type": "portrait",
       "variant": "sad",
       "status": "selected",
-      "file": "char/selin/selin__portrait__sad__v1.jpg",
+      "file": "char/selin/selin__portrait__sad__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "赛琳（难过）"
     },
     {
@@ -240,13 +244,14 @@
       "type": "portrait",
       "variant": "surprised",
       "status": "selected",
-      "file": "char/selin/selin__portrait__surprised__v1.jpg",
+      "file": "char/selin/selin__portrait__surprised__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "赛琳（惊讶）"
     },
     {
@@ -335,14 +340,14 @@
       "type": "token",
       "variant": "default",
       "status": "selected",
-      "file": "char/selin/selin__token__v1.png",
+      "file": "char/selin/selin__token__v2.png",
       "size": [
         256,
         256
       ],
       "prompt_template": "token_from_portrait",
       "adult_verified": true,
-      "notes": "Built from char/selin/selin__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "notes": "Built from char/selin/selin__portrait__v2.jpg with ui/token_ring_enemy__ui__v1.png.",
       "label": "赛琳",
       "ring": "enemy"
     },
@@ -749,6 +754,54 @@
         1440
       ],
       "fallback_of": "vessa_cabin_night.cg"
+    },
+    {
+      "id": "selin.portrait.determined",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "determined",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__determined__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "赛琳（坚定）"
+    },
+    {
+      "id": "selin.portrait.smirk",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "smirk",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__smirk__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "赛琳（坏笑）"
+    },
+    {
+      "id": "selin.portrait.worried",
+      "subject": "selin",
+      "type": "portrait",
+      "variant": "worried",
+      "status": "selected",
+      "file": "char/selin/selin__portrait__worried__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "赛琳（担忧）"
     }
   ]
 }

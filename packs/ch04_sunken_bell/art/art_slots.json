@@ -9,14 +9,14 @@
       "type": "full",
       "variant": "default",
       "status": "selected",
-      "file": "char/marta/marta__full__v1.jpg",
+      "file": "char/marta/marta__full__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Cropped silver hair, grey linen robe, brass handbell on an iron chain, blue-wrapped fingers.",
+      "notes": "Round 21 redesign: bell-shaped mantle with votive bells, trailing blue finger strips, raised handbell",
       "label": "「钟母」玛尔塔"
     },
     {
@@ -25,14 +25,14 @@
       "type": "bust",
       "variant": "default",
       "status": "selected",
-      "file": "char/marta/marta__bust__v1.jpg",
+      "file": "char/marta/marta__bust__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "From the selected full; handbell and blue-wrapped fingers.",
+      "notes": "Round 21: bust matching the redesigned full",
       "label": "「钟母」玛尔塔"
     },
     {
@@ -57,14 +57,14 @@
       "type": "portrait",
       "variant": "default",
       "status": "selected",
-      "file": "char/marta/marta__portrait__v1.jpg",
+      "file": "char/marta/marta__portrait__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "From the selected full.",
+      "notes": "Round 21: portrait from the redesigned full",
       "label": "「钟母」玛尔塔"
     },
     {
@@ -534,6 +534,118 @@
         1440
       ],
       "fallback_of": "nyx_contract_night.cg"
+    },
+    {
+      "id": "marta.portrait.smile",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（微笑）"
+    },
+    {
+      "id": "marta.portrait.annoyed",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（恼怒）"
+    },
+    {
+      "id": "marta.portrait.sad",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（难过）"
+    },
+    {
+      "id": "marta.portrait.surprised",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（惊讶）"
+    },
+    {
+      "id": "marta.portrait.determined",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "determined",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__determined__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（坚定）"
+    },
+    {
+      "id": "marta.portrait.smirk",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "smirk",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__smirk__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（坏笑）"
+    },
+    {
+      "id": "marta.portrait.worried",
+      "subject": "marta",
+      "type": "portrait",
+      "variant": "worried",
+      "status": "selected",
+      "file": "char/marta/marta__portrait__worried__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 21: expression set",
+      "label": "「钟母」玛尔塔（担忧）"
     }
   ]
 }

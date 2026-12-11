@@ -180,7 +180,7 @@
       "references": [],
       "note": "Matches companion-ivette.json (curly hair, red bandana, rope scars, bow at hip). c5 rejected for a floating second pole; earlier rolls followed the outline look.",
       "at": "2026-12-11T11:36:46.642Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "mordrey.bust",
@@ -214,7 +214,7 @@
       ],
       "note": "From the selected full.",
       "at": "2026-12-11T11:37:51.956Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "natalia.bust",
@@ -265,7 +265,7 @@
       ],
       "note": "From the selected full.",
       "at": "2026-12-11T11:38:56.390Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "natalia.portrait",
@@ -315,7 +315,7 @@
         "char/ivette/ivette__portrait__v1.jpg"
       ],
       "at": "2026-12-11T11:38:56.506Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ivette.portrait.blush",
@@ -331,7 +331,7 @@
         "char/ivette/ivette__portrait__v1.jpg"
       ],
       "at": "2026-12-11T11:38:56.542Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ivette.portrait.annoyed",
@@ -347,7 +347,7 @@
         "char/ivette/ivette__portrait__v1.jpg"
       ],
       "at": "2026-12-11T11:38:56.577Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ivette.portrait.sad",
@@ -363,7 +363,7 @@
         "char/ivette/ivette__portrait__v1.jpg"
       ],
       "at": "2026-12-11T11:38:56.618Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ivette.portrait.surprised",
@@ -379,7 +379,7 @@
         "char/ivette/ivette__portrait__v1.jpg"
       ],
       "at": "2026-12-11T11:38:56.655Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "natalia.portrait.smile",
@@ -544,6 +544,191 @@
       ],
       "note": "Time variant of the selected base.",
       "at": "2026-12-11T11:40:57.388Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.full",
+      "file": "/opt/cursor/artifacts/assets/r17_ivette_full_c1.jpg",
+      "sha256": "147480112f144321baead1ee1653205f455a85cc78cf11bc3cb19536170564f9",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Dark brown curly hair tied up under a red bandana headscarf with long red tails streaming behind, loose curls framing her face, a small gold hoop earring, amber-brown eyes, calm neutral, relaxed mouth. Outfit: signature silhouette and colors red, ochre and weathered brown: river-captain look — cream linen shirt with rolled-up sleeves open at the collar, worn brown leather vest with stitched pockets and brass buckles, a wide ochre-yellow waist sash knotted at the hip with long fringed ends, a coil of rope slung over one shoulder, a short bow hanging at the hip and a skinning knife in a sheath, rolled canvas trousers, scuffed knee boots, a small red ferry lantern hanging at her belt. planting a tall wooden ferry pole beside her like a staff. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "round 17 heroine redesign",
+      "at": "2026-12-11T12:46:21.960Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait",
+      "file": "/opt/cursor/artifacts/assets/r18_ivette_portrait_c1.jpg",
+      "sha256": "3657df1223f5d752bbd8700c62fe9c5eab06739e0d54548f6d220c00f62f74bf",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Dark brown curly hair tied up under a red bandana headscarf with long red tails streaming behind, loose curls framing her face, a small gold hoop earring, amber-brown eyes, expression: calm neutral, relaxed mouth. Collar of outfit: open cream linen collar under a worn brown leather vest, red bandana headscarf with streaming tails, coil of rope over the shoulder. Plain flat pale grey background, no text.",
+      "references": [
+        "char/ivette/ivette__full__v2.jpg"
+      ],
+      "note": "round 18 redesign portrait",
+      "at": "2026-12-11T12:52:02.398Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.bust",
+      "file": "/opt/cursor/artifacts/assets/r19_ivette_bust_c1.jpg",
+      "sha256": "3cb1e99a8557194092fbb2611b1d38912415241503c23f23bf1935c6c1539d8f",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Dark brown curly hair tied up under a red bandana headscarf with long red tails streaming behind, loose curls framing her face, a small gold hoop earring, amber-brown eyes, expression: calm neutral, relaxed mouth. Outfit: signature silhouette and colors red, ochre and weathered brown: river-captain look — cream linen shirt with rolled-up sleeves open at the collar, worn brown leather vest with stitched pockets and brass buckles, a wide ochre-yellow waist sash knotted at the hip with long fringed ends, a coil of rope slung over one shoulder, a short bow hanging at the hip and a skinning knife in a sheath, rolled canvas trousers, scuffed knee boots, a small red ferry lantern hanging at her belt. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/ivette/ivette__full__v2.jpg"
+      ],
+      "note": "round 19 redesign bust",
+      "at": "2026-12-11T12:54:48.034Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.smile",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_smile.jpg",
+      "sha256": "f0b164ed31c7bc93641415e1ff8eec9c95bb54b333e99134877648b7445fdbbe",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:08.499Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.blush",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_blush.jpg",
+      "sha256": "5ee5426a92d63c42bd28c8e76689e41ee2e572e9cc3fbc691a8137a96de5fb2f",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:08.639Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.annoyed",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_annoyed.jpg",
+      "sha256": "08d9088c9cc698f3de323eeffcd52f8521c63fc65b9ee31e19aa43d8b2a7cff3",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:08.776Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.sad",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_sad.jpg",
+      "sha256": "35e9855a29ba1d8273830e882bea920464b7f70e425f4d113b559f6420c84e63",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:08.910Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.surprised",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_surprised.jpg",
+      "sha256": "de629366ed84dceba31215f84fa00887ebbf6e02fa2068005974b20e940111d9",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:09.039Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.determined",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_determined.jpg",
+      "sha256": "1488a94e092b6709d6e9968c67c630991b424497c640582232e0abb6d7319cd6",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: determined, steady focused gaze, jaw set, slight frown of resolve. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:09.174Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.smirk",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_smirk.jpg",
+      "sha256": "e2c8e53b030c933e9a9f780fb2e3a62953c89d45ded1e6ec2d6acef154fc7612",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sly confident smirk, one corner of the mouth raised, eyes half-lidded. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:09.305Z",
+      "status": "picked"
+    },
+    {
+      "id": "ivette.portrait.worried",
+      "file": "/opt/cursor/artifacts/assets/r20_ivette_worried.jpg",
+      "sha256": "ec732031dcc1bffc7eada37f0887e33c495ed8963d39fa66ad888519a69636c6",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: worried, brows knitted up, lips slightly parted, eyes searching. Clearly grown adult woman around 31 years old: mature adult face, sun-tanned bronze skin, old rope-burn scars on her toned sinewy forearms. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/ivette/ivette__portrait__v2.jpg"
+      ],
+      "note": "round 20",
+      "at": "2026-12-11T12:59:09.435Z",
       "status": "picked"
     }
   ]

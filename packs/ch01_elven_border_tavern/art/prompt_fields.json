@@ -10,7 +10,10 @@
     "blush": "blushing, pink flush across cheeks, shy small smile, eyes glancing aside",
     "annoyed": "annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat",
     "sad": "sad, eyebrows drawn up and together, eyes lowered, small downturned mouth",
-    "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth"
+    "surprised": "surprised, eyes wide open, eyebrows raised high, small open mouth",
+    "determined": "determined, steady focused gaze, jaw set, slight frown of resolve",
+    "smirk": "sly confident smirk, one corner of the mouth raised, eyes half-lidded",
+    "worried": "worried, brows knitted up, lips slightly parted, eyes searching"
   },
   "times": {
     "default": {
@@ -53,22 +56,24 @@
     "maelis": {
       "gender": "elven woman",
       "age": 40,
-      "adult_cues": "fine smile lines, mature womanly figure",
-      "species_traits": "Long pointed elf ears",
-      "hair": "Auburn hair in a low bun",
+      "adult_cues": "fine smile lines, mature elegant womanly figure, composed confident posture",
+      "species_traits": "Long pointed elf ears with delicate silver ear cuffs",
+      "hair": "Auburn hair in an elaborate low braided bun pinned with a long silver hairpin shaped like a leafy silver branch, two loose locks framing her face",
       "eyes": "amber eyes",
-      "outfit": "burgundy bodice, leaf-embroidered apron, ring of keys, thin ward-rune tattoo ring on one wrist",
-      "outfit_collar": "burgundy bodice over a cream blouse"
+      "outfit": "signature silhouette and colors burgundy, cream and silver: an elegant high-elf hostess with noble poise, nothing rustic — a fitted burgundy velvet gown-bodice with silver leaf filigree and a sweetheart neckline over a cream high-neck lace chemisette, long sheer cream bell sleeves edged with silver embroidery, a long burgundy velvet skirt with a deep side drape and silver-embroidered hem, a narrow ornamental cream apron panel embroidered with silver branches hanging to the ankle, a chatelaine chain of antique silver keys at the hip, a wine-dark silk shawl draped low over the elbows, a teardrop amber pendant; a thin ward-rune tattoo ring glowing faint green on one wrist",
+      "outfit_collar": "burgundy velvet bodice with silver leaf filigree over a cream high-neck blouse, silver branch hairpin in her bun",
+      "props": "holding a polished silver tray with a single glass of red wine"
     },
     "sera": {
       "gender": "half-elf woman",
       "age": 27,
-      "adult_cues": "eyeliner and red lipstick, mature adult face",
+      "adult_cues": "eyeliner and red lipstick, mature adult face, womanly figure",
       "species_traits": "Short pointed half-elf ears",
-      "hair": "Copper-red wavy bob",
+      "hair": "Glossy copper-red wavy bob with a gold coin hair chain across the brow",
       "eyes": "blue eyes",
-      "outfit": "off-shoulder blouse, teal corset and skirt, gold bangles, small bells on the ankles",
-      "outfit_collar": "white off-shoulder ruffled blouse, gold choker"
+      "outfit": "signature silhouette and colors teal and gold: a dancer's costume — white off-shoulder ruffled blouse, teal laced corset, short teal dance skirt layered with long sheer teal and gold veil scarves that flare out around her, a gold coin hip belt, stacks of gold bangles on both wrists, gold choker, fine bells tied on the ankles, soft dancing slippers; caught mid-turn with one veil scarf trailing in an arc",
+      "outfit_collar": "white off-shoulder ruffled blouse, gold choker, gold coin chain across the brow",
+      "props": "a gold-rimmed tambourine trailing teal ribbons in one raised hand"
     },
     "brom": {
       "gender": "man",
@@ -111,11 +116,12 @@
       "gender": "tiefling woman",
       "age": 30,
       "adult_cues": "mature adult face, womanly figure",
-      "species_traits": "Lavender skin, curved black horns, spaded tail",
-      "hair": "Dark purple waves",
+      "species_traits": "Lavender skin, very large curved black horns sweeping back and up with gold rings and fine gold chains hanging between them, long spaded tail with a gold band",
+      "hair": "Very long dark purple waves falling to the knees, a few strands floating as if in a hot updraft",
       "eyes": "gold eyes",
-      "outfit": "black and crimson robe, violet flame",
-      "outfit_collar": "black and crimson robe collar"
+      "outfit": "signature silhouette and colors black, crimson, gold and violet fire: a black robe with a dramatic tall flared collar like bat wings lined in crimson, deep crimson inner panels and a long split trailing train, fitted black corset with gold occult sigil clasps, detached bell sleeves with ragged crimson edges, layered gold occult jewelry (crimson-gem choker, arm cuffs, rings on clawed fingers), black thigh boots with gold toe caps; violet flame burning in one palm with a ring of floating violet fire-script glyphs orbiting her",
+      "outfit_collar": "tall black bat-wing collar lined in crimson, gold occult choker with a crimson gem, violet fire glyphs floating near the shoulder",
+      "props": "a small black grimoire with gold clasps floating open beside her"
     },
     "tamsin": {
       "gender": "woman",
@@ -203,12 +209,12 @@
     "wren": {
       "gender": "woman",
       "age": 23,
-      "adult_cues": "petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist",
-      "hair": "Chestnut bob with one thin braid at the side",
+      "adult_cues": "petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones and jaw, confident grown-up gaze, adult bust and defined waist, no childlike features",
+      "hair": "Glossy chestnut bob with one thin side braid tied off with a small copper ring, a copper hair clip shaped like an oak leaf",
       "eyes": "big hazel eyes, freckles across the nose, one small fang visible when smiling",
-      "outfit": "brown leather armor under a short forest-green tabard bearing the PC's crest (cream oak leaf over a crossed sword, no text), belt with twin short swords at the hips",
+      "outfit": "signature silhouette and colors forest green, dark brown and scarlet: an asymmetric forest-green hooded half-cape over one shoulder with a long pointed hood tail and gold-thread oak-leaf trim, a long scarlet scarf wound at the neck with both ends streaming behind her; fitted dark-brown tooled leather cuirass with brass rivets over a cream shirt; short forest-green tabard bearing the PC's crest (cream oak leaf over a crossed sword, no text); twin short swords crossed in an X at the small of her back with scarlet grip wraps; crossed belts with pouches; fingerless gloves, laced bracers; dark leggings, knee-high laced boots with copper buckles",
       "props": "hand crossbow slung on the back",
-      "outfit_collar": "forest-green tabard collar over leather armor",
+      "outfit_collar": "long scarlet scarf at the neck, asymmetric forest-green hooded half-cape with gold oak-leaf trim",
       "species_traits": "Round human ears, no horns, no tail, no pointed ears"
     },
     "old_tunnel": {

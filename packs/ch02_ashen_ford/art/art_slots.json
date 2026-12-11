@@ -57,14 +57,14 @@
       "type": "full",
       "variant": "default",
       "status": "selected",
-      "file": "char/ivette/ivette__full__v1.jpg",
+      "file": "char/ivette/ivette__full__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Matches companion-ivette.json (curly hair, red bandana, rope scars, bow at hip). c5 rejected for a floating second pole; earlier rolls followed the outline look.",
+      "notes": "Round 17 redesign: streaming red bandana, ochre sash, rope coil, ferry pole, red lantern",
       "label": "伊薇特·罗安"
     },
     {
@@ -73,14 +73,14 @@
       "type": "bust",
       "variant": "default",
       "status": "selected",
-      "file": "char/ivette/ivette__bust__v1.jpg",
+      "file": "char/ivette/ivette__bust__v2.jpg",
       "size": [
         1296,
         1728
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "From the selected full.",
+      "notes": "Round 19: bust matching the round 17 redesign",
       "label": "伊薇特·罗安"
     },
     {
@@ -89,14 +89,14 @@
       "type": "portrait",
       "variant": "default",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__v1.jpg",
+      "file": "char/ivette/ivette__portrait__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "From the selected full.",
+      "notes": "Round 18: portrait from the round 17 redesign full",
       "label": "伊薇特·罗安"
     },
     {
@@ -105,13 +105,14 @@
       "type": "portrait",
       "variant": "smile",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__smile__v1.jpg",
+      "file": "char/ivette/ivette__portrait__smile__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（微笑）"
     },
     {
@@ -120,13 +121,14 @@
       "type": "portrait",
       "variant": "blush",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__blush__v1.jpg",
+      "file": "char/ivette/ivette__portrait__blush__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（害羞）"
     },
     {
@@ -135,13 +137,14 @@
       "type": "portrait",
       "variant": "annoyed",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__annoyed__v1.jpg",
+      "file": "char/ivette/ivette__portrait__annoyed__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（不满）"
     },
     {
@@ -150,13 +153,14 @@
       "type": "portrait",
       "variant": "sad",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__sad__v1.jpg",
+      "file": "char/ivette/ivette__portrait__sad__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（难过）"
     },
     {
@@ -165,13 +169,14 @@
       "type": "portrait",
       "variant": "surprised",
       "status": "selected",
-      "file": "char/ivette/ivette__portrait__surprised__v1.jpg",
+      "file": "char/ivette/ivette__portrait__surprised__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
       "label": "伊薇特·罗安（惊讶）"
     },
     {
@@ -367,14 +372,14 @@
       "type": "token",
       "variant": "default",
       "status": "selected",
-      "file": "char/ivette/ivette__token__v1.png",
+      "file": "char/ivette/ivette__token__v2.png",
       "size": [
         256,
         256
       ],
       "prompt_template": "token_from_portrait",
       "adult_verified": true,
-      "notes": "Built from char/ivette/ivette__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
+      "notes": "Built from char/ivette/ivette__portrait__v2.jpg with ui/token_ring_party__ui__v1.png.",
       "label": "伊薇特·罗安",
       "ring": "party"
     },
@@ -672,6 +677,54 @@
         1440
       ],
       "fallback_of": "natalia_ledger_night.cg"
+    },
+    {
+      "id": "ivette.portrait.determined",
+      "subject": "ivette",
+      "type": "portrait",
+      "variant": "determined",
+      "status": "selected",
+      "file": "char/ivette/ivette__portrait__determined__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "伊薇特·罗安（坚定）"
+    },
+    {
+      "id": "ivette.portrait.smirk",
+      "subject": "ivette",
+      "type": "portrait",
+      "variant": "smirk",
+      "status": "selected",
+      "file": "char/ivette/ivette__portrait__smirk__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "伊薇特·罗安（坏笑）"
+    },
+    {
+      "id": "ivette.portrait.worried",
+      "subject": "ivette",
+      "type": "portrait",
+      "variant": "worried",
+      "status": "selected",
+      "file": "char/ivette/ivette__portrait__worried__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 20: expression set for the redesign",
+      "label": "伊薇特·罗安（担忧）"
     }
   ]
 }

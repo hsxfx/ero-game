@@ -14,7 +14,7 @@
       "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very short cropped silver-white hair close to the scalp, pale calm grey eyes, a soft unsettling smile, calm neutral, relaxed mouth. Outfit: long undyed grey-white linen robe with layered hems, a thin iron chain around the waist with a small brass handbell hanging from it, every finger wrapped in faded blue cloth strips, bare feet. one blue-wrapped hand resting on the brass handbell. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
       "references": [],
       "at": "2026-12-11T12:21:07.842Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ilsa.full",
@@ -310,7 +310,7 @@
         "char/marta/marta__full__v1.jpg"
       ],
       "at": "2026-12-11T12:29:16.704Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "marta.bust",
@@ -326,7 +326,7 @@
         "char/marta/marta__full__v1.jpg"
       ],
       "at": "2026-12-11T12:29:16.779Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "ilsa.portrait",
@@ -448,6 +448,174 @@
       "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark. Brief: 妮克丝与主角在她的屋子里，空气里浮着一行行紫火写的合同（成人向，双方成年且自愿）。",
       "references": [],
       "at": "2026-12-11T12:31:16.547Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.full",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_full_c2.jpg",
+      "sha256": "5e83cd411956084e3f2fe58d4bb0556a150a6bad5a776cb2c1ec38b1d41fd073",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very short cropped silver-white hair close to the scalp, pale calm grey eyes, a soft unsettling smile, calm neutral, relaxed mouth. Outfit: signature silhouette and colors bone-white, faded sea-blue and tarnished brass: a tall layered undyed linen robe in bone-white with a wide stiff shoulder mantle flaring out like an inverted bell, its hem stitched with faded sea-blue thread in wave and bell patterns; long faded-blue cloth strips wrapping every finger and trailing loose from her hands down to her knees, stirring as if underwater; a thin iron chain around the waist with a small tarnished brass handbell; a few small bronze votive bells sewn along the mantle's edge; salt stains at the hem; bare feet. holding the brass handbell up in one blue-wrapped hand as if about to ring it. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:03:36.521Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_portrait_c1.jpg",
+      "sha256": "757b1c4b241e32b6bcc5b6857fac755cb76e7cb922bc96274c52d00508b8c071",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very short cropped silver-white hair close to the scalp, pale calm grey eyes, a soft unsettling smile, expression: calm neutral, relaxed mouth. Collar of outfit: wide stiff bone-white linen mantle flaring like an inverted bell, faded sea-blue wave stitching, small bronze votive bells along the edge. Plain flat pale grey background, no text.",
+      "references": [
+        "char/marta/marta__full__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:11.864Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.bust",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_bust_c1.jpg",
+      "sha256": "eda35ec2ba1a9c0dea071bcbb85cff6761613d8e3582031b62756972fc74e6d9",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very short cropped silver-white hair close to the scalp, pale calm grey eyes, a soft unsettling smile, expression: calm neutral, relaxed mouth. Outfit: signature silhouette and colors bone-white, faded sea-blue and tarnished brass: a tall layered undyed linen robe in bone-white with a wide stiff shoulder mantle flaring out like an inverted bell, its hem stitched with faded sea-blue thread in wave and bell patterns; long faded-blue cloth strips wrapping every finger and trailing loose from her hands down to her knees, stirring as if underwater; a thin iron chain around the waist with a small tarnished brass handbell; a few small bronze votive bells sewn along the mantle's edge; salt stains at the hem; bare feet. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/marta/marta__full__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:11.995Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.smile",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_smile.jpg",
+      "sha256": "ecdd81fd9fdb636c22b31fb1c50fca80143b10443f92193e4ac7cf6430469bc5",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:45.639Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.annoyed",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_annoyed.jpg",
+      "sha256": "0aa6acb96fbceca47311c1dde50564f2187a71bd3daae11610eaa6968933c17d",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:45.775Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.sad",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_sad.jpg",
+      "sha256": "0a05c4aac4c0c277d30330cf07dc795194e781232c8cbd7fdaf00383bf0b79a7",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:45.907Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.surprised",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_surprised.jpg",
+      "sha256": "474b7ae7313661e3c74af3df7a0be90667deb3f5b51838e46bca4ece6b2d40cd",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:46.046Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.determined",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_determined.jpg",
+      "sha256": "e5fcf9b93cbf93aefd5d3ec53accf0b4cfe505e9cb9afdf49d417e192e2b1c6a",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: determined, steady focused gaze, jaw set, slight frown of resolve. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:46.178Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.smirk",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_smirk.jpg",
+      "sha256": "78ac77bc7e129e9e1f5510287a559138dd92ec0809d79fb68d9589714040ab61",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sly confident smirk, one corner of the mouth raised, eyes half-lidded. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:46.306Z",
+      "status": "picked"
+    },
+    {
+      "id": "marta.portrait.worried",
+      "file": "/opt/cursor/artifacts/assets/r21_marta_worried.jpg",
+      "sha256": "03288956b36b817d5a5bbc4c1473a567a84da9b74a45fa1c472f6290e4ab6bc7",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: worried, brows knitted up, lips slightly parted, eyes searching. Clearly grown adult woman around 58 years old: elderly-leaning mature face of a 58-year-old with deep but gentle crow's feet, tall and thin. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/marta/marta__portrait__v2.jpg"
+      ],
+      "note": "round 21 redesign",
+      "at": "2026-12-11T13:05:46.437Z",
       "status": "picked"
     }
   ]

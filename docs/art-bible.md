@@ -96,6 +96,33 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 - Age-coded details: stubble, adult hairstyle, confident posture.
 - Explicit age in the prompt ("27 years old", "around 28").
 
+### Heroine identity (leads vs NPCs)
+
+Romanceable or story-lead women must read apart from NPCs at thumbnail size and
+in silhouette alone. Each lead gets:
+
+- **A signature color pair** that no other cast member in her chapter uses as
+  a main color.
+- **A silhouette hook**: a shape visible in a black fill, such as a streaming
+  scarf, a flared collar, big horns, veils or a long storm coat.
+- **One unique prop or ornament** that reappears in her portrait, bust and CGs.
+
+These never change the chapter data's core look (species, hair, eyes, age, the
+props it names); they add costume on top. NPCs stay simpler: one main color, a
+plain silhouette, few accessories. Leads get the full expression set
+(`neutral`, `smile`, `blush`, `annoyed`, `sad`, `surprised`, `determined`,
+`smirk`, `worried`).
+
+| Lead | Signature colors | Silhouette hook | Unique piece |
+| --- | --- | --- | --- |
+| `wren` | Forest green + scarlet | Asymmetric hooded half-cape, long scarlet scarf | Copper oak-leaf hair clip |
+| `nyx` | Black + crimson, violet fire | Huge swept horns with gold rings, bat-wing collar, knee-length hair | Orbiting violet fire-script, floating grimoire |
+| `maelis` | Burgundy + cream + silver | Long velvet gown with sheer bell sleeves and side drape | Silver-branch hairpin (the Silver Branch tavern) |
+| `sera` | Teal + gold | Flaring veil scarves, coin hip belt | Gold coin brow chain, tambourine |
+| `ivette` | Red + ochre | Streaming bandana tails, tall ferry pole | Red ferry lantern, rope coil |
+| `selin` | Navy + cream + lantern gold | Long open oilskin storm coat, tall collar | Glowing brass storm lantern |
+| `marta` (antagonist) | Bone-white + faded sea-blue + brass | Mantle flaring like an inverted bell, long trailing blue finger strips | Raised brass handbell, votive bells on the mantle |
+
 ### Scene coverage
 
 Every location the player can enter has its own `scene_bg`; scenes don't borrow
@@ -129,19 +156,19 @@ location by default.
 | --- | --- | --- |
 | `pc_default` | Default protagonist (human) | Adult man ~27, short tousled dark brown hair, amber eyes, light stubble, green hooded travel cloak, brown leather vest, cream shirt, short sword |
 | `lyria` | Companion (elf bard-ranger) | Adult elven woman ~28, long silver-blonde side braid, green eyes, pointed ears, green/cream tunic dress, leather corset vest, capelet, thigh boots, lute + longbow |
-| `maelis` | Tavern keeper (elf), romanceable | Adult elven woman who looks ~40, auburn low bun, amber eyes, burgundy bodice, leaf-embroidered apron, keys |
-| `sera` | Patron/barmaid-dancer (half-elf), romanceable | Adult half-elf woman ~27, copper-red wavy bob, blue eyes, eyeliner + red lipstick, off-shoulder blouse, teal corset/skirt, gold bangles |
+| `maelis` | Tavern keeper (elf), romanceable | Adult elven woman who looks ~40, auburn braided low bun with a silver-branch hairpin, amber eyes, silver ear cuffs; burgundy velvet bodice with silver filigree over a cream lace blouse with sheer bell sleeves, long burgundy skirt, silver-embroidered apron panel, antique silver keys, wine-dark shawl, glowing ward-rune ring on the wrist |
+| `sera` | Patron/barmaid-dancer (half-elf), romanceable | Adult half-elf woman ~27, copper-red wavy bob with a gold coin brow chain, blue eyes, eyeliner + red lipstick, white off-shoulder blouse, teal corset and short skirt with long teal/gold veil scarves, coin hip belt, gold bangles and choker, ankle bells, tambourine |
 | `brom` | Patron, mercenary veteran (human), recruitable tank | Adult man ~38, muscular, grey-streaked beard, brow scar, steel pauldron, red sash, two-handed axe |
 | `oswin` | Patron, informant (human) | Adult man ~45, thin mustache + goatee, plum hooded coat, rings, ledger |
 | `rhaedric` | Antagonist, corrupt border captain (elf) | Adult elven man who looks ~45, black hair with silver temples, violet eyes, dark teal thorned armor, fur-collared cape, curved saber |
 | `aldina` | Heroic-path paladin (human), recruitable + romanceable | Adult woman ~30, golden ponytail, blue eyes, silver plate, sun tabard (no text), blue cape, sunburst shield |
-| `nyx` | Evil-path cultist sorceress (tiefling), recruitable + romanceable | Adult woman ~30, lavender skin, curved black horns, spaded tail, dark purple waves, gold eyes, black/crimson robe, violet flame |
+| `nyx` | Evil-path cultist sorceress (tiefling), recruitable + romanceable | Adult woman ~30, lavender skin, very large swept-back black horns with gold rings and chains, spaded tail with a gold band, knee-length dark purple waves, gold eyes; black robe with a tall crimson-lined bat-wing collar, corset with gold sigil clasps, ragged crimson sleeves, gold occult jewelry; violet flame with orbiting fire-script, floating grimoire |
 | `tamsin` | Barmaid (human), romanceable | Adult woman ~26, auburn fluffy ponytail, freckles, cream blouse + apron, charcoal pencil |
 | `vesna` | Bathhouse masseuse (human), romanceable | Adult woman ~34, curvy, strong arms, chestnut curls in a headscarf, linen wrap, sleeves rolled to the shoulder |
 | `faelan` | Honest gate sergeant (elf) | Adult elven man (looks late 20s), brown warrior braid, silver-green guard armor, oath-engraved shield (no text) |
 | `gorrick` | Smuggler boss (human) | Adult man ~41, bald, iron jaw plate, scarred arms, studded leather |
 | `thalorin` | Gate captain (elf) | Adult elven man (looks ~40), black hair tied back, cold eyes, polished silver-green breastplate |
-| `wren` | Loyal retainer companion (human rogue), recruitable | Adult woman 23, petite but about 7 heads with an adult face; chestnut bob with a thin side braid, hazel eyes, freckles, small fang; brown leather armor under a short forest-green tabard with the PC's crest; twin short swords, hand crossbow |
+| `wren` | Loyal retainer companion (human rogue), recruitable | Adult woman 23, petite but about 7 heads with an adult face; chestnut bob with a thin side braid, hazel eyes, freckles, small fang; copper oak-leaf hair clip; long scarlet scarf, asymmetric forest-green hooded half-cape, tooled brown leather cuirass under a short forest-green tabard with the PC's crest; twin short swords at the hips, hand crossbow |
 | PC crest | Worn by the PC's household (Wren's tabard) | Cream oak leaf over a crossed sword on forest green (matches the PC's cloak); never with text |
 | `bandit`, `thug` | Black Cloth smugglers (human) | Adult men; black cloth headwrap or armband; patched leather (bandit) / studded vest, top knot (thug) |
 | `guard` | Thornveil rank-and-file guard (elf) | Adult elven man; closed-cheek silver-green leaf-crest helmet, chain shirt, spear; no braid (that is Faelan) |
@@ -161,7 +188,7 @@ cast and locations live in
 | Id | Role | Look anchors |
 | --- | --- | --- |
 | `mordrey` | Toll master, chapter antagonist (human) | Adult man ~55, short neat grey-white hair, clean-shaven, grey standing-collar robe-coat, a single black glove on the left hand, teacup |
-| `ivette` | Ferry captain, recruitable + romanceable (human) | Adult woman ~29, tan skin, dark brown curls under a red bandana, round human ears, rope scars on the forearms, leather vest, teal sash, ferry pole, short bow, skinning knife |
+| `ivette` | Ferry captain, recruitable + romanceable (human) | Adult woman ~31, tan skin, dark brown curls under a red bandana with long streaming tails, gold hoop earring, round human ears, rope scars on the forearms; open cream shirt, worn leather vest, wide fringed ochre sash, rope coil over the shoulder, small red ferry lantern, tall ferry pole, short bow, skinning knife |
 | `natalia` | Toll-house clerk, romanceable (human) | Adult woman ~31, black bun with a pencil through it, gold spectacles, crimson cinched coat, ink-stained fingers, ledger |
 | `corin` | Debt-ridden dock gambler (human) | Adult man ~33, chestnut hair, freckles, dark circles, stubble, worn vest, a die |
 | `hook_dorn` | Dock enforcer (enemy) | Adult man ~40, black beard, iron hook on the left hand, studded jerkin |
@@ -181,7 +208,7 @@ their own chapters); new slots live in
 | --- | --- | --- |
 | `vessa` | "Tide Master", Black Cloth boss and Blacktide captain (human), romanceable | Adult woman 47, short and broad-shouldered, fine sea-wind lines, long grey-white braid over the chest, deep navy captain's coat with gold trim, shell ring on the right little finger, tin cup |
 | `karan` | Brom's old company captain, Vessa's bodyguard (human, enemy `karan_boss`) | Adult man 52, tall and lean, scar down the **left** cheek from brow to jaw, short grey-white beard, charcoal coat with a silver wolf-fang pin, sheathed longsword |
-| `selin` | Lighthouse keeper and night-watch captain (human), romanceable (enemy `selin_watch` on the evil path) | Adult woman 29, tall, tousled short flaxen hair, freckles, grey-green eyes, cream cable-knit turtleneck, leather watch vest with a brass lantern badge, short crossbow, logbook |
+| `selin` | Lighthouse keeper and night-watch captain (human), romanceable (enemy `selin_watch` on the evil path) | Adult woman 29, tall, tousled short flaxen hair, freckles, grey-green eyes, long open navy oilskin storm coat with a tall collar, cream cable-knit turtleneck, leather watch vest with a brass lantern badge, glowing brass storm lantern at the hip, short crossbow, logbook, tall sea boots |
 | `anchor_hand` | "Anchor-hand" Gro (enemy) | Huge bald adult man, black beard, tarred sleeveless vest, small anchor on the shoulder |
 | `blacktide_sailor`, `harbor_watch` | Rank-and-file foes | Black headwrap and striped shirt; round watch helmet, grey-blue gambeson, lantern badge |
 | `river_mouth` | Scene (morning) | River channels fanning into sea mist, a cargo sailboat with gulls on the mast |
@@ -198,7 +225,7 @@ live in [`packs/ch04_sunken_bell/art/art_slots.json`](../packs/ch04_sunken_bell/
 
 | Id | Role | Look anchors |
 | --- | --- | --- |
-| `marta` | "Bell Mother", high priestess of the old-god cult (human), antagonist | Adult woman 58, tall and thin, very short cropped silver hair, deep gentle crow's feet, grey-white linen robe, iron waist chain with a brass handbell, every finger wrapped in faded blue cloth |
+| `marta` | "Bell Mother", high priestess of the old-god cult (human), antagonist | Adult woman 58, tall and thin, very short cropped silver hair, deep gentle crow's feet, bone-white layered linen robe with a stiff mantle flaring like an inverted bell (sea-blue wave stitching, small bronze votive bells on the edge), iron waist chain with a brass handbell, every finger wrapped in faded blue cloth with strips trailing to the knees, bare feet |
 | `hedda` | Net Horn village headwoman (human) | Adult woman 61, short and stocky, sea-tanned face, grey hair tied with net twine, dried kelp in the mouth, oilskin apron, left little finger half missing |
 | `ilsa` | Net mender, this year's "bell tithe" (human) | Adult woman 24, about 7 heads, lean, raggedly hacked black hair, shell earplug in the **left** ear, rope-scar knuckles on the right hand, rolled linen sleeves |
 | `bell_warden` | Oren the bell warden (enemy) | Huge bald man, bare chest of bell-shaped brand scars, iron bell clapper |
