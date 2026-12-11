@@ -480,7 +480,7 @@ if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
 
 // Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
 const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label']);
-const latin = (s) => (s.match(/[A-Za-z]+/g) ?? []).filter((w) => !/^\d*d\d+$/.test(w));
+const latin = (s) => (s.match(/[A-Za-z0-9]+/g) ?? []).filter((w) => /[A-Za-z]/.test(w) && !/^\d*d\d+$/i.test(w));
 const scanVisible = (where, o) => {
   if (Array.isArray(o)) return o.forEach((v, i) => scanVisible(`${where}[${i}]`, v));
   if (!o || typeof o !== 'object') return;
