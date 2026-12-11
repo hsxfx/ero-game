@@ -16,7 +16,7 @@
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Human, round ears, stubble. ~6.5 heads (bible target)."
+      "notes": "Human, round ears, stubble. ~6.5 heads."
     },
     {
       "id": "pc_default.bust",
@@ -33,7 +33,7 @@
       "adult_verified": true
     },
     {
-      "id": "pc_default.portrait.neutral",
+      "id": "pc_default.portrait",
       "subject": "pc_default",
       "type": "portrait",
       "variant": "neutral",
@@ -61,6 +61,20 @@
       "adult_verified": true
     },
     {
+      "status": "selected",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "type": "portrait",
+      "id": "pc_default.portrait.surprised",
+      "subject": "pc_default",
+      "variant": "surprised",
+      "file": "char/pc_default/pc_default__portrait__surprised__v1.jpg"
+    },
+    {
       "id": "lyria.full",
       "subject": "lyria",
       "type": "full",
@@ -73,7 +87,7 @@
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Elf bard-ranger companion. Adult figure and face."
+      "notes": "Elf bard-ranger companion. Adult figure and face. ~7 heads (bible range 6-7)."
     },
     {
       "id": "lyria.bust",
@@ -88,6 +102,20 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true
+    },
+    {
+      "status": "selected",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "type": "portrait",
+      "id": "lyria.portrait",
+      "subject": "lyria",
+      "variant": "neutral",
+      "file": "char/lyria/lyria__portrait__v1.jpg"
     },
     {
       "id": "lyria.portrait.smile",
@@ -118,17 +146,32 @@
       "adult_verified": true
     },
     {
+      "status": "selected",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "type": "portrait",
+      "id": "lyria.portrait.annoyed",
+      "subject": "lyria",
+      "variant": "annoyed",
+      "file": "char/lyria/lyria__portrait__annoyed__v1.jpg"
+    },
+    {
       "id": "tavern_exterior.scene_bg",
       "subject": "tavern_exterior",
       "type": "scene_bg",
       "variant": "dusk",
       "status": "selected",
-      "file": "bg/tavern_exterior__scene_bg__v2.jpg",
+      "file": "bg/tavern_exterior__scene_bg__v3.jpg",
       "size": [
-        1280,
-        720
+        1920,
+        1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
     },
     {
       "id": "tavern_exterior.scene_bg.night",
@@ -136,12 +179,13 @@
       "type": "scene_bg",
       "variant": "night",
       "status": "selected",
-      "file": "bg/tavern_exterior__scene_bg__night__v1.jpg",
+      "file": "bg/tavern_exterior__scene_bg__night__v2.jpg",
       "size": [
-        1280,
-        720
+        1920,
+        1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
     },
     {
       "id": "tavern_interior.scene_bg",
@@ -149,12 +193,13 @@
       "type": "scene_bg",
       "variant": "evening",
       "status": "selected",
-      "file": "bg/tavern_interior__scene_bg__v2.jpg",
+      "file": "bg/tavern_interior__scene_bg__v3.jpg",
       "size": [
-        1280,
-        720
+        1920,
+        1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "notes": "Lanczos upscale of the selected 16:9 candidate."
     }
   ]
 }

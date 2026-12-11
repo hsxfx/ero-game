@@ -66,8 +66,25 @@ of the selected portrait ("only the expression changes").
 | `pc_default_full_v5` | **Selected** → `pc_default__full__v5.jpg` (replaces v2) | ~6.5 heads, adult, hand on the grip; face/outfit match bust and portrait |
 | `lyria_full_v5` | Rejected | Elongated (~7.5 heads), malformed bow tip; v2 kept |
 
+## Round 7 — expressions, Lyria proportion retry, 1080p
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `lyria_full_v6` | Rejected | Asked for 6 heads, got ~7 again; no gain over v2 |
+| `lyria_portrait_neutral_v1` | **Selected** → `lyria__portrait__v1.jpg` (default portrait) | Calm closed-mouth face |
+| `lyria_portrait_annoyed_v1` | **Selected** → `lyria__portrait__annoyed__v1.jpg` | Clear expression, adult face |
+| `pc_default_portrait_surprised_v1` | **Selected** → `pc_default__portrait__surprised__v1.jpg` | Clear expression, adult face |
+| All three `scene_bg` | **Selected** as 1920×1080 (`…__v3`, night `…__v2`) | Lanczos upscale plus light unsharp of the selected candidates |
+
+Decision: after three tries (v4 with a reference, v5 and v6 without),
+Lyria stays at ~7 heads, and the bible's `full` target is now 6–7. Going lower
+risks a youthful read (round 3), which the adults-only rule forbids.
+
+Manifest change: `pc_default.portrait.neutral` → `pc_default.portrait`, to
+follow the default-variant id rule in `art-slots.md`.
+
 ## Open items
 
-- Lyria full-body at 6–6.5 heads (current v2 ~7).
-- More expressions (`annoyed`, `surprised`, `sad`) for both characters.
-- `scene_bg` upscale to 1920×1080.
+- `sad` and `seductive` expressions; bust expression variants.
+- Native (non-upscaled) 1080p backgrounds if the generator gains a larger size.
+- Chapter 1 NPC slots (tavern keeper, guard) once the chapter key-point table lands.

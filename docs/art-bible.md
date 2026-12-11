@@ -36,7 +36,11 @@ never through a child-like body.
 
 | Slot | Target height | Floor |
 | --- | --- | --- |
-| `full` sprite | 6–6.5 heads | **6 heads** — below this, candidates read as young or comedic chibi (observed in round 3, see `art-candidates.md`) |
+| `full` sprite | 6–7 heads (6.5 preferred) | **6 heads** — below this, candidates read as young or comedic chibi (observed in round 3, see `art-candidates.md`) |
+
+The current generator drifts to about 7 heads for slender characters even when
+asked for 6. Accept 7 rather than forcing a smaller figure; cuteness comes from
+the face and soft shapes.
 | `bust` / `portrait` | n/a (crop) | Adult facial structure must be legible at this crop |
 
 Mandatory adult cues (at least two per character, stated in the prompt):
@@ -75,9 +79,6 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 | `lyria` | Companion (elf bard-ranger) | Adult elven woman ~28, long silver-blonde side braid, green eyes, pointed ears, green/cream tunic dress, leather corset vest, capelet, thigh boots, lute + longbow |
 | `tavern_exterior` | Scene | Timber + pale stone elven inn, curved roof with leaf carvings, crescent-moon-and-cup sign (no text), ivy with lilac flowers, palisade and watchtower, pine forest, dusk |
 | `tavern_interior` | Scene | Living-wood pillars, curved bar with bottles, round tables, stone hearth, lute on small stage, curved stairs, round night windows |
-
-Known exception: `lyria.full` (v2) is about 7 heads, above target. It stays
-selected until a 6–6.5-head candidate passes review.
 
 Current selected references: see the manifest
 [`packs/ch01_elven_border_tavern/art/art_slots.json`](../packs/ch01_elven_border_tavern/art/art_slots.json).
