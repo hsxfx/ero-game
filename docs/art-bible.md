@@ -46,7 +46,7 @@ Slot sizes, file naming and prompt templates live in [`art-slots.md`](art-slots.
 ## 1. Hard rules (reject on violation)
 
 1. **Adults only.** Every depicted character is an adult (18+, and reads as 20+).
-   Each character prompt must carry explicit adult cues, and every candidate is
+   Each character prompt must state adult cues, and every candidate is
    reviewed against §4 before selection. Anything that reads as a minor is
    deleted, not iterated on.
 2. **Protagonist looks human.** The default PC is human, or tiefling-blooded with a
@@ -93,7 +93,7 @@ Mandatory adult cues (at least two per character, stated in the prompt):
   figure (women).
 - Mature facial structure: defined jaw, cheekbones, mature eye shape (less round).
 - Age-coded details: stubble, adult hairstyle, confident posture.
-- Explicit age in the prompt ("27 years old", "around 28").
+- A stated age in the prompt ("27 years old", "around 28").
 
 ### Heroine identity (leads vs NPCs)
 
