@@ -563,6 +563,13 @@
         "weight": 1,
         "lean": "evil"
       }
+    },
+    {
+      "id": "chk_masque_perform",
+      "skill": "performance",
+      "dc": 13,
+      "scene": "s09_masque",
+      "stakes": "[表演·附加] 在满厅面具中间把她带进怀里"
     }
   ],
   "encounters": [
@@ -967,6 +974,11 @@
       "id": "yard_done",
       "default": false,
       "meaning": "第五章剧情旗标（yard_done）"
+    },
+    {
+      "id": "ball_wren_done",
+      "default": false,
+      "meaning": "附加模块：舞会上和葳恩跳过舞（接受、规矩跳完或拒绝都算）"
     }
   ],
   "relationships": [
@@ -1157,6 +1169,56 @@
         "alternate": [
           "s09_masque:rowena_study#rs_business"
         ]
+      }
+    },
+    {
+      "id": "nsfw_mod_wren_masque",
+      "title": "白隼面具",
+      "partners": [
+        "wren"
+      ],
+      "tags": [
+        "public",
+        "teasing",
+        "dance",
+        "exhibition",
+        "observed"
+      ],
+      "scene": "s09_masque",
+      "path": "any",
+      "consent": "两个成年人。葳恩自己先说「跟谁跳都行，我说真的」，主角选了她；她明说「你想离我近一点，就近一点；不想，我们就规规矩矩跳完这一支」，亲吻之前还停下来等主角点头。主角可以只规矩地跳，或者让她回去看门。",
+      "mechanic": "附加模块，挂在舞厅枢纽（葳恩同行）。接受后表演 DC13：成功在舞池正中贴身慢舞、被卡西安看着，同时听见罗薇娜说暗梯；失败撞上旁人、面具歪了，撞过去时照样听见。规矩跳完或拒绝，她都会把听到的告诉你。",
+      "numericHooks": [
+        "relationship wren -1~+3",
+        "charm +1~2",
+        "stamina -1"
+      ],
+      "options": {
+        "accept": [
+          "s09_masque:wren_floor#wren_close"
+        ],
+        "refuse": [
+          "s09_masque:wren_floor#wren_door"
+        ],
+        "alternate": [
+          "s09_masque:wren_floor#wren_proper"
+        ]
+      },
+      "module": {
+        "kinds": [
+          "exhibition",
+          "observed"
+        ],
+        "host": "s09_masque:ball",
+        "entry": "s09_masque:ball#mb_wren",
+        "rejoin": "s09_masque:ball",
+        "carries": [
+          "knows_tower_stair"
+        ],
+        "observers": [
+          "cassian"
+        ],
+        "observer_consent": "唯一看得清的是卡西安：他冲两人举杯、示意「跳吧，我看着」，看完鼓掌离开，是自愿的成年观众，也是葳恩点头同意让他看的。满厅客人都戴着面具，只看见两张面具贴着跳舞，看不清是谁。"
       }
     }
   ],
