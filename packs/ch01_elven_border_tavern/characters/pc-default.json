@@ -61,6 +61,6 @@
     "note": "默认卡外观对应 art 槽 pc_default.*（art bible 定稿）。第一章对白用「你」，不依赖性别与职业；职业数值由运行时规则引擎提供。"
   },
   "personality": "由玩家决定：本章可走正义英雄线或掠食/犯罪恶徒线。默认台词风格：冷静、带一点自嘲的短命种幽默。",
-  "artSlots": ["pc_default.full", "pc_default.bust", "pc_default.portrait.neutral", "pc_default.portrait.smile"],
+  "artSlots": ["pc_default.full", "pc_default.bust", "pc_default.portrait", "pc_default.portrait.smile"],
   "tags": ["template", "default"]
 }

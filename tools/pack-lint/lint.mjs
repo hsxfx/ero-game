@@ -64,6 +64,8 @@ export function loadPack() {
   return pack;
 }
 
+const checkOutcomes = (c) => [c.success, c.failure, ...Object.values(c.branches ?? {})].filter(Boolean);
+
 function crossCheck(pack) {
   const chars = new Map(pack.characters.filter(([, c]) => c).map(([, c]) => [c.id, c]));
   const monsters = new Set((pack.monsters?.monsters ?? []).map((m) => m.id));
@@ -82,6 +84,8 @@ function crossCheck(pack) {
   const nsfwNodes = new Map();
   const flagsUsed = new Set();
   const reachable = new Set();
+  const numericInbound = new Set();
+  const qualify = (sceneId, target) => (target.includes(':') ? target : `${sceneId}:${target}`);
 
   for (const c of chars.values()) if (c.age < 18) errors.push(`character ${c.id}: must be an adult`);
   const pcs = [...chars.values()].filter((c) => c.kind === 'pc');
@@ -152,6 +156,7 @@ function crossCheck(pack) {
         numericHere ||= numeric(ch.effects);
         if (!ch.goto && !ch.check) errors.push(`${where} ${ctx}: needs goto or check`);
         if (ch.goto) addGoto(ch.goto, ctx);
+        if (ch.goto && numeric(ch.effects)) numericInbound.add(qualify(scene.id, ch.goto));
         if (ch.check) {
           const c = ch.check;
           const kinds = ['skill', 'ability', 'save'].filter((k) => c[k]);
@@ -172,7 +177,7 @@ function crossCheck(pack) {
           for (const [label, o] of outcomes) {
             addGoto(o.goto, `${ctx} check ${c.id}.${label}`);
             effectRefs(where, o.effects);
-            numericHere ||= numeric(o.effects);
+            if (numeric(o.effects)) numericInbound.add(qualify(scene.id, o.goto));
             if (moral && !numeric(o.effects)) errors.push(`${where}: moral branch ${c.id}.${label} has no numeric consequence`);
           }
         }
@@ -262,7 +267,7 @@ function crossCheck(pack) {
     for (const p of b.partners) if (!chars.has(p)) errors.push(`nsfw beat ${id}: unknown partner ${p}`);
     const nodes = nsfwNodes.get(id) ?? [];
     if (nodes.length === 0) errors.push(`nsfw beat ${id}: no scene node tagged with it`);
-    else if (!nodes.some((n) => n.numeric)) errors.push(`nsfw beat ${id}: no stat/modifier effect on its tagged nodes`);
+    else if (!nodes.some((n) => n.numeric || numericInbound.has(n.key))) errors.push(`nsfw beat ${id}: no stat/modifier effect on its tagged nodes`);
     if (!nodes.some((n) => reachable.has(n.key))) warnings.push(`nsfw beat ${id}: unreachable`);
   }
   const tagSet = new Set([...nsfwBeats.values()].flatMap((b) => b.tags));
@@ -276,7 +281,7 @@ function crossCheck(pack) {
   const endingsByPath = new Set();
   for (const scene of scenes.values()) {
     for (const node of scene.nodes) {
-      const all = [...(node.onEnter ?? []), ...(node.choices ?? []).flatMap((c) => [...(c.effects ?? []), ...(c.check ? [...(c.check.success.effects ?? []), ...(c.check.failure.effects ?? [])] : [])])];
+      const all = [...(node.onEnter ?? []), ...(node.choices ?? []).flatMap((c) => [...(c.effects ?? []), ...(c.check ? checkOutcomes(c.check).flatMap((o) => o.effects ?? []) : [])])];
       for (const e of all) if (e.op === 'flag' && e.id === 'path') commits.add(e.value);
       if (node.end === 'chapter_complete' && reachable.has(`${scene.id}:${node.id}`)) {
         const p = (node.onEnter ?? []).find((e) => e.op === 'flag' && e.id === 'chapter1_ending');
