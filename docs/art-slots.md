@@ -362,8 +362,8 @@ to override it for that chapter.
    list what they reference but `art/art_slots.json` lacks in
    `studio/art-requests.json`.
 2. Generate ≥2 candidates per slot from the template (`v<N>` per round).
-3. Review against the art bible checklist; record verdicts in
-   `art-candidates.md`.
+3. Review against the art bible checklist; record verdicts with the
+   candidates in the Project media archive.
 4. Copy the winner into `packs/<pack_id>/art/...`, set `status: selected`.
 5. Rejected candidates stay outside the repo (Project media archive).
 

@@ -2,7 +2,6 @@
 
 Style authority for every character and scene asset in the content packs.
 Slot sizes, file naming and prompt templates live in [`art-slots.md`](art-slots.md).
-Candidate history and selection notes live in [`art-candidates.md`](art-candidates.md).
 
 ## 中文摘要
 
@@ -36,11 +35,11 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
 
 **事件 CG 分级**
 
-- 所有在画面中的角色都是成年人，任何分级都一样。
-- **只画双方自愿的内容。** 黑暗、操控、诱惑、权力游戏等主题可以有，但不画非自愿的性内容，也不暗示。
-- **恶徒线的恶行不带性内容。**
-- `suggestive`／`explicit` 槽位必须标 `consent: true`。
-- 露骨版本在产出前借用非露骨版图片（`fallback_of`），运行时不会出现空图。
+- 年龄规则对画面中每个角色都适用，任何分级都一样。
+- **必须有明确同意。** 黑暗、权力游戏等主题可以有，但不画、也不暗示缺乏同意的内容。
+- **恶徒线的恶行不进入分级内容。**
+- 分级高于 `sfw` 的槽位必须标 `consent: true`。
+- 最高分级的图产出前借用低一级的图（`fallback_of`），运行时不会出现空图。
 
 **第一章角色表**见 §5。玩家可见的中文名来自章节数据（`studio/characters`、`studio/items.json` 等），其余（CG 标题、界面）在 `art/labels.json` 中维护。
 
@@ -81,7 +80,7 @@ never through a child-like body.
 
 | Slot | Target height | Floor |
 | --- | --- | --- |
-| `full` sprite | 6–7 heads (6.5 preferred) | **6 heads** — below this, candidates read as young or comedic chibi (observed in round 3, see `art-candidates.md`) |
+| `full` sprite | 6–7 heads (6.5 preferred) | **6 heads** — below this, candidates read as young or comedic chibi (observed in early review rounds) |
 
 The current generator drifts to about 7 heads for slender characters even when
 asked for 6. Accept 7 rather than forcing a smaller figure; cuteness comes from
@@ -239,25 +238,23 @@ live in [`packs/ch04_sunken_bell/art/art_slots.json`](../packs/ch04_sunken_bell/
 | `net_village`, `isle_lodging`, `nyx_room` | Scenes | Net drying ground; plain lodging room with an open window; Nyx's dark room lit by floating violet fire script |
 | `drowned_nave`, `tideline`, `sea_cave`, `stone_hut` | Scenes | Knee-deep nave with the barnacled bell and candle ring; moonlit black-sand tideline; seaweed-curtained cave; damp stone cell |
 
-## 6. NSFW and event CGs
+## 6. Event CGs
 
-`cg` art (see `art-slots.md`) follows the same style pillars, the same adult
+`cg` art (see `art-slots.md`) follows the same style pillars, the same age
 checklist and the same 6-head floor, with no exceptions. Extra hard rules:
 
-1. **Adults only**, for every character in frame, at every rating.
-2. **Consensual only.** Sexual or suggestive CGs depict consenting adults.
-   Dark, manipulative, seductive or power-play *themes* are fine (for example
-   the evil-path pact with Nyx). Non-consensual sexual imagery is never allowed,
-   and no CG may imply it.
-3. **Evil-path villainy is non-sexual.** Cruelty, bribery, burning villages and
-   threats are depicted without sexual content.
-4. Every `suggestive`/`explicit` slot sets `consent: true`, and its review
-   checks both rules 1 and 2.
-5. Until explicit art exists, an explicit CG slot is a selected fallback that
-   reuses its suggestive cut's file (`fallback_of`, `rating: suggestive`; see
-   `docs/art-slots.md` § CG variants). The current image generator only makes
-   `sfw`/`suggestive` art; explicit art comes from another pipeline and passes
-   the same checklist before it replaces the fallback file.
+1. The §1 age rule applies to every character in frame, at every rating.
+2. **Consent is mandatory.** Dark or power-play *themes* are fine (for example
+   the evil-path pact with Nyx), but no CG may depict or imply a lack of consent.
+3. **Evil-path villainy stays out of rated content.** Cruelty, bribery, burning
+   villages and threats are depicted at the base rating.
+4. Every slot rated above `sfw` sets `consent: true`, and its review checks both
+   rules 1 and 2.
+5. Until art for the top rating exists, that slot is a selected fallback that
+   reuses the next rating's file (`fallback_of`; see `docs/art-slots.md` § CG
+   variants). The current image generator only covers the lower ratings; other
+   art comes from a separate pipeline and passes the same checklist before it
+   replaces the fallback file.
 
 Review add-on for CGs: faces match the selected portraits (no age drift, which
 was seen in `sera_dance` v1/v2), the frame is full 16:9 with no bars, and the
