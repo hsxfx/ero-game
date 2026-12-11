@@ -1,0 +1,812 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch_studio_dogfood_ch04_side",
+  "style": "docs/art-bible.md",
+  "slots": [
+    {
+      "id": "pc_default.portrait",
+      "subject": "pc_default",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "pc",
+      "prompt_fields": {
+        "age": "27",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "notes": "Protagonist. Fully human appearance regardless of bloodline."
+      },
+      "placeholder_color": "#bec059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:pc_default.portrait/c0",
+        "score": 1
+      }
+    },
+    {
+      "id": "pc_default.bust",
+      "subject": "pc_default",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "pc",
+      "prompt_fields": {
+        "age": "27",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "notes": "Protagonist. Fully human appearance regardless of bloodline."
+      },
+      "placeholder_color": "#bec059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:pc_default.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "pc_default.full",
+      "subject": "pc_default",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "pc",
+      "prompt_fields": {
+        "age": "27",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "notes": "Protagonist. Fully human appearance regardless of bloodline."
+      },
+      "placeholder_color": "#bec059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:pc_default.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "ose.portrait",
+      "subject": "ose",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "npcs",
+      "prompt_fields": {
+        "age": "27",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "「守灯人」欧丝",
+        "role": "本地人"
+      },
+      "placeholder_color": "#c09c59",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:ose.portrait/c0",
+        "score": 0.909
+      }
+    },
+    {
+      "id": "ose.bust",
+      "subject": "ose",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "npcs",
+      "prompt_fields": {
+        "age": "27",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "「守灯人」欧丝",
+        "role": "本地人"
+      },
+      "placeholder_color": "#c09c59",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:ose.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "wren.portrait",
+      "subject": "wren",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "23",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "葳恩",
+        "role": "rogue (striker)"
+      },
+      "placeholder_color": "#8259c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:wren.portrait/c0",
+        "score": 0.9
+      }
+    },
+    {
+      "id": "wren.bust",
+      "subject": "wren",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "23",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "葳恩",
+        "role": "rogue (striker)"
+      },
+      "placeholder_color": "#8259c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:wren.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "wren.full",
+      "subject": "wren",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "23",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "葳恩",
+        "role": "rogue (striker)"
+      },
+      "placeholder_color": "#8259c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:wren.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "lyria.portrait",
+      "subject": "lyria",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "32",
+        "species_traits": "Adult wood elf",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "莉瑞娅",
+        "role": "ranger (tank/striker)"
+      },
+      "placeholder_color": "#c05991",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:lyria.portrait/c0",
+        "score": 0.944
+      }
+    },
+    {
+      "id": "lyria.bust",
+      "subject": "lyria",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "32",
+        "species_traits": "Adult wood elf",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "莉瑞娅",
+        "role": "ranger (tank/striker)"
+      },
+      "placeholder_color": "#c05991",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:lyria.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "lyria.full",
+      "subject": "lyria",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "32",
+        "species_traits": "Adult wood elf",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "莉瑞娅",
+        "role": "ranger (tank/striker)"
+      },
+      "placeholder_color": "#c05991",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:lyria.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "brom.portrait",
+      "subject": "brom",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "38",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "布洛姆·霍尔特",
+        "role": "fighter (support/tank/striker)"
+      },
+      "placeholder_color": "#c059b9",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:brom.portrait/c0",
+        "score": 0.902
+      }
+    },
+    {
+      "id": "brom.bust",
+      "subject": "brom",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "38",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "布洛姆·霍尔特",
+        "role": "fighter (support/tank/striker)"
+      },
+      "placeholder_color": "#c059b9",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:brom.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "brom.full",
+      "subject": "brom",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "38",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "布洛姆·霍尔特",
+        "role": "fighter (support/tank/striker)"
+      },
+      "placeholder_color": "#c059b9",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:brom.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "aldina.portrait",
+      "subject": "aldina",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "30",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "阿尔蒂娜",
+        "role": "paladin (striker/tank/support)"
+      },
+      "placeholder_color": "#aa59c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:aldina.portrait/c0",
+        "score": 0.896
+      }
+    },
+    {
+      "id": "aldina.bust",
+      "subject": "aldina",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "30",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "阿尔蒂娜",
+        "role": "paladin (striker/tank/support)"
+      },
+      "placeholder_color": "#aa59c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:aldina.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "aldina.full",
+      "subject": "aldina",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "30",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "阿尔蒂娜",
+        "role": "paladin (striker/tank/support)"
+      },
+      "placeholder_color": "#aa59c0",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:aldina.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "nyx.portrait",
+      "subject": "nyx",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "28",
+        "species_traits": "Curved horns, slender tail",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "妮克丝",
+        "role": "sorcerer (support/striker/controller)"
+      },
+      "placeholder_color": "#c07d59",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nyx.portrait/c0",
+        "score": 0.932
+      }
+    },
+    {
+      "id": "nyx.bust",
+      "subject": "nyx",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "28",
+        "species_traits": "Curved horns, slender tail",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "妮克丝",
+        "role": "sorcerer (support/striker/controller)"
+      },
+      "placeholder_color": "#c07d59",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nyx.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "nyx.full",
+      "subject": "nyx",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "28",
+        "species_traits": "Curved horns, slender tail",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "妮克丝",
+        "role": "sorcerer (support/striker/controller)"
+      },
+      "placeholder_color": "#c07d59",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nyx.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "ivette.portrait",
+      "subject": "ivette",
+      "type": "portrait",
+      "status": "needed",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "31",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "伊薇特·罗安",
+        "role": "ranger (support/striker)"
+      },
+      "placeholder_color": "#b7c059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:ivette.portrait/c0",
+        "score": 0.892
+      }
+    },
+    {
+      "id": "ivette.bust",
+      "subject": "ivette",
+      "type": "bust",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "31",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "伊薇特·罗安",
+        "role": "ranger (support/striker)"
+      },
+      "placeholder_color": "#b7c059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:ivette.bust/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "ivette.full",
+      "subject": "ivette",
+      "type": "full",
+      "variant": "default",
+      "status": "needed",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": false,
+      "subject_table": "companions",
+      "prompt_fields": {
+        "age": "31",
+        "species_traits": "Round human ears, no horns, no tail, no pointed ears",
+        "adult_cues": "adult body proportions, defined adult facial structure",
+        "expression": "neutral",
+        "name": "伊薇特·罗安",
+        "role": "ranger (support/striker)"
+      },
+      "placeholder_color": "#b7c059",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:ivette.full/c0",
+        "score": 0.833
+      }
+    },
+    {
+      "id": "foghorn_light.scene_bg",
+      "subject": "foghorn_light",
+      "type": "scene_bg",
+      "status": "needed",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "subject_table": "locations",
+      "prompt_fields": {
+        "location_description": "雾角灯塔. 长满青苔的石板广场上，商队在守卫的注视下卸货。",
+        "interior|exterior": "exterior",
+        "time_of_day": "dusk",
+        "lighting": "warm lantern light"
+      },
+      "placeholder_color": "#59c0a8",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:foghorn_light.scene_bg/c0",
+        "score": 1
+      }
+    },
+    {
+      "id": "reef_cache.scene_bg",
+      "subject": "reef_cache",
+      "type": "scene_bg",
+      "status": "needed",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "scene_bg",
+      "subject_table": "locations",
+      "prompt_fields": {
+        "location_description": "黑礁货仓. 被遗忘的地窖，墙上刻满走私客的记账划痕。",
+        "interior|exterior": "interior",
+        "time_of_day": "evening",
+        "lighting": "soft moonlight"
+      },
+      "placeholder_color": "#c059aa",
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:reef_cache.scene_bg/c0",
+        "score": 1
+      }
+    },
+    {
+      "id": "nsfw_b02_0.cg",
+      "subject": "nsfw_b02_0",
+      "type": "cg",
+      "status": "needed",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "subject_table": "nsfw_beats",
+      "prompt_fields": {
+        "scene": "撩拨「守灯人」欧丝",
+        "participants": "protagonist, 「守灯人」欧丝",
+        "tags": "tease, roleplay",
+        "adult_cues": "all participants are clearly adults"
+      },
+      "placeholder_color": "#c0596f",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "ose"
+      ],
+      "consent": true,
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nsfw_b02_0.cg/c0",
+        "score": 0.981
+      }
+    },
+    {
+      "id": "nsfw_b04_0.cg",
+      "subject": "nsfw_b04_0",
+      "type": "cg",
+      "status": "needed",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "subject_table": "nsfw_beats",
+      "prompt_fields": {
+        "scene": "和妮克丝做一笔私下交易",
+        "participants": "protagonist, 妮克丝",
+        "tags": "bargain",
+        "adult_cues": "all participants are clearly adults"
+      },
+      "placeholder_color": "#9059c0",
+      "path": "evil",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "nyx"
+      ],
+      "consent": true,
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nsfw_b04_0.cg/c0",
+        "score": 0.955
+      }
+    },
+    {
+      "id": "nsfw_b05_0.cg",
+      "subject": "nsfw_b05_0",
+      "type": "cg",
+      "status": "needed",
+      "size": [
+        1920,
+        1080
+      ],
+      "prompt_template": "cg",
+      "adult_verified": false,
+      "subject_table": "nsfw_beats",
+      "prompt_fields": {
+        "scene": "与葳恩温存",
+        "participants": "protagonist, 葳恩",
+        "tags": "tender, dance",
+        "adult_cues": "all participants are clearly adults"
+      },
+      "placeholder_color": "#7d59c0",
+      "path": "neutral",
+      "rating": "suggestive",
+      "cast": [
+        "pc_default",
+        "wren"
+      ],
+      "consent": true,
+      "provenance": {
+        "generator": "stub.art_slot",
+        "version": "0.1.0",
+        "seed": "1/art_slot:nsfw_b05_0.cg/c0",
+        "score": 0.944
+      }
+    }
+  ]
+}

@@ -6,6 +6,9 @@ import type { ArtManifest, Pack, TableName, Text } from "../ir/types";
 import { isEdited, markEdited } from "../core/edits";
 import { textOf } from "../core/ids";
 import { runPipeline } from "../pipeline/run";
+import { MIN_CHAPTER_MINUTES } from "../core/playtime";
+import { createLlmGenerators } from "../llm/registry";
+import type { LlmClient } from "../llm/types";
 import type { PipelineResult } from "../generators/contracts";
 import type { RuntimePack } from "../runtime/types";
 import { importStudioSources, isStudioSourceTree, studioContinues } from "../import/studio-sources";
@@ -27,15 +30,20 @@ export interface Session {
   stale: boolean;
   /** Previous chapter's runtime pack, for outlines whose front matter says `continues:`. */
   chain?: ChainSource;
+  /** Target playtime in minutes (0 = no target); generation expands the outline to reach it. */
+  playtime: number;
+  /** AI writer for prose slots (the app's api/llm route); offline templates when unset. */
+  llm?: LlmClient;
 }
 
 export function newSession(seed = "1"): Session {
-  return { source: "", seed, candidates: 3, stale: true };
+  return { source: "", seed, candidates: 3, stale: true, playtime: MIN_CHAPTER_MINUTES };
 }
 
 export function analyze(s: Session, text: string): BeatSheet {
   s.source = text;
   s.sheet = analyzeOutline(text, s.chain ? { chain: s.chain } : {});
+  if (s.sheet.meta.playtime_minutes) s.playtime = s.sheet.meta.playtime_minutes;
   s.stale = true;
   return s.sheet;
 }
@@ -70,8 +78,13 @@ export function removeBeat(s: Session, id: string): void {
 }
 
 export async function generate(s: Session): Promise<ExportResult> {
-  const sheet = sheetOf(s);
-  s.result = await runPipeline(sheet, { seed: s.seed, candidates: s.candidates, ...(s.keep ? { keep: s.keep } : {}) });
+  const sheet = structuredClone(sheetOf(s));
+  if (s.playtime > 0) sheet.meta.playtime_minutes = s.playtime;
+  else delete sheet.meta.playtime_minutes;
+  s.result = await runPipeline(sheet, {
+    seed: s.seed, candidates: s.candidates, ...(s.keep ? { keep: s.keep } : {}),
+    ...(s.llm ? { generators: createLlmGenerators(s.llm), candidatesByKind: { scene: 2, nsfw_beat: 2, art_slot: 1, encounter: 1, creature: 1 } } : {}),
+  });
   s.keep = s.result.pack;
   s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet });
   s.stale = false;

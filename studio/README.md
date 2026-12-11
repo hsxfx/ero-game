@@ -32,7 +32,31 @@ CLI:
 - `npm run import -- <packs/<id>/studio> [--out sheet.json]` reads a hand-authored `ero-pack` source tree into a beat sheet (see below).
 - `npm run eval` checks the fixtures in `evals/fixtures/` against invariants and snapshots. After an intended output change, run `npm run eval:update`.
 
+- `--playtime <30|45m|1h|off>` sets the target playtime (see [Playtime scale](#playtime-scale)). Without it, the outline's `playtime:` / `时长:` front matter applies, else 30 minutes.
+
 Builds are deterministic: the same outline, config and seed always give byte-identical files. `manifest.build` records the tool version, seed, generator ids and the outline's SHA-256.
+
+## Playtime scale
+
+Studio builds to a target playtime, not just to the outline's length. Set it with front matter `playtime: 45m` / `时长: 1小时`, `npm run pack -- --playtime 45`, or the web UI's **目标时长** field. The CLI and the UI default to the locked 30-minute floor; `off` / 0 disables it.
+
+`core/playtime.ts` estimates one playthrough from what the content contains. Content that only one path sees, or that sits behind a flag gate, counts at half weight:
+
+| Content | Minutes |
+| --- | --- |
+| scene (intro, hub, outro) | 1.5, +0.5 when an NPC greets the player |
+| skill check | 2 |
+| fight | 5, +1 per enemy beyond the second (at most +2) |
+| intimate beat | 4 |
+| branch decision | 1 |
+| moral roll | 0.5 |
+
+The numbers are heuristics: they come from walking the hand-authored chapters, not from timing players. When the outline's estimate is below the target, Studio expands it without removing or reordering the author's beats:
+
+1. every non-final beat without a check gets one (+2 minutes each);
+2. optional side quests (支线) are added after main beats, set at the outline's own locations and given to its own NPCs. Each has two checks (the second with a moral die), and every second one ends in a fight against enemies the outline already uses.
+
+Intimate beats are never invented, because they need a partner the author chose. The beat sheet saved with the pack is the author's own; the expansion is re-applied on every generate, so it stays deterministic. The export reports the estimate (`playtime estimate=… target=…` in the CLI, 「预计约 N 分钟 / 目标 M 分钟」 in the UI). If the pack is still below its target, the export fails with a `playtime:` error.
 
 ## Outline grammar
 
@@ -74,6 +98,20 @@ Front matter `continues: ../ch01_elven_border_tavern` (a runtime pack folder, re
 - Evil paths use non-sexual villainy plus dark-but-consensual framing (`manipulation`, `corruption`, `power_play`, `leverage`, `bargain`, `temptation`). Dark beats are gated to the evil path and must carry alignment and reputation consequences.
 - Every intimate beat keeps full player choice. The player can always propose (`role: "accept"`), and a check plus the NPC's reaction decides the result. The player can also refuse, which has consequences (`role: "refuse"`), or take a non-sexual alternate path (`role: "alternate"`). Locked proposals stay visible (`show_locked`). Both the schema and the validators enforce this.
 
+### Intimate-prose QA additions
+
+`export/intimate-qa.ts` (the zh export gate from #52) also runs the intimate-prose screen in `core/intimate-screen.ts#screenIntimate` on every adult beat, whoever wrote it. The writer applies the same screen to model candidates, so a hollow Grok reply falls back to the next candidate or the stub. Errors block zh exports and are warnings for other languages; warnings go to the style notes.
+
+| Rule | Blocks | What it catches |
+|---|---|---|
+| `thin` | yes | Success prose no finer than a CG caption. Text-only beats (no selected CG) need ≥ 90 characters, ≥ 3 sentences and ≥ 3 senses (touch, light, sound, smell, taste). Beats with a CG need ≥ 50 characters, 2 sentences and 2 senses, must run 20+ characters past the CG caption, and must add a sense it lacks. |
+| `cliche` | yes | Stock romance metaphors on top of #52's AI-speak list: 如潮水, 触电, 融化, 欲火, 情不自禁, 小鹿乱撞… (`CLICHES_ZH`) |
+| `exposition` | yes | Telling instead of showing: 你感到很幸福, 气氛变得暧昧, 共度良宵, 一切尽在不言中 |
+| `success_template` | half the prose shared, or one sentence in 4+ beats | One success template reused across partners (character and location names masked). A sentence shared by 2–3 beats only warns. |
+| `consent_cue`, `name_repeat` | no | Text-only prose that never shows the partner asking or waiting; a name repeated 4+ times in one scene |
+
+The stub builds success prose from a setting, the partner's ask (`i18n/intimate-prose.ts`, one pool per scene kind), #52's core line, and an aftermath. Each part is picked least-used with names masked, and the aftermath is the first that clears the text-only floor.
+
 ## Pack output
 
 `compile.ts` maps the IR onto runtime collections:
@@ -111,12 +149,24 @@ Only beat-level intent is imported. Authored scene prose stays in `scenes/*.json
 
 ## Real AI (LLM) generation
 
-Any OpenAI-compatible `/chat/completions` server works (OpenAI, DeepSeek, Qwen/DashScope, OpenRouter, a local Ollama or vLLM):
+Studio reads exactly three environment variables, and no Cursor or cloud-agent credentials:
+
+| 变量 | 作用 | 默认值 |
+| --- | --- | --- |
+| `STUDIO_LLM_API_KEY` | 模型服务的密钥（唯一的机密，只从环境变量或 App Secrets 读取，绝不写进代码） | 无 |
+| `STUDIO_LLM_BASE_URL` | OpenAI 兼容的 `/v1` 接口地址 | `https://api.x.ai/v1`（xAI Grok） |
+| `STUDIO_LLM_MODEL` | 模型名 | `grok-4-1-fast-non-reasoning` |
+
+只设 `STUDIO_LLM_API_KEY` 即可使用 Grok；设了另外两个变量就会覆盖默认值。任何 OpenAI 兼容的 `/chat/completions` 服务都能用（OpenAI、DeepSeek、通义千问/DashScope、OpenRouter、本地 Ollama 或 vLLM；本地服务可以不设密钥）。
+
+**网页版（已发布的 Studio）。** 浏览器从不接触密钥：页面调用应用自己的 `api/llm` 接口，接口先核验 Cursor 登录身份，再用服务器上的 `STUDIO_LLM_*` 转发给模型，并限制每人每小时的调用次数。在 Cursor 控制台 **Apps → App Secrets**（<https://cursor.com/dashboard/apps/security/secrets>）为本应用添加 `STUDIO_LLM_API_KEY`，无需重新发布。之后顶栏「生成方式」里的「AI 模型」就会亮起。没有密钥时只能用「离线模板」。
+
+**命令行 / 云端 worker。** 在运行 CLI 的环境里设置同名变量（云端 agent 在 Cursor 控制台的环境 Secrets 里添加 `STUDIO_LLM_API_KEY`）：
 
 ```sh
-export STUDIO_LLM_BASE_URL=https://api.example.com/v1   # required
-export STUDIO_LLM_MODEL=your-model                      # required
-export STUDIO_LLM_API_KEY=...                           # if the server needs one
+export STUDIO_LLM_API_KEY=...                           # required
+# export STUDIO_LLM_BASE_URL=https://api.example.com/v1 # optional override
+# export STUDIO_LLM_MODEL=your-model                    # optional override
 npm run pack -- --outline my-outline.md --llm env --analyzer llm --out out/my_pack --record out/my_pack.llm.json
 npm run pack -- --outline my-outline.md --llm out/my_pack.llm.json --analyzer llm --out out/my_pack   # offline replay
 ```
@@ -128,7 +178,7 @@ What the model does, and what stays rules-only:
 - **Character generator** (`generators/character.ts`) for NPCs and companions: ability spread (standard array or 27-point buy), skills, background, alignment (companions may be grey or evil unless the outline fixes a leaning), voice, bio, banter, and an English `appearance` that feeds art prompts. HP, AC and attack bonuses are recomputed from the chosen scores.
 - Encounters, creatures and art slots stay on the 5e rules engine.
 
-Every prompt carries the locked writing rules (`llm/rules.ts#STYLE_RULES_ZH`): Simplified Chinese; imagery and a speaking voice; no 「你来到……然后……」 itinerary narration; every choice states a stance; check success and failure describe concrete consequences, never 「检定成功」 or "check succeeds". `llm/screen.ts#screenStyle` rejects candidates that break the checkable parts. The stub follows the same rules: check results name what changed (relationships, reputation, a status) without quoting the choice back, check choices default to a stanced action (「好言相劝，说动对方」), and hub prompts, exits, outros, moral-die lines and intimate outcomes rotate per beat. Rotating lines (exits, hub prompts, outros, greetings, check consequences) skip wording an earlier scene already uses, so no two beats share an exit. Exits name the beat's NPC when there is one. Intimate titles are tag-specific and never reuse another partner's template (「陪布洛姆把旧伤说出口」 next to 「在灯塔顶上陪赛琳守夜」, not 「与X共度良宵」 twice). The accept choice is the PC's move, not the title again. Path switches show a line per route (the PC recalls the path they took; a path-locked fight offers 「握紧兵刃…」 or a way around it) instead of 「继续」. Every export also runs the rules over the whole model, whoever wrote it (`export/style-report.ts`): itinerary narration, generic results, stance-less choices and any line repeated 3+ times are listed as `style:` warnings in the CLI and the web UI. They never block the export; the eval fixtures require zero.
+Every prompt carries the locked writing rules (`llm/rules.ts#STYLE_RULES_ZH`): Simplified Chinese; imagery and a speaking voice; no 「你来到……然后……」 itinerary narration; every choice states a stance; check success and failure describe concrete consequences, never 「检定成功」 or "check succeeds". `llm/screen.ts#screenStyle` rejects candidates that break the checkable parts. The stub follows the same rules: check results name what changed (relationships, reputation, a status) without quoting the choice back, check choices default to a stanced action (「好言相劝，说动对方」), and hub prompts, exits, outros, moral-die lines and intimate outcomes rotate per beat. A beat's moral roll gets its own prompt, leaning with the beat's stance and naming its NPC or place, instead of a fixed 「你的心更偏向哪一边？」. Check consequences are written per kind of action (talk, read people, sneak, force, know, notice). Moral-die rows and intimate outcomes take the wording the pack has used least, compared with character and place names masked out, so 「X 点了点头」 and 「Y 点了点头」 count as one wording. Intimate refuse and alternate choices fit what the scene is about (a deal, a temptation, play, tenderness, touch): 「把契约推回去」 and 「只谈生意」 for a bargain, 「把递来的杯子轻轻推开」 and 「陪对方在窗边说说话」 for a temptation. A partner's second beat never repeats the first one's wording. Rotating lines (exits, hub prompts, outros, greetings, check consequences) skip wording an earlier scene already uses, so no two beats share an exit. Exits name the beat's NPC when there is one. Intimate titles are tag-specific and never reuse another partner's template (「陪布洛姆把旧伤说出口」 next to 「在灯塔顶上陪赛琳守夜」, not 「与X共度良宵」 twice). The accept choice is the PC's move, not the title again. Path switches show a line per route (the PC recalls the path they took; a path-locked fight offers 「握紧兵刃…」 or a way around it) instead of 「继续」. Every export also runs the rules over the whole model, whoever wrote it (`export/style-report.ts`): itinerary narration, generic results, stance-less choices and any line repeated 3+ times are listed as `style:` warnings in the CLI and the web UI. They never block the export; the eval fixtures require zero.
 
 **Language.** Studio defaults to zh-CN: generator output, placeholder text and UI labels are Simplified Chinese. Set `language: en` in the outline front matter for an English pack, and `pc_name:` to name the protagonist. For zh packs, export fails on any Latin word in a player-visible string (`export/language-gate.ts`, the same rule as `tools/pack-export`); dice notation such as `2d4+2` is the only exception, and check tags read 「[说服·难度12]」. Author notes in beat summaries are cleaned before they become narration, with an analyzer warning for each removal: id lists like 「（hero_lantern_restored / hero_pyrrhic）」 are dropped, `DC14` becomes 「难度14」, and other Latin words are removed. ASCII spaces around Chinese text (「在 @loc(渡口税馆) ，」) are removed too.
 

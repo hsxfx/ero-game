@@ -24,6 +24,14 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[importer_defaults]
+
+texture={
+"compress/mode": 1,
+"compress/lossy_quality": 0.8,
+"process/size_limit": 2048
+}
+
 [input]
 
 move_up={

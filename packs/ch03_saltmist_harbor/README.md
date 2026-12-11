@@ -44,6 +44,10 @@ python3 packs/schema/validate_pack.py packs/ch03_saltmist_harbor
 # from runtime/: godot --headless --path . -s res://tests/pack_walk.gd -- --pack=../packs/ch03_saltmist_harbor --ending-flag=chapter3_ending
 ```
 
+## Heroine and economy
+
+This chapter carries one beat of Aldina's slow-burn romance (`aldina_beat3`) and a hub shop plus a hard reward job. See the Chapter 1 README for the heroine choice, the beat table and the economy table.
+
 ## Balance
 
 - **Hero raid:** one sailor, a second at round 2, and the anchor-hand at round 4, who surrenders at half HP. If Karan is aboard, he takes the anchor-hand's place. Wins 98.7–99.8%, including the scenario where Karan is aboard and Brom has left.

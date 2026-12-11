@@ -1,0 +1,149 @@
+extends SceneTree
+## Touch / orientation check: boots the real main scene in touch mode inside SubViewports sized
+## like phones held upright and sideways, opens every screen (title, dialogue, character sheet,
+## wiki, cloud sync, combat), and fails when a tap target is under 44 px tall, a control leaves
+## the screen horizontally, or a finger drag does not scroll a long text.
+##
+## Usage (from runtime/): godot --headless --path . -s res://tests/touch_check.gd -- [--pack=<dir>]
+
+const SIZES := [Vector2i(720, 1280), Vector2i(720, 1560), Vector2i(1280, 720), Vector2i(1600, 720)]
+const MIN_TAP := 44.0
+
+var problems: Array[String] = []
+var checked := 0
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	# Headless reports a tiny window, and canvas_items stretch then oversamples fonts to ~2x their real metrics.
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	UiKit.touch = true
+	SaveManager.save_dir = "user://touch_check_saves"
+	for sz in SIZES:
+		await _check_size(sz)
+	if checked == 0:
+		problems.append("no screens checked")
+	for p in problems:
+		print("  PROBLEM ", p)
+	print("RESULT ", "OK" if problems.is_empty() else "FAIL")
+	quit(0 if problems.is_empty() else 1)
+
+
+func _check_size(sz: Vector2i) -> void:
+	var vp := SubViewport.new()
+	vp.size = sz
+	vp.disable_3d = true
+	vp.gui_embed_subwindows = true
+	root.add_child(vp)
+	var main: Node = load("res://scenes/main.tscn").instantiate()
+	vp.add_child(main)
+	await _frames(4)
+	var tag := "%dx%d" % [sz.x, sz.y]
+	_check_screen(tag + " title", main.title, sz)
+
+	main._new_game()
+	await _frames(4)
+	if main.dialogue.visible:
+		_check_screen(tag + " dialogue", main.dialogue, sz, true)
+	main.dialogue.visible = false
+	_check_screen(tag + " hud", main.hud, sz)
+	var wv: Node2D = main.world
+	if wv.position.y < main.hud.position.y + main.hud.size.y - 1 and main.is_compact():
+		problems.append("%s: map starts under the top bar" % tag)
+
+	main.sheet.open(_game().state)
+	await _frames(3)
+	_check_screen(tag + " sheet", main.sheet, sz)
+	await _check_drag(tag + " sheet", vp, main.sheet._body)
+	main.sheet.visible = false
+
+	main.wiki_panel.open()
+	await _frames(3)
+	_check_screen(tag + " wiki", main.wiki_panel, sz)
+	main.wiki_panel.visible = false
+
+	main.sync_panel.open()
+	await _frames(3)
+	_check_screen(tag + " sync", main.sync_panel, sz)
+	main.sync_panel.visible = false
+
+	var game := _game()
+	var enc_ids: Array = game.pack.encounters.keys()
+	if not enc_ids.is_empty():
+		game.runner.node = {"encounter": enc_ids[0]}
+		main._on_combat_requested(str(enc_ids[0]), {})
+		await _frames(3)
+		_check_screen(tag + " combat", main.combat, sz)
+	print("  %-10s compact=%s hud=%.0f map at %s x%.2f" % [tag, main.is_compact(), main.hud.size.y, wv.position.round(), wv.scale.x])
+	vp.queue_free()
+	await _frames(1)
+
+
+func _game() -> Node:
+	return root.get_node("Game")
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await process_frame
+
+
+func _check_screen(tag: String, screen: Control, sz: Vector2i, insets_owned_elsewhere := false) -> void:
+	if screen == null or not screen.is_visible_in_tree():
+		problems.append("%s: not visible" % tag)
+		return
+	checked += 1
+	var r := screen.get_global_rect()
+	if not insets_owned_elsewhere and (r.position.x < -0.5 or r.end.x > sz.x + 0.5 or r.position.y < -0.5 or r.end.y > sz.y + 0.5):
+		problems.append("%s: panel %s exceeds the %dx%d screen" % [tag, r, sz.x, sz.y])
+	for c in _controls(screen):
+		var rc: Rect2 = c.get_global_rect()
+		if rc.size.y < MIN_TAP - 0.5:
+			problems.append("%s: %s '%s' is only %.0f px tall" % [tag, c.get_class(), _text(c), rc.size.y])
+		if rc.position.x < -0.5 or rc.end.x > sz.x + 0.5:
+			problems.append("%s: %s '%s' off screen x=[%.0f, %.0f]" % [tag, c.get_class(), _text(c), rc.position.x, rc.end.x])
+
+
+## A long text must follow a finger: a touch + upward drag through the viewport's input path.
+func _check_drag(tag: String, vp: SubViewport, body: RichTextLabel) -> void:
+	var bar := body.get_v_scroll_bar()
+	if bar.max_value - bar.page <= 1:
+		return
+	var at := body.get_global_rect().get_center()
+	var before := bar.value
+	var t := InputEventScreenTouch.new()
+	t.pressed = true
+	t.position = at
+	vp.push_input(t)
+	for i in 6:
+		var d := InputEventScreenDrag.new()
+		d.position = at - Vector2(0, 20 * (i + 1))
+		d.relative = Vector2(0, -20)
+		vp.push_input(d)
+	t = t.duplicate()
+	t.pressed = false
+	vp.push_input(t)
+	await _frames(1)
+	if bar.value <= before:
+		problems.append("%s: finger drag did not scroll (%.0f -> %.0f)" % [tag, before, bar.value])
+
+
+func _controls(n: Node) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c is Control and (c as Control).is_visible_in_tree():
+			if c is BaseButton or c is LineEdit:
+				out.append(c)
+			out.append_array(_controls(c))
+	return out
+
+
+func _text(c: Control) -> String:
+	if c is Button:
+		return (c as Button).text
+	if c is LineEdit:
+		return (c as LineEdit).placeholder_text
+	return c.name

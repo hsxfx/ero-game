@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noUncheckedIndexedAccess": false, "lib": ["ES2022", "DOM"] },
+  "include": ["api", "cursor", "test/api-llm.test.ts"],
+  "exclude": []
+}

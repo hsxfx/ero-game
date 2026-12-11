@@ -44,6 +44,8 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
           python3 packs/schema/validate_pack.py packs/ch03_saltmist_harbor
           python3 packs/schema/validate_pack.py packs/ch04_sunken_bell
+          python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_30m
+          python3 packs/schema/validate_pack.py packs/ch_studio_dogfood_ch04_side
 
       # Locked rule: player-visible text is Simplified Chinese; dice notation is the only Latin allowed
       # (same rule as the pack exporter's zh-CN guard).
@@ -116,6 +118,18 @@ jobs:
       - name: Every selected art file loads in Godot
         working-directory: runtime
         run: ~/godot/godot --headless --path . -s res://tests/art_load.gd -- $(for p in $PACKS; do echo "--pack=$p"; done)
+
+      # Every screen in touch mode at phone portrait / landscape sizes: tap targets >= 44 px,
+      # nothing off screen, finger drag scrolls long text.
+      - name: Touch and orientation
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          for p in $PACKS; do
+            ~/godot/godot --headless --path . -s res://tests/touch_check.gd -- --pack=$p 2>&1 | tee ../touch.log
+            grep -q "RESULT OK" ../touch.log || { echo "::error::touch check failed ($p)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../touch.log; then echo "::error::GDScript errors during touch check ($p)"; exit 1; fi
+          done
 
       - name: Story graph walk (every pack)
         working-directory: runtime
@@ -282,6 +296,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/websmoke" && cp tools/runtime-check/web_smoke.mjs "$RUNNER_TEMP/websmoke/"
           cd "$RUNNER_TEMP/websmoke" && npm init -y > /dev/null && npm i -q --no-audit --no-fund playwright-core@1.49
           node web_smoke.mjs "$GITHUB_WORKSPACE/build/web" "$(command -v google-chrome || command -v chromium)" | grep -v "^\[console\]   "
+
+      # Phones download the web build over mobile data: keep it in check (pack art is lossy WebP
+      # capped at 2048 px; the sync server serves wasm/pck brotli-compressed).
+      - name: Web build size budget
+        run: |
+          pck=$(stat -c %s build/web/index.pck); wasm=$(stat -c %s build/web/index.wasm)
+          wasm_br=$(node -e "const z=require('zlib');process.stdout.write(String(z.brotliCompressSync(require('fs').readFileSync('build/web/index.wasm'),{params:{[z.constants.BROTLI_PARAM_QUALITY]:5}}).length))")
+          echo "index.pck $((pck / 1048576)) MiB, index.wasm $((wasm / 1048576)) MiB ($((wasm_br / 1048576)) MiB brotli)" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$pck" -lt $((40 * 1048576)) || { echo "::error::index.pck over the 40 MiB budget"; exit 1; }
 
       - name: Exported Windows build is a PE64 with the game embedded
         run: |

@@ -307,6 +307,17 @@
           "id": "hub_cellar",
           "text": "不等了。现在就下地窖。",
           "goto": "s06_cellar_fight:descend"
+        },
+        {
+          "id": "hub_bounty",
+          "text": "边门的告示板上钉了张新悬赏。赏金那一栏，数字很大。",
+          "requires": [
+            {
+              "flag": "m1_job_done",
+              "eq": false
+            }
+          ],
+          "goto": "m1_job"
         }
       ]
     },
@@ -801,6 +812,68 @@
           "goto": "shop_counter"
         },
         {
+          "id": "shop_bracer",
+          "text": "买下那副银叶护腕（永久，护甲等级 +1）。",
+          "price": 25,
+          "requires": [
+            {
+              "flag": "bought_bracer_ch1",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "silver_bracer",
+              "label": "银叶护腕",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_bracer_ch1",
+              "value": true
+            }
+          ],
+          "goto": "shop_counter"
+        },
+        {
+          "id": "shop_tip",
+          "text": "「走私贩子从地道哪一头上来，你心里有数吧？这个我也买。」",
+          "price": 10,
+          "requires": [
+            {
+              "flag": "bought_tunnel_tip",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "tunnel_tip",
+              "label": "知道地道口",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "long_rest",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_tunnel_tip",
+              "value": true
+            }
+          ],
+          "goto": "shop_counter"
+        },
+        {
           "id": "shop_leave",
           "text": "合上柜子，回到酒馆里。（今晚不再营业）",
           "goto": "hub"
@@ -910,11 +983,236 @@
           "goto": "shop_counter"
         },
         {
+          "id": "shop_bracer_again",
+          "text": "买下那副银叶护腕（永久，护甲等级 +1）。",
+          "price": 25,
+          "requires": [
+            {
+              "flag": "bought_bracer_ch1",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "silver_bracer",
+              "label": "银叶护腕",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "permanent",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_bracer_ch1",
+              "value": true
+            }
+          ],
+          "goto": "shop_counter"
+        },
+        {
+          "id": "shop_tip_again",
+          "text": "「走私贩子从地道哪一头上来，你心里有数吧？这个我也买。」",
+          "price": 10,
+          "requires": [
+            {
+              "flag": "bought_tunnel_tip",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "tunnel_tip",
+              "label": "知道地道口",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "long_rest",
+                "count": 1
+              }
+            },
+            {
+              "op": "flag",
+              "id": "bought_tunnel_tip",
+              "value": true
+            }
+          ],
+          "goto": "shop_counter"
+        },
+        {
           "id": "shop_leave_again",
           "text": "合上柜子，回到酒馆里。（今晚不再营业）",
           "goto": "hub"
         }
       ]
+    },
+    {
+      "id": "m1_job",
+      "lines": [
+        {
+          "text": "边门的告示板上钉着一张新悬赏，墨迹还没干：「走私贩『灰狐』，常在银皮林东缘出没。活捉，赏六十金。——萨洛林」"
+        },
+        {
+          "text": "底下有人用炭笔补了一行小字：「上一个去抓他的，回来少了两根手指。」"
+        },
+        {
+          "text": "林子边缘的雾已经起来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m1_go",
+          "text": "[求生·高难] 顺着林子里被踩断的蕨叶，追他的脚印。",
+          "check": {
+            "id": "chk_m1_track",
+            "skill": "survival",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "m1_job2"
+            },
+            "failure": {
+              "goto": "m1_lose",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "m1_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "m1_skip",
+          "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "m1_job2",
+      "lines": [
+        {
+          "text": "脚印在一条干涸的溪沟边断了。对面的灌木里，有一点火星一明一灭——他在抽烟，等着看谁追上来。"
+        },
+        {
+          "text": "他背后是一道两人高的土坎，翻过去就是精灵的巡逻线。只要让他先跑，你就追不上了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "m1_go2",
+          "text": "[运动·高难] 不给他先跑的机会：从溪沟里直扑过去，抢在他翻坎之前把他按倒。",
+          "check": {
+            "id": "chk_m1_tackle",
+            "skill": "athletics",
+            "dc": 15,
+            "charmApplies": true,
+            "success": {
+              "goto": "m1_win",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 60
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 200
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "m1_job_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "m1_part",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 15
+                },
+                {
+                  "op": "stat",
+                  "target": "xp",
+                  "delta": 66
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "m1_job_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_win",
+      "lines": [
+        {
+          "text": "你们一起滚进溪沟的烂泥里。他的匕首擦着你的耳朵扎进土里，你的膝盖顶住了他的胸口。"
+        },
+        {
+          "text": "萨洛林亲自来点的赏金。他数钱的时候第一次正眼看你：「人类。六十金，一个子儿不少。下次有活，我还贴在这儿。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m1_part",
+      "lines": [
+        {
+          "text": "你扑了个空，只抓住他半截斗篷。他翻过土坎，消失在精灵的巡逻线后面。"
+        },
+        {
+          "text": "萨洛林看着那半截斗篷，扔给你十五金：「算你把他吓出了边境。下次，抓人。」"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "m1_lose",
+      "lines": [
+        {
+          "text": "你在林子里绕到半夜，蕨叶都长得一个样。"
+        },
+        {
+          "text": "回来的时候，靴子里灌满了泥。告示板上的悬赏被人用炭笔画了个叉——不是你画的。"
+        }
+      ],
+      "next": "hub"
     }
   ]
 }

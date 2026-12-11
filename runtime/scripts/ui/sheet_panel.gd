@@ -83,7 +83,7 @@ func _fs(base: int) -> int:
 
 func _size_button(b: Button, min_w: int) -> void:
 	b.add_theme_font_size_override("font_size", _fs(18))
-	b.custom_minimum_size = Vector2(roundi(min_w * _scale), roundi(40 * _scale))
+	b.custom_minimum_size = Vector2(roundi(min_w * _scale), roundi(UiKit.tap_h(40) * _scale))
 
 
 func _button(text: String, cb: Callable) -> Button:

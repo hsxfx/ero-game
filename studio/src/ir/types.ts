@@ -583,6 +583,8 @@ export interface Manifest {
     inherited: Record<string, unknown>[];
     art?: Record<string, unknown>[];
   };
+  /** Requested playtime, and what the generated pack is estimated at (core/playtime.ts). */
+  playtime?: { target_minutes: number; estimated_minutes?: number };
   build?: {
     tool?: string;
     tool_version?: string;

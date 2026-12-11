@@ -19,6 +19,10 @@ const CG_RATINGS := ["sfw", "suggestive", "explicit"]
 ## Which variant name counts as "default" per slot type when no bare-id slot exists.
 const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"], "ui": ["default"], "token": ["default"], "icon": ["default"]}
 ## Normalized crop rects inside a 3:4 `full` image used as a stand-in.
+## Textures kept in memory, most recently used last. A 2048 px background is ~16 MB once
+## uploaded, so an unbounded cache grows past what low-end phones allow over a chapter.
+const CACHE_MAX := 24
+static var THREADED := not OS.has_feature("web")
 const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6), "token": Rect2(0.3, 0.03, 0.4, 0.3)}
 
 var art_dir := ""
@@ -27,6 +31,9 @@ var slots := {}
 var errors: Array[String] = []
 var warnings: Array[String] = []
 var _tex_cache := {}
+var _tex_order: Array[String] = []
+var _pending := {}
+var _queue: Array[String] = []
 var parent: ArtResolver = null
 
 
@@ -175,22 +182,67 @@ static func slot_id(subject: String, type: String, variant: String = "") -> Stri
 ## Loads (and caches) the texture for a slot id, applying the crop fallback. Null for placeholder.
 func texture(slot_id: String) -> Texture2D:
 	if _tex_cache.has(slot_id):
+		_tex_order.erase(slot_id)
+		_tex_order.append(slot_id)
 		return _tex_cache[slot_id]
 	var r := resolve(slot_id)
-	var tex: Texture2D = null
-	if r.path != "":
-		var img: Image = null
-		if r.path.begins_with("res://") and ResourceLoader.exists(r.path):
-			var res = load(r.path)
-			if res is Texture2D:
-				img = (res as Texture2D).get_image()
-		if img == null:
-			img = Image.load_from_file(r.path)
-		if img != null:
-			if r.crop.size != Vector2.ZERO:
-				var px := Rect2i(int(r.crop.position.x * img.get_width()), int(r.crop.position.y * img.get_height()),
-					int(r.crop.size.x * img.get_width()), int(r.crop.size.y * img.get_height()))
-				img = img.get_region(px)
-			tex = ImageTexture.create_from_image(img)
+	var tex: Texture2D = _load(r) if r.path != "" else null
 	_tex_cache[slot_id] = tex
+	_tex_order.append(slot_id)
+	while _tex_order.size() > CACHE_MAX:
+		_tex_cache.erase(_tex_order.pop_front())
 	return tex
+
+
+## Crops are AtlasTexture regions of the full image: no CPU copy and no second GPU upload.
+func _load(r: Dictionary) -> Texture2D:
+	var path: String = r.path
+	var base: Texture2D = null
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		if _pending.has(path):
+			_pending.erase(path)
+			base = ResourceLoader.load_threaded_get(path) as Texture2D
+		if base == null:
+			base = load(path) as Texture2D
+	if base == null:
+		var img := Image.load_from_file(path)
+		if img == null:
+			return null
+		base = ImageTexture.create_from_image(img)
+	var crop: Rect2 = r.crop
+	if crop.size == Vector2.ZERO:
+		return base
+	var at := AtlasTexture.new()
+	at.atlas = base
+	var sz := Vector2(base.get_size())
+	at.region = Rect2((crop.position * sz).floor(), (crop.size * sz).floor())
+	return at
+
+
+## Starts loading slots the player is likely to see next (map, next scenes, party portraits) so
+## opening them does not hitch. Background threads where the platform has them; the no-thread web
+## build and loose dev files load one texture per `pump()` instead.
+func prefetch(slot_ids: Array) -> void:
+	for sid in slot_ids:
+		var id := str(sid)
+		if id == "" or _tex_cache.has(id) or id in _queue:
+			continue
+		var r := resolve(id)
+		if r.path == "":
+			continue
+		var path: String = r.path
+		if THREADED and path.begins_with("res://") and ResourceLoader.exists(path):
+			if not _pending.has(path) and ResourceLoader.load_threaded_request(path, "Texture2D") == OK:
+				_pending[path] = true
+		else:
+			_queue.append(id)
+
+
+## Call once per frame; finishes at most one queued (non-threaded) prefetch.
+func pump() -> void:
+	if not _queue.is_empty():
+		texture(_queue.pop_front())
+
+
+func pending_prefetches() -> int:
+	return _queue.size() + _pending.size()

@@ -1,5 +1,6 @@
 import sampleOutline from "../../evals/fixtures/zh-tags/outline.md?raw";
 import { ZH } from "../i18n/strings";
+import { ProxyClient, proxyStatus } from "../llm/proxy";
 import type { BeatDraft, CheckRequest, NsfwRequest } from "../analyzer/types";
 import type { BeatKind, Difficulty, NsfwFraming, NsfwMechanicType, Path, Skill } from "../ir/types";
 import {
@@ -72,6 +73,12 @@ function shell() {
       h("div", { class: "brand" }, "ero-game ", h("span", {}, "创作工坊")),
       h("label", { class: "field" }, "随机种子", h("input", { id: "seed", value: session.seed, size: 10, oninput: (e: Event) => { session.seed = (e.target as HTMLInputElement).value; session.stale = true; renderStatus(); } })),
       h("label", { class: "field" }, "候选数", select(String(session.candidates) as "1" | "3" | "5", ["1", "3", "5"], (v) => { session.candidates = Number(v); session.stale = true; renderStatus(); })),
+      h("label", { class: "field", title: "按预计游玩时长扩写：不足时自动补检定与支线。0 表示不限。" }, "目标时长",
+        h("input", { id: "playtime", type: "number", min: 0, max: 600, step: 5, value: session.playtime, style: "width:4.5em", oninput: (e: Event) => { const v = (e.target as HTMLInputElement).valueAsNumber; session.playtime = Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0; session.stale = true; renderStatus(); } }),
+        "分钟"),
+      h("label", { class: "field" }, "生成方式", h("select", { id: "llm-mode", onchange: (e: Event) => { session.llm = (e.target as HTMLSelectElement).value === "ai" ? new ProxyClient() : undefined; session.stale = true; renderStatus(); } },
+        h("option", { value: "offline", selected: true }, "离线模板（无需密钥）"),
+        h("option", { value: "ai", id: "llm-ai", disabled: true }, "AI 模型（检测中…）"))),
       h("div", { class: "spacer" }),
       h("span", { id: "state", class: "pill" }),
       h("button", { id: "btn-generate", class: "primary", onclick: onGenerate }, "生成内容包"),
@@ -350,8 +357,12 @@ function renderPack() {
       h("span", { class: `pill ${errors.length ? "err" : "ok"}` }, `${errors.length} 个错误`),
       h("span", { class: `pill ${warnings.length ? "warn" : "ok"}` }, `${warnings.length} 条警告`),
       h("span", { class: "pill" }, `${exp.notes.length} 条编译说明`),
-      h("span", { class: "muted" }, `${rt.manifest.id} · ${rt.nodes.length} 个节点 · ${rt.characters.length} 名角色 · ${rt.encounters.length} 场遭遇`),
+      h("span", { class: `pill ${exp.playtime.target && exp.playtime.minutes < exp.playtime.target ? "err" : "ok"}` }, `预计约 ${Math.round(exp.playtime.minutes)} 分钟${exp.playtime.target ? ` / 目标 ${exp.playtime.target} 分钟` : ""}`),
+      h("span", { class: "muted" }, `${rt.manifest.id} · ${rt.nodes.length} 个节点 · ${rt.characters.length} 名角色 · ${rt.encounters.length} 场遭遇 · ${exp.playtime.parts.checks} 次检定`),
     ),
+    session.result?.scale?.added.length
+      ? h("p", { class: "hint" }, `大纲原本约 ${Math.round(session.result.scale.before)} 分钟，为达到目标时长已补充：${session.result.scale.added.join("、")}。`)
+      : null,
     h("div", { class: "sub" },
       h("h4", {}, `玩家完整选择权（${rows.filter((r) => r.ok).length}/${rows.length} 个亲密节点）`),
       rows.length
@@ -409,4 +420,10 @@ function proseEditor() {
 }
 
 shell();
+void proxyStatus().then((st) => {
+  const opt = document.getElementById("llm-ai") as HTMLOptionElement | null;
+  if (!opt) return;
+  opt.disabled = !st?.configured;
+  opt.textContent = st?.configured ? `AI 模型（${st.model ?? "已配置"}）` : st ? "AI 模型（服务器未配置 STUDIO_LLM_*）" : "AI 模型（仅发布版可用）";
+});
 renderAll();

@@ -1,7 +1,8 @@
 import { strToU8, zipSync } from "fflate";
 import { isZh } from "../i18n/strings";
 import { balanceErrors, balanceReport, type BalanceStat } from "./balance";
-import { intimateQa } from "./intimate-qa";
+import { intimateProseQa, intimateQa } from "./intimate-qa";
+import { estimatePack, type PlaytimeEstimate } from "../core/playtime";
 import { languageGate } from "./language-gate";
 import { styleReport } from "./style-report";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
@@ -70,6 +71,8 @@ export interface ExportResult {
   style: string[];
   /** Simulated win rates per encounter (export/balance.ts); a fight outside its band fails the report. */
   balance: BalanceStat[];
+  /** Estimated minutes of play (core/playtime.ts), and the requested floor when the outline set one. */
+  playtime: PlaytimeEstimate & { target?: number };
 }
 
 /**
@@ -103,16 +106,21 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   const semantic = validateRuntimePack(runtime, art);
   const foreign = languageGate(runtime);
   // Shipped packs are zh-CN; other languages are dev fixtures, where the QA findings only warn.
-  const qa = intimateQa(pack);
+  const qa = intimateQa(pack, art.slots);
   const qaBlocks = isZh(pack.manifest.language);
   const balance = balanceReport(pack, runtime);
   const unbalanced = balanceErrors(balance);
+  const estimate = estimatePack(pack);
+  const target = pack.manifest.playtime?.target_minutes;
+  const short = target && estimate.minutes < target
+    ? [`playtime: 预计约 ${estimate.minutes} 分钟，低于目标 ${target} 分钟（检定 ${estimate.parts.checks}、战斗 ${estimate.parts.fights}、亲密 ${estimate.parts.intimate}、场景 ${estimate.parts.scenes}）`]
+    : [];
   const report: RuntimeReport = {
-    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0) && unbalanced.length === 0,
-    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced],
+    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0) && unbalanced.length === 0 && short.length === 0,
+    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
-  return { files, runtime, notes, report, style: styleReport(pack), balance };
+  return { files, runtime, notes, report, style: [...styleReport(pack), ...intimateProseQa(pack, art.slots).warnings], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
 }
 
 export interface StudioModel {

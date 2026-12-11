@@ -1,3 +1,4 @@
+import { estimatePack, scaleSheet } from "../core/playtime";
 import type { BeatSheet, ChainInfo } from "../analyzer/types";
 import { textOf } from "../core/ids";
 import { Rng } from "../core/rng";
@@ -131,7 +132,9 @@ function deriveFlags(pack: Pack): Flag[] {
  * Run the full Studio pipeline on a beat sheet. Same sheet + same seed + same
  * generators ⇒ identical pack. The trace records every candidate's validity and scores.
  */
-export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Promise<PipelineResult> {
+export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Promise<PipelineResult> {
+  const scale = input.meta.playtime_minutes ? scaleSheet(input, input.meta.playtime_minutes) : undefined;
+  const sheet = scale?.sheet ?? input;
   const registry: GeneratorRegistry = { ...createStubRegistry(), ...(opts.generators ?? {}) } as GeneratorRegistry;
   const stubs = createStubRegistry();
   const nCand = Math.max(1, opts.candidates ?? 3);
@@ -306,6 +309,7 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
       assets_dir: "art",
       attribution: "ATTRIBUTION.md",
       ...(sheet.meta.continues?.from_pack ? { continues: carriedManifest(sheet.meta.continues) } : {}),
+      ...(sheet.meta.playtime_minutes ? { playtime: { target_minutes: sheet.meta.playtime_minutes } } : {}),
       build: {
         tool: "ero-studio",
         tool_version: STUDIO_VERSION,
@@ -322,7 +326,8 @@ export async function runPipeline(sheet: BeatSheet, opts: PipelineOptions): Prom
   for (const st of trace) if (st.kind === "encounter" && rebalanced.has(st.id)) st.rebalanced = rebalanced.get(st.id);
   pack.tables.flags = deriveFlags(pack);
   for (const t of TABLE_NAMES) pack.manifest.files[t].count = pack.tables[t].length;
+  if (pack.manifest.playtime) pack.manifest.playtime.estimated_minutes = estimatePack(pack).minutes;
   stampHashes(pack);
   const dropped = [...edited].flatMap(([t, rows]) => [...rows.keys()].filter((id) => !canon.has(t, id)).map((id) => `${t}.${id}`));
-  return { pack, trace, edits: { kept, dropped }, issues: validatePack(pack) };
+  return { pack, trace, edits: { kept, dropped }, issues: validatePack(pack), ...(scale ? { scale } : {}) };
 }

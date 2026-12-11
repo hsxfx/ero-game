@@ -11,10 +11,15 @@ godot --path runtime                                   # play (editor or standal
 godot --headless --path runtime --import               # first run / after adding class_name scripts
 godot --headless --path runtime -s res://tests/run_tests.gd   # unit tests (exit code = failures)
 godot --headless --path runtime -- --smoke-test        # scripted boot + playthrough, prints SMOKE OK
+godot --headless --path runtime -s res://tests/layout_check.gd   # top bar at 1600..360 px, 0-3 companions
+godot --headless --path runtime -s res://tests/touch_check.gd    # every screen in touch mode, portrait + landscape
+godot --path runtime -- --touch                        # desktop run with touch-sized controls
 godot --path runtime -- --pack=/abs/path/to/pack       # force a specific pack
 ```
 
 Controls: WASD/arrows or tap to move, E/Space or tap again to interact. You control only the PC; companions are set to Follow / Attack / Defend from the HUD or the combat panel.
+
+Touch and screen size: touch mode (touchscreen, mobile or mobile-web builds, or `--touch`) makes every tappable control at least 48 px tall and lets a finger drag scroll lists and long text; a drag that scrolls does not also press the button it started on. Held upright, the base resolution switches from 1280×720 to 720×1280. Below 900 px of width, panels drop their side margins and stack their columns (combat roster above the log, wiki list above the entry), the top bar collapses its actions into 更多, and the map stays at 1:1 and pans with the PC instead of shrinking.
 
 ## Pack discovery
 
@@ -41,7 +46,7 @@ A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Form
 | `data/classes.json` | Default class catalog (classes, good/evil skill tracks); see [`class-system.md`](class-system.md) |
 | `data/srd/rules_wiki.json` | In-game rules reference (SRD 5.1 paraphrase, CC-BY-4.0) + house rules |
 | `packs/placeholder/` | Bundled placeholder chapter |
-| `tests/` | Headless unit tests |
+| `tests/` | Headless unit tests, plus `layout_check.gd` / `touch_check.gd` UI checks |
 
 ## Rules coverage (SRD 5.1)
 
@@ -72,7 +77,7 @@ godot --headless --path runtime --export-release "Windows" ../build/windows/ero-
 godot --headless --path runtime --export-debug "Android" ../build/android/ero-game-debug.apk
 ```
 
-You need Godot 4.3 export templates. Android also needs the Android SDK path and a JDK 17+ in editor settings, plus a keystore via `GODOT_ANDROID_KEYSTORE_DEBUG_PATH/USER/PASSWORD` (CI generates a throwaway debug keystore). The CI `export` job builds all four after the tests pass, boots the exported Linux binary with `--smoke-test`, and uploads the builds as the `ero-game-builds` artifact. Release signing for Android is not set up yet.
+You need Godot 4.3 export templates. Android also needs the Android SDK path and a JDK 17+ in editor settings, plus a keystore via `GODOT_ANDROID_KEYSTORE_DEBUG_PATH/USER/PASSWORD` (CI generates a throwaway debug keystore). The CI `export` job builds all four after the tests pass and checks each one: the Linux binary and the web build (headless Chrome, `tools/runtime-check/web_smoke.mjs`) run the `--smoke-test` playthrough, the Windows exe must be a PE64 with the pck embedded, and the APK must be signed, arm64 and `com.hsxfx.erogame`. Builds are uploaded per platform: `ero-game-web`, `ero-game-linux-x86_64`, `ero-game-windows-x86_64`, `ero-game-android-debug-apk`. Release signing for Android is not set up yet.
 
 ## Saves and sync
 
@@ -89,3 +94,10 @@ Game data references art slot ids (`lyria.portrait.smile`), resolved through `ar
 ## Audio
 
 Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; 音频设置 (title screen, or 音频 in the top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
+
+## Loading and build size
+
+- Bundled pack art is imported as lossy WebP (quality 0.8) capped at 2048 px (`[importer_defaults]` in `project.godot`); `tools/sync_packs.sh` keeps PNG UI art (frames, icons, rings) lossless. The web `index.pck` dropped from ~95 MB to ~20 MB; CI fails the export above 40 MiB.
+- The sync server sends the web build brotli- or gzip-compressed (wasm ~34 MB → ~6.5 MB) with ETag revalidation, so a phone's first load is ~26 MB and later loads are mostly `304`s.
+- `ArtResolver.texture` keeps the 24 most recently used textures; crop fallbacks are `AtlasTexture` regions instead of copied images. `prefetch()` starts loading upcoming scene backgrounds and speaker portraits (from the title screen, on entering a chapter, and on every dialogue node) on worker threads, or one per frame on the no-thread web build.
+- Boot prints `startup: title after N ms`.

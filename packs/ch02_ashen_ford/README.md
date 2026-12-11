@@ -26,6 +26,10 @@ python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
 
 CI runs all of these (`chapter01-pack.yml` and `runtime.yml`).
 
+## Heroine and economy
+
+This chapter carries one beat of Aldina's slow-burn romance (`aldina_beat2`) and a hub shop plus a hard reward job. See the Chapter 1 README for the heroine choice, the beat table and the economy table.
+
 ## Balance
 
 The party is the PC, Wren and the companions the recap brings back, plus Ivette on the hero path. The hero raid is one bandit, a second at round 2 and 「铁钩」杜恩 at round 4, who surrenders at half HP. It wins 98.7–99.8%. The villain patrol is two guards plus the sergeant at round 3, with one more guard if the PC refused Natalia. It wins 92.5–99.1%. Two stress tests are reported but not gated, because both defeats are soft: a lone PC after Wren leaves (14% win) and Nyx alone (63%). See `studio/balance/REPORT.md`. Godot random walks (1000) reach all five endings with no stuck nodes.

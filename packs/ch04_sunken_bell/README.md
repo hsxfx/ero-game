@@ -81,6 +81,10 @@ python3 packs/schema/validate_pack.py packs/ch04_sunken_bell
 # from runtime/: godot --headless --path . -s res://tests/pack_walk.gd -- --pack=../packs/ch04_sunken_bell --ending-flag=chapter4_ending
 ```
 
+## Heroine and economy
+
+This chapter carries one beat of Aldina's slow-burn romance (`aldina_beat4`) and a hub shop plus a hard reward job. See the Chapter 1 README for the heroine choice, the beat table and the economy table.
+
 ## Balance
 
 - **Bell temple (hero, or villain coup with Nyx):** one cultist, a second at round 2, and the bell warden 欧伦 at round 4, who surrenders at half HP. If Marta was warned, an ambusher joins at round 2 and Orrin holds at the bell until round 5. Wins 93.5–99.7%.

@@ -266,7 +266,7 @@
         "char/aldina/aldina__portrait__v2.jpg"
       ],
       "at": "2026-12-11T10:38:08.619Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "aldina.portrait.sad",
@@ -282,7 +282,7 @@
         "char/aldina/aldina__portrait__v2.jpg"
       ],
       "at": "2026-12-11T10:38:09.103Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "aldina.portrait.surprised",
@@ -298,7 +298,7 @@
         "char/aldina/aldina__portrait__v2.jpg"
       ],
       "at": "2026-12-11T10:38:09.755Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "nyx.portrait.annoyed",
@@ -1872,6 +1872,231 @@
       ],
       "note": "round 20",
       "at": "2026-12-11T12:59:08.363Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.full",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_full_c8.jpg",
+      "sha256": "6d30594c16df432506b16fb4477a9062e26fdb5a11a1712722666185b4fa1ffd",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very long golden high ponytail reaching past her hips, tied with a long dawn-gold silk ribbon whose ends stream behind it, short side locks framing her face, a slim gold sunrise circlet across the brow, pale blue-grey eyes like the sky just before dawn, calm neutral, relaxed mouth. Outfit: signature silhouette and colors white-silver, royal blue and dawn gold (the main heroine, the most ornate costume of the cast): polished white-silver plate armor with rising-sun filigree in gold and rose-gold, sculpted pauldrons flaring upward like the rays of a sunrise, a gold sun medallion at the breastplate; a white sun tabard with gold trim and a gold rising sun (no text) falling to the knees in two long panels; a long royal-blue cape with a dawn-gold inner lining and gold sun clasps that sweeps out in a wide arc behind her; gold-edged chainmail at the joints, gauntlets, armored boots with gold sunray greaves; a longsword with a sunburst crossguard at the hip; a worn leather shield strap with a small brass buckle across her chest. a large round sunburst shield with radiant gold rays and a polished silver face, held at her side. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "round 22 main-heroine redesign",
+      "at": "2026-12-11T13:14:01.532Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_portrait_c2.jpg",
+      "sha256": "e60d5547f55483c8aa62453365e3040ce3d3a1505f05c3f6753e17cda6d89f98",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very long golden high ponytail reaching past her hips, tied with a long dawn-gold silk ribbon whose ends stream behind it, short side locks framing her face, a slim gold sunrise circlet across the brow, pale blue-grey eyes like the sky just before dawn, expression: calm neutral, relaxed mouth. Collar of outfit: white-silver gorget with gold rising-sun filigree, royal-blue cape with dawn-gold lining and sun clasps, gold sunrise circlet, dawn-gold ribbon in her ponytail. Plain flat pale grey background, no text.",
+      "references": [
+        "char/aldina/aldina__full__v2.jpg"
+      ],
+      "note": "round 22 main-heroine redesign",
+      "at": "2026-12-11T13:15:38.595Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.bust",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_bust_c1.jpg",
+      "sha256": "476147029fdfc45468a73ef93c40eab575f81d1bb7a7ff99d1eae23bc98c85b1",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very long golden high ponytail reaching past her hips, tied with a long dawn-gold silk ribbon whose ends stream behind it, short side locks framing her face, a slim gold sunrise circlet across the brow, pale blue-grey eyes like the sky just before dawn, expression: calm neutral, relaxed mouth. Outfit: signature silhouette and colors white-silver, royal blue and dawn gold (the main heroine, the most ornate costume of the cast): polished white-silver plate armor with rising-sun filigree in gold and rose-gold, sculpted pauldrons flaring upward like the rays of a sunrise, a gold sun medallion at the breastplate; a white sun tabard with gold trim and a gold rising sun (no text) falling to the knees in two long panels; a long royal-blue cape with a dawn-gold inner lining and gold sun clasps that sweeps out in a wide arc behind her; gold-edged chainmail at the joints, gauntlets, armored boots with gold sunray greaves; a longsword with a sunburst crossguard at the hip; a worn leather shield strap with a small brass buckle across her chest. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/aldina/aldina__full__v2.jpg"
+      ],
+      "note": "round 22 main-heroine redesign",
+      "at": "2026-12-11T13:15:38.746Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.smile",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_smile.jpg",
+      "sha256": "bc982750f59d464d8429c7acb1c5353702eea810a6969e64ce0a5329a2f56efd",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.142Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.blush",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_blush.jpg",
+      "sha256": "ccd408549aca236a1f763f336099e898991ce2be072d031e0c5f8d44d5e98c43",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.301Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.annoyed",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_annoyed.jpg",
+      "sha256": "889f5c918ee9a26fc6775becf0947dd89399a91301b68198056153826a2db141",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.450Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.sad",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_sad.jpg",
+      "sha256": "060ca0b25fe67fb7e54cdb5f7bb1e84e379442fdea5e640bc20a0b1a4096c235",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.596Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.surprised",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_surprised.jpg",
+      "sha256": "57edf8b229512ab44cbd4377978a48391c9b423c43725f4b7245c134cab0a6d6",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.747Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.determined",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_determined.jpg",
+      "sha256": "8b48e933d3a7e52e27f59138b68df0b6326627dbf21ffb304061a56715abaceb",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: determined, steady focused gaze, jaw set, slight frown of resolve. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:13.892Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.smirk",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_smirk.jpg",
+      "sha256": "ebabe8b9de4ab71d7bb756b6c976fb4e87c83bba11d8d52f3b3b6c399f85e2da",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sly confident smirk, one corner of the mouth raised, eyes half-lidded. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:14.038Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina.portrait.worried",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_worried.jpg",
+      "sha256": "c7e1d2ef3239d3ec9524cbce947663c04791baf9384c02f9fcfdca0012ff5253",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: worried, brows knitted up, lips slightly parted, eyes searching. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and calm confident eyes, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine expression",
+      "at": "2026-12-11T13:17:14.187Z",
+      "status": "picked"
+    },
+    {
+      "id": "heroic_oath.cg",
+      "file": "/opt/cursor/artifacts/assets/r22_heroic_oath_cg_c1.jpg",
+      "sha256": "c8e28763d943ad64d621713cb16c4b096250538a4c3f8c8dc6ed93c4cc33956e",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. {rating_clause} {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/aldina/aldina__full__v2.jpg",
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine CG redraw",
+      "at": "2026-12-11T13:19:34.650Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_vigil_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_vigil_cg_c1.jpg",
+      "sha256": "3948efe3283bcd6010ec64db852597edb856aaeb2ada677fec265a7e1f8dfbe1",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. Suggestive but non-explicit, fully clothed, mutual and consensual. {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [
+        "char/pc_default/pc_default__full__v5.jpg",
+        "char/pc_default/pc_default__portrait__v1.jpg",
+        "char/aldina/aldina__full__v2.jpg",
+        "char/aldina/aldina__portrait__v3.jpg"
+      ],
+      "note": "round 22 main-heroine CG redraw",
+      "at": "2026-12-11T13:20:06.265Z",
       "status": "picked"
     }
   ]

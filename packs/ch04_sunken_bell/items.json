@@ -5,6 +5,34 @@
    "name": "黄铜手铃",
    "description": "铃舌上有一道细细的裂纹。摇一下，全岛的人都会低头——至少从前是这样。",
    "value": 0
+  },
+  {
+   "id": "potion_healing",
+   "name": "鱼油膏",
+   "description": "赫达用鲨鱼肝熬的膏，黄澄澄的，闻着像整座码头。战斗中用附赠动作涂抹。",
+   "value": 6,
+   "use": {
+    "action": "bonus",
+    "heal": "2d4+2"
+   }
+  },
+  {
+   "id": "wax_plugs",
+   "name": "蜂蜡耳塞",
+   "description": "网角村人人耳朵里都塞着的东西。塞上之后钟声变得很远。本场战斗感知豁免 +2。",
+   "value": 4,
+   "use": {
+    "action": "bonus",
+    "modifiers": [
+     {
+      "id": "wax_plugs_on",
+      "key": "save.wis",
+      "label": "蜂蜡耳塞（感知豁免 +2）",
+      "duration": "encounter",
+      "value": 2
+     }
+    ]
+   }
   }
  ]
 }

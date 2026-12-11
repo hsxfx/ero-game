@@ -5548,6 +5548,53 @@
      "next": "s06_night__vessa_cabin"
     },
     {
+     "id": "hub_aldina",
+     "text": "阿尔蒂娜在住处门口等你。她没穿铠甲，手里攥着一张纸。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      },
+      {
+       "kind": "in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "met_vessa"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp"
+    },
+    {
+     "id": "hub_aldina_road",
+     "text": "灯塔下的礁石上站着一个披蓝披风的人。她在等谁，你心里有数。",
+     "requires": [
+      {
+       "kind": "not_in_party",
+       "companion": "aldina"
+      },
+      {
+       "kind": "flag",
+       "flag": "met_vessa"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": ""
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross"
+    },
+    {
      "id": "hub_tide",
      "text": "潮水涨到了第三根木桩。系紧护腕——黑潮号今夜起锚。",
      "requires": [
@@ -5561,8 +5608,1281 @@
       }
      ],
      "next": "s07_blacktide__approach"
+    },
+    {
+     "id": "hub_shop",
+     "text": "去「老锚头船具铺」。招牌是一只锈了一半的真锚。",
+     "next": "s02_harbor__m3_shop"
+    },
+    {
+     "id": "hub_bounty",
+     "text": "港务厅门口围着一圈人：灰鸥号沉在外礁，税银箱还在船上。",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m3_job_done"
+      }
+     ],
+     "next": "s02_harbor__m3_job"
     }
    ]
+  },
+  {
+   "id": "s02_harbor__m3_shop",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "「老锚头船具铺」的招牌是一只真的锚，锈得只剩一半。铺子主人只有一条腿，另一条是一截磨得发亮的桅杆。\n老锚头：要药酒、要刀油、要一件挨得住鱼叉的衣裳——都有。要命？命不卖，自己留着。\n柜台上摆着一排泡在酒里的海藻，绿得发黑。",
+   "choices": [
+    {
+     "id": "m3_draught",
+     "text": "「海藻药酒，一瓶。再苦也比挨刀好。」（8 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 8
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -8
+      },
+      {
+       "kind": "item",
+       "item": "potion_healing",
+       "count": 1
+      }
+     ],
+     "next": "s02_harbor__m3_shop"
+    },
+    {
+     "id": "m3_oil",
+     "text": "「盐火油。黑潮号上的人，该见见白火星。」（6 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 6
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -6
+      },
+      {
+       "kind": "item",
+       "item": "salt_oil",
+       "count": 1
+      }
+     ],
+     "next": "s02_harbor__m3_shop"
+    },
+    {
+     "id": "m3_jerkin",
+     "text": "「那件鲨皮短甲，我穿上试试。」（28 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 28
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_sharkskin"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -28
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "sharkskin_jerkin",
+        "key": "ac",
+        "label": "鲨皮短甲",
+        "duration": "permanent",
+        "value": 1
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_sharkskin",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__m3_shop"
+    },
+    {
+     "id": "m3_tip",
+     "text": "「黑潮号吃水多深、哪边船舷低——你修过它，你记得。」（14 金）",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 14
+      },
+      {
+       "kind": "not_flag",
+       "flag": "bought_hull_tip"
+      }
+     ],
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -14
+      },
+      {
+       "kind": "modifier",
+       "target": "pc",
+       "modifier": {
+        "id": "hull_tip",
+        "key": "initiative",
+        "label": "知道黑潮号的船舷",
+        "duration": "long_rest",
+        "value": 3
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "bought_hull_tip",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__m3_shop"
+    },
+    {
+     "id": "m3_haggle",
+     "text": "[说服] 「我要是能把黑潮号沉了，你这条街的生意会好一半。打个折？」",
+     "requires": [
+      {
+       "kind": "not_flag",
+       "flag": "m3_haggled"
+      }
+     ],
+     "check": {
+      "id": "chk_m3_haggle",
+      "dc": 13,
+      "skill": "persuasion"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "m3_haggled",
+        "value": true
+       },
+       {
+        "kind": "gold",
+        "delta": 4
+       }
+      ],
+      "next": "s02_harbor__m3_shop"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "m3_haggled",
+        "value": true
+       }
+      ],
+      "next": "s02_harbor__m3_shop"
+     }
+    },
+    {
+     "id": "m3_leave",
+     "text": "「改天再来。你那条桅杆腿，替我多站一会儿。」",
+     "next": "s02_harbor__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__m3_job",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "港务厅门口围着一圈人。一张告示：「灰鸥号沉于外礁，船上有港务厅的税银箱一只。捞起者，得箱中银两之半。」\n一个渔妇撇嘴：「外礁那地方，水底下全是黑潮号的人扔下去的东西。前两个下去捞的，一个被网缠住了，一个到现在还没上来。」\n退潮还有一个时辰。",
+   "choices": [
+    {
+     "id": "m3_go",
+     "text": "[运动·高难] 憋一口长气，顺着灰鸥号的桅杆潜下去。",
+     "check": {
+      "id": "chk_m3_dive",
+      "dc": 15,
+      "skill": "athletics"
+     },
+     "on_success": {
+      "next": "s02_harbor__m3_job2"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "reputation",
+        "faction": "harbor_watch",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "m3_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_harbor__m3_lose"
+     }
+    },
+    {
+     "id": "m3_skip",
+     "text": "这活儿不是今天的你接得下的。把悬赏单折好塞回去。",
+     "next": "s02_harbor__hub"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__m3_job2",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "灰鸥号侧躺在礁石之间，船舱门被海草糊住了。税银箱就在船长室的地板上，用铁链锁着——还有一只机关锁，锁眼边上刻着黑潮号的浪纹。\n你只剩半口气。",
+   "choices": [
+    {
+     "id": "m3_go2",
+     "text": "[调查·高难] 在箱子的锁眼里摸清机关，别让它把手指夹断。",
+     "check": {
+      "id": "chk_m3_lock",
+      "dc": 16,
+      "skill": "investigation"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 100
+       },
+       {
+        "kind": "xp",
+        "amount": 300
+       },
+       {
+        "kind": "reputation",
+        "faction": "harbor_watch",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "m3_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_harbor__m3_win"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "gold",
+        "delta": 25
+       },
+       {
+        "kind": "xp",
+        "amount": 100
+       },
+       {
+        "kind": "stat",
+        "stat": "stamina",
+        "delta": -2
+       },
+       {
+        "kind": "flag",
+        "flag": "m3_job_done",
+        "value": true
+       }
+      ],
+      "next": "s02_harbor__m3_part"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__m3_win",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "锁舌弹开的那一声，在水底下听起来像骨头断了。你拖着箱子浮上来的时候，眼前全是金星。\n港务厅的书记官当着所有人的面开箱：两百银。一半归你，折成一百金，一个子儿不少。那个渔妇在人群里冲你吹了声口哨。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__m3_part",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "机关夹住了你的手指。你硬拽出来，拽掉了一块皮，箱子没打开，只扯下了一截铁链和一袋散落的银币。\n书记官把那袋银币折成二十五金给你：「剩下的，等下一个不怕夹手的人吧。」",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__m3_lose",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "你在水底找不到桅杆了。海水灌进鼻子，你凭着最后一口气蹬上了水面。\n趴在礁石上吐了半天海水，你才发现腰间的钱袋被礁石刮破了，也不知道漏了多少。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3_camp",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "傍晚，阿尔蒂娜在住处门口拦住你。她没穿铠甲，只穿着一件洗得发白的亚麻衬衣，手里攥着一张纸。",
+   "next": "s02_harbor__al3_camp__2"
+  },
+  {
+   "id": "s02_harbor__al3_camp__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "今天下午，栈桥尽头。你从黑潮号的小艇上下来，手里拿着维萨的钱袋。我看见了。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp__5"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_camp__3",
+   "type": "dialogue",
+   "speaker": "wren",
+   "portrait": "wren.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "圣武士姐姐，那钱袋是——",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "wren"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "in_party",
+        "companion": "wren"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_camp__5"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_camp__4",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "葳恩话没说完，阿尔蒂娜抬手止住了她。葳恩冲你挤了挤眼睛：这事，你自己说。",
+   "next": "s02_harbor__al3_camp__5"
+  },
+  {
+   "id": "s02_harbor__al3_camp__5",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我不想听别人替你解释。",
+   "next": "s02_harbor__al3_camp__6"
+  },
+  {
+   "id": "s02_harbor__al3_camp__6",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她把那张纸摊开：一张黑布帮的收据，盖着维萨的浪纹火漆。经手人一栏，写着一个和你的名字很像的名字。",
+   "next": "s02_harbor__al3_camp__7"
+  },
+  {
+   "id": "s02_harbor__al3_camp__7",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "晨曦堂的堂主当年也是这样。白天替孤儿院募捐，晚上收黑布帮的钱。圣盘丢的那一夜，守夜的名单是他排的。……我不想再看错一个人。",
+   "next": "s02_harbor__al3_camp__8"
+  },
+  {
+   "id": "s02_harbor__al3_camp__8",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她的声音很平，可攥着收据的手指，把纸都攥破了。",
+   "choices": [
+    {
+     "id": "al3_explain",
+     "text": "「那钱袋是维萨扔给我的封口费。我原封不动扔进了港务厅的募捐箱，箱子底下有登记。你去查。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "cleared"
+      }
+     ],
+     "next": "s02_harbor__al3_cleared"
+    },
+    {
+     "id": "al3_persuade",
+     "text": "[说服] 握住她攥着收据的那只手：「你看错过一个人，所以现在谁都不敢信。可你想信我，不然你不会来问。」",
+     "check": {
+      "id": "chk_al3_persuade",
+      "dc": 13,
+      "skill": "persuasion",
+      "target": "aldina"
+     },
+     "on_success": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": 3
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat3",
+        "value": "cleared_close"
+       }
+      ],
+      "next": "s02_harbor__al3_close"
+     },
+     "on_failure": {
+      "effects": [
+       {
+        "kind": "relationship",
+        "npc": "aldina",
+        "delta": -1
+       },
+       {
+        "kind": "flag",
+        "flag": "aldina_beat3",
+        "value": "unresolved"
+       }
+      ],
+      "next": "s02_harbor__al3_unresolved"
+     }
+    },
+    {
+     "id": "al3_pride",
+     "text": "「你该信我。我不解释。」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "unresolved"
+      }
+     ],
+     "next": "s02_harbor__al3_unresolved"
+    },
+    {
+     "id": "al3_turn",
+     "text": "「你跟了我一下午？」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "stung"
+      }
+     ],
+     "next": "s02_harbor__al3_stung"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_cleared",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她看着你，看了很久，然后又低头看了一遍那张收据，好像第一次看清上面的字。",
+   "next": "s02_harbor__al3_cleared__2"
+  },
+  {
+   "id": "s02_harbor__al3_cleared__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "……经手人写的是「布里安」。不是你。",
+   "next": "s02_harbor__al3_cleared__3"
+  },
+  {
+   "id": "s02_harbor__al3_cleared__3",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她把收据撕成两半，又撕成四半，扔进了海里。",
+   "next": "s02_harbor__al3_cleared__4"
+  },
+  {
+   "id": "s02_harbor__al3_cleared__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我欠你一句对不起，和一顿饭。饭我请。对不起……我说不好，你先收着这一句。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3_close",
+   "type": "dialogue",
+   "background": "aldina_linen_dusk.cg",
+   "text": "她的手在你掌心里抖了一下，没有抽回去。",
+   "next": "s02_harbor__al3_close__2"
+  },
+  {
+   "id": "s02_harbor__al3_close__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_linen_dusk.cg",
+   "text": "……是。我想信你。想得都怕了。",
+   "next": "s02_harbor__al3_close__3"
+  },
+  {
+   "id": "s02_harbor__al3_close__3",
+   "type": "dialogue",
+   "background": "aldina_linen_dusk.cg",
+   "text": "她第一次在你面前掉眼泪。没有声音，眼泪掉下来，她自己用袖子一抹，抹得很凶，像在擦一面不听话的盾。",
+   "next": "s02_harbor__al3_close__4"
+  },
+  {
+   "id": "s02_harbor__al3_close__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "aldina_linen_dusk.cg",
+   "text": "别看。圣武士不哭。……再握一会儿。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3_unresolved",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "好。",
+   "next": "s02_harbor__al3_unresolved__2"
+  },
+  {
+   "id": "s02_harbor__al3_unresolved__2",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她只说了一个字，转身走了。那张收据被她留在门槛上，被风吹得一翻一翻。\n那天晚上她守夜，离你的房门比平时远了三步。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3_stung",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她的脸红了。气的，又不全是气的。",
+   "next": "s02_harbor__al3_stung__2"
+  },
+  {
+   "id": "s02_harbor__al3_stung__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我没有跟你一下午。我跟了你……半下午。\n我在跟黑潮号的人。恰好你也在。",
+   "next": "s02_harbor__al3_stung__3"
+  },
+  {
+   "id": "s02_harbor__al3_stung__3",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "这个谎她自己都说不下去。她把收据塞进你手里：「你自己看。看完告诉我，是不是你。」\n你看了，经手人是别人。她听完，点了点头，耳根一直红到她转身走掉。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3_cross",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "灯塔下的礁石上，有人在等你。蓝披风被海风吹得猎猎响，盾斜背在背上。",
+   "next": "s02_harbor__al3_cross__2"
+  },
+  {
+   "id": "s02_harbor__al3_cross__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我从灰烬渡口一路跟着黑布帮的货到这里。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__3"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__4"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__5"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__6"
+    },
+    {
+     "id": "continue_5",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__7"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_cross__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我看见你和维萨同桌吃饭了。她手上那枚戒指，你也戴着。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__4"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__5"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__6"
+    },
+    {
+     "id": "continue_4",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__7"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_cross__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "告诉我，他们拿什么拴住了你？钱？还是你在乎的人？……我可以帮你解开。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__5"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__6"
+    },
+    {
+     "id": "continue_3",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      },
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__7"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_cross__5",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她看着你的样子，像看一个被锁在船底的人。她以为你身不由己。",
+   "choices": [
+    {
+     "id": "continue_1",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__6"
+    },
+    {
+     "id": "continue_2",
+     "text": "继续",
+     "requires": [
+      {
+       "kind": "not",
+       "of": {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s02_harbor__al3_cross__7"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3_cross__6",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "圣盘的线索指向白隼城，可那批货先到了这里。你也在追黑潮号？",
+   "next": "s02_harbor__al3_cross__7"
+  },
+  {
+   "id": "s02_harbor__al3_cross__7",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "浪头打上礁石，溅湿了你们两个人的靴子。",
+   "choices": [
+    {
+     "id": "al3c_let",
+     "text": "垂下眼睛，什么都不解释，任她相信你是被拴住的。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "thinks_savable"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__al3c_let_n"
+    },
+    {
+     "id": "al3c_truth",
+     "text": "「没人拴我。戒指是我自己要的。」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "knows_dark"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__al3c_truth_n"
+    },
+    {
+     "id": "al3c_dark",
+     "text": "往前一步，近得能看清她睫毛上的盐粒：「你一路跟着的，真是黑布帮的货？」",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "villain"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 1
+      },
+      {
+       "kind": "alignment",
+       "axis": "good_evil",
+       "delta": -2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "dark_spark"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__al3c_dark_n"
+    },
+    {
+     "id": "al3c_share",
+     "text": "把你打听到的黑潮号起锚时辰告诉她。",
+     "requires": [
+      {
+       "kind": "flag",
+       "flag": "path",
+       "value": "hero"
+      }
+     ],
+     "hidden_if_locked": true,
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "aldina",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_beat3",
+       "value": "shared"
+      },
+      {
+       "kind": "flag",
+       "flag": "aldina_met_road",
+       "value": true
+      }
+     ],
+     "next": "s02_harbor__al3c_share_n"
+    }
+   ]
+  },
+  {
+   "id": "s02_harbor__al3c_let_n",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她松了一口气，好像终于找到了答案。",
+   "next": "s02_harbor__al3c_let_n__2"
+  },
+  {
+   "id": "s02_harbor__al3c_let_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "我就知道。",
+   "next": "s02_harbor__al3c_let_n__3"
+  },
+  {
+   "id": "s02_harbor__al3c_let_n__3",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她握了一下你的手，握得很紧：「等我。等我找到圣盘，我回来接你。」\n她走了。你低头看自己的手，掌心里还留着她护手上的凉气。你一个字都没说，可这比撒谎还坏——你自己知道。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3c_truth_n",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她的脸一点点白下去。",
+   "next": "s02_harbor__al3c_truth_n__2"
+  },
+  {
+   "id": "s02_harbor__al3c_truth_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "……是吗。",
+   "next": "s02_harbor__al3c_truth_n__3"
+  },
+  {
+   "id": "s02_harbor__al3c_truth_n__3",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她退了一步，又退了一步，手按上剑柄，又松开。",
+   "next": "s02_harbor__al3c_truth_n__4"
+  },
+  {
+   "id": "s02_harbor__al3c_truth_n__4",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "那下次见面，我就不问了。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3c_dark_n",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她没有退。她的呼吸乱了一拍，然后抬手——一巴掌打在你脸上，很响。\n打完了，她也没走。你们就这么站着，浪一下一下打上来。",
+   "next": "s02_harbor__al3c_dark_n__2"
+  },
+  {
+   "id": "s02_harbor__al3c_dark_n__2",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "……别再这么跟我说话。",
+   "next": "s02_harbor__al3c_dark_n__3"
+  },
+  {
+   "id": "s02_harbor__al3c_dark_n__3",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她说这句话的时候，看的是你的嘴。",
+   "next": "s02_harbor__hub"
+  },
+  {
+   "id": "s02_harbor__al3c_share_n",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "今夜子时。好。",
+   "next": "s02_harbor__al3c_share_n__2"
+  },
+  {
+   "id": "s02_harbor__al3c_share_n__2",
+   "type": "dialogue",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "她用小刀把这个时辰刻在了盾背面，刻在那九行誓词旁边。",
+   "next": "s02_harbor__al3c_share_n__3"
+  },
+  {
+   "id": "s02_harbor__al3c_share_n__3",
+   "type": "dialogue",
+   "speaker": "aldina",
+   "portrait": "aldina.portrait",
+   "background": "saltmist_harbor.scene_bg",
+   "text": "旅人，你和那些人不一样。这句话我很少说。",
+   "next": "s02_harbor__hub"
   },
   {
    "id": "s03_vessa__dinner",
@@ -12236,7 +13556,7 @@
    "id": "s06_night__brom_night",
    "type": "dialogue",
    "background": "brom_rooftop_night.cg",
-   "text": "他的手掌又大又粗，碰你的时候却轻得不像话，像怕把什么东西捏碎。你笑他，他就恼羞成怒地堵住你的嘴。\n后来你们躺在冰凉的瓦片上，盖着他那件满是酒味的外套。他的心跳像擂鼓，慢慢地，才变回平常的样子。",
+   "text": "他的手掌又大又粗，一道刀疤横过掌心，碰你的时候却轻得不像话，像在码头上搬一筐鸡蛋。你笑出了声，他恼羞成怒地堵住你的嘴，胡子扎得你下巴发痒。\n屋顶的瓦片很凉。他把外套垫在你身下，自己的膝盖跪在碎瓦上，磕破了也不吭声，只隔一会儿就停下来问一句：「疼？」\n港口的灯一盏一盏灭了。他的心跳隔着胸口撞着你的耳朵，咚，咚，过了很久才变回平常的样子。",
    "next": "s06_night__brom_night__2"
   },
   {
@@ -12724,7 +14044,7 @@
    "id": "s06_night__selin_night",
    "type": "dialogue",
    "background": "selin_lighthouse_night.cg",
-   "text": "她解你衣扣的时候还在数，数到第三颗就乱了。大灯转过来，照亮她的雀斑，又转过去，把你们藏进暗里。\n后来她枕在你胳膊上，望着灯室的天窗。",
+   "text": "她解你衣扣的时候还在数。数到第三颗，大灯转了过来，把她脸上的雀斑一颗一颗照亮。她忘了下一个数是几。\n灯每转一圈是十二息。第一圈她紧张得直咬嘴唇；第三圈，她把你推到灯室被烤得温热的铜栏杆上；第七圈，她不咬嘴唇了，改咬你的肩膀。\n后来她枕在你胳膊上，望着天窗。光扫过来，又扫过去，扫过你们叠在一起的脚。",
    "next": "s06_night__selin_night__2"
   },
   {
@@ -13130,7 +14450,7 @@
    "id": "s06_night__vessa_night",
    "type": "dialogue",
    "background": "vessa_cabin_night.cg",
-   "text": "她像掌舵一样掌着你：什么时候顺风，什么时候顶浪，全凭她一只手。你每一次喘气，她都在听；她每一次笑，都像在说「这才刚开始」。\n后半夜她靠在床头抽烟，花白的辫子散了一枕头。",
+   "text": "她像掌舵一样掌着你。手按在你胸口，按得不重，可你一想坐起来，那只手就把你按回去；你一放松，她就松开，奖赏似的在你下巴上咬一口。\n船在锚链上轻轻地晃。她嘴里有朗姆的辣味，花白的发梢带着海盐，硬得扎人。「顶浪的时候别闭眼，」她在你耳边说，「闭眼的人会吐。」\n后半夜她靠在床头抽烟，辫子散了一枕头。烟灰落在你锁骨上，她用指尖弹掉，弹得很仔细。",
    "next": "s06_night__vessa_night__2"
   },
   {
@@ -13186,7 +14506,7 @@
    "id": "s06_night__vessa_night_lead__3",
    "type": "dialogue",
    "background": "vessa_cabin_night.cg",
-   "text": "你掌舵。她让你知道，她是真心想看你能把船开到哪儿。天亮时，海图上多了一行用口红写的字：第五成，归你。",
+   "text": "你掌舵。你让她先把船长外套脱了，挂好，再回来；她照做，回来得故意很慢。你按住她的手腕，她笑着挣了两下，不是真挣。后来她不笑了，骂了一句水手话，骂的是你，听着像夸。\n天亮时，海图上多了一行用口红写的字：第五成，归你。",
    "choices": [
     {
      "id": "lead_back",

@@ -10,6 +10,7 @@ var _only_used: CheckButton
 var _list: ItemList
 var _body: RichTextLabel
 var _ids: Array = []
+var _split: BoxContainer
 
 
 func _init() -> void:
@@ -26,24 +27,36 @@ func _init() -> void:
 	top.add_child(t)
 	_only_used = CheckButton.new()
 	_only_used.text = "仅看已用到的"
+	_only_used.custom_minimum_size.y = UiKit.tap_h(0)
 	_only_used.toggled.connect(func(_on): _refresh())
 	top.add_child(_only_used)
 	top.add_child(UiKit.button("关闭", func(): visible = false, 90))
 	v.add_child(top)
 	_search = LineEdit.new()
 	_search.placeholder_text = "搜索规则……"
+	_search.custom_minimum_size.y = UiKit.tap_h(0)
 	_search.text_changed.connect(func(_t): _refresh())
 	v.add_child(_search)
-	var h := UiKit.hbox(12)
-	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(h)
+	_split = BoxContainer.new()
+	_split.add_theme_constant_override("separation", 12)
+	_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(_split)
 	_list = ItemList.new()
-	_list.custom_minimum_size.x = 320
 	_list.item_selected.connect(_show)
-	h.add_child(_list)
+	UiKit.drag_scroll(_list)
+	_split.add_child(_list)
 	_body = UiKit.rich(300)
+	_body.scroll_following = false
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	h.add_child(_body)
+	_split.add_child(_body)
+	set_compact(false)
+
+
+## Narrow (portrait) screens stack the entry list above the text instead of beside it.
+func set_compact(on: bool) -> void:
+	_split.vertical = on
+	_list.custom_minimum_size = Vector2(0, 260) if on else Vector2(320, 0)
+	_body.custom_minimum_size.y = 200 if on else 300
 
 
 func bind(p_wiki: RulesWiki, p_state: GameState) -> void:

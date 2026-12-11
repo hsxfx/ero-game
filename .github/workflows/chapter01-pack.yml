@@ -54,6 +54,8 @@ jobs:
           for c in ch01_elven_border_tavern ch02_ashen_ford ch03_saltmist_harbor ch04_sunken_bell; do
             node tools/prose-qa/intimate.mjs packs/$c/studio
           done
+      - name: Prose QA (no AI-cavity phrasing in intimate text)
+        run: for p in packs/ch0*/studio; do node tools/pack-lint/prose-qa.mjs "$p" --strict; done
       - name: Art pipeline tests and art check
         run: |
           node --test tools/art-pipeline/art.test.mjs

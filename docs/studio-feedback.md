@@ -133,3 +133,67 @@ All three outlines now have `continues:` front matter (ch02 → `../ch01_elven_b
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.
+
+## Playtime scale: 30-minute dogfood (`packs/ch_studio_dogfood_30m/`)
+
+I gave the Studio a deliberately short outline: 4 beats (a broker's request, a dive into a wreck with one fight, a twist with one intimate beat with Wren, and a resolution), continuing from Chapter 3. I built it with `build-pack --playtime 30` (the outline also sets `时长: 30分钟`).
+
+**Requested vs estimated:**
+- **Requested:** 30 minutes.
+- **Outline as written:** 21.5 minutes.
+- **After scaling:** 40.5 minutes. The scaler added a check to 「账簿上的名字」 and two optional side beats, 「「秤砣」哈尔的私事」 and 「白鸥号残骸夜里的动静」; the second one has a fight. The exported pack has 54 nodes: 6 scenes, 7 checks, 2 fights, 1 intimate beat and 1 branch.
+- **Granularity:** side beats are the smallest unit the scaler adds, and a side beat with a fight is worth about 12 minutes. A short outline therefore lands up to roughly 10 minutes above its target.
+
+**Checks:**
+- `validate_pack.py`: OK, 0 warnings.
+- Godot smoke test: `SMOKE OK`.
+- `pack_walk.gd` with 200 walks: `RESULT OK`, 54/54 nodes visited, 199 walks reach `chapter_end` and 1 ends in `game_over`.
+- zh-CN visible text and font coverage: clean.
+- Balance: #52's export gate simulates both medium fights at 96% wins after its rebalance pass. In the 200 walks, the party won 144 of 146 and 144 of 150 encounters. (Before #52 the random walker won only about a third.)
+
+**Heuristics** (`studio/src/core/playtime.ts`, also documented in `studio/README.md`):
+
+| Unit | Minutes |
+|---|---|
+| Scene (intro, hub, outro) | 1.5 |
+| NPC greeting | 0.5 |
+| Check | 2 |
+| Fight, plus each enemy beyond the second (capped at +2) | 5 + 1 |
+| Intimate beat | 4 |
+| Branch choice | 1 |
+| Moral roll | 0.5 |
+
+Content that only some players see (path-gated, `requires`, or on a side path) counts at half weight. The export fails with `playtime: 预计约 X 分钟，低于目标 Y 分钟` when the pack estimate is below the target, and the UI shows 预计约 N 分钟 / 目标 M 分钟.
+
+**Found while dogfooding:**
+- **The sheet estimate overshot the pack estimate.** The first version assumed every fight would be filled to 4 or more enemies, but this pack's fight kept 2. The plan said 31.5 minutes while the pack measured 29.5, and the export gate failed the build. The fix: the sheet estimate now counts the outline's own enemy counts. The encounter builder only ever raises those, so the pack can't come in below the plan.
+- **Branch alignment tags are easy to put in the wrong place.** I wrote `heroic: 答应交给港务署 / lawful`; the grammar wants `heroic/lawful: 答应交给港务署`. The analyzer kept 「/ lawful」 in the choice text, and the language gate caught it. The analyzer could warn when a choice text ends in `/ <alignment>`.
+- **Live LLM generation was not run.** The key the user filled in is not visible to this VM or to the Studio app: there are no `STUDIO_LLM_*` environment variables here, and `list-available-secrets` shows no app secrets for `studio`. The pack is stub output; CI keeps using the recorded `llm-zh-mini` fixture. Once the key reaches the app or this VM, rerun the same command with `--llm env --record`.
+
+**Style variety** is not in this PR: #52 covers it (`studio/src/i18n/zh-variety.ts`).
+
+## Intimate-prose QA additions and the ch04 side-quest dogfood (`packs/ch_studio_dogfood_ch04_side/`)
+
+These rules sit on top of #52's blocking zh QA in `studio/src/export/intimate-qa.ts`; the README lists them under "Intimate-prose QA additions". The writer applies the same screen to model candidates.
+
+**What it caught on existing output:**
+- **The recorded model reply in `llm-zh-mini` fails it.** The "good" Grok-style candidate 「绯樱笑着靠近，主动吻上你的唇。烛火摇曳，你们心照不宣地关上了后台的门。」 (34 characters) is rejected as `thin`. The fixture now records a full scene for that reply.
+- **#52's single-line success pool alone is caption-level.** The stub now wraps that line in a setting, the partner's ask and an aftermath.
+- **The hand-authored nights in ch01–ch04 all pass the with-CG floor.**
+
+**Dogfood:** a 5-beat ch04 side-quest outline (the lighthouse keeper 欧丝, a Nyx deal behind `nyx_pact` on the evil path, and a play beat with Wren), built with `--playtime 30 --fresh`.
+- **Playtime:** 24.8 minutes as written; scaled to an estimated 36.8 against a 30-minute target.
+- **Intimate QA:** 0 errors across 3 beats.
+- **Checks:** `validate_pack.py` and `npm run validate` OK, `SMOKE OK`, and 200 walks `RESULT OK` (49 of 50 nodes visited; all 50 statically reachable). zh visible text and font coverage are clean.
+- **Grok was not used.** `STUDIO_LLM_API_KEY` reaches only the published Studio app, not this VM, and publishing is still blocked. This pack is stub output.
+
+The 30-minute dogfood (`packs/ch_studio_dogfood_30m/`) was rebuilt with the same stub: outline 21.5 minutes, estimated 40.5 against the 30-minute target; validate, `SMOKE OK`, and walks 54/54.
+
+**Found while dogfooding (fixed in this PR):**
+- **A comma inside a branch option split it in two.** 「evil/chaotic: 把钱揣进自己口袋，让内鬼欠你一笔」 arrived as two options. `parseBranch` now re-joins an unprefixed piece onto the option before it.
+- **`with=欧丝` did not find 「守灯人」欧丝.** The analyzer now also matches a titled name by its bare name.
+- **Location names hid repeated frame lines.** The same setting in 后院 and 大堂 counted as two lines, so two beats could share half their prose. Frame picks now mask character and location names.
+
+**Still open:**
+- **Setting sentences ignore the location type.** Candles and beeswax in a reef-cave warehouse read fine, but moonlight through a window would not. The setting pools could be keyed by interior, exterior and dungeon.
+- **#52's core line can contradict the setting.** 「后半夜下起了雨」 can follow a setting where it is already raining. This is in the `zh-variety.ts` pool, which the other Studio worker owns.

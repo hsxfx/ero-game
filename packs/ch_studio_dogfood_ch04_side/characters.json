@@ -1,0 +1,528 @@
+{
+  "characters": [
+    {
+      "id": "pc_default",
+      "kind": "pc",
+      "name": "旅人",
+      "age": 27,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "fighter",
+      "level": 1,
+      "hp_per_level": 6,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 16,
+        "dex": 13,
+        "con": 15,
+        "int": 9,
+        "wis": 11,
+        "cha": 14
+      },
+      "proficiencies": {
+        "skills": [
+          "athletics",
+          "persuasion",
+          "insight",
+          "perception"
+        ],
+        "saves": [
+          "str",
+          "con"
+        ]
+      },
+      "ac": 16,
+      "hp": 12,
+      "attacks": [
+        {
+          "id": "pc_default_melee_1",
+          "name": "短剑",
+          "to_hit": 5,
+          "damage": "1d6+5",
+          "damage_type": "piercing",
+          "range": 5
+        },
+        {
+          "id": "pc_default_ranged_2",
+          "name": "标枪",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 30
+        }
+      ],
+      "features": [
+        {
+          "id": "second_wind",
+          "name": "复苏之风",
+          "type": "heal",
+          "action": "bonus",
+          "heal": "1d10+level",
+          "uses": 1,
+          "recharge": "short_rest",
+          "target": "self"
+        }
+      ],
+      "resources": {
+        "charm": 10,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "tank",
+      "bio": "二十七岁左右的成年人类男性。深棕色短发略乱，琥珀色眼睛，淡淡胡茬。绿色兜帽旅行斗篷、棕色皮背心、米白衬衫，腰挎短剑；背心下藏着一件链衫，盾牌战斗时才从背上卸下。在精灵眼里是典型的「短命种」。\n\n由玩家决定：本章可走正义英雄线或掠食/犯罪恶徒线。默认台词风格：冷静、带一点自嘲的短命种幽默。",
+      "bloodline": {
+        "id": "hidden_infernal",
+        "flag": "bloodline_hidden_infernal",
+        "appearance": "human",
+        "grants": [
+          "外观完全人类：圆耳、无角、无尾、人类肤色与眼睛；仅情绪激动时琥珀色瞳孔深处闪一下余烬色（叙事用，不影响检定）",
+          "对话中解锁 [血统] 选项（条件 {bloodline: hidden_infernal}）",
+          "火焰伤害抗性（SRD tiefling Hellish Resistance 改写为血统被动）",
+          "解锁「余烬之梦」NSFW 场景"
+        ]
+      }
+    },
+    {
+      "id": "wren",
+      "kind": "companion",
+      "name": "葳恩",
+      "age": 23,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "rogue",
+      "level": 1,
+      "hp_per_level": 5,
+      "alignment_track": "pc",
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 10,
+        "dex": 16,
+        "con": 12,
+        "int": 11,
+        "wis": 12,
+        "cha": 13
+      },
+      "proficiencies": {
+        "skills": [
+          "stealth",
+          "acrobatics",
+          "perception",
+          "sleight_of_hand",
+          "insight"
+        ],
+        "saves": [
+          "dex",
+          "int"
+        ]
+      },
+      "ac": 14,
+      "hp": 9,
+      "attacks": [
+        {
+          "id": "wren_melee_1",
+          "name": "短剑",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 5
+        },
+        {
+          "id": "wren_ranged_2",
+          "name": "手弩",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 30
+        }
+      ],
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "damage",
+      "default_mode": "follow",
+      "values": {
+        "good_evil": 0,
+        "law_chaos": 1
+      },
+      "bio": "成年人类女性，主角的贴身侍从，外表二十三岁上下。娇小，栗色短发编着一条细辫，榛色大眼睛，鼻梁上一片雀斑。皮甲外套印着主角家徽的短罩衫，腰间两把短剑，背一把手弩。笑起来露出一颗小虎牙。\n\n三年前自己找上门、立下侍从约的平民姑娘：管行李、管钱袋、管你的背后。侍从约是她自己选的，随时可以解除——她从没想过解除。忠心、嘴甜、记仇（替你记），对你的每一个决定都会说出自己的看法，但最后总会跟你走。"
+    },
+    {
+      "id": "lyria",
+      "kind": "companion",
+      "name": "莉瑞娅",
+      "age": 128,
+      "ancestry": "wood_elf",
+      "appearance": "wood_elf",
+      "class": "ranger",
+      "level": 1,
+      "hp_per_level": 6,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 10,
+        "dex": 17,
+        "con": 13,
+        "int": 10,
+        "wis": 14,
+        "cha": 13
+      },
+      "proficiencies": {
+        "skills": [
+          "perception",
+          "stealth",
+          "survival",
+          "performance",
+          "insight"
+        ],
+        "saves": [
+          "str",
+          "dex"
+        ]
+      },
+      "ac": 15,
+      "hp": 11,
+      "attacks": [
+        {
+          "id": "lyria_ranged_1",
+          "name": "长弓",
+          "to_hit": 5,
+          "damage": "1d8+3",
+          "damage_type": "piercing",
+          "range": 150
+        },
+        {
+          "id": "lyria_melee_2",
+          "name": "短剑",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 5
+        }
+      ],
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "damage",
+      "default_mode": "follow",
+      "values": {
+        "good_evil": 1
+      },
+      "bio": "成年精灵女性，外表约二十八岁。银金色长发编成侧辫，绿眼睛，尖耳。绿/米色束腰长裙外套皮质胸衣背心和短披肩，过膝长靴；背上一把鲁特琴、一张长弓。左臂有新愈的箭伤，用缎带缠着。\n\n被边境巡林队除名的前巡林员，如今在银枝酒馆驻唱换食宿——因为三年前她放走了一个偷越结界、快冻死的人类孩子。表面上嘴甜爱笑、拿歌词调戏客人；骨子里骄傲、讨厌被同情、对守约的人极忠诚。对短命种那种「急着活」的热度有说不出口的好奇。正义感很强：恶徒线上她会离队，或被你骗着同行。"
+    },
+    {
+      "id": "brom",
+      "kind": "companion",
+      "name": "布洛姆·霍尔特",
+      "age": 38,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "fighter",
+      "level": 1,
+      "hp_per_level": 6,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 17,
+        "dex": 12,
+        "con": 16,
+        "int": 9,
+        "wis": 11,
+        "cha": 10
+      },
+      "proficiencies": {
+        "skills": [
+          "athletics",
+          "intimidation"
+        ],
+        "saves": [
+          "str",
+          "con"
+        ]
+      },
+      "ac": 16,
+      "hp": 13,
+      "attacks": [
+        {
+          "id": "brom_melee_1",
+          "name": "巨斧",
+          "to_hit": 5,
+          "damage": "1d12+3",
+          "damage_type": "slashing",
+          "range": 5
+        },
+        {
+          "id": "brom_ranged_2",
+          "name": "手斧（投掷）",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "slashing",
+          "range": 20
+        }
+      ],
+      "features": [
+        {
+          "id": "second_wind",
+          "name": "复苏之风",
+          "type": "heal",
+          "action": "bonus",
+          "heal": "1d10+level",
+          "uses": 1,
+          "recharge": "short_rest",
+          "target": "self"
+        }
+      ],
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "tank",
+      "default_mode": "follow",
+      "values": {
+        "good_evil": -1,
+        "law_chaos": -1
+      },
+      "bio": "成年人类男佣兵，银枝酒馆的看场人，外表三十八岁上下。肌肉结实，灰白相间的络腮胡，眉骨上一道旧疤，左肩一块钢制护肩，腰间系红腰带，背一柄双手巨斧。笑起来很大声。\n\n他原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩他一个。佣兵脾气：先谈价钱，再谈对错；对敌人从不手软，对讨价还价的雇主更没耐心。他会跟着英雄线走，但会嘲笑「免费的善心」；在恶徒线他如鱼得水。豪爽、贪酒、对喜欢的人毫不掩饰。"
+    },
+    {
+      "id": "aldina",
+      "kind": "companion",
+      "name": "阿尔蒂娜",
+      "age": 30,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "paladin",
+      "level": 1,
+      "hp_per_level": 6,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 16,
+        "dex": 10,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 15
+      },
+      "proficiencies": {
+        "skills": [
+          "athletics",
+          "persuasion",
+          "insight",
+          "religion"
+        ],
+        "saves": [
+          "wis",
+          "cha"
+        ]
+      },
+      "ac": 18,
+      "hp": 12,
+      "attacks": [
+        {
+          "id": "aldina_melee_1",
+          "name": "长剑",
+          "to_hit": 5,
+          "damage": "1d8+3",
+          "damage_type": "slashing",
+          "range": 5
+        },
+        {
+          "id": "aldina_ranged_2",
+          "name": "标枪",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 30
+        }
+      ],
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "tank",
+      "default_mode": "follow",
+      "values": {
+        "good_evil": 1,
+        "law_chaos": 1
+      },
+      "bio": "成年人类女性，晨曦誓约的圣武士，外表三十岁上下。金色高马尾，蓝眼睛，银色板甲外罩无字的旭日罩袍，蓝色披风，旭日纹圆盾。\n\n从南边一路追圣物走私贩子追到精灵边境。正直到近乎固执，但不迂腐：她相信誓言，更相信肯为誓言流血的人。只会和英雄线的主角同行。"
+    },
+    {
+      "id": "nyx",
+      "kind": "companion",
+      "name": "妮克丝",
+      "age": 30,
+      "ancestry": "tiefling",
+      "appearance": "tiefling",
+      "class": "sorcerer",
+      "level": 1,
+      "hp_per_level": 5,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 13,
+        "int": 12,
+        "wis": 10,
+        "cha": 17
+      },
+      "proficiencies": {
+        "skills": [
+          "deception",
+          "arcana",
+          "intimidation",
+          "persuasion"
+        ],
+        "saves": [
+          "con",
+          "cha"
+        ]
+      },
+      "ac": 12,
+      "hp": 8,
+      "attacks": [
+        {
+          "id": "nyx_ranged_1",
+          "name": "火焰箭",
+          "to_hit": 5,
+          "damage": "1d10",
+          "damage_type": "fire",
+          "range": 120
+        },
+        {
+          "id": "nyx_melee_2",
+          "name": "匕首",
+          "to_hit": 4,
+          "damage": "1d4+2",
+          "damage_type": "piercing",
+          "range": 5
+        }
+      ],
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "combat_role": "damage",
+      "default_mode": "follow",
+      "values": {
+        "good_evil": -1,
+        "law_chaos": -1
+      },
+      "bio": "成年提夫林女性，林中古神教团的术士，外表三十岁上下。淡紫色皮肤，弯曲的黑角，铲形尾尖，深紫色波浪长发，金色眼睛，黑红两色长袍，掌心常燃着一簇紫焰。\n\n林中古神教团派来收灯芯石的「手」。愉快、残忍、坦率得吓人：她从不假装自己是好人，也从不强迫谁——她喜欢别人自己点头。只会和恶徒线的主角同行。"
+    },
+    {
+      "id": "ivette",
+      "kind": "companion",
+      "name": "伊薇特·罗安",
+      "age": 31,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "ranger",
+      "level": 1,
+      "hp_per_level": 6,
+      "proficiency_bonus": 2,
+      "abilities": {
+        "str": 12,
+        "dex": 16,
+        "con": 13,
+        "int": 10,
+        "wis": 14,
+        "cha": 11
+      },
+      "proficiencies": {
+        "skills": [
+          "athletics",
+          "survival",
+          "perception"
+        ],
+        "saves": [
+          "str",
+          "dex"
+        ]
+      },
+      "ac": 14,
+      "hp": 11,
+      "attacks": [
+        {
+          "id": "ivette_ranged_1",
+          "name": "短弓",
+          "to_hit": 5,
+          "damage": "1d6+3",
+          "damage_type": "piercing",
+          "range": 80
+        },
+        {
+          "id": "ivette_melee_2",
+          "name": "剥皮刀",
+          "to_hit": 5,
+          "damage": "1d4+3",
+          "damage_type": "slashing",
+          "range": 5
+        }
+      ],
+      "combat_role": "damage",
+      "default_mode": "attack",
+      "values": {
+        "good_evil": 1,
+        "law_chaos": -1
+      },
+      "bio": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。\n\n嘴硬心软，记仇也记恩。黑布帮烧过她父亲的船，她这辈子不会替他们运一箱货。喜欢胆子大、手脚稳的人，讨厌说大话的人。"
+    },
+    {
+      "id": "ose",
+      "kind": "npc",
+      "name": "「守灯人」欧丝",
+      "age": 38,
+      "ancestry": "human",
+      "abilities": {
+        "str": 10,
+        "dex": 10,
+        "con": 10,
+        "int": 10,
+        "wis": 10,
+        "cha": 12
+      },
+      "ac": 10,
+      "hp": 4,
+      "art": {
+        "portrait": "ose.portrait",
+        "bust": "ose.bust"
+      },
+      "bio": "本地人。查出是谁一直在克扣商队的过路费"
+    },
+    {
+      "id": "cr_thug",
+      "kind": "monster",
+      "name": "收税打手",
+      "abilities": {
+        "str": 15,
+        "dex": 11,
+        "con": 14,
+        "int": 10,
+        "wis": 10,
+        "cha": 11
+      },
+      "ac": 11,
+      "hp": 32,
+      "xp": 100,
+      "attacks": [
+        {
+          "id": "mace",
+          "name": "钉锤",
+          "ability": "str",
+          "proficient": true,
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_bonus": 2,
+          "damage_type": "bludgeoning",
+          "range": 5
+        }
+      ],
+      "srd": "Thug"
+    }
+  ]
+}

@@ -19,6 +19,64 @@ const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina
 
 static var _token_cache := {}
 
+## Touch screens get finger-sized controls (Apple HIG 44 pt / Material 48 dp) and drag-to-scroll.
+const TAP := 48
+static var touch := false
+static var _scrollables: Array = []
+
+
+static func detect_touch() -> bool:
+	return "--touch" in OS.get_cmdline_user_args() or OS.has_feature("mobile") or OS.has_feature("web_android") \
+		or OS.has_feature("web_ios") or DisplayServer.is_touchscreen_available()
+
+
+## Minimum height of anything the player taps.
+static func tap_h(desktop: int = 40) -> int:
+	return maxi(desktop, TAP) if touch else desktop
+
+
+## Registers a ScrollContainer / scrolling RichTextLabel / ItemList for finger-drag scrolling.
+## Buttons inside a list stop touch events from bubbling, so drags are routed by position in
+## `touch_drag` instead of through gui_input.
+static func drag_scroll(c: Control) -> void:
+	_scrollables.append(weakref(c))
+	if c is ScrollContainer:
+		# ScrollContainer's own touch drag only sees presses that miss its children and would
+		# double the scroll speed on top of touch_drag.
+		c.gui_input.connect(func(e: InputEvent):
+			if touch and ((e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT) or e is InputEventMouseMotion):
+				c.accept_event())
+
+
+## Scrolls the innermost registered scrollable under `pos` by a drag of `dy`; true if one moved.
+static func touch_drag(pos: Vector2, dy: float) -> bool:
+	var best: Control = null
+	var best_area := INF
+	var alive: Array = []
+	for w in _scrollables:
+		var c: Control = w.get_ref()
+		if c == null:
+			continue
+		alive.append(w)
+		if not c.is_visible_in_tree() or not c.get_global_rect().has_point(pos):
+			continue
+		var area := c.size.x * c.size.y
+		if area < best_area:
+			best = c
+			best_area = area
+	_scrollables = alive
+	if best == null:
+		return false
+	if best is ScrollContainer:
+		var sc := best as ScrollContainer
+		var before := sc.scroll_vertical
+		sc.scroll_vertical = int(before - dy)
+		return sc.scroll_vertical != before
+	var bar: VScrollBar = best.call("get_v_scroll_bar")
+	var was := bar.value
+	bar.value = was - dy
+	return bar.value != was
+
 
 static func style(color: Color, radius: int = 10, border: Color = Color.TRANSPARENT, pad: int = 12) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
@@ -53,7 +111,10 @@ static func make_theme() -> Theme:
 	t.set_color("font_disabled_color", "Button", Color("#6f6078"))
 	t.set_color("font_color", "Label", TEXT)
 	t.set_color("default_color", "RichTextLabel", TEXT)
-	t.set_stylebox("normal", "LineEdit", style(Color("#22182e"), 8, Color("#5a4278"), 8))
+	t.set_stylebox("normal", "LineEdit", style(Color("#22182e"), 8, Color("#5a4278"), 16 if touch else 8))
+	if touch:
+		t.set_constant("v_separation", "PopupMenu", 20)  # zh-ok: theme type name
+		t.set_constant("v_separation", "ItemList", 20)
 	t.set_stylebox("panel", "ItemList", style(Color("#22182e"), 8))
 	t.set_stylebox("background", "ProgressBar", style(Color("#22182e"), 6, Color.TRANSPARENT, 0))
 	t.set_stylebox("fill", "ProgressBar", style(Color("#d04a6a"), 6, Color.TRANSPARENT, 0))
@@ -78,9 +139,9 @@ static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
 	b.pressed.connect(func(): ui_sfx("click"))
 	b.pressed.connect(cb)
 	b.focus_mode = Control.FOCUS_ALL
-	if min_w > 0:
-		b.custom_minimum_size.x = min_w
-	b.custom_minimum_size.y = 40
+	if min_w > 0 or touch:
+		b.custom_minimum_size.x = maxi(min_w, TAP if touch else 0)
+	b.custom_minimum_size.y = tap_h()
 	return b
 
 
@@ -122,6 +183,8 @@ static func rich(min_h: int = 0) -> RichTextLabel:
 	r.custom_minimum_size.y = min_h
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.selection_enabled = false
+	if min_h > 0:
+		drag_scroll(r)
 	return r
 
 

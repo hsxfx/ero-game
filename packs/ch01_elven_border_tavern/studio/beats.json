@@ -871,6 +871,20 @@
         "weight": 1,
         "lean": "evil"
       }
+    },
+    {
+      "id": "chk_m1_track",
+      "skill": "survival",
+      "dc": 15,
+      "scene": "s04_evening",
+      "stakes": "[求生] 追灰狐的脚印（高难悬赏）"
+    },
+    {
+      "id": "chk_m1_tackle",
+      "skill": "athletics",
+      "dc": 15,
+      "scene": "s04_evening",
+      "stakes": "[运动] 抢在灰狐翻坎前扑倒他（高难悬赏：60 金 + 200 经验）"
     }
   ],
   "encounters": [
@@ -1400,6 +1414,21 @@
       "id": "done_shop",
       "default": false,
       "meaning": "今晚已经逛过梅莉丝的货柜"
+    },
+    {
+      "id": "bought_bracer_ch1",
+      "default": false,
+      "meaning": "买下梅莉丝的银叶护腕（永久 AC+1）"
+    },
+    {
+      "id": "bought_tunnel_tip",
+      "default": false,
+      "meaning": "向梅莉丝买了地道口的消息"
+    },
+    {
+      "id": "m1_job_done",
+      "default": false,
+      "meaning": "接过萨洛林的「灰狐」悬赏（无论成败）"
     }
   ],
   "relationships": [

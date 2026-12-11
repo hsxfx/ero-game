@@ -42,9 +42,10 @@ describe("OpenAI-compatible provider", () => {
     await expect(bad.complete(req())).rejects.toThrow(/HTTP 401/);
   });
 
-  it("is configured from env and absent without base URL + model", () => {
+  it("is configured from STUDIO_LLM_*, defaulting to xAI when only the key is set", () => {
     expect(clientFromEnv({})).toBeUndefined();
-    expect(clientFromEnv({ STUDIO_LLM_BASE_URL: "http://x" })).toBeUndefined();
+    expect(clientFromEnv({ STUDIO_LLM_API_KEY: "k" })?.id).toBe("openai-compatible:grok-4-1-fast-non-reasoning");
+    expect(clientFromEnv({ STUDIO_LLM_BASE_URL: "http://x" })?.id).toBe("openai-compatible:grok-4-1-fast-non-reasoning");
     expect(clientFromEnv({ STUDIO_LLM_BASE_URL: "http://x", STUDIO_LLM_MODEL: "qwen" })?.id).toBe("openai-compatible:qwen");
   });
 });

@@ -35,6 +35,8 @@ export interface SheetMeta {
   pc_name?: string;
   /** This chapter continues an earlier pack; see `chain/`. */
   continues?: ChainInfo;
+  /** Requested playtime (front matter `playtime: 30m` / `时长: 1小时`); generation expands the outline to reach it. */
+  playtime_minutes?: number;
 }
 
 /**

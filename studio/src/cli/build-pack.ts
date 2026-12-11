@@ -6,6 +6,8 @@
 //   --record <file>       with --llm env: save every reply so the build can be replayed
 //   --keep <pack dir>     keep hand edits from that pack's _studio/model.json (default: the --out pack, if it has one)
 //   --fresh               ignore any previous model; regenerate everything
+//   --playtime <30|45m|1h|off>  target playtime; Studio adds checks and side quests until the estimate reaches it
+//                         (default: the outline's `playtime:`/`时长:` front matter, else 30 minutes)
 // Usage: npm run pack -- --model <pack dir> [--out <dir>] [--zip <file>]
 //   recompile a pack from its edited _studio/model.json without regenerating anything
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +19,7 @@ import { emptyFixture, RecordedClient } from "../llm/recorded";
 import { createLlmGenerators } from "../llm/registry";
 import type { LlmClient } from "../llm/types";
 import { packToFiles, zipFiles } from "../export/pack-files";
+import { MIN_CHAPTER_MINUTES, parseMinutes } from "../core/playtime";
 import { runPipeline } from "../pipeline/run";
 import { STUDIO_DIR } from "../export/pack-files";
 import { validatePack } from "../ir/validate";
@@ -59,7 +62,7 @@ async function main() {
   let recorder: RecordedClient | undefined;
   if (llm === "env") {
     const live = clientFromEnv(process.env);
-    if (!live) throw new Error("--llm env needs STUDIO_LLM_BASE_URL and STUDIO_LLM_MODEL (STUDIO_LLM_API_KEY if the server requires it)");
+    if (!live) throw new Error("--llm env needs STUDIO_LLM_API_KEY (endpoint and model default to xAI; override with STUDIO_LLM_BASE_URL / STUDIO_LLM_MODEL)");
     client = recordPath ? (recorder = new RecordedClient(existsSync(recordPath) ? JSON.parse(readFileSync(recordPath, "utf8")) : emptyFixture(live.id), { mode: "record", inner: live })) : live;
   } else if (llm) {
     recorder = new RecordedClient(JSON.parse(readFileSync(llm, "utf8")), { mode: "replay" });
@@ -80,6 +83,14 @@ async function main() {
       applyChain(sheet, info);
     }
   }
+  // Requested playtime: --playtime beats the outline's front matter; with neither, the locked 30-minute floor applies.
+  const pt = arg("playtime") ?? arg("minutes");
+  if (pt !== undefined) {
+    const m = /^(0|off|none|关)$/i.test(pt) ? 0 : parseMinutes(pt);
+    if (m === undefined) throw new Error(`--playtime ${pt}: expected minutes such as 30, 45m, 1h, 1小时, or off`);
+    if (m) sheet.meta.playtime_minutes = m;
+    else delete sheet.meta.playtime_minutes;
+  } else sheet.meta.playtime_minutes ??= MIN_CHAPTER_MINUTES;
   const out = arg("out");
   const keepDir = process.argv.includes("--fresh") ? undefined : arg("keep") ? packDir(arg("keep")!) : out;
   const keep = keepDir ? readStudioModel(keepDir) : undefined;
@@ -105,6 +116,9 @@ async function main() {
   for (const w of exp.report.warnings) console.warn(`warning runtime ${w}`);
   for (const w of exp.style) console.warn(`warning ${w}`);
   for (const b of exp.balance) console.log(`balance ${b.encounter} ${b.difficulty} win=${(b.winRate * 100).toFixed(1)}% pc_down=${(b.pcDownRate * 100).toFixed(1)}% rounds=${b.avgRounds.toFixed(1)}${b.fails.length ? " FAIL" : ""}`);
+  if (result.scale?.added.length) console.warn(`playtime: outline ${result.scale.before} min → ${result.scale.after} min; added ${result.scale.added.join("、")}`);
+  const pp = exp.playtime;
+  console.log(`playtime estimate=${pp.minutes}min${pp.target ? ` target=${pp.target}min` : ""} scenes=${pp.parts.scenes} checks=${pp.parts.checks} fights=${pp.parts.fights} intimate=${pp.parts.intimate} branches=${pp.parts.branches}`);
   const counts = (["characters", "nodes", "encounters", "items"] as const).map((k) => `${k}=${exp.runtime[k].length}`).join(" ");
   console.log(`pack ${exp.runtime.manifest.id} seed=${seed} ${counts}${out ? ` → ${out}` : ""}`);
   if (!result.issues.ok || !exp.report.ok) process.exit(1);

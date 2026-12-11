@@ -730,6 +730,21 @@
       "note": "round 20",
       "at": "2026-12-11T12:59:09.435Z",
       "status": "picked"
+    },
+    {
+      "id": "aldina_dock_night.cg",
+      "file": "/opt/cursor/artifacts/assets/r22_aldina_dock_cg_c1.jpg",
+      "sha256": "db72e0400c1b905b041fc4b24c586e2aab4464a78ba0c3e1d4ee8397a689171f",
+      "size": [
+        1280,
+        720
+      ],
+      "template": "cg",
+      "prompt": "Anime visual novel event CG filling the entire 16:9 frame edge to edge, no black bars. {rating_clause} {location} from the references. {cast_action}: {who} from reference {n} ({look_anchors}) {doing_what}. Every character is clearly a grown adult: {adult_cues_per_character}, mature faces matching the portrait references. {mood_and_lighting}. Clean anime CG style, clean lineart, soft cel shading with mask-like soft shadows. No text, no watermark.",
+      "references": [],
+      "note": "round 22 main-heroine romance CG",
+      "at": "2026-12-11T13:20:56.077Z",
+      "status": "picked"
     }
   ]
 }

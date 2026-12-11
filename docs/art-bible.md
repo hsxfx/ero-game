@@ -115,6 +115,7 @@ plain silhouette, few accessories. Leads get the full expression set
 
 | Lead | Signature colors | Silhouette hook | Unique piece |
 | --- | --- | --- | --- |
+| `aldina` (main heroine) | White-silver + royal blue + dawn gold | Upward-flaring sunray pauldrons, hip-length ponytail with a streaming gold ribbon, wide blue cape | Perfectly round gold sunburst shield (never kite-shaped), slim gold circlet; extra `bust` slot |
 | `wren` | Forest green + scarlet | Asymmetric hooded half-cape, long scarlet scarf | Copper oak-leaf hair clip |
 | `nyx` | Black + crimson, violet fire | Huge swept horns with gold rings, bat-wing collar, knee-length hair | Orbiting violet fire-script, floating grimoire |
 | `maelis` | Burgundy + cream + silver | Long velvet gown with sheer bell sleeves and side drape | Silver-branch hairpin (the Silver Branch tavern) |
@@ -161,7 +162,7 @@ location by default.
 | `brom` | Patron, mercenary veteran (human), recruitable tank | Adult man ~38, muscular, grey-streaked beard, brow scar, steel pauldron, red sash, two-handed axe |
 | `oswin` | Patron, informant (human) | Adult man ~45, thin mustache + goatee, plum hooded coat, rings, ledger |
 | `rhaedric` | Antagonist, corrupt border captain (elf) | Adult elven man who looks ~45, black hair with silver temples, violet eyes, dark teal thorned armor, fur-collared cape, curved saber |
-| `aldina` | Heroic-path paladin (human), recruitable + romanceable | Adult woman ~30, golden ponytail, blue eyes, silver plate, sun tabard (no text), blue cape, sunburst shield |
+| `aldina` | Main heroine, paladin (human), recruitable + romance lead | Adult woman ~30, hip-length golden ponytail with dawn-gold ribbon, slim gold circlet, pale blue-grey eyes, white-silver sunray plate, sun tabard (no text), royal-blue cape with gold lining, round sunburst shield |
 | `nyx` | Evil-path cultist sorceress (tiefling), recruitable + romanceable | Adult woman ~30, lavender skin, very large swept-back black horns with gold rings and chains, spaded tail with a gold band, knee-length dark purple waves, gold eyes; black robe with a tall crimson-lined bat-wing collar, corset with gold sigil clasps, ragged crimson sleeves, gold occult jewelry; violet flame with orbiting fire-script, floating grimoire |
 | `tamsin` | Barmaid (human), romanceable | Adult woman ~26, auburn fluffy ponytail, freckles, cream blouse + apron, charcoal pencil |
 | `vesna` | Bathhouse masseuse (human), romanceable | Adult woman ~34, curvy, strong arms, chestnut curls in a headscarf, linen wrap, sleeves rolled to the shoulder |

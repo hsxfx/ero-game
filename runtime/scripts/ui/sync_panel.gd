@@ -48,6 +48,7 @@ func _init() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
+	UiKit.drag_scroll(scroll)
 	var body := UiKit.vbox(10)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(body)
@@ -64,7 +65,7 @@ func _row(caption: String, field: Control) -> HBoxContainer:
 	l.custom_minimum_size.x = 80
 	h.add_child(l)
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	field.custom_minimum_size.y = 36
+	field.custom_minimum_size.y = UiKit.tap_h(36)
 	h.add_child(field)
 	return h
 
