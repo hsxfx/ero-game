@@ -1,0 +1,1074 @@
+{
+  "id": "s05_village",
+  "title": "钟税",
+  "location": "net_village",
+  "art": "net_village.scene_bg",
+  "nodes": [
+    {
+      "id": "square",
+      "lines": [
+        {
+          "text": "晒网场上挂满了渔网，风一吹，像一整片灰色的帆。网底下坐着十几个补网的女人，梭子穿来穿去，谁也不说话。"
+        },
+        {
+          "text": "中间那个瘦瘦的黑发姑娘没在补网。她在数钱——一小堆铜子和银币，数了一遍又一遍。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "说大声点，我左边听不见。……你也是来看钟税长什么样的？看吧，就这样。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "一张离岛的船票，四十银币。我攒了三十八。还差两个，钟母就来了。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "外乡人。"
+        },
+        {
+          "text": "一个矮壮的老太婆从网后面走出来，嘴里嚼着一条干海带。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "钟税的事，是网角村自己的事。你要看热闹，站远点；你要插手，先想想你后天还在不在这座岛上。"
+        },
+        {
+          "text": "补网的女人堆里，有一个背着两把短剑的姑娘抬起头来——是葳恩。她看见你，手里的梭子掉在了地上。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            },
+            {
+              "flag": "wren_found",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "海带在赫达嘴里嚼得咯吱咯吱响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sq_wren",
+          "text": "走到葳恩面前，捡起那只梭子还给她。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            },
+            {
+              "flag": "wren_found",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "wren_reunion"
+        },
+        {
+          "id": "sq_rally",
+          "text": "[说服·道德骰] 跳上晒鱼的木架子，冲全村人喊：「二十年了，你们还要交多少人？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_village_rally",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "hedda",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "rallied",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "village_rallied",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 4
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "hedda",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "silver_tithe",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "tithe_silver",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": -5
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "ilsa_given_hero",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "ilsa_taken",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "sq_hide",
+          "text": "[隐匿] 压低声音对伊尔莎说：「今晚退潮，我带你去崖下的岩洞。钟母找不到。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_hide_ilsa",
+            "skill": "stealth",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "ilsa",
+            "success": {
+              "goto": "ilsa_hidden_node",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "ilsa_hidden",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ilsa",
+                  "delta": 3
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hide_spotted",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "bell_warned",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "ilsa",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sq_ticket",
+          "text": "往伊尔莎那堆钱里丢两个银币：「船票钱，够了。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "stat": "gold",
+              "gte": 2
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "ilsa_freed",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "ilsa",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 2
+            }
+          ],
+          "goto": "ilsa_ticket"
+        },
+        {
+          "id": "sq_extort",
+          "text": "一脚踩住伊尔莎那堆钱：「钟税的钱箱在哪儿？连这三十八个一起，我替钟母收了。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 25
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -4
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "hedda",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "ilsa",
+              "delta": -4
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "village_robbed",
+              "value": true
+            }
+          ],
+          "goto": "extorted"
+        },
+        {
+          "id": "sq_blackmail",
+          "text": "[威吓] 凑到赫达耳边：「第一年那个人，是你自己报的名。要我替你喊给全村听吗？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "knows_hedda_secret",
+              "eq": true
+            }
+          ],
+          "check": {
+            "id": "chk_hedda_blackmail",
+            "skill": "intimidation",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "hedda",
+            "success": {
+              "goto": "blackmailed",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "village_owned",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 10
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                },
+                {
+                  "op": "relationship",
+                  "npc": "hedda",
+                  "delta": -5
+                }
+              ]
+            },
+            "failure": {
+              "goto": "blackmail_failed",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "village_enraged",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "hedda",
+                  "delta": -5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sq_burn",
+          "text": "夜里摸到码头，把全村的渔船一条一条点着：「没有船，就没人跑得掉。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "boats_burned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "village_enraged",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            }
+          ],
+          "goto": "boats_burned_node"
+        },
+        {
+          "id": "sq_ilsa_fate",
+          "text": "[道德骰] 蹲到伊尔莎面前，把她那堆钱一枚一枚拨开：「我来决定你的下场。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_ilsa_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "ilsa_let_go",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "ilsa_freed",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": 3
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "ilsa_ticket_sold",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "ilsa_freed",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 10
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "ilsa_dragged",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "ilsa_taken",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 4
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "ilsa",
+                    "delta": -6
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": -1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "sq_leave",
+          "text": "「村里的事，村里管。」把海带的味道留在身后。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "village_done",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "ilsa",
+              "delta": -1
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_reunion",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……老大。"
+        },
+        {
+          "text": "她接过梭子，攥得指节发白。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "往北的船在这儿停了一夜，我下来买水，船就开走了。我想，大概是钟不让我走。……也可能是我自己不想走。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我在这儿补了两个礼拜的网。伊尔莎教我的。她说我补得比她还丑。"
+        },
+        {
+          "text": "她没有问你要不要她回来。她在等你开口。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "reunion_back",
+          "text": "「侍从约，你还签吗？」",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "wren"
+            },
+            {
+              "op": "flag",
+              "id": "wren_found",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            }
+          ],
+          "goto": "wren_rejoined"
+        },
+        {
+          "id": "reunion_stay",
+          "text": "「你在这儿挺好。替我看着伊尔莎。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_found",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "wren_stays_isle",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            }
+          ],
+          "goto": "square"
+        }
+      ]
+    },
+    {
+      "id": "wren_rejoined",
+      "lines": [
+        {
+          "text": "她把梭子往网上一插，站起来，拍掉膝盖上的鱼鳞。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "签。签一百回。……钱袋呢？拿来。你这两个礼拜一定乱花了。"
+        },
+        {
+          "text": "伊尔莎在旁边哼了一声，转过右脸来：「补网的手艺，算你白学了。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rejoined_back",
+          "text": "把钱袋扔给她，转回去看着赫达。",
+          "goto": "square"
+        }
+      ]
+    },
+    {
+      "id": "rallied",
+      "lines": [
+        {
+          "text": "晒网场安静了很久。然后，一个补网的女人放下梭子站了起来。又一个。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "……二十年。"
+        },
+        {
+          "text": "赫达把嘴里的海带吐在地上。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "我丈夫叫埃里克。第一年，是我报的他的名字。……我挑了二十个人。今年，我不挑了。"
+        },
+        {
+          "text": "伊尔莎看着赫达，像第一次看见这个老太婆。"
+        },
+        {
+          "text": "巴尔托从人群里挤出来，扛着一柄鱼叉：「后天，民兵跟你上庙。」"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "silver_tithe",
+      "lines": [
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "交银子。往年也有人交过银子，钟母收了，人照领。"
+        },
+        {
+          "text": "你往赫达的钱箱里丢了五个金币。她收下了，嚼着海带，什么也没说。"
+        },
+        {
+          "text": "伊尔莎看着那五个金币，眼神里第一次有了一点希望，又很快压了下去。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_given_hero",
+      "lines": [
+        {
+          "text": "你的话说到一半，自己先听出了不对：你在劝他们，先交人，再从长计议。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "……从长计议。"
+        },
+        {
+          "text": "伊尔莎把那堆钱一把扫进海里。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "我听见了。这回，我右边也听见了。"
+        },
+        {
+          "text": "赫达拍了拍你的肩膀，像拍一个终于懂事的晚辈。这一下，比骂你还难受。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_hidden_node",
+      "lines": [
+        {
+          "text": "退潮的时候，你带着伊尔莎沿着礁石摸到崖下。岩洞口被海草遮着，里面干燥，有一股陈年鱼干的味道。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "要是钟母找到这儿……"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "算了。你要是想骗我，用不着费这么大劲。"
+        },
+        {
+          "text": "她把那三十八枚钱塞进你手里：「替我保管。我怕我在洞里数着数着，就数疯了。」"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "hide_spotted",
+      "lines": [
+        {
+          "text": "你们刚走到礁石边，崖顶就响了一声手铃。一个披灰袍的信徒站在高处，正看着你们。"
+        },
+        {
+          "text": "伊尔莎甩开你的手，跑回了村里。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "别害我。你走了，我还得在这儿活！"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_ticket",
+      "lines": [
+        {
+          "text": "伊尔莎盯着那两枚银币，好像它们会咬人。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "……四十。"
+        },
+        {
+          "text": "她数了第三遍，然后把钱一把攥紧，转身就往码头跑。跑了几步又停下，转过右脸来。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "我不会谢你。我会记住你。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "extorted",
+      "lines": [
+        {
+          "text": "赫达的钱箱藏在晒鱼架底下，箱盖上刻着二十道杠——一年一道。你把它整个扛了起来。"
+        },
+        {
+          "text": "伊尔莎扑过来抢她那三十八枚钱，被你一把推倒在渔网上。补网的女人们没有一个人动。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "……外乡人。钟母都只收人，不收钱。"
+        },
+        {
+          "text": "全村的人都看见了。从今往后，网角村的孩子会用你的名字吓唬弟弟妹妹。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "blackmailed",
+      "lines": [
+        {
+          "text": "赫达嘴里的海带掉了。她看着你，脸上的酱色一点点褪成灰白。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "……你要什么。"
+        },
+        {
+          "text": "你要的东西很简单：网角村以后的鱼获、钟税的钱箱、和伊尔莎——后天由赫达亲自送到钟底下。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "好。"
+        },
+        {
+          "text": "她答应得这么快，让你明白她这二十年其实一直在等有人来收这笔账。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "blackmail_failed",
+      "lines": [
+        {
+          "text": "赫达听完，忽然笑了，笑得海带渣喷了你一脸。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "喊啊！喊给全村听！我二十年都在等人喊！"
+        },
+        {
+          "text": "她一巴掌扇在你脸上，力气大得不像六十岁的人。巴尔托带着几个渔夫围了过来，你只好退出晒网场。"
+        },
+        {
+          "text": "从今往后，网角村的人看你的眼神，像看一条咬了人的狗。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "boats_burned_node",
+      "lines": [
+        {
+          "text": "柏油烧起来是蓝色的。一条，两条，十一条——网角村所有的船，在半夜里烧成了一排火把。"
+        },
+        {
+          "text": "全村人光着脚跑到码头上，没有人去救火。他们只是站着，看着。有个孩子哭了，被他娘捂住了嘴。"
+        },
+        {
+          "speaker": "赫达",
+          "portrait": "hedda.portrait",
+          "text": "……没有船，谁也走不了。你和钟母，想的是一样的事。"
+        },
+        {
+          "text": "海面上漂着烧黑的船板，一直漂到天亮。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_let_go",
+      "lines": [
+        {
+          "text": "你把那堆钱推回她面前，又从自己兜里摸出两个银币，放在最上面。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "……你不是钟母的人吗？"
+        },
+        {
+          "text": "她攥着钱跑了。你听见码头那边有人在喊船老大。"
+        },
+        {
+          "text": "钟母后天会少一个钟税。你得想好怎么跟她解释。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_ticket_sold",
+      "lines": [
+        {
+          "text": "你把她的三十八枚钱收进自己兜里，然后告诉她今晚哪条船会偷偷离港。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "……拿我的钱，卖我一条命。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "行。这笔买卖，我认。"
+        },
+        {
+          "text": "她空着手走了。你的钱袋重了一点，她的背影轻了一点。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "ilsa_dragged",
+      "lines": [
+        {
+          "text": "你一把攥住伊尔莎的手腕。她挣，咬，用补网的梭子扎你的手背。"
+        },
+        {
+          "text": "没有人帮她。赫达转过了身，补网的女人们低下了头。"
+        },
+        {
+          "text": "你把她关进了庙下面的石屋。后天大潮，她会在钟底下。"
+        },
+        {
+          "speaker": "伊尔莎",
+          "portrait": "ilsa.portrait",
+          "text": "说大声点！你说什么？我左边听不见！"
+        },
+        {
+          "text": "她一直在喊，直到你走远。"
+        }
+      ],
+      "next": "vil_after"
+    },
+    {
+      "id": "vil_after",
+      "lines": [
+        {
+          "text": "回到住处，伙伴们都听说了晒网场的事。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……伊尔莎教过我补网。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "ilsa_taken",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "那些船……老大，我小时候就住在一个渔村里。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "boats_burned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，你今天做的事，我会记一辈子。……是好的那种记。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "village_rallied",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "烧船？那不是打仗，那是屠户的活。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "boats_burned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "一个老太婆的钱箱。你可真行。",
+          "requires": [
+            {
+              "companion": "brom"
+            },
+            {
+              "flag": "village_robbed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你救了她。我看见了。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "ilsa_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "烧得真漂亮。蓝色的火，我都没见过。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "boats_burned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "一个老太婆的秘密，换一整个村子。合伙人，你学得真快。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "village_owned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "窗外，晒网场上的网还在风里飘，一片灰。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "after_back",
+          "text": "把今天的事咽下去。后天，大潮。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "village_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    }
+  ]
+}

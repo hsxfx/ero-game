@@ -1,0 +1,322 @@
+{
+  "id": "s02_isle",
+  "title": "沉钟岛",
+  "location": "sunken_bell_isle",
+  "art": "sunken_bell_isle.scene_bg",
+  "nodes": [
+    {
+      "id": "arrive",
+      "lines": [
+        {
+          "text": "网角村的码头是用沉船的龙骨搭的，每根木桩上都钉着一只小铃铛，没有一只在响。渔民们耳朵里塞着蜡，看你的眼神像看一条游错了海湾的鱼。"
+        },
+        {
+          "text": "村子背后是一道黑色的悬崖，崖顶有一座灰石头的庙。退潮的时候，崖下的海水里会露出另一座庙的屋顶——那座是沉下去的。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，盐雾港的事传到这儿了。有个渔妇冲你画了个护身符的手势——不知道是怕你，还是谢你。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，码头上那几个人一看见你手上的戒指，就把蜡往耳朵里塞得更深了。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "这座岛上没有鸟。你注意到了吗？一只都没有。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "没有酒馆。我数过了，一家都没有。这地方有毛病。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "海底下那座庙……要是有船撞上去，连个响都听不见。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "崖顶那座庙的屋脊上，挂的不是旭日，是一口倒着的钟。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……我在这里长大。别问。至少现在别问。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "妮克丝说完这句话，尾巴紧紧缠住了自己的脚踝，再没松开。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "风停了。那声钟鸣又从水底下传上来，比刚才近了一点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "arrive_insight",
+          "text": "[洞察] 别急着上岸。看看这些渔民塞着蜡的耳朵，到底在防什么。",
+          "check": {
+            "id": "chk_arrive_insight",
+            "skill": "insight",
+            "dc": 11,
+            "charmApplies": true,
+            "success": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "read_the_wax",
+                  "value": true
+                },
+                {
+                  "op": "modifier",
+                  "id": "isle_wary",
+                  "label": "读懂了蜡",
+                  "applies": "skill:insight",
+                  "value": 1,
+                  "duration": {
+                    "unit": "scene",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hub",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "arrive_walk",
+          "text": "踩着沉船龙骨走上岸。不管钟在防谁，它最好别防你。",
+          "goto": "hub"
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "lines": [
+        {
+          "text": "网角村的白天很安静。补网的梭子在响，剖鱼的刀在响，人不怎么说话。"
+        },
+        {
+          "text": "一个老渔夫拦住你，压低声音：「今年的钟税点了伊尔莎。后天退大潮，钟母要来领人。」",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "崖顶那座庙的门一直开着。有人说，钟母从不关门，因为没人敢不请自来。",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "潮水在礁石间进进退退，退下去的时候，水底下那座庙的屋顶就多露出一点。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub_marta",
+          "text": "爬上崖顶的三百级石阶，去见见那位「钟母」。",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": false
+            }
+          ],
+          "goto": "s03_marta:audience"
+        },
+        {
+          "id": "hub_nyx_confess",
+          "text": "妮克丝一个人坐在崖边，看着水底那座庙。去陪她坐一会儿。",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "flag": "nyx_arc_done",
+              "eq": false
+            },
+            {
+              "companion": "nyx"
+            }
+          ],
+          "hidden": true,
+          "goto": "s04_nyx:confess"
+        },
+        {
+          "id": "hub_nyx_pier",
+          "text": "码头尽头坐着一个紫皮肤的提夫林，冲你勾了勾手指，掌心燃着一簇紫火。",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "flag": "nyx_arc_done",
+              "eq": false
+            },
+            {
+              "companion": "nyx",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s04_nyx:pier"
+        },
+        {
+          "id": "hub_village",
+          "text": "去村子中间的晒网场。今年的钟税，叫伊尔莎。",
+          "requires": [
+            {
+              "flag": "village_done",
+              "eq": false
+            }
+          ],
+          "goto": "s05_village:square"
+        },
+        {
+          "id": "hub_wren_night",
+          "text": "夜里醒来，葳恩的铺位空着。窗外，潮线那里站着一个人影。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "nyx_arc_done",
+              "eq": true
+            },
+            {
+              "flag": "wren_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:wren_tide"
+        },
+        {
+          "id": "hub_nyx_night",
+          "text": "妮克丝在你门缝底下塞了一张纸，纸上的字是用紫火烫出来的：「今晚，谈一份合同。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_arc_done",
+              "eq": true
+            },
+            {
+              "flag": "nyx_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:nyx_contract"
+        },
+        {
+          "id": "hub_nyx_tempt",
+          "text": "你的窗台上，有一簇紫火在等你开窗。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            },
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_refused_pact",
+              "eq": true
+            },
+            {
+              "flag": "nyx_night_done",
+              "eq": false
+            }
+          ],
+          "goto": "s06_night:nyx_tempt"
+        },
+        {
+          "id": "hub_tide",
+          "text": "后天到了。大潮正在退，水底那座庙的门露出了海面。系紧靴子。",
+          "requires": [
+            {
+              "flag": "met_marta",
+              "eq": true
+            },
+            {
+              "flag": "nyx_arc_done",
+              "eq": true
+            }
+          ],
+          "goto": "s07_bell:approach"
+        }
+      ]
+    }
+  ]
+}

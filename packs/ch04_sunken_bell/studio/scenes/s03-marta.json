@@ -1,0 +1,593 @@
+{
+  "id": "s03_marta",
+  "title": "钟母",
+  "location": "cliff_temple",
+  "art": "cliff_temple.scene_bg",
+  "nodes": [
+    {
+      "id": "audience",
+      "lines": [
+        {
+          "text": "三百级石阶，每一级都被人的膝盖磨得发亮。崖顶的庙里没有神像，只有一口倒挂的铜钟模子，和一个跪在模子底下的女人。"
+        },
+        {
+          "text": "她摇了一下腰间的手铃，才转过身来。银白的短发贴着头皮，十根手指缠着褪色的蓝布。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小羊，你爬得很稳。坐吧，地上凉，垫个蒲团。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "……小七。"
+        },
+        {
+          "text": "妮克丝站在你身后，一动不动。她的尾巴尖在发抖。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "你回家了。我替你留着饭。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "盐雾港的潮主栽在你手里。我不替她难过——她不信钟，只信潮。潮会退，钟不会。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "你身上有黑潮号的盐味。潮主的人，我向来欢迎。只要你也愿意听钟。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "今年的钟税，是网角村的伊尔莎。后天大潮，替我把她领上来。再把你从渡口、从港口一路带来的那些石头，献给钟。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "作为回报——钟响的时候，全岛的人都会低头。包括你的敌人。"
+        },
+        {
+          "text": "她又摇了一下手铃。整座庙嗡的一声，你的牙根都在发酸。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aud_refuse",
+          "text": "站起来，把蒲团踢开：「我不领人，也不听钟。后天我会来——来砸了它。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "met_marta",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 5
+            },
+            {
+              "op": "relationship",
+              "npc": "marta",
+              "delta": -5
+            },
+            {
+              "op": "flag",
+              "id": "marta_hostile",
+              "value": true
+            }
+          ],
+          "goto": "aud_refused"
+        },
+        {
+          "id": "aud_accept",
+          "text": "在蒲团上跪直：「后天，伊尔莎会在钟底下。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "met_marta",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "marta_job",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "marta",
+              "delta": 3
+            }
+          ],
+          "goto": "aud_accepted"
+        },
+        {
+          "id": "aud_balance",
+          "text": "[说服·道德骰] 「钟母，你挑了三十年人。说说看，你是怎么挑的。」",
+          "check": {
+            "id": "chk_marta_bargain",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "marta",
+            "moralDie": {
+              "weight": 1,
+              "lean": "neutral"
+            },
+            "branches": {
+              "good": {
+                "goto": "aud_refused",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "hero"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_marta",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_hedda_secret",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "aud_grey",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "met_marta",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_hedda_secret",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "aud_accepted",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "villain"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "met_marta",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "marta_job",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_hedda_secret",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "aud_threat",
+          "text": "[威吓] 一把扯断她腰间的铁链，把手铃攥在手心：「现在，谁该低头？」",
+          "check": {
+            "id": "chk_marta_threat",
+            "skill": "intimidation",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "marta",
+            "success": {
+              "goto": "aud_flinch",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "path",
+                  "value": "hero"
+                },
+                {
+                  "op": "flag",
+                  "id": "met_marta",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "marta_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": 2
+                },
+                {
+                  "op": "flag",
+                  "id": "knows_bell_crack",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "aud_thrown",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "met_marta",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "marta_hostile",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "renown",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aud_refused",
+      "lines": [
+        {
+          "text": "玛尔塔没有生气。她只是看着你，像看一只跳出羊圈的羊。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "好。钟会记住你的声音。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小七，你也要跟着这只小羊走吗？……没关系。钟也记得你。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "你转身下石阶的时候，背后又响了一声手铃。很轻，像在数数。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_accepted",
+      "lines": [
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "好小羊。"
+        },
+        {
+          "text": "她伸出缠着蓝布的手，在你额头上点了一下。指尖冰凉，带着铜锈的味道。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "后天，钟会为你响一次。"
+        },
+        {
+          "text": "她转向妮克丝，声音更柔了：「小七，你带回来的这只羊，很好。」妮克丝笑了，笑得很甜，指甲却掐进了自己的掌心。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "text": "崖下的海浪拍着礁石，一下，一下。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_grey",
+      "lines": [
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "怎么挑？听钟。"
+        },
+        {
+          "text": "她慢慢地说：第一年，网角村的村长赫达自己上了这三百级台阶，报了她丈夫的名字——换她儿子不被选上。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "全村都以为是钟点的名。我从没说破。你看，小羊，钟不挑人。是人挑人。"
+        },
+        {
+          "text": "她又摇了一下手铃，像是在给这个秘密上锁。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_flinch",
+      "lines": [
+        {
+          "text": "手铃在你掌心里震个不停，烫得像一块炭。玛尔塔第一次往后退了半步。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "……放下它，小羊。"
+        },
+        {
+          "text": "你看见了：铃舌上有一道细细的裂纹。钟母的钟，也会裂。"
+        },
+        {
+          "text": "你把手铃扔还给她。她接住了，却没有再摇。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_thrown",
+      "lines": [
+        {
+          "text": "你的手刚碰到铁链，两个披灰袍的信徒就从柱子后面扑了出来，一左一右架住你。"
+        },
+        {
+          "text": "他们把你的靴子脱下来扔下悬崖，然后让你光着脚，一级一级走完那三百级石阶。每一级上都跪着一个信徒，每一个都在笑。"
+        },
+        {
+          "text": "到了崖底，整个网角村都看见了你流血的脚底板。至少你还活着。"
+        }
+      ],
+      "next": "aud_after"
+    },
+    {
+      "id": "aud_after",
+      "lines": [
+        {
+          "text": "回到网角村，伙伴们各有各的脸色。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "那个女人看人的样子，像在看一块肉。你没有点头，很好。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你跪下去了。……我记住了。",
+          "requires": [
+            {
+              "companion": "lyria"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "一个老太婆，一个铃铛，一庙子人跪着。我宁可回斗坑。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "后天大潮。水底那座庙，船进得去。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你在那口钟面前跪下了。我的誓约，不向倒挂的钟低头。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……她叫我小七。我已经十年没听过这个名字了。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大，那个铃铛一响，我脑子里就有个声音问我：「你侍奉谁？」……我回答得很快。别问我回答了什么。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "崖顶又传来一声手铃。全村的人都停下了手里的活，低了一下头。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aft_go",
+          "text": "甩掉耳朵里那声铃响，回到晒网场的鱼腥味里。",
+          "requires": [
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_isle:hub"
+        },
+        {
+          "id": "aft_go_hero",
+          "text": "拍拍阿尔蒂娜的盾：「后天，我们一起去砸钟。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "s02_isle:hub"
+        },
+        {
+          "id": "aft_go_aldina_leaves",
+          "text": "看着阿尔蒂娜背起盾，沿着码头走远。你没有叫住她。",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch4",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -2
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    }
+  ]
+}

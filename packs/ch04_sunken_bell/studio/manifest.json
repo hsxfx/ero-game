@@ -1,0 +1,146 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch04_sunken_bell",
+  "version": "0.1.0",
+  "title": "第四章：沉钟岛",
+  "description": "承接第三章六种结局。出海三天，抵达一座没有钟楼却有钟声的黑岛。钟母玛尔塔每年大潮领走一个钟税，妮克丝的真名铸在她的钟里。砸钟、夺钟，还是替钟母摇铃，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_recap",
+    "node": "start"
+  },
+  "authors": [
+    "ero-game chapter 4 (Studio export)"
+  ],
+  "chapter": {
+    "id": "ch04",
+    "endingFlag": "chapter4_ending",
+    "requiredBeatKinds": [
+      "debut",
+      "hook",
+      "branch",
+      "nsfw",
+      "climax"
+    ],
+    "factions": [
+      {
+        "id": "net_village",
+        "role": "town",
+        "name": "网角村",
+        "initial": 0,
+        "description": "沉钟岛上的渔村，二十年来每年交一个钟税。英雄线的「声望」。"
+      },
+      {
+        "id": "old_god_cult",
+        "role": "underworld",
+        "name": "林中古神教团",
+        "initial": 0,
+        "description": "钟母玛尔塔主持的教团，用铸进钟里的名字驱使人。恶徒线的「恶名」。"
+      }
+    ],
+    "map": {
+      "size": [
+        1280,
+        720
+      ],
+      "spawn": [
+        640,
+        600
+      ],
+      "background": "sunken_bell_isle.scene_bg",
+      "background_color": "#1a2024",
+      "hotspots": [
+        {
+          "id": "isle_hub",
+          "label": "网角村码头",
+          "rect": [
+            540,
+            260,
+            200,
+            120
+          ],
+          "node": "s02_isle:hub",
+          "kind": "object",
+          "color": "#8a9aa6",
+          "requiresSeen": true,
+          "requires": [
+            {
+              "flag": "chapter4_ending",
+              "eq": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "continues": {
+    "pack": "ch03_saltmist_harbor",
+    "studio": "../../ch03_saltmist_harbor/studio",
+    "characters": [
+      "pc_default",
+      "wren",
+      "lyria",
+      "brom",
+      "aldina",
+      "nyx",
+      "ivette"
+    ],
+    "flags": [
+      "path",
+      "chapter1_ending",
+      "chapter2_ending",
+      "chapter3_ending",
+      "companion_chosen",
+      "lyria_betrayed",
+      "aldina_sworn",
+      "nyx_pact",
+      "brom_lover",
+      "ivette_joined",
+      "wren_bonded",
+      "wren_left",
+      "owes_mordrey",
+      "brom_found",
+      "brom_declined",
+      "brom_took_money",
+      "karan_fate",
+      "selin_lover",
+      "vessa_lover",
+      "owes_vessa",
+      "vessa_deposed",
+      "aldina_left_ch3"
+    ]
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "../../ch01_elven_border_tavern/studio/rules/resources.json",
+    "characters": [
+      "characters/npc-marta.json",
+      "characters/npc-hedda.json",
+      "characters/npc-ilsa.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-bell-temple.json",
+      "encounters/enc-village-militia.json"
+    ],
+    "scenes": [
+      "scenes/s01-recap.json",
+      "scenes/s02-isle.json",
+      "scenes/s03-marta.json",
+      "scenes/s04-nyx.json",
+      "scenes/s05-village.json",
+      "scenes/s06-night.json",
+      "scenes/s07-bell.json",
+      "scenes/s08-lowtide.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "../art/art_slots.json",
+    "moralDie": "../../ch01_elven_border_tavern/studio/rules/moral-die.json",
+    "items": "items.json"
+  },
+  "attribution": "../ATTRIBUTION.md"
+}

@@ -1,0 +1,759 @@
+{
+  "id": "s01_recap",
+  "title": "前情：出海",
+  "location": "open_sea",
+  "art": "open_sea.scene_bg",
+  "nodes": [
+    {
+      "id": "start",
+      "lines": [
+        {
+          "text": "第四章 · 沉钟岛"
+        },
+        {
+          "text": "出港第三天，海水从灰绿变成墨蓝。船头劈开的浪花里，偶尔翻上来一条死鱼，眼睛是白的。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "start_imported",
+          "text": "盐雾港那个退潮的清晨，你记得船开时谁在甲板上。",
+          "requires": [
+            {
+              "flag": "ch03_imported",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup"
+        },
+        {
+          "id": "start_recap",
+          "text": "回想盐雾港的那个清晨……",
+          "requires": [
+            {
+              "flag": "ch03_imported",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "recap"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "lines": [
+        {
+          "text": "你没有读取第三章的存档。离开盐雾港的时候，事情是怎么收场的？"
+        },
+        {
+          "text": "（这只决定第四章的起点；选择会写进本章的旗标。）"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_freed",
+          "text": "维萨进了港务厅的地牢，赛琳在本子上画了一个大圈。（英雄·港口重见天光）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "hero_harbor_freed"
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "recap_fled",
+          "text": "黑潮号是你的了，潮主逃进了雾里。（英雄·船沉了，人跑了）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "hero_vessa_fled"
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "recap_lost",
+          "text": "你在灯塔底下的礁石上醒来，那条黑船已经走远。（英雄·来日再算）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "hero"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "hero_ship_lost"
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "recap_heir",
+          "text": "维萨把贝壳戒指换到了你的食指上。（恶徒·潮主的继承人）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "villain_tide_heir"
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "recap_usurper",
+          "text": "维萨被绑在她自己的舵轮上，看着你接过她的船。（恶徒·新潮主）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "villain_tide_usurper"
+            },
+            {
+              "op": "flag",
+              "id": "vessa_deposed",
+              "value": true
+            }
+          ],
+          "goto": "recap_wren"
+        },
+        {
+          "id": "recap_debt",
+          "text": "你从港务厅的地牢里出来，背着两个人的账。（恶徒·一身债）",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "flag",
+              "id": "chapter3_ending",
+              "value": "villain_harbor_debt"
+            },
+            {
+              "op": "flag",
+              "id": "owes_vessa",
+              "value": true
+            }
+          ],
+          "goto": "recap_wren"
+        }
+      ]
+    },
+    {
+      "id": "recap_wren",
+      "lines": [
+        {
+          "text": "葳恩呢？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_wren_bonded",
+          "text": "她在你的铺位边上打地铺。侍从约，她一个字都没改过。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_bonded",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        },
+        {
+          "id": "recap_wren_stayed",
+          "text": "她还在。钱袋还是她管，嘴还是那么碎。",
+          "goto": "recap_companion"
+        },
+        {
+          "id": "recap_wren_left",
+          "text": "她早就走了。上一次见她，是在渡口往北的船上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_left",
+              "value": true
+            }
+          ],
+          "goto": "recap_companion"
+        }
+      ]
+    },
+    {
+      "id": "recap_companion",
+      "lines": [
+        {
+          "text": "除了葳恩，还有谁跟你上了这条船？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_lyria",
+          "text": "莉瑞娅。她在桅杆顶上练习迎风射箭，射丢了十一支。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "lyria"
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_brom",
+          "text": "布洛姆。他在货舱里，用卡兰那件事换来的沉默喝酒。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "brom"
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_ivette",
+          "text": "伊薇特。她终于见到了没有对岸的河，晕船晕了两天。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "ivette"
+            },
+            {
+              "op": "flag",
+              "id": "ivette_joined",
+              "value": true
+            }
+          ],
+          "goto": "recap_extra"
+        },
+        {
+          "id": "recap_alone",
+          "text": "没有别人。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": ""
+            }
+          ],
+          "goto": "recap_extra"
+        }
+      ]
+    },
+    {
+      "id": "recap_extra",
+      "lines": [
+        {
+          "text": "还有一个人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "recap_aldina",
+          "text": "阿尔蒂娜。她每天清晨在船头晨祷，祷词里有你的名字。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "aldina_sworn",
+              "value": true
+            }
+          ],
+          "goto": "regroup"
+        },
+        {
+          "id": "recap_nyx",
+          "text": "妮克丝。契约还在。她说海上的风，闻起来像一份没签完的合同。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            }
+          ],
+          "goto": "regroup"
+        },
+        {
+          "id": "recap_no_extra",
+          "text": "不，没有了。",
+          "goto": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "regroup",
+      "lines": [
+        {
+          "text": "船舱里一股柏油、湿绳子和咸鱼干的味道，舱壁上挂着的马灯跟着浪一起晃。"
+        },
+        {
+          "text": "你数了数身边的人。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_lyria",
+          "text": "莉瑞娅在擦弓弦，抬眼看了你一下，又低下头。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_lyria_gone",
+          "text": "莉瑞娅的铺位空着。她没有原谅你。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "lyria"
+            },
+            {
+              "flag": "lyria_betrayed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_brom",
+          "text": "布洛姆的鼾声从货舱里传上来。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "brom"
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "brom"
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_brom_gone",
+          "text": "布洛姆的铺位上只剩一圈酒渍。他拿着卡兰的钱走了。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "brom"
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_ivette",
+          "text": "伊薇特趴在船舷上，脸色发青，还在骂海。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": "ivette"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "ivette"
+            }
+          ],
+          "goto": "regroup_brom"
+        },
+        {
+          "id": "rg_none",
+          "text": "舱里只有你和那盏晃个不停的马灯。",
+          "requires": [
+            {
+              "flag": "companion_chosen",
+              "eq": ""
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_brom"
+        }
+      ]
+    },
+    {
+      "id": "regroup_brom",
+      "lines": [
+        {
+          "text": "货舱里传来酒坛子磕碰的声音。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rgb_pit",
+          "text": "是布洛姆。盐雾港的斗坑之后，他就一直跟着你。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_declined",
+              "eq": false
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "brom"
+            }
+          ],
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_declined",
+          "text": "是老鼠。布洛姆留在了盐雾港的斗坑里。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_declined",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_took",
+          "text": "是老鼠。布洛姆拿了卡兰的钱，没上这条船。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": true
+            },
+            {
+              "flag": "brom_took_money",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        },
+        {
+          "id": "rgb_none",
+          "text": "是浪。浪把船底的压舱石推来推去。",
+          "requires": [
+            {
+              "flag": "brom_found",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_wren"
+        }
+      ]
+    },
+    {
+      "id": "regroup_wren",
+      "lines": [
+        {
+          "text": "有人替你把湿透的靴子摆到了马灯底下烤。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rgw_bonded",
+          "text": "是葳恩。她把靴子摆得整整齐齐，鞋尖朝着你的铺位。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_bonded",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            }
+          ],
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_stayed",
+          "text": "是葳恩。她一边摆一边抱怨你的靴子比咸鱼还臭。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": false
+            },
+            {
+              "flag": "wren_bonded",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_aldina"
+        },
+        {
+          "id": "rgw_left",
+          "text": "是你自己。从前这种事都是葳恩干的。",
+          "requires": [
+            {
+              "flag": "wren_left",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "wren"
+            }
+          ],
+          "goto": "regroup_aldina"
+        }
+      ]
+    },
+    {
+      "id": "regroup_aldina",
+      "lines": [
+        {
+          "text": "甲板上有人在晨祷。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_aldina",
+          "text": "阿尔蒂娜跪在船头，旭日纹的盾立在身前。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": false
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rg_no_aldina",
+          "text": "是水手在对着海念平安经。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rg_aldina_left",
+          "text": "是水手在念经。阿尔蒂娜的誓约，早就不跟你走了。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        },
+        {
+          "id": "rg_aldina_vill",
+          "text": "是水手在念经。阿尔蒂娜的誓约，不给戴贝壳戒指的人。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            },
+            {
+              "flag": "aldina_left_ch3",
+              "eq": false
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "goto": "regroup_nyx"
+        }
+      ]
+    },
+    {
+      "id": "regroup_nyx",
+      "lines": [
+        {
+          "text": "桅杆顶上，有什么东西在哼一支走调的歌。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rg_nyx",
+          "text": "妮克丝坐在横桁上晃着腿，尾巴尖卷着一只海鸥的羽毛：「合伙人，前面那座岛在叫我的名字。」",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "bell_cut"
+        },
+        {
+          "id": "rg_no_nyx",
+          "text": "是桅顶望风的水手。他忽然不唱了，指着前方。",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "bell_cut"
+        },
+        {
+          "id": "rg_nyx_hero",
+          "text": "是桅顶望风的水手。他忽然不唱了，指着前方。",
+          "requires": [
+            {
+              "flag": "nyx_pact",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "bell_cut"
+        }
+      ]
+    },
+    {
+      "id": "bell_cut",
+      "lines": [
+        {
+          "text": "海平线上浮出一座黑色的岛，形状像一只倒扣的钟。风从那边吹过来，带着一声极低、极长的钟鸣——可你分明看见，岛上没有钟楼。"
+        },
+        {
+          "text": "船老大往耳朵里塞了两团蜡，冲你比了个手势：沉钟岛。"
+        }
+      ],
+      "next": "s02_isle:arrive"
+    }
+  ]
+}

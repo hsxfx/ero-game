@@ -1,0 +1,67 @@
+{
+  "id": "marta",
+  "kind": "npc",
+  "name": "「钟母」玛尔塔",
+  "aliases": [
+    "玛尔塔",
+    "钟母"
+  ],
+  "age": 58,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "林中古神教团在沉钟岛的主祭，成年人类女性，五十八岁。瘦高，银白的头发剪得极短，贴着头皮，眼角的皱纹很深却很柔和。灰白麻布长袍，腰间一圈细铁链挂着一只黄铜手铃，十指都缠着褪色的蓝布条。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "cropped_silver_hair",
+      "grey_robe",
+      "brass_handbell",
+      "priestess",
+      "antagonist"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 9,
+    "dex": 11,
+    "con": 12,
+    "int": 15,
+    "wis": 17,
+    "cha": 16
+  },
+  "ac": 12,
+  "hp": 33,
+  "skills": [
+    "insight",
+    "religion",
+    "persuasion",
+    "deception"
+  ],
+  "personality": "三十年前从奴隶贩子手里买下七个提夫林孩子，把他们的真名铸进沉钟，养成教团的「手」。妮克丝是第七个。她真心爱他们，就像牧人爱羊：喂饱、护着、在该剪毛的时候剪毛。从不提高声音，每句要紧的话前先摇一下手铃。",
+  "voice": {
+    "style": "轻、柔、慢，叫谁都是「小羊」，叫妮克丝「小七」。",
+    "samples": [
+      "钟响的时候，每个人都会想起自己欠了谁。",
+      "小七，你的尾巴又在打结了。过来，我替你理一理。"
+    ]
+  },
+  "desires": [
+    "钟声永远响下去",
+    "把小七领回羊圈",
+    "一个比小七更听话的「手」"
+  ],
+  "artSlots": [
+    "marta.portrait",
+    "marta.full"
+  ],
+  "tags": [
+    "antagonist",
+    "old_god_cult"
+  ],
+  "values": {
+    "good_evil": -1,
+    "law_chaos": 1
+  }
+}

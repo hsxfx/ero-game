@@ -1,0 +1,1488 @@
+{
+  "id": "s06_night",
+  "title": "沉钟岛之夜",
+  "location": "isle_night",
+  "art": "sunken_bell_isle.scene_bg.night",
+  "nodes": [
+    {
+      "id": "wren_tide",
+      "nsfw": {
+        "beat": "nsfw_wren_oath",
+        "tags": [
+          "devotion",
+          "service",
+          "tender"
+        ]
+      },
+      "lines": [
+        {
+          "text": "潮线上，葳恩光着脚站在没过脚踝的海水里，睡衣被浪打湿了半截。她面朝大海，一动不动。"
+        },
+        {
+          "text": "水底传来一声钟鸣，很低。她的肩膀跟着抖了一下。"
+        },
+        {
+          "text": "你喊她的名字。喊到第三声，她才回过头，眼神慢慢聚起来。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……老大？我怎么在这儿。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我梦见那口钟了。它问我：「你侍奉谁？」我说了你的名字。它又问：「为什么？」……我答不上来。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "侍从约是我自己签的。今晚，我想自己再签一次——用我的方式。你要是想要我，就说；我说「钱袋」，你就停，你说，我也停。",
+          "requires": [
+            {
+              "relationship": "wren",
+              "gte": 5
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……要是不想，就把你的斗篷给我。算你收下了我的誓。",
+          "requires": [
+            {
+              "relationship": "wren",
+              "gte": 5
+            }
+          ]
+        },
+        {
+          "text": "又一个浪打上来，打湿了你们两个人的膝盖。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w_yes",
+          "text": "解开斗篷，披在她湿透的肩上，然后把她拉进怀里：「我想要你。用你的方式。」",
+          "requires": [
+            {
+              "relationship": "wren",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "wren_devoted",
+              "value": true
+            }
+          ],
+          "goto": "wren_night",
+          "role": "accept"
+        },
+        {
+          "id": "w_ask",
+          "text": "[说服] 把她从水里抱上岸：「葳恩。今晚，我想要你——不是侍从，是你。」",
+          "requires": [
+            {
+              "relationship": "wren",
+              "lte": 4
+            }
+          ],
+          "check": {
+            "id": "chk_wren_ask",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "target": "wren",
+            "success": {
+              "goto": "wren_yes_node",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "wren_not_yet",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "wren",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "wren_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "w_oath",
+          "text": "把斗篷披在她肩上，单膝跪在海水里：「你的誓，我收下。我的，也给你。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "wren_oath_renewed",
+              "value": true
+            }
+          ],
+          "goto": "wren_oath_node",
+          "role": "alternate"
+        },
+        {
+          "id": "w_release",
+          "text": "握住她冰凉的手：「侍从约，今晚解除。你不欠我什么，从来都不欠。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "wren_freed",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            }
+          ],
+          "goto": "wren_release_node",
+          "role": "refuse"
+        },
+        {
+          "id": "w_no",
+          "text": "把她领回岸上，替她擦干脚：「今晚不行。你刚从钟的梦里醒过来。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "wren_turned_down",
+              "value": true
+            }
+          ],
+          "goto": "wren_no_node",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "wren_yes_node",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "flag",
+          "id": "wren_devoted",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "wren",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "text": "她愣住了，海水从她的发梢滴下来。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你问的？你亲口问的？"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "好。规矩不变：我说「钱袋」，你就停。"
+        },
+        {
+          "text": "她笑了，笑得眼眶发红。"
+        }
+      ],
+      "next": "wren_night"
+    },
+    {
+      "id": "wren_night",
+      "art": "wren_oath_night.cg",
+      "nsfw": {
+        "beat": "nsfw_wren_oath",
+        "tags": [
+          "devotion",
+          "service",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她跪下来替你解靴带，就像三年前签约那天一样——只是这一次，解完了，她没有站起来，而是抬头看着你，等你说「谢谢」。"
+        },
+        {
+          "text": "你说了。她让你说了很多遍。侍奉和回报，是她的游戏，规则由她定，你只需要每一步都看着她的眼睛。"
+        },
+        {
+          "text": "后来她蜷在你的斗篷里，听着外面的潮声。水底的钟又响了一下，她没有发抖。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "它又问了。这回我答上来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wren_night_back",
+          "text": "天亮前把她叫醒：「钱袋呢？」她把钱袋拍在你胸口。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "wren_vow",
+              "label": "葳恩守着你的背后",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_not_yet",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……不是今晚。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "那口钟还在我脑子里响。我想等它闭嘴了，再听你说这句话。"
+        },
+        {
+          "text": "她攥着你的袖子，攥了很久才松开。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "not_yet_back",
+          "text": "陪她在潮线上坐到天亮，替她挡着风。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_oath_node",
+      "lines": [
+        {
+          "text": "她看着跪在海水里的你，好一会儿没说话。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……你这样，钟会吃醋的。"
+        },
+        {
+          "text": "她把你的斗篷裹紧，额头抵着你的额头。浪一下一下打上来，你们谁都没动。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "oath_back",
+          "text": "牵着她的手走回村子。她一路都没松手。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "wren_vow",
+              "label": "葳恩守着你的背后",
+              "applies": "ac",
+              "value": 1,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_release_node",
+      "lines": [
+        {
+          "text": "她的手在你掌心里僵了一下。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "……解除？"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "你是想让我自由，我知道。可你没问过我，想不想要这种自由。"
+        },
+        {
+          "text": "她把手抽了回去，自己走上了岸。走了几步，又停下来。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我还会跟着你。以我自己的名义。……只是钱袋，你自己管吧。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "release_back",
+          "text": "看着她湿漉漉的背影走远。你做了对的事，可心里空了一块。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "wren_no_node",
+      "lines": [
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "嗯。……也对。"
+        },
+        {
+          "text": "她让你替她擦干脚，乖得不像她。"
+        },
+        {
+          "text": "回去的路上她一直在念叨伊尔莎补网的手艺有多烂，念叨到住处门口，才小声说了一句「谢谢」。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "no_back",
+          "text": "替她掖好被角，回自己的铺位。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "wren_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_contract",
+      "nsfw": {
+        "beat": "nsfw_nyx_contract",
+        "tags": [
+          "power_play",
+          "contract",
+          "nyx_leads"
+        ]
+      },
+      "lines": [
+        {
+          "text": "妮克丝住的那间屋子没点灯，只有空气里浮着的一行行紫火字，把墙壁照成淡紫色。她靠在床头，尾巴尖在床单上画圈。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合同。你签过我一份了，今晚这份不一样。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "条款很简单：今晚我领。你想停，就说「灰烬」，火立刻灭，我也立刻停。",
+          "requires": [
+            {
+              "relationship": "nyx",
+              "gte": 5
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "不想签这一份，我还有另一份——赌牌，赌秘密，输的人回答一个问题。两份我都喜欢。",
+          "requires": [
+            {
+              "relationship": "nyx",
+              "gte": 5
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你要是想要点别的，就自己开口。我听着。",
+          "requires": [
+            {
+              "relationship": "nyx",
+              "lte": 4
+            }
+          ]
+        },
+        {
+          "text": "一行紫火字飘到你面前，停住。最后一行是空的，等着你的名字。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "n_yes",
+          "text": "用手指在那行空白上写下你的名字：「今晚你领。」",
+          "requires": [
+            {
+              "relationship": "nyx",
+              "gte": 5
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 4
+            },
+            {
+              "op": "flag",
+              "id": "nyx_lover",
+              "value": true
+            }
+          ],
+          "goto": "nyx_night",
+          "role": "accept"
+        },
+        {
+          "id": "n_ask",
+          "text": "[说服] 坐到她床边：「妮克丝。我想要你。合同你来写。」",
+          "requires": [
+            {
+              "relationship": "nyx",
+              "lte": 4
+            }
+          ],
+          "check": {
+            "id": "chk_nyx_ask",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "nyx_yes_node",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "nyx_not_yet",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -1
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_asked_no",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "n_lead",
+          "text": "[欺瞒] 把那行紫火拨回去，改了一个字：「今晚我领。」",
+          "check": {
+            "id": "chk_nyx_lead",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "nyx_night_lead",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_lover",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "nyx_counter",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "n_cards",
+          "text": "从她床头摸出一副牌：「赌秘密。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "knows_bell_crack",
+              "value": true
+            }
+          ],
+          "goto": "nyx_cards",
+          "role": "alternate"
+        },
+        {
+          "id": "n_refuse",
+          "text": "「今晚不签。」把那行字吹散。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "nyx_spurned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "bell_warned",
+              "value": true
+            }
+          ],
+          "goto": "nyx_refused_node",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "nyx_yes_node",
+      "onEnter": [
+        {
+          "op": "stat",
+          "target": "stamina",
+          "delta": -2
+        },
+        {
+          "op": "stat",
+          "target": "morality",
+          "delta": -2
+        },
+        {
+          "op": "flag",
+          "id": "nyx_lover",
+          "value": true
+        },
+        {
+          "op": "relationship",
+          "npc": "nyx",
+          "delta": 2
+        }
+      ],
+      "lines": [
+        {
+          "text": "她挑起一边眉毛，紫火在她瞳孔里跳了一下。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你开口了。好。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "条款照旧：我领。说「灰烬」，火就灭。"
+        },
+        {
+          "text": "她伸出一根手指，在你手背上烫了一个小小的签名。"
+        }
+      ],
+      "next": "nyx_night"
+    },
+    {
+      "id": "nyx_night",
+      "art": "nyx_contract_night.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_contract",
+        "tags": [
+          "power_play",
+          "nyx_leads",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她领得很慢，像在一条一条念合同。每念一条，就停下来等你点头；你点了头，她才往下念。紫火在墙上烧出你们的影子，影子比人还要放肆。"
+        },
+        {
+          "text": "后半夜，火字一行一行熄灭了。她的尾巴缠在你手腕上，松松地，像一个随时可以解开的结。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "三十年，我第一次签一份不用钟作保的合同。……你别笑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_night_back",
+          "text": "没有笑。替她把乱了的头发拨到角后面。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "nyx_spark",
+              "label": "妮克丝的紫火",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_night_lead",
+      "art": "nyx_contract_night.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_contract",
+        "tags": [
+          "power_play",
+          "pc_leads",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她看着那个被你改掉的字，看了很久，忽然大笑起来。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "好。今晚你领。「灰烬」还算数。"
+        },
+        {
+          "text": "你领。她让你知道，她是真想看看你能把这份合同写到哪一页。天亮的时候，墙上还剩一行没熄的火字：「续约。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lead_back",
+          "text": "把那行字吹灭，留给下一次。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            },
+            {
+              "op": "modifier",
+              "id": "nyx_spark",
+              "label": "妮克丝的紫火",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_counter",
+      "nsfw": {
+        "beat": "nsfw_nyx_contract",
+        "tags": [
+          "power_play",
+          "contract"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "改合同？在我的火面前？"
+        },
+        {
+          "text": "她一挥手，你改的那个字就烧没了。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "我领，或者不签。或者打牌。你挑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "counter_yes",
+          "text": "把手伸给她：「……你领。」",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "nyx_lover",
+              "value": true
+            }
+          ],
+          "goto": "nyx_night",
+          "role": "accept"
+        },
+        {
+          "id": "counter_cards",
+          "text": "「打牌。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "knows_bell_crack",
+              "value": true
+            }
+          ],
+          "goto": "nyx_cards",
+          "role": "alternate"
+        },
+        {
+          "id": "counter_refuse",
+          "text": "「那就都不签了。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -2
+            },
+            {
+              "op": "flag",
+              "id": "nyx_spurned",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "bell_warned",
+              "value": true
+            }
+          ],
+          "goto": "nyx_refused_node",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "nyx_cards",
+      "lines": [
+        {
+          "text": "你们赌到后半夜。她出老千，你也出；她发现了，笑得从床上滚下来。"
+        },
+        {
+          "text": "你赢了一个问题。你问她，那口钟怕什么。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "怕裂。钟壁上有一道三十年前铸的时候留下的砂眼，在第七个名字下面。打那儿，钟就哑。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……我把这个告诉你，合同上可没写。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cards_back",
+          "text": "把赢来的秘密揣进怀里，把输掉的铜子留在她枕头边。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_not_yet",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "不。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "不是不想。是今晚满脑子都是那口钟，我领不好。我不做领不好的事。"
+        },
+        {
+          "text": "她把一行火字塞进你手心：「改天。我欠你一次。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_not_yet_back",
+          "text": "握着那行慢慢熄灭的火字，回自己屋里。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_refused_node",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……行。"
+        },
+        {
+          "text": "她没再说话。紫火一行一行灭了，屋里黑下来。"
+        },
+        {
+          "text": "天亮前你听见她出了门，往崖顶的方向去了。回来的时候，她身上有庙里的香灰味——她一个人去探了路，被看见了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "nyx_refused_back",
+          "text": "你知道，钟母现在知道你们要来了。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt",
+      "nsfw": {
+        "beat": "nsfw_nyx_tempt",
+        "tags": [
+          "seduction",
+          "bargain",
+          "temptation"
+        ]
+      },
+      "lines": [
+        {
+          "text": "你推开窗。妮克丝坐在窗台上，背靠着窗框，一条腿曲着，尾巴垂在屋里，尾尖在你的床单上轻轻敲。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "英雄。最后一次开价。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "今晚陪我，明早签约，后天我们一起掀了钟母的庙。你得到一座岛，我得到我的名字。公平。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "不想签，也可以只陪我喝一杯。或者——关窗。你知道关窗意味着什么。"
+        },
+        {
+          "text": "她晃了晃手里的酒瓶。月光照在她的角上，亮得像刀。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "t_yes",
+          "text": "把她从窗台上拉进来：「今晚陪你。明早，签。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_signed_ch4",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "marta"
+            },
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "nyx_lover",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "nyx_tempt_night",
+          "role": "accept"
+        },
+        {
+          "id": "t_ask",
+          "text": "[说服] 「我要你。不要契约。」",
+          "check": {
+            "id": "chk_tempt_ask",
+            "skill": "persuasion",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "nyx_tempt_free",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_lover",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "nyx_tempt_counter",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -1
+                }
+              ]
+            }
+          },
+          "role": "accept"
+        },
+        {
+          "id": "t_wine",
+          "text": "接过酒瓶，在窗台另一边坐下：「只喝酒。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "knows_bell_crack",
+              "value": true
+            }
+          ],
+          "goto": "nyx_tempt_wine",
+          "role": "alternate"
+        },
+        {
+          "id": "t_close",
+          "text": "「晚安，妮克丝。」把窗关上。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -3
+            },
+            {
+              "op": "flag",
+              "id": "bell_warned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "nyx_tempt_closed",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt_counter",
+      "nsfw": {
+        "beat": "nsfw_nyx_tempt",
+        "tags": [
+          "seduction",
+          "bargain"
+        ]
+      },
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "没有契约，就没有我。"
+        },
+        {
+          "text": "她把酒瓶往你怀里一塞。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "签，喝，或者关窗。别的我不卖。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tc_yes",
+          "text": "「……签。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_signed_ch4",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "marta"
+            },
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 5
+            },
+            {
+              "op": "flag",
+              "id": "nyx_lover",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "nyx_tempt_night",
+          "role": "accept"
+        },
+        {
+          "id": "tc_wine",
+          "text": "拔开瓶塞：「喝。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "knows_bell_crack",
+              "value": true
+            }
+          ],
+          "goto": "nyx_tempt_wine",
+          "role": "alternate"
+        },
+        {
+          "id": "tc_close",
+          "text": "把酒瓶放回窗台，关窗。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -3
+            },
+            {
+              "op": "flag",
+              "id": "bell_warned",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            }
+          ],
+          "goto": "nyx_tempt_closed",
+          "role": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt_night",
+      "art": "nyx_contract_night.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_tempt",
+        "tags": [
+          "seduction",
+          "bargain",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她把这一夜当成合同的第一页来写，写得很仔细。她问一句，你答一句；你犹豫了，她就停下来等。她说「灰烬」是你们的停止词，她自己也守。"
+        },
+        {
+          "text": "天亮时，你手臂内侧多了一行烙上去的紫字。你走的路，从此和她的是同一条。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "早安，合伙人。"
+        },
+        {
+          "text": "你的伙伴们看见那行字，各有各的脸色。阿尔蒂娜和莉瑞娅没有等你解释。",
+          "requires": [
+            {
+              "flag": "aldina_sworn",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "窗外，水底的钟响了一下。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tempt_night_back",
+          "text": "放下袖子，盖住那行字。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            },
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "dismiss",
+              "companion": "lyria"
+            },
+            {
+              "op": "modifier",
+              "id": "nyx_spark",
+              "label": "妮克丝的紫火",
+              "applies": "initiative",
+              "value": 2,
+              "duration": {
+                "unit": "scene",
+                "count": 1
+              },
+              "note": "pc only"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt_free",
+      "art": "nyx_contract_night.cg",
+      "nsfw": {
+        "beat": "nsfw_nyx_tempt",
+        "tags": [
+          "seduction",
+          "afterglow"
+        ]
+      },
+      "lines": [
+        {
+          "text": "她盯着你，像在看一份写错了的合同。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……不要契约。你真是个怪东西。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "好。就今晚。说「灰烬」我就停——这一条，不用签也算数。"
+        },
+        {
+          "text": "天亮时她已经走了，窗台上留着半瓶酒，和一行很快就熄灭的紫字：「下次，我还是会开价。」"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tempt_free_back",
+          "text": "把那半瓶酒收好。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt_wine",
+      "lines": [
+        {
+          "text": "你们一人一口，把那瓶酒喝到了底。她讲小时候在庙里，七个崽子怎么偷钟母的蜂蜜。讲到第六个的时候，她不讲了。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟壁上，第七个名字底下，有一道砂眼。……我就当是酒钱。"
+        },
+        {
+          "text": "她翻出窗台，消失在夜里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wine_back",
+          "text": "把空瓶子立在窗台上。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "nyx_tempt_closed",
+      "lines": [
+        {
+          "text": "窗关上了。紫火在玻璃外面停了一会儿，然后熄了。"
+        },
+        {
+          "text": "天亮前，你听见崖顶响了三声手铃。妮克丝说到做到：钟母知道你要来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "closed_back",
+          "text": "把剑擦了第二遍。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_night_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    }
+  ]
+}

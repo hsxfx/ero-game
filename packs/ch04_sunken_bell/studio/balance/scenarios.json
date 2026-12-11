@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "maxRounds": 20,
+    "packTacticsUptime": 0.6,
+    "rangedTargetWeight": 0.5,
+    "defendTargetWeight": 1.6
+  },
+  "scenarios": [
+    {
+      "id": "temple_lyria",
+      "label": "英雄线砸钟（主角 + 葳恩 + 莉瑞娅）",
+      "encounter": "enc_bell_temple",
+      "companion": "lyria",
+      "gate": true
+    },
+    {
+      "id": "temple_brom",
+      "label": "英雄线砸钟（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_bell_temple",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "temple_ivette",
+      "label": "英雄线砸钟（主角 + 葳恩 + 伊薇特）",
+      "encounter": "enc_bell_temple",
+      "companion": "ivette",
+      "gate": true
+    },
+    {
+      "id": "temple_warned_lyria",
+      "label": "英雄线：钟母得了风声（多一名信徒，莉瑞娅）",
+      "encounter": "enc_bell_temple",
+      "companion": "lyria",
+      "flags": {
+        "bell_warned": true
+      },
+      "gate": true
+    },
+    {
+      "id": "coup_nyx",
+      "label": "恶徒线夺钟（主角 + 葳恩 + 妮克丝）",
+      "encounter": "enc_bell_temple",
+      "companion": "nyx",
+      "gate": true
+    },
+    {
+      "id": "coup_warned_nyx",
+      "label": "恶徒线夺钟：钟母得了风声（妮克丝）",
+      "encounter": "enc_bell_temple",
+      "companion": "nyx",
+      "flags": {
+        "bell_warned": true
+      },
+      "gate": true
+    },
+    {
+      "id": "temple_alone",
+      "label": "葳恩离队、无伙伴，钟母得了风声（压力测试）",
+      "encounter": "enc_bell_temple",
+      "retainers": false,
+      "flags": {
+        "bell_warned": true
+      }
+    },
+    {
+      "id": "militia_brom",
+      "label": "恶徒线守钟税（主角 + 葳恩 + 布洛姆）",
+      "encounter": "enc_village_militia",
+      "companion": "brom",
+      "gate": true
+    },
+    {
+      "id": "militia_enraged_brom",
+      "label": "恶徒线：网角村红了眼（多一名民兵，布洛姆）",
+      "encounter": "enc_village_militia",
+      "companion": "brom",
+      "flags": {
+        "village_enraged": true
+      },
+      "gate": true
+    },
+    {
+      "id": "militia_alone",
+      "label": "恶徒线：葳恩离队，无伙伴（压力测试）",
+      "encounter": "enc_village_militia",
+      "retainers": false,
+      "flags": {
+        "village_enraged": true
+      }
+    },
+    {
+      "id": "runtime_temple_brom",
+      "label": "当前运行时规则：砸钟（布洛姆）",
+      "encounter": "enc_bell_temple",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    },
+    {
+      "id": "runtime_militia_brom",
+      "label": "当前运行时规则：守钟税（布洛姆）",
+      "encounter": "enc_village_militia",
+      "companion": "brom",
+      "runtime": true,
+      "gate": true
+    }
+  ]
+}

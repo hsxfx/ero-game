@@ -1,0 +1,184 @@
+{
+ "schema_version": "0.1.0",
+ "id": "ch04_sunken_bell",
+ "version": "0.1.0",
+ "title": "第四章：沉钟岛",
+ "description": "承接第三章六种结局。出海三天，抵达一座没有钟楼却有钟声的黑岛。钟母玛尔塔每年大潮领走一个钟税，妮克丝的真名铸在她的钟里。砸钟、夺钟，还是替钟母摇铃，由你的选择和道德骰决定。成人向，所有角色均为成年人。",
+ "adult_only": true,
+ "language": "zh-CN",
+ "authors": [
+  "ero-game chapter 4 (Studio export)"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "ch04"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "wren"
+  ],
+  "inventory": {},
+  "gold": 15,
+  "flags": {
+   "path": "undecided",
+   "chapter1_ending": "",
+   "chapter2_ending": "",
+   "chapter3_ending": "",
+   "companion_chosen": "",
+   "lyria_betrayed": false,
+   "aldina_sworn": false,
+   "nyx_pact": false,
+   "brom_lover": false,
+   "ivette_joined": false,
+   "wren_bonded": false,
+   "wren_left": false,
+   "owes_mordrey": false,
+   "brom_found": false,
+   "brom_declined": false,
+   "brom_took_money": false,
+   "karan_fate": "",
+   "selin_lover": false,
+   "vessa_lover": false,
+   "owes_vessa": false,
+   "vessa_deposed": false,
+   "aldina_left_ch3": false,
+   "ch03_imported": false,
+   "chapter4_result": "",
+   "chapter4_ending": "",
+   "read_the_wax": false,
+   "met_marta": false,
+   "marta_hostile": false,
+   "marta_job": false,
+   "knows_hedda_secret": false,
+   "knows_bell_crack": false,
+   "aldina_left_ch4": false,
+   "lyria_left_ch4": false,
+   "nyx_arc_done": false,
+   "nyx_coup": false,
+   "nyx_signed_ch4": false,
+   "nyx_plan": "",
+   "nyx_sold": false,
+   "nyx_alone": false,
+   "nyx_free_ally": false,
+   "nyx_refused_pact": false,
+   "nyx_freed": false,
+   "nyx_leashed": false,
+   "bell_warned": false,
+   "village_done": false,
+   "village_rallied": false,
+   "tithe_silver": false,
+   "ilsa_taken": false,
+   "ilsa_hidden": false,
+   "ilsa_freed": false,
+   "village_robbed": false,
+   "village_owned": false,
+   "village_enraged": false,
+   "boats_burned": false,
+   "wren_found": false,
+   "wren_stays_isle": false,
+   "wren_night_done": false,
+   "wren_devoted": false,
+   "wren_oath_renewed": false,
+   "wren_freed": false,
+   "wren_asked_no": false,
+   "wren_turned_down": false,
+   "nyx_night_done": false,
+   "nyx_lover": false,
+   "nyx_asked_no": false,
+   "nyx_spurned": false,
+   "warden_fate": "",
+   "barto_fate": "",
+   "marta_fate": "",
+   "marta_betrayed": false,
+   "marta_deposed": false,
+   "marta_suspicious": false,
+   "owes_marta": false,
+   "bell_cracked": false,
+   "bloodline_hidden_infernal": false
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  },
+  "carry": {
+   "from_pack": "ch03_saltmist_harbor",
+   "flags": [
+    "path",
+    "chapter1_ending",
+    "chapter2_ending",
+    "chapter3_ending",
+    "companion_chosen",
+    "lyria_betrayed",
+    "aldina_sworn",
+    "nyx_pact",
+    "brom_lover",
+    "ivette_joined",
+    "wren_bonded",
+    "wren_left",
+    "owes_mordrey",
+    "brom_found",
+    "brom_declined",
+    "brom_took_money",
+    "karan_fate",
+    "selin_lover",
+    "vessa_lover",
+    "owes_vessa",
+    "vessa_deposed",
+    "aldina_left_ch3"
+   ],
+   "characters": [
+    "pc_default",
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+   ]
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "net_village",
+   "name": "网角村",
+   "initial": 0,
+   "description": "沉钟岛上的渔村，二十年来每年交一个钟税。英雄线的「声望」。"
+  },
+  {
+   "id": "old_god_cult",
+   "name": "林中古神教团",
+   "initial": 0,
+   "description": "钟母玛尔塔主持的教团，用铸进钟里的名字驱使人。恶徒线的「恶名」。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json",
+  "rules.json"
+ ]
+}

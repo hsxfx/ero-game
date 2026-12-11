@@ -86,6 +86,31 @@ I ran `build-pack` on `packs/ch03_saltmist_harbor/outline.md`, the Chapter 3 out
 **New:**
 - **Import ignores chained packs.** `import-sources ../packs/ch03_saltmist_harbor/studio` reports `companions=0`. Chapter 3's companions are all inherited through `manifest.continues` (from Chapter 2, which takes them from Chapter 1), and the importer reads only the pack's own `characters/` files. It should follow `continues` the same way `tools/pack-common/chain.mjs` does, recursively.
 
+## Chapter 4 outline on main, before #31
+
+`packs/ch04_sunken_bell/outline.md` builds, but `npm run pack` fails the schema checks. Its intimate beats name carried companions (with=葳恩, with=妮克丝) that the outline doesn't declare, so `nsfw_beats[].participants` comes out empty, and the runtime schema then rejects `sc_b05__nsfw_b05_0_play` because it has fewer than 2 participants. This is item 3, chaining. Both the Chapter 3 and Chapter 4 outlines now carry `continues: ../<previous pack>` front matter for #31. I'll rerun this check, plus the Chapter 2 and 3 regression, once #31 merges.
+
+## Regression after #31 (2ad2d87): items 3 and 4, Chapters 2–4
+
+All three outlines now have `continues:` front matter (ch02 → `../ch01_elven_border_tavern`, ch03 → `../ch02_ashen_ford`, ch04 → `../ch03_saltmist_harbor`). I ran `npm run pack` on each, then `npm run validate`.
+
+| outline | characters | nodes | validate | English in nodes |
+| --- | --- | --- | --- | --- |
+| ch02 | 11 (PC + 5 carried companions + Ivette, Mordrey, Natalia + 2 creatures) | 71 | OK, 0 warnings | 0 |
+| ch03 | 12 (PC + 6 carried + Vessa, Karan, Selin + 2) | 72 | OK, 0 warnings | 0 |
+| ch04 | 12 (PC + 6 carried + Marta, Hedda, Ilsa + 2) | 76 | OK, 0 warnings | 0 |
+
+**Fixed:**
+- **Item 3, chaining.** Carried companions resolve. Intimate beats with carried partners now get both participants: ch04's Wren and Nyx beats, ch03's Brom beat, ch02's Wren beat. The ch04 schema failure from before #31 is gone.
+- **Item 4, existing companions.** ch03 no longer generates `recruit_brom`. The only recruit scene left is ch02's `recruit_ivette`, which is correct because Ivette is new in Chapter 2.
+- **Import.** `import-sources` follows `manifest.continues`. ch03 imports `continues=ch02_ashen_ford companions=6`, and ch04 imports `continues=ch03_saltmist_harbor companions=6` (both were 0 before).
+
+**Still open (style, not blocking):**
+- **The moral-die prompt is a fixed template.** 「你的心更偏向哪一边？」 appears 3–4 times per pack. Each pivot should get a prompt written for its own situation.
+- **Check outcomes are drawn from a small shared pool.** Lines like 「你没收那笔多出来的钱，消息比你走得还快。」 and 「对方的防备松动了，你抢到了先机。」 repeat within one pack and across packs.
+- **Intimate alternate and refuse choices are templated per partner.** When a partner has two beats, the choices repeat: ch04 has 「和妮克丝只谈生意」×2 and 「回绝妮克丝」×2, ch02 has 「只和伊薇特·罗安喝一杯，聊聊天」×2. A "just talk business" alternate also doesn't fit every beat; it suits a contract scene, not a temptation at the window.
+- **ch02 analyzer note.** The analyzer strips the ending ids out of b01's summary, which is correct. The outline could put them in `@note` instead.
+
 ## What I did instead
 
 For Chapter 2 I ran the Studio CLI and UI for the outline and analysis steps and logged everything above. The decision on how to author the shippable prose is with the coordinator.

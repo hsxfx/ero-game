@@ -1,0 +1,58 @@
+{
+  "id": "ilsa",
+  "kind": "npc",
+  "name": "伊尔莎",
+  "age": 24,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "网角村的补网女，今年的「钟税」，成年人类女性，二十四岁。瘦，黑发剪得参差不齐，左耳戴着一枚贝壳耳塞，右手指节上全是被网线勒出的白痕，粗布衬衫的袖子永远卷到手肘。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "ragged_black_hair",
+      "shell_earplug",
+      "net_mender",
+      "villager"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 12,
+    "wis": 11,
+    "cha": 13
+  },
+  "ac": 11,
+  "hp": 9,
+  "skills": [
+    "sleight_of_hand",
+    "athletics"
+  ],
+  "personality": "左耳天生听不见，所以钟声对她没用——教团说这是「钟的眷顾」，点了她的名。她不信。她攒了三年钱想买一张离岛的船票，差两个银币。说话总把右边脸转向你。",
+  "voice": {
+    "style": "直、冲、不客气，常说「说大声点」。",
+    "samples": [
+      "说大声点，我左边听不见。",
+      "钟声听不见的人，偏偏被钟挑中了。你说好笑不好笑？"
+    ]
+  },
+  "desires": [
+    "一张离岛的船票",
+    "不再听人替她做决定"
+  ],
+  "artSlots": [
+    "ilsa.portrait"
+  ],
+  "tags": [
+    "village",
+    "tithe"
+  ],
+  "values": {
+    "good_evil": 1,
+    "law_chaos": -1
+  }
+}

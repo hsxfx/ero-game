@@ -1,0 +1,61 @@
+{
+  "id": "hedda",
+  "kind": "npc",
+  "name": "「老网」赫达",
+  "aliases": [
+    "赫达"
+  ],
+  "age": 61,
+  "ancestry": "human",
+  "appearance": {
+    "summary": "网角村的村长，成年人类女性，六十一岁。矮壮，晒成酱色的脸，灰发用渔网线扎成一把，嘴里永远嚼着一条干海带。油布围裙，粗得像缆绳的手指，左手缺了半截小指。",
+    "humanLooking": true,
+    "tags": [
+      "human",
+      "adult",
+      "female",
+      "weathered",
+      "oilskin_apron",
+      "fishing_village",
+      "elder"
+    ]
+  },
+  "role": "none",
+  "abilities": {
+    "str": 12,
+    "dex": 10,
+    "con": 14,
+    "int": 11,
+    "wis": 14,
+    "cha": 12
+  },
+  "ac": 10,
+  "hp": 18,
+  "skills": [
+    "insight",
+    "survival"
+  ],
+  "personality": "每年替村子挑一个人交给钟母，挑了二十年。全村都以为她第一年交出去的丈夫是被钟母点的名——其实是她自己报的，换儿子巴尔托不被选上。她恨钟母，更恨自己。",
+  "voice": {
+    "style": "粗哑、短句，嚼着海带说话，叫你「外乡人」。",
+    "samples": [
+      "外乡人，钟响三下，你就该捂耳朵。",
+      "我挑过二十个人。你以为我睡得着？"
+    ]
+  },
+  "desires": [
+    "今年别再挑人",
+    "这个秘密跟她一起烂进海里"
+  ],
+  "artSlots": [
+    "hedda.portrait"
+  ],
+  "tags": [
+    "village",
+    "blackmail_target"
+  ],
+  "values": {
+    "good_evil": 0,
+    "law_chaos": 1
+  }
+}

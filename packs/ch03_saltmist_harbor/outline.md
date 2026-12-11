@@ -1,6 +1,7 @@
 # 第三章 盐雾港
 
 pack_id: ch03_saltmist_harbor
+continues: ../ch02_ashen_ford
 version: 0.1.0
 chapter: 3
 level: 2

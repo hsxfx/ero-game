@@ -1,0 +1,47 @@
+{
+ "chapters": [
+  {
+   "id": "ch04",
+   "title": "第四章：沉钟岛",
+   "entry_node": "s01_recap__start",
+   "map": {
+    "size": [
+     1280,
+     720
+    ],
+    "spawn": [
+     640,
+     600
+    ],
+    "background": "sunken_bell_isle.scene_bg",
+    "background_color": "#1a2024",
+    "hotspots": [
+     {
+      "id": "isle_hub",
+      "label": "网角村码头",
+      "rect": [
+       540,
+       260,
+       200,
+       120
+      ],
+      "node": "s02_isle__hub",
+      "kind": "object",
+      "color": "#8a9aa6",
+      "requires": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__hub"
+       },
+       {
+        "kind": "flag",
+        "flag": "chapter4_ending",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

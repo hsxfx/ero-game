@@ -1,0 +1,105 @@
+{
+  "id": "enc_village_militia",
+  "title": "钟税之路（恶徒线）",
+  "location": "temple_steps",
+  "path": "villain",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "net_militia",
+      "count": 2,
+      "label": "网角村民兵"
+    },
+    {
+      "monster": "barto_militia",
+      "count": 1,
+      "label": "民兵头子巴尔托",
+      "arrivesRound": 3
+    }
+  ],
+  "surrender": {
+    "monster": "barto_militia",
+    "hpFraction": 0.5,
+    "goto": "s07_bell:barto_yields"
+  },
+  "variants": [
+    {
+      "id": "village_enraged",
+      "when": [
+        {
+          "flag": "village_enraged",
+          "eq": true
+        }
+      ],
+      "note": "你烧了船、或敲诈失手：整个网角村都红了眼，多一名民兵。",
+      "enemies": [
+        {
+          "monster": "net_militia",
+          "count": 2,
+          "label": "网角村民兵"
+        },
+        {
+          "monster": "net_militia",
+          "count": 1,
+          "label": "网角村民兵（举着鱼叉冲上台阶）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "barto_militia",
+          "count": 1,
+          "label": "民兵头子巴尔托",
+          "arrivesRound": 3
+        }
+      ],
+      "surrender": {
+        "monster": "barto_militia",
+        "hpFraction": 0.5,
+        "goto": "s07_bell:barto_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "net_militia",
+        "count": 2,
+        "label": "网角村民兵"
+      },
+      {
+        "monster": "barto_militia",
+        "count": 1,
+        "label": "民兵头子巴尔托"
+      }
+    ],
+    "note": "当前运行时回退阵容：2 民兵 + 巴尔托同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 20
+      }
+    ]
+  }
+}

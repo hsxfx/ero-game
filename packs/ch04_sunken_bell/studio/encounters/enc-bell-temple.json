@@ -1,0 +1,117 @@
+{
+  "id": "enc_bell_temple",
+  "title": "退潮的沉钟殿",
+  "location": "drowned_nave",
+  "path": "any",
+  "tutorial": false,
+  "enemies": [
+    {
+      "monster": "bell_cultist",
+      "count": 1,
+      "label": "钟教信徒"
+    },
+    {
+      "monster": "bell_cultist",
+      "count": 1,
+      "label": "钟教信徒（从侧廊的积水里站起来）",
+      "arrivesRound": 2
+    },
+    {
+      "monster": "bell_warden",
+      "count": 1,
+      "label": "「钟守」欧伦",
+      "arrivesRound": 4
+    }
+  ],
+  "surrender": {
+    "monster": "bell_warden",
+    "hpFraction": 0.5,
+    "goto": "s07_bell:warden_yields"
+  },
+  "variants": [
+    {
+      "id": "bell_warned",
+      "when": [
+        {
+          "flag": "bell_warned",
+          "eq": true
+        }
+      ],
+      "note": "钟母事先得了风声（妮克丝的报复，或你在村里露了马脚）：侧廊多埋伏一名信徒。",
+      "enemies": [
+        {
+          "monster": "bell_cultist",
+          "count": 1,
+          "label": "钟教信徒"
+        },
+        {
+          "monster": "bell_cultist",
+          "count": 1,
+          "label": "钟教信徒（从侧廊的积水里站起来）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "bell_cultist",
+          "count": 1,
+          "label": "钟教信徒（埋伏在钟架后面）",
+          "arrivesRound": 2
+        },
+        {
+          "monster": "bell_warden",
+          "count": 1,
+          "label": "「钟守」欧伦（守在钟底下，最后才动）",
+          "arrivesRound": 5
+        }
+      ],
+      "surrender": {
+        "monster": "bell_warden",
+        "hpFraction": 0.5,
+        "goto": "s07_bell:warden_yields"
+      }
+    }
+  ],
+  "budget": {
+    "partyLevel": 1,
+    "partySize": 3,
+    "target": "medium"
+  },
+  "balanceTargets": {
+    "winRateMin": 0.92,
+    "pcDownRateMax": 0.15,
+    "roundsMin": 3,
+    "roundsMax": 7,
+    "pcHpLeftMin": 0.35
+  },
+  "runtime": {
+    "enemies": [
+      {
+        "monster": "bell_cultist",
+        "count": 2,
+        "label": "钟教信徒"
+      },
+      {
+        "monster": "bell_warden",
+        "count": 1,
+        "label": "「钟守」欧伦"
+      }
+    ],
+    "note": "当前运行时没有分波与投降时的回退阵容：2 信徒 + 钟守同时出场。",
+    "balanceTargets": {
+      "winRateMin": 0.85,
+      "pcDownRateMax": 0.22,
+      "roundsMin": 2.5,
+      "roundsMax": 7,
+      "pcHpLeftMin": 0.3
+    }
+  },
+  "rewards": {
+    "xp": 150,
+    "effects": [
+      {
+        "op": "stat",
+        "target": "gold",
+        "delta": 15
+      }
+    ]
+  }
+}

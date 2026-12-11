@@ -1,0 +1,1847 @@
+{
+  "id": "s07_bell",
+  "title": "大潮",
+  "location": "drowned_nave",
+  "art": "drowned_nave.scene_bg",
+  "nodes": [
+    {
+      "id": "approach",
+      "lines": [
+        {
+          "text": "大潮退到了从没退过的地方。崖下那座沉下去的庙整个露了出来，石柱上挂满海草，殿门口积着齐膝深的海水。"
+        },
+        {
+          "text": "殿里传来钟鸣。这一次，不是从水底，是从里面。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "approach_hero",
+          "text": "拔出武器，涉着海水走进殿门。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "goto": "hero_prep"
+        },
+        {
+          "id": "approach_coup",
+          "text": "跟着妮克丝从殿顶那个黑洞翻进去。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "companion": "nyx"
+            }
+          ],
+          "hidden": true,
+          "goto": "coup_prep"
+        },
+        {
+          "id": "approach_loyal",
+          "text": "站到钟母身后的石阶上，等钟税的队伍过来。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_prep"
+        },
+        {
+          "id": "approach_lost_nyx",
+          "text": "一个人站到钟母身后的石阶上。妮克丝没有来。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "companion": "nyx",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "villain_prep"
+        }
+      ]
+    },
+    {
+      "id": "hero_prep",
+      "lines": [
+        {
+          "text": "殿里很暗。正中央悬着一口两人高的铜钟，钟壁上挂满了藤壶，钟底下的石台上点着一圈白蜡烛。"
+        },
+        {
+          "text": "殿门外传来鱼叉敲石头的声音——巴尔托带着网角村的民兵，守住了退路。",
+          "requires": [
+            {
+              "flag": "village_rallied",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "你摸了摸兜里伊尔莎那三十八枚钱。她在崖下的岩洞里，安全。",
+          "requires": [
+            {
+              "flag": "ilsa_hidden",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "钟底下的石台上，伊尔莎被绑在一根石柱上，嘴里塞着布。她看见你，拼命把右脸转过来。",
+          "requires": [
+            {
+              "flag": "ilsa_taken",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "殿顶的黑洞里，一簇紫火闪了三下：妮克丝就位了。",
+          "requires": [
+            {
+              "flag": "nyx_free_ally",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "钟底下跪着一个人，被铁链锁在钟架上，尾巴无力地垂在水里——是妮克丝。她一个人来拿名字，被抓住了。",
+          "requires": [
+            {
+              "flag": "nyx_refused_pact",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "侧廊的阴影里，不止一双眼睛。钟母知道你要来。",
+          "requires": [
+            {
+              "flag": "bell_warned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "蜡烛的火苗齐齐往一边倒。有人来了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "hero_sneak",
+          "text": "[隐匿] 贴着长满海草的石柱，摸到钟架背后。",
+          "check": {
+            "id": "chk_temple_sneak",
+            "skill": "stealth",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "temple_surprise",
+                  "label": "摸到钟架背后",
+                  "applies": "initiative",
+                  "value": 5,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "hero_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hero_crack",
+          "text": "冲着钟壁上那道砂眼掷出匕首。钟声戛然一哑，所有信徒都捂住了耳朵。",
+          "requires": [
+            {
+              "flag": "knows_bell_crack",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "bell_muted",
+              "label": "钟声一哑",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "hero_fight"
+        },
+        {
+          "id": "hero_charge",
+          "text": "涉着海水冲过去：「钟母！你的钟，今天哑了！」",
+          "goto": "hero_fight"
+        }
+      ]
+    },
+    {
+      "id": "hero_fight",
+      "lines": [
+        {
+          "text": "灰袍信徒们从积水里站起来，手里握着弯刀。"
+        },
+        {
+          "text": "钟架后面走出一个光头的巨汉，上身赤裸，胸口烙满了钟形的疤，手里拖着一根铁铸的钟杵。"
+        },
+        {
+          "speaker": "欧伦",
+          "text": "钟母说，今天有人来砸钟。钟不能砸。钟砸了，我就没名字了。"
+        },
+        {
+          "text": "海水在你脚踝边打着旋。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fight_go",
+          "text": "踩上石台：「那就让你试试，没名字是什么滋味。」",
+          "goto": "hero_battle"
+        }
+      ]
+    },
+    {
+      "id": "hero_battle",
+      "lines": [
+        {
+          "text": "他们扑了上来。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_bell_temple",
+        "victory": {
+          "goto": "hero_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "hero_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "warden_yields",
+      "lines": [
+        {
+          "text": "欧伦的钟杵砸进积水里，溅起一人高的水花。他跪下来，双手捂着胸口那些钟形的疤。"
+        },
+        {
+          "speaker": "欧伦",
+          "text": "别、别砸……我是第三个。钟里有我的名字。钟砸了，我就什么都不是了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "warden_fate_hero",
+          "text": "[道德骰] 决定欧伦的下场。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_warden_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 2
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "hero_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "drowned"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": -2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "warden_fate_coup",
+          "text": "[道德骰] 妮克丝看着你：「第三个。他小时候分过我蜂蜜。」决定欧伦的下场。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_warden_fate_dark",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "coup_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "coup_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "coup_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "warden_fate",
+                    "value": "drowned"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -8
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero_won",
+      "lines": [
+        {
+          "text": "最后一个信徒跌进了积水里。殿里只剩下蜡烛和钟。"
+        },
+        {
+          "text": "钟母站在钟底下，手里摇着那只黄铜手铃。她没有跑。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小羊。你砸了钟，岛上的人就再也不会低头了。你确定他们配得上？"
+        },
+        {
+          "text": "妮克丝还锁在钟架上，抬起头看着你。",
+          "requires": [
+            {
+              "flag": "nyx_refused_pact",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "大钟在你头顶慢慢晃，钟壁内侧铸着七个名字。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_judge",
+          "text": "[道德骰] 举起武器，对准钟壁：「钟母，你的钟，今天哑了。」",
+          "check": {
+            "id": "chk_marta_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "res_hero_silenced",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "marta_fate",
+                    "value": "jailed"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "renown",
+                    "delta": 3
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "res_hero_fled",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "marta_fate",
+                    "value": "fled"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "res_hero_silenced",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "marta_fate",
+                    "value": "in_bell"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "won_nyx_burn",
+          "text": "冲殿顶喊：「妮克丝！」一道紫火从黑洞里劈下来，烧断了钟绳。",
+          "requires": [
+            {
+              "flag": "nyx_free_ally",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "marta_fate",
+              "value": "jailed"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_freed",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 3
+            }
+          ],
+          "goto": "res_hero_silenced"
+        },
+        {
+          "id": "won_free_nyx",
+          "text": "先去砍妮克丝身上的铁链。钟母，等会儿再说。",
+          "requires": [
+            {
+              "flag": "nyx_refused_pact",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "marta_fate",
+              "value": "fled"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_freed",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            }
+          ],
+          "goto": "res_hero_fled"
+        }
+      ]
+    },
+    {
+      "id": "hero_lost",
+      "lines": [
+        {
+          "text": "钟杵扫中了你的胸口。你向后飞出去，跌进积水，水灌进了鼻子。"
+        },
+        {
+          "text": "你再睁眼的时候，躺在崖下的礁石上。潮水正在回涨，那座庙又一点点沉回去。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……你再这样吓我，我就真解约了。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "水底传来钟声。今年的钟税，钟母已经领走了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lost_swim",
+          "text": "[运动] 撑着站起来：「庙还没沉完。我还能游。」",
+          "check": {
+            "id": "chk_lost_swim",
+            "skill": "athletics",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "res_hero_fled",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "bell_cracked",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_hero_lost",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lost_rest",
+          "text": "躺回礁石上，听着潮水涨上来：「……今年，让它响吧。」",
+          "goto": "res_hero_lost"
+        }
+      ]
+    },
+    {
+      "id": "coup_prep",
+      "lines": [
+        {
+          "text": "殿顶的黑洞边缘长满了藤壶，割手。妮克丝先跳下去，尾巴勾住一根横梁，倒挂着冲你伸出手。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟就在底下。七个名字，第七个是我。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "砸钟。我想好了。别让我改主意。",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "break"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟母的名字。我替她留好了位置。",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "marta"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "伊尔莎在下面的石屋里。合伙人，别心软。",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "innocent"
+            }
+          ]
+        },
+        {
+          "text": "钟母站在钟底下，背对着你们，摇着手铃，像在等什么人。",
+          "requires": [
+            {
+              "flag": "bell_warned",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "钟母转过身来，冲殿顶笑了笑：「小七。我就知道你会从那里下来。」",
+          "requires": [
+            {
+              "flag": "bell_warned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "底下的蜡烛一圈一圈亮起来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "coup_drop",
+          "text": "抓住她的手，翻身落进殿里。",
+          "goto": "coup_fight"
+        },
+        {
+          "id": "coup_crack",
+          "text": "从洞口往下，把匕首掷向钟壁上第七个名字底下那道砂眼。",
+          "requires": [
+            {
+              "flag": "knows_bell_crack",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "modifier",
+              "id": "bell_muted",
+              "label": "钟声一哑",
+              "applies": "initiative",
+              "value": 3,
+              "duration": {
+                "unit": "encounter",
+                "count": 1
+              }
+            }
+          ],
+          "goto": "coup_fight"
+        }
+      ]
+    },
+    {
+      "id": "coup_fight",
+      "lines": [
+        {
+          "text": "信徒们从积水里站起来。光头的欧伦拖着钟杵，从钟架后面走出来。"
+        },
+        {
+          "speaker": "欧伦",
+          "text": "小七……你回来了。钟母说，你会回来的。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "欧伦。让开。"
+        },
+        {
+          "text": "他没有让。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "coup_go",
+          "text": "站到妮克丝身前：「他不让，我让他让。」",
+          "goto": "coup_battle"
+        }
+      ]
+    },
+    {
+      "id": "coup_battle",
+      "lines": [
+        {
+          "text": "紫火和钟声撞在一起。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_bell_temple",
+        "victory": {
+          "goto": "coup_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "villain_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "coup_won",
+      "lines": [
+        {
+          "text": "欧伦倒在积水里。信徒们跑散了，钟母一个人站在钟底下，手铃掉在脚边。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小七。我喂了你十年饭。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你也剪了我十年毛。"
+        },
+        {
+          "text": "妮克丝站到钟底下，伸手按住冰凉的钟壁。第七个名字就在她掌心底下。她回头看你。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "rite_break",
+          "text": "把武器递给她：「砸。」",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "break"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_freed",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            }
+          ],
+          "goto": "rite_break_node"
+        },
+        {
+          "id": "rite_marta",
+          "text": "一把揪住钟母的领子，把她拖到钟底下：「该你了。」",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "marta"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "marta_fate",
+              "value": "in_bell"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            }
+          ],
+          "goto": "rite_marta_node"
+        },
+        {
+          "id": "rite_innocent",
+          "text": "踢开石屋的门。",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "innocent"
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            }
+          ],
+          "goto": "rite_innocent_node"
+        },
+        {
+          "id": "rite_betray",
+          "text": "[欺瞒] 笑着走到她身边，手却先她一步按上了第七个名字：「合伙人，这口钟，归我。」",
+          "check": {
+            "id": "chk_rite_betray",
+            "skill": "deception",
+            "dc": 15,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "rite_leash",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "nyx_leashed",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -10
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -8
+                }
+              ]
+            },
+            "failure": {
+              "goto": "rite_cast_out",
+              "effects": [
+                {
+                  "op": "dismiss",
+                  "companion": "nyx"
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -10
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -3
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rite_break_node",
+      "lines": [
+        {
+          "text": "妮克丝双手握住武器，对准第七个名字底下那道砂眼，砸了下去。"
+        },
+        {
+          "text": "钟没有响。它裂了，从下往上，像冰面一样。七个名字从裂缝里掉出来，在积水里漂成七片铜屑。"
+        },
+        {
+          "text": "妮克丝掌心的紫火一下子小了，小得像一颗火柴头。她看着它，笑了。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……轻。原来没有钟，是这么轻。"
+        }
+      ],
+      "next": "res_villain_queen"
+    },
+    {
+      "id": "rite_marta_node",
+      "lines": [
+        {
+          "text": "妮克丝用紫火把钟母的名字一笔一笔烫进钟壁，烫在原本属于她的那个位置上。"
+        },
+        {
+          "text": "钟母没有挣扎。她只是看着妮克丝，像看一只终于学会剪毛的羊。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "好孩子。"
+        },
+        {
+          "text": "钟响了一下。钟母低下了头。妮克丝第一次，没有。"
+        }
+      ],
+      "next": "res_villain_queen"
+    },
+    {
+      "id": "rite_innocent_node",
+      "lines": [
+        {
+          "text": "石屋的门轴锈死了，你踹了三脚才踹开。一股潮湿的霉味扑出来。"
+        },
+        {
+          "text": "石屋里蹲着一个人，左耳塞着贝壳耳塞，听见门响，把右脸转了过来。",
+          "requires": [
+            {
+              "flag": "ilsa_freed",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "伊尔莎早就离岛了。石屋里蹲着的，是被钟母关起来的赫达。",
+          "requires": [
+            {
+              "flag": "ilsa_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "你把人拖到钟底下。妮克丝把那个名字烫进钟壁，烫在原本属于她的位置上。"
+        },
+        {
+          "text": "钟响了一下。被拖来的人低下了头，眼神空了。妮克丝没有低头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……谢谢你，合伙人。"
+        },
+        {
+          "text": "她说这句话的时候，没有看那个人。"
+        }
+      ],
+      "next": "res_villain_queen"
+    },
+    {
+      "id": "rite_leash",
+      "lines": [
+        {
+          "text": "你的手掌按在第七个名字上的那一刻，钟响了。"
+        },
+        {
+          "text": "妮克丝的膝盖一软，跪在了积水里。她抬头看你，金色的眼睛里全是不敢相信——然后，是笑。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……你比我想的还要坏，合伙人。"
+        },
+        {
+          "text": "她的尾巴尖缠上你的脚踝。这一次，是钟让她缠的。"
+        }
+      ],
+      "next": "res_villain_queen"
+    },
+    {
+      "id": "rite_cast_out",
+      "lines": [
+        {
+          "text": "你的手还没碰到钟壁，一团紫火就把你掀翻在积水里。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "我在这座岛上长大。撒谎的人什么样，我十岁就认得。"
+        },
+        {
+          "text": "她自己把名字从钟里抠了出来，把钟母的名字烫了进去。然后她看都没看你，走出了殿门。"
+        },
+        {
+          "text": "信徒们围了上来。他们现在听新主人的话——新主人说，把你扔出去。"
+        }
+      ],
+      "next": "res_villain_debt"
+    },
+    {
+      "id": "villain_prep",
+      "lines": [
+        {
+          "text": "石阶上点满了白蜡烛。钟母站在殿门口，摇着手铃。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小羊，你守在这里。网角村的人今天会来抢钟税——他们每隔几年就来一次。"
+        },
+        {
+          "text": "殿里，伊尔莎被绑在钟底下的石柱上，冲你喊着什么。你听不清。",
+          "requires": [
+            {
+              "flag": "ilsa_taken",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "殿里，钟底下跪着一个人，被铁链锁在钟架上——是妮克丝。她一个人来拿名字，被抓住了。",
+          "requires": [
+            {
+              "flag": "nyx_alone",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "殿里，钟底下跪着妮克丝，被铁链锁在钟架上。她抬起头，隔着整座殿看你。你卖了她，她知道。",
+          "requires": [
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "崖下，一串火把正沿着礁石移过来。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vp_cut_alone",
+          "text": "趁钟母背过身，溜进殿里，砍断妮克丝身上的铁链。",
+          "requires": [
+            {
+              "flag": "nyx_alone",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "marta"
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 4
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "marta_betrayed",
+              "value": true
+            }
+          ],
+          "goto": "cut_loose"
+        },
+        {
+          "id": "vp_cut_sold",
+          "text": "趁钟母背过身，溜进殿里，砍断你亲手卖掉的那个人的铁链。",
+          "requires": [
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "marta"
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "marta_betrayed",
+              "value": true
+            }
+          ],
+          "goto": "cut_loose"
+        },
+        {
+          "id": "vp_watch",
+          "text": "[察觉] 盯住礁石上的火把，数清来了多少人。",
+          "check": {
+            "id": "chk_steps_watch",
+            "skill": "perception",
+            "dc": 12,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "modifier",
+                  "id": "steps_ready",
+                  "label": "数清火把",
+                  "applies": "initiative",
+                  "value": 5,
+                  "duration": {
+                    "unit": "encounter",
+                    "count": 1
+                  }
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_fight",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vp_wait",
+          "text": "靠着石柱，等他们自己爬上来。",
+          "goto": "villain_fight"
+        }
+      ]
+    },
+    {
+      "id": "cut_loose",
+      "lines": [
+        {
+          "text": "铁链断的时候，妮克丝整个人往前一栽，栽进你怀里。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……你回来了。",
+          "requires": [
+            {
+              "flag": "nyx_alone",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……卖了我，又回来救我。合伙人，你到底是哪边的？",
+          "requires": [
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "钟母在殿门口转过身来，手铃停了。信徒们从积水里站了起来。"
+        }
+      ],
+      "next": "coup_fight"
+    },
+    {
+      "id": "villain_fight",
+      "lines": [
+        {
+          "text": "火把爬上了石阶。为首的是一个扛着鱼叉的壮汉，三十多岁，脸晒得和他娘一样黑。"
+        },
+        {
+          "speaker": "巴尔托",
+          "text": "我叫巴尔托。我娘挑了二十年人。今天，网角村不交了。"
+        },
+        {
+          "text": "他身后的渔夫们眼睛通红，有人手里举着烧黑的船板。",
+          "requires": [
+            {
+              "flag": "boats_burned",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "风把蜡烛吹得东倒西歪。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vfight_go",
+          "text": "踢翻一排蜡烛，拔出武器：「那就别交了。连命一起留下。」",
+          "goto": "villain_battle"
+        }
+      ]
+    },
+    {
+      "id": "villain_battle",
+      "lines": [
+        {
+          "text": "民兵们举着鱼叉冲上了石阶。"
+        }
+      ],
+      "encounter": {
+        "id": "enc_village_militia",
+        "victory": {
+          "goto": "villain_won",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            }
+          ]
+        },
+        "defeat": {
+          "goto": "villain_lost",
+          "effects": [
+            {
+              "op": "stat",
+              "target": "stamina",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "barto_yields",
+      "lines": [
+        {
+          "text": "巴尔托的鱼叉断成了两截。他靠着石阶滑坐下去，捂着肩膀，血从指缝里往外冒。"
+        },
+        {
+          "speaker": "巴尔托",
+          "text": "……我娘说得对。外乡人，都一样。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "barto_fate",
+          "text": "[道德骰] 决定巴尔托的下场。",
+          "check": {
+            "id": "chk_barto_fate",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "barto_fate",
+                    "value": "spared"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "barto_fate",
+                    "value": "beaten"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "gold",
+                    "delta": 5
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "villain_won",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "barto_fate",
+                    "value": "drowned"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -10
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "villain_won",
+      "lines": [
+        {
+          "text": "最后一个渔夫滚下了石阶。钟母摇着手铃走出殿门，在你额头上点了一下。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "好小羊。"
+        },
+        {
+          "text": "殿里，钟响了。整座岛的人都低下了头。"
+        },
+        {
+          "text": "她背对着你，往殿里走。手铃在她腰间晃。整座殿里，只有你离她最近。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "won_kneel",
+          "text": "跟在她身后，跪在钟底下：「钟母。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "marta",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            }
+          ],
+          "goto": "res_villain_hand"
+        },
+        {
+          "id": "won_usurp",
+          "text": "[欺瞒] 笑着替她扶住殿门，另一只手摸向她腰间的手铃：「钟母，该换人摇了。」",
+          "check": {
+            "id": "chk_bell_usurp",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "marta",
+            "success": {
+              "goto": "res_villain_queen",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "marta_deposed",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "marta_fate",
+                  "value": "deposed"
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 5
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                }
+              ]
+            },
+            "failure": {
+              "goto": "res_villain_hand",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "marta_suspicious",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "marta",
+                  "delta": -5
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "villain_lost",
+      "lines": [
+        {
+          "text": "一记重击砸在你后脑。你从石阶上滚下去，滚进退潮后的烂泥里。"
+        },
+        {
+          "text": "等你醒过来，已经被绑在网角村晒网场的木桩上。全村人围着你，往你身上扔鱼内脏和烂海带。"
+        },
+        {
+          "text": "赫达站在最前面，嚼着海带，一句话也没说。"
+        },
+        {
+          "text": "潮水又涨回来了。今年的钟，没有响。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vlost_marta",
+          "text": "第二天傍晚，一个信徒摇着手铃走进晒网场。全村人都低下了头。",
+          "requires": [
+            {
+              "flag": "marta_job",
+              "eq": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "marta",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "owes_marta",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed"
+        },
+        {
+          "id": "vlost_bluff",
+          "text": "[欺瞒] 冲看守的渔夫招手：「放了我，钟母那份钱，我分你一半。」",
+          "check": {
+            "id": "chk_pillory_bluff",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "villain_escaped",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "villain_bailed",
+              "effects": [
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": -2
+                },
+                {
+                  "op": "flag",
+                  "id": "owes_marta",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vlost_wait",
+          "text": "闭上眼，任鱼内脏砸在脸上。总会有人来收你这笔账。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "owes_marta",
+              "value": true
+            }
+          ],
+          "goto": "villain_bailed"
+        }
+      ]
+    },
+    {
+      "id": "villain_bailed",
+      "lines": [
+        {
+          "text": "钟母的信徒把你从木桩上解下来。你欠钟母一条命——她会记得的，钟也会。"
+        },
+        {
+          "text": "网角村的孩子们跟在你后面扔石子，一直扔到崖下。"
+        }
+      ],
+      "next": "res_villain_debt"
+    },
+    {
+      "id": "villain_escaped",
+      "lines": [
+        {
+          "text": "那个渔夫犹豫了一下，割断了绳子。你从晒网场跑出去的时候，听见身后有人在骂他。"
+        },
+        {
+          "text": "可整座岛都看见了你被绑在木桩上的样子。这笔账，岛上的人会记很久。"
+        }
+      ],
+      "next": "res_villain_debt"
+    },
+    {
+      "id": "res_hero_silenced",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "hero_silenced"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "钟哑了。殿里只剩下海水回涨的声音。"
+        },
+        {
+          "text": "钟母被巴尔托和民兵押出了殿门，手铃被扔进了海里。",
+          "requires": [
+            {
+              "flag": "marta_fate",
+              "eq": "jailed"
+            }
+          ]
+        },
+        {
+          "text": "钟母的名字，被你亲手烫进了钟壁。她低下头，再也没抬起来。你砸哑了钟，却把它最后一次用在了她身上。",
+          "requires": [
+            {
+              "flag": "marta_fate",
+              "eq": "in_bell"
+            }
+          ]
+        },
+        {
+          "text": "潮水涨回来了。这一次，水底不会再有钟声。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    },
+    {
+      "id": "res_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "hero_marta_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "等你回过头，钟底下只剩一只黄铜手铃，泡在海水里。钟母不见了——侧廊尽头有一条通往海里的暗道。"
+        },
+        {
+          "text": "妮克丝揉着手腕上铁链勒出的印子，看着暗道，没有去追。",
+          "requires": [
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "钟壁上那道砂眼裂开了，裂到第三个名字。钟还会响，只是不会再那么响了。",
+          "requires": [
+            {
+              "flag": "bell_cracked",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "潮水涨回来了。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    },
+    {
+      "id": "res_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "hero_isle_lost"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": -3
+        }
+      ],
+      "lines": [
+        {
+          "text": "天黑的时候，那座庙又沉回了海底。钟声从水底传上来，一下，一下。"
+        },
+        {
+          "text": "你还活着。伙伴们也还在。钟母领走了今年的钟税，可明年，还有明年。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    },
+    {
+      "id": "res_villain_queen",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "villain_queen"
+        }
+      ],
+      "lines": [
+        {
+          "text": "潮水开始回涨。你们站在钟底下，海水漫过了脚踝。"
+        },
+        {
+          "text": "崖顶的庙，网角村的鱼获，三十年攒下的供奉——从今天起，都要换个人收了。"
+        },
+        {
+          "text": "海水漫到了膝盖。该走了。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    },
+    {
+      "id": "res_villain_hand",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "villain_hand"
+        }
+      ],
+      "lines": [
+        {
+          "text": "钟母把那只黄铜手铃挂在了你的腰上。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "以后，你替我去收钟税。"
+        },
+        {
+          "text": "她看你的眼神多了一分提防。刚才在殿门口，你那只手离她的手铃太近了。",
+          "requires": [
+            {
+              "flag": "marta_suspicious",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "殿外，潮水开始回涨。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    },
+    {
+      "id": "res_villain_debt",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_result",
+          "value": "villain_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你在崖下的礁石上坐到天黑，身上的鱼腥味怎么也洗不掉。"
+        },
+        {
+          "text": "潮水涨回来了，把你的脚印一个一个抹平。"
+        }
+      ],
+      "next": "s08_lowtide:dawn"
+    }
+  ]
+}

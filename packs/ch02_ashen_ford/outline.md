@@ -1,6 +1,7 @@
 # 第二章 灰烬渡口
 
 pack_id: ch02_ashen_ford
+continues: ../ch01_elven_border_tavern
 version: 0.1.0
 chapter: 2
 level: 2

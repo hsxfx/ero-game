@@ -8,6 +8,7 @@ on:
       - "packs/ch01_elven_border_tavern/**"
       - "packs/ch02_ashen_ford/**"
       - "packs/ch03_saltmist_harbor/**"
+      - "packs/ch04_sunken_bell/**"
       - "docs/studio-feedback.md"
       - "tools/**"
       - ".github/workflows/chapter01-pack.yml"
@@ -43,6 +44,10 @@ jobs:
         run: |
           node tools/pack-lint/lint.mjs packs/ch03_saltmist_harbor/studio
           node tools/pack-export/export.mjs packs/ch03_saltmist_harbor/studio --check
+      - name: Chapter 4 lint and export
+        run: |
+          node tools/pack-lint/lint.mjs packs/ch04_sunken_bell/studio
+          node tools/pack-export/export.mjs packs/ch04_sunken_bell/studio --check
       - name: Art pipeline tests and art check
         run: |
           node --test tools/art-pipeline/art.test.mjs
@@ -54,6 +59,7 @@ jobs:
           node tools/balancer/simulate.mjs packs/ch01_elven_border_tavern/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch02_ashen_ford/studio --check --trials 4000
           node tools/balancer/simulate.mjs packs/ch03_saltmist_harbor/studio --check --trials 4000
+          node tools/balancer/simulate.mjs packs/ch04_sunken_bell/studio --check --trials 4000
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -63,3 +69,4 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
           python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
           python3 packs/schema/validate_pack.py packs/ch03_saltmist_harbor
+          python3 packs/schema/validate_pack.py packs/ch04_sunken_bell

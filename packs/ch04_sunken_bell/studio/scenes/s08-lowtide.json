@@ -1,0 +1,705 @@
+{
+  "id": "s08_lowtide",
+  "title": "涨潮",
+  "location": "sunken_bell_isle",
+  "art": "sunken_bell_isle.scene_bg.dawn",
+  "nodes": [
+    {
+      "id": "dawn",
+      "lines": [
+        {
+          "text": "第二天清晨，网角村的码头上第一次有人把耳朵里的蜡掏了出来。海鸟回来了，落在沉船龙骨上，叫得很吵。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟碎了，我的火只剩这么一点。……可我能听见海鸟叫了。原来它们一直在叫。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_plan",
+              "eq": "break"
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟母每天早上都会低一次头。我每天早上都去看。这个习惯，大概改不掉了。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "marta_fate",
+              "eq": "in_bell"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "那个人在钟底下坐了一夜。我没去看。合伙人，你也别去。",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_plan",
+              "eq": "innocent"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "chapter4_result",
+              "eq": "villain_queen"
+            }
+          ]
+        },
+        {
+          "text": "妮克丝跟在你身后半步，一步不多，一步不少。钟让她这么走。她偶尔看你一眼，那眼神说不清是恨还是别的什么。",
+          "requires": [
+            {
+              "flag": "nyx_leashed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "码头上有人说，钟母的庙换了主人。新主人是个紫皮肤的提夫林，掌心燃着火，从不低头。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "villain_debt"
+            },
+            {
+              "flag": "nyx_signed_ch4",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "码头上有人说，钟母的庙里多了一个跪在钟底下的提夫林。钟一响，她就低头。",
+          "requires": [
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……谢了，英雄。我不说第二遍。",
+          "requires": [
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "text": "妮克丝在码头尽头冲你挥了挥手，然后搭上了一条往南的渔船。她没有签任何合同，就走了。",
+          "requires": [
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。钟昨晚又问了我一次。我答得很快。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_devoted",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "你的斗篷我不还了。誓也是。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_oath_renewed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "我以自己的名义跟着你。……这感觉，比我想的要好一点。",
+          "requires": [
+            {
+              "companion": "wren"
+            },
+            {
+              "flag": "wren_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "葳恩留在了网角村的晒网场上，补着一张怎么也补不好的网。",
+          "requires": [
+            {
+              "flag": "wren_stays_isle",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "伊尔莎搭上了离岛的第一条船。她站在船尾，把右脸转向岛的方向，看了很久。",
+          "requires": [
+            {
+              "flag": "ilsa_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "潮水涨满了。水底那座庙，又看不见了。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "dawn_talk",
+          "text": "[说服·道德骰] 把伙伴们叫到码头上：「下一程，往南。还跟我走吗？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn_party",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_talk_dark",
+          "text": "[说服·道德骰] 把伙伴们叫到码头上：「南边的油水更多。谁跟我走？」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "check": {
+            "id": "chk_dawn_party_dark",
+            "skill": "persuasion",
+            "dc": 12,
+            "charmApplies": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "dawn_good",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "dawn_grey",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "wren",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "dawn_evil",
+                "effects": [
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "brom",
+                    "delta": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dawn_go",
+          "text": "什么都不说，把行李扛上船。愿意的人，自然会跟上来。",
+          "goto": "dawn_grey"
+        }
+      ]
+    },
+    {
+      "id": "dawn_good",
+      "lines": [
+        {
+          "text": "你说的是真心话。码头上的风很大，可他们都听见了。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "往南就往南。钱袋我管。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "南边有酒吧？有就去。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "speaker": "伊薇特",
+          "portrait": "ivette.portrait",
+          "text": "往南的海，总该有个对岸了吧。",
+          "requires": [
+            {
+              "companion": "ivette"
+            }
+          ]
+        },
+        {
+          "text": "海鸟在桅杆顶上吵成一团。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_grey",
+      "lines": [
+        {
+          "text": "没人多说什么。行李一件件搬上了船。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "走吧，老大。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "缆绳解开了，船身在涨潮的水里轻轻一晃。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "dawn_evil",
+      "lines": [
+        {
+          "text": "你说的是供奉和地盘，不是情义。有人眼睛亮了，有人低下了头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "这才是我的合伙人。",
+          "requires": [
+            {
+              "companion": "nyx"
+            }
+          ]
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "钱给够，我就去。……别让我后悔第二次。",
+          "requires": [
+            {
+              "companion": "brom"
+            }
+          ]
+        },
+        {
+          "text": "码头上那些钉在木桩上的小铃铛，被风吹得叮当乱响。"
+        }
+      ],
+      "next": "ending_hub"
+    },
+    {
+      "id": "ending_hub",
+      "lines": [
+        {
+          "text": "船要开了。沉钟岛在身后慢慢变小，像一只倒扣在海面上的碗。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "to_hero_silenced",
+          "text": "回头看一眼崖下：那片海底，再也不会有钟声了。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "hero_silenced"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_silenced"
+        },
+        {
+          "id": "to_hero_fled",
+          "text": "回头看一眼那条暗道：钟母还在海里某个地方，摇着她的手铃。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "hero_marta_fled"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_fled"
+        },
+        {
+          "id": "to_hero_lost",
+          "text": "回头听一听水底：钟还在响。明年，你还会回来。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "hero_isle_lost"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_hero_lost"
+        },
+        {
+          "id": "to_villain_queen",
+          "text": "回头看一眼崖顶的庙：从今天起，那里的供奉归你们。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "villain_queen"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_queen"
+        },
+        {
+          "id": "to_villain_hand",
+          "text": "摸摸腰间那只黄铜手铃：钟母的钟税，归你收了。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "villain_hand"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_hand"
+        },
+        {
+          "id": "to_villain_debt",
+          "text": "闻闻身上洗不掉的鱼腥味：欠下的账，迟早要还。",
+          "requires": [
+            {
+              "flag": "chapter4_result",
+              "eq": "villain_debt"
+            }
+          ],
+          "hidden": true,
+          "goto": "end_villain_debt"
+        }
+      ]
+    },
+    {
+      "id": "end_hero_silenced",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "hero_bell_silenced"
+        },
+        {
+          "op": "stat",
+          "target": "renown",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "沉钟哑了。网角村的人掏出了耳朵里的蜡，第一次听见了自己村子的声音：吵，乱，活着。"
+        },
+        {
+          "text": "妮克丝的名字从钟里掉了出来，她搭着往南的船走了，没有回头。",
+          "requires": [
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第四章 · 完】英雄线：钟声止息。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_fled",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "hero_marta_fled"
+        }
+      ],
+      "lines": [
+        {
+          "text": "钟还在，只是裂了。钟母逃进了海里，带着她的手铃和她三十年的耐心。"
+        },
+        {
+          "text": "【第四章 · 完】英雄线：钟裂了，人跑了。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_hero_lost",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "hero_isle_lost"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你输了一仗，在礁石上醒来，听着水底的钟一下一下地响。今年的钟税被领走了。可你还活着。"
+        },
+        {
+          "text": "【第四章 · 完】英雄线：钟声依旧，来年再算。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_queen",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "villain_bell_queen"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 5
+        }
+      ],
+      "lines": [
+        {
+          "text": "崖顶的庙换了主人。网角村的人每天清晨还是会低一次头——只是现在，他们是冲你低的。"
+        },
+        {
+          "text": "妮克丝站在你身边，掌心的火小得像一颗火柴头。她说，这样正好，暖手。",
+          "requires": [
+            {
+              "flag": "nyx_plan",
+              "eq": "break"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "钟每响一次，妮克丝就低一次头。她低头的时候，总在笑。",
+          "requires": [
+            {
+              "flag": "nyx_leashed",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "【第四章 · 完】恶徒线：沉钟之主。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_hand",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "villain_marta_hand"
+        },
+        {
+          "op": "stat",
+          "target": "infamy",
+          "delta": 3
+        }
+      ],
+      "lines": [
+        {
+          "text": "你成了钟母的新「手」。腰间的手铃一摇，全村的人都会低头。只有你自己知道，钟母也在等你低头。"
+        },
+        {
+          "text": "【第四章 · 完】恶徒线：钟母之手。"
+        }
+      ],
+      "end": "chapter_complete"
+    },
+    {
+      "id": "end_villain_debt",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "chapter4_ending",
+          "value": "villain_isle_debt"
+        }
+      ],
+      "lines": [
+        {
+          "text": "你从沉钟岛走的时候，身上背着三个人的账：莫德雷的，维萨的，和这座岛的。"
+        },
+        {
+          "text": "【第四章 · 完】恶徒线：一身鱼腥，一身债。"
+        }
+      ],
+      "end": "chapter_complete"
+    }
+  ]
+}

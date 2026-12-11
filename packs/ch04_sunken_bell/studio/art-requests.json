@@ -1,0 +1,127 @@
+{
+  "schema": "ero-game.art_slots/1",
+  "pack_id": "ch04_sunken_bell",
+  "note": "第四章引用、但 art/art_slots.json 尚未提供的美术槽。前三章角色的美术从前几章继承（见 manifest.continues）。",
+  "slots": [
+    {
+      "id": "marta.portrait",
+      "subject": "marta",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "林中古神教团在沉钟岛的主祭，成年人类女性，五十八岁。瘦高，银白的头发剪得极短，贴着头皮，眼角的皱纹很深却很柔和。灰白麻布长袍，腰间一圈细铁链挂着一只黄铜手铃，十指都缠着褪色的蓝布条。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "marta.full",
+      "subject": "marta",
+      "type": "full",
+      "status": "needed",
+      "prompt_template": "character_full",
+      "description": "林中古神教团在沉钟岛的主祭，成年人类女性，五十八岁。瘦高，银白的头发剪得极短，贴着头皮，眼角的皱纹很深却很柔和。灰白麻布长袍，腰间一圈细铁链挂着一只黄铜手铃，十指都缠着褪色的蓝布条。 全身立绘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "hedda.portrait",
+      "subject": "hedda",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "网角村的村长，成年人类女性，六十一岁。矮壮，晒成酱色的脸，灰发用渔网线扎成一把，嘴里永远嚼着一条干海带。油布围裙，粗得像缆绳的手指，左手缺了半截小指。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "ilsa.portrait",
+      "subject": "ilsa",
+      "type": "portrait",
+      "status": "needed",
+      "prompt_template": "character_portrait",
+      "description": "网角村的补网女，今年的「钟税」，成年人类女性，二十四岁。瘦，黑发剪得参差不齐，左耳戴着一枚贝壳耳塞，右手指节上全是被网线勒出的白痕，粗布衬衫的袖子永远卷到手肘。",
+      "adult_verified": false,
+      "notes": "Adult character; must pass the art-bible adult checklist before selection."
+    },
+    {
+      "id": "open_sea.scene_bg",
+      "subject": "open_sea",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "墨蓝色的外海，一条单桅船，船头劈开的浪里翻着白眼的死鱼，远处海平线上一座倒扣的钟形黑岛。"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "网角村码头：沉船龙骨搭的栈桥，每根木桩上钉着一只小铃铛，背后黑色悬崖，崖顶灰石庙，白天。"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg.night",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同上，夜晚，退潮的海面下隐约露出另一座庙的屋顶。"
+    },
+    {
+      "id": "sunken_bell_isle.scene_bg.dawn",
+      "subject": "sunken_bell_isle",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "同上，清晨涨潮，海鸟落在沉船龙骨上。"
+    },
+    {
+      "id": "cliff_temple.scene_bg",
+      "subject": "cliff_temple",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "崖顶的庙：没有神像，只有一口倒挂的铜钟模子，地上一排被膝盖磨亮的蒲团。"
+    },
+    {
+      "id": "cliff_edge.scene_bg",
+      "subject": "cliff_edge",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "悬崖边，退潮的海水里露出沉庙长满藤壶的屋顶，屋顶正中一个黑洞。"
+    },
+    {
+      "id": "net_village.scene_bg",
+      "subject": "net_village",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "网角村晒网场：挂满灰色渔网，晒鱼的木架，补网的女人坐在网底下。"
+    },
+    {
+      "id": "drowned_nave.scene_bg",
+      "subject": "drowned_nave",
+      "type": "scene_bg",
+      "status": "needed",
+      "prompt_template": "scene_bg",
+      "description": "退潮后的沉钟殿：齐膝积水，挂满海草的石柱，殿中央悬着一口两人高、挂满藤壶的铜钟，钟下一圈白蜡烛。"
+    },
+    {
+      "id": "wren_oath_night.cg",
+      "subject": "wren_oath_night",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "scene_cg",
+      "description": "葳恩与主角在潮线边，她裹着主角的斗篷，海水没过膝盖（成人向，双方成年且自愿，见 art bible）。"
+    },
+    {
+      "id": "nyx_contract_night.cg",
+      "subject": "nyx_contract_night",
+      "type": "cg",
+      "status": "needed",
+      "prompt_template": "scene_cg",
+      "description": "妮克丝与主角在她的屋子里，空气里浮着一行行紫火写的合同（成人向，双方成年且自愿）。"
+    }
+  ]
+}

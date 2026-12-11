@@ -1,0 +1,1213 @@
+{
+  "id": "s04_nyx",
+  "title": "第七个名字",
+  "location": "cliff_edge",
+  "art": "cliff_edge.scene_bg",
+  "nodes": [
+    {
+      "id": "confess",
+      "lines": [
+        {
+          "text": "崖边的风很硬。退潮了，水底那座庙的屋顶露出来，长满了黑色的藤壶。屋顶正中，有一个圆圆的黑洞。"
+        },
+        {
+          "text": "妮克丝坐在崖沿上，两条腿悬在半空，掌心的紫火被风吹得东倒西歪。她没回头。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "那个洞底下，挂着一口钟。钟壁内侧铸着七个名字。我的，是第七个。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "三十年前，她从奴隶贩子手里买了七个提夫林崽子。名字铸进钟里，钟一响，我们就得听话。前六个……有的死了，有的还在庙里，替她敲钟。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "我出去收灯芯石，走得够远，钟声就够不着我。可这次，你把我带回来了。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "后天大潮，钟会整个露出水面。那是唯一一个能碰到它的时辰。合伙人——我想要回我的名字。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "对了，送你一个秘密当定金：网角村那个嚼海带的老太婆，第一年交上去的人，是她自己报的名。",
+          "requires": [
+            {
+              "flag": "knows_hedda_secret",
+              "eq": false
+            }
+          ]
+        },
+        {
+          "text": "她终于回过头来看你。金色的眼睛里，第一次没有笑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_help",
+          "text": "在她身边坐下，两条腿也悬到崖外：「说吧，怎么偷。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "knows_hedda_secret",
+              "value": true
+            }
+          ],
+          "goto": "price"
+        },
+        {
+          "id": "c_sell",
+          "text": "[欺瞒] 揉揉她的角：「当然帮你。」——然后转身去崖顶，把这件事卖给钟母。",
+          "check": {
+            "id": "chk_nyx_sell",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "sold_quiet",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "nyx_sold",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "gold",
+                  "delta": 30
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -6
+                },
+                {
+                  "op": "relationship",
+                  "npc": "marta",
+                  "delta": 3
+                },
+                {
+                  "op": "flag",
+                  "id": "marta_job",
+                  "value": true
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_arc_done",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "sell_caught",
+              "effects": [
+                {
+                  "op": "dismiss",
+                  "companion": "nyx"
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_alone",
+                  "value": true
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -6
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -2
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -3
+                },
+                {
+                  "op": "flag",
+                  "id": "nyx_arc_done",
+                  "value": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c_refuse",
+          "text": "「你的名字，你自己拿。我不跟钟母翻脸。」",
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_alone",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "refuse_node"
+        }
+      ]
+    },
+    {
+      "id": "pier",
+      "lines": [
+        {
+          "text": "码头尽头，一个紫皮肤的提夫林坐在系船桩上，黑色的弯角，铲形的尾尖，金色的眼睛。她面前的空气里浮着一行紫火写的字，字还在慢慢烧。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "又见面了，小东西。荆幕镇那晚，你没选我。没关系，我记仇，但我做生意。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "你就是戴贝壳戒指的那个？钟母的新羊。啧。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "长话短说。我叫妮克丝，这座岛上那口钟里铸着我的名字。后天大潮，我要把它拿回来。我一个人不够。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "和我签约。你帮我拿回名字，我帮你掀了钟母的庙——之后，这座岛归我们俩。代价嘛，契约上写着：从今往后，你走的路，得和我走同一条。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ]
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "和我签约。你帮我拿回名字，钟母的庙、她的信徒、她那三十年攒下的供奉，我们对半分。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ]
+        },
+        {
+          "text": "她把那行紫火推到你面前。字烫得空气都在扭。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "p_pact",
+          "text": "伸手按进那行紫火里。烫，可你没缩手：「签。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "path",
+              "value": "villain"
+            },
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_signed_ch4",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -10
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": -5
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 4
+            }
+          ],
+          "goto": "pact_signed"
+        },
+        {
+          "id": "p_free",
+          "text": "[说服·道德骰] 把手揣回兜里：「我不签契约。可你的名字，我帮你拿。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "check": {
+            "id": "chk_nyx_free",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "nyx",
+            "moralDie": {
+              "weight": 1,
+              "lean": "good"
+            },
+            "branches": {
+              "good": {
+                "goto": "free_ally",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "nyx_free_ally",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 3
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_arc_done",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "knows_bell_crack",
+                    "value": true
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "free_token",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "nyx_refused_pact",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 1
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_arc_done",
+                    "value": true
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "pact_signed",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "path",
+                    "value": "villain"
+                  },
+                  {
+                    "op": "recruit",
+                    "companion": "nyx"
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_pact",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_coup",
+                    "value": true
+                  },
+                  {
+                    "op": "flag",
+                    "id": "nyx_signed_ch4",
+                    "value": true
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -6
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "p_refuse",
+          "text": "「我不跟魔鬼做买卖。」转身就走。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_refused_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "bell_warned",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -2
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 1
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "pier_refused"
+        },
+        {
+          "id": "p_partner",
+          "text": "在紫火上按下手印：「对半分。钟母那份，我替你割。」",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "knows_hedda_secret",
+              "value": true
+            }
+          ],
+          "goto": "price"
+        },
+        {
+          "id": "p_sell",
+          "text": "笑着按下手印，然后连夜爬上崖顶，把她的计划原原本本说给钟母听。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_sold",
+              "value": true
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 30
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -6
+            },
+            {
+              "op": "relationship",
+              "npc": "marta",
+              "delta": 3
+            },
+            {
+              "op": "flag",
+              "id": "marta_job",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "sold_quiet"
+        },
+        {
+          "id": "p_refuse_v",
+          "text": "「钟母给的价更高。」把那行紫火一口吹散。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_alone",
+              "value": true
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": -3
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": -1
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "refuse_node"
+        }
+      ]
+    },
+    {
+      "id": "pact_signed",
+      "lines": [
+        {
+          "text": "紫火顺着你的手腕往上爬，爬到小臂内侧停住，烙成一行细小的字。不疼。只是从今往后，你一闭眼就能看见它。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "合伙人。"
+        },
+        {
+          "text": "她这次叫得很轻，像是怕把这个词吹散。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大……你刚才签了什么？……算了。不管签了什么，钱袋我还是替你看着。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "你和魔鬼签了约。我不会跟你走那条路。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "text": "莉瑞娅收起弓，头也不回地走了。",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ]
+        },
+        {
+          "speaker": "阿尔蒂娜",
+          "portrait": "aldina.portrait",
+          "text": "你按下手印的那一刻，我的誓约就断了。愿旭日还照得到你。",
+          "requires": [
+            {
+              "companion": "aldina"
+            }
+          ]
+        },
+        {
+          "text": "海风把那行紫火吹灭了，只剩你手臂上那一行字，还在微微发烫。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pact_go",
+          "text": "「说吧。怎么偷那口钟。」",
+          "requires": [
+            {
+              "companion": "lyria",
+              "present": false
+            },
+            {
+              "companion": "aldina",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "goto": "price"
+        },
+        {
+          "id": "pact_go_lyria",
+          "text": "看着莉瑞娅走远，然后转向妮克丝：「说吧，怎么偷。」",
+          "requires": [
+            {
+              "companion": "lyria"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "lyria"
+            },
+            {
+              "op": "flag",
+              "id": "lyria_left_ch4",
+              "value": true
+            },
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            }
+          ],
+          "goto": "price"
+        },
+        {
+          "id": "pact_go_aldina",
+          "text": "看着阿尔蒂娜背起盾，然后转向妮克丝：「说吧，怎么偷。」",
+          "requires": [
+            {
+              "companion": "aldina"
+            },
+            {
+              "companion": "lyria",
+              "present": false
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "aldina"
+            },
+            {
+              "op": "flag",
+              "id": "aldina_left_ch4",
+              "value": true
+            }
+          ],
+          "goto": "price"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟里得有七个名字，少一个，钟就哑了——哑了的钟，钟母会再铸一个。所以光拿走我的不够。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "要么，往里面换一个名字进去，钟照样响，只是从此听另一个人的。要么，把钟砸了，七个名字一起放出来。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "砸钟的话……我这身火，一半是钟给的。钟碎了，火也就小了。"
+        },
+        {
+          "text": "她摊开手掌。那簇紫火在她掌心里跳，像一颗心。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pr_moral",
+          "text": "[道德骰] 握住她燃着火的那只手：「我们一起选。」",
+          "check": {
+            "id": "chk_nyx_price",
+            "moralOnly": true,
+            "moralDie": {
+              "weight": 1,
+              "lean": "evil"
+            },
+            "branches": {
+              "good": {
+                "goto": "price_break",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "nyx_plan",
+                    "value": "break"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": 3
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "goto": "price_marta",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "nyx_plan",
+                    "value": "marta"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 1
+                  },
+                  {
+                    "op": "stat",
+                    "target": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "goto": "price_innocent",
+                "effects": [
+                  {
+                    "op": "flag",
+                    "id": "nyx_plan",
+                    "value": "innocent"
+                  },
+                  {
+                    "op": "stat",
+                    "target": "morality",
+                    "delta": -5
+                  },
+                  {
+                    "op": "stat",
+                    "target": "infamy",
+                    "delta": 2
+                  },
+                  {
+                    "op": "relationship",
+                    "npc": "nyx",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pr_break",
+          "text": "[说服] 「砸了它。七个名字一起放。火小一点，你也还是你。」",
+          "check": {
+            "id": "chk_nyx_break",
+            "skill": "persuasion",
+            "dc": 13,
+            "charmApplies": true,
+            "target": "nyx",
+            "success": {
+              "goto": "price_break",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "nyx_plan",
+                  "value": "break"
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": 3
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": 2
+                }
+              ]
+            },
+            "failure": {
+              "goto": "price_marta",
+              "effects": [
+                {
+                  "op": "flag",
+                  "id": "nyx_plan",
+                  "value": "marta"
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 1
+                },
+                {
+                  "op": "relationship",
+                  "npc": "nyx",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pr_marta",
+          "text": "「用钟母自己的名字。让她也尝尝，钟一响就得低头是什么滋味。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "marta"
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -2
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "price_marta"
+        },
+        {
+          "id": "pr_ilsa",
+          "text": "「今年的钟税叫伊尔莎。反正她要上钟——用她的名字。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_plan",
+              "value": "innocent"
+            },
+            {
+              "op": "stat",
+              "target": "morality",
+              "delta": -8
+            },
+            {
+              "op": "stat",
+              "target": "infamy",
+              "delta": 3
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 3
+            }
+          ],
+          "goto": "price_innocent"
+        }
+      ]
+    },
+    {
+      "id": "price_break",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……砸了它。"
+        },
+        {
+          "text": "她把这三个字说得很慢，像在嘴里含了很久的一块糖，终于咽下去。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "火小了，我就得靠你多一点了，合伙人。你最好值这个价。"
+        },
+        {
+          "text": "她把额头抵在你肩上，抵了很久。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "break_back",
+          "text": "任她靠着，等风把她的火吹稳。然后一起回村里。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "price_marta",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "钟母的名字。"
+        },
+        {
+          "text": "她笑了，这回是真笑，笑得尾巴都翘了起来。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "三十年。她每次摇铃，我都在想这一天。"
+        },
+        {
+          "text": "她从崖沿上跳起来，在你脸颊上响亮地亲了一下。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "marta_back",
+          "text": "擦掉脸上那块烫出来的红印：「后天，让她低头。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "price_innocent",
+      "lines": [
+        {
+          "text": "妮克丝看了你很久。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "伊尔莎。那个听不见钟声的补网女。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……你比我想的还要坏，合伙人。我喜欢。"
+        },
+        {
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "老大。……伊尔莎昨天还帮我补过袜子。",
+          "requires": [
+            {
+              "companion": "wren"
+            }
+          ]
+        },
+        {
+          "text": "风从崖下灌上来，把她掌心的紫火吹得猛地一亮。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "innocent_back",
+          "text": "「一个补网女，换一个自由的你。这笔账，我算得过来。」",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "sold_quiet",
+      "lines": [
+        {
+          "text": "崖顶的庙里，玛尔塔听你说完，摇了一下手铃。"
+        },
+        {
+          "speaker": "玛尔塔",
+          "portrait": "marta.portrait",
+          "text": "小七总是这样。走得再远，也会回来咬人。……谢谢你，小羊。"
+        },
+        {
+          "text": "她往你手里放了一只沉甸甸的钱袋，钱袋上绣着一口倒挂的钟。"
+        },
+        {
+          "text": "你下石阶的时候，没有回头看码头。妮克丝大概还坐在那里，等你回来商量怎么偷钟。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sold_back",
+          "text": "把钱袋塞进怀里。三十金，一个名字。",
+          "effects": [
+            {
+              "op": "dismiss",
+              "companion": "nyx"
+            }
+          ],
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "sell_caught",
+      "lines": [
+        {
+          "text": "你还没走出三步，一团紫火就在你脚边炸开，烧焦了你的靴子。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "小东西。我在这座岛上长大——撒谎的人什么样，我十岁就认得。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "去吧，去跟她说。说我会一个人去拿我的名字。说我不需要你。"
+        },
+        {
+          "text": "她走了，尾巴在身后甩得像一根鞭子。你的靴底还在冒烟。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "caught_back",
+          "text": "踩灭靴底的火星。这笔账，大潮那天再算。",
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "refuse_node",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……好。"
+        },
+        {
+          "text": "她站起来，拍掉裙摆上的灰，冲你行了一个夸张的屈膝礼。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "那我就一个人去。要是你在钟底下看见我，记得假装不认识。"
+        },
+        {
+          "text": "她沿着崖边走远了。走得很快，一次都没回头。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "refuse_back",
+          "text": "目送那簇紫火消失在崖顶的方向，转身回村。",
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "free_ally",
+      "lines": [
+        {
+          "text": "妮克丝愣住了。紫火在她掌心里缩成一颗小小的火星。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "……不签约？不要报酬？你图什么？"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "算了，别回答。答案我不想听，听了就欠你了。"
+        },
+        {
+          "text": "她凑近，告诉你一件事：钟母手铃的铃舌上有一道裂纹，大钟也有。打在同一个地方，钟就会哑。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ally_back",
+          "text": "「后天见。站在我这边。」",
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "free_token",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "没有契约的帮忙，我不收。不收，就不欠。"
+        },
+        {
+          "text": "她把一枚烧得发黑的铜扣弹给你。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "拿着。后天要是你改主意了，捏碎它，我就知道。"
+        },
+        {
+          "text": "她跳下系船桩，走进了人群里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "token_back",
+          "text": "把那枚还带着余温的铜扣揣进兜里。",
+          "goto": "s02_isle:hub"
+        }
+      ]
+    },
+    {
+      "id": "pier_refused",
+      "lines": [
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "魔鬼？哈。"
+        },
+        {
+          "text": "她把那行紫火一把攥灭，指缝里冒出黑烟。"
+        },
+        {
+          "speaker": "妮克丝",
+          "portrait": "nyx.portrait",
+          "text": "那你猜猜，后天钟母会从谁嘴里听说，有个英雄要去砸她的钟？"
+        },
+        {
+          "text": "她冲你飞了个吻，转身走进了码头的雾里。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "refused_back",
+          "text": "「随你去说。」可你心里清楚：大潮那天，庙里会多几个人等你。",
+          "goto": "s02_isle:hub"
+        }
+      ]
+    }
+  ]
+}

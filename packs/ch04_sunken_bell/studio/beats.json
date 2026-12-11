@@ -1,0 +1,877 @@
+{
+  "chapter": "ch04_sunken_bell",
+  "summary": "承接第三章六种结局，主角出海抵达沉钟岛。林中古神教团的「钟母」玛尔塔每年大潮领走一个钟税；妮克丝的真名铸在她的钟里。英雄线砸钟，或在码头上被妮克丝的契约拉进黑暗；恶徒线和妮克丝夺钟、把她卖给钟母，或替钟母守住钟税之路。葳恩在潮线上重新立誓。",
+  "paths": [
+    {
+      "id": "hero",
+      "summary": "拒绝钟母，鼓动网角村，大潮那天冲进沉钟殿砸钟。",
+      "commit": "aud_refuse / chk_marta_bargain good / chk_marta_threat → flag path=hero",
+      "locks": [
+        "nsfw_nyx_contract",
+        "enc_village_militia"
+      ],
+      "unlocks": [
+        "nsfw_nyx_tempt",
+        "enc_bell_temple"
+      ]
+    },
+    {
+      "id": "villain",
+      "summary": "替钟母领钟税，或与妮克丝联手夺钟。英雄线签下妮克丝的契约也会转入这里。",
+      "commit": "aud_accept / chk_marta_bargain evil / p_pact / t_yes → flag path=villain",
+      "locks": [
+        "nsfw_nyx_tempt"
+      ],
+      "unlocks": [
+        "nsfw_nyx_contract",
+        "enc_village_militia",
+        "enc_bell_temple",
+        "won_usurp",
+        "rite_betray"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "open_sea",
+      "name": "外海",
+      "summary": "出港三天的墨蓝色海面。",
+      "art": "open_sea.scene_bg"
+    },
+    {
+      "id": "sunken_bell_isle",
+      "name": "沉钟岛",
+      "summary": "形状像倒扣的钟的黑色小岛。",
+      "art": "sunken_bell_isle.scene_bg"
+    },
+    {
+      "id": "cliff_temple",
+      "name": "崖顶的庙",
+      "summary": "三百级石阶上，钟母的庙。",
+      "art": "cliff_temple.scene_bg"
+    },
+    {
+      "id": "cliff_edge",
+      "name": "崖边",
+      "summary": "看得见水底沉庙的地方。",
+      "art": "cliff_edge.scene_bg"
+    },
+    {
+      "id": "net_village",
+      "name": "网角村",
+      "summary": "晒网场和沉船龙骨搭的码头。",
+      "art": "net_village.scene_bg"
+    },
+    {
+      "id": "isle_night",
+      "name": "沉钟岛之夜",
+      "summary": "潮线、妮克丝的屋子与窗台。",
+      "art": "sunken_bell_isle.scene_bg.night"
+    },
+    {
+      "id": "drowned_nave",
+      "name": "沉钟殿",
+      "summary": "大潮时露出海面的沉庙。",
+      "art": "drowned_nave.scene_bg"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_recap",
+      "order": 10,
+      "kind": "debut",
+      "title": "前情与重聚",
+      "summary": "读取或回顾第三章六种结局与葳恩的去留；按旗标重新集结伙伴（布洛姆可能拿钱离队，阿尔蒂娜可能已离开）。",
+      "scene": "s01_recap",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b02_arrival",
+      "order": 20,
+      "kind": "hook",
+      "title": "抵达沉钟岛",
+      "summary": "伙伴按第三章结局评论；妮克丝认出了这座岛。",
+      "scene": "s02_isle",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b03_marta",
+      "order": 30,
+      "kind": "branch",
+      "title": "钟母",
+      "summary": "钟母要你领来钟税伊尔莎；拒绝/接受/道德骰/威吓（失败被脱靴赤脚走下三百级石阶受辱）。她叫妮克丝「小七」。",
+      "scene": "s03_marta",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral",
+        "check": "chk_marta_bargain",
+        "branches": {
+          "good": "看穿钟母，转向英雄线（声望+3 道德+3）",
+          "grey": "两边都不站，套出赫达的秘密（魅力+1）",
+          "evil": "跪下领命，转向恶徒线（恶名+3 道德-3）"
+        }
+      }
+    },
+    {
+      "id": "b04_nyx_arc",
+      "order": 40,
+      "kind": "branch",
+      "title": "第七个名字",
+      "summary": "妮克丝的心结：她的真名铸在沉钟上。恶徒线：帮她（钟里换谁的名字：道德骰偏恶，砸钟/钟母/伊尔莎）、假意答应再卖给钟母（欺瞒）、或让她一个人去。英雄线：她在码头开价——签约即转入恶徒线；不签约也帮她（道德骰偏善，恶果是终究签了）；拒绝则她去告密。",
+      "scene": "s04_nyx",
+      "required": true,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil",
+        "check": "chk_nyx_price",
+        "branches": {
+          "good": "砸钟，七个名字一起放（道德+3）",
+          "grey": "用钟母自己的名字（恶名+1 魅力+1）",
+          "evil": "用钟税伊尔莎的名字（道德-5 恶名+2）"
+        }
+      }
+    },
+    {
+      "id": "b05_tithe",
+      "order": 50,
+      "kind": "branch",
+      "title": "钟税",
+      "summary": "英雄线：鼓动全村（道德骰偏善）、藏起伊尔莎、补船票钱。恶徒线：抢钟税钱箱、拿赫达的秘密要挟她、烧光渔船、亲手决定伊尔莎的下场（道德骰偏恶）。北上的葳恩在这里补网，可以找回。",
+      "scene": "s05_village",
+      "required": false,
+      "path": "any",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good",
+        "check": "chk_ilsa_fate",
+        "branches": {
+          "good": "放她走（道德+3）",
+          "grey": "拿她的钱卖她一条船（金币+10）",
+          "evil": "亲手把她关进石屋（道德-8 恶名+4）"
+        }
+      }
+    },
+    {
+      "id": "b06_night",
+      "order": 60,
+      "kind": "nsfw",
+      "title": "沉钟岛之夜",
+      "summary": "葳恩的潮线之誓（任一道路）、妮克丝的合同（同行时）、妮克丝的窗台开价（英雄线拒约后）。每个邀约都可接受、开口、换成不涉性的陪伴或拒绝，拒绝有后果。",
+      "scene": "s06_night",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b07_climax",
+      "order": 70,
+      "kind": "climax",
+      "title": "大潮",
+      "summary": "英雄线冲进沉钟殿砸钟；恶徒线与妮克丝夺钟（可在最后一刻背叛她），或替钟母守住石阶挡民兵（可砍断妮克丝的锁链倒戈）。输了不会结束游戏：冲上礁石，或被绑在晒网场的木桩上。",
+      "scene": "s07_bell",
+      "required": true,
+      "path": "any"
+    },
+    {
+      "id": "b08_lowtide",
+      "order": 80,
+      "kind": "resolution",
+      "title": "涨潮",
+      "summary": "妮克丝与葳恩的收尾；伙伴去留（道德骰）；六种结局。",
+      "scene": "s08_lowtide",
+      "required": true,
+      "path": "any"
+    }
+  ],
+  "npcs": [
+    "marta",
+    "hedda",
+    "ilsa"
+  ],
+  "companions": [
+    "wren",
+    "lyria",
+    "brom",
+    "aldina",
+    "nyx",
+    "ivette"
+  ],
+  "companion_roles": {
+    "nyx": {
+      "role": "本章心结之线：真名铸在钟母的钟里；偏恶——英雄线也能被她的契约拉进黑暗",
+      "look": "见第一章"
+    },
+    "wren": {
+      "role": "侍从的誓：钟在梦里问她「你侍奉谁」；可重立、互换或解除侍从约",
+      "look": "见第一章"
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_arrive_insight",
+      "skill": "insight",
+      "dc": 11,
+      "scene": "s02_isle",
+      "stakes": "[洞察] 读懂渔民耳朵里的蜡"
+    },
+    {
+      "id": "chk_marta_bargain",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s03_marta",
+      "stakes": "[说服·道德骰] 问钟母怎么挑人",
+      "moral_die": {
+        "weight": 1,
+        "lean": "neutral"
+      }
+    },
+    {
+      "id": "chk_marta_threat",
+      "skill": "intimidation",
+      "dc": 15,
+      "scene": "s03_marta",
+      "stakes": "[威吓] 夺手铃"
+    },
+    {
+      "id": "chk_nyx_sell",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s04_nyx",
+      "stakes": "[欺瞒] 假意答应，转手卖掉妮克丝"
+    },
+    {
+      "id": "chk_nyx_free",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s04_nyx",
+      "stakes": "[说服·道德骰] 不签约也帮她",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_nyx_price",
+      "scene": "s04_nyx",
+      "stakes": "[道德骰] 钟里换谁的名字",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_nyx_break",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s04_nyx",
+      "stakes": "[说服] 劝她砸钟"
+    },
+    {
+      "id": "chk_village_rally",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s05_village",
+      "stakes": "[说服·道德骰] 鼓动全村",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_hide_ilsa",
+      "skill": "stealth",
+      "dc": 12,
+      "scene": "s05_village",
+      "stakes": "[隐匿] 把伊尔莎藏进岩洞"
+    },
+    {
+      "id": "chk_hedda_blackmail",
+      "skill": "intimidation",
+      "dc": 13,
+      "scene": "s05_village",
+      "stakes": "[威吓] 要挟赫达"
+    },
+    {
+      "id": "chk_ilsa_fate",
+      "scene": "s05_village",
+      "stakes": "[道德骰] 伊尔莎的下场（良心的最后一闪）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_wren_ask",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s06_night",
+      "stakes": "[说服] 向葳恩开口"
+    },
+    {
+      "id": "chk_nyx_ask",
+      "skill": "persuasion",
+      "dc": 13,
+      "scene": "s06_night",
+      "stakes": "[说服] 向妮克丝开口"
+    },
+    {
+      "id": "chk_nyx_lead",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s06_night",
+      "stakes": "[欺瞒] 改妮克丝的合同"
+    },
+    {
+      "id": "chk_tempt_ask",
+      "skill": "persuasion",
+      "dc": 15,
+      "scene": "s06_night",
+      "stakes": "[说服] 只要她，不要契约"
+    },
+    {
+      "id": "chk_temple_sneak",
+      "skill": "stealth",
+      "dc": 12,
+      "scene": "s07_bell",
+      "stakes": "[隐匿] 摸到钟架背后"
+    },
+    {
+      "id": "chk_warden_fate",
+      "scene": "s07_bell",
+      "stakes": "[道德骰] 欧伦的下场（英雄线）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_warden_fate_dark",
+      "scene": "s07_bell",
+      "stakes": "[道德骰] 欧伦的下场（恶徒线）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_marta_fate",
+      "scene": "s07_bell",
+      "stakes": "[道德骰] 钟母的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_lost_swim",
+      "skill": "athletics",
+      "dc": 12,
+      "scene": "s07_bell",
+      "stakes": "[运动] 落败后游回去"
+    },
+    {
+      "id": "chk_rite_betray",
+      "skill": "deception",
+      "dc": 15,
+      "scene": "s07_bell",
+      "stakes": "[欺瞒] 最后一刻背叛妮克丝"
+    },
+    {
+      "id": "chk_steps_watch",
+      "skill": "perception",
+      "dc": 12,
+      "scene": "s07_bell",
+      "stakes": "[察觉] 数清火把"
+    },
+    {
+      "id": "chk_barto_fate",
+      "scene": "s07_bell",
+      "stakes": "[道德骰] 巴尔托的下场",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    },
+    {
+      "id": "chk_bell_usurp",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_bell",
+      "stakes": "[欺瞒] 夺手铃"
+    },
+    {
+      "id": "chk_pillory_bluff",
+      "skill": "deception",
+      "dc": 14,
+      "scene": "s07_bell",
+      "stakes": "[欺瞒] 木桩上的诈术"
+    },
+    {
+      "id": "chk_dawn_party",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_lowtide",
+      "stakes": "[说服·道德骰] 伙伴去留（英雄线）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "good"
+      }
+    },
+    {
+      "id": "chk_dawn_party_dark",
+      "skill": "persuasion",
+      "dc": 12,
+      "scene": "s08_lowtide",
+      "stakes": "[说服·道德骰] 伙伴去留（恶徒线）",
+      "moral_die": {
+        "weight": 1,
+        "lean": "evil"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_bell_temple",
+      "target": "medium",
+      "summary": "英雄线或恶徒夺钟线：钟教信徒分波 + 钟守欧伦（半血投降）；钟母得了风声则多一名信徒。"
+    },
+    {
+      "id": "enc_village_militia",
+      "target": "medium",
+      "summary": "恶徒线守钟税：网角村民兵 + 巴尔托（半血投降）；村子红了眼则多一名民兵。"
+    }
+  ],
+  "flags": [
+    {
+      "id": "ch03_imported",
+      "default": false,
+      "meaning": "由运行时读档写入：已承接第三章存档（为假时进入前情回顾）"
+    },
+    {
+      "id": "chapter4_result",
+      "default": "",
+      "meaning": "大潮一夜的结果：hero_silenced / hero_marta_fled / hero_isle_lost / villain_queen / villain_hand / villain_debt"
+    },
+    {
+      "id": "chapter4_ending",
+      "default": "",
+      "meaning": "第四章结局 id"
+    },
+    {
+      "id": "read_the_wax",
+      "default": false,
+      "meaning": "到港洞察成功：读懂渔民耳朵里的蜡"
+    },
+    {
+      "id": "met_marta",
+      "default": false,
+      "meaning": "见过钟母"
+    },
+    {
+      "id": "marta_hostile",
+      "default": false,
+      "meaning": "与钟母翻脸"
+    },
+    {
+      "id": "marta_job",
+      "default": false,
+      "meaning": "答应替钟母领钟税"
+    },
+    {
+      "id": "knows_hedda_secret",
+      "default": false,
+      "meaning": "知道赫达第一年报的是自己丈夫"
+    },
+    {
+      "id": "knows_bell_crack",
+      "default": false,
+      "meaning": "知道钟壁上有砂眼"
+    },
+    {
+      "id": "aldina_left_ch4",
+      "default": false,
+      "meaning": "阿尔蒂娜在第四章离队"
+    },
+    {
+      "id": "lyria_left_ch4",
+      "default": false,
+      "meaning": "莉瑞娅因妮克丝的契约离队"
+    },
+    {
+      "id": "nyx_arc_done",
+      "default": false,
+      "meaning": "第七个名字的事告一段落"
+    },
+    {
+      "id": "nyx_coup",
+      "default": false,
+      "meaning": "与妮克丝联手夺钟"
+    },
+    {
+      "id": "nyx_signed_ch4",
+      "default": false,
+      "meaning": "在第四章与妮克丝签了契约"
+    },
+    {
+      "id": "nyx_plan",
+      "default": "",
+      "meaning": "钟里换谁的名字：break / marta / innocent"
+    },
+    {
+      "id": "nyx_sold",
+      "default": false,
+      "meaning": "把妮克丝卖给了钟母"
+    },
+    {
+      "id": "nyx_alone",
+      "default": false,
+      "meaning": "妮克丝独自去拿名字"
+    },
+    {
+      "id": "nyx_free_ally",
+      "default": false,
+      "meaning": "英雄线：不签约也帮妮克丝"
+    },
+    {
+      "id": "nyx_refused_pact",
+      "default": false,
+      "meaning": "英雄线：拒绝了妮克丝的契约"
+    },
+    {
+      "id": "nyx_freed",
+      "default": false,
+      "meaning": "妮克丝的名字从钟里放了出来"
+    },
+    {
+      "id": "nyx_leashed",
+      "default": false,
+      "meaning": "最后一刻背叛妮克丝，握住了她的名字"
+    },
+    {
+      "id": "bell_warned",
+      "default": false,
+      "meaning": "钟母事先得了风声（多一名信徒）"
+    },
+    {
+      "id": "village_done",
+      "default": false,
+      "meaning": "晒网场的事已了"
+    },
+    {
+      "id": "village_rallied",
+      "default": false,
+      "meaning": "全村不再交钟税"
+    },
+    {
+      "id": "tithe_silver",
+      "default": false,
+      "meaning": "替伊尔莎交了银子"
+    },
+    {
+      "id": "ilsa_taken",
+      "default": false,
+      "meaning": "伊尔莎被送上钟"
+    },
+    {
+      "id": "ilsa_hidden",
+      "default": false,
+      "meaning": "伊尔莎藏进了岩洞"
+    },
+    {
+      "id": "ilsa_freed",
+      "default": false,
+      "meaning": "伊尔莎离岛"
+    },
+    {
+      "id": "village_robbed",
+      "default": false,
+      "meaning": "抢了钟税钱箱"
+    },
+    {
+      "id": "village_owned",
+      "default": false,
+      "meaning": "要挟赫达，网角村归你"
+    },
+    {
+      "id": "village_enraged",
+      "default": false,
+      "meaning": "网角村红了眼（多一名民兵）"
+    },
+    {
+      "id": "boats_burned",
+      "default": false,
+      "meaning": "烧光了渔船"
+    },
+    {
+      "id": "wren_found",
+      "default": false,
+      "meaning": "在网角村找回葳恩"
+    },
+    {
+      "id": "wren_stays_isle",
+      "default": false,
+      "meaning": "葳恩留在网角村"
+    },
+    {
+      "id": "wren_night_done",
+      "default": false,
+      "meaning": "潮线之夜已结束"
+    },
+    {
+      "id": "wren_devoted",
+      "default": false,
+      "meaning": "与葳恩共度一夜"
+    },
+    {
+      "id": "wren_oath_renewed",
+      "default": false,
+      "meaning": "与葳恩互换誓言"
+    },
+    {
+      "id": "wren_freed",
+      "default": false,
+      "meaning": "解除了葳恩的侍从约"
+    },
+    {
+      "id": "wren_asked_no",
+      "default": false,
+      "meaning": "葳恩说今晚不行"
+    },
+    {
+      "id": "wren_turned_down",
+      "default": false,
+      "meaning": "对葳恩说今晚不行"
+    },
+    {
+      "id": "nyx_night_done",
+      "default": false,
+      "meaning": "妮克丝之夜已结束"
+    },
+    {
+      "id": "nyx_lover",
+      "default": false,
+      "meaning": "与妮克丝共度一夜"
+    },
+    {
+      "id": "nyx_asked_no",
+      "default": false,
+      "meaning": "妮克丝说今晚不行"
+    },
+    {
+      "id": "nyx_spurned",
+      "default": false,
+      "meaning": "拒绝了妮克丝的合同"
+    },
+    {
+      "id": "warden_fate",
+      "default": "",
+      "meaning": "欧伦下场：spared / fled / drowned"
+    },
+    {
+      "id": "barto_fate",
+      "default": "",
+      "meaning": "巴尔托下场：spared / beaten / drowned"
+    },
+    {
+      "id": "marta_fate",
+      "default": "",
+      "meaning": "钟母下场：jailed / fled / in_bell / deposed"
+    },
+    {
+      "id": "marta_betrayed",
+      "default": false,
+      "meaning": "在石阶上背叛钟母"
+    },
+    {
+      "id": "marta_deposed",
+      "default": false,
+      "meaning": "夺了钟母的手铃"
+    },
+    {
+      "id": "marta_suspicious",
+      "default": false,
+      "meaning": "钟母起了疑心"
+    },
+    {
+      "id": "owes_marta",
+      "default": false,
+      "meaning": "欠钟母一条命"
+    },
+    {
+      "id": "bell_cracked",
+      "default": false,
+      "meaning": "落败后游回去敲裂了钟"
+    }
+  ],
+  "relationships": [
+    {
+      "npc": "nyx",
+      "start": 3,
+      "thresholds": {
+        "5": "合同之夜"
+      }
+    },
+    {
+      "npc": "wren",
+      "start": 3,
+      "thresholds": {
+        "5": "潮线之誓"
+      }
+    },
+    {
+      "npc": "marta",
+      "start": 0,
+      "thresholds": {
+        "5": "器重",
+        "-5": "记仇"
+      }
+    },
+    {
+      "npc": "hedda",
+      "start": 0,
+      "thresholds": {}
+    },
+    {
+      "npc": "ilsa",
+      "start": 0,
+      "thresholds": {}
+    }
+  ],
+  "nsfw_beats": [
+    {
+      "id": "nsfw_wren_oath",
+      "title": "潮线上的誓",
+      "partners": [
+        "wren"
+      ],
+      "tags": [
+        "devotion",
+        "service",
+        "tender",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "any",
+      "consent": "好感≥5 时葳恩亲口邀请，并给出不涉性的选项（把斗篷给她，算收下她的誓）；主角开口时她可以说「不是今晚」。停止词「钱袋」，双方都可以喊。",
+      "mechanic": "好感≥5 她开口（接受/换誓/解除侍从约/婉拒）；好感不足时主角开口（说服 DC12），她可以拒绝。",
+      "numericHooks": [
+        "stamina -2",
+        "relationship wren +2~4",
+        "ac +1（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:wren_tide#w_ask"
+        ],
+        "accept": [
+          "s06_night:wren_tide#w_yes"
+        ],
+        "refuse": [
+          "s06_night:wren_tide#w_no",
+          "s06_night:wren_tide#w_release"
+        ],
+        "alternate": [
+          "s06_night:wren_tide#w_oath"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_nyx_contract",
+      "title": "合同",
+      "partners": [
+        "nyx"
+      ],
+      "tags": [
+        "power_play",
+        "contract",
+        "nyx_leads",
+        "pc_leads",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "villain",
+      "consent": "妮克丝把条款摆在明面上：她领，停止词「灰烬」，火灭人停；不想签就赌牌。主角开口时她可以说「改天」。双方都是清醒、自愿的成年人。",
+      "mechanic": "好感≥5 她开口（签/欺瞒 DC14 改成你领/赌牌/拒绝）；好感不足时主角开口（说服 DC13）。拒绝：她独自探路被发现，钟母多一名信徒。",
+      "numericHooks": [
+        "stamina -2",
+        "morality -2",
+        "relationship nyx +2~4",
+        "initiative +2（本场景）"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:nyx_contract#n_ask",
+          "s06_night:nyx_contract#n_lead"
+        ],
+        "accept": [
+          "s06_night:nyx_contract#n_yes"
+        ],
+        "refuse": [
+          "s06_night:nyx_contract#n_refuse",
+          "s06_night:nyx_counter#counter_refuse"
+        ],
+        "alternate": [
+          "s06_night:nyx_contract#n_cards"
+        ]
+      }
+    },
+    {
+      "id": "nsfw_nyx_tempt",
+      "title": "窗台上的紫火",
+      "partners": [
+        "nyx"
+      ],
+      "tags": [
+        "seduction",
+        "bargain",
+        "temptation",
+        "afterglow"
+      ],
+      "scene": "s06_night",
+      "path": "hero",
+      "consent": "妮克丝开的价是明的：今晚陪她，明早签约（转入恶徒线）。主角可以开口只要她、不要契约（说服 DC15，她可以拒绝），只喝酒，或关窗。停止词「灰烬」。黑暗之处在于拿一夜换一份契约的算计，而非性本身。",
+      "mechanic": "接受即签约（道德−8、恶名+3、转入恶徒线）/ 说服 DC15 不签约 / 只喝酒（得知钟的砂眼）/ 关窗（她去告密，钟母多一名信徒）。",
+      "numericHooks": [
+        "stamina -2",
+        "morality -8",
+        "infamy +3",
+        "relationship nyx +3~5"
+      ],
+      "options": {
+        "ask": [
+          "s06_night:nyx_tempt#t_ask"
+        ],
+        "accept": [
+          "s06_night:nyx_tempt#t_yes"
+        ],
+        "refuse": [
+          "s06_night:nyx_tempt#t_close",
+          "s06_night:nyx_tempt_counter#tc_close"
+        ],
+        "alternate": [
+          "s06_night:nyx_tempt#t_wine"
+        ]
+      }
+    }
+  ],
+  "art_slots": [
+    "marta.portrait",
+    "marta.full",
+    "hedda.portrait",
+    "ilsa.portrait",
+    "open_sea.scene_bg",
+    "sunken_bell_isle.scene_bg",
+    "sunken_bell_isle.scene_bg.night",
+    "sunken_bell_isle.scene_bg.dawn",
+    "cliff_temple.scene_bg",
+    "cliff_edge.scene_bg",
+    "net_village.scene_bg",
+    "drowned_nave.scene_bg",
+    "wren_oath_night.cg",
+    "nyx_contract_night.cg"
+  ]
+}

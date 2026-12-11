@@ -1,0 +1,160 @@
+{
+ "encounters": [
+  {
+   "id": "enc_bell_temple",
+   "name": "退潮的沉钟殿",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "bell_cultist",
+     "count": 2
+    },
+    {
+     "ref": "bell_warden",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 15
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "bell_cultist",
+      "count": 1
+     },
+     {
+      "ref": "bell_cultist",
+      "count": 1,
+      "arrives_round": 2
+     },
+     {
+      "ref": "bell_warden",
+      "count": 1,
+      "arrives_round": 4
+     }
+    ],
+    "surrender": {
+     "ref": "bell_warden",
+     "hp_fraction": 0.5,
+     "next": "s07_bell__warden_yields"
+    },
+    "variants": [
+     {
+      "id": "bell_warned",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "bell_warned"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "bell_cultist",
+        "count": 1
+       },
+       {
+        "ref": "bell_cultist",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "bell_cultist",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "bell_warden",
+        "count": 1,
+        "arrives_round": 5
+       }
+      ],
+      "surrender": {
+       "ref": "bell_warden",
+       "hp_fraction": 0.5,
+       "next": "s07_bell__warden_yields"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enc_village_militia",
+   "name": "钟税之路（恶徒线）",
+   "difficulty": "medium",
+   "xp": 150,
+   "monsters": [
+    {
+     "ref": "net_militia",
+     "count": 2
+    },
+    {
+     "ref": "barto_militia",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "gold",
+     "delta": 20
+    }
+   ],
+   "rules_refs": [],
+   "staged": {
+    "monsters": [
+     {
+      "ref": "net_militia",
+      "count": 2
+     },
+     {
+      "ref": "barto_militia",
+      "count": 1,
+      "arrives_round": 3
+     }
+    ],
+    "surrender": {
+     "ref": "barto_militia",
+     "hp_fraction": 0.5,
+     "next": "s07_bell__barto_yields"
+    },
+    "variants": [
+     {
+      "id": "village_enraged",
+      "requires": [
+       {
+        "kind": "flag",
+        "flag": "village_enraged"
+       }
+      ],
+      "monsters": [
+       {
+        "ref": "net_militia",
+        "count": 2
+       },
+       {
+        "ref": "net_militia",
+        "count": 1,
+        "arrives_round": 2
+       },
+       {
+        "ref": "barto_militia",
+        "count": 1,
+        "arrives_round": 3
+       }
+      ],
+      "surrender": {
+       "ref": "barto_militia",
+       "hp_fraction": 0.5,
+       "next": "s07_bell__barto_yields"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
