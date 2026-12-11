@@ -47,12 +47,15 @@ static func make_theme() -> Theme:
 	return t
 
 
-static func label(text: String, size: int = 18, color: Color = TEXT) -> Label:
+## Wrapping labels report ~0 minimum width, so inside HBox/HFlow rows they collapse
+## to one glyph per line; only wrap labels that sit in a width-bounded column.
+static func label(text: String, size: int = 18, color: Color = TEXT, wrap: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if wrap:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return l
 
 

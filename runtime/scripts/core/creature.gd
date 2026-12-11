@@ -7,6 +7,8 @@ extends RefCounted
 
 const CHARM_PER_BONUS := 20
 const CHARM_BONUS_CAP := 3
+## Conditions that stop a creature from taking actions or reactions (SRD "Incapacitated").
+const INCAPACITATING := ["incapacitated", "paralyzed", "stunned", "unconscious", "petrified"]
 
 var id: String
 var name: String
@@ -28,6 +30,13 @@ var spell_slots_max := {}
 var combat_role: String = ""
 var faction: String = "neutral"
 var xp_value: int = 0
+var creature_type: String = "humanoid"
+var resistances: Array = []
+var vulnerabilities: Array = []
+var immunities: Array = []
+var condition_immunities: Array = []
+var spells: Array = []
+var spellcasting_ability: String = ""
 
 var charm: int = 0
 var stamina: int = 10
@@ -35,6 +44,10 @@ var stamina_max: int = 10
 
 var modifiers: Array = []
 var conditions: Array = []
+## condition -> {source, repeat_save, dc, conc, expires, armed}; plain conditions have no entry.
+var condition_meta := {}
+## Active concentration spell: {spell, name, targets, rounds}; empty when not concentrating.
+var concentration := {}
 var death_successes: int = 0
 var death_failures: int = 0
 var dead: bool = false
@@ -62,6 +75,13 @@ static func from_dict(d: Dictionary) -> Creature:
 	c.hp = c.max_hp
 	c.attacks = d.get("attacks", []).duplicate(true)
 	c.features = d.get("features", []).duplicate(true)
+	c.spellcasting_ability = str(d.get("spellcasting_ability", "wis"))
+	c.spells = d.get("spells", []).duplicate()
+	for sid in c.spells:
+		if c.feature(str(sid)).is_empty():
+			var sf := SpellBook.feature_for(str(sid), c.spellcasting_ability)
+			if not sf.is_empty():
+				c.features.append(sf)
 	for f in c.features:
 		if f.has("uses"):
 			c.feature_uses[f.id] = int(f.uses)
@@ -73,6 +93,11 @@ static func from_dict(d: Dictionary) -> Creature:
 	# Combat side only; the pack's social "faction" stays in data (see Morality).
 	c.faction = "party" if c.kind == "pc" else "neutral"
 	c.xp_value = int(d.get("xp", 0))
+	c.creature_type = str(d.get("creature_type", "beast" if c.kind == "monster" and not d.has("ancestry") else "humanoid"))
+	c.resistances = d.get("resistances", []).duplicate()
+	c.vulnerabilities = d.get("vulnerabilities", []).duplicate()
+	c.immunities = d.get("immunities", []).duplicate()
+	c.condition_immunities = d.get("condition_immunities", []).duplicate()
 	var res: Dictionary = d.get("resources", {})
 	c.charm = int(res.get("charm", 0))
 	c.stamina_max = int(res.get("stamina_max", 10))
@@ -143,6 +168,19 @@ func modifier_total(keys: Array, consume: bool = false) -> int:
 	return total
 
 
+## Dice-valued modifiers (e.g. Bless: {"key": "attack", "die": "1d4"}) for the given keys.
+func modifier_dice(keys: Array) -> Array:
+	var out: Array = []
+	for m in _matching(keys):
+		if m.has("die"):
+			out.append({"label": str(m.get("label", m.id)), "die": str(m.die)})
+	return out
+
+
+func remove_modifiers_from(source: String) -> void:
+	modifiers = modifiers.filter(func(m): return str(m.get("source", "")) != source)
+
+
 func modifier_breakdown(keys: Array) -> Array:
 	var out: Array = []
 	for m in _matching(keys):
@@ -190,13 +228,44 @@ func has_condition(c: String) -> bool:
 	return c in conditions
 
 
-func add_condition(c: String) -> void:
+## Returns false when the creature is immune to the condition.
+func add_condition(c: String, meta: Dictionary = {}) -> bool:
+	if c in condition_immunities:
+		return false
 	if not has_condition(c):
 		conditions.append(c)
+	if not meta.is_empty():
+		condition_meta[c] = meta.duplicate(true)
+	return true
 
 
 func remove_condition(c: String) -> void:
 	conditions.erase(c)
+	condition_meta.erase(c)
+
+
+func can_take_actions() -> bool:
+	if not is_conscious():
+		return false
+	for c in INCAPACITATING:
+		if has_condition(c):
+			return false
+	return true
+
+
+## SRD damage resistance (half, rounded down), vulnerability (double) and immunity (none).
+func adjust_damage(amount: int, damage_type: String) -> int:
+	var t := damage_type.to_lower()
+	if t == "":
+		return amount
+	if t in immunities:
+		return 0
+	var out := amount
+	if t in resistances:
+		out = floori(out / 2.0)
+	if t in vulnerabilities:
+		out *= 2
+	return out
 
 
 # --- hp --------------------------------------------------------------------
@@ -286,19 +355,39 @@ func can_use_feature(fid: String) -> bool:
 	if f.is_empty():
 		return false
 	if f.has("slot_level"):
-		return int(spell_slots.get(str(f.slot_level), 0)) > 0
+		return lowest_slot(int(f.slot_level)) > 0
 	if f.has("uses"):
 		return int(feature_uses.get(fid, 0)) > 0
 	return true
 
 
-func spend_feature(fid: String) -> void:
+## Lowest available spell slot of at least `min_level` (0 when none).
+func lowest_slot(min_level: int) -> int:
+	for lvl in range(maxi(min_level, 1), 10):
+		if int(spell_slots.get(str(lvl), 0)) > 0:
+			return lvl
+	return 0
+
+
+func slots_at_or_above(min_level: int) -> Array:
+	var out: Array = []
+	for lvl in range(maxi(min_level, 1), 10):
+		if int(spell_slots.get(str(lvl), 0)) > 0:
+			out.append(lvl)
+	return out
+
+
+## Spends the feature's resource; for slotted spells returns the slot level used.
+func spend_feature(fid: String, slot_level: int = 0) -> int:
 	var f := feature(fid)
 	if f.has("slot_level"):
-		var k := str(f.slot_level)
-		spell_slots[k] = maxi(int(spell_slots.get(k, 0)) - 1, 0)
+		var lvl := slot_level if slot_level >= int(f.slot_level) and int(spell_slots.get(str(slot_level), 0)) > 0 else lowest_slot(int(f.slot_level))
+		if lvl > 0:
+			spell_slots[str(lvl)] = int(spell_slots[str(lvl)]) - 1
+		return lvl
 	elif f.has("uses"):
 		feature_uses[fid] = maxi(int(feature_uses.get(fid, 0)) - 1, 0)
+	return 0
 
 
 func spell_save_dc(ability: String) -> int:

@@ -161,7 +161,7 @@
    "title": "Conditions",
    "category": "Adventuring",
    "source": "srd5.1",
-   "body": "Conditions alter capabilities. Examples: Poisoned (disadvantage on attacks and ability checks); Prone (melee attacks against you have advantage, ranged attacks disadvantage); Unconscious (incapacitated, attacks against you have advantage, you fail Strength and Dexterity saves); Frightened (disadvantage on checks and attacks while the source is in sight)."
+   "body": "Conditions alter capabilities. Blinded: attacks against you have advantage, your attacks have disadvantage. Frightened: disadvantage on checks and attacks while the source is in sight. Grappled: speed 0. Incapacitated: no actions or reactions. Invisible: attacks against you have disadvantage, yours have advantage. Paralyzed / Stunned: incapacitated, automatically fail Strength and Dexterity saves, attacks against you have advantage; a melee hit on a paralyzed creature is a critical hit. Petrified: incapacitated, auto-fail Strength and Dexterity saves. Poisoned: disadvantage on attacks and ability checks. Prone: your attacks have disadvantage; melee attacks against you have advantage, ranged attacks disadvantage; standing up costs half your movement. Restrained: speed 0, your attacks and Dexterity saves have disadvantage, attacks against you have advantage. Unconscious: incapacitated, drops prone, auto-fails Strength and Dexterity saves, attacks against you have advantage and melee hits are critical."
   },
   {
    "id": "spellcasting",
@@ -207,10 +207,10 @@
   },
   {
    "id": "house_defeat",
-   "title": "Defeat (house rule)",
+   "title": "Defeat, yielding and death (house rule)",
    "category": "ero-game",
    "source": "house",
-   "body": "Losing a story fight is not a game over: the party comes to with 1 HP and the story branches. After a won fight, downed allies are stabilized at 1 HP."
+   "body": "Only your character's death ends the game: three failed death saving throws, or damage that leaves you at 0 HP with at least your hit point maximum left over. Anything else is a setback, and the story continues. If the whole party is knocked out, everyone comes to at 1 HP and is Injured (-1 to checks and attacks until a long rest). The scene then follows its defeat branch, which may mean capture, lost reputation, a companion leaving or a door that stays closed. You can also Yield during a fight to give up without being injured. After a won fight, downed allies are stabilized at 1 HP. Failed checks never end the game, and damage outside combat leaves you at 1 HP at worst."
   },
   {
    "id": "alignment",
@@ -239,6 +239,146 @@
    "category": "ero-game",
    "source": "house",
    "body": "Some checks and choices roll a moral die alongside the d20. The d20 still decides success or failure; the moral die decides how it plays out. Moral total = signed die (d6 gives -2, -1, 0, 0, +1, +2) + your alignment on the relevant axis / 25 (rounded toward zero, -4 to +4) + the leaning of the choice you picked + moral modifiers from effects + companion pull (each companion with affinity 5+ who cares about that axis nudges +/-1, max +/-2). The pack's table maps the total to a branch: by default -3 or lower is Evil, -2 to +2 is Grey, +3 or higher is Heroic."
+  },
+  {
+   "id": "opportunity_attacks",
+   "title": "Opportunity Attacks",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "You can make an opportunity attack when a hostile creature you can see moves out of your reach: use your reaction to make one melee attack against it. A creature that takes the Disengage action doesn't provoke. In ero-game's gridless combat, moving out of reach means withdrawing from melee or switching to a melee target you aren't engaged with."
+  },
+  {
+   "id": "disengage",
+   "title": "Disengage",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "If you take the Disengage action, your movement doesn't provoke opportunity attacks for the rest of the turn."
+  },
+  {
+   "id": "help",
+   "title": "Help",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "You lend aid to another creature. When you take the Help action in combat, the next attack roll your ally makes before your next turn has advantage."
+  },
+  {
+   "id": "multiattack",
+   "title": "Multiattack & Extra Attack",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Some creatures can make several attacks with one Attack action (Multiattack lists which). Characters with the Extra Attack feature attack twice instead of once when they take the Attack action."
+  },
+  {
+   "id": "damage_resistance",
+   "title": "Damage Resistance and Vulnerability",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Resistance to a damage type halves that damage (rounded down); vulnerability doubles it; immunity means the damage is ignored. Resistance and vulnerability are applied after all other modifiers to damage."
+  },
+  {
+   "id": "spell_slots",
+   "title": "Spell Slots",
+   "category": "Spellcasting",
+   "source": "srd5.1",
+   "body": "Casting a spell of 1st level or higher expends a slot of that level or higher. Cast with a higher-level slot, many spells grow stronger (more dice, darts or targets). Cantrips cost no slot and their damage grows at character levels 5, 11 and 17. Slots return after a long rest."
+  },
+  {
+   "id": "concentration",
+   "title": "Concentration",
+   "category": "Spellcasting",
+   "source": "srd5.1",
+   "body": "Some spells require concentration to stay active. You lose concentration if you cast another concentration spell, are incapacitated or killed, or fail a Constitution saving throw after taking damage (DC 10 or half the damage taken, whichever is higher; one save per source of damage)."
+  },
+  {
+   "id": "shove",
+   "title": "Shoving a Creature",
+   "category": "Combat",
+   "source": "srd5.1",
+   "body": "Using the Attack action, you can shove a creature: make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics). If you win, you knock the target prone."
+  },
+  {
+   "id": "spell_sacred_flame",
+   "title": "Sacred Flame (Cantrip evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Flame-like radiance descends on a creature you can see. DEX save or take 1d8 radiant damage (no benefit from cover). Damage increases by 1d8 at 5th, 11th and 17th level."
+  },
+  {
+   "id": "spell_fire_bolt",
+   "title": "Fire Bolt (Cantrip evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Ranged spell attack; on a hit the target takes 1d10 fire damage. Damage increases by 1d10 at 5th, 11th and 17th level."
+  },
+  {
+   "id": "spell_ray_of_frost",
+   "title": "Ray of Frost (Cantrip evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Ranged spell attack; on a hit the target takes 1d8 cold damage and its speed drops by 10 feet until the start of your next turn."
+  },
+  {
+   "id": "spell_magic_missile",
+   "title": "Magic Missile (Level 1 evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Three glowing darts automatically hit; each deals 1d4+1 force damage. One extra dart per slot level above 1st."
+  },
+  {
+   "id": "spell_guiding_bolt",
+   "title": "Guiding Bolt (Level 1 evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Ranged spell attack; on a hit 4d6 radiant damage, and the next attack roll against the target before the end of your next turn has advantage. +1d6 per slot level above 1st."
+  },
+  {
+   "id": "spell_burning_hands",
+   "title": "Burning Hands (Level 1 evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "A 15-foot cone of flame. Each creature in it makes a DEX save, taking 3d6 fire damage on a failure or half on a success. +1d6 per slot level above 1st."
+  },
+  {
+   "id": "spell_cure_wounds",
+   "title": "Cure Wounds (Level 1 evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "A creature you touch regains 1d8 + your spellcasting modifier hit points. +1d8 per slot level above 1st."
+  },
+  {
+   "id": "spell_healing_word",
+   "title": "Healing Word (Level 1 evocation)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Bonus action: a creature you can see regains 1d4 + your spellcasting modifier hit points. +1d4 per slot level above 1st."
+  },
+  {
+   "id": "spell_bless",
+   "title": "Bless (Level 1 enchantment)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Up to three creatures add 1d4 to attack rolls and saving throws for the duration (concentration, up to 1 minute). One extra target per slot level above 1st. Concentration."
+  },
+  {
+   "id": "spell_shield_of_faith",
+   "title": "Shield of Faith (Level 1 abjuration)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "Bonus action: a creature gains +2 AC for the duration (concentration, up to 10 minutes). Concentration."
+  },
+  {
+   "id": "spell_hold_person",
+   "title": "Hold Person (Level 2 enchantment)",
+   "category": "Spells",
+   "source": "srd5.1",
+   "body": "A humanoid must succeed on a WIS save or be paralyzed for the duration (concentration, up to 1 minute). It repeats the save at the end of each of its turns. One extra target per slot level above 2nd. Concentration."
+  },
+  {
+   "id": "house_check_crits",
+   "title": "Critical checks (house rule)",
+   "category": "ero-game",
+   "source": "house",
+   "body": "SRD 5.1 gives natural 20s and 1s no special effect on ability checks. Some scenes opt in: a natural 20 that also beats the DC gives an exceptional result, and a natural 1 that also fails gives a bad one. A natural 20 never turns a failure into a success."
   }
  ]
 }

@@ -475,6 +475,114 @@
    }
   },
   {
+   "id": "hexer_meet",
+   "type": "dialogue",
+   "rules_refs": [
+    "spellcasting",
+    "concentration",
+    "opportunity_attacks"
+   ],
+   "text": "A woman in a thorn-stitched cloak waits where the bandits fell, a wolf at her heel. \"You cost me two blades. I'll take it out of your hide - or your purse.\"",
+   "choices": [
+    {
+     "text": "Draw steel.",
+     "next": "hexer_fight"
+    },
+    {
+     "id": "hexer_pay",
+     "text": "Pay 10 gold to settle it.",
+     "requires": [
+      {
+       "kind": "gold",
+       "value": 10
+      }
+     ],
+     "locked_text": "Needs 10 gold",
+     "effects": [
+      {
+       "kind": "gold",
+       "delta": -10
+      },
+      {
+       "kind": "flag",
+       "flag": "hexer_done"
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": 5
+      }
+     ]
+    },
+    {
+     "id": "hexer_bluff",
+     "text": "\"The Wardens are a shout away.\" (Intimidation)",
+     "check": {
+      "skill": "intimidation",
+      "dc": 14
+     },
+     "on_success": {
+      "text": "She weighs it, spits, and melts into the rain.",
+      "effects": [
+       {
+        "kind": "flag",
+        "flag": "hexer_done"
+       },
+       {
+        "kind": "xp",
+        "amount": 25
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "\"Liar.\" Her fingers curl around a hex.",
+      "next": "hexer_fight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hexer_fight",
+   "type": "combat",
+   "encounter": "alley_hexer",
+   "text": "Combat!",
+   "rules_refs": [
+    "spellcasting",
+    "conditions"
+   ],
+   "on_victory": {
+    "text": "The hexer's charms go dark. Her purse is heavy.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "hexer_done"
+     },
+     {
+      "kind": "gold",
+      "delta": 15
+     },
+     {
+      "kind": "reputation",
+      "faction": "wardens",
+      "delta": 5
+     }
+    ]
+   },
+   "on_defeat": {
+    "text": "You come to with a hex-ache and an empty purse.",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "hexer_done"
+     },
+     {
+      "kind": "gold",
+      "delta": -5
+     }
+    ]
+   }
+  },
+  {
    "id": "vessa_deal",
    "type": "dialogue",
    "speaker": "vessa",
@@ -662,6 +770,7 @@
    "choices": [
     {
      "id": "dominate",
+     "role": "accept",
      "text": "Match her - take control.",
      "stamina_cost": 3,
      "check": {
@@ -726,6 +835,7 @@
     },
     {
      "id": "pillow",
+     "role": "accept",
      "text": "Pillow talk - pry loose where their hideout is.",
      "stamina_cost": 2,
      "check": {
@@ -819,6 +929,33 @@
        }
       ]
      }
+    },
+    {
+     "id": "business",
+     "role": "alternate",
+     "text": "Keep it business - split a bottle and plan the next job.",
+     "effects": [
+      {
+       "kind": "reputation",
+       "faction": "thornback",
+       "delta": 5
+      },
+      {
+       "kind": "flag",
+       "flag": "thornback_plans"
+      }
+     ]
+    },
+    {
+     "id": "decline",
+     "role": "refuse",
+     "text": "\"Not tonight.\" Climb back down.",
+     "effects": [
+      {
+       "kind": "journal",
+       "text": "You turned Vessa down. She shrugged it off."
+      }
+     ]
     }
    ],
    "afterglow": [
@@ -1207,6 +1344,7 @@
    "choices": [
     {
      "id": "tease",
+     "role": "accept",
      "text": "Take it slow; tease her until she begs.",
      "stamina_cost": 3,
      "check": {
@@ -1261,6 +1399,7 @@
     },
     {
      "id": "lead",
+     "role": "accept",
      "text": "Let her lead.",
      "stamina_cost": 4,
      "effects": [
@@ -1288,6 +1427,7 @@
     },
     {
      "id": "cuddle",
+     "role": "alternate",
      "text": "Just hold each other and talk.",
      "stamina_cost": 0,
      "effects": [
@@ -1305,6 +1445,17 @@
        "kind": "heal",
        "target": "party",
        "dice": "1d6"
+      }
+     ]
+    },
+    {
+     "id": "decline",
+     "role": "refuse",
+     "text": "\"Not tonight - rain check?\"",
+     "effects": [
+      {
+       "kind": "journal",
+       "text": "You asked Lyra for a rain check. She winked: \"Offer stands.\""
       }
      ]
     }
@@ -1345,6 +1496,7 @@
    "choices": [
     {
      "id": "bluff",
+     "role": "accept",
      "text": "Bluff her with a straight face.",
      "stamina_cost": 1,
      "check": {
@@ -1406,6 +1558,7 @@
     },
     {
      "id": "read",
+     "role": "accept",
      "text": "Watch her hands, not her eyes.",
      "stamina_cost": 1,
      "check": {
@@ -1442,7 +1595,20 @@
      }
     },
     {
-     "text": "Fold and just enjoy her company.",
+     "id": "decline",
+     "role": "refuse",
+     "text": "Decline the house game.",
+     "effects": [
+      {
+       "kind": "journal",
+       "text": "You passed on Faelwen's house game."
+      }
+     ]
+    },
+    {
+     "id": "fold",
+     "role": "alternate",
+     "text": "Play for coin only and just enjoy her company.",
      "effects": [
       {
        "kind": "stat",

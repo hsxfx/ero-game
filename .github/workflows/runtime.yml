@@ -65,13 +65,19 @@ jobs:
           ~/godot/godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee ../tests.log
           if grep -q "SCRIPT ERROR" ../tests.log; then echo "::error::GDScript errors during tests"; exit 1; fi
 
-      - name: Boot smoke test
+      # Default boot picks the best available pack (chapter 1 once valid); the placeholder run
+      # keeps its scripted route covered. Both must print SMOKE OK, exit 0 and log no script errors.
+      - name: Boot smoke test (default pack + placeholder)
         working-directory: runtime
         run: |
           set -o pipefail
-          ~/godot/godot --headless --path . -- --smoke-test --pack=res://packs/placeholder 2>&1 | tee ../smoke.log
-          grep -q "SMOKE OK" ../smoke.log
-          if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot"; exit 1; fi
+          for args in "" "--pack=res://packs/placeholder"; do
+            echo "::group::smoke-test $args"
+            ~/godot/godot --headless --path . -- --smoke-test $args 2>&1 | tee ../smoke.log
+            echo "::endgroup::"
+            grep -q "SMOKE OK" ../smoke.log || { echo "::error::smoke test failed ($args)"; exit 1; }
+            if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot ($args)"; exit 1; fi
+          done
 
       - name: Chapter 1 pack playthroughs
         if: hashFiles('packs/ch01_elven_border_tavern/manifest.json') != ''
@@ -81,3 +87,92 @@ jobs:
           cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
           ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch01_elven_border_tavern --walks=300 2>&1 | grep -v "^  warn " | tee ../ch01_walk.log
           grep -q "RESULT OK" ../ch01_walk.log
+
+  export:
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      GODOT_VERSION: "4.3"
+    steps:
+      - name: Checkout (sha256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot + export templates
+        id: tpl-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-templates
+
+      - name: Download Godot + export templates
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot
+          curl -sSL -o tpl.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q tpl.tpz && rm tpl.tpz
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: Android SDK + debug keystore
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-${GODOT_VERSION}.tres; do
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$sdk" "$JAVA_HOME" > ~/.config/godot/$f
+          done
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+
+      - name: Bundle content packs + import
+        working-directory: runtime
+        run: |
+          tools/sync_packs.sh
+          ~/godot/godot --headless --path . --import > ../import.log 2>&1 || true
+
+      - name: Export web / linux / windows / android
+        working-directory: runtime
+        run: |
+          set -e
+          mkdir -p ../build/web ../build/linux ../build/windows ../build/android
+          ~/godot/godot --headless --path . --export-release "Web" ../build/web/index.html
+          ~/godot/godot --headless --path . --export-release "Linux" ../build/linux/ero-game.x86_64
+          ~/godot/godot --headless --path . --export-release "Windows" ../build/windows/ero-game.exe
+          ~/godot/godot --headless --path . --export-debug "Android" ../build/android/ero-game-debug.apk
+          for f in ../build/web/index.wasm ../build/web/index.pck ../build/linux/ero-game.x86_64 ../build/windows/ero-game.exe ../build/android/ero-game-debug.apk; do
+            test -s "$f" || { echo "::error::missing export $f"; exit 1; }
+            ls -la "$f"
+          done
+
+      - name: Exported Linux build boots
+        run: |
+          set -o pipefail
+          ./build/linux/ero-game.x86_64 --headless -- --smoke-test 2>&1 | tee smoke-export.log
+          grep -q "SMOKE OK" smoke-export.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ero-game-builds
+          path: build/
+          retention-days: 7

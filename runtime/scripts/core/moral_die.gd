@@ -61,12 +61,15 @@ static func roll(state: GameState, cfg: Dictionary, dice: Dice, actor: Creature 
 	var raw := dice.die(sides)
 	var dv := signed(raw, sides)
 	var parts: Array = [{"label": "Moral die (d%d=%d)" % [sides, raw], "value": dv}]
-	var al := int(int(state.alignment.get(axis, 0)) / float(ALIGN_DIVISOR))
+	var al := int(int(state.alignment.get(axis, 0)) / float(ALIGN_DIVISOR)) if cfg.get("alignment_bias", true) else 0
 	if al != 0:
 		parts.append({"label": "Alignment (%s)" % state.alignment_name(), "value": al})
 	var lean := int(cfg.get("lean", 0))
 	if lean != 0:
 		parts.append({"label": str(cfg.get("lean_label", "Choice leaning")), "value": lean})
+	for s in cfg.get("shifts", []):
+		if int(s.get("shift", 0)) != 0 and Effects.check_all(state, s.get("requires", [])):
+			parts.append({"label": str(s.get("label", "Circumstance")), "value": int(s.shift)})
 	var who := actor if actor != null else state.pc()
 	var mkeys := ["moral", "moral." + axis]
 	var mods := who.modifier_total(mkeys)

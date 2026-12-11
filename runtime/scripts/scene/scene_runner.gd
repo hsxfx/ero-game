@@ -14,6 +14,7 @@ signal lines_emitted(lines: Array)
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
 
+var last_plan := {}
 var state: GameState
 var dice: Dice
 var node := {}
@@ -26,12 +27,18 @@ func _init(p_state: GameState, p_dice: Dice) -> void:
 	dice = p_dice
 
 
+const MAX_SWITCH_CHAIN := 32
+var _switch_depth := 0
+
+
 func start(node_id: String) -> void:
 	active = true
 	_enter(node_id)
 
 
 func _enter(node_id: String) -> void:
+	if node_id == "" or state.pack.node(node_id).get("type", "") != "switch":
+		_switch_depth = 0
 	if node_id == "":
 		_finish("map")
 		return
@@ -47,6 +54,20 @@ func _enter(node_id: String) -> void:
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
 	match str(node.get("type", "dialogue")):
+		"switch":
+			_switch_depth += 1
+			if _switch_depth > MAX_SWITCH_CHAIN:
+				push_warning("Switch chain too long at %s" % node_id)
+				_switch_depth = 0
+				_finish("map")
+				return
+			var target := str(node.get("next", ""))
+			for cs in node.get("cases", []):
+				if Effects.check_all(state, cs.get("requires", [])):
+					target = str(cs.get("next", ""))
+					break
+			_enter(target)
+			return
 		"combat":
 			state.mark_rules(["combat_turns"])
 			node_changed.emit(view())
@@ -57,10 +78,6 @@ func _enter(node_id: String) -> void:
 			lines_emitted.emit(r)
 		"intimate":
 			state.mark_rules(["house_intimacy"])
-			var tags: Dictionary = state.flags.get("_intimacy_tags", {})
-			for t in node.get("tags", []):
-				tags[t] = int(tags.get(t, 0)) + 1
-			state.flags["_intimacy_tags"] = tags
 		"end":
 			state.flags["chapter_complete:" + state.chapter_id] = true
 	node_changed.emit(view())
@@ -89,8 +106,12 @@ func _choices_raw() -> Array:
 	var t := str(node.get("type", "dialogue"))
 	if t == "check":
 		var c: Dictionary = node.check
-		return [{"id": "_roll", "text": "Roll %s" % check_label(c), "check": c,
-			"on_success": node.get("on_success", {}), "on_failure": node.get("on_failure", {})}]
+		var roll := {"id": "_roll", "text": "Roll %s" % check_label(c), "check": c,
+			"on_success": node.get("on_success", {}), "on_failure": node.get("on_failure", {})}
+		for k in ["on_crit_success", "on_crit_failure"]:
+			if node.has(k):
+				roll[k] = node[k]
+		return [roll]
 	if t == "moral":
 		return [{"id": "_moral", "text": str(node.get("roll_text", "Follow your conscience")) + "  [moral die]",
 			"moral": node.get("moral", {}), "moral_branches": node.get("moral_branches", {})}]
@@ -111,6 +132,11 @@ func check_label(c: Dictionary) -> String:
 		what = Srd.ABILITY_NAMES.get(str(c.get("ability", "")), "Ability") + " check"
 	if c.get("passive", false):
 		what = "Passive " + what
+	if c.has("contest"):
+		var ct: Dictionary = c.contest
+		var opp := str(state.pack.character(str(ct.get("opponent", ""))).get("name", ct.get("opponent", "")))
+		var their: String = str(ct.get("skill", "")).replace("_", " ").capitalize() if str(ct.get("skill", "")) != "" else Srd.ABILITY_NAMES.get(str(ct.get("ability", "")), "check")
+		return "%s vs %s's %s" % [what, opp, their] + (" + moral die" if c.has("moral") else "")
 	if c.has("moral"):
 		return "%s DC %d + moral die" % [what, dc]
 	return "%s DC %d" % [what, dc]
@@ -184,6 +210,12 @@ func roll_check(c: Dictionary) -> Dictionary:
 	var skill := str(c.get("skill", ""))
 	var ability := str(c.get("ability", Srd.skill_ability(skill)))
 	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false)}
+	if not c.get("advantage_if", []).is_empty() and Effects.check_all(state, c.advantage_if):
+		opts.advantage = true
+		opts.advantage_source = str(c.get("advantage_label", "Circumstance"))
+	if not c.get("disadvantage_if", []).is_empty() and Effects.check_all(state, c.disadvantage_if):
+		opts.disadvantage = true
+		opts.disadvantage_source = str(c.get("disadvantage_label", "Circumstance"))
 	if str(node.get("type", "")) == "intimate":
 		for p in node.get("participants", []):
 			if p != "pc" and p != state.pc_id() and int(state.relationships.get(p, 0)) >= INTIMACY_AFFINITY_ADV:
@@ -195,29 +227,77 @@ func roll_check(c: Dictionary) -> Dictionary:
 			opts.bonus_parts = Morality.social_parts(state, state.pack.character(target))
 			if not opts.bonus_parts.is_empty():
 				state.mark_rules(["house_reputation", "house_morality"])
+	var actor := _check_actor(c)
+	for st in c.get("stat_bonus", []):
+		var sb := stat_bonus(actor, str(st), ability if not c.has("save") else "")
+		if sb != 0:
+			if not opts.has("bonus_parts"):
+				opts.bonus_parts = []
+			opts.bonus_parts.append({"label": str(st).replace("_", " ").capitalize(), "value": sb})
 	var r: Dictionary
-	if c.has("save"):
-		r = RulesChecks.saving_throw(_check_actor(c), str(c.save), dc, dice, opts)
+	if c.has("contest"):
+		var ct: Dictionary = c.contest
+		var opp := _contest_opponent(str(ct.get("opponent", "")))
+		var b_skill := str(ct.get("skill", ""))
+		var b_ability := str(ct.get("ability", Srd.skill_ability(b_skill)))
+		var cr := RulesChecks.contest(actor, ability, skill, opp, b_ability, b_skill, dice, opts)
+		r = cr.attacker.duplicate()
+		r.type = "contest"
+		r.opponent = {"id": opp.id, "name": opp.name, "ability": b_ability, "skill": b_skill, "natural": cr.defender.natural, "total": cr.defender.total}
+		r.dc = int(cr.defender.total)
+		r.success = cr.attacker_wins
+		r.margin = int(r.total) - int(r.dc)
+		r.rule_refs = r.rule_refs + ["contests"]
+	elif c.has("save"):
+		r = RulesChecks.saving_throw(actor, str(c.save), dc, dice, opts)
 	elif c.get("group", false):
 		r = RulesChecks.group_check(state.party().filter(func(m): return m.is_conscious()), ability, skill, dc, dice)
 		r.total = r.successes
 		r.dc = dc
 	elif c.get("passive", false):
-		var actor := _check_actor(c)
 		var ps := RulesChecks.passive_score(actor, ability, skill)
 		r = {"type": "passive", "actor": actor.id, "ability": ability, "skill": skill, "total": ps, "dc": dc,
 			"success": ps >= dc, "rule_refs": ["passive_checks"]}
 	else:
-		r = RulesChecks.ability_check(_check_actor(c), ability, skill, dc, dice, opts)
+		r = RulesChecks.ability_check(actor, ability, skill, dc, dice, opts)
+	if str(r.get("type", "")) in ["check", "save", "contest"]:
+		if int(r.get("natural", 0)) == 20:
+			r.crit = "success"
+		elif int(r.get("natural", 0)) == 1:
+			r.crit = "failure"
 	state.mark_rules(r.get("rule_refs", []))
 	last_check = r
 	return r
+
+
+## Bonus a pack stat adds to a check via check.stat_bonus. Charm is already part of every
+## CHA check (check_bonus), so it isn't counted twice there.
+static func stat_bonus(c: Creature, stat: String, ability: String) -> int:
+	if stat in Srd.ABILITIES:
+		return c.ability_mod(stat)
+	if stat == "charm":
+		return 0 if ability == "cha" else c.charm_bonus()
+	return clampi(int(Effects.get_stat(c, stat) / 20.0), -3, 3)
+
+
+func _contest_opponent(id: String) -> Creature:
+	var cr := state.creature(id)
+	if cr != null:
+		return cr
+	var d := state.pack.character(id)
+	return Creature.from_dict(d) if not d.is_empty() else Creature.from_dict({"id": id, "name": id})
 
 
 func describe_check(r: Dictionary) -> String:
 	match str(r.get("type", "")):
 		"group":
 			return "Group check: %d/%d succeeded -> %s" % [r.successes, r.results.size(), "SUCCESS" if r.success else "FAILURE"]
+		"contest":
+			var who_c := state.creature(str(r.actor))
+			var o: Dictionary = r.opponent
+			var o_what: String = str(o.skill).replace("_", " ").capitalize() if str(o.skill) != "" else Srd.ABILITY_NAMES.get(str(o.ability), str(o.ability))
+			var mine := RulesChecks.describe(r).split(" vs DC")[0]
+			return "%s — %s vs %s %s: d20=%d = %d -> %s" % [who_c.name if who_c else "", mine, o.name, o_what, o.natural, o.total, "SUCCESS" if r.success else "FAILURE"]
 		"passive":
 			return "Passive %s: %d vs DC %d -> %s" % [str(r.skill if r.skill != "" else r.ability).capitalize(), r.total, r.dc, "SUCCESS" if r.success else "FAILURE"]
 	var who := state.creature(str(r.actor))
@@ -247,6 +327,11 @@ func choose(view_index: int) -> Dictionary:
 		result = roll_check(ch.check)
 		lines.append(describe_check(result))
 		var o: Dictionary = ch.get("on_success", {}) if result.success else ch.get("on_failure", {})
+		var crit_key := "on_crit_" + str(result.get("crit", ""))
+		if ch.has(crit_key) and result.success == (result.crit == "success"):
+			o = ch[crit_key]
+			state.mark_rules(["house_check_crits"])
+			lines.append("Critical %s!" % result.crit)
 		if ch.check.has("moral") or o.has("moral_branches"):
 			result.moral = MoralDie.roll(state, ch.check.get("moral", {}), dice, _check_actor(ch.check))
 			lines.append(MoralDie.describe(result.moral))
@@ -256,7 +341,12 @@ func choose(view_index: int) -> Dictionary:
 		lines.append(MoralDie.describe(result.moral))
 		nxt = _apply_outcome({"moral_branches": ch.get("moral_branches", {})}, result.moral, lines, nxt)
 		last_check = result
-	if is_intimate:
+	# A refusal means the scene didn't happen: no afterglow, no tag tally.
+	if is_intimate and str(ch.get("role", "")) != "refuse":
+		var tags: Dictionary = state.flags.get("_intimacy_tags", {})
+		for t in node.get("tags", []):
+			tags[t] = int(tags.get(t, 0)) + 1
+		state.flags["_intimacy_tags"] = tags
 		lines.append_array(Effects.apply_all(state, node.get("afterglow", []), dice))
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
@@ -287,25 +377,62 @@ func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt:
 
 
 static func build_enemies(pack: ContentPack, enc: Dictionary) -> Array:
+	return build_roster(pack, enc.get("monsters", []))
+
+
+## Creatures for a roster entry list ({ref, count, arrives_round}). Ids get #n suffixes
+## when a ref appears more than once across the whole roster; each creature remembers
+## its arrival round in data._arrives_round.
+static func build_roster(pack: ContentPack, monsters: Array) -> Array:
+	var totals := {}
+	for m in monsters:
+		totals[str(m.ref)] = int(totals.get(str(m.ref), 0)) + int(m.get("count", 1))
+	var seen := {}
 	var out: Array = []
-	for m in enc.get("monsters", []):
-		var base := pack.character(str(m.ref))
-		var n := int(m.get("count", 1))
-		for i in n:
+	for m in monsters:
+		var ref := str(m.ref)
+		var base := pack.character(ref)
+		for _i in int(m.get("count", 1)):
 			var c := Creature.from_dict(base)
-			if n > 1:
-				c.id = "%s#%d" % [base.id, i + 1]
-				c.name = "%s %s" % [base.get("name", base.id), char(65 + i)]
+			var k := int(seen.get(ref, 0))
+			seen[ref] = k + 1
+			if int(totals[ref]) > 1:
+				c.id = "%s#%d" % [base.get("id", ref), k + 1]
+				c.name = "%s %s" % [base.get("name", ref), char(65 + k)]
 			c.faction = "hostile"
+			c.data["_arrives_round"] = maxi(int(m.get("arrives_round", 1)), 1)
 			out.append(c)
 	return out
 
 
-## Builds a ready-to-start Combat for the current combat node.
+## Roster plan for an encounter. `staged` (waves, surrender, companion variants) wins
+## over the flat `monsters` list; the first variant whose requires pass replaces it.
+static func encounter_plan(state: GameState, enc: Dictionary) -> Dictionary:
+	var plan := {"monsters": enc.get("monsters", []), "surrender": {}, "variant": ""}
+	var st: Dictionary = enc.get("staged", {})
+	if st.is_empty():
+		return plan
+	plan.monsters = st.get("monsters", plan.monsters)
+	plan.surrender = st.get("surrender", {})
+	for v in st.get("variants", []):
+		if state != null and Effects.check_all(state, v.get("requires", [])):
+			plan.monsters = v.get("monsters", plan.monsters)
+			plan.surrender = v.get("surrender", plan.surrender)
+			plan.variant = str(v.get("id", ""))
+			break
+	return plan
+
+
 func make_combat() -> Combat:
 	var enc := state.pack.encounter(str(node.get("encounter", "")))
+	last_plan = encounter_plan(state, enc)
 	var cb := Combat.new(dice)
-	cb.setup(state.party().filter(func(c): return not c.dead), build_enemies(state.pack, enc), enc)
+	var roster := build_roster(state.pack, last_plan.monsters)
+	cb.setup(state.party().filter(func(c): return not c.dead), roster.filter(func(c): return int(c.data._arrives_round) <= 1), enc)
+	for c in roster:
+		if int(c.data._arrives_round) > 1:
+			cb.add_reinforcement(c, int(c.data._arrives_round))
+	cb.surrender_rule = last_plan.surrender
 	cb.companion_modes = state.companion_modes
 	cb.inventory = state.inventory
 	cb.item_defs = state.pack.items
@@ -317,20 +444,49 @@ func resolve_combat(outcome: String) -> Array[String]:
 	var lines: Array[String] = []
 	var enc := state.pack.encounter(str(node.get("encounter", "")))
 	var o: Dictionary
-	if outcome == "victory":
-		o = node.get("on_victory", {})
+	if outcome == "victory" or outcome == "surrender":
+		o = node.get("on_victory", {}).duplicate(true)
+		if outcome == "surrender" and str(last_plan.get("surrender", {}).get("next", "")) != "":
+			o.next = str(last_plan.surrender.next)
 		lines.append_array(Effects.apply_all(state, enc.get("rewards", []), dice))
 		var xp := int(enc.get("xp", 0))
 		if xp > 0:
 			lines.append_array(Effects.apply_all(state, [{"kind": "xp", "amount": xp}], dice))
+	elif outcome == "death":
+		var hero := state.pc()
+		lines.append("%s has died. Game over." % (hero.name if hero else "You"))
+		state.flags["_game_over"] = true
+		state.mark_rules(["house_defeat"])
+		lines_emitted.emit(lines)
+		for l in lines:
+			state.add_journal(l)
+		_finish("game_over")
+		return lines
 	else:
-		o = node.get("on_defeat", {})
-		# Story continuity: a lost fight is never a game over; the party comes to at 1 HP.
+		# Only PC death ends the game. Defeat and yielding are soft outcomes: the party
+		# comes to, the scene takes on_yield / on_defeat, and a flag records the loss so
+		# later content can lock or open branches.
+		var yielded := outcome == "yield"
+		o = node.get("on_yield", node.get("on_defeat", {})) if yielded else node.get("on_defeat", {})
+		var eid := str(node.get("encounter", ""))
+		state.flags[("yielded:" if yielded else "defeated:") + eid] = true
+		var downed: Array = []
 		for c in state.party():
-			if c.hp <= 0:
+			if c.hp <= 0 or c.dead:
 				c.dead = false
+				c.remove_condition("unconscious")
+				c.death_failures = 0
+				c.death_successes = 0
 				c.heal(1)
-		lines.append("The party comes to, battered but alive.")
+				downed.append(c.id)
+		lines.append("You lay down your arms; the fight is over." if yielded else "The party comes to, battered but alive.")
+		state.mark_rules(["house_defeat"])
+		if not yielded and o.get("injury", true):
+			var hurt: Array = downed if not downed.is_empty() else [state.pc_id()]
+			if not state.pc_id() in hurt:
+				hurt.append(state.pc_id())
+			for cid in hurt:
+				lines.append(Effects.apply(state, {"kind": "injury", "target": cid}, dice))
 	if o.has("text"):
 		lines.append(fmt(str(o.text)))
 	lines.append_array(Effects.apply_all(state, o.get("effects", []), dice))

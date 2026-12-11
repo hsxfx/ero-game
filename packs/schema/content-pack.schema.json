@@ -320,7 +320,8 @@
       "alignment",
       "reputation",
       "exclusive",
-      "if"
+      "if",
+      "injury"
      ]
     }
    },
@@ -534,7 +535,17 @@
        "flag": {
         "type": "string"
        },
-       "value": {}
+       "value": {},
+       "add": {
+        "type": "integer",
+        "description": "Add to the flag as a counter (unset = 0); excludes value"
+       }
+      },
+      "not": {
+       "required": [
+        "add",
+        "value"
+       ]
       }
      }
     },
@@ -798,6 +809,38 @@
        }
       }
      }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "injury"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "target": {
+        "type": "string"
+       },
+       "value": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "label": {
+        "type": "string"
+       },
+       "duration": {
+        "enum": [
+         "permanent",
+         "long_rest",
+         "short_rest",
+         "encounter",
+         "scene"
+        ]
+       }
+      }
+     }
     }
    ]
   },
@@ -839,7 +882,35 @@
      "then": {
       "required": [
        "flag"
-      ]
+      ],
+      "properties": {
+       "op": {
+        "enum": [
+         ">=",
+         ">",
+         "<=",
+         "<",
+         "==",
+         "!="
+        ],
+        "description": "Numeric compare against value (unset/false = 0, true = 1)"
+       }
+      },
+      "if": {
+       "required": [
+        "op"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "value"
+       ]
+      }
      }
     },
     {
@@ -1165,6 +1236,34 @@
        "$ref": "#/$defs/moral_table"
       }
      ]
+    },
+    "alignment_bias": {
+     "type": "boolean",
+     "description": "false = ignore alignment/25 for this roll"
+    },
+    "shifts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "shift"
+      ],
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "shift": {
+        "type": "integer"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Added to the moral total when requires pass"
     }
    }
   },
@@ -1185,6 +1284,10 @@
     },
     "moral_branches": {
      "$ref": "#/$defs/moral_branches"
+    },
+    "injury": {
+     "type": "boolean",
+     "description": "on_defeat only: false skips the default Injured penalty"
     }
    }
   },
@@ -1307,6 +1410,89 @@
     },
     "moral": {
      "$ref": "#/$defs/moral"
+    },
+    "contest": {
+     "type": "object",
+     "required": [
+      "opponent"
+     ],
+     "description": "Opposed check (SRD contest): the actor must beat the opponent's roll; ties go to the opponent. dc is ignored.",
+     "properties": {
+      "opponent": {
+       "type": "string"
+      },
+      "skill": {
+       "enum": [
+        "acrobatics",
+        "animal_handling",
+        "arcana",
+        "athletics",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleight_of_hand",
+        "stealth",
+        "survival"
+       ]
+      },
+      "ability": {
+       "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+       ]
+      }
+     },
+     "anyOf": [
+      {
+       "required": [
+        "skill"
+       ]
+      },
+      {
+       "required": [
+        "ability"
+       ]
+      }
+     ]
+    },
+    "advantage_if": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "Roll with advantage when all requirements pass"
+    },
+    "disadvantage_if": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
+     },
+     "description": "Roll with disadvantage when all requirements pass"
+    },
+    "advantage_label": {
+     "type": "string"
+    },
+    "disadvantage_label": {
+     "type": "string"
+    },
+    "stat_bonus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Pack stats added to the roll: ability ids add their modifier, charm adds the charm bonus (already included on CHA checks), other stats add stat/20 capped at ±3"
     }
    }
   },
@@ -1380,6 +1566,14 @@
       "alternate"
      ],
      "description": "Required on intimate-node choices. accept = take part; refuse = decline (always available, no roll, never routes into an intimate node); alternate = a non-sexual option."
+    },
+    "on_crit_success": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_success when the d20 shows a natural 20 and the check succeeds"
+    },
+    "on_crit_failure": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_failure when the d20 shows a natural 1 and the check fails"
     }
    }
   },
@@ -1401,7 +1595,8 @@
       "combat",
       "intimate",
       "rest",
-      "end"
+      "end",
+      "switch"
      ]
     },
     "speaker": {
@@ -1490,6 +1685,40 @@
      "items": {
       "$ref": "#/$defs/effect"
      }
+    },
+    "on_crit_success": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_success when the d20 shows a natural 20 and the check succeeds"
+    },
+    "on_crit_failure": {
+     "$ref": "#/$defs/outcome",
+     "description": "House rule: used instead of on_failure when the d20 shows a natural 1 and the check fails"
+    },
+    "cases": {
+     "type": "array",
+     "minItems": 1,
+     "description": "switch nodes: the first case whose requires pass picks next; otherwise the node's next. No UI is shown.",
+     "items": {
+      "type": "object",
+      "required": [
+       "next"
+      ],
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/requirement"
+        }
+       },
+       "next": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "on_yield": {
+     "$ref": "#/$defs/outcome",
+     "description": "Combat nodes: used when the party yields (falls back to on_defeat). No injury by default."
     }
    },
    "allOf": [
@@ -1517,6 +1746,88 @@
        },
        "participants": {
         "minItems": 2
+       },
+       "choices": {
+        "minItems": 2,
+        "items": {
+         "required": [
+          "role"
+         ],
+         "if": {
+          "properties": {
+           "role": {
+            "const": "refuse"
+           }
+          },
+          "required": [
+           "role"
+          ]
+         },
+         "then": {
+          "not": {
+           "anyOf": [
+            {
+             "required": [
+              "requires"
+             ]
+            },
+            {
+             "required": [
+              "check"
+             ]
+            },
+            {
+             "required": [
+              "moral"
+             ]
+            },
+            {
+             "required": [
+              "moral_branches"
+             ]
+            }
+           ]
+          }
+         }
+        },
+        "allOf": [
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "accept"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
+         },
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "refuse"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
+         },
+         {
+          "contains": {
+           "properties": {
+            "role": {
+             "const": "alternate"
+            }
+           },
+           "required": [
+            "role"
+           ]
+          }
+         }
+        ]
        }
       }
      }
@@ -1571,6 +1882,23 @@
        "moral_branches"
       ]
      }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "switch"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "cases"
+      ]
+     }
     }
    ]
   },
@@ -1615,6 +1943,54 @@
     },
     "range": {
      "type": "integer"
+    },
+    "on_hit": {
+     "type": "object",
+     "required": [
+      "condition"
+     ],
+     "description": "Condition applied when the attack hits (optionally after a failed save).",
+     "properties": {
+      "condition": {
+       "enum": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "frightened",
+        "grappled",
+        "incapacitated",
+        "invisible",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "stunned",
+        "unconscious",
+        "exhaustion"
+       ]
+      },
+      "save": {
+       "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+       ]
+      },
+      "dc": {
+       "type": "integer"
+      },
+      "repeat_save": {
+       "type": "boolean"
+      },
+      "rounds": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
     }
    }
   },
@@ -1634,10 +2010,12 @@
     },
     "type": {
      "enum": [
-      "heal",
-      "save_attack",
+      "extra_attack",
       "guard",
-      "passive"
+      "heal",
+      "multiattack",
+      "passive",
+      "save_attack"
      ]
     },
     "action": {
@@ -1693,6 +2071,18 @@
     },
     "target": {
      "type": "string"
+    },
+    "attacks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "multiattack: attack ids made by one Attack action"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 2,
+     "description": "extra_attack: attacks per Attack action"
     }
    }
   },
@@ -1902,6 +2292,126 @@
     },
     "srd": {
      "type": "string"
+    },
+    "creature_type": {
+     "type": "string",
+     "description": "SRD creature type (humanoid, beast, undead...). Defaults: monsters without ancestry = beast, others = humanoid."
+    },
+    "spells": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "description": "SRD spell ids from runtime/data/srd/spells.json"
+    },
+    "spellcasting_ability": {
+     "enum": [
+      "str",
+      "dex",
+      "con",
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    "resistances": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "vulnerabilities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "immunities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    },
+    "condition_immunities": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "blinded",
+       "charmed",
+       "deafened",
+       "frightened",
+       "grappled",
+       "incapacitated",
+       "invisible",
+       "paralyzed",
+       "petrified",
+       "poisoned",
+       "prone",
+       "restrained",
+       "stunned",
+       "unconscious",
+       "exhaustion"
+      ]
+     }
+    },
+    "multiattack": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 2
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2
+      }
+     ],
+     "description": "Attacks per Attack action: a count (repeats the chosen attack) or a list of attack ids."
     }
    },
    "allOf": [
@@ -2082,6 +2592,11 @@
        "count": {
         "type": "integer",
         "minimum": 1
+       },
+       "arrives_round": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Round the creature joins (1 = at the start)."
        }
       }
      }
@@ -2096,6 +2611,123 @@
      "type": "array",
      "items": {
       "type": "string"
+     }
+    },
+    "staged": {
+     "type": "object",
+     "description": "Waves, surrender and companion variants. When present the runtime uses it instead of monsters.",
+     "properties": {
+      "monsters": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "ref"
+        ],
+        "properties": {
+         "ref": {
+          "type": "string"
+         },
+         "count": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "arrives_round": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Round the creature joins (1 = at the start)."
+         }
+        }
+       }
+      },
+      "surrender": {
+       "type": "object",
+       "required": [
+        "ref",
+        "hp_fraction"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string",
+         "description": "Monster character id; any instance of it can surrender."
+        },
+        "hp_fraction": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 1
+        },
+        "next": {
+         "type": "string",
+         "description": "Node to continue at instead of on_victory.next."
+        }
+       }
+      },
+      "variants": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "requires"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "requires": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "monsters": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "ref"
+           ],
+           "properties": {
+            "ref": {
+             "type": "string"
+            },
+            "count": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "arrives_round": {
+             "type": "integer",
+             "minimum": 1,
+             "description": "Round the creature joins (1 = at the start)."
+            }
+           }
+          }
+         },
+         "surrender": {
+          "type": "object",
+          "required": [
+           "ref",
+           "hp_fraction"
+          ],
+          "properties": {
+           "ref": {
+            "type": "string",
+            "description": "Monster character id; any instance of it can surrender."
+           },
+           "hp_fraction": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+           },
+           "next": {
+            "type": "string",
+            "description": "Node to continue at instead of on_victory.next."
+           }
+          }
+         }
+        }
+       }
+      }
      }
     }
    }

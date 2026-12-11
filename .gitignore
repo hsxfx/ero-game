@@ -8,3 +8,7 @@ build/
 # Python
 __pycache__/
 *.pyc
+
+# Copies made by runtime/tools/sync_packs.sh for exports
+runtime/packs/*
+!runtime/packs/placeholder/
