@@ -1,0 +1,426 @@
+{
+  "quests": [
+    {
+      "id": "q_silverbough",
+      "title": "银枝林",
+      "summary": "结界那边的心木在流血。你得弄清是谁在放血，又要拿这棵树怎么办。",
+      "doneIf": [
+        {
+          "flag": "chapter6_ending",
+          "ne": ""
+        }
+      ],
+      "steps": [
+        {
+          "text": "走到结界脚下的界下村",
+          "doneIf": [
+            {
+              "seen": "s02_village:hub"
+            }
+          ]
+        },
+        {
+          "text": "弄明白心木和结界是怎么连在一起的",
+          "doneIf": [
+            {
+              "flag": "knows_heart_bond",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "了结林边的伐木营",
+          "doneIf": [
+            {
+              "flag": "camp_done",
+              "eq": true
+            }
+          ]
+        },
+        {
+          "text": "穿过结界",
+          "doneIf": [
+            {
+              "seen": "s05_gate:gate"
+            }
+          ]
+        },
+        {
+          "text": "走进银枝议庭",
+          "doneIf": [
+            {
+              "seen": "s07_council:court"
+            }
+          ]
+        },
+        {
+          "text": "下到心木底下",
+          "doneIf": [
+            {
+              "flag": "chapter6_result",
+              "ne": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_woodcamp",
+      "title": "一桶五十金",
+      "summary": "黑布帮的伐木营在林边架起了放血架，心木之血一桶卖五十金。",
+      "showIf": [
+        {
+          "flag": "village_seen",
+          "eq": true
+        }
+      ],
+      "doneIf": [
+        {
+          "flag": "camp_done",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "q_wren_axe",
+      "title": "名木上的斧子",
+      "summary": "葳恩父亲的斧子钉在界碑后那棵银枝树上，斧柄上刻着一只狐狸。",
+      "showIf": [
+        {
+          "seen": "s04_stone:stone"
+        }
+      ],
+      "doneIf": [
+        {
+          "flag": "wren_done",
+          "eq": true
+        }
+      ],
+      "failedIf": [
+        {
+          "flag": "wren_left",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "q_wolf",
+      "title": "病狼",
+      "summary": "告示柱上贴着悬赏：白狼王，一百四十金，活的死的都行，赶走也行。",
+      "showIf": [
+        {
+          "seen": "s06_wolf:board"
+        }
+      ],
+      "doneIf": [
+        {
+          "flag": "wolf_done",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "q_moss",
+      "title": "老苔的故事",
+      "summary": "村口的老苔知道很多结界的事，只是不肯一次说完。",
+      "showIf": [
+        {
+          "seen": "s02_village:moss_talk"
+        }
+      ],
+      "doneIf": [
+        {
+          "flag": "moss_done",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "q_orsalan",
+      "title": "霜弦",
+      "summary": "有个高个子精灵在林子里头给伐木营开门。守林统领奥瑟兰，脱不了干系。",
+      "showIf": [
+        {
+          "flag": "orsalan_known",
+          "eq": true
+        }
+      ],
+      "doneIf": [
+        {
+          "anyOf": [
+            {
+              "flag": "orsalan_fate",
+              "eq": "judged"
+            },
+            {
+              "flag": "orsalan_fate",
+              "eq": "exiled"
+            },
+            {
+              "flag": "orsalan_fate",
+              "eq": "dead"
+            }
+          ]
+        }
+      ],
+      "failedIf": [
+        {
+          "flag": "orsalan_ran",
+          "eq": true
+        }
+      ]
+    },
+    {
+      "id": "q_aldina_letter",
+      "title": "晨曦堂来信",
+      "summary": "晨曦堂的信追到了林边。阿尔蒂娜得给它一个回答，你也是。",
+      "showIf": [
+        {
+          "anyOf": [
+            {
+              "seen": "s08_aldina:dawn_letter"
+            },
+            {
+              "seen": "s08_aldina:fallen_blood"
+            },
+            {
+              "seen": "s08_aldina:bound_face"
+            }
+          ]
+        }
+      ],
+      "doneIf": [
+        {
+          "anyOf": [
+            {
+              "flag": "aldina_path6",
+              "ne": ""
+            },
+            {
+              "flag": "aldina_dark6",
+              "ne": ""
+            }
+          ]
+        }
+      ],
+      "failedIf": [
+        {
+          "flag": "aldina_left_ch6",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "bonds": {
+    "wren": [
+      {
+        "kind": "bond",
+        "title": "斧子埋下了",
+        "line": "她把父亲的斧子留在了名木上，回来的路上一句话也没说，只是一直攥着你的袖子。",
+        "requires": [
+          {
+            "flag": "wren_axe",
+            "eq": "buried"
+          },
+          {
+            "flag": "wren_left",
+            "eq": false
+          }
+        ]
+      },
+      {
+        "kind": "bond",
+        "title": "背着走",
+        "line": "那把斧子现在绑在她背上。她说太沉了，可谁要帮她背，她就咬谁。",
+        "requires": [
+          {
+            "flag": "wren_axe",
+            "eq": "kept"
+          },
+          {
+            "flag": "wren_left",
+            "eq": false
+          }
+        ]
+      },
+      {
+        "kind": "bond",
+        "title": "一根钉子",
+        "line": "她亲手拔了巴恩一根钉子，没要他的命。拔完以后，她睡了这些天来第一个整觉。",
+        "requires": [
+          {
+            "flag": "wren_settled",
+            "eq": true
+          },
+          {
+            "flag": "wren_left",
+            "eq": false
+          }
+        ]
+      },
+      {
+        "kind": "rift",
+        "title": "记着的账",
+        "line": "斧子的事她没再提。可她记账的本子上，多了一页只写着你的名字。",
+        "requires": [
+          {
+            "flag": "wren_axe",
+            "eq": "grudge"
+          },
+          {
+            "flag": "wren_left",
+            "eq": false
+          }
+        ]
+      },
+      {
+        "kind": "rift",
+        "title": "换了钱的斧子",
+        "line": "你把她父亲的斧子换成了金币。她数了数，一枚都没要。",
+        "requires": [
+          {
+            "flag": "wren_axe",
+            "eq": "sold"
+          },
+          {
+            "flag": "wren_left",
+            "eq": false
+          }
+        ]
+      }
+    ],
+    "aldina": [
+      {
+        "kind": "oath",
+        "title": "回晨曦堂",
+        "line": "她答应了堂里，等这一仗打完就南下。她把这句话说得很轻，像怕你听见。",
+        "requires": [
+          {
+            "flag": "aldina_path6",
+            "eq": "hall"
+          }
+        ]
+      },
+      {
+        "kind": "oath",
+        "title": "同行",
+        "line": "她把晨曦堂的信折起来，塞进了盾背。「路还长。我跟你走。」",
+        "requires": [
+          {
+            "flag": "aldina_path6",
+            "eq": "road"
+          }
+        ]
+      },
+      {
+        "kind": "oath",
+        "title": "走着守",
+        "line": "她给堂里回了信：誓还守，人在路上。落款的旁边，她画了一个很小的太阳。",
+        "requires": [
+          {
+            "flag": "aldina_path6",
+            "eq": "both"
+          }
+        ]
+      },
+      {
+        "kind": "romance",
+        "title": "迟来的话",
+        "line": "营火快灭的时候，她终于把那句憋了一路的话说完了。你没让她一个人说。",
+        "requires": [
+          {
+            "flag": "aldina_lover6",
+            "eq": "late"
+          }
+        ]
+      },
+      {
+        "kind": "bond",
+        "title": "一句誓词",
+        "line": "旭日没了，她还是留下了一句誓词——不是对神，是对她自己。",
+        "requires": [
+          {
+            "flag": "aldina_dark6",
+            "eq": "tempered"
+          }
+        ]
+      },
+      {
+        "kind": "oath",
+        "title": "你指哪儿",
+        "line": "她不再问为什么。你指哪儿，她的剑就落在哪儿。",
+        "requires": [
+          {
+            "flag": "aldina_dark6",
+            "eq": "black"
+          }
+        ]
+      },
+      {
+        "kind": "rift",
+        "title": "对峙",
+        "line": "心木底下，她站在了树的那一边，剑尖对着你。",
+        "requires": [
+          {
+            "flag": "aldina_against6",
+            "eq": true
+          }
+        ]
+      }
+    ],
+    "nyx": [
+      {
+        "kind": "bond",
+        "title": "照抄的霜叶印",
+        "line": "她把那枚霜叶印描得一丝不差，吹干了墨，冲你眨眼：「合伙人，这一张算我请。」",
+        "requires": [
+          {
+            "flag": "seal_copied",
+            "eq": true
+          },
+          {
+            "companion": "nyx"
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "value": "hero_heart_healed",
+      "path": "hero",
+      "title": "心木长出了新叶",
+      "line": "心木保住了。结界还在，界下村的竹筐里，落进了今年第一片银叶子。"
+    },
+    {
+      "value": "hero_warden_fled",
+      "path": "hero",
+      "title": "霜弦未断",
+      "line": "心木保住了，可霜弦跑了。墙外的某个地方，一个灰头发的精灵在等他的下一场仗。"
+    },
+    {
+      "value": "hero_heart_scarred",
+      "path": "hero",
+      "title": "带疤的树",
+      "line": "心木活下来了，带着半边树冠的伤。结界薄了，薄得能看见对面的人影。"
+    },
+    {
+      "value": "villain_sap_lord",
+      "path": "villain",
+      "title": "放血之主",
+      "line": "心木活着，为你流血。白隼城的炼金铺排着队收你的桶，一桶五十金，一滴都不赊。"
+    },
+    {
+      "value": "villain_heart_felled",
+      "path": "villain",
+      "title": "倒下的心木",
+      "line": "心木倒了，墙塌了。银枝林第一次向整个世界敞开，而你站在最前面。"
+    },
+    {
+      "value": "villain_forest_exile",
+      "path": "villain",
+      "title": "林外之人",
+      "line": "你背着两支箭的伤，被赶出了银枝林。墙那边的每一棵树都记得你的脸。"
+    }
+  ]
+}

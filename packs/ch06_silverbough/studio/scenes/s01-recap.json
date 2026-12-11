@@ -1263,9 +1263,57 @@
       ],
       "choices": [
         {
+          "id": "rg_nyx_with",
+          "text": "妮克丝倒挂在树枝上，指尖燃着一小簇紫火，伸手去够结界：「合伙人，它在咬我的指甲。好痒。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "road_cut"
+        },
+        {
+          "id": "rg_nyx_with_hero",
+          "text": "妮克丝坐在树杈上晃着腿，伸手碰了碰结界又缩回来，甩着手指笑：「烫。比沉钟岛那口钟还烫。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "road_cut"
+        },
+        {
           "id": "rg_nyx",
           "text": "妮克丝倒挂在树枝上，指尖燃着一小簇紫火，伸手去够结界：「合伙人，它在咬我的指甲。好痒。」",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
             {
               "flag": "nyx_coup",
               "eq": true
@@ -1273,6 +1321,10 @@
             {
               "flag": "path",
               "eq": "villain"
+            },
+            {
+              "flag": "ch05_imported",
+              "eq": false
             }
           ],
           "hidden": true,
@@ -1290,9 +1342,37 @@
           "goto": "road_cut"
         },
         {
+          "id": "rg_nyx_gone",
+          "text": "是一只夜鸟。树枝上空荡荡的——那支跑调的歌，你已经很久没听见了。妮克丝没跟你走到这里。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "ch05_imported",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "road_cut"
+        },
+        {
           "id": "rg_no_nyx",
           "text": "是一只夜鸟。它撞上结界，翻了个跟头，飞回了林子里。",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
             {
               "flag": "nyx_coup",
               "eq": false
@@ -1305,6 +1385,10 @@
           "id": "rg_nyx_hero",
           "text": "是一只夜鸟。它撞上结界，翻了个跟头，飞回了林子里。",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
             {
               "flag": "nyx_coup",
               "eq": true
