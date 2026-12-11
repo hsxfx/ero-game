@@ -1,0 +1,566 @@
+{
+  "id": "s05_nsfw_beats",
+  "title": "银枝酒馆·夜里的事",
+  "location": "silverbough_backyard",
+  "art": "tavern_backyard.scene_bg.night",
+  "nodes": [
+    {
+      "id": "massage_start",
+      "art": "bathhouse.scene_bg",
+      "onEnter": [{ "op": "flag", "id": "done_massage", "value": true }, { "op": "stat", "target": "gold", "delta": -4 }],
+      "lines": [
+        { "text": "浴房是一间半埋在地下的石室，温泉从树根间渗出来，水汽里有松针和某种甜草的味道。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "人类？谢天谢地。趴下，衣服扔那边。肩膀硬得跟城门似的，你是扛着城门来的？" },
+        { "text": "你趴在温热的石台上。她的手掌落下来，又宽又厚，带着油和热度，一寸一寸把你从脖子按到腰。" }
+      ],
+      "choices": [
+        { "id": "massage_relax", "text": "闭上眼睛，什么都不想。", "goto": "massage_plain" },
+        { "id": "massage_talk", "text": "「你在这镇上待多久了？听说你认识所有人身上的伤。」", "goto": "massage_gossip" },
+        {
+          "id": "massage_more",
+          "text": "[说服] 她的手停在你后腰时，你低声说：「……别停在这儿。」",
+          "check": {
+            "id": "chk_massage_persuade",
+            "skill": "persuasion",
+            "dc": 11,
+            "charmApplies": true,
+            "success": { "goto": "massage_intimate" },
+            "failure": { "goto": "massage_tease" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "massage_plain",
+      "nsfw": { "beat": "nsfw_vesna_massage", "tags": ["massage", "sensual_touch"] },
+      "lines": [
+        { "text": "她找到了你肩胛骨下面那个结，用手肘压下去。你疼得吸气，然后整个人化成一滩水。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "看，这不就软了。人类就该这样，精灵的皮肤我按着都怕碎。" },
+        { "text": "【结算】体力 +40；获得补正「松筋」：下一场战斗开始时临时生命 +5。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "stamina", "delta": 40 },
+        { "op": "modifier", "id": "loose_muscles", "label": "松筋", "applies": "temp_hp", "value": 5, "duration": { "unit": "encounter", "count": 1 } },
+        { "op": "relationship", "npc": "vesna", "delta": 5 }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "massage_gossip",
+      "nsfw": { "beat": "nsfw_vesna_massage", "tags": ["massage", "information"] },
+      "lines": [
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "十年。上周来了个光头，下巴装块铁板，左膝盖旧伤，一使劲就往里扣。按的时候骂了我一小时的娘。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "要是哪天你跟他打起来——踢他左膝。不谢。" },
+        { "text": "【结算】体力 +40；获得「松筋」（临时生命 +5，1 场战斗）；情报：戈里克左膝有旧伤（战斗中首次命中他时伤害 +2）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "stamina", "delta": 40 },
+        { "op": "modifier", "id": "loose_muscles", "label": "松筋", "applies": "temp_hp", "value": 5, "duration": { "unit": "encounter", "count": 1 } },
+        { "op": "flag", "id": "knows_gorrick_knee", "value": true },
+        { "op": "relationship", "npc": "vesna", "delta": 5 }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "massage_tease",
+      "nsfw": { "beat": "nsfw_vesna_massage", "tags": ["massage", "tease"] },
+      "lines": [
+        { "text": "她笑出声，在你屁股上不轻不重地拍了一巴掌，啪地一声在石室里回响。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "小色鬼。四金只够按到这儿。想要别的，先让我喜欢上你。" },
+        { "text": "可她接下来的手法明显慢了，也低了，指尖在你腰窝里画着圈，直到你的呼吸乱掉。" },
+        { "text": "【结算】体力 +35；欲火 +20；获得「松筋」（临时生命 +5，1 场战斗）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "stamina", "delta": 35 },
+        { "op": "stat", "target": "lust", "delta": 20 },
+        { "op": "modifier", "id": "loose_muscles", "label": "松筋", "applies": "temp_hp", "value": 5, "duration": { "unit": "encounter", "count": 1 } },
+        { "op": "relationship", "npc": "vesna", "delta": 3 }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "massage_intimate",
+      "nsfw": { "beat": "nsfw_vesna_massage", "tags": ["massage", "intimacy", "aftercare", "older_partner"] },
+      "lines": [
+        { "text": "她的手停住了。片刻之后，你听见布巾落地的声音，然后是她跨上石台时温泉水溅起的轻响。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "翻过来。……让我看看你。" },
+        { "text": "她丰腴、温热、不紧不慢。像她按摩一样，她找到你身上每一处紧绷的地方，然后用整个身体把它们一点点揉开。水汽把一切都弄得模糊，只剩下她的喘息贴在你耳边，和你自己失控的心跳。" },
+        { "text": "结束后，她用热毛巾把你擦干净，像照顾一个累坏的孩子——可她看你的眼神完全不是那么回事。" },
+        { "speaker": "薇丝娜", "portrait": "vesna.portrait", "text": "去吧，下地窖的英雄。活着回来，下次不收钱。" },
+        { "text": "【结算】体力 +30；欲火清零；魅力 +4；薇丝娜好感 +12；获得「松筋」（临时生命 +5，1 场战斗）与「余温」（体质豁免 +1，直到长休）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "stamina", "delta": 30 },
+        { "op": "stat", "target": "lust", "delta": -100 },
+        { "op": "stat", "target": "charm", "delta": 4 },
+        { "op": "modifier", "id": "loose_muscles", "label": "松筋", "applies": "temp_hp", "value": 5, "duration": { "unit": "encounter", "count": 1 } },
+        { "op": "modifier", "id": "vesna_warmth", "label": "余温", "applies": "save:con", "value": 1, "duration": { "unit": "long_rest" } },
+        { "op": "relationship", "npc": "vesna", "delta": 12 },
+        { "op": "flag", "id": "vesna_lover", "value": true }
+      ],
+      "next": "s04_evening:hub"
+    },
+
+    {
+      "id": "dance_start",
+      "art": "tavern_interior.scene_bg",
+      "onEnter": [{ "op": "flag", "id": "done_dance", "value": true }],
+      "lines": [
+        { "text": "舞台上的铃声换了节奏。瑟里埃一个旋身，薄纱长裤擦过你面前的桌沿，他俯下身，铃铛几乎碰到你的鼻尖。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "上台来吧，短命种。舞台和床一样，犹豫的人永远只能看。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "跳得好，我告诉你一个地窖里的暗号。跳得不好……你就得留在台上，让大家看个够。" }
+      ],
+      "choices": [
+        {
+          "id": "dance_perform",
+          "text": "[表演] 抓住他伸来的手，跟上他的节奏。",
+          "check": {
+            "id": "chk_dance_performance",
+            "skill": "performance",
+            "dc": 13,
+            "charmApplies": true,
+            "success": { "goto": "dance_win" },
+            "failure": { "goto": "dance_lose" }
+          }
+        },
+        {
+          "id": "dance_acro",
+          "text": "[杂技] 不跟他的节奏——把他整个人托起来，转一圈。",
+          "check": {
+            "id": "chk_dance_acrobatics",
+            "skill": "acrobatics",
+            "dc": 14,
+            "success": { "goto": "dance_win" },
+            "failure": { "goto": "dance_lose" }
+          }
+        },
+        { "id": "dance_watch", "text": "摇头，往他腰间的银链里塞一枚银币，坐着看。", "effects": [{ "op": "stat", "target": "gold", "delta": -1 }, { "op": "stat", "target": "lust", "delta": 10 }], "goto": "dance_watch" }
+      ]
+    },
+    {
+      "id": "dance_win",
+      "nsfw": { "beat": "nsfw_seliel_dance", "tags": ["exhibition", "dance", "male_partner", "public"] },
+      "lines": [
+        { "text": "一开始是他在领。他的腰贴着你的腰，手指顺着你的脊柱往下滑，在全场的口哨声里带你转圈。" },
+        { "text": "然后你找到了节奏，反过来扣住他的手腕，把他转进怀里。他的铃铛乱响了一阵，呼吸撞在你颈窝里，又烫又急。台下爆发出欢呼。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "……铃响三声，就该换人领舞了。你学得真快。" },
+        { "text": "他贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "演出结束后来后台找我。我还有别的想教你。" },
+        { "text": "【结算】魅力 +8；金币 +10（打赏）；暗号「灰烬叶」；获得补正「台风」：下一场战斗先攻 +2。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 8 },
+        { "op": "stat", "target": "gold", "delta": 10 },
+        { "op": "stat", "target": "lust", "delta": 15 },
+        { "op": "flag", "id": "smuggler_password", "value": true },
+        { "op": "modifier", "id": "stage_poise", "label": "台风", "applies": "initiative", "value": 2, "duration": { "unit": "encounter", "count": 1 } },
+        { "op": "relationship", "npc": "seliel", "delta": 10 }
+      ],
+      "choices": [
+        { "id": "dance_backstage", "text": "演出结束，去后台。", "goto": "dance_backstage" },
+        { "id": "dance_leave", "text": "朝他眨眨眼，回到大堂。", "goto": "s04_evening:hub" }
+      ]
+    },
+    {
+      "id": "dance_backstage",
+      "nsfw": { "beat": "nsfw_seliel_dance", "tags": ["switch", "teasing", "bondage_light"] },
+      "lines": [
+        { "text": "后台很窄，挂满薄纱和铃铛。瑟里埃解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "台上你领。台下……轮到我了。" },
+        { "text": "他不急。他用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求他的时候停下来，笑着看你。铃铛一直在响，响到你分不清是他的还是你的。" },
+        { "text": "最后他终于解开银链，被你按进那堆柔软的薄纱里。" },
+        { "text": "【结算】欲火清零；体力 -20；魅力 +4；瑟里埃好感 +10；获得补正「铃音」：表演与欺瞒检定 +2，直到长休。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "lust", "delta": -100 },
+        { "op": "stat", "target": "stamina", "delta": -20 },
+        { "op": "stat", "target": "charm", "delta": 4 },
+        { "op": "modifier", "id": "bell_song", "label": "铃音", "applies": "skill:performance", "value": 2, "duration": { "unit": "long_rest" } },
+        { "op": "modifier", "id": "bell_song_deceive", "label": "铃音", "applies": "skill:deception", "value": 2, "duration": { "unit": "long_rest" } },
+        { "op": "relationship", "npc": "seliel", "delta": 10 },
+        { "op": "flag", "id": "seliel_lover", "value": true }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "dance_lose",
+      "nsfw": { "beat": "nsfw_seliel_dance", "tags": ["exhibition", "humiliation_light", "public"] },
+      "lines": [
+        { "text": "你踩到了他的脚。然后是自己的脚。然后你们俩一起摔在舞台上，他压在你身上，薄纱缠住了你的腰带。" },
+        { "text": "全场哄笑。瑟里埃没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。" },
+        { "speaker": "瑟里埃", "portrait": "seliel.portrait", "text": "愿赌服输。诸位，今晚的「道具」！" },
+        { "text": "你在口哨声里被他「展示」了一整首曲子。说真的，没那么糟——甚至有点太不糟了。结束时，他把腰带还给你，顺手塞了张纸条：「灰烬叶」。" },
+        { "text": "【结算】魅力 +3（脸皮厚度也是魅力）；欲火 +25；暗号「灰烬叶」。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 3 },
+        { "op": "stat", "target": "lust", "delta": 25 },
+        { "op": "flag", "id": "smuggler_password", "value": true },
+        { "op": "relationship", "npc": "seliel", "delta": 4 }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "dance_watch",
+      "nsfw": { "beat": "nsfw_seliel_dance", "tags": ["voyeur", "dance"] },
+      "lines": [
+        { "text": "他接住银币，含在唇间，然后为你一个人跳完了剩下的半首——近得你能数清他睫毛上的汗珠。" },
+        { "text": "【结算】欲火 +10；魅力 +1。" }
+      ],
+      "onEnter": [{ "op": "stat", "target": "charm", "delta": 1 }, { "op": "relationship", "npc": "seliel", "delta": 2 }],
+      "next": "s04_evening:hub"
+    },
+
+    {
+      "id": "wager_start",
+      "art": "tavern_backyard.scene_bg.night",
+      "onEnter": [{ "op": "flag", "id": "done_wager", "value": true }],
+      "lines": [
+        { "text": "后院的火盆边围了一圈人：车夫、矮人商贩、两个下了班的卫兵。中间一张橡木桌，一排小杯子，一瓶「熊吻」。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "规矩简单：先掰手腕，再喝酒。每输一局，脱一件。谁先光了谁输，输的人今晚听赢的人的。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "……当然，你现在走还来得及。" }
+      ],
+      "choices": [
+        { "id": "wager_accept", "text": "坐下，卷起袖子。", "goto": "wager_arm" },
+        { "id": "wager_decline", "text": "「我午夜还有活要干。下次。」", "effects": [{ "op": "relationship", "npc": "mara", "delta": -2 }, { "op": "flag", "id": "done_wager", "value": false }], "goto": "s04_evening:hub" }
+      ]
+    },
+    {
+      "id": "wager_arm",
+      "lines": [{ "text": "她的手握上来，滚烫，指节硬得像石头。周围的人开始拍桌子。" }],
+      "choices": [
+        {
+          "id": "wager_arm_go",
+          "text": "[运动] 发力。",
+          "check": {
+            "id": "chk_wager_armwrestle",
+            "skill": "athletics",
+            "dc": 14,
+            "success": { "goto": "wager_drink1", "effects": [{ "op": "flag", "id": "wager_score", "value": 1 }, { "op": "stat", "target": "stamina", "delta": -10 }] },
+            "failure": { "goto": "wager_drink1", "effects": [{ "op": "flag", "id": "wager_score", "value": -1 }, { "op": "stat", "target": "stamina", "delta": -15 }, { "op": "stat", "target": "charm", "delta": 1 }] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wager_drink1",
+      "lines": [
+        { "requires": [{ "flag": "wager_score", "eq": 1 }], "text": "她的手背砸在桌上。哄笑声里，她咧嘴一笑，单手把上衣扯过头顶扔进人群——底下只剩一条裹胸布，绷着一身结实的肌肉。" },
+        { "requires": [{ "flag": "wager_score", "eq": -1 }], "text": "你的手背砸在桌上。「脱！」周围一片起哄。你解开外衣，玛拉吹了一声口哨，眼睛毫不客气地上下打量你。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "第二局。喝。" }
+      ],
+      "choices": [
+        {
+          "id": "wager_drink1_go",
+          "text": "[体质豁免] 一口闷掉「熊吻」。",
+          "check": {
+            "id": "chk_wager_drink1",
+            "save": "con",
+            "dc": 12,
+            "success": { "goto": "wager_drink2", "effects": [{ "op": "stat", "target": "stamina", "delta": -10 }, { "op": "stat", "target": "lust", "delta": 5 }] },
+            "failure": { "goto": "wager_drink2_behind", "effects": [{ "op": "stat", "target": "stamina", "delta": -20 }, { "op": "stat", "target": "lust", "delta": 10 }] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wager_drink2",
+      "lines": [
+        { "text": "你稳稳放下杯子。玛拉的脸已经红了——半兽人的红是一种很深的、发紫的颜色。她骂了句粗话，把靴子踢掉了。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "最后一杯。赢了的人，挑。" }
+      ],
+      "choices": [
+        {
+          "id": "wager_final_ahead",
+          "text": "[体质豁免] 最后一杯。",
+          "check": {
+            "id": "chk_wager_drink2",
+            "save": "con",
+            "dc": 14,
+            "success": { "goto": "wager_won", "effects": [{ "op": "stat", "target": "stamina", "delta": -10 }] },
+            "failure": { "goto": "wager_lost", "effects": [{ "op": "stat", "target": "stamina", "delta": -20 }] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wager_drink2_behind",
+      "lines": [
+        { "text": "酒在你喉咙里炸开，你呛了一下，眼泪都出来了。又一件衣服落地，人群的起哄声更大了。你只剩最后一层。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "最后一杯，人类。别吐我桌上。" }
+      ],
+      "choices": [
+        {
+          "id": "wager_final_behind",
+          "text": "[体质豁免] 最后一杯。",
+          "check": {
+            "id": "chk_wager_drink3",
+            "save": "con",
+            "dc": 14,
+            "success": { "goto": "wager_won", "effects": [{ "op": "stat", "target": "stamina", "delta": -10 }] },
+            "failure": { "goto": "wager_lost", "effects": [{ "op": "stat", "target": "stamina", "delta": -25 }] }
+          }
+        },
+        { "id": "wager_forfeit", "text": "认输，自己把最后一件扔到桌上。", "effects": [{ "op": "stat", "target": "charm", "delta": 3 }], "goto": "wager_lost" }
+      ]
+    },
+    {
+      "id": "wager_won",
+      "nsfw": { "beat": "nsfw_mara_wager", "tags": ["wager", "strength_contest", "strip_game", "dominance"] },
+      "lines": [
+        { "text": "玛拉瞪着空杯子看了好一会儿，然后大笑着站起来，在全场的口哨声里把最后的裹胸布解下来，甩到你脸上。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "愿赌服输！今晚我听你的。说吧，人类——你想让我怎么样？" },
+        { "text": "她俯身撑在桌上，獠牙闪着火光。那不是认输的姿态。那是邀请。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 6 },
+        { "op": "relationship", "npc": "mara", "delta": 10 },
+        { "op": "flag", "id": "mara_owes_night", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "wager_won_claim",
+          "text": "「跟我上楼。现在。」",
+          "effects": [
+            { "op": "stat", "target": "lust", "delta": -100 },
+            { "op": "stat", "target": "stamina", "delta": -15 },
+            { "op": "relationship", "npc": "mara", "delta": 8 },
+            { "op": "modifier", "id": "claimed", "label": "宣示", "applies": "skill:intimidation", "value": 2, "duration": { "unit": "chapter" } }
+          ],
+          "goto": "wager_won_night"
+        },
+        {
+          "id": "wager_won_gentle",
+          "text": "把外衣披回她肩上：「我想让你今晚好好睡一觉。明天再兑现。」",
+          "effects": [{ "op": "relationship", "npc": "mara", "delta": 12 }, { "op": "flag", "id": "mara_tender", "value": true }],
+          "goto": "wager_won_gentle"
+        }
+      ]
+    },
+    {
+      "id": "wager_won_night",
+      "nsfw": { "beat": "nsfw_mara_wager", "tags": ["rough", "size_difference", "role_reversal"] },
+      "lines": [
+        { "text": "楼梯才爬到一半，她就把你按在了墙上——然后想起来今晚该听你的，咬着牙松开手，任你把她推进房间。" },
+        { "text": "她很大，很烫，很吵。她习惯了做压在上面的那一个，所以当你不让她这么做的时候，她发出的声音让隔壁的矮人敲了三次墙。" },
+        { "text": "最后她瘫在床上，喘着气笑：「……灰獠团的人要是知道我被一个人类这么收拾，能笑醒过来。」" },
+        { "text": "【结算】魅力 +6；欲火清零；体力 -15；玛拉好感 +18；获得补正「宣示」：威吓检定 +2（本章）。" }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wager_won_gentle",
+      "nsfw": { "beat": "nsfw_mara_wager", "tags": ["tender", "contrast"] },
+      "lines": [
+        { "text": "玛拉愣住了。她攥着你的外衣，看了你很久，像是第一次见到这种生物。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "……你这个人，真的很烦。" },
+        { "text": "她把脸埋进你的外衣里，声音闷闷的：「明天。说好了。我会记账的。」" },
+        { "text": "【结算】魅力 +6；玛拉好感 +22；（玛拉温柔线解锁）获得补正「被惦记」：下一场战斗玛拉命中 +1。" }
+      ],
+      "onEnter": [{ "op": "modifier", "id": "mara_devoted", "label": "被惦记", "applies": "attack", "value": 1, "duration": { "unit": "encounter", "count": 1 }, "note": "applies to mara only" }],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wager_lost",
+      "nsfw": { "beat": "nsfw_mara_wager", "tags": ["strip_game", "public", "submission", "drinking"] },
+      "lines": [
+        { "text": "最后一件衣服落在桌上。你站在火盆的光里，一丝不挂，全后院的人都在欢呼、吹口哨、敲杯子。" },
+        { "text": "玛拉绕着你走了一圈，慢悠悠的，像在验货。然后她弯腰，一把把你扛上肩。" },
+        { "speaker": "玛拉", "portrait": "mara.portrait", "text": "愿赌服输。今晚你归我。" },
+        { "text": "她没走远。后院的干草棚，门都没关严。她做事跟她打架一样：直接、用力、不留余地，并且非常、非常吵。你不太记得后来是怎么回到房间的，只记得她最后亲了一下你的额头，说「人类真不经折腾」。" },
+        { "text": "【结算】魅力 +4（全镇都知道你了）；欲火清零；体力大幅下降；玛拉好感 +12；获得「宿醉」：智力与感知检定 -1，直到短休。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 4 },
+        { "op": "stat", "target": "lust", "delta": -100 },
+        { "op": "stat", "target": "stamina", "delta": -25 },
+        { "op": "relationship", "npc": "mara", "delta": 12 },
+        { "op": "modifier", "id": "hungover_int", "label": "宿醉", "applies": "ability:int", "value": -1, "duration": { "unit": "short_rest" } },
+        { "op": "modifier", "id": "hungover_wis", "label": "宿醉", "applies": "ability:wis", "value": -1, "duration": { "unit": "short_rest" } },
+        { "op": "flag", "id": "mara_claimed_pc", "value": true }
+      ],
+      "next": "s04_evening:hub"
+    },
+
+    {
+      "id": "spar_start",
+      "art": "tavern_courtyard.scene_bg.night",
+      "onEnter": [{ "op": "flag", "id": "done_spar", "value": true }],
+      "lines": [
+        { "text": "中庭里只有月光和一棵老银皮树。莉瑞娅把磨好的短刀插回靴筒，把两根练习用的木棍扔了一根给你。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "下地窖之前，我得知道你打起来是什么样子。三次倒地算输。输的人……" },
+        { "text": "她顿了一下，像是临时决定了什么。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "输的人回答赢的人一个问题。不许撒谎。" }
+      ],
+      "choices": [
+        {
+          "id": "spar_power",
+          "text": "[运动] 正面压上去，用力量逼她贴到树上。",
+          "check": {
+            "id": "chk_spar_athletics",
+            "skill": "athletics",
+            "dc": 13,
+            "success": { "goto": "spar_win", "effects": [{ "op": "stat", "target": "stamina", "delta": -10 }] },
+            "failure": { "goto": "spar_lose", "effects": [{ "op": "stat", "target": "stamina", "delta": -15 }] }
+          }
+        },
+        {
+          "id": "spar_feint",
+          "text": "[杂技] 佯攻、矮身、扫腿。",
+          "check": {
+            "id": "chk_spar_acrobatics",
+            "skill": "acrobatics",
+            "dc": 13,
+            "success": { "goto": "spar_win", "effects": [{ "op": "stat", "target": "stamina", "delta": -10 }] },
+            "failure": { "goto": "spar_lose", "effects": [{ "op": "stat", "target": "stamina", "delta": -15 }] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "spar_win",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["rivalry", "sparring", "outdoors"] },
+      "lines": [
+        { "text": "第三次，你把她按在了银皮树上。木棍横在她锁骨前，你们的鼻尖只差一寸。她的胸口剧烈起伏，银发散了一半。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "……问吧。" }
+      ],
+      "choices": [
+        { "id": "spar_win_ask_want", "text": "「你现在最想做什么？」", "goto": "spar_win_kiss" },
+        { "id": "spar_win_ask_arrow", "text": "「你知道放冷箭的是谁，对吧？」", "effects": [{ "op": "flag", "id": "lyria_suspect_named", "value": true }, { "op": "relationship", "npc": "lyria", "delta": 5 }], "goto": "spar_win_arrow" }
+      ]
+    },
+    {
+      "id": "spar_win_kiss",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["dominance_switch", "confession", "outdoors"] },
+      "lines": [
+        { "text": "她没回答。她用行动回答——一把揪住你的领口，吻上来，凶得像在继续打架。" },
+        { "text": "木棍掉在草地上。你们在老银皮树下纠缠，她一会儿要压在上面，一会儿又被你翻过去，像是在比谁先认输。月光把她的皮肤照得像瓷。她在最后一刻咬住你的肩膀，没出声，只有长耳朵尖一直红到了根。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "……这不算回答问题。这算我赢了一局。" },
+        { "text": "【结算】欲火清零；体力 -20；莉瑞娅好感 +15；获得补正「默契」：下一场战斗你与莉瑞娅命中 +1。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "lust", "delta": -100 },
+        { "op": "stat", "target": "stamina", "delta": -20 },
+        { "op": "relationship", "npc": "lyria", "delta": 15 },
+        { "op": "modifier", "id": "in_sync", "label": "默契", "applies": "attack", "value": 1, "duration": { "unit": "encounter", "count": 1 }, "note": "pc and lyria" },
+        { "op": "flag", "id": "lyria_lover", "value": true }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "spar_win_arrow",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["rivalry", "tension"] },
+      "lines": [
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "……法伦。巡林队现任队长。我的副手，三年前我被除名后接了我的位置。" },
+        { "text": "她说完，没推开你。木棍还横在她锁骨前，她的呼吸扑在你下巴上。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "你问了个正经问题。我本来以为你会问别的。……有点失望。" },
+        { "text": "她用膝盖顶了你一下，从你臂弯里钻出去，留下一句：「下次赢了，记得问别的。」" },
+        { "text": "【结算】欲火 +15；莉瑞娅好感 +5；情报：冷箭来自巡林队长法伦；获得补正「默契」（下一场战斗你与莉瑞娅命中 +1）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "lust", "delta": 15 },
+        { "op": "modifier", "id": "in_sync", "label": "默契", "applies": "attack", "value": 1, "duration": { "unit": "encounter", "count": 1 }, "note": "pc and lyria" }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "spar_lose",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["submission", "sparring", "praise"] },
+      "lines": [
+        { "text": "第三次，你仰面倒在草地上，她跨坐在你腰上，木棍抵着你的喉咙。她一点都没喘。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "我赢了。我的问题是——" },
+        { "text": "她俯下身，银色的侧辫垂下来扫过你的脸。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "你从进门开始就一直在看我。为什么？" }
+      ],
+      "choices": [
+        { "id": "spar_lose_truth", "text": "「因为你很好看。而且你知道。」", "effects": [{ "op": "relationship", "npc": "lyria", "delta": 10 }, { "op": "stat", "target": "lust", "delta": -100 }, { "op": "stat", "target": "stamina", "delta": -15 }, { "op": "modifier", "id": "in_sync", "label": "默契", "applies": "attack", "value": 1, "duration": { "unit": "encounter", "count": 1 }, "note": "pc and lyria" }, { "op": "flag", "id": "lyria_lover", "value": true }], "goto": "spar_lose_reward" },
+        { "id": "spar_lose_dodge", "text": "「因为你坐在门口，我怕你拿箭射我。」", "effects": [{ "op": "relationship", "npc": "lyria", "delta": 2 }, { "op": "stat", "target": "charm", "delta": 1 }], "goto": "spar_lose_dodge" }
+      ]
+    },
+    {
+      "id": "spar_lose_reward",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["submission", "praise", "outdoors", "elf_partner"] },
+      "lines": [
+        { "text": "她安静了一会儿，然后扔掉木棍，用手代替它，慢慢按住你的喉咙——不重，刚好让你知道是谁说了算。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "说实话的人，有奖励。" },
+        { "text": "她不让你动。每次你想伸手，她就把你的手腕按回草地上，然后在你耳边夸你乖。月光、草叶、她冰凉的指尖和滚烫的呼吸。你从来不知道被一个精灵慢慢拆开是这种感觉。" },
+        { "text": "【结算】欲火清零；体力 -15；莉瑞娅好感 +10；获得补正「默契」（下一场战斗你与莉瑞娅命中 +1）。" }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "spar_lose_dodge",
+      "nsfw": { "beat": "nsfw_lyria_spar", "tags": ["tease", "denial"] },
+      "lines": [
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "撒谎。" },
+        { "text": "她用木棍尖从你的喉咙一路慢慢划到小腹，停住，然后站起来走了。" },
+        { "speaker": "莉瑞娅", "portrait": "lyria.portrait.smile", "text": "等你想说实话了，再来找我。" },
+        { "text": "【结算】欲火 +25；魅力 +1。你在草地上躺了很久。" }
+      ],
+      "onEnter": [{ "op": "stat", "target": "lust", "delta": 25 }],
+      "next": "s04_evening:hub"
+    },
+
+    {
+      "id": "dream_start",
+      "art": "ember_dream.scene_bg",
+      "lines": [
+        { "text": "你梦见一间没有墙的房间，地板是温热的黑曜石，空气里飘着余烬。" },
+        { "text": "有人从你身后抱住你。看不清脸，只看得见一双眼睛——和你激动时眼底那一闪而过的颜色一模一样。" },
+        { "speaker": "？？？", "text": "小东西，你在精灵窝里装人类，装得真辛苦。让我帮你放松一下……作为交换，只要你一点点。" },
+        { "text": "那双手顺着你的胸口往下滑，每一寸都点起一簇火。" }
+      ],
+      "choices": [
+        {
+          "id": "dream_resist",
+          "text": "[感知豁免] 守住自己。",
+          "check": {
+            "id": "chk_dream_wis",
+            "save": "wis",
+            "dc": 12,
+            "success": { "goto": "dream_resisted" },
+            "failure": { "goto": "dream_yielded" }
+          }
+        },
+        { "id": "dream_accept", "text": "不抵抗。让它烧。", "goto": "dream_yielded" }
+      ]
+    },
+    {
+      "id": "dream_resisted",
+      "nsfw": { "beat": "nsfw_bloodline_dream", "tags": ["dream", "demonic", "temptation", "edging"] },
+      "lines": [
+        { "text": "你抓住了那双手。火在你掌心里烧，你不放。那个声音笑了，笑得很满意。" },
+        { "speaker": "？？？", "text": "有意思。你比你爹妈强。下次见，小东西。" },
+        { "text": "你醒过来，浑身是汗，心跳得像擂鼓——但脑子前所未有地清醒。" },
+        { "text": "【结算】魅力 +5；欲火 +30；获得补正「余烬之志」：感知豁免优势（本章）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 5 },
+        { "op": "stat", "target": "lust", "delta": 30 },
+        { "op": "modifier", "id": "ember_will", "label": "余烬之志", "applies": "save:wis", "mode": "advantage", "duration": { "unit": "chapter" } }
+      ],
+      "next": "s06_cellar_fight:descend"
+    },
+    {
+      "id": "dream_yielded",
+      "nsfw": { "beat": "nsfw_bloodline_dream", "tags": ["dream", "demonic", "surrender", "bargain"] },
+      "lines": [
+        { "text": "你放手了。火从那双手里灌进你身体，你在梦里弓起背，叫出一个你不记得自己知道的名字。" },
+        { "text": "它没有急。它像品酒一样慢慢地品你，把你推上去、拉回来、再推上去，直到梦的边缘都开始融化。" },
+        { "speaker": "？？？", "text": "乖。这一点点，我收下了。作为回礼——" },
+        { "text": "你醒过来时，嘴里有灰烬的甜味。镜子里，你的样子依然完全是个人类。只是笑起来的时候，好像比昨天更「好看」了一点。" },
+        { "text": "【结算】魅力 +10；欲火 +20；体力 -10；血统觉醒 +1；获得补正「契约印」：魅惑类说服检定 +1（本章），但感知豁免 -1（本章）。" }
+      ],
+      "onEnter": [
+        { "op": "stat", "target": "charm", "delta": 10 },
+        { "op": "stat", "target": "lust", "delta": 20 },
+        { "op": "stat", "target": "stamina", "delta": -10 },
+        { "op": "flag", "id": "bloodline_stirred", "value": true },
+        { "op": "flag", "id": "infernal_pact_mark", "value": true },
+        { "op": "modifier", "id": "pact_mark_charm", "label": "契约印", "applies": "skill:persuasion", "value": 1, "duration": { "unit": "chapter" } },
+        { "op": "modifier", "id": "pact_mark_wis", "label": "契约印", "applies": "save:wis", "value": -1, "duration": { "unit": "chapter" } }
+      ],
+      "next": "s06_cellar_fight:descend"
+    }
+  ]
+}

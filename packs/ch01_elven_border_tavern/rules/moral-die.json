@@ -1,0 +1,33 @@
+{
+  "version": "0.1.0-provisional",
+  "id": "moral_die",
+  "label": "道德补正骰",
+  "summary": "关键检定与关键选择在 5e d20 之外再掷一枚道德骰。道德骰读取主角当前道德轴（morality，-100 恶 … +100 善），决定结果偏向善 / 灰 / 恶哪一支；d20 的成败决定这一偏向是否兑现。",
+  "axis": { "stat": "morality", "min": -100, "max": 100, "start": 0 },
+  "roll": {
+    "die": "1d6",
+    "shift": "clamp(trunc(morality / 25), -3, 3) * weight, rounded toward zero",
+    "weightRange": [0, 3],
+    "weightMeaning": "0 = 道德轴不影响（纯随机偏向）；1 = 标准；2 = 强烈被性格牵引；3 = 几乎由道德轴决定"
+  },
+  "bands": [
+    { "id": "evil", "lte": 2 },
+    { "id": "grey", "gte": 3, "lte": 4 },
+    { "id": "good", "gte": 5 }
+  ],
+  "resolution": {
+    "description": "lean = 作者为该选项声明的倾向（good / evil / neutral）。",
+    "success": { "good": "good", "evil": "evil", "grey": "lean (neutral → grey)" },
+    "failure": { "good": "grey", "evil": "grey", "grey": "opposite(lean) (neutral → grey)" },
+    "nat20": "band (grey → lean)，并额外触发该分支的最好结算",
+    "nat1": "opposite(band)（grey → opposite(lean)）",
+    "moralOnly": "无 d20：直接按 band 走；grey 时走 lean（neutral → grey）"
+  },
+  "opposite": { "good": "evil", "evil": "good", "grey": "grey", "neutral": "grey" },
+  "display": "UI 同时展示 d20 与道德骰；道德骰面按 band 着色（红/灰/金）。",
+  "authoring": [
+    "每个 kind=branch 的 beat 必须声明 moral_die {weight, lean, branches{good,grey,evil}}，并在其场景内用 check.moralDie + check.branches 实现。",
+    "三个分支都必须给出数值后果（morality / renown / infamy / charm / stamina / modifier 至少一项）。",
+    "互斥：分支通过 flag 锁定后续内容（例如 path=hero 与 path=villain）。"
+  ]
+}

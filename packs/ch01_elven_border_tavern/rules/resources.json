@@ -1,0 +1,37 @@
+{
+  "version": "0.1.0-provisional",
+  "note": "Pack-level adult resources layered on 5e SRD. Runtime and balancer both read these numbers; change them here, not in code.",
+  "charm": {
+    "label": "魅力值",
+    "min": 0,
+    "max": 100,
+    "socialBonus": { "per": 25, "bonus": 1, "maxBonus": 4, "appliesTo": "checks with charmApplies=true" },
+    "unlocks": [
+      { "gte": 25, "text": "部分 NPC 主动搭话 / 解锁调情选项" },
+      { "gte": 50, "text": "解锁「当众邀约」类选项；商人折扣 10%" },
+      { "gte": 75, "text": "解锁「名声在外」：初次见面关系 +5" }
+    ]
+  },
+  "stamina": {
+    "label": "体力",
+    "max": 100,
+    "thresholds": [
+      { "lte": 25, "id": "winded", "label": "疲乏", "attack": -1, "saveDisadvantage": ["con"] },
+      { "lte": 0, "id": "spent", "label": "脱力", "exhaustion": 1, "note": "SRD exhaustion level 1：能力检定劣势" }
+    ],
+    "recovery": { "short_rest": 30, "long_rest": 100 }
+  },
+  "lust": {
+    "label": "欲火",
+    "min": 0,
+    "max": 100,
+    "thresholds": [
+      { "gte": 75, "id": "flushed", "label": "情动", "charmSkillBonus": 1, "saveDisadvantage": ["wis"], "note": "CHA 类检定 +1，WIS 豁免劣势（易被魅惑/挑逗）" }
+    ],
+    "release": "亲密场景结算时清零（或按场景 delta），常伴随 stamina 消耗与正面 modifier"
+  },
+  "modifiers": {
+    "stacking": "same id refreshes duration, different ids stack",
+    "durationUnits": ["encounter", "scene", "short_rest", "long_rest", "chapter", "permanent"]
+  }
+}

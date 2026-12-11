@@ -1,0 +1,23 @@
+{
+  "id": "aerendil",
+  "kind": "npc",
+  "name": "艾伦迪尔",
+  "nameEn": "Aerendil",
+  "age": 203,
+  "ancestry": "high_elf",
+  "appearance": {
+    "summary": "过路的精灵丝绸商，成年男性，外表三十多岁。浅金长发松松束着，十根手指戴了七枚戒指，丝袍领口开得很低。出了名的风流，也出了名的有钱。",
+    "humanLooking": false,
+    "tags": ["elf", "adult", "male", "merchant", "libertine", "rings", "silk_robe"]
+  },
+  "role": "none",
+  "abilities": { "str": 9, "dex": 12, "con": 10, "int": 15, "wis": 10, "cha": 15 },
+  "ac": 10,
+  "hp": 9,
+  "skills": ["persuasion", "insight", "history"],
+  "personality": "把「短命种」当作有趣的异国情调，喜欢被人类撩拨，也喜欢炫耀。他的钱袋里装着买家给走私者的预付款——他是灯芯石的下家之一，自己却以为只是在买「古董」。",
+  "voice": { "style": "慵懒、炫耀、喜欢用「亲爱的」。", "samples": ["亲爱的，你们人类的手怎么总是这么热？", "这枚戒指？三百年前一位女王送的。想看看别的吗？"] },
+  "desires": ["异国情调", "被追求", "炫耀与被崇拜"],
+  "artSlots": ["aerendil.portrait"],
+  "tags": ["mark", "nsfw_partner", "buyer"]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "ero-pack",
+  "formatVersion": "0.1.0-provisional",
+  "id": "ch01_elven_border_tavern",
+  "version": "0.1.0",
+  "title": "第一章：银枝酒馆",
+  "description": "精灵边陲小镇荆幕镇。人类（或人类外观的混血提夫林）旅人登场，在银枝酒馆以道德骰为支点走向正义英雄线或掠食/犯罪恶徒线，结识伙伴，围绕被盗的结界灯芯石打完引导战。成人向，所有角色均为成年人。",
+  "locale": "zh-CN",
+  "rules": "srd-5.1-cc-by-4.0",
+  "adultOnly": true,
+  "entry": {
+    "scene": "s01_border_gate",
+    "node": "start"
+  },
+  "files": {
+    "beats": "beats.json",
+    "rules": "rules/resources.json",
+    "characters": [
+      "characters/pc-default.json",
+      "characters/companion-lyria.json",
+      "characters/companion-mara.json",
+      "characters/npc-ninaril.json",
+      "characters/npc-thalorin.json",
+      "characters/npc-seliel.json",
+      "characters/npc-vesna.json",
+      "characters/npc-gorrick.json",
+      "characters/npc-ilvaine.json",
+      "characters/npc-tamsin.json",
+      "characters/npc-aerendil.json",
+      "characters/npc-faelan.json"
+    ],
+    "monsters": "monsters/srd-monsters.json",
+    "encounters": [
+      "encounters/enc-cellar-ambush.json",
+      "encounters/enc-cellar-patrol.json"
+    ],
+    "scenes": [
+      "scenes/s01-border-gate.json",
+      "scenes/s02-common-room.json",
+      "scenes/s03-companions.json",
+      "scenes/s04-evening.json",
+      "scenes/s05-nsfw-beats.json",
+      "scenes/s06-cellar-fight.json",
+      "scenes/s07-aftermath.json"
+    ],
+    "codex": "codex.json",
+    "artRequests": "art-requests.json",
+    "artManifest": "art/art_slots.json",
+    "moralDie": "rules/moral-die.json"
+  },
+  "attribution": "ATTRIBUTION.md"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ninaril",
+  "kind": "npc",
+  "name": "妮娜瑞尔",
+  "nameEn": "Ninaril",
+  "age": 312,
+  "ancestry": "high_elf",
+  "appearance": {
+    "summary": "银枝酒馆老板娘，成年高等精灵，外表三十岁上下。金发盘起插着一支银叶簪，系着深绿围裙，手腕上一圈细小的符文刺青——边境结界守护者的旧印。",
+    "humanLooking": false,
+    "tags": ["elf", "adult", "barkeep", "blonde", "apron", "ward_tattoo"]
+  },
+  "role": "none",
+  "abilities": { "str": 10, "dex": 12, "con": 11, "int": 14, "wis": 16, "cha": 15 },
+  "ac": 11,
+  "hp": 9,
+  "skills": ["insight", "persuasion", "arcana"],
+  "personality": "温和、精明、记账一分不差。表面中立地接待所有种族，暗地里是镇子结界灯的看守人之一。灯被偷后她第一个察觉，却不能对镇卫队开口——卫队里有内鬼。",
+  "voice": {
+    "style": "慢条斯理、带笑、喜欢用酒名打比方。",
+    "samples": ["短命种的钱，和长命种的钱，在我柜台上一样响。", "这杯叫「晚霜」，喝慢点。你们人类总喝太快。"]
+  },
+  "artSlots": ["ninaril.portrait", "ninaril.bust"],
+  "tags": ["hook_giver", "quest"]
+}

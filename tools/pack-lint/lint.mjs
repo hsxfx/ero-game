@@ -1,0 +1,321 @@
+#!/usr/bin/env node
+// Usage: node tools/pack-lint/lint.mjs packs/chapter01-tavern [--schema path]
+// Schema validation + cross-reference checks a JSON Schema cannot express.
+import { readFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { validate } from './jsonschema-lite.mjs';
+
+const args = process.argv.slice(2);
+const packDir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--schema') ?? 'packs/ch01_elven_border_tavern');
+const schemaFlag = args.indexOf('--schema');
+const schemaPath = schemaFlag >= 0 ? resolve(args[schemaFlag + 1]) : join(packDir, '_schema/pack.schema.json');
+
+const errors = [];
+const warnings = [];
+const readJson = (rel) => {
+  const p = join(packDir, rel);
+  if (!existsSync(p)) {
+    errors.push(`missing file ${rel}`);
+    return null;
+  }
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch (e) {
+    errors.push(`${rel}: invalid JSON (${e.message})`);
+    return null;
+  }
+};
+
+const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+const check = (rel, def, value) => {
+  if (value == null) return;
+  for (const e of validate(schema, { $ref: `#/$defs/${def}` }, value)) errors.push(`${rel} ${e}`);
+};
+
+export function loadPack() {
+  const manifest = readJson('manifest.json');
+  check('manifest.json', 'manifest', manifest);
+  if (!manifest) return null;
+  const f = manifest.files;
+  const pack = {
+    manifest,
+    beats: readJson(f.beats),
+    rules: readJson(f.rules),
+    characters: f.characters.map((rel) => [rel, readJson(rel)]),
+    monsters: readJson(f.monsters),
+    encounters: f.encounters.map((rel) => [rel, readJson(rel)]),
+    scenes: f.scenes.map((rel) => [rel, readJson(rel)]),
+    artRequests: readJson(f.artRequests),
+    artManifest: f.artManifest && existsSync(join(packDir, f.artManifest)) ? readJson(f.artManifest) : null,
+    codex: readJson(f.codex),
+  };
+  check(f.beats, 'beatsTable', pack.beats);
+  check(f.rules, 'rules', pack.rules);
+  for (const [rel, c] of pack.characters) check(rel, 'character', c);
+  if (pack.monsters) {
+    if (!Array.isArray(pack.monsters.monsters)) errors.push(`${f.monsters}: expected { monsters: [] }`);
+    else pack.monsters.monsters.forEach((m, i) => check(`${f.monsters}#${i}`, 'monster', m));
+  }
+  for (const [rel, e] of pack.encounters) check(rel, 'encounter', e);
+  for (const [rel, s] of pack.scenes) check(rel, 'scene', s);
+  check(f.artRequests, 'artRequests', pack.artRequests);
+  if (f.artManifest && !pack.artManifest) warnings.push(`${f.artManifest} not present yet (art PR unmerged); resolving art ids against ${f.artRequests} only`);
+  check(f.codex, 'codex', pack.codex);
+  return pack;
+}
+
+function crossCheck(pack) {
+  const chars = new Map(pack.characters.filter(([, c]) => c).map(([, c]) => [c.id, c]));
+  const monsters = new Set((pack.monsters?.monsters ?? []).map((m) => m.id));
+  const encounters = new Map(pack.encounters.filter(([, e]) => e).map(([, e]) => [e.id, e]));
+  const scenes = new Map(pack.scenes.filter(([, s]) => s).map(([, s]) => [s.id, s]));
+  const codex = new Set((pack.codex?.entries ?? []).map((e) => e.id));
+  const produced = new Set((pack.artManifest?.slots ?? []).map((s) => s.id));
+  const requested = new Set((pack.artRequests?.slots ?? []).map((s) => s.id));
+  for (const id of requested) if (produced.has(id)) warnings.push(`art request ${id} already produced; drop it from art-requests.json`);
+  const art = new Set([...produced, ...requested]);
+  const beats = pack.beats ?? {};
+  const locations = new Set((beats.locations ?? []).map((l) => l.id));
+  const flagsDeclared = new Set((beats.flags ?? []).map((f) => f.id));
+  const nsfwBeats = new Map((beats.nsfw_beats ?? []).map((b) => [b.id, b]));
+  const checksInScenes = new Map();
+  const nsfwNodes = new Map();
+  const flagsUsed = new Set();
+  const reachable = new Set();
+
+  for (const c of chars.values()) if (c.age < 18) errors.push(`character ${c.id}: must be an adult`);
+  const pcs = [...chars.values()].filter((c) => c.kind === 'pc');
+  if (pcs.length !== 1) errors.push(`expected exactly one pc template, found ${pcs.length}`);
+  for (const pc of pcs) {
+    if (!pc.appearance.humanLooking) errors.push(`pc ${pc.id}: appearance.humanLooking must be true`);
+    if (!/^(human|tiefling_bloodline)$/.test(pc.ancestry)) errors.push(`pc ${pc.id}: ancestry must be human or tiefling_bloodline`);
+    if (pc.bloodline && pc.bloodline.appearance !== 'human') errors.push(`pc ${pc.id}: bloodline appearance must stay human`);
+  }
+  for (const c of chars.values()) {
+    for (const slot of c.artSlots ?? []) if (!art.has(slot)) errors.push(`character ${c.id}: unknown art slot ${slot}`);
+  }
+
+  const resolveGoto = (sceneId, target) => {
+    const [s, n] = target.includes(':') ? target.split(':') : [sceneId, target];
+    const scene = scenes.get(s);
+    if (!scene) return `unknown scene "${s}"`;
+    if (!scene.nodes.some((node) => node.id === n)) return `unknown node "${s}:${n}"`;
+    return null;
+  };
+
+  const effectRefs = (where, effects = []) => {
+    for (const e of effects) {
+      if (e.op === 'recruit' && chars.get(e.companion)?.kind !== 'companion') errors.push(`${where}: recruit of non-companion ${e.companion}`);
+      if (e.op === 'relationship' && !chars.has(e.npc)) errors.push(`${where}: relationship with unknown ${e.npc}`);
+      if (e.op === 'codex' && !codex.has(e.entry)) errors.push(`${where}: unknown codex entry ${e.entry}`);
+      if (e.op === 'flag') flagsUsed.add(e.id);
+    }
+  };
+  const condRefs = (where, conds = []) => {
+    for (const c of conds) {
+      if ('flag' in c) flagsUsed.add(c.flag);
+      if ('companion' in c && chars.get(c.companion)?.kind !== 'companion') errors.push(`${where}: unknown companion ${c.companion}`);
+      if ('relationship' in c && !chars.has(c.relationship)) errors.push(`${where}: unknown relationship ${c.relationship}`);
+    }
+  };
+  const numeric = (effects = []) => effects.some((e) => e.op === 'stat' || e.op === 'modifier');
+
+  // Graph walk for reachability and per-node checks.
+  const edges = new Map();
+  for (const scene of scenes.values()) {
+    if (!locations.has(scene.location)) errors.push(`scene ${scene.id}: location ${scene.location} not in beats.locations`);
+    if (scene.art && !art.has(scene.art)) errors.push(`scene ${scene.id}: unknown art slot ${scene.art}`);
+    const ids = new Set();
+    for (const node of scene.nodes) {
+      const key = `${scene.id}:${node.id}`;
+      const where = `scene ${key}`;
+      if (ids.has(node.id)) errors.push(`${where}: duplicate node id`);
+      ids.add(node.id);
+      const outs = [];
+      const addGoto = (target, ctx) => {
+        const problem = resolveGoto(scene.id, target);
+        if (problem) errors.push(`${where} ${ctx}: ${problem}`);
+        else outs.push(target.includes(':') ? target : `${scene.id}:${target}`);
+      };
+      effectRefs(where, node.onEnter);
+      for (const line of node.lines ?? []) {
+        condRefs(where, line.requires);
+        if (line.portrait && !art.has(line.portrait)) errors.push(`${where}: unknown portrait ${line.portrait}`);
+      }
+      if (node.art && !art.has(node.art)) errors.push(`${where}: unknown art ${node.art}`);
+      if (node.next) addGoto(node.next, 'next');
+      let numericHere = numeric(node.onEnter);
+      (node.choices ?? []).forEach((ch, i) => {
+        const ctx = `choice[${i}]`;
+        condRefs(where, ch.requires);
+        effectRefs(where, ch.effects);
+        numericHere ||= numeric(ch.effects);
+        if (!ch.goto && !ch.check) errors.push(`${where} ${ctx}: needs goto or check`);
+        if (ch.goto) addGoto(ch.goto, ctx);
+        if (ch.check) {
+          const c = ch.check;
+          const kinds = ['skill', 'ability', 'save'].filter((k) => c[k]);
+          if (c.moralOnly) {
+            if (kinds.length || c.dc !== undefined) errors.push(`${where} ${ctx}: moralOnly check must not have skill/ability/save/dc`);
+            if (!c.moralDie) errors.push(`${where} ${ctx}: moralOnly check needs moralDie`);
+          } else {
+            if (kinds.length !== 1) errors.push(`${where} ${ctx}: check needs exactly one of skill/ability/save`);
+            if (c.dc === undefined) errors.push(`${where} ${ctx}: check needs dc`);
+          }
+          const plain = c.success && c.failure;
+          const moral = c.moralDie && c.branches;
+          if (!!plain === !!moral) errors.push(`${where} ${ctx}: check ${c.id} needs either success+failure or moralDie+branches`);
+          if (c.moralDie && !c.branches) errors.push(`${where} ${ctx}: moralDie without branches`);
+          if (checksInScenes.has(c.id)) errors.push(`${where}: duplicate check id ${c.id}`);
+          checksInScenes.set(c.id, { ...c, scene: scene.id });
+          const outcomes = moral ? Object.entries(c.branches) : [['success', c.success], ['failure', c.failure]].filter(([, o]) => o);
+          for (const [label, o] of outcomes) {
+            addGoto(o.goto, `${ctx} check ${c.id}.${label}`);
+            effectRefs(where, o.effects);
+            numericHere ||= numeric(o.effects);
+            if (moral && !numeric(o.effects)) errors.push(`${where}: moral branch ${c.id}.${label} has no numeric consequence`);
+          }
+        }
+      });
+      if (node.encounter) {
+        if (!encounters.has(node.encounter.id)) errors.push(`${where}: unknown encounter ${node.encounter.id}`);
+        addGoto(node.encounter.victory.goto, 'victory');
+        addGoto(node.encounter.defeat.goto, 'defeat');
+        effectRefs(where, node.encounter.victory.effects);
+        effectRefs(where, node.encounter.defeat.effects);
+      }
+      if (node.nsfw) {
+        if (!nsfwBeats.has(node.nsfw.beat)) errors.push(`${where}: nsfw beat ${node.nsfw.beat} not in beats table`);
+        const list = nsfwNodes.get(node.nsfw.beat) ?? [];
+        list.push({ key, numeric: numericHere });
+        nsfwNodes.set(node.nsfw.beat, list);
+      }
+      if (!node.end && outs.length === 0) errors.push(`${where}: dead end (no next/choices/encounter/end)`);
+      edges.set(key, outs);
+    }
+  }
+
+  const entry = `${pack.manifest.entry.scene}:${pack.manifest.entry.node}`;
+  if (!edges.has(entry)) errors.push(`manifest entry ${entry} not found`);
+  const stack = [entry];
+  while (stack.length) {
+    const k = stack.pop();
+    if (reachable.has(k) || !edges.has(k)) continue;
+    reachable.add(k);
+    stack.push(...edges.get(k));
+  }
+  for (const k of edges.keys()) if (!reachable.has(k)) warnings.push(`unreachable node ${k}`);
+  const endings = [...reachable].filter((k) => {
+    const [s, n] = k.split(':');
+    return scenes.get(s).nodes.find((x) => x.id === n).end === 'chapter_complete';
+  });
+  if (endings.length === 0) errors.push('no reachable chapter_complete ending');
+
+  // Beats table <-> pack consistency.
+  for (const b of beats.beats ?? []) if (!scenes.has(b.scene)) errors.push(`beat ${b.id}: unknown scene ${b.scene}`);
+  for (const b of beats.beats ?? []) {
+    if (b.kind !== 'branch') continue;
+    if (!b.moral_die) {
+      errors.push(`branch beat ${b.id}: must declare moral_die`);
+      continue;
+    }
+    const impl = checksInScenes.get(b.moral_die.check);
+    if (!impl || !impl.moralDie) errors.push(`branch beat ${b.id}: moral_die.check ${b.moral_die.check} is not a moralDie check in the pack`);
+    else if (impl.scene !== b.scene) errors.push(`branch beat ${b.id}: moral_die.check lives in ${impl.scene}, beat scene is ${b.scene}`);
+    else if (impl.moralDie.weight !== b.moral_die.weight || impl.moralDie.lean !== b.moral_die.lean) errors.push(`branch beat ${b.id}: moral_die weight/lean differ from pack`);
+  }
+  if ((beats.beats ?? []).filter((b) => b.kind === 'branch' && b.required).length < 2) errors.push('need at least two required branch (moral_die pivot) beats');
+  for (const kind of ['debut', 'hook', 'recruit', 'tutorial', 'nsfw', 'branch']) {
+    if (!(beats.beats ?? []).some((b) => b.kind === kind && b.required)) errors.push(`beats table lacks a required "${kind}" beat`);
+  }
+  for (const id of [...(beats.npcs ?? []), ...(beats.companions ?? [])]) if (!chars.has(id)) errors.push(`beats table: unknown character ${id}`);
+  for (const id of beats.companions ?? []) if (chars.get(id)?.kind !== 'companion') errors.push(`beats table: ${id} is not a companion`);
+  for (const r of beats.relationships ?? []) if (!chars.has(r.npc)) errors.push(`relationship: unknown ${r.npc}`);
+  for (const id of beats.art_slots ?? []) if (!art.has(id)) errors.push(`beats art_slots: unknown ${id}`);
+  for (const l of beats.locations ?? []) if (l.art && !art.has(l.art)) errors.push(`location ${l.id}: unknown art ${l.art}`);
+  for (const c of beats.checks ?? []) {
+    const impl = checksInScenes.get(c.id);
+    if (!impl) {
+      errors.push(`beats check ${c.id}: not implemented in any scene`);
+      continue;
+    }
+    if (impl.scene !== c.scene) errors.push(`beats check ${c.id}: table says scene ${c.scene}, pack has ${impl.scene}`);
+    if ((impl.dc ?? null) !== (c.dc ?? null)) errors.push(`beats check ${c.id}: table DC ${c.dc} != pack DC ${impl.dc}`);
+    for (const k of ['skill', 'ability', 'save']) if ((c[k] ?? null) !== (impl[k] ?? null)) errors.push(`beats check ${c.id}: ${k} mismatch`);
+    if (!!c.moral_die !== !!impl.moralDie) errors.push(`beats check ${c.id}: moral_die declared in only one of table/pack`);
+    else if (c.moral_die && (c.moral_die.weight !== impl.moralDie.weight || c.moral_die.lean !== impl.moralDie.lean)) errors.push(`beats check ${c.id}: moral_die weight/lean mismatch`);
+  }
+  for (const id of checksInScenes.keys()) {
+    if (!(beats.checks ?? []).some((c) => c.id === id)) warnings.push(`check ${id} in scenes but not in beats table`);
+  }
+  for (const e of beats.encounters ?? []) {
+    const impl = encounters.get(e.id);
+    if (!impl) errors.push(`beats encounter ${e.id}: no encounter file`);
+    else if (impl.budget.target !== e.target) errors.push(`beats encounter ${e.id}: target mismatch`);
+  }
+  for (const enc of encounters.values()) {
+    for (const en of enc.enemies) if (!monsters.has(en.monster)) errors.push(`encounter ${enc.id}: unknown monster ${en.monster}`);
+    for (const step of enc.tutorialSteps ?? []) if (step.codex && !codex.has(step.codex)) errors.push(`encounter ${enc.id}: unknown codex ${step.codex}`);
+  }
+  for (const [id, b] of nsfwBeats) {
+    if (!scenes.has(b.scene)) errors.push(`nsfw beat ${id}: unknown scene ${b.scene}`);
+    for (const p of b.partners) if (!chars.has(p)) errors.push(`nsfw beat ${id}: unknown partner ${p}`);
+    const nodes = nsfwNodes.get(id) ?? [];
+    if (nodes.length === 0) errors.push(`nsfw beat ${id}: no scene node tagged with it`);
+    else if (!nodes.some((n) => n.numeric)) errors.push(`nsfw beat ${id}: no stat/modifier effect on its tagged nodes`);
+    if (!nodes.some((n) => reachable.has(n.key))) warnings.push(`nsfw beat ${id}: unreachable`);
+  }
+  const tagSet = new Set([...nsfwBeats.values()].flatMap((b) => b.tags));
+  if (nsfwBeats.size >= 3 && tagSet.size < nsfwBeats.size) warnings.push(`nsfw variety low: ${tagSet.size} distinct tags for ${nsfwBeats.size} beats`);
+  for (const f of flagsUsed) if (!flagsDeclared.has(f)) errors.push(`flag ${f} used but not declared in beats.flags`);
+
+  // Branching: both paths must exist, be committed somewhere, and reach an ending.
+  const pathIds = new Set((beats.paths ?? []).map((p) => p.id));
+  for (const p of ['hero', 'villain']) if (!pathIds.has(p)) errors.push(`beats.paths lacks "${p}"`);
+  const commits = new Set();
+  const endingsByPath = new Set();
+  for (const scene of scenes.values()) {
+    for (const node of scene.nodes) {
+      const all = [...(node.onEnter ?? []), ...(node.choices ?? []).flatMap((c) => [...(c.effects ?? []), ...(c.check ? [...(c.check.success.effects ?? []), ...(c.check.failure.effects ?? [])] : [])])];
+      for (const e of all) if (e.op === 'flag' && e.id === 'path') commits.add(e.value);
+      if (node.end === 'chapter_complete' && reachable.has(`${scene.id}:${node.id}`)) {
+        const p = (node.onEnter ?? []).find((e) => e.op === 'flag' && e.id === 'chapter1_ending');
+        if (p) endingsByPath.add(String(p.value).split('_')[0]);
+      }
+    }
+  }
+  for (const p of ['hero', 'villain']) {
+    if (!commits.has(p)) errors.push(`no effect commits path="${p}"`);
+    if (!endingsByPath.has(p)) errors.push(`no reachable chapter_complete ending tagged chapter1_ending=${p}_*`);
+  }
+  for (const [id, b] of nsfwBeats) {
+    if (b.path === 'villain' && !/consent|自愿|同意/i.test(b.consent)) errors.push(`nsfw beat ${id}: villain beat must state how adult consent is established`);
+  }
+  for (const kind of ['hero', 'villain']) {
+    if (!(beats.nsfw_beats ?? []).some((b) => b.path === kind)) errors.push(`no nsfw beat for path ${kind}`);
+  }
+
+  return {
+    scenes: scenes.size,
+    nodes: edges.size,
+    reachable: reachable.size,
+    checks: checksInScenes.size,
+    nsfwBeats: nsfwBeats.size,
+    nsfwTags: tagSet.size,
+    choices: [...scenes.values()].reduce((n, s) => n + s.nodes.reduce((m, x) => m + (x.choices?.length ?? 0), 0), 0),
+    lines: [...scenes.values()].reduce((n, s) => n + s.nodes.reduce((m, x) => m + (x.lines?.length ?? 0), 0), 0),
+  };
+}
+
+const pack = loadPack();
+let stats = null;
+if (pack && errors.length === 0) stats = crossCheck(pack);
+
+for (const w of warnings) console.warn(`warn: ${w}`);
+for (const e of errors) console.error(`error: ${e}`);
+if (stats) console.log(`pack ${pack.manifest.id}@${pack.manifest.version}: ${JSON.stringify(stats)}`);
+if (errors.length) {
+  console.error(`${errors.length} error(s)`);
+  process.exit(1);
+}
+console.log('ok');

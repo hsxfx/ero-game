@@ -1,0 +1,1868 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ero-pack/provisional/0.1.0",
+  "title": "ero-game content pack (provisional 0.1.0)",
+  "description": "Provisional schema written alongside ch01_elven_border_tavern while no canonical pack schema exists. Field names follow the plan §4.2 key-point table (beats/locations/npcs/companions/checks/encounters/flags/relationships/nsfw_beats/art_slots). Art is resolved through art/art_slots.json (schema ero-game.art_slots/1, owned by the art pipeline) plus art-requests.json for slots not yet produced. Each pack file is validated against one $defs entry chosen by its role in manifest.files.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "dice": {
+      "type": "string",
+      "pattern": "^[0-9]+d[0-9]+([+-][0-9]+)?$|^[0-9]+$"
+    },
+    "ability": {
+      "enum": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "skill": {
+      "enum": [
+        "acrobatics",
+        "animal_handling",
+        "arcana",
+        "athletics",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleight_of_hand",
+        "stealth",
+        "survival"
+      ]
+    },
+    "abilities": {
+      "type": "object",
+      "required": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "str": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "dex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "con": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "int": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "wis": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "cha": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      }
+    },
+    "attack": {
+      "type": "object",
+      "required": [
+        "name",
+        "toHit",
+        "damage",
+        "damageType"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "toHit": {
+          "type": "integer"
+        },
+        "damage": {
+          "$ref": "#/$defs/dice"
+        },
+        "damageType": {
+          "type": "string"
+        },
+        "range": {
+          "type": "string"
+        },
+        "ranged": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "duration": {
+      "type": "object",
+      "required": [
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "enum": [
+            "encounter",
+            "scene",
+            "short_rest",
+            "long_rest",
+            "chapter",
+            "permanent"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "op": {
+              "const": "stat"
+            },
+            "target": {
+              "enum": [
+                "charm",
+                "stamina",
+                "hp",
+                "temp_hp",
+                "gold",
+                "xp",
+                "lust",
+                "exhaustion",
+                "renown",
+                "infamy",
+                "morality"
+              ]
+            },
+            "delta": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "target",
+            "delta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "modifier"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "label": {
+              "type": "string"
+            },
+            "applies": {
+              "type": "string",
+              "pattern": "^(attack|damage|ac|initiative|temp_hp|check:all|skill:[a-z_]+|save:(str|dex|con|int|wis|cha|all)|ability:(str|dex|con|int|wis|cha))$"
+            },
+            "mode": {
+              "enum": [
+                "bonus",
+                "advantage",
+                "disadvantage"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            },
+            "duration": {
+              "$ref": "#/$defs/duration"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "label",
+            "applies",
+            "duration"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "flag"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "relationship"
+            },
+            "npc": {
+              "$ref": "#/$defs/id"
+            },
+            "delta": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "npc",
+            "delta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "recruit"
+            },
+            "companion": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "op",
+            "companion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "item"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "qty": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "id",
+            "qty"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "codex"
+            },
+            "entry": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "op",
+            "entry"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "oneOf": [
+        {
+          "properties": {
+            "flag": {
+              "$ref": "#/$defs/id"
+            },
+            "eq": {
+              "type": [
+                "boolean",
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "flag"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "stat": {
+              "enum": [
+                "charm",
+                "stamina",
+                "hp",
+                "gold",
+                "lust",
+                "exhaustion",
+                "renown",
+                "infamy",
+                "morality"
+              ]
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "stat"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "companion": {
+              "$ref": "#/$defs/id"
+            },
+            "present": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "companion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "relationship": {
+              "$ref": "#/$defs/id"
+            },
+            "gte": {
+              "type": "integer"
+            },
+            "lte": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "relationship"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/id"
+            },
+            "gte": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "bloodline": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "bloodline"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "goto"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "goto": {
+          "type": "string"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "skill": {
+          "$ref": "#/$defs/skill"
+        },
+        "ability": {
+          "$ref": "#/$defs/ability"
+        },
+        "save": {
+          "$ref": "#/$defs/ability"
+        },
+        "dc": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "charmApplies": {
+          "type": "boolean",
+          "description": "Add the charm social bonus (rules.charm) on top of the skill."
+        },
+        "mode": {
+          "enum": [
+            "normal",
+            "advantage",
+            "disadvantage"
+          ]
+        },
+        "success": {
+          "$ref": "#/$defs/outcome"
+        },
+        "failure": {
+          "$ref": "#/$defs/outcome"
+        },
+        "moralDie": {
+          "type": "object",
+          "required": [
+            "weight",
+            "lean"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "lean": {
+              "enum": [
+                "good",
+                "evil",
+                "neutral"
+              ]
+            }
+          }
+        },
+        "moralOnly": {
+          "type": "boolean",
+          "description": "Key choice with no d20: only the moral die is rolled."
+        },
+        "branches": {
+          "type": "object",
+          "required": [
+            "good",
+            "grey",
+            "evil"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "good": {
+              "$ref": "#/$defs/outcome"
+            },
+            "grey": {
+              "$ref": "#/$defs/outcome"
+            },
+            "evil": {
+              "$ref": "#/$defs/outcome"
+            }
+          }
+        }
+      },
+      "description": "Either success+failure (plain 5e) or moralDie+branches (moral_die pivot; dc+skill optional when moralOnly)."
+    },
+    "choice": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Hide instead of grey-out when requirements fail."
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "check": {
+          "$ref": "#/$defs/check"
+        },
+        "goto": {
+          "type": "string"
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "speaker": {
+          "type": "string"
+        },
+        "portrait": {
+          "$ref": "#/$defs/artId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "onEnter": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        },
+        "next": {
+          "type": "string"
+        },
+        "encounter": {
+          "type": "object",
+          "required": [
+            "id",
+            "victory",
+            "defeat"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "victory": {
+              "$ref": "#/$defs/outcome"
+            },
+            "defeat": {
+              "$ref": "#/$defs/outcome"
+            }
+          }
+        },
+        "nsfw": {
+          "type": "object",
+          "required": [
+            "beat"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "beat": {
+              "$ref": "#/$defs/id"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "end": {
+          "enum": [
+            "chapter_complete",
+            "game_over"
+          ]
+        },
+        "art": {
+          "$ref": "#/$defs/artId"
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "location",
+        "nodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/id"
+        },
+        "art": {
+          "$ref": "#/$defs/artId"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "age",
+        "ancestry",
+        "appearance",
+        "abilities",
+        "ac",
+        "hp"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "pc",
+            "companion",
+            "npc"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameEn": {
+          "type": "string"
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 18,
+          "description": "All characters are adults. Long-lived ancestries list real age."
+        },
+        "ancestry": {
+          "type": "string"
+        },
+        "bloodline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "enabled"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "appearance": {
+              "const": "human"
+            },
+            "grants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "humanLooking": {
+              "type": "boolean"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "class": {
+          "type": "object",
+          "required": [
+            "id",
+            "level"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "role": {
+          "enum": [
+            "tank",
+            "dps",
+            "control",
+            "support",
+            "none"
+          ]
+        },
+        "abilities": {
+          "$ref": "#/$defs/abilities"
+        },
+        "proficiencyBonus": {
+          "type": "integer"
+        },
+        "ac": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speed": {
+          "type": "integer"
+        },
+        "saves": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attack"
+          }
+        },
+        "combat": {
+          "type": "object",
+          "description": "Balancer/AI hints (opaque to strict 5e).",
+          "additionalProperties": true
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "charm": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "stamina": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "staminaMax": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lust": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "creation": {
+          "type": "object",
+          "description": "PC template only: what the player may change.",
+          "additionalProperties": true
+        },
+        "personality": {
+          "type": "string"
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "type": "string"
+            },
+            "samples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "desires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Adult-content preferences driving nsfw_beats."
+        },
+        "artSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artId"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "monster": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "srdName",
+        "cr",
+        "xp",
+        "ac",
+        "hp",
+        "abilities",
+        "attacks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "srdName": {
+          "type": "string"
+        },
+        "cr": {
+          "type": "string"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "ac": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "hpDice": {
+          "$ref": "#/$defs/dice"
+        },
+        "speed": {
+          "type": "integer"
+        },
+        "abilities": {
+          "$ref": "#/$defs/abilities"
+        },
+        "multiattack": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attacks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/attack"
+          }
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variantOf": {
+          "type": "string"
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "location",
+        "enemies",
+        "budget"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/id"
+        },
+        "tutorial": {
+          "type": "boolean"
+        },
+        "enemies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "monster",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "monster": {
+                "$ref": "#/$defs/id"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "label": {
+                "type": "string"
+              },
+              "arrivesRound": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "variants": {
+          "description": "Runtime picks the first variant whose `when` conditions all hold; its fields replace the base ones.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "when"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "when": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/condition"
+                }
+              },
+              "enemies": {
+                "$ref": "#/$defs/encounter/properties/enemies"
+              },
+              "surrender": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "simulation": {
+          "type": "object",
+          "description": "Balancer settings overrides for this encounter.",
+          "additionalProperties": true
+        },
+        "allies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "partyLevel",
+            "partySize",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "partyLevel": {
+              "type": "integer"
+            },
+            "partySize": {
+              "type": "integer"
+            },
+            "target": {
+              "enum": [
+                "easy",
+                "medium",
+                "hard",
+                "deadly"
+              ]
+            }
+          }
+        },
+        "tutorialSteps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "trigger",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "trigger": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "codex": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "terrain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "surrender": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "rewards": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xp": {
+              "type": "integer"
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        "balanceTargets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "winRateMin": {
+              "type": "number"
+            },
+            "pcDownRateMax": {
+              "type": "number"
+            },
+            "roundsMin": {
+              "type": "number"
+            },
+            "roundsMax": {
+              "type": "number"
+            },
+            "pcHpLeftMin": {
+              "type": "number"
+            }
+          }
+        },
+        "path": {
+          "enum": [
+            "any",
+            "hero",
+            "villain"
+          ]
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "format",
+        "formatVersion",
+        "id",
+        "version",
+        "title",
+        "locale",
+        "entry",
+        "files"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "ero-pack"
+        },
+        "formatVersion": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "string"
+        },
+        "adultOnly": {
+          "const": true
+        },
+        "entry": {
+          "type": "object",
+          "required": [
+            "scene",
+            "node"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scene": {
+              "$ref": "#/$defs/id"
+            },
+            "node": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "files": {
+          "type": "object",
+          "required": [
+            "beats",
+            "rules",
+            "characters",
+            "monsters",
+            "encounters",
+            "scenes",
+            "artRequests",
+            "codex",
+            "moralDie"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "beats": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "string"
+            },
+            "characters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "monsters": {
+              "type": "string"
+            },
+            "encounters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "scenes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "codex": {
+              "type": "string"
+            },
+            "artRequests": {
+              "type": "string"
+            },
+            "artManifest": {
+              "type": "string",
+              "description": "Art pipeline manifest (ero-game.art_slots/1). Optional until the art PR merges."
+            },
+            "moralDie": {
+              "type": "string"
+            }
+          }
+        },
+        "attribution": {
+          "type": "string"
+        }
+      }
+    },
+    "beatsTable": {
+      "type": "object",
+      "required": [
+        "beats",
+        "locations",
+        "npcs",
+        "companions",
+        "checks",
+        "encounters",
+        "flags",
+        "relationships",
+        "nsfw_beats",
+        "art_slots",
+        "paths"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chapter": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "order",
+              "kind",
+              "title",
+              "summary",
+              "scene",
+              "required"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "order": {
+                "type": "integer"
+              },
+              "kind": {
+                "enum": [
+                  "debut",
+                  "hook",
+                  "turn",
+                  "recruit",
+                  "tutorial",
+                  "climax",
+                  "resolution",
+                  "nsfw",
+                  "side",
+                  "branch"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "scene": {
+                "$ref": "#/$defs/id"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "path": {
+                "enum": [
+                  "any",
+                  "hero",
+                  "villain"
+                ]
+              },
+              "moral_die": {
+                "type": "object",
+                "required": [
+                  "weight",
+                  "lean",
+                  "branches"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "weight": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "lean": {
+                    "enum": [
+                      "good",
+                      "evil",
+                      "neutral"
+                    ]
+                  },
+                  "check": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "branches": {
+                    "type": "object",
+                    "required": [
+                      "good",
+                      "grey",
+                      "evil"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "good": {
+                        "type": "string"
+                      },
+                      "grey": {
+                        "type": "string"
+                      },
+                      "evil": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "summary"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "art": {
+                "$ref": "#/$defs/artId"
+              }
+            }
+          }
+        },
+        "npcs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "companions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "scene",
+              "stakes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "skill": {
+                "$ref": "#/$defs/skill"
+              },
+              "ability": {
+                "$ref": "#/$defs/ability"
+              },
+              "save": {
+                "$ref": "#/$defs/ability"
+              },
+              "dc": {
+                "type": "integer"
+              },
+              "scene": {
+                "$ref": "#/$defs/id"
+              },
+              "stakes": {
+                "type": "string"
+              },
+              "moral_die": {
+                "type": "object",
+                "required": [
+                  "weight",
+                  "lean"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "weight": {
+                    "type": "number"
+                  },
+                  "lean": {
+                    "enum": [
+                      "good",
+                      "evil",
+                      "neutral"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "encounters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "target",
+              "summary"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "target": {
+                "enum": [
+                  "easy",
+                  "medium",
+                  "hard",
+                  "deadly"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "default",
+              "meaning"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "default": {
+                "type": [
+                  "boolean",
+                  "integer",
+                  "string"
+                ]
+              },
+              "meaning": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "npc",
+              "start"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "npc": {
+                "$ref": "#/$defs/id"
+              },
+              "start": {
+                "type": "integer"
+              },
+              "thresholds": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "nsfw_beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "partners",
+              "tags",
+              "scene",
+              "mechanic",
+              "numericHooks",
+              "consent",
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string"
+              },
+              "partners": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "tags": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "scene": {
+                "$ref": "#/$defs/id"
+              },
+              "mechanic": {
+                "type": "string"
+              },
+              "numericHooks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "path": {
+                "enum": [
+                  "any",
+                  "hero",
+                  "villain"
+                ]
+              },
+              "exclusiveWith": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "consent": {
+                "type": "string",
+                "description": "How consent is established; required because villain beats are transactional/deceptive."
+              }
+            }
+          }
+        },
+        "art_slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artId"
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "summary",
+              "commit",
+              "locks"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "hero",
+                  "villain"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "commit": {
+                "type": "string"
+              },
+              "locks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unlocks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "charm",
+        "stamina",
+        "lust"
+      ],
+      "additionalProperties": true
+    },
+    "codex": {
+      "type": "object",
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "text",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "source": {
+                "enum": [
+                  "srd-5.1",
+                  "pack"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "artRequests": {
+      "type": "object",
+      "required": [
+        "schema",
+        "pack_id",
+        "slots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "ero-game.art_slots/1"
+        },
+        "pack_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "subject",
+              "type",
+              "status",
+              "prompt_template",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "portrait",
+                  "bust",
+                  "full",
+                  "scene_bg",
+                  "scene_cg",
+                  "icon"
+                ]
+              },
+              "variant": {
+                "type": "string"
+              },
+              "status": {
+                "const": "needed"
+              },
+              "prompt_template": {
+                "type": "string"
+              },
+              "adult_verified": {
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "artId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|scene_cg|icon)(\\.[a-z0-9_]+)?$"
+    }
+  }
+}

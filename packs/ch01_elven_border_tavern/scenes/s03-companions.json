@@ -1,0 +1,898 @@
+{
+  "id": "s03_companions",
+  "title": "银枝酒馆·两张桌子",
+  "location": "silverbough_common",
+  "art": "tavern_interior.scene_bg",
+  "nodes": [
+    {
+      "id": "choose",
+      "lines": [
+        {
+          "text": "门边的银发弓手，吧台尽头的半兽人看场人。你端着杯子，想好先去哪张桌子。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "go_lyria",
+          "text": "走向门边的莉瑞娅。",
+          "requires": [
+            {
+              "flag": "met_lyria",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_intro"
+        },
+        {
+          "id": "go_mara",
+          "text": "走向吧台尽头的玛拉。",
+          "requires": [
+            {
+              "flag": "met_mara",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "mara_intro"
+        },
+        {
+          "id": "decide",
+          "text": "两个人都谈过了。做决定。",
+          "requires": [
+            {
+              "flag": "met_lyria",
+              "eq": true
+            },
+            {
+              "flag": "met_mara",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "lyria_intro",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "met_lyria",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "短命种，你挡着我的听众了。"
+        },
+        {
+          "text": "她没抬头，手指还在鲁特琴弦上拨着一段没唱完的调子。左臂的缎带下渗着一点淡红，她拨弦时在刻意护着那只手。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_notice_wound",
+          "text": "[察觉] 「箭伤。新的。这镇上谁敢对前巡林队长放箭？」",
+          "check": {
+            "id": "chk_lyria_perception",
+            "skill": "perception",
+            "dc": 13,
+            "success": {
+              "goto": "lyria_opens",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 8
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_wound_known",
+                  "value": true
+                }
+              ]
+            },
+            "failure": {
+              "goto": "lyria_cold",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lyria_persuade",
+          "text": "[说服] 「我需要一个认识地道的人。你需要一个让巡林队后悔的理由。」",
+          "requires": [
+            {
+              "flag": "knows_lantern_theft",
+              "eq": true
+            }
+          ],
+          "check": {
+            "id": "chk_lyria_persuade",
+            "skill": "persuasion",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "lyria_opens",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": 6
+                }
+              ]
+            },
+            "failure": {
+              "goto": "lyria_cold",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": -3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lyria_tease",
+          "text": "「看门？还以为你在等谁来请你喝酒。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 2
+            },
+            {
+              "op": "stat",
+              "target": "lust",
+              "delta": 5
+            }
+          ],
+          "goto": "lyria_tease"
+        }
+      ]
+    },
+    {
+      "id": "lyria_tease",
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "……我数到三。你可以趁这段时间学会闭嘴。"
+        },
+        {
+          "text": "她数到二就停了，抬眼把你从头看到脚，看得很慢，最后停在你的嘴上。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "你们人类，连心跳都这么吵。坐吧。只许坐，不许说蠢话。"
+        }
+      ],
+      "next": "lyria_opens"
+    },
+    {
+      "id": "lyria_cold",
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "滚。"
+        },
+        {
+          "text": "可她没再赶你第二次。你在她对面坐下，她也只是把弓往自己这边拉了拉。"
+        }
+      ],
+      "next": "lyria_opens"
+    },
+    {
+      "id": "lyria_opens",
+      "lines": [
+        {
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "text": "你在她对面坐下时，她的鼻翼动了一下，像闻到了什么。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "三年前，我在林子里撞见一个人类小孩，偷越结界，冻得半死。规矩是「驱逐」，在那种天气里就是杀了他。我把他送出了林子。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "上个月队里翻出这件事，把我除名了。前天夜里我在地道口蹲守，被人放了冷箭——用的是巡林队的制式箭。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "lyria_wound_known",
+              "eq": true
+            }
+          ],
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "……你是第一个注意到这伤口的人。连妮娜瑞尔都以为我只是酒喝多了手抖。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "所以你想下地窖？可以。但我不跟没用的人走——也不跟骗子走。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_back_choose",
+          "text": "「我再去吧台那边看看。」",
+          "goto": "choose"
+        },
+        {
+          "id": "lyria_recruit",
+          "text": "「那就看着我有没有用。跟我来。」",
+          "goto": "lyria_test"
+        }
+      ]
+    },
+    {
+      "id": "lyria_test",
+      "lines": [
+        {
+          "text": "她没说话，手腕一翻——一把短刀擦着你的耳朵钉进身后的木柱，刀柄还在嗡嗡震。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "你没躲。是太快没反应过来，还是知道我不会伤你？"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_test_trust",
+          "text": "「我知道你不会。前巡林队长的手不会抖——除非她想让人以为会。」",
+          "requires": [
+            {
+              "relationship": "lyria",
+              "gte": 6
+            }
+          ],
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 10
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 3
+            }
+          ],
+          "goto": "lyria_joins"
+        },
+        {
+          "id": "lyria_test_honest",
+          "text": "「……太快了。下次你出刀之前，能不能先眨个眼。」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 4
+            }
+          ],
+          "goto": "lyria_joins"
+        },
+        {
+          "id": "lyria_test_pull",
+          "text": "把刀从柱子上拔下来，刀柄朝她递过去，手指在她掌心多停一秒。",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 6
+            },
+            {
+              "op": "stat",
+              "target": "lust",
+              "delta": 8
+            }
+          ],
+          "goto": "lyria_joins"
+        }
+      ]
+    },
+    {
+      "id": "lyria_joins",
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "……行。我跟你下去。不是因为喜欢你，是因为我要那支冷箭的主人跪着跟我解释。"
+        },
+        {
+          "text": "【伙伴可入队】莉瑞娅（游侠 1 级·吟游背景，远程输出）。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_confirm",
+          "text": "带莉瑞娅走。（玛拉将留在酒馆）",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            },
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "lyria"
+            },
+            {
+              "op": "codex",
+              "entry": "companion_orders"
+            }
+          ],
+          "goto": "s04_evening:hub",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "lyria_deceive",
+          "text": "[欺瞒] 「我们去地窖抓走私贩子。」（你在撒谎：你是去帮他们运货）",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "check": {
+            "id": "chk_lyria_deceive",
+            "skill": "deception",
+            "dc": 14,
+            "charmApplies": true,
+            "success": {
+              "goto": "lyria_deceived",
+              "effects": [
+                {
+                  "op": "recruit",
+                  "companion": "lyria"
+                },
+                {
+                  "op": "flag",
+                  "id": "companion_chosen",
+                  "value": "lyria"
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_deceived",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "morality",
+                  "delta": -5
+                },
+                {
+                  "op": "codex",
+                  "entry": "companion_orders"
+                }
+              ]
+            },
+            "failure": {
+              "goto": "lyria_refuses",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "lyria",
+                  "delta": -15
+                },
+                {
+                  "op": "flag",
+                  "id": "lyria_refused",
+                  "value": true
+                },
+                {
+                  "op": "stat",
+                  "target": "infamy",
+                  "delta": 3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lyria_wait",
+          "text": "「先等等，我还想跟玛拉聊聊。」",
+          "requires": [
+            {
+              "flag": "met_mara",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "mara_intro"
+        },
+        {
+          "id": "lyria_to_decide",
+          "text": "「让我想一下。」",
+          "requires": [
+            {
+              "flag": "met_mara",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "mara_intro",
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "met_mara",
+          "value": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "哟，人类！这镇上终于来了个不用低头才能看见我下巴的。"
+        },
+        {
+          "text": "她把一只空酒桶踢过来当凳子，自己一屁股坐在吧台上，大腿上的肌肉把皮裤绷得紧紧的。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "妮娜瑞尔让你来的？想雇我？先说好，我很贵，而且我只给打得过我、或者喝得过我的人干活。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mara_armwrestle",
+          "text": "[运动] 把手肘放到吧台上：「那就先打。」",
+          "check": {
+            "id": "chk_mara_athletics",
+            "skill": "athletics",
+            "dc": 13,
+            "success": {
+              "goto": "mara_impressed",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "mara",
+                  "delta": 10
+                },
+                {
+                  "op": "stat",
+                  "target": "charm",
+                  "delta": 3
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -10
+                }
+              ]
+            },
+            "failure": {
+              "goto": "mara_amused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "mara",
+                  "delta": 4
+                },
+                {
+                  "op": "stat",
+                  "target": "stamina",
+                  "delta": -15
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "mara_insight",
+          "text": "[洞察] 「你肩上那个团徽，褪色褪得很不均匀。你一直在搓它。」",
+          "check": {
+            "id": "chk_mara_insight",
+            "skill": "insight",
+            "dc": 11,
+            "success": {
+              "goto": "mara_opens",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "mara",
+                  "delta": 8
+                }
+              ]
+            },
+            "failure": {
+              "goto": "mara_amused",
+              "effects": [
+                {
+                  "op": "relationship",
+                  "npc": "mara",
+                  "delta": -2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "mara_flirt",
+          "text": "[调情] 「打得过、喝得过……睡得过算不算？」",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "mara",
+              "delta": 5
+            },
+            {
+              "op": "stat",
+              "target": "lust",
+              "delta": 10
+            },
+            {
+              "op": "stat",
+              "target": "charm",
+              "delta": 2
+            }
+          ],
+          "goto": "mara_flirted"
+        }
+      ]
+    },
+    {
+      "id": "mara_flirted",
+      "lines": [
+        {
+          "text": "玛拉愣了一秒，然后爆出一阵大笑，笑得整个吧台都在震。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "算！当然算！但那得等我先看看你别的本事——我可不想睡到一半发现你是个只会耍嘴的。"
+        },
+        {
+          "text": "她俯身过来，獠牙几乎擦到你的耳朵，声音突然压低：「今晚收工以后，后院有个赌局。敢来的话，赌注你定。」"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "mara_wager_invited",
+          "value": true
+        }
+      ],
+      "next": "mara_opens"
+    },
+    {
+      "id": "mara_impressed",
+      "lines": [
+        {
+          "text": "她的手臂像铁铸的，但你找到了那一瞬间的松动——她的手背砸在吧台上，围观的车夫们欢呼起来。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "……哈！哈哈！你们谁看见了？人类！把我按下去了！"
+        },
+        {
+          "text": "她甩着手腕，眼睛亮得吓人，看你的眼神像看一块好肉。"
+        }
+      ],
+      "next": "mara_opens"
+    },
+    {
+      "id": "mara_amused",
+      "lines": [
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "不行啊，人类。不过你没哭，这就比上一个强。"
+        },
+        {
+          "text": "她揉了一把你的头发，手掌又大又热。"
+        }
+      ],
+      "next": "mara_opens"
+    },
+    {
+      "id": "mara_opens",
+      "lines": [
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "我原来那个团，「灰獠」，二十三个人。四年前在这片林子边上扎营，被巡林队当成走私贩子射成了刺猬。就剩我一个。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "后来我才知道，那天林子里真正的走私贩子拿钱买通了巡林队，让他们往我们这边射。"
+        },
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "所以，你要下地道抓走私贩子？"
+        },
+        {
+          "text": "她咧开嘴，那个笑一点都不好看，但很真。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "text": "你没告诉她，今晚你是去帮走私贩子的。你只说：「地窖里有精灵卫兵。打他们，有钱拿。」她舔了舔獠牙。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mara_back_choose",
+          "text": "「我去门边那位那儿看看。」",
+          "requires": [
+            {
+              "flag": "met_lyria",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "choose"
+        },
+        {
+          "id": "mara_recruit",
+          "text": "「我要一个能挡在前面的人。来不来？」",
+          "goto": "mara_joins"
+        }
+      ]
+    },
+    {
+      "id": "mara_joins",
+      "lines": [
+        {
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "站我身后。……不是因为你弱，是因为我想让你看着。"
+        },
+        {
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "speaker": "玛拉",
+          "portrait": "mara.portrait",
+          "text": "打精灵卫兵？还给钱？……你可真会挑我喜欢的活儿。"
+        },
+        {
+          "text": "【伙伴可入队】玛拉·霍尔特（野蛮人 1 级，前排坦克）。两条线都会跟你走。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mara_confirm",
+          "text": "带玛拉走。（莉瑞娅将留在酒馆）",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "mara"
+            },
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "mara"
+            },
+            {
+              "op": "codex",
+              "entry": "companion_orders"
+            },
+            {
+              "op": "relationship",
+              "npc": "mara",
+              "delta": 3
+            }
+          ],
+          "goto": "s04_evening:hub"
+        },
+        {
+          "id": "mara_wait",
+          "text": "「先等等，我还想跟门边那位聊聊。」",
+          "requires": [
+            {
+              "flag": "met_lyria",
+              "eq": false
+            },
+            {
+              "flag": "lyria_refused",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_intro"
+        },
+        {
+          "id": "mara_to_decide",
+          "text": "「让我想一下。」",
+          "requires": [
+            {
+              "flag": "met_lyria",
+              "eq": true
+            },
+            {
+              "flag": "lyria_refused",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "decide"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "lines": [
+        {
+          "text": "地道窄，人多了反而碍事。妮娜瑞尔说得对：只能带一个。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decide_lyria",
+          "text": "带莉瑞娅：远程、侦察、对林子熟。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "lyria"
+            },
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "lyria"
+            },
+            {
+              "op": "codex",
+              "entry": "companion_orders"
+            }
+          ],
+          "goto": "s04_evening:hub"
+        },
+        {
+          "id": "decide_lyria_lie",
+          "text": "骗莉瑞娅同行。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "lyria_refused",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "lyria_test"
+        },
+        {
+          "id": "decide_mara",
+          "text": "带玛拉：前排、抗揍、打起来最痛快。",
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "mara"
+            },
+            {
+              "op": "flag",
+              "id": "companion_chosen",
+              "value": "mara"
+            },
+            {
+              "op": "relationship",
+              "npc": "mara",
+              "delta": 3
+            },
+            {
+              "op": "codex",
+              "entry": "companion_orders"
+            }
+          ],
+          "goto": "s04_evening:hub"
+        }
+      ]
+    },
+    {
+      "id": "lyria_deceived",
+      "lines": [
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "……走私贩子。好。我跟你下去。"
+        },
+        {
+          "text": "她把鲁特琴背好，冲你笑了一下——那个笑容太干净了，干净得让你喉咙发紧。"
+        },
+        {
+          "text": "【互斥】莉瑞娅被你骗进了恶徒线。她迟早会发现。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "lyria_refuses",
+      "lines": [
+        {
+          "text": "她看了你很久。然后把琴弦一根一根按住，琴声停了。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.smile",
+          "text": "你身上有伊尔薇恩的香水味。……滚吧，短命种。今晚别让我在地窖里看见你。"
+        },
+        {
+          "text": "【互斥】莉瑞娅不会再和你同行（本章）。"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lyria_refused_to_mara",
+          "text": "去找玛拉。",
+          "requires": [
+            {
+              "flag": "met_mara",
+              "eq": false
+            }
+          ],
+          "hidden": true,
+          "goto": "mara_intro"
+        },
+        {
+          "id": "lyria_refused_mara_known",
+          "text": "回到吧台尽头，找玛拉。",
+          "requires": [
+            {
+              "flag": "met_mara",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "mara_opens"
+        }
+      ]
+    }
+  ]
+}

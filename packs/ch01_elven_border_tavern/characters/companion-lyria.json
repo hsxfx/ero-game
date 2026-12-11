@@ -1,0 +1,50 @@
+{
+  "id": "lyria",
+  "kind": "companion",
+  "name": "莉瑞娅",
+  "nameEn": "Lyria",
+  "age": 128,
+  "ancestry": "wood_elf",
+  "appearance": {
+    "summary": "成年精灵女性，外表约二十八岁。银金色长发编成侧辫，绿眼睛，尖耳。绿/米色束腰长裙外套皮质胸衣背心和短披肩，过膝长靴；背上一把鲁特琴、一张长弓。左臂有新愈的箭伤，用缎带缠着。",
+    "humanLooking": false,
+    "tags": ["elf", "adult", "female", "silver_blonde", "side_braid", "green_eyes", "tunic_dress", "corset_vest", "capelet", "thigh_boots", "lute", "longbow"]
+  },
+  "class": {
+    "id": "ranger",
+    "level": 1,
+    "features": ["Favored Enemy: humanoids", "Natural Explorer: forest", "Background: Entertainer（吟游，表演熟练，鲁特琴）"]
+  },
+  "role": "dps",
+  "abilities": { "str": 10, "dex": 17, "con": 13, "int": 10, "wis": 14, "cha": 13 },
+  "proficiencyBonus": 2,
+  "ac": 15,
+  "hp": 11,
+  "speed": 35,
+  "saves": ["str", "dex"],
+  "skills": ["perception", "stealth", "survival", "performance", "insight"],
+  "attacks": [
+    { "name": "长弓", "toHit": 5, "damage": "1d8+3", "damageType": "piercing", "range": "150/600", "ranged": true },
+    { "name": "短剑", "toHit": 5, "damage": "1d6+3", "damageType": "piercing" }
+  ],
+  "combat": {
+    "ai": "companion",
+    "preferRanged": true,
+    "targeting": "lowest_hp",
+    "orders": ["follow", "attack", "defend"],
+    "equipment": ["studded_leather (AC 12 + Dex 3)", "longbow", "short_sword", "lute"]
+  },
+  "resources": { "stamina": 100, "staminaMax": 100, "lust": 10 },
+  "personality": "被边境巡林队除名的前巡林员，如今在银枝酒馆驻唱换食宿——因为三年前她放走了一个偷越结界、快冻死的人类孩子。表面上嘴甜爱笑、拿歌词调戏客人；骨子里骄傲、讨厌被同情、对守约的人极忠诚。对短命种那种「急着活」的热度有说不出口的好奇。正义感很强：恶徒线上她会离队，或被你骗着同行。",
+  "voice": {
+    "style": "台上是轻快押韵的吟游腔，台下是带刺的短句；喝了酒会变得直白。",
+    "samples": [
+      "短命种，你挡着我的听众了。",
+      "这首歌叫《别在精灵酒馆里赖账》。第二段是写你的。",
+      "……你们人类，连心跳都这么吵。吵得我都不用打拍子了。"
+    ]
+  },
+  "desires": ["被认可的骄傲", "以歌传情", "比试后的亲密", "被看穿嘴硬"],
+  "artSlots": ["lyria.full", "lyria.bust", "lyria.portrait.smile", "lyria.portrait.blush"],
+  "tags": ["recruitable", "elf", "archer", "bard", "hero_aligned"]
+}

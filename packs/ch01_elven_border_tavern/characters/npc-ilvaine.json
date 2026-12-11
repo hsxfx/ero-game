@@ -1,0 +1,26 @@
+{
+  "id": "ilvaine",
+  "kind": "npc",
+  "name": "伊尔薇恩副官",
+  "nameEn": "Deputy Ilvaine",
+  "age": 141,
+  "ancestry": "high_elf",
+  "appearance": {
+    "summary": "荆幕镇门卫副官，成年精灵女性，外表约三十岁。黑发剪到下颌，一边别在尖耳后，银绿制式胸甲下穿黑色衬衣；下班后换成开衩到大腿的墨绿长裙，腰间仍挂着匕首。笑起来只动一边嘴角。",
+    "humanLooking": false,
+    "tags": ["elf", "adult", "female", "black_bob", "guard", "corrupt", "femme_fatale"]
+  },
+  "role": "none",
+  "abilities": { "str": 11, "dex": 15, "con": 12, "int": 14, "wis": 12, "cha": 16 },
+  "ac": 15,
+  "hp": 13,
+  "skills": ["deception", "insight", "persuasion", "sleight_of_hand"],
+  "personality": "收走私者的钱替他们看门，也替他们挑「能用的外乡人」。她不相信善恶，只相信杠杆。对胆大、贪心、会说谎的人有近乎生理性的偏爱。恶徒线的引路人与情人；英雄线的内鬼与第二章的对手。",
+  "voice": {
+    "style": "低声、慢、句尾上扬，像每句话都附带一个价码。",
+    "samples": ["短命种活得短，所以更懂什么叫「现在」。我喜欢懂「现在」的人。", "善良很贵的，亲爱的。你付得起吗？"]
+  },
+  "desires": ["共谋的刺激", "权力交换", "危险中的亲密"],
+  "artSlots": ["ilvaine.portrait", "ilvaine.bust"],
+  "tags": ["villain_patron", "nsfw_partner", "corrupt_guard"]
+}
