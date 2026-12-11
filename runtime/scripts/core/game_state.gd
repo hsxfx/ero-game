@@ -33,6 +33,8 @@ var playtime_s := 0.0
 var rng_seed := 0
 ## Change class / multiclass is allowed once per long rest (ClassSystem).
 var class_change_used := false
+## Difficulty preset id (Difficulty.IDS); saved with the run.
+var difficulty := Difficulty.DEFAULT
 
 
 func _init(p_pack: ContentPack = null) -> void:
@@ -74,7 +76,7 @@ func new_game(pc_id: String = "") -> void:
 
 ## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
 ## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
-## skills), the created PC (pc_build), plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
+## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
 ## playtime. Sets `<previous chapter>_imported` so the recap is skipped. Returns
 ## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
 func carry_from(prev: GameState) -> Dictionary:
@@ -90,6 +92,7 @@ func carry_from(prev: GameState) -> Dictionary:
 	creatures.clear()
 	pack.clear_character_overrides()
 	pc_build = prev.pc_build.duplicate(true)
+	difficulty = prev.difficulty
 	if not pc_build.is_empty():
 		pack.set_character_override(pid, pc_build)
 	for cid in prev.party_ids:
@@ -286,7 +289,7 @@ func to_save() -> Dictionary:
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
 		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
-		"class_change_used": class_change_used,
+		"class_change_used": class_change_used, "difficulty": difficulty,
 		"pc_build": pc_build.duplicate(true),
 	}
 
@@ -339,4 +342,5 @@ func load_save(s: Dictionary) -> void:
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))
 	class_change_used = bool(s.get("class_change_used", false))
+	difficulty = Difficulty.valid(str(s.get("difficulty", Difficulty.DEFAULT)))
 	changed.emit()

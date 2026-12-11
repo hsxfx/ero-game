@@ -3,7 +3,7 @@
 本文说明内容包如何声明、命名、挂接和填充音频，供音频工作者、写手和程序共同遵守。定稿音乐不必等：每个槽位在拿到正式文件前，运行时都会按配方即时合成占位音，游戏从第一天起就“有声音”，后续只需替换文件。
 
 - 数据结构：[`packs/schema/audio-slots.schema.json`](../packs/schema/audio-slots.schema.json)（`ero-game.audio_slots/1`）
-- 运行时：`runtime/scripts/pack/audio_resolver.gd`（解析槽位与钩子）、`runtime/scripts/audio/audio_synth.gd`（占位音合成）、`runtime/scripts/autoload/audio_bus.gd`（混音器）、`runtime/scripts/ui/audio_panel.gd`（音频设置面板）
+- 运行时：`runtime/scripts/pack/audio_resolver.gd`（解析槽位与钩子）、`runtime/scripts/audio/audio_synth.gd`（占位音合成）、`runtime/scripts/autoload/audio_bus.gd`（混音器）、`runtime/scripts/ui/settings_panel.gd`（设置界面的「音频」一节）
 - 工具：`tools/audio-pipeline/audio.mjs`（状态、检查、入库、署名）、`runtime/tools/render_audio.gd`（把占位音导出成 WAV 试听）
 
 ## 1. 红线：版权
@@ -54,7 +54,7 @@ packs/<pack_id>/audio/
 | --- | --- | --- |
 | `id` / `subject` / `type` | 是 | 见上；`subject`、`type` 必须与 id 一致 |
 | `status` | 是 | `needed`（还没有文件，播放占位音）→ `candidate`（文件待审）→ `selected`（定稿，必须有 `file`） |
-| `label` | 是 | 玩家可见的中文曲名，显示在音频设置的“正在播放”里 |
+| `label` | 是 | 玩家可见的中文曲名，显示在设置界面「音频」一节的“正在播放”里 |
 | `file` | 定稿时 | `audio/` 下的相对路径 |
 | `license` | 有文件时 | `{spdx, author, source_url, title, modified}`，规则见 §1 |
 | `brief` | 建议 | 给音频工作者的需求：`mood` 情绪、`instruments` 乐器、`tempo_bpm` 速度、`length_s` 长度范围、`notes` 备注 |
@@ -87,8 +87,11 @@ packs/<pack_id>/audio/
 | `preset` | 适合 | 主要参数 |
 | --- | --- | --- |
 | `silence` | 需要“静场”的槽位 | `seconds` |
-| `pad` | 场景音乐 | `root_hz` 根音频率、`mode`（`major` 大调 / `minor` 小调）、`seconds`（1–30） |
-| `pulse` | 战斗音乐 | `root_hz`、`mode`、`bpm`、`seconds` |
+| `pad` | 场景音乐（铺底和声） | `root_hz` 根音频率、`mode`（`major` 大调 / `minor` 小调）、`seconds`（1–30）；可选 `progression` 和弦进行 |
+| `lute` | 酒馆、渔村、夜泊等有“人味”的场景 | 拨弦琶音：`root_hz`、`mode`、`bpm`、`progression`（默认 `[1, 4, 5, 1]`）、`seconds` |
+| `drone` | 地窖、废墟、走私船、神殿等压抑或肃穆的场景 | 低音长音：`root_hz`、`tension`（`0` 纯五度 / `1` 小二度摩擦 / `2` 三全音）、`seconds` |
+| `bells` | 灯塔、沉钟、神殿等空旷神秘的场景 | 稀疏钟声：`root_hz`、`mode`、`strikes` 每轮敲击次数、可选 `notes`（半音列表）、`seconds` |
+| `pulse` | 战斗音乐 | `root_hz`、`mode`、`bpm`、`style`（`drive` 每拍底鼓 / `war` 战鼓与通鼓 / `tense` 压低和声与十六分滴答）、`seconds` |
 | `noise_bed` | 风声、水声、人声嘈杂等环境底 | `color`（`dark` / `bright`）、`swells` 每轮起伏次数、`seconds` |
 | `warm_bed` | 亲密氛围 | `root_hz`、`breaths` 每轮呼吸起伏次数、`heartbeat_bpm`（0 为关闭心跳）、`seconds` |
 | `blip` | 按键音 | `root_hz`、`ms` |
@@ -96,6 +99,22 @@ packs/<pack_id>/audio/
 | `chime` | 胜利 / 败退 | `root_hz`、`notes`（相对根音的半音列表，如 `[0, 4, 7, 12]` 上行、`[7, 3, 0]` 下行） |
 
 所有配方都可加 `gain`（0–1，默认 0.5）。
+
+**和弦进行** `progression`：用所选调式的级数（1–7）写，如大调 `[1, 4, 5, 1]`（I–IV–V–I）、`[1, 6, 4, 5]`；小调 `[1, 6, 7, 1]`。每个和弦平均分配循环时长，最后一个和弦会过渡回第一个，所以循环点正好落在换和弦处。
+
+**环境层** `bed`：任何循环配方都可以叠一层环境声，`bed_level`（0–1，默认 0.35）控制音量。
+
+| `bed` | 声音 | 常用于 |
+| --- | --- | --- |
+| `fire` | 柴火噼啪 | 酒馆夜晚、烛光场景 |
+| `crowd` | 人声嘈杂 | 白天酒馆、收费站、水手酒馆 |
+| `wind` | 起伏的风 | 城门、崖顶、灯塔 |
+| `river` | 流水 | 渡口、河边 |
+| `surf` | 海浪起落 | 港口、海岛、船上 |
+| `drip` | 带回声的滴水 | 地窖、沉没的大殿 |
+| `rain` | 雨声 | 雨夜场景 |
+
+挑配方时先读槽位 `brief` 里的情绪和乐器：同一章里不同场景尽量用不同的 `preset` + `bed` 组合，玩家切换场景时能立刻听出变化（`runtime/tests/test_audio.gd` 会检查每章至少三种组合）。`bpm` 可以照抄 `brief.tempo_bpm`；`lute` 的 `seconds` 取能整除小节的长度（如 96 bpm、4 个和弦用 10 秒）听起来最自然。
 
 试听占位音：
 
@@ -122,7 +141,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
    ```
 
    工具会把文件复制到 `audio/bgm|ambience|sfx/` 下并规范命名、写入 `license`、刷新 `CREDITS.md`。许可不合规会直接拒绝。原创作品用 `--license original`，可不填 `--source`。
-4. 进游戏听：顶栏「音频」或标题画面「音频设置」里能看到“正在播放”的中文曲名；仍是占位音的会标“（占位音）”。
+4. 进游戏听：顶栏或标题画面的「设置」→「音频」里能看到“正在播放”的中文曲名；仍是占位音的会标“（占位音）”。
 5. 定稿时把 `status` 改为 `selected`（或用 `--status selected` 重新 pick），检查：
 
    ```bash
@@ -142,7 +161,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
 ## 9. 运行时混音
 
 - 总线：`Music`（场景/战斗音乐）、`Ambience`（亲密氛围，送到 `Music`，所以跟随音乐音量）、`SFX`（界面音效）。
-- 设置面板「音频设置」：**音乐**、**音效** 两个滑条（0–100%）和 **静音** 开关，保存在本机 `user://audio_settings.cfg`，与存档无关。
+- 设置界面（顶栏或标题画面的「设置」）的「音频」一节：**音乐**、**音效** 两个滑条（0–100%）和 **静音** 开关，保存在本机 `user://audio_settings.cfg`，与存档无关。
 - 静音作用于主总线；滑条为 0 时对应总线完全静音。
 
 ## 10. 当前覆盖（2026-12-11）

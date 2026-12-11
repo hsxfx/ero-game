@@ -173,6 +173,9 @@
       "pulse",
       "noise_bed",
       "warm_bed",
+      "lute",
+      "drone",
+      "bells",
       "blip",
       "dice",
       "chime"
@@ -239,6 +242,54 @@
      "maxItems": 8
     },
     "gain": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "progression": {
+     "type": "array",
+     "description": "Chord progression as scale degrees of `mode` (pad, lute).",
+     "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+     },
+     "minItems": 1,
+     "maxItems": 8
+    },
+    "style": {
+     "enum": [
+      "drive",
+      "war",
+      "tense"
+     ],
+     "description": "pulse drum pattern."
+    },
+    "tension": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2,
+     "description": "drone second voice: 0 fifth, 1 minor-second rub, 2 tritone."
+    },
+    "strikes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 16,
+     "description": "bells per loop."
+    },
+    "bed": {
+     "enum": [
+      "fire",
+      "rain",
+      "surf",
+      "wind",
+      "crowd",
+      "drip",
+      "river"
+     ],
+     "description": "Ambient layer mixed under any looping preset."
+    },
+    "bed_level": {
      "type": "number",
      "minimum": 0,
      "maximum": 1

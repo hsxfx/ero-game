@@ -106,7 +106,7 @@ Game data references art slot ids (`lyria.portrait.smile`), resolved through `ar
 
 ## Audio
 
-Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; 音频设置 (title screen, or 音频 in the top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
+Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `intimate_ambience` slots plus hooks for title, chapter map, node, background, combat, intimate and UI events), per [`docs/audio-slots.md`](../audio-slots.md) (zh-CN). Slots without a file play a deterministic procedural placeholder, so every hook is audible before final music exists. Chained packs inherit audio like art. The `AudioBus` autoload cross-fades music, ducks it under intimate ambience and plays UI sounds; the 音频 section of 设置 (title screen or top bar) sets 音乐 / 音效 volume and 静音, saved in `user://audio_settings.cfg`. Preview placeholders as WAV with `godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../packs/<id> --out=/tmp/audio`.
 
 ## Loading and build size
 

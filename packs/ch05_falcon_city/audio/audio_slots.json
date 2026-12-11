@@ -1,0 +1,573 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "ch05_falcon_city",
+ "notes": "所有槽位当前为 needed：运行时按 placeholder 配方程序生成占位音，不含任何第三方音频。按键与掷骰音效沿用第一章。填槽流程见 docs/audio-slots.md。",
+ "slots": [
+  {
+   "id": "falcon_city.scene_bgm",
+   "subject": "falcon_city",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "白隼城·芦苇水门",
+   "volume_db": -4,
+   "brief": {
+    "mood": "白得刺眼的河上之城，明亮、繁忙，暗处有账",
+    "instruments": "鲁特琴、木管、水门与船桨声",
+    "tempo_bpm": 100,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 220.0,
+    "mode": "major",
+    "bpm": 100,
+    "progression": [
+     1,
+     5,
+     6,
+     4
+    ],
+    "seconds": 9.6,
+    "bed": "river",
+    "bed_level": 0.25
+   }
+  },
+  {
+   "id": "falcon_city.scene_bgm.dawn",
+   "subject": "falcon_city",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "白隼城·破晓",
+   "volume_db": -4,
+   "brief": {
+    "mood": "尘埃落定后的清晨，疲惫、开阔、带着余温",
+    "instruments": "弦乐长音、竖琴、晨风",
+    "tempo_bpm": 70,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 196.0,
+    "mode": "major",
+    "progression": [
+     1,
+     5,
+     6,
+     4
+    ],
+    "seconds": 14,
+    "bed": "wind",
+    "bed_level": 0.25
+   }
+  },
+  {
+   "id": "river_delta.scene_bgm",
+   "subject": "river_delta",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "芦苇三角洲",
+   "volume_db": -4,
+   "brief": {
+    "mood": "南下船行于芦苇荡，回顾前情，潮湿、悠长",
+    "instruments": "低音提琴、口琴、水声",
+    "tempo_bpm": 72,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 164.81,
+    "mode": "minor",
+    "progression": [
+     1,
+     6,
+     3,
+     7
+    ],
+    "seconds": 12,
+    "bed": "river",
+    "bed_level": 0.4
+   }
+  },
+  {
+   "id": "falcon_hall.scene_bgm",
+   "subject": "falcon_hall",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "白隼厅·摄政",
+   "volume_db": -4,
+   "brief": {
+    "mood": "摄政的大厅，客气、威压、每句话都是价码",
+    "instruments": "羽管键琴式拨弦、低音弦乐、钟摆般的定音",
+    "tempo_bpm": 84,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 174.61,
+    "mode": "minor",
+    "bpm": 84,
+    "progression": [
+     1,
+     4,
+     5,
+     1
+    ],
+    "seconds": 11.43,
+    "bed": "crowd",
+    "bed_level": 0.1
+   }
+  },
+  {
+   "id": "feather_yard.scene_bgm",
+   "subject": "feather_yard",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "羽场",
+   "volume_db": -4,
+   "brief": {
+    "mood": "城卫操练场与斗技场外，尘土、号令、跃跃欲试",
+    "instruments": "军鼓轻敲、低音长音、风",
+    "tempo_bpm": 96,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 98.0,
+    "tension": 0,
+    "seconds": 10,
+    "bed": "crowd",
+    "bed_level": 0.3
+   }
+  },
+  {
+   "id": "envoy_house.scene_bgm",
+   "subject": "envoy_house",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "银枝使节馆",
+   "volume_db": -4,
+   "brief": {
+    "mood": "精灵使节的临时居所，优雅、克制、旧日伤口",
+    "instruments": "竖琴、精灵长笛、远处风铃",
+    "tempo_bpm": 76,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "bells",
+    "root_hz": 293.66,
+    "mode": "major",
+    "strikes": 4,
+    "seconds": 12,
+    "bed": "wind",
+    "bed_level": 0.15
+   }
+  },
+  {
+   "id": "archive.scene_bgm",
+   "subject": "archive",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "档案馆",
+   "volume_db": -4,
+   "brief": {
+    "mood": "堆满账本的老档案馆，尘封、阴谋、随时起火",
+    "instruments": "低音单簧管、纸页与火声、不协和长音",
+    "tempo_bpm": 60,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 77.78,
+    "tension": 1,
+    "seconds": 12,
+    "bed": "fire",
+    "bed_level": 0.3
+   }
+  },
+  {
+   "id": "dawn_hall.scene_bgm",
+   "subject": "dawn_hall",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "晨曦堂",
+   "volume_db": -4,
+   "brief": {
+    "mood": "阿尔蒂娜长大的教堂，肃静、温柔、旧事压在心上",
+    "instruments": "管风琴式长音、远钟、烛火",
+    "tempo_bpm": 62,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "bells",
+    "root_hz": 196.0,
+    "mode": "minor",
+    "strikes": 2,
+    "seconds": 14,
+    "bed": "fire",
+    "bed_level": 0.12
+   }
+  },
+  {
+   "id": "halfblood_lane.scene_bgm",
+   "subject": "halfblood_lane",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "混血巷",
+   "volume_db": -4,
+   "brief": {
+    "mood": "混血者聚居的窄巷，嘈杂、警觉、也有人情",
+    "instruments": "木吉他、手鼓、巷口人声",
+    "tempo_bpm": 88,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 185.0,
+    "mode": "minor",
+    "bpm": 88,
+    "progression": [
+     1,
+     7,
+     6,
+     5
+    ],
+    "seconds": 10.91,
+    "bed": "crowd",
+    "bed_level": 0.25
+   }
+  },
+  {
+   "id": "regent_ballroom.scene_bgm",
+   "subject": "regent_ballroom",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "摄政舞厅·假面",
+   "volume_db": -4,
+   "brief": {
+    "mood": "假面舞会，华丽、暧昧、每张面具后都有交易",
+    "instruments": "圆舞曲拨弦、弦乐、宾客低语",
+    "tempo_bpm": 120,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 233.08,
+    "mode": "major",
+    "bpm": 120,
+    "progression": [
+     1,
+     6,
+     2,
+     5
+    ],
+    "seconds": 8,
+    "bed": "crowd",
+    "bed_level": 0.2
+   }
+  },
+  {
+   "id": "falcon_tower.scene_bgm",
+   "subject": "falcon_tower",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "隼塔·巨弩",
+   "volume_db": -4,
+   "brief": {
+    "mood": "塔顶巨弩与高处的风，紧绷、决断前夜",
+    "instruments": "低音长音、三全音弦乐、强风",
+    "tempo_bpm": 58,
+    "length_s": [
+     60,
+     150
+    ]
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 69.3,
+    "tension": 2,
+    "seconds": 12,
+    "bed": "wind",
+    "bed_level": 0.45
+   }
+  },
+  {
+   "id": "arena.combat_bgm",
+   "subject": "arena",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "斗技场：假面之约",
+   "volume_db": -4,
+   "brief": {
+    "mood": "围观中的假面决斗，炫技、喧哗",
+    "instruments": "战鼓、铜管、看台呐喊",
+    "tempo_bpm": 126,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 110.0,
+    "mode": "minor",
+    "bpm": 126,
+    "style": "drive",
+    "seconds": 7.62,
+    "bed": "crowd",
+    "bed_level": 0.3
+   }
+  },
+  {
+   "id": "tower_guard.combat_bgm",
+   "subject": "tower_guard",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "隼塔守弩",
+   "volume_db": -4,
+   "brief": {
+    "mood": "塔顶守住破界弩，宏大、顶风死战",
+    "instruments": "战鼓、通鼓、铜管断奏、风",
+    "tempo_bpm": 140,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 98.0,
+    "mode": "minor",
+    "bpm": 140,
+    "style": "war",
+    "seconds": 6.86,
+    "bed": "wind",
+    "bed_level": 0.25
+   }
+  },
+  {
+   "id": "elven_raid.combat_bgm",
+   "subject": "elven_raid",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "精灵夜袭",
+   "volume_db": -4,
+   "brief": {
+    "mood": "夜里潜入隼塔，冷、快、无声的刀",
+    "instruments": "低音断奏、细碎打击、心跳般的底鼓",
+    "tempo_bpm": 136,
+    "length_s": [
+     45,
+     120
+    ]
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 92.5,
+    "mode": "minor",
+    "bpm": 136,
+    "style": "tense",
+    "seconds": 7.06
+   }
+  },
+  {
+   "id": "dawn_vigil.intimate_ambience",
+   "subject": "dawn_vigil",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "晨曦守夜",
+   "volume_db": -4,
+   "brief": {
+    "mood": "晨曦堂里的守夜与告白，烛火、迟来的温柔；不含人声呻吟",
+    "instruments": "温暖垫音、烛火细响、远钟泛音",
+    "tempo_bpm": 58,
+    "length_s": [
+     60,
+     180
+    ]
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 130.81,
+    "seconds": 10,
+    "heartbeat_bpm": 58,
+    "breaths": 4,
+    "bed": "fire",
+    "bed_level": 0.2
+   }
+  },
+  {
+   "id": "falcon_victory.ui_sfx",
+   "subject": "falcon_victory",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "白隼号角",
+   "volume_db": -4,
+   "brief": {
+    "mood": "简短明亮的号角上行，第五章的胜利提示",
+    "length_s": [
+     1,
+     3
+    ]
+   },
+   "placeholder": {
+    "preset": "chime",
+    "root_hz": 587.33,
+    "notes": [
+     0,
+     7,
+     12,
+     16
+    ]
+   }
+  },
+  {
+   "id": "falcon_defeat.ui_sfx",
+   "subject": "falcon_defeat",
+   "type": "ui_sfx",
+   "status": "needed",
+   "label": "折羽",
+   "volume_db": -4,
+   "brief": {
+    "mood": "简短下行，第五章的败退提示",
+    "length_s": [
+     1,
+     3
+    ]
+   },
+   "placeholder": {
+    "preset": "chime",
+    "root_hz": 349.23,
+    "notes": [
+     12,
+     6,
+     0
+    ]
+   }
+  }
+ ],
+ "hooks": [
+  {
+   "on": "title",
+   "slot": "falcon_city.scene_bgm"
+  },
+  {
+   "on": "map",
+   "chapter": "ch05",
+   "slot": "falcon_city.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "falcon_city.scene_bg",
+   "slot": "falcon_city.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "falcon_city.scene_bg.dawn",
+   "slot": "falcon_city.scene_bgm.dawn"
+  },
+  {
+   "on": "background",
+   "background": "river_delta.scene_bg",
+   "slot": "river_delta.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "falcon_hall.scene_bg",
+   "slot": "falcon_hall.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "feather_yard.scene_bg",
+   "slot": "feather_yard.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "envoy_house.scene_bg",
+   "slot": "envoy_house.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "archive.scene_bg",
+   "slot": "archive.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "dawn_hall.scene_bg",
+   "slot": "dawn_hall.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "halfblood_lane.scene_bg",
+   "slot": "halfblood_lane.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "regent_ballroom.scene_bg",
+   "slot": "regent_ballroom.scene_bgm"
+  },
+  {
+   "on": "background",
+   "background": "falcon_tower.scene_bg",
+   "slot": "falcon_tower.scene_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_arena",
+   "slot": "arena.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_tower_guard",
+   "slot": "tower_guard.combat_bgm"
+  },
+  {
+   "on": "combat",
+   "encounter": "enc_elven_raid",
+   "slot": "elven_raid.combat_bgm"
+  },
+  {
+   "on": "intimate",
+   "slot": "dawn_vigil.intimate_ambience"
+  },
+  {
+   "on": "ui",
+   "event": "victory",
+   "slot": "falcon_victory.ui_sfx"
+  },
+  {
+   "on": "ui",
+   "event": "defeat",
+   "slot": "falcon_defeat.ui_sfx"
+  }
+ ]
+}

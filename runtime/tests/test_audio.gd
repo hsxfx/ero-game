@@ -18,7 +18,7 @@ func _audio_warnings(pack_id: String) -> Array:
 
 
 func test_packs_declare_audio_cleanly() -> void:
-	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell"]:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell", "ch05_falcon_city"]:
 		var p := _load(pid)
 		if p == null:
 			continue
@@ -62,7 +62,8 @@ func test_placeholder_streams_loop_seamlessly() -> void:
 	if st is AudioStreamWAV:
 		var w := st as AudioStreamWAV
 		eq(w.loop_mode, AudioStreamWAV.LOOP_FORWARD, "bgm loops")
-		eq(w.data.size(), 8 * AudioSynth.RATE * 2, "8 s of 16-bit mono")
+		var secs := float(a.slots["silverbranch_tavern.scene_bgm"].placeholder.seconds)
+		eq(w.data.size(), int(secs * AudioSynth.RATE) * 2, "recipe length of 16-bit mono")
 		var first := w.data.decode_s16(0)
 		var last := w.data.decode_s16(w.data.size() - 2)
 		ok(absi(first - last) < 2500, "loop seam is continuous (%d vs %d)" % [first, last])
@@ -79,6 +80,56 @@ func test_every_preset_renders() -> void:
 	var a := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
 	var b := AudioSynth.render({"preset": "noise_bed", "seconds": 2}, "same")
 	eq(a.data, b.data, "deterministic per seed key")
+
+
+
+func test_triads_follow_the_mode() -> void:
+	eq(AudioSynth._triad(1, "major"), [0, 4, 7], "I")
+	eq(AudioSynth._triad(6, "major"), [9, 12, 16], "vi")
+	eq(AudioSynth._triad(5, "minor"), [7, 10, 14], "v in natural minor")
+	eq(AudioSynth._triad(7, "minor"), [10, 14, 17], "VII")
+
+
+func test_mood_recipes_render_and_differ() -> void:
+	var recs := [
+		{"preset": "lute", "progression": [1, 4, 5, 1], "bpm": 96, "seconds": 3},
+		{"preset": "drone", "tension": 2, "seconds": 3},
+		{"preset": "bells", "strikes": 3, "seconds": 3},
+		{"preset": "pad", "progression": [1, 6, 4, 5], "seconds": 3},
+		{"preset": "pulse", "style": "war", "seconds": 3},
+		{"preset": "pulse", "style": "tense", "seconds": 3},
+		{"preset": "silence", "bed": "rain", "seconds": 3},
+	]
+	var seen := {}
+	for r in recs:
+		var w := AudioSynth.render(r, "mood")
+		eq(w.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s loops" % str(r))
+		eq(w.data.size(), int(3 * AudioSynth.RATE) * 2, "%s loop length" % str(r))
+		ok(not seen.has(w.data), "%s sounds different from the others" % str(r))
+		seen[w.data] = true
+	for bed in AudioSynth.BEDS:
+		var plain := AudioSynth.render({"preset": "pad", "seconds": 2}, "b")
+		var mixed := AudioSynth.render({"preset": "pad", "seconds": 2, "bed": bed}, "b")
+		ok(plain.data != mixed.data, "bed %s is audible" % bed)
+		eq(mixed.data, AudioSynth.render({"preset": "pad", "seconds": 2, "bed": bed}, "b").data, "bed %s deterministic" % bed)
+
+
+## Scenes within a chapter should not all share one placeholder sound.
+func test_scene_placeholders_vary_per_pack() -> void:
+	for pid in ["ch01_elven_border_tavern", "ch02_ashen_ford", "ch03_saltmist_harbor", "ch04_sunken_bell", "ch05_falcon_city"]:
+		var p := _load(pid)
+		if p == null:
+			continue
+		var kinds := {}
+		var scenes := 0
+		for id in p.audio.slots:
+			var slot: Dictionary = p.audio.slots[id]
+			if str(slot.type) != "scene_bgm" or slot.has("file"):
+				continue
+			scenes += 1
+			var ph: Dictionary = slot.get("placeholder", {})
+			kinds["%s+%s" % [ph.get("preset", ""), ph.get("bed", "")]] = true
+		ok(kinds.size() >= mini(scenes, 3), "%s: %d scene placeholders use %d distinct recipes" % [pid, scenes, kinds.size()])
 
 
 func test_license_rules() -> void:
@@ -159,3 +210,27 @@ func test_ch04_hooks_and_inherited_default_combat() -> void:
 	eq(a.combat_music("enc_bell_temple"), "bell_temple.combat_bgm", "own combat")
 	eq(a.combat_music("enc_village_militia"), "skirmish.combat_bgm", "default combat inherited from ch01")
 	eq(a.node_ambience("s06_night__nyx_contract__6", "intimate"), "tide_bell.intimate_ambience", "ch04 intimate")
+	eq(a.node_music("s06_night__wren_tide", "tideline.scene_bg"), "tideline.scene_bgm", "tideline has its own music")
+	eq(a.node_music("s06_night__nyx_contract", "nyx_room.scene_bg"), "nyx_room.scene_bgm", "nyx room")
+	eq(a.node_music("x", "temple_steps.scene_bg"), "cliff_temple.scene_bgm", "temple steps share the temple music")
+	var c1 := _load("ch01_elven_border_tavern").audio
+	eq(c1.node_music("s05_nsfw_beats__dream_start", "ember_dream.scene_bg"), "ember_dream.scene_bgm", "ch01 dream")
+	eq(c1.node_music("s05_nsfw_beats__massage_start", "bathhouse.scene_bg"), "bathhouse.scene_bgm", "ch01 bathhouse")
+
+
+func test_ch05_scenes_encounters_and_sfx() -> void:
+	var a := _load("ch05_falcon_city").audio
+	eq(a.title_music(), "falcon_city.scene_bgm", "ch05 title")
+	eq(a.map_music("ch05"), "falcon_city.scene_bgm", "ch05 map")
+	for bg in ["falcon_city.scene_bg", "falcon_city.scene_bg.dawn", "river_delta.scene_bg", "falcon_hall.scene_bg", "feather_yard.scene_bg",
+			"envoy_house.scene_bg", "archive.scene_bg", "dawn_hall.scene_bg", "halfblood_lane.scene_bg", "regent_ballroom.scene_bg", "falcon_tower.scene_bg"]:
+		var want: String = bg.replace("scene_bg", "scene_bgm")
+		eq(a.node_music("x", bg), want, "ch05 background %s" % bg)
+	eq(a.combat_music("enc_arena"), "arena.combat_bgm", "arena")
+	eq(a.combat_music("enc_tower_guard"), "tower_guard.combat_bgm", "tower guard")
+	eq(a.combat_music("enc_elven_raid"), "elven_raid.combat_bgm", "elven raid")
+	eq(a.node_ambience("s07_dawnhall__x", "intimate"), "dawn_vigil.intimate_ambience", "ch05 intimate")
+	eq(a.ui_sfx("victory"), "falcon_victory.ui_sfx", "own victory sting")
+	eq(a.ui_sfx("click"), "click.ui_sfx", "click inherited from ch01")
+	for id in a.slots:
+		ok(a.stream(id) != null, "%s renders" % id)

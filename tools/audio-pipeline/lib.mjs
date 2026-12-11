@@ -151,10 +151,16 @@ export function renderCredits(own) {
     lines.push('以下槽位尚无音频文件，运行时用 `runtime/scripts/audio/audio_synth.gd` 按 `placeholder` 配方即时合成占位音（本项目原创，随仓库 MIT 许可发布）。', '');
     lines.push('| 槽位 | 中文名 | 类型 | 占位配方 |', '| --- | --- | --- | --- |');
     for (const s of placeholders) {
-      lines.push(`| \`${s.id}\` | ${cell(s.label)} | ${TYPE_LABELS[s.type] ?? s.type} | ${cell(s.placeholder?.preset ?? '默认')} |`);
+      lines.push(`| \`${s.id}\` | ${cell(s.label)} | ${TYPE_LABELS[s.type] ?? s.type} | ${cell(placeholderLabel(s.placeholder))} |`);
     }
   }
   return lines.join('\n') + '\n';
 }
 
 export const canonicalJson = (o) => JSON.stringify(o, null, 1) + '\n';
+
+/** Placeholder recipe as shown in CREDITS.md: preset, plus the ambient bed when there is one. */
+export function placeholderLabel(ph) {
+  if (!ph?.preset) return '默认';
+  return ph.bed ? `${ph.preset} + ${ph.bed}` : ph.preset;
+}

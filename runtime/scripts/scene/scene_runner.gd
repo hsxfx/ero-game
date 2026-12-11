@@ -29,6 +29,10 @@ var dice: Dice
 var node := {}
 var last_check := {}
 var active := false
+## Node ids read in any earlier run (global read log, set by the UI layer); with seen_nodes
+## this decides view().read for the skip-read-text setting.
+var read_log := {}
+var _read := false
 
 
 func _init(p_state: GameState, p_dice: Dice) -> void:
@@ -69,6 +73,7 @@ func _enter(node_id: String) -> void:
 		_finish("map")
 		return
 	state.node_id = node_id
+	_read = state.seen_nodes.has(node_id) or read_log.has(node_id)
 	state.seen_nodes[node_id] = true
 	state.mark_rules(node.get("rules_refs", []))
 	var lines := Effects.apply_all(state, node.get("effects", []), dice)
@@ -159,7 +164,7 @@ func effective_price(ch: Dictionary) -> int:
 
 
 func check_label(c: Dictionary) -> String:
-	var dc := Srd.resolve_dc(c.get("dc", 10))
+	var dc := Difficulty.dc(Srd.resolve_dc(c.get("dc", 10)), state.difficulty)
 	var what := ""
 	if c.has("save"):
 		what = Zh.check_name(str(c.save), "", true)
@@ -233,6 +238,7 @@ func view() -> Dictionary:
 		"tags": node.get("tags", []), "participants": node.get("participants", []),
 		"last_check": last_check,
 		"alignment": state.alignment_name(),
+		"read": _read,
 	}
 
 
@@ -255,7 +261,7 @@ func _check_actor(c: Dictionary) -> Creature:
 
 
 func roll_check(c: Dictionary) -> Dictionary:
-	var dc := Srd.resolve_dc(c.get("dc", 10))
+	var dc := Difficulty.dc(Srd.resolve_dc(c.get("dc", 10)), state.difficulty)
 	var skill := str(c.get("skill", ""))
 	var ability := str(c.get("ability", Srd.skill_ability(skill)))
 	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false)}
@@ -515,6 +521,7 @@ func make_combat() -> Combat:
 	last_plan = encounter_plan(state, enc)
 	var cb := Combat.new(dice)
 	var roster := build_roster(state.pack, last_plan.monsters)
+	Difficulty.scale_roster(roster, state.difficulty)
 	var fight := enc.duplicate()
 	fight.boss = last_plan.boss
 	fight.terrain = last_plan.terrain

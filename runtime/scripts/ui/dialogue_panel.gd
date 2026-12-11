@@ -2,6 +2,9 @@ class_name DialoguePanel
 extends PanelContainer
 ## Renders SceneRunner.view(): portrait, speaker, text, roll/moral results and choices.
 ## Intimate nodes get a distinct accent and their play-style tags; numbers are always shown.
+## Player settings (autoload `Settings`): text reveals at the chosen speed (tap the box to show it
+## all), auto-advance takes a lone plain 继续 after a pause, skip-read-text shows already-read
+## nodes at once and moves past their lone 继续 quickly, and the font size scales the reading text.
 
 signal wiki_requested(entry_id: String)
 
@@ -21,6 +24,17 @@ var _pending_lines: Array = []
 var _plate: MarginContainer
 var _scroll: ScrollContainer
 var _inner: VBoxContainer
+## Set by the owner while another panel covers the dialogue: freezes reveal and auto-advance.
+var paused := false
+var _view := {}
+var _shown := 0.0
+var _total := 0
+var _auto_t := -1.0
+var _fast := false
+
+## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
+const AUTO_TYPES := ["dialogue", "rest"]
+const SKIP_DELAY := 0.25
 
 
 func _init() -> void:
@@ -63,18 +77,25 @@ func _init() -> void:
 	_results = UiKit.rich()
 	inner.add_child(_results)
 	_text = UiKit.rich()
+	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	inner.add_child(_text)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
+	gui_input.connect(_on_gui_input)
+	var st := _settings()
+	if st != null:
+		st.changed.connect(_on_settings_changed)
 
 
 ## Grow the box upward to fit the text (up to a cap) so lines are not cut at the scroll edge.
 ## Rich text only knows its wrapped height after a layout pass at its final width, so this
 ## re-checks every frame instead of trusting the first measurement.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not visible:
 		return
-	var h := clampf(_inner.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H)
+	if not paused:
+		_tick(delta)
+	var h := clampf(_inner.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H * UiKit.text_scale(self))
 	if not is_equal_approx(h, _scroll.custom_minimum_size.y):
 		_scroll.custom_minimum_size.y = h
 		_reflow()
@@ -143,6 +164,9 @@ func _render(v: Dictionary) -> void:
 	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
 	_text.text = str(v.text)
+	_view = v
+	_apply_font()
+	_start_reveal(v)
 	UiKit.clear(_choices)
 	for c in v.choices:
 		var idx: int = c.index
@@ -162,6 +186,7 @@ func _render(v: Dictionary) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.clip_text = false
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", _px(18))
 		_choices.add_child(b)
 	if _choices.get_child_count() > 0:
 		UiKit.focus_later(_choices.get_child(0) as Button)
@@ -184,7 +209,100 @@ func _place_speaker(sb: StyleBox) -> void:
 
 
 func _choose(view_index: int) -> void:
+	_auto_t = -1.0
 	runner.choose(view_index)
+
+
+# --- reading settings --------------------------------------------------------------------------
+
+func _settings() -> Node:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return null
+	return tree.root.get_node_or_null("Settings")  # zh-ok: autoload name
+
+
+func _px(base: int) -> int:
+	var st := _settings()
+	var k: float = st.font_scale() if st != null else 1.0
+	return roundi(base * k * UiKit.text_scale(self))
+
+
+func _apply_font() -> void:
+	UiKit.rich_font_size(_text, _px(18))
+	UiKit.rich_font_size(_results, _px(16))
+	_speaker.add_theme_font_size_override("font_size", _px(20))
+	for b in _choices.get_children():
+		if b is Button:
+			b.add_theme_font_size_override("font_size", _px(18))
+
+
+func _on_settings_changed() -> void:
+	if _view.is_empty():
+		return
+	_apply_font()
+	if not revealing():
+		_auto_t = -1.0
+		_arm_auto()
+
+
+func _start_reveal(v: Dictionary) -> void:
+	var st := _settings()
+	_auto_t = -1.0
+	_total = _text.get_total_character_count()
+	_fast = st != null and st.skip_read and bool(v.get("read", false))
+	var cps: float = st.chars_per_second() if st != null else 0.0
+	if st == null or cps <= 0.0 or _fast or _total == 0:
+		_finish_reveal()
+		return
+	_shown = 0.0
+	_text.visible_characters = 0
+
+
+func revealing() -> bool:
+	return _text.visible_characters >= 0
+
+
+func _finish_reveal() -> void:
+	_text.visible_characters = -1
+	_arm_auto()
+
+
+## Auto-advance only ever takes a single enabled plain choice on a dialogue or rest node.
+func auto_eligible(v: Dictionary) -> bool:
+	var ch: Array = v.get("choices", [])
+	return str(v.get("type", "")) in AUTO_TYPES and ch.size() == 1 and ch[0].enabled and str(ch[0].get("kind", "")) == ""
+
+
+func _arm_auto() -> void:
+	var st := _settings()
+	if st == null or not auto_eligible(_view):
+		return
+	if _fast:
+		_auto_t = SKIP_DELAY
+	elif st.auto_advance:
+		_auto_t = st.auto_seconds() + minf(_total * 0.02, 3.0)
+
+
+func _tick(delta: float) -> void:
+	if revealing():
+		var st := _settings()
+		_shown += delta * (st.chars_per_second() if st != null else 1000.0)
+		if _shown >= _total:
+			_finish_reveal()
+		else:
+			_text.visible_characters = int(_shown)
+	elif _auto_t > 0.0:
+		_auto_t -= delta
+		if _auto_t <= 0.0 and runner != null and runner.active:
+			_choose(0)
+
+
+func _on_gui_input(e: InputEvent) -> void:
+	var tap: bool = (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
+	if tap and revealing():
+		_finish_reveal()
+		accept_event()
 
 
 ## Shows leftover result lines after the runner ended (returning to map).

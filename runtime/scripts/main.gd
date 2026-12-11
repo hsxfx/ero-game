@@ -17,7 +17,7 @@ var sheet: SheetPanel
 var journal: JournalPanel
 var shop_panel: ShopPanel
 var sync_panel: SyncPanel
-var audio_panel: AudioPanel
+var settings_panel: SettingsPanel
 var save_panel: SavePanel
 var creation: CreationPanel
 var _campaign: CampaignSmoke
@@ -64,8 +64,9 @@ func _ready() -> void:
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
 	root_ui.add_child(sync_panel)
-	audio_panel = AudioPanel.new()
-	root_ui.add_child(audio_panel)
+	settings_panel = SettingsPanel.new()
+	settings_panel.top_bar = hud
+	root_ui.add_child(settings_panel)
 	save_panel = SavePanel.new()
 	root_ui.add_child(save_panel)
 	save_panel.loaded.connect(_enter_chapter)
@@ -78,9 +79,9 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, audio_panel, creation, shop_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel]:
 		p.visible = false
-	for p in _panels() + [journal, audio_panel]:
+	for p in _panels() + [journal]:
 		p.set_meta("min_top", p.offset_top)
 	for p in _panels():
 		p.set_meta("side", p.offset_left)
@@ -98,7 +99,7 @@ func _ready() -> void:
 	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
 	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
 	hud.sync_pressed.connect(func(): sync_panel.open())
-	hud.audio_pressed.connect(func(): audio_panel.open())
+	hud.settings_pressed.connect(func(): settings_panel.open())
 	sync_panel.closed.connect(func(): if title != null and title.visible: _show_title())
 	hud.menu_pressed.connect(_show_title)
 	Game.toast.connect(_toast)
@@ -130,7 +131,8 @@ func _process(delta: float) -> void:
 		Game.pack.art.pump()
 	if world != null:
 		_pan_world()
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not audio_panel.visible and not creation.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
+		dialogue.paused = combat.visible or shop_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -209,7 +211,7 @@ func _input(event: InputEvent) -> void:
 ## Panels open below the top bar, which grows to two or three rows on narrow screens.
 func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
-	for p in _panels() + [journal, audio_panel]:
+	for p in _panels() + [journal]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 	_fit_world()
 
@@ -276,7 +278,7 @@ func _show_title() -> void:
 	v.add_child(load_b)
 	v.add_child(UiKit.button("规则百科", func(): wiki_panel.bind(Game.wiki, Game.state); wiki_panel.open()))
 	v.add_child(UiKit.button("云同步", func(): sync_panel.open()))
-	v.add_child(UiKit.button("音频设置", func(): audio_panel.open()))
+	v.add_child(UiKit.button("设置", func(): settings_panel.open()))
 	if Game.state != null:
 		v.add_child(UiKit.button("返回游戏", _resume_game))
 	root_ui.add_child(bg)
@@ -676,8 +678,8 @@ func _smoke_walk() -> void:
 	await get_tree().process_frame
 	journal.visible = false
 	wiki_panel.open()
-	audio_panel.open()
-	audio_panel.close()
+	settings_panel.open()
+	settings_panel.close()
 	var audio_ok := _smoke_audio(r.fights)
 	var game_over: bool = r.reason == "game_over"
 	var sr := Game.save_game("smoke") if not game_over else {"ok": true}

@@ -13,9 +13,9 @@
 
 | 槽位 | 中文名 | 类型 | 占位配方 |
 | --- | --- | --- | --- |
-| `saltmist_harbor.scene_bgm` | 盐雾港·海雾 | 场景音乐 | pad |
-| `broken_mast.scene_bgm` | 断桅酒馆·水手小调 | 场景音乐 | pad |
-| `lighthouse.scene_bgm` | 灯塔·守夜 | 场景音乐 | pad |
-| `blacktide.scene_bgm` | 黑潮号·船舱 | 场景音乐 | pad |
-| `blacktide_raid.combat_bgm` | 黑潮号夜袭 | 战斗音乐 | pulse |
-| `sea_night.intimate_ambience` | 海夜潮声 | 亲密氛围 | warm_bed |
+| `saltmist_harbor.scene_bgm` | 盐雾港·海雾 | 场景音乐 | pad + surf |
+| `broken_mast.scene_bgm` | 断桅酒馆·水手小调 | 场景音乐 | lute + crowd |
+| `lighthouse.scene_bgm` | 灯塔·守夜 | 场景音乐 | bells + wind |
+| `blacktide.scene_bgm` | 黑潮号·船舱 | 场景音乐 | drone + surf |
+| `blacktide_raid.combat_bgm` | 黑潮号夜袭 | 战斗音乐 | pulse + surf |
+| `sea_night.intimate_ambience` | 海夜潮声 | 亲密氛围 | warm_bed + surf |

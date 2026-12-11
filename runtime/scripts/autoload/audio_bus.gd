@@ -3,7 +3,7 @@ extends Node
 ## an ambience bed, a small SFX pool and the player's volume settings (user://audio_settings.cfg).
 ## Scene code reports moments (title, map, node, combat); the pack's AudioResolver hooks pick
 ## the slots. Missing files play procedural placeholders, so every hook is audible before
-## final music exists. Settings UI: AudioPanel.
+## final music exists. Settings UI: SettingsPanel (音频 section).
 
 signal settings_changed
 signal track_changed(channel: String, slot_id: String)
