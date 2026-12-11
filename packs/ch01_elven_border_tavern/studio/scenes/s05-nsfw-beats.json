@@ -420,12 +420,27 @@
         {
           "id": "dance_backstage",
           "text": "演出结束，去后台。",
-          "goto": "dance_backstage"
+          "goto": "dance_backstage",
+          "role": "accept"
+        },
+        {
+          "id": "dance_talk",
+          "text": "去后台，但只想聊聊：「台下的客人都跟你说些什么？」",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "sera",
+              "delta": 3
+            }
+          ],
+          "goto": "dance_talk"
         },
         {
           "id": "dance_leave",
           "text": "朝她眨眨眼，回到大堂。",
-          "goto": "s04_evening:hub"
+          "goto": "s04_evening:hub",
+          "role": "refuse"
         }
       ]
     },
@@ -884,7 +899,8 @@
           "id": "wager_won_claim",
           "text": "「跟我上楼。现在。」",
           "effects": [],
-          "goto": "wager_won_night"
+          "goto": "wager_won_night",
+          "role": "accept"
         },
         {
           "id": "wager_won_gentle",
@@ -901,7 +917,21 @@
               "value": true
             }
           ],
-          "goto": "wager_won_gentle"
+          "goto": "wager_won_gentle",
+          "role": "alternate"
+        },
+        {
+          "id": "wager_won_waive",
+          "text": "「赌账一笔勾销。今晚各睡各的。」",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "brom_wager_waived",
+              "value": true
+            }
+          ],
+          "goto": "wager_won_waive"
         }
       ]
     },
@@ -1192,7 +1222,8 @@
         {
           "id": "spar_win_ask_want",
           "text": "「你现在最想做什么？」",
-          "goto": "spar_win_kiss"
+          "goto": "spar_win_kiss",
+          "role": "accept"
         },
         {
           "id": "spar_win_ask_arrow",
@@ -1209,7 +1240,21 @@
               "delta": 5
             }
           ],
-          "goto": "spar_win_arrow"
+          "goto": "spar_win_arrow",
+          "role": "alternate"
+        },
+        {
+          "id": "spar_win_part",
+          "text": "「今天到此为止。」松开她，把木棍递回去。",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            }
+          ],
+          "goto": "spar_win_part"
         }
       ],
       "onEnter": [
@@ -1356,13 +1401,28 @@
               "value": true
             }
           ],
-          "goto": "spar_lose_reward"
+          "goto": "spar_lose_reward",
+          "role": "accept"
         },
         {
           "id": "spar_lose_dodge",
           "text": "「因为你坐在门口，我怕你拿箭射我。」",
           "effects": [],
-          "goto": "spar_lose_dodge"
+          "goto": "spar_lose_dodge",
+          "role": "alternate"
+        },
+        {
+          "id": "spar_lose_part",
+          "text": "「我不想说。」推开木棍，站起来拍掉身上的土。",
+          "role": "refuse",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "lyria",
+              "delta": -1
+            }
+          ],
+          "goto": "spar_lose_part"
         }
       ],
       "onEnter": [
@@ -2066,6 +2126,86 @@
           }
         }
       ]
+    },
+    {
+      "id": "dance_talk",
+      "lines": [
+        {
+          "text": "瑟拉正对着镜子卸眼线，从镜子里看了你一眼，挑起一边眉毛。"
+        },
+        {
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait.smile",
+          "text": "只想聊天？……行啊，难得有人对我的耳朵比对我的腰更感兴趣。"
+        },
+        {
+          "speaker": "瑟拉",
+          "portrait": "sera.portrait",
+          "text": "戈里克的人每次下地窖前都在三号桌喝一杯麦酒，喝完把杯子倒扣。今晚他们扣了四个杯子——不是两个。"
+        },
+        {
+          "text": "她把卸妆布扔进铜盆，冲你摆摆手：「去吧。下次想聊别的，铃铛还在。」"
+        }
+      ],
+      "onEnter": [
+        {
+          "op": "flag",
+          "id": "knows_cellar_count",
+          "value": true
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "wager_won_waive",
+      "lines": [
+        {
+          "text": "布洛姆愣了一下，然后哈哈大笑，一巴掌拍在你背上，差点把你拍进酒桶里。"
+        },
+        {
+          "speaker": "布洛姆",
+          "portrait": "brom.portrait",
+          "text": "赢了还不要？行，你说了算。这一局我记着——算我欠你一杯。"
+        },
+        {
+          "text": "他捡回红腰带系上，转身去赶那帮还在起哄的车夫。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "spar_win_part",
+      "lines": [
+        {
+          "text": "莉瑞娅接过木棍，愣了一瞬，像是没料到你会就这么放手。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait",
+          "text": "……你这人真奇怪。赢了也不问。"
+        },
+        {
+          "text": "她把木棍靠回墙角，拍掉膝上的草屑，先一步走回了酒馆的灯光里。"
+        }
+      ],
+      "next": "s04_evening:hub"
+    },
+    {
+      "id": "spar_lose_part",
+      "lines": [
+        {
+          "text": "莉瑞娅收回木棍，退开一步，让你站起来。"
+        },
+        {
+          "speaker": "莉瑞娅",
+          "portrait": "lyria.portrait.annoyed",
+          "text": "不想说就不说。我又不是审讯官。"
+        },
+        {
+          "text": "她转身回了酒馆，背影绷得很直。你知道她其实有点在意。"
+        }
+      ],
+      "next": "s04_evening:hub"
     }
   ]
 }

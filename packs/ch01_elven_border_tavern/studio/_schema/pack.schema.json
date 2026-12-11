@@ -567,6 +567,14 @@
         },
         "goto": {
           "type": "string"
+        },
+        "role": {
+          "enum": [
+            "accept",
+            "refuse",
+            "alternate"
+          ],
+          "description": "Required on choices of an nsfw node that offers more than one path (exported as a runtime intimate proposal node)."
         }
       }
     },

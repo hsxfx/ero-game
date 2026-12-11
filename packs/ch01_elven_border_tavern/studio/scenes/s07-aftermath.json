@@ -220,7 +220,8 @@
             }
           ],
           "hidden": true,
-          "goto": "night_lyria"
+          "goto": "night_lyria",
+          "role": "accept"
         },
         {
           "id": "rite_night_brom",
@@ -235,12 +236,32 @@
             }
           ],
           "hidden": true,
-          "goto": "night_brom"
+          "goto": "night_brom",
+          "role": "accept"
+        },
+        {
+          "id": "rite_vigil",
+          "text": "披上外衣，陪梅莉丝坐在池边守着母灯，一直聊到天亮。",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "maelis",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "renown",
+              "delta": 2
+            }
+          ],
+          "goto": "hero_end"
         },
         {
           "id": "rite_end",
           "text": "在她身边睡去。",
-          "goto": "hero_end"
+          "goto": "hero_end",
+          "role": "refuse"
         }
       ],
       "onEnter": [
@@ -304,7 +325,8 @@
             }
           ],
           "hidden": true,
-          "goto": "night_lyria"
+          "goto": "night_lyria",
+          "role": "accept"
         },
         {
           "id": "overwhelm_night_brom",
@@ -319,12 +341,27 @@
             }
           ],
           "hidden": true,
-          "goto": "night_brom"
+          "goto": "night_brom",
+          "role": "accept"
+        },
+        {
+          "id": "overwhelm_vigil",
+          "text": "裹着毯子靠在池边，听梅莉丝讲三百年前第一次点灯的事。",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "maelis",
+              "delta": 3
+            }
+          ],
+          "goto": "hero_end"
         },
         {
           "id": "overwhelm_end",
           "text": "昏睡过去。",
-          "goto": "hero_end"
+          "goto": "hero_end",
+          "role": "refuse"
         }
       ],
       "onEnter": [
@@ -624,7 +661,8 @@
             }
           ],
           "hidden": true,
-          "goto": "night_lyria"
+          "goto": "night_lyria",
+          "role": "accept"
         },
         {
           "id": "pact_night_brom",
@@ -639,12 +677,32 @@
             }
           ],
           "hidden": true,
-          "goto": "night_brom"
+          "goto": "night_brom",
+          "role": "accept"
+        },
+        {
+          "id": "pact_ledger",
+          "text": "坐起来，借着烛光和雷德里克把第二章的分账一笔笔算清楚。",
+          "role": "alternate",
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "rhaedric",
+              "delta": 3
+            },
+            {
+              "op": "stat",
+              "target": "gold",
+              "delta": 5
+            }
+          ],
+          "goto": "villain_end"
         },
         {
           "id": "pact_end",
           "text": "在金币堆里睡去。",
-          "goto": "villain_end"
+          "goto": "villain_end",
+          "role": "refuse"
         }
       ],
       "onEnter": [

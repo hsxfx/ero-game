@@ -65,13 +65,14 @@ func _init() -> void:
 						cb.end_turn()
 				var key := "%s|%s" % [n.encounter, ",".join(s.party_ids)]
 				var f: Dictionary = fights.get(key, {"won": 0, "lost": 0})
-				f["won" if cb.outcome == "victory" else "lost"] += 1
+				var won: bool = cb.outcome in ["victory", "surrender"]
+				f["won" if won else "lost"] += 1
 				fights[key] = f
 				for c in s.party():
 					var cc := cb.by_id(c.id)
 					if cc != null:
 						c.hp = maxi(cc.hp, 0)
-				runner.resolve_combat("victory" if cb.outcome == "victory" else "defeat")
+				runner.resolve_combat(cb.outcome if won else "defeat")
 				continue
 			var v := runner.view()
 			var enabled: Array = []

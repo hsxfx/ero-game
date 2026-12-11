@@ -4106,26 +4106,8 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她找到了你肩胛骨下面那个结，用手肘压下去。你疼得吸气，然后整个人化成一滩水。",
-   "next": "s05_nsfw_beats__massage_plain__2"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_plain__2",
-   "type": "intimate",
-   "speaker": "vesna",
-   "portrait": "vesna.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "看，这不就软了。人类就该这样，精灵的皮肤我按着都怕碎。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "vesna"
-   ],
-   "tags": [
-    "massage",
-    "sensual_touch"
-   ],
-   "beat": "nsfw_vesna_massage",
-   "afterglow": [
+   "next": "s05_nsfw_beats__massage_plain__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -4142,33 +4124,26 @@
      "npc": "vesna",
      "delta": 5
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
   },
   {
+   "id": "s05_nsfw_beats__massage_plain__2",
+   "type": "dialogue",
+   "speaker": "vesna",
+   "portrait": "vesna.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "看，这不就软了。人类就该这样，精灵的皮肤我按着都怕碎。",
+   "next": "s04_evening__hub"
+  },
+  {
    "id": "s05_nsfw_beats__massage_gossip",
-   "type": "intimate",
+   "type": "dialogue",
    "speaker": "vesna",
    "portrait": "vesna.portrait",
    "background": "tavern_backyard.scene_bg.night",
    "text": "十年。上周来了个光头，下巴装块铁板，左膝盖旧伤，一使劲就往里扣。按的时候骂了我一小时的娘。\n要是哪天你跟他打起来——踢他左膝。不谢。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "vesna"
-   ],
-   "tags": [
-    "massage",
-    "information"
-   ],
-   "beat": "nsfw_vesna_massage",
-   "afterglow": [
+   "next": "s04_evening__hub",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -4190,13 +4165,6 @@
      "npc": "vesna",
      "delta": 5
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
   },
   {
@@ -4204,33 +4172,8 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她笑出声，在你屁股上不轻不重地拍了一巴掌，啪地一声在石室里回响。",
-   "next": "s05_nsfw_beats__massage_tease__2"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_tease__2",
-   "type": "dialogue",
-   "speaker": "vesna",
-   "portrait": "vesna.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "小色鬼。四金只够按到这儿。想要别的，先让我喜欢上你。",
-   "next": "s05_nsfw_beats__massage_tease__3"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_tease__3",
-   "type": "intimate",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "可她接下来的手法明显慢了，也低了，指尖在你腰窝里画着圈，直到你的呼吸乱掉。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "vesna"
-   ],
-   "tags": [
-    "massage",
-    "tease"
-   ],
-   "beat": "nsfw_vesna_massage",
-   "afterglow": [
+   "next": "s05_nsfw_beats__massage_tease__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -4247,58 +4190,31 @@
      "npc": "vesna",
      "delta": 3
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__massage_tease__2",
+   "type": "dialogue",
+   "speaker": "vesna",
+   "portrait": "vesna.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "小色鬼。四金只够按到这儿。想要别的，先让我喜欢上你。",
+   "next": "s05_nsfw_beats__massage_tease__3"
+  },
+  {
+   "id": "s05_nsfw_beats__massage_tease__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "可她接下来的手法明显慢了，也低了，指尖在你腰窝里画着圈，直到你的呼吸乱掉。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__massage_intimate",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她的手停住了。片刻之后，你听见布巾落地的声音，然后是她跨上石台时温泉水溅起的轻响。",
-   "next": "s05_nsfw_beats__massage_intimate__2"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_intimate__2",
-   "type": "dialogue",
-   "speaker": "vesna",
-   "portrait": "vesna.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "翻过来。……让我看看你。",
-   "next": "s05_nsfw_beats__massage_intimate__3"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_intimate__3",
-   "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "她丰腴、温热、不紧不慢。像她按摩一样，她找到你身上每一处紧绷的地方，然后用整个身体把它们一点点揉开。水汽把一切都弄得模糊，只剩下她的喘息贴在你耳边，和你自己失控的心跳。\n结束后，她用热毛巾把你擦干净，像照顾一个累坏的孩子——可她看你的眼神完全不是那么回事。",
-   "next": "s05_nsfw_beats__massage_intimate__4"
-  },
-  {
-   "id": "s05_nsfw_beats__massage_intimate__4",
-   "type": "intimate",
-   "speaker": "vesna",
-   "portrait": "vesna.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "去吧，下地窖的英雄。活着回来，下次不收钱。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "vesna"
-   ],
-   "tags": [
-    "massage",
-    "intimacy",
-    "aftercare",
-    "older_partner"
-   ],
-   "beat": "nsfw_vesna_massage",
-   "afterglow": [
+   "next": "s05_nsfw_beats__massage_intimate__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -4336,14 +4252,32 @@
      "flag": "vesna_lover",
      "value": true
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__massage_intimate__2",
+   "type": "dialogue",
+   "speaker": "vesna",
+   "portrait": "vesna.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "翻过来。……让我看看你。",
+   "next": "s05_nsfw_beats__massage_intimate__3"
+  },
+  {
+   "id": "s05_nsfw_beats__massage_intimate__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她丰腴、温热、不紧不慢。像她按摩一样，她找到你身上每一处紧绷的地方，然后用整个身体把它们一点点揉开。水汽把一切都弄得模糊，只剩下她的喘息贴在你耳边，和你自己失控的心跳。\n结束后，她用热毛巾把你擦干净，像照顾一个累坏的孩子——可她看你的眼神完全不是那么回事。",
+   "next": "s05_nsfw_beats__massage_intimate__4"
+  },
+  {
+   "id": "s05_nsfw_beats__massage_intimate__4",
+   "type": "dialogue",
+   "speaker": "vesna",
+   "portrait": "vesna.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "去吧，下地窖的英雄。活着回来，下次不收钱。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__dance_start",
@@ -4415,56 +4349,8 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "一开始是她在领。她的腰贴着你的腰，手指顺着你的脊柱往下滑，在全场的口哨声里带你转圈。\n然后你找到了节奏，反过来扣住她的手腕，把她转进怀里。她的铃铛乱响了一阵，呼吸撞在你颈窝里，又烫又急。台下爆发出欢呼。",
-   "next": "s05_nsfw_beats__dance_win__2"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_win__2",
-   "type": "dialogue",
-   "speaker": "sera",
-   "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "……铃响三声，就该换人领舞了。你学得真快。",
-   "next": "s05_nsfw_beats__dance_win__3"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_win__3",
-   "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "她贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。",
-   "next": "s05_nsfw_beats__dance_win__4"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_win__4",
-   "type": "intimate",
-   "speaker": "sera",
-   "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "演出结束后来后台找我。我还有别的想教你。",
-   "choices": [
-    {
-     "id": "dance_backstage",
-     "text": "演出结束，去后台。",
-     "next": "s05_nsfw_beats__dance_backstage"
-    },
-    {
-     "id": "dance_leave",
-     "text": "朝她眨眨眼，回到大堂。",
-     "next": "s04_evening__hub"
-    }
-   ],
-   "consent": true,
-   "participants": [
-    "pc",
-    "sera"
-   ],
-   "tags": [
-    "exhibition",
-    "dance",
-    "female_partner",
-    "public"
-   ],
-   "beat": "nsfw_sera_dance",
-   "afterglow": [
+   "next": "s05_nsfw_beats__dance_win__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -4498,38 +4384,75 @@
    ]
   },
   {
-   "id": "s05_nsfw_beats__dance_backstage",
-   "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "后台很窄，挂满薄纱和铃铛。瑟拉解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。",
-   "next": "s05_nsfw_beats__dance_backstage__2"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_backstage__2",
+   "id": "s05_nsfw_beats__dance_win__2",
    "type": "dialogue",
    "speaker": "sera",
    "portrait": "sera.portrait",
    "background": "tavern_backyard.scene_bg.night",
-   "text": "台上你领。台下……轮到我了。",
-   "next": "s05_nsfw_beats__dance_backstage__3"
+   "text": "……铃响三声，就该换人领舞了。你学得真快。",
+   "next": "s05_nsfw_beats__dance_win__3"
   },
   {
-   "id": "s05_nsfw_beats__dance_backstage__3",
-   "type": "intimate",
+   "id": "s05_nsfw_beats__dance_win__3",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
-   "text": "她不急。她用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求她的时候停下来，笑着看你。铃铛一直在响，响到你分不清是她的还是你的。\n最后她终于解开银链，被你按进那堆柔软的薄纱里。",
+   "text": "她贴着你的耳朵，用舌尖把一个词送进去：「灰烬叶」。地窖暗号。",
+   "next": "s05_nsfw_beats__dance_win__4"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_win__4",
+   "type": "intimate",
+   "speaker": "sera",
+   "portrait": "sera.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "演出结束后来后台找我。我还有别的想教你。",
+   "choices": [
+    {
+     "id": "dance_backstage",
+     "text": "演出结束，去后台。",
+     "next": "s05_nsfw_beats__dance_backstage",
+     "role": "accept"
+    },
+    {
+     "id": "dance_talk",
+     "text": "去后台，但只想聊聊：「台下的客人都跟你说些什么？」",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "sera",
+       "delta": 3
+      }
+     ],
+     "next": "s05_nsfw_beats__dance_talk",
+     "role": "alternate"
+    },
+    {
+     "id": "dance_leave",
+     "text": "朝她眨眨眼，回到大堂。",
+     "next": "s04_evening__hub",
+     "role": "refuse"
+    }
+   ],
    "consent": true,
    "participants": [
     "pc",
     "sera"
    ],
    "tags": [
-    "switch",
-    "teasing",
-    "bondage_light"
+    "exhibition",
+    "dance",
+    "female_partner",
+    "public"
    ],
-   "beat": "nsfw_sera_dance",
-   "afterglow": [
+   "beat": "nsfw_sera_dance"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_backstage",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "后台很窄，挂满薄纱和铃铛。瑟拉解下腕上的银链，在你手腕上绕了两圈，另一头扣在衣架上。",
+   "next": "s05_nsfw_beats__dance_backstage__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -4572,48 +4495,31 @@
      "flag": "sera_lover",
      "value": true
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__dance_backstage__2",
+   "type": "dialogue",
+   "speaker": "sera",
+   "portrait": "sera.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "台上你领。台下……轮到我了。",
+   "next": "s05_nsfw_beats__dance_backstage__3"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_backstage__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她不急。她用指尖、用嘴唇、用垂下来的长发，把你一点一点逼到失控的边缘，又在你快要求她的时候停下来，笑着看你。铃铛一直在响，响到你分不清是她的还是你的。\n最后她终于解开银链，被你按进那堆柔软的薄纱里。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__dance_lose",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "你踩到了她的脚。然后是自己的脚。然后你们俩一起摔在舞台上，她压在你身上，薄纱缠住了你的腰带。\n全场哄笑。瑟拉没起来，反而坐直在你身上，慢悠悠地抽掉你的腰带，举起来向观众致意。",
-   "next": "s05_nsfw_beats__dance_lose__2"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_lose__2",
-   "type": "dialogue",
-   "speaker": "sera",
-   "portrait": "sera.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "愿赌服输。诸位，今晚的「道具」！",
-   "next": "s05_nsfw_beats__dance_lose__3"
-  },
-  {
-   "id": "s05_nsfw_beats__dance_lose__3",
-   "type": "intimate",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "你在口哨声里被她「展示」了一整首曲子。说真的，没那么糟——甚至有点太不糟了。结束时，她把腰带还给你，顺手塞了张纸条：「灰烬叶」。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "sera"
-   ],
-   "tags": [
-    "exhibition",
-    "humiliation_light",
-    "public"
-   ],
-   "beat": "nsfw_sera_dance",
-   "afterglow": [
+   "next": "s05_nsfw_beats__dance_lose__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -4629,31 +4535,31 @@
      "npc": "sera",
      "delta": 4
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
   },
   {
+   "id": "s05_nsfw_beats__dance_lose__2",
+   "type": "dialogue",
+   "speaker": "sera",
+   "portrait": "sera.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "愿赌服输。诸位，今晚的「道具」！",
+   "next": "s05_nsfw_beats__dance_lose__3"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_lose__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "你在口哨声里被她「展示」了一整首曲子。说真的，没那么糟——甚至有点太不糟了。结束时，她把腰带还给你，顺手塞了张纸条：「灰烬叶」。",
+   "next": "s04_evening__hub"
+  },
+  {
    "id": "s05_nsfw_beats__dance_watch",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她接住银币，含在唇间，然后为你一个人跳完了剩下的半首——近得你能数清她睫毛上的汗珠。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "sera"
-   ],
-   "tags": [
-    "voyeur",
-    "dance"
-   ],
-   "beat": "nsfw_sera_dance",
-   "afterglow": [
+   "next": "s04_evening__hub",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -4663,13 +4569,6 @@
      "kind": "relationship",
      "npc": "sera",
      "delta": 2
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
     }
    ]
   },
@@ -5032,7 +4931,24 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "布洛姆瞪着空杯子看了好一会儿，然后大笑着站起来，在全场的口哨声里把红腰带解下来，甩到你脸上。",
-   "next": "s05_nsfw_beats__wager_won__2"
+   "next": "s05_nsfw_beats__wager_won__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "charm",
+     "delta": 6
+    },
+    {
+     "kind": "relationship",
+     "npc": "brom",
+     "delta": 10
+    },
+    {
+     "kind": "flag",
+     "flag": "brom_owes_night",
+     "value": true
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__wager_won__2",
@@ -5052,7 +4968,8 @@
     {
      "id": "wager_won_claim",
      "text": "「跟我上楼。现在。」",
-     "next": "s05_nsfw_beats__wager_won_night"
+     "next": "s05_nsfw_beats__wager_won_night",
+     "role": "accept"
     },
     {
      "id": "wager_won_gentle",
@@ -5069,7 +4986,21 @@
        "value": true
       }
      ],
-     "next": "s05_nsfw_beats__wager_won_gentle"
+     "next": "s05_nsfw_beats__wager_won_gentle",
+     "role": "alternate"
+    },
+    {
+     "id": "wager_won_waive",
+     "text": "「赌账一笔勾销。今晚各睡各的。」",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "brom_wager_waived",
+       "value": true
+      }
+     ],
+     "next": "s05_nsfw_beats__wager_won_waive",
+     "role": "refuse"
     }
    ],
    "consent": true,
@@ -5083,42 +5014,15 @@
     "strip_game",
     "dominance"
    ],
-   "beat": "nsfw_brom_wager",
-   "afterglow": [
-    {
-     "kind": "stat",
-     "stat": "charm",
-     "delta": 6
-    },
-    {
-     "kind": "relationship",
-     "npc": "brom",
-     "delta": 10
-    },
-    {
-     "kind": "flag",
-     "flag": "brom_owes_night",
-     "value": true
-    }
-   ]
+   "beat": "nsfw_brom_wager"
   },
   {
    "id": "s05_nsfw_beats__wager_won_night",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "楼梯才爬到一半，他就把你按在了墙上——然后想起来今晚该听你的，咬着牙松开手，任你把他推进房间。\n他很大，很烫，很吵。他习惯了做压在上面的那一个，所以当你不让他这么做的时候，他发出的声音让隔壁的矮人敲了三次墙。\n最后他瘫在床上，喘着气笑：「……灰獠团的人要是知道我被一个人类这么收拾，能笑醒过来。」",
-   "consent": true,
-   "participants": [
-    "pc",
-    "brom"
-   ],
-   "tags": [
-    "rough",
-    "size_difference",
-    "role_reversal"
-   ],
-   "beat": "nsfw_brom_wager",
-   "afterglow": [
+   "next": "s04_evening__hub",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -5140,13 +5044,6 @@
       "value": 2
      }
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
   },
   {
@@ -5154,7 +5051,20 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "布洛姆愣住了。他攥着你的外衣，看了你很久，像是第一次见到这种生物。",
-   "next": "s05_nsfw_beats__wager_won_gentle__2"
+   "next": "s05_nsfw_beats__wager_won_gentle__2",
+   "effects": [
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "brom_devoted",
+      "key": "attack",
+      "label": "被惦记",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__wager_won_gentle__2",
@@ -5167,39 +5077,10 @@
   },
   {
    "id": "s05_nsfw_beats__wager_won_gentle__3",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "他把脸埋进你的外衣里，声音闷闷的：「明天。说好了。我会记账的。」",
-   "consent": true,
-   "participants": [
-    "pc",
-    "brom"
-   ],
-   "tags": [
-    "tender",
-    "contrast"
-   ],
-   "beat": "nsfw_brom_wager",
-   "afterglow": [
-    {
-     "kind": "modifier",
-     "target": "pc",
-     "modifier": {
-      "id": "brom_devoted",
-      "key": "attack",
-      "label": "被惦记",
-      "duration": "encounter",
-      "value": 1
-     }
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
-   ]
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__wager_lost",
@@ -5221,22 +5102,11 @@
   },
   {
    "id": "s05_nsfw_beats__wager_lost_night",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "他弯腰，一把把你扛上肩，在全场的口哨声里大步走向后院的干草棚。\n他做事跟他打架一样：直接、用力、不留余地，并且非常、非常吵。每换一个姿势，他都要喘着气问一句「还行？」——听到你说行，就笑得更凶。\n最后他把你裹进他的斗篷，亲了一下你的额头：「人类真不经折腾。……下回还来。」",
-   "consent": true,
-   "participants": [
-    "pc",
-    "brom"
-   ],
-   "tags": [
-    "strip_game",
-    "submission",
-    "size_difference",
-    "loud"
-   ],
-   "beat": "nsfw_brom_wager",
-   "afterglow": [
+   "next": "s04_evening__hub",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -5278,13 +5148,6 @@
      "kind": "flag",
      "flag": "brom_claimed_pc",
      "value": true
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
     }
    ]
   },
@@ -5382,7 +5245,14 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "第三次，你把她按在了银皮树上。木棍横在她锁骨前，你们的鼻尖只差一寸。她的胸口剧烈起伏，银发散了一半。",
-   "next": "s05_nsfw_beats__spar_win__2"
+   "next": "s05_nsfw_beats__spar_win__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -1
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__spar_win__2",
@@ -5395,7 +5265,8 @@
     {
      "id": "spar_win_ask_want",
      "text": "「你现在最想做什么？」",
-     "next": "s05_nsfw_beats__spar_win_kiss"
+     "next": "s05_nsfw_beats__spar_win_kiss",
+     "role": "accept"
     },
     {
      "id": "spar_win_ask_arrow",
@@ -5412,7 +5283,21 @@
        "delta": 5
       }
      ],
-     "next": "s05_nsfw_beats__spar_win_arrow"
+     "next": "s05_nsfw_beats__spar_win_arrow",
+     "role": "alternate"
+    },
+    {
+     "id": "spar_win_part",
+     "text": "「今天到此为止。」松开她，把木棍递回去。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": 1
+      }
+     ],
+     "next": "s05_nsfw_beats__spar_win_part",
+     "role": "refuse"
     }
    ],
    "consent": true,
@@ -5425,41 +5310,15 @@
     "sparring",
     "outdoors"
    ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
-    {
-     "kind": "stat",
-     "stat": "stamina",
-     "delta": -1
-    }
-   ]
+   "beat": "nsfw_lyria_spar"
   },
   {
    "id": "s05_nsfw_beats__spar_win_kiss",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她没回答。她用行动回答——一把揪住你的领口，吻上来，凶得像在继续打架。\n木棍掉在草地上。你们在老银皮树下纠缠，她一会儿要压在上面，一会儿又被你翻过去，像是在比谁先认输。月光把她的皮肤照得像瓷。她在最后一刻咬住你的肩膀，没出声，只有长耳朵尖一直红到了根。",
-   "next": "s05_nsfw_beats__spar_win_kiss__2"
-  },
-  {
-   "id": "s05_nsfw_beats__spar_win_kiss__2",
-   "type": "intimate",
-   "speaker": "lyria",
-   "portrait": "lyria.portrait.smile",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "……这不算回答问题。这算我赢了一局。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria"
-   ],
-   "tags": [
-    "dominance_switch",
-    "confession",
-    "outdoors"
-   ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
+   "next": "s05_nsfw_beats__spar_win_kiss__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -5486,14 +5345,16 @@
      "flag": "lyria_lover",
      "value": true
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__spar_win_kiss__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.smile",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "……这不算回答问题。这算我赢了一局。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__spar_win_arrow",
@@ -5502,7 +5363,20 @@
    "portrait": "lyria.portrait.smile",
    "background": "tavern_backyard.scene_bg.night",
    "text": "……法伦。巡林队现任队长。我的副手，三年前我被除名后接了我的位置。",
-   "next": "s05_nsfw_beats__spar_win_arrow__2"
+   "next": "s05_nsfw_beats__spar_win_arrow__2",
+   "effects": [
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "in_sync",
+      "key": "attack",
+      "label": "默契",
+      "duration": "encounter",
+      "value": 1
+     }
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__spar_win_arrow__2",
@@ -5522,46 +5396,24 @@
   },
   {
    "id": "s05_nsfw_beats__spar_win_arrow__4",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她用膝盖顶了你一下，从你臂弯里钻出去，留下一句：「下次赢了，记得问别的。」",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria"
-   ],
-   "tags": [
-    "rivalry",
-    "tension"
-   ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
-    {
-     "kind": "modifier",
-     "target": "pc",
-     "modifier": {
-      "id": "in_sync",
-      "key": "attack",
-      "label": "默契",
-      "duration": "encounter",
-      "value": 1
-     }
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
-   ]
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__spar_lose",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "第三次，你仰面倒在草地上，她跨坐在你腰上，木棍抵着你的喉咙。她一点都没喘。",
-   "next": "s05_nsfw_beats__spar_lose__2"
+   "next": "s05_nsfw_beats__spar_lose__2",
+   "effects": [
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -2
+    }
+   ]
   },
   {
    "id": "s05_nsfw_beats__spar_lose__2",
@@ -5597,12 +5449,27 @@
        "value": true
       }
      ],
-     "next": "s05_nsfw_beats__spar_lose_reward"
+     "next": "s05_nsfw_beats__spar_lose_reward",
+     "role": "accept"
     },
     {
      "id": "spar_lose_dodge",
      "text": "「因为你坐在门口，我怕你拿箭射我。」",
-     "next": "s05_nsfw_beats__spar_lose_dodge"
+     "next": "s05_nsfw_beats__spar_lose_dodge",
+     "role": "alternate"
+    },
+    {
+     "id": "spar_lose_part",
+     "text": "「我不想说。」推开木棍，站起来拍掉身上的土。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "delta": -1
+      }
+     ],
+     "next": "s05_nsfw_beats__spar_lose_part",
+     "role": "refuse"
     }
    ],
    "consent": true,
@@ -5615,49 +5482,15 @@
     "sparring",
     "praise"
    ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
-    {
-     "kind": "stat",
-     "stat": "stamina",
-     "delta": -2
-    }
-   ]
+   "beat": "nsfw_lyria_spar"
   },
   {
    "id": "s05_nsfw_beats__spar_lose_reward",
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她安静了一会儿，然后扔掉木棍，用手代替它，慢慢按住你的喉咙——不重，刚好让你知道是谁说了算。",
-   "next": "s05_nsfw_beats__spar_lose_reward__2"
-  },
-  {
-   "id": "s05_nsfw_beats__spar_lose_reward__2",
-   "type": "dialogue",
-   "speaker": "lyria",
-   "portrait": "lyria.portrait.smile",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "说实话的人，有奖励。",
-   "next": "s05_nsfw_beats__spar_lose_reward__3"
-  },
-  {
-   "id": "s05_nsfw_beats__spar_lose_reward__3",
-   "type": "intimate",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "她不让你动。每次你想伸手，她就把你的手腕按回草地上，然后在你耳边夸你乖。月光、草叶、她冰凉的指尖和滚烫的呼吸。你从来不知道被一个精灵慢慢拆开是这种感觉。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria"
-   ],
-   "tags": [
-    "submission",
-    "praise",
-    "outdoors",
-    "elf_partner"
-   ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
+   "next": "s05_nsfw_beats__spar_lose_reward__2",
+   "effects": [
     {
      "kind": "relationship",
      "npc": "lyria",
@@ -5679,14 +5512,23 @@
       "value": 1
      }
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_reward__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.smile",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "说实话的人，有奖励。",
+   "next": "s05_nsfw_beats__spar_lose_reward__3"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_reward__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她不让你动。每次你想伸手，她就把你的手腕按回草地上，然后在你耳边夸你乖。月光、草叶、她冰凉的指尖和滚烫的呼吸。你从来不知道被一个精灵慢慢拆开是这种感觉。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__spar_lose_dodge",
@@ -5695,33 +5537,8 @@
    "portrait": "lyria.portrait.smile",
    "background": "tavern_backyard.scene_bg.night",
    "text": "撒谎。",
-   "next": "s05_nsfw_beats__spar_lose_dodge__2"
-  },
-  {
-   "id": "s05_nsfw_beats__spar_lose_dodge__2",
-   "type": "dialogue",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "她用木棍尖从你的喉咙一路慢慢划到小腹，停住，然后站起来走了。",
-   "next": "s05_nsfw_beats__spar_lose_dodge__3"
-  },
-  {
-   "id": "s05_nsfw_beats__spar_lose_dodge__3",
-   "type": "intimate",
-   "speaker": "lyria",
-   "portrait": "lyria.portrait.smile",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "等你想说实话了，再来找我。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria"
-   ],
-   "tags": [
-    "tease",
-    "denial"
-   ],
-   "beat": "nsfw_lyria_spar",
-   "afterglow": [
+   "next": "s05_nsfw_beats__spar_lose_dodge__2",
+   "effects": [
     {
      "kind": "relationship",
      "npc": "lyria",
@@ -5732,14 +5549,23 @@
      "stat": "charm",
      "delta": 1
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_dodge__2",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她用木棍尖从你的喉咙一路慢慢划到小腹，停住，然后站起来走了。",
+   "next": "s05_nsfw_beats__spar_lose_dodge__3"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_dodge__3",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.smile",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "等你想说实话了，再来找我。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s05_nsfw_beats__dream_start",
@@ -5859,34 +5685,8 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "你放手了。火从那双手里灌进你身体，你在梦里弓起背，叫出一个你不记得自己知道的名字。\n它没有急。它像品酒一样慢慢地品你，把你推上去、拉回来、再推上去，直到梦的边缘都开始融化。",
-   "next": "s05_nsfw_beats__dream_yielded__2"
-  },
-  {
-   "id": "s05_nsfw_beats__dream_yielded__2",
-   "type": "dialogue",
-   "speaker": "ember_whisper",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "乖。这一点点，我收下了。作为回礼——",
-   "next": "s05_nsfw_beats__dream_yielded__3"
-  },
-  {
-   "id": "s05_nsfw_beats__dream_yielded__3",
-   "type": "intimate",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "你醒过来时，嘴里有灰烬的甜味。镜子里，你的样子依然完全是个人类。只是笑起来的时候，好像比昨天更「好看」了一点。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "ember_whisper"
-   ],
-   "tags": [
-    "dream",
-    "demonic",
-    "surrender",
-    "bargain"
-   ],
-   "beat": "nsfw_bloodline_dream",
-   "afterglow": [
+   "next": "s05_nsfw_beats__dream_yielded__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -5929,14 +5729,22 @@
       "value": -1
      }
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s06_cellar_fight__descend"
-    }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__dream_yielded__2",
+   "type": "dialogue",
+   "speaker": "ember_whisper",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "乖。这一点点，我收下了。作为回礼——",
+   "next": "s05_nsfw_beats__dream_yielded__3"
+  },
+  {
+   "id": "s05_nsfw_beats__dream_yielded__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "你醒过来时，嘴里有灰烬的甜味。镜子里，你的样子依然完全是个人类。只是笑起来的时候，好像比昨天更「好看」了一点。",
+   "next": "s06_cellar_fight__descend"
   },
   {
    "id": "s05_nsfw_beats__honey_start",
@@ -6127,24 +5935,11 @@
   },
   {
    "id": "s05_nsfw_beats__honey_evil",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_private_room.scene_bg.night",
    "text": "他的房间铺满丝绸。他喜欢被追求，于是你就追：慢慢地解开他的长外套，一枚一枚摘掉他的戒指，每摘一枚就吻一下那根手指。他笑得像个被宠坏的孩子，热情又毫无防备——他想要你，从头到尾都想要。\n你让他尽兴。你让他精疲力竭。等他蜷在丝绸里打起呼噜，你才从床上滑下来，赤着脚把他的钱袋倒空，又把那七枚戒指里最不显眼的两枚塞进自己靴子。\n钱袋底下压着一张对折的纸条，盖着黑布暗纹的火漆：「灯芯石，午夜后交付。尾款交雷德里克。」\n你吻了一下他的额头，关门时连门轴都没响。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "oswin"
-   ],
-   "tags": [
-    "honey_trap",
-    "deception",
-    "theft",
-    "male_partner",
-    "predatory",
-    "path_villain"
-   ],
-   "beat": "nsfw_honey_trap",
-   "afterglow": [
+   "next": "s05_nsfw_beats__honey_exit",
+   "effects": [
     {
      "kind": "gold",
      "delta": 30
@@ -6170,33 +5965,15 @@
       "value": 2
      }
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s05_nsfw_beats__honey_exit"
-    }
    ]
   },
   {
    "id": "s05_nsfw_beats__honey_grey",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_private_room.scene_bg.night",
    "text": "你本来是冲着钱袋去的。可他太好笑了——一边被你吻得喘不过气，一边还要炫耀他那枚「女王送的」戒指。你笑出了声，他也跟着笑。\n后来的事就只是两个成年人在丝绸里胡闹。他精疲力竭睡着时，钱袋就在你手边。你看了它一眼，把被子拉过来盖住了他。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "oswin"
-   ],
-   "tags": [
-    "casual",
-    "male_partner",
-    "pillow_talk",
-    "path_villain"
-   ],
-   "beat": "nsfw_honey_trap",
-   "afterglow": [
+   "next": "s05_nsfw_beats__honey_exit",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -6212,33 +5989,15 @@
      "npc": "oswin",
      "delta": 10
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s05_nsfw_beats__honey_exit"
-    }
    ]
   },
   {
    "id": "s05_nsfw_beats__honey_good",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_private_room.scene_bg.night",
    "text": "他在床上和在楼下一样爱说话。喘息的间隙，他炫耀起自己刚花大价钱订的「古董」——一块会发光的石头，「从边境结界里取出来的，你能想象吗？」\n你停了一下。然后你继续——温柔地、耐心地，让他把买家、交货时间、尾款交给谁，全都在快乐里说了出来。\n你什么都没偷。你只是带走了真相。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "oswin"
-   ],
-   "tags": [
-    "casual",
-    "information",
-    "male_partner",
-    "path_villain"
-   ],
-   "beat": "nsfw_honey_trap",
-   "afterglow": [
+   "next": "s05_nsfw_beats__honey_exit",
+   "effects": [
     {
      "kind": "stat",
      "stat": "charm",
@@ -6253,13 +6012,6 @@
      "kind": "relationship",
      "npc": "oswin",
      "delta": 8
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s05_nsfw_beats__honey_exit"
     }
    ]
   },
@@ -6365,36 +6117,8 @@
    "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她吻得又急又笨，像怕你反悔。面粉袋塌了一个，白粉扑了你们一身，她笑得停不下来，笑着把你的衬衫往上扯。\n她很热，很吵，一点也不害羞——她说她想要什么，就要什么，要到了就大声告诉你。炭盆的光一跳一跳。最后她趴在你胸口，用沾着面粉的手指在你皮肤上记账。",
-   "next": "s05_nsfw_beats__tamsin_night__2"
-  },
-  {
-   "id": "s05_nsfw_beats__tamsin_night__2",
-   "type": "dialogue",
-   "speaker": "tamsin",
-   "portrait": "tamsin.portrait",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "一笔。……下次还要记一笔。",
-   "next": "s05_nsfw_beats__tamsin_night__3"
-  },
-  {
-   "id": "s05_nsfw_beats__tamsin_night__3",
-   "type": "intimate",
-   "background": "tavern_backyard.scene_bg.night",
-   "text": "她把一枚旧铜币塞进你手心：「我妈给的护身符。今晚带着，明天还我。」",
-   "consent": true,
-   "participants": [
-    "pc",
-    "tamsin"
-   ],
-   "tags": [
-    "romance",
-    "enthusiastic",
-    "human_partner",
-    "kitchen",
-    "path_hero"
-   ],
-   "beat": "nsfw_tamsin_gratitude",
-   "afterglow": [
+   "next": "s05_nsfw_beats__tamsin_night__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -6426,33 +6150,31 @@
      "flag": "tamsin_lover",
      "value": true
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
-    }
    ]
   },
   {
+   "id": "s05_nsfw_beats__tamsin_night__2",
+   "type": "dialogue",
+   "speaker": "tamsin",
+   "portrait": "tamsin.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "一笔。……下次还要记一笔。",
+   "next": "s05_nsfw_beats__tamsin_night__3"
+  },
+  {
+   "id": "s05_nsfw_beats__tamsin_night__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她把一枚旧铜币塞进你手心：「我妈给的护身符。今晚带着，明天还我。」",
+   "next": "s04_evening__hub"
+  },
+  {
    "id": "s05_nsfw_beats__tamsin_declined",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_backyard.scene_bg.night",
    "text": "她愣了一下，脸红到耳根，然后坐回面粉袋上，拉着你的手没放。你们聊她哥哥、聊人类在精灵镇里的日子、聊她账本上那些名字。\n走的时候，她在账本最后一页写了你的名字，后面什么数字都没写。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "tamsin"
-   ],
-   "tags": [
-    "restraint",
-    "romance",
-    "slow_burn",
-    "path_hero"
-   ],
-   "beat": "nsfw_tamsin_gratitude",
-   "afterglow": [
+   "next": "s04_evening__hub",
+   "effects": [
     {
      "kind": "reputation",
      "faction": "thornveil",
@@ -6479,14 +6201,115 @@
       "value": 1
      }
     }
-   ],
-   "choices": [
+   ]
+  },
+  {
+   "id": "s05_nsfw_beats__dance_talk",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "瑟拉正对着镜子卸眼线，从镜子里看了你一眼，挑起一边眉毛。",
+   "next": "s05_nsfw_beats__dance_talk__2",
+   "effects": [
     {
-     "id": "continue",
-     "text": "继续",
-     "next": "s04_evening__hub"
+     "kind": "flag",
+     "flag": "knows_cellar_count",
+     "value": true
     }
    ]
+  },
+  {
+   "id": "s05_nsfw_beats__dance_talk__2",
+   "type": "dialogue",
+   "speaker": "sera",
+   "portrait": "sera.portrait.smile",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "只想聊天？……行啊，难得有人对我的耳朵比对我的腰更感兴趣。",
+   "next": "s05_nsfw_beats__dance_talk__3"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_talk__3",
+   "type": "dialogue",
+   "speaker": "sera",
+   "portrait": "sera.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "戈里克的人每次下地窖前都在三号桌喝一杯麦酒，喝完把杯子倒扣。今晚他们扣了四个杯子——不是两个。",
+   "next": "s05_nsfw_beats__dance_talk__4"
+  },
+  {
+   "id": "s05_nsfw_beats__dance_talk__4",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她把卸妆布扔进铜盆，冲你摆摆手：「去吧。下次想聊别的，铃铛还在。」",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__wager_won_waive",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "布洛姆愣了一下，然后哈哈大笑，一巴掌拍在你背上，差点把你拍进酒桶里。",
+   "next": "s05_nsfw_beats__wager_won_waive__2"
+  },
+  {
+   "id": "s05_nsfw_beats__wager_won_waive__2",
+   "type": "dialogue",
+   "speaker": "brom",
+   "portrait": "brom.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "赢了还不要？行，你说了算。这一局我记着——算我欠你一杯。",
+   "next": "s05_nsfw_beats__wager_won_waive__3"
+  },
+  {
+   "id": "s05_nsfw_beats__wager_won_waive__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "他捡回红腰带系上，转身去赶那帮还在起哄的车夫。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_win_part",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "莉瑞娅接过木棍，愣了一瞬，像是没料到你会就这么放手。",
+   "next": "s05_nsfw_beats__spar_win_part__2"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_win_part__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "……你这人真奇怪。赢了也不问。",
+   "next": "s05_nsfw_beats__spar_win_part__3"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_win_part__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她把木棍靠回墙角，拍掉膝上的草屑，先一步走回了酒馆的灯光里。",
+   "next": "s04_evening__hub"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_part",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "莉瑞娅收回木棍，退开一步，让你站起来。",
+   "next": "s05_nsfw_beats__spar_lose_part__2"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_part__2",
+   "type": "dialogue",
+   "speaker": "lyria",
+   "portrait": "lyria.portrait.annoyed",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "不想说就不说。我又不是审讯官。",
+   "next": "s05_nsfw_beats__spar_lose_part__3"
+  },
+  {
+   "id": "s05_nsfw_beats__spar_lose_part__3",
+   "type": "dialogue",
+   "background": "tavern_backyard.scene_bg.night",
+   "text": "她转身回了酒馆，背影绷得很直。你知道她其实有点在意。",
+   "next": "s04_evening__hub"
   },
   {
    "id": "s06_cellar_fight__descend",
@@ -8385,77 +8208,8 @@
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "她褪下衣裙，把你也剥得干干净净，牵着你走进池水。她的手掌贴在你心口，符文从她的手腕爬到你的皮肤上，烫得像灯芯。\n她很慢。每一次触碰都在把光推进你身体里，每一次呼吸都要你和她一起数。你撑住了——撑到根须的光和她的喘息同时到达顶点，整间圆室亮得像白昼。",
-   "next": "s07_aftermath__ward_rite_done__2"
-  },
-  {
-   "id": "s07_aftermath__ward_rite_done__2",
-   "type": "intimate",
-   "speaker": "maelis",
-   "portrait": "maelis.portrait",
-   "background": "tavern_interior.scene_bg.night",
-   "text": "……三百年里，你是撑得最久的那个。",
-   "choices": [
-    {
-     "id": "rite_night_lyria",
-     "text": "莉瑞娅在楼梯口等你，没说话。",
-     "requires": [
-      {
-       "kind": "in_party",
-       "companion": "lyria"
-      },
-      {
-       "kind": "relationship",
-       "npc": "lyria",
-       "op": ">=",
-       "value": 10
-      },
-      {
-       "kind": "not_flag",
-       "flag": "lyria_betrayed"
-      }
-     ],
-     "hidden_if_locked": true,
-     "next": "s07_aftermath__night_lyria"
-    },
-    {
-     "id": "rite_night_brom",
-     "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
-     "requires": [
-      {
-       "kind": "in_party",
-       "companion": "brom"
-      },
-      {
-       "kind": "relationship",
-       "npc": "brom",
-       "op": ">=",
-       "value": 10
-      }
-     ],
-     "hidden_if_locked": true,
-     "next": "s07_aftermath__night_brom"
-    },
-    {
-     "id": "rite_end",
-     "text": "在她身边睡去。",
-     "next": "s07_aftermath__hero_end"
-    }
-   ],
-   "consent": true,
-   "participants": [
-    "pc",
-    "maelis"
-   ],
-   "tags": [
-    "ritual",
-    "tantric",
-    "magic",
-    "older_partner",
-    "endurance",
-    "path_hero"
-   ],
-   "beat": "nsfw_ward_rite",
-   "afterglow": [
+   "next": "s07_aftermath__ward_rite_done__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -8485,6 +8239,96 @@
    ]
   },
   {
+   "id": "s07_aftermath__ward_rite_done__2",
+   "type": "intimate",
+   "speaker": "maelis",
+   "portrait": "maelis.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "……三百年里，你是撑得最久的那个。",
+   "choices": [
+    {
+     "id": "rite_night_lyria",
+     "text": "莉瑞娅在楼梯口等你，没说话。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "op": ">=",
+       "value": 10
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_betrayed"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__night_lyria",
+     "role": "accept"
+    },
+    {
+     "id": "rite_night_brom",
+     "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "op": ">=",
+       "value": 10
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__night_brom",
+     "role": "accept"
+    },
+    {
+     "id": "rite_vigil",
+     "text": "披上外衣，陪梅莉丝坐在池边守着母灯，一直聊到天亮。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "maelis",
+       "delta": 3
+      },
+      {
+       "kind": "reputation",
+       "faction": "thornveil",
+       "delta": 2
+      }
+     ],
+     "next": "s07_aftermath__hero_end",
+     "role": "alternate"
+    },
+    {
+     "id": "rite_end",
+     "text": "在她身边睡去。",
+     "next": "s07_aftermath__hero_end",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "maelis"
+   ],
+   "tags": [
+    "ritual",
+    "tantric",
+    "magic",
+    "older_partner",
+    "endurance",
+    "path_hero"
+   ],
+   "beat": "nsfw_ward_rite"
+  },
+  {
    "id": "s07_aftermath__ward_rite_overwhelmed",
    "type": "intimate",
    "background": "tavern_interior.scene_bg.night",
@@ -8510,7 +8354,8 @@
       }
      ],
      "hidden_if_locked": true,
-     "next": "s07_aftermath__night_lyria"
+     "next": "s07_aftermath__night_lyria",
+     "role": "accept"
     },
     {
      "id": "overwhelm_night_brom",
@@ -8528,12 +8373,27 @@
       }
      ],
      "hidden_if_locked": true,
-     "next": "s07_aftermath__night_brom"
+     "next": "s07_aftermath__night_brom",
+     "role": "accept"
+    },
+    {
+     "id": "overwhelm_vigil",
+     "text": "裹着毯子靠在池边，听梅莉丝讲三百年前第一次点灯的事。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "maelis",
+       "delta": 3
+      }
+     ],
+     "next": "s07_aftermath__hero_end",
+     "role": "alternate"
     },
     {
      "id": "overwhelm_end",
      "text": "昏睡过去。",
-     "next": "s07_aftermath__hero_end"
+     "next": "s07_aftermath__hero_end",
+     "role": "refuse"
     }
    ],
    "consent": true,
@@ -8548,7 +8408,7 @@
     "path_hero"
    ],
    "beat": "nsfw_ward_rite",
-   "afterglow": [
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -8928,77 +8788,8 @@
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "金币撒了一地。他把你按在软榻上，你又把他翻过来压在金币上，硬币硌得他笑出声，笑声又变成了别的声音。\n你们像在分赃——谁也不让谁，谁都想多拿一点。他咬你，你按住他的手腕让他别动；他骂你，你用吻堵他的嘴。弯刀一直挂在软榻边，冰凉地贴着你的小腿，提醒你这是一个随时可能捅你一刀的男人。这让一切都更烫了。",
-   "next": "s07_aftermath__villain_pact__2"
-  },
-  {
-   "id": "s07_aftermath__villain_pact__2",
-   "type": "intimate",
-   "speaker": "rhaedric",
-   "portrait": "rhaedric.portrait",
-   "background": "tavern_interior.scene_bg.night",
-   "text": "……好。你是我的了。我也是你的。在我们其中一个卖掉另一个之前。",
-   "choices": [
-    {
-     "id": "pact_night_lyria",
-     "text": "莉瑞娅在楼梯口等你，没说话。",
-     "requires": [
-      {
-       "kind": "in_party",
-       "companion": "lyria"
-      },
-      {
-       "kind": "relationship",
-       "npc": "lyria",
-       "op": ">=",
-       "value": 10
-      },
-      {
-       "kind": "not_flag",
-       "flag": "lyria_betrayed"
-      }
-     ],
-     "hidden_if_locked": true,
-     "next": "s07_aftermath__night_lyria"
-    },
-    {
-     "id": "pact_night_brom",
-     "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
-     "requires": [
-      {
-       "kind": "in_party",
-       "companion": "brom"
-      },
-      {
-       "kind": "relationship",
-       "npc": "brom",
-       "op": ">=",
-       "value": 10
-      }
-     ],
-     "hidden_if_locked": true,
-     "next": "s07_aftermath__night_brom"
-    },
-    {
-     "id": "pact_end",
-     "text": "在金币堆里睡去。",
-     "next": "s07_aftermath__villain_end"
-    }
-   ],
-   "consent": true,
-   "participants": [
-    "pc",
-    "rhaedric"
-   ],
-   "tags": [
-    "criminal_lovers",
-    "power_play",
-    "rough",
-    "elf_partner",
-    "mutual_dominance",
-    "path_villain"
-   ],
-   "beat": "nsfw_villain_pact",
-   "afterglow": [
+   "next": "s07_aftermath__villain_pact__2",
+   "effects": [
     {
      "kind": "stat",
      "stat": "stamina",
@@ -9047,6 +8838,95 @@
      "value": true
     }
    ]
+  },
+  {
+   "id": "s07_aftermath__villain_pact__2",
+   "type": "intimate",
+   "speaker": "rhaedric",
+   "portrait": "rhaedric.portrait",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "……好。你是我的了。我也是你的。在我们其中一个卖掉另一个之前。",
+   "choices": [
+    {
+     "id": "pact_night_lyria",
+     "text": "莉瑞娅在楼梯口等你，没说话。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "lyria"
+      },
+      {
+       "kind": "relationship",
+       "npc": "lyria",
+       "op": ">=",
+       "value": 10
+      },
+      {
+       "kind": "not_flag",
+       "flag": "lyria_betrayed"
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__night_lyria",
+     "role": "accept"
+    },
+    {
+     "id": "pact_night_brom",
+     "text": "布洛姆扛着斧头靠在你房门上：「说好的。」",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "brom"
+      },
+      {
+       "kind": "relationship",
+       "npc": "brom",
+       "op": ">=",
+       "value": 10
+      }
+     ],
+     "hidden_if_locked": true,
+     "next": "s07_aftermath__night_brom",
+     "role": "accept"
+    },
+    {
+     "id": "pact_ledger",
+     "text": "坐起来，借着烛光和雷德里克把第二章的分账一笔笔算清楚。",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "rhaedric",
+       "delta": 3
+      },
+      {
+       "kind": "gold",
+       "delta": 5
+      }
+     ],
+     "next": "s07_aftermath__villain_end",
+     "role": "alternate"
+    },
+    {
+     "id": "pact_end",
+     "text": "在金币堆里睡去。",
+     "next": "s07_aftermath__villain_end",
+     "role": "refuse"
+    }
+   ],
+   "consent": true,
+   "participants": [
+    "pc",
+    "rhaedric"
+   ],
+   "tags": [
+    "criminal_lovers",
+    "power_play",
+    "rough",
+    "elf_partner",
+    "mutual_dominance",
+    "path_villain"
+   ],
+   "beat": "nsfw_villain_pact"
   },
   {
    "id": "s07_aftermath__villain_pact_tease",
@@ -9155,7 +9035,30 @@
    "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "她抱着鲁特琴坐在你床边，弹了一首没有词的曲子。弹到一半，琴被放到了地上。",
-   "next": "s07_aftermath__night_lyria__2"
+   "next": "s07_aftermath__night_lyria__2",
+   "effects": [
+    {
+     "kind": "relationship",
+     "npc": "lyria",
+     "delta": 15
+    },
+    {
+     "kind": "stat",
+     "stat": "stamina",
+     "delta": -3
+    },
+    {
+     "kind": "modifier",
+     "target": "pc",
+     "modifier": {
+      "id": "afterglow",
+      "key": "check.all",
+      "label": "余韵",
+      "duration": "long_rest",
+      "value": 1
+     }
+    }
+   ]
   },
   {
    "id": "s07_aftermath__night_lyria__2",
@@ -9210,26 +9113,21 @@
   },
   {
    "id": "s07_aftermath__night_lyria__5",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "窗外的结界灯，一夜都没有暗。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria",
-    "brom"
-   ],
-   "tags": [
-    "romance",
-    "companion",
-    "song",
-    "elf_partner"
-   ],
-   "beat": "nsfw_companion_night",
-   "afterglow": [
+   "next": "s07_aftermath__night_end"
+  },
+  {
+   "id": "s07_aftermath__night_brom",
+   "type": "dialogue",
+   "background": "tavern_interior.scene_bg.night",
+   "text": "他把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。",
+   "next": "s07_aftermath__night_brom__2",
+   "effects": [
     {
      "kind": "relationship",
-     "npc": "lyria",
+     "npc": "brom",
      "delta": 15
     },
     {
@@ -9248,21 +9146,7 @@
       "value": 1
      }
     }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s07_aftermath__night_end"
-    }
    ]
-  },
-  {
-   "id": "s07_aftermath__night_brom",
-   "type": "dialogue",
-   "background": "tavern_interior.scene_bg.night",
-   "text": "他把斧头往墙角一扔，把你往床上一扔，然后自己扑上来，床腿咔嚓一声断了一根。",
-   "next": "s07_aftermath__night_brom__2"
   },
   {
    "id": "s07_aftermath__night_brom__2",
@@ -9310,52 +9194,10 @@
   },
   {
    "id": "s07_aftermath__night_brom__4",
-   "type": "intimate",
+   "type": "dialogue",
    "background": "tavern_interior.scene_bg.night",
    "text": "他很大，很烫，很吵，笑声和别的声音混在一起，隔壁的矮人第四次敲墙。天快亮时，他蜷在你身边，用胡子轻轻蹭你的肩膀。",
-   "consent": true,
-   "participants": [
-    "pc",
-    "lyria",
-    "brom"
-   ],
-   "tags": [
-    "companion",
-    "size_difference",
-    "playful",
-    "loud"
-   ],
-   "beat": "nsfw_companion_night",
-   "afterglow": [
-    {
-     "kind": "relationship",
-     "npc": "brom",
-     "delta": 15
-    },
-    {
-     "kind": "stat",
-     "stat": "stamina",
-     "delta": -3
-    },
-    {
-     "kind": "modifier",
-     "target": "pc",
-     "modifier": {
-      "id": "afterglow",
-      "key": "check.all",
-      "label": "余韵",
-      "duration": "long_rest",
-      "value": 1
-     }
-    }
-   ],
-   "choices": [
-    {
-     "id": "continue",
-     "text": "继续",
-     "next": "s07_aftermath__night_end"
-    }
-   ]
+   "next": "s07_aftermath__night_end"
   },
   {
    "id": "s07_aftermath__night_end",

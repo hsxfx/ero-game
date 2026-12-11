@@ -298,21 +298,20 @@ function compileNode(scene, node) {
     last.type = 'end';
     last.tags = [node.end];
   }
-  if (node.nsfw) {
+  // Only nsfw nodes that offer a real choice become runtime intimate (proposal) nodes; single-path
+  // aftermath nodes stay dialogue. The scene's own effects apply on entry either way.
+  if (node.nsfw && (node.choices?.length ?? 0) >= 2) {
     const beat = nsfwBeats.get(node.nsfw.beat);
     last.type = 'intimate';
     last.consent = true;
     last.participants = ['pc', ...beat.partners];
     last.tags = [...new Set([...(node.nsfw.tags ?? []), beat.path === 'any' ? null : `path_${beat.path}`].filter(Boolean))];
     last.beat = node.nsfw.beat;
-    if (onEnter.length) last.afterglow = onEnter;
-    if (!last.choices) {
-      last.choices = [{ id: 'continue', text: CONTINUE, next: last.next }];
-      delete last.next;
-    }
-  } else if (onEnter.length) {
-    head.effects = onEnter;
+    node.choices.forEach((ch, i) => {
+      if (ch.role) last.choices[i].role = ch.role;
+    });
   }
+  if (onEnter.length) head.effects = onEnter;
   if (refs.size) head.rules_refs = [...refs];
   nodesOut.push(...out);
 }

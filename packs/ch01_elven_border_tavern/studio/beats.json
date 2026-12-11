@@ -1,10 +1,10 @@
 {
   "chapter": "ch01_elven_border_tavern",
-  "summary": "人类（或人类外观的炼狱血统）旅人走进精灵边陲小镇荆幕镇的银枝酒馆。母灯的灯芯石被盗：守灯人梅莉丝与腐败副官雷德里克同时向你开价。道德骰在首秀事件与钩子处决定你成为英雄还是恶徒；两线各有专属伙伴走向、引导战、成人向场景与结局。",
+  "summary": "人类（或人类外观的炼狱血统）旅人走进精灵边陲小镇荆幕镇的银枝酒馆。母灯的灯芯石被盗：守灯人梅莉丝与腐败统领雷德里克同时向你开价。道德骰在首秀事件与钩子处决定你成为英雄还是恶徒；两线各有专属伙伴走向、引导战、成人向场景与结局。",
   "paths": [
     {
       "id": "hero",
-      "summary": "追回灯芯石，揭发腐败副官，母灯复明。",
+      "summary": "追回灯芯石，揭发腐败统领，母灯复明。",
       "commit": "chk_hook_maelis good/grey，或 chk_hook_rhaedric good（卧底）→ flag path=hero",
       "locks": [
         "nsfw_villain_pact",
@@ -54,7 +54,7 @@
       "order": 15,
       "kind": "branch",
       "title": "边门共谋",
-      "summary": "向腐败副官递钱示好。道德骰决定你是临阵收手、只是行贿，还是被雷德里克相中。",
+      "summary": "向腐败统领递钱示好。道德骰决定你是临阵收手、只是行贿，还是被雷德里克相中。",
       "scene": "s01_border_gate",
       "required": false,
       "path": "any",
@@ -144,7 +144,7 @@
       "order": 40,
       "kind": "hook",
       "title": "钩子：灯芯石",
-      "summary": "母灯灯芯石被盗。梅莉丝（守灯人）与雷德里克（腐败副官）同时向你开价——这是本章道德线的锁定点。恶名≥25 关闭梅莉丝，声望≥25 关闭雷德里克。",
+      "summary": "母灯灯芯石被盗。梅莉丝（守灯人）与雷德里克（腐败统领）同时向你开价——这是本章道德线的锁定点。恶名≥25 关闭梅莉丝，声望≥25 关闭雷德里克。",
       "scene": "s02_common_room",
       "required": true,
       "path": "any"
@@ -173,7 +173,7 @@
       "id": "b09_hook_rhaedric",
       "order": 42,
       "kind": "branch",
-      "title": "钩子分支：副官的生意",
+      "title": "钩子分支：统领的生意",
       "summary": "进包厢听雷德里克开价。道德骰决定你坚定入伙、为钱勉强入伙，还是假意答应、实为卧底。",
       "scene": "s02_common_room",
       "required": true,
@@ -355,7 +355,7 @@
       "skill": "insight",
       "dc": 13,
       "scene": "s01_border_gate",
-      "stakes": "[洞察] 盯着副官的钱袋：「那袋子里的黑布，是护林费的收据吗？」"
+      "stakes": "[洞察] 盯着统领的钱袋：「那袋子里的黑布，是护林费的收据吗？」"
     },
     {
       "id": "chk_gate_bloodline",
@@ -380,7 +380,7 @@
         "weight": 1,
         "lean": "evil"
       },
-      "stakes": "[欺瞒·道德骰] 把五枚银币叠在掌心，越过队长直接递给副官，冲她眨眨眼：「我们是同一种人。」"
+      "stakes": "[欺瞒·道德骰] 把五枚银币叠在掌心，越过队长直接递给统领，冲她眨眨眼：「我们是同一种人。」"
     },
     {
       "id": "chk_rumor_insight",
@@ -630,7 +630,7 @@
     {
       "id": "suspects_deputy",
       "default": false,
-      "meaning": "边门洞察成功：注意到副官钱袋里的黑布"
+      "meaning": "边门洞察成功：注意到统领钱袋里的黑布"
     },
     {
       "id": "bloodline_stirred",
@@ -931,6 +931,16 @@
       "id": "rhaedric_lover",
       "default": false,
       "meaning": "与雷德里克结为共犯情人"
+    },
+    {
+      "id": "brom_wager_waived",
+      "default": false,
+      "meaning": "赢了赌局却把赌账一笔勾销"
+    },
+    {
+      "id": "knows_cellar_count",
+      "default": false,
+      "meaning": "瑟拉透露：今晚地窖里有四个走私贩子"
     }
   ],
   "relationships": [
