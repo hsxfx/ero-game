@@ -2764,6 +2764,102 @@
       "adult_verified": true,
       "notes": "Round 22: worried expression from the redesigned portrait",
       "label": "阿尔蒂娜（担忧）"
+    },
+    {
+      "id": "aldina_fallen.full",
+      "subject": "aldina_fallen",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__full__v1.jpg",
+      "size": [
+        1296,
+        1728
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken (evil route) palette shift; closed plate, sun medallion pried out, shield sun painted black",
+      "label": "阿尔蒂娜（背誓）"
+    },
+    {
+      "id": "aldina_fallen.portrait",
+      "subject": "aldina_fallen",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken portrait (c2; c1 kept white plate)",
+      "label": "阿尔蒂娜（背誓）"
+    },
+    {
+      "id": "aldina_fallen.portrait.smirk",
+      "subject": "aldina_fallen",
+      "type": "portrait",
+      "variant": "smirk",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__portrait__smirk__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken smirk",
+      "label": "阿尔蒂娜（背誓）（坏笑）"
+    },
+    {
+      "id": "aldina_fallen.portrait.annoyed",
+      "subject": "aldina_fallen",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken annoyed",
+      "label": "阿尔蒂娜（背誓）（不满）"
+    },
+    {
+      "id": "aldina_fallen.portrait.sad",
+      "subject": "aldina_fallen",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken sad",
+      "label": "阿尔蒂娜（背誓）（难过）"
+    },
+    {
+      "id": "aldina_fallen.portrait.determined",
+      "subject": "aldina_fallen",
+      "type": "portrait",
+      "variant": "determined",
+      "status": "selected",
+      "file": "char/aldina_fallen/aldina_fallen__portrait__determined__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "notes": "Round 26: Aldina oathbroken determined",
+      "label": "阿尔蒂娜（背誓）（坚定）"
     }
   ]
 }

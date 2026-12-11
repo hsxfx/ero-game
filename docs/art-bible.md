@@ -116,6 +116,7 @@ plain silhouette, few accessories. Leads get the full expression set
 | Lead | Signature colors | Silhouette hook | Unique piece |
 | --- | --- | --- | --- |
 | `aldina` (main heroine) | White-silver + royal blue + dawn gold | Upward-flaring sunray pauldrons, hip-length ponytail with a streaming gold ribbon, wide blue cape | Perfectly round gold sunburst shield (never kite-shaped), slim gold circlet; extra `bust` slot |
+| `aldina_fallen` (Aldina, evil route) | Blackened gunmetal + wine crimson + tarnished bronze | Same pauldrons, ponytail and cape as `aldina`; black ribbon, torn crimson cape | Same round shield painted black and gouged, sun medallion pried out (empty socket), no circlet; `full`, `portrait` + `smirk`, `annoyed`, `sad`, `determined` |
 | `wren` | Forest green + scarlet | Asymmetric hooded half-cape, long scarlet scarf | Copper oak-leaf hair clip |
 | `nyx` | Black + crimson, violet fire | Huge swept horns with gold rings, bat-wing collar, knee-length hair | Orbiting violet fire-script, floating grimoire |
 | `maelis` | Burgundy + cream + silver | Long velvet gown with sheer bell sleeves and side drape | Silver-branch hairpin (the Silver Branch tavern) |

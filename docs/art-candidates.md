@@ -311,3 +311,25 @@ the same. References: the heroine's new full, the PC full and the location's
 | `r23_nyx_contract_night_cg_c1` | **Selected** | Glowing contract scroll, fire-script; both smiling |
 
 All are clothed; suggestive ones are mutual and consensual; all cast are adults.
+
+## Round 26 — Aldina, oathbroken (evil route)
+
+`aldina_fallen` is Aldina after she breaks her oath on the evil route
+(ch05 `fall`, where she tears off her sun medallion). It is a palette shift, not
+a redesign: same face, ponytail, pauldron silhouette, cape and round shield, so
+she still reads as Aldina. White-silver becomes blackened gunmetal, royal blue
+becomes wine crimson, gold becomes tarnished bronze. Her medallion is pried out
+(empty socket), the shield's sun is painted over in black, and a black ribbon
+replaces the gold one. Wired on the ch05 beats after the fall: `fall`,
+`fall_night`, `fall_bound`, `fall_kneel`. The branches where she takes the sun
+back and leaves (`fall_sees`, `fall_refused`) keep her normal portrait.
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `r26_aldina_fallen_full_c1` | Rejected | Torn-off medallion drawn as a hole in the breastplate showing skin; shield sun intact |
+| `r26_aldina_fallen_full_c2` | **Selected** | Closed plate with an empty socket, shield painted black with sword gouges |
+| `r26_aldina_fallen_portrait_c1` | Rejected | Original portrait reference pulled back the white plate and gold medallion |
+| `r26_aldina_fallen_portrait_c2` | **Selected** | Dark plate throughout, cracked empty socket |
+| `r26_aldina_fallen_{smirk,annoyed,sad,determined}_c1` | **Selected** | From the selected portrait; cold eyes kept |
+
+Fully clothed, non-sexual; adult (~30).

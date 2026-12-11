@@ -2214,6 +2214,106 @@
       "note": "round 23 CG redraw for the redesigned heroine",
       "at": "2026-12-11T13:33:10.518Z",
       "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.full",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_full_c2.jpg",
+      "sha256": "c76c52593733efc11540af07b3b948698a1890ff2e797767c66330fea2dfd1c2",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very long golden high ponytail reaching past her hips, now tied with a long black silk ribbon, a few loose strands falling across her face, no circlet, pale blue-grey eyes gone cold and hard, calm neutral, relaxed mouth. Outfit: the corrupted palette shift of her signature design (Aldina after breaking her oath on the evil route): the same armor silhouette with upward-flaring spiked pauldrons, but the plate is blackened gunmetal with tarnished dark bronze filigree instead of white-silver and gold; the breastplate is solid closed plate up to the collar; at its center where her gold sun medallion used to be there is only an empty round metal socket with pry scratches; a deep wine-crimson tabard frayed at the hem; a long wine-crimson cape with a black inner lining, its edge torn; dark chainmail at the joints, black gauntlets, blackened greaves; a longsword with a dulled sunburst crossguard at the hip. her large round shield, its face painted flat black with no sun emblem at all, only crossed sword gouges through the black paint, held at her side. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "round 26 Aldina oathbroken",
+      "at": "2026-12-11T14:00:29.896Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.portrait",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_portrait_c2.jpg",
+      "sha256": "00e8908618ef4bbdf970a66f1fa1d8e763ef12ad827145d03d53322118ba7b77",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Very long golden high ponytail reaching past her hips, now tied with a long black silk ribbon, a few loose strands falling across her face, no circlet, pale blue-grey eyes gone cold and hard, expression: calm neutral, relaxed mouth. Collar of outfit: blackened gunmetal gorget with tarnished bronze filigree, wine-crimson cape with black lining, no circlet, black ribbon in her ponytail. Plain flat pale grey background, no text.",
+      "references": [
+        "char/aldina_fallen/aldina_fallen__full__v1.jpg"
+      ],
+      "note": "round 26",
+      "at": "2026-12-11T14:02:46.913Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.portrait.smirk",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_smirk_c1.jpg",
+      "sha256": "0e443c192c7b3704ac053689d45f61812abf4352d8f594e7a61fe23addd95ba5",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sly confident smirk, one corner of the mouth raised, eyes half-lidded. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina_fallen/aldina_fallen__portrait__v1.jpg"
+      ],
+      "note": "round 26",
+      "at": "2026-12-11T14:03:45.414Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.portrait.annoyed",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_annoyed_c1.jpg",
+      "sha256": "8ed443b93589aeb89650e497b6595eb4160920f5937b881f4c0af436d3a8200d",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina_fallen/aldina_fallen__portrait__v1.jpg"
+      ],
+      "note": "round 26",
+      "at": "2026-12-11T14:03:45.621Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.portrait.sad",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_sad_c1.jpg",
+      "sha256": "3b969aea149878a1befbf032310b04333f0f555147c2469f69eb2888a6bf5cf8",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina_fallen/aldina_fallen__portrait__v1.jpg"
+      ],
+      "note": "round 26",
+      "at": "2026-12-11T14:03:45.817Z",
+      "status": "picked"
+    },
+    {
+      "id": "aldina_fallen.portrait.determined",
+      "file": "/opt/cursor/artifacts/assets/r26_aldina_fallen_determined_c1.jpg",
+      "sha256": "0a4001a0aa82490acaa8453f8abc3c6fd42b460dc4c9fb6890c80203c7bd16be",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: determined, steady focused gaze, jaw set, slight frown of resolve. Clearly grown adult woman around 30 years old: mature adult woman's face around 30 with a defined jaw, strong straight brows and cold hard eyes with faint shadows beneath them, athletic womanly build with broad shoulders and defined waist, calloused sword hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/aldina_fallen/aldina_fallen__portrait__v1.jpg"
+      ],
+      "note": "round 26",
+      "at": "2026-12-11T14:03:45.995Z",
+      "status": "picked"
     }
   ]
 }
