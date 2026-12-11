@@ -113,17 +113,28 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 		dis_src.append("Effect")
 	if c.has_condition("dodging") and ability == "dex":
 		adv_src.append("Dodge")
+	if c.has_condition("restrained") and ability == "dex":
+		dis_src.append("Restrained")
 	var mode := Dice.combine_adv(not adv_src.is_empty(), not dis_src.is_empty())
 	var b := save_bonus(c, ability)
 	var r := dice.d20(mode)
 	c.modifier_total(keys, true)
 	var total: int = r.natural + b.total
+	var parts: Array = b.parts.duplicate()
+	for md in c.modifier_dice(keys):
+		var extra: int = dice.roll(str(md.die)).total
+		total += extra
+		parts.append({"label": "%s %s" % [md.label, md.die], "value": extra})
 	var dc_i := Srd.resolve_dc(dc)
-	# Paralyzed/stunned/unconscious creatures automatically fail STR and DEX saves.
-	var auto_fail := ability in ["str", "dex"] and (c.has_condition("unconscious") or c.has_condition("paralyzed") or c.has_condition("stunned"))
+	# Paralyzed/stunned/unconscious/petrified creatures automatically fail STR and DEX saves.
+	var auto_fail := false
+	if ability in ["str", "dex"]:
+		for cond in ["unconscious", "paralyzed", "stunned", "petrified"]:
+			if c.has_condition(cond):
+				auto_fail = true
 	return {
 		"type": "save", "actor": c.id, "ability": ability, "natural": r.natural, "rolls": r.rolls,
-		"adv": mode, "bonus": b.total, "parts": b.parts, "total": total, "dc": dc_i,
+		"adv": mode, "bonus": b.total, "parts": parts, "total": total, "dc": dc_i,
 		"success": total >= dc_i and not auto_fail, "auto_fail": auto_fail,
 		"rule_refs": ["saving_throws"],
 	}
