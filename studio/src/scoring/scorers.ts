@@ -17,7 +17,7 @@ export function textsOf(value: unknown, out: string[] = []): string[] {
 }
 
 /** Latin words of 3+ letters plus CJK character bigrams, so Chinese text is comparable too. */
-function tokens(s: string): Set<string> {
+export function tokens(s: string): Set<string> {
   const out = new Set<string>();
   for (const w of s.toLowerCase().split(/[^a-z0-9\u4e00-\u9fff]+/)) {
     if (/[\u4e00-\u9fff]/.test(w)) {
@@ -240,7 +240,20 @@ export const contextFit: Scorer = {
   },
 };
 
-export const DEFAULT_SCORERS: Scorer[] = [rulesLegal, coherence, playability, repetition, nsfwDiversity, languageFit, contextFit];
+/** A candidate whose prose is ≥ this share near-copied from the stub draft scores 0 on novelty. */
+export const DRAFT_COPY_LIMIT = 0.5;
+
+/** Writer candidates that hand the stub draft back unchanged lose to ones that actually rewrote it. */
+export const novelty: Scorer = {
+  id: "novelty@1",
+  dimension: "novelty",
+  score(res) {
+    if (res.draft_copy === undefined) return undefined;
+    return Math.max(0, 1 - res.draft_copy / DRAFT_COPY_LIMIT);
+  },
+};
+
+export const DEFAULT_SCORERS: Scorer[] = [rulesLegal, coherence, playability, repetition, nsfwDiversity, languageFit, contextFit, novelty];
 
 export const DEFAULT_WEIGHTS: Record<ScoreDimension, number> = {
   rules_legal: 3,
@@ -250,4 +263,5 @@ export const DEFAULT_WEIGHTS: Record<ScoreDimension, number> = {
   nsfw_diversity: 1.5,
   language: 2,
   context: 1.5,
+  novelty: 3,
 };

@@ -86,7 +86,7 @@ export async function generate(s: Session): Promise<ExportResult> {
     ...(s.llm ? { generators: createLlmGenerators(s.llm), candidatesByKind: { scene: 2, nsfw_beat: 2, art_slot: 1, encounter: 1, creature: 1 } } : {}),
   });
   s.keep = s.result.pack;
-  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet });
+  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: sheet, trace: s.result.trace });
   s.stale = false;
   return s.exported;
 }
@@ -130,7 +130,7 @@ export function editText(s: Session, table: TableName, id: string, path: string,
   setPath(row, path, value);
   markEdited(row);
   s.keep = s.result.pack;
-  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: s.sheet });
+  s.exported = packToFiles(s.result.pack, { existingArt: s.existingArt, beatSheet: s.sheet, trace: s.result.trace });
   return s.exported;
 }
 

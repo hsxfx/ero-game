@@ -6,6 +6,7 @@ import { estimatePack, type PlaytimeEstimate } from "../core/playtime";
 import { languageGate } from "./language-gate";
 import { styleReport } from "./style-report";
 import type { ArtManifest, ArtSlot, Pack } from "../ir/types";
+import type { SlotTrace } from "../generators/contracts";
 import { tableFile } from "../ir/validate";
 import { compileRuntimePack, type CompileOptions } from "../runtime/compile";
 import type { RuntimePack } from "../runtime/types";
@@ -57,6 +58,22 @@ export interface ExportOptions extends CompileOptions {
   existingArt?: ArtManifest;
   /** Beat sheet to store next to the Studio model, so the pack can be reopened and edited. */
   beatSheet?: unknown;
+  /** Pipeline trace; the writer's prose rewrites and rewrite-exhausted rejections go to `style`. */
+  trace?: SlotTrace[];
+}
+
+/** Style-report lines for writer rewrites: fixed on the chosen candidate, or still failing after the last round. */
+export function writerRewriteReport(trace: SlotTrace[]): string[] {
+  const out: string[] = [];
+  for (const s of trace) {
+    for (const c of [...s.candidates, ...(s.rejected ?? [])]) {
+      const chosen = !s.fallback && c.index === s.chosen;
+      if (chosen) for (const r of c.rewrites ?? []) out.push(`writer: ${s.key}#c${c.index} 自动改写已修正 — ${r}`);
+      const left = c.errors.find((e) => /rejected after \d+ rewrite/.test(e));
+      if (left) out.push(`writer: ${s.key}#c${c.index} 改写后仍未通过，未采用 — ${left.replace(/^generator threw: /, "")}`);
+    }
+  }
+  return out;
 }
 
 export interface ExportResult {
@@ -120,7 +137,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
-  return { files, runtime, notes, report, style: [...styleReport(pack), ...intimateProseQa(pack, art.slots).warnings], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
+  return { files, runtime, notes, report, style: [...styleReport(pack), ...intimateProseQa(pack, art.slots).warnings, ...writerRewriteReport(opts.trace ?? [])], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };
 }
 
 export interface StudioModel {

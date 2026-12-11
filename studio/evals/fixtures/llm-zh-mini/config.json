@@ -12,8 +12,10 @@
     },
     "expect_rejected": [
       "write:nsfw_beat:nsfw_backstage_drink_0#c1",
-      "write:scene:sc_fog_arrival#c1",
       "write:scene:sc_lantern_song#c1"
+    ],
+    "expect_rewritten": [
+      "write:scene:sc_fog_arrival#c1"
     ]
   }
 }

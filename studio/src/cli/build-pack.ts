@@ -104,7 +104,7 @@ async function main() {
   if (recorder && llm !== "env" && (recorder.misses.length || recorder.drift.length)) console.warn(`recording: ${recorder.misses.length} missing, ${recorder.drift.length} drifted prompts`);
   if (result.edits.kept.length) console.warn(`kept ${result.edits.kept.length} hand-edited record(s) from ${keepDir}: ${result.edits.kept.join(", ")}`);
   for (const d of result.edits.dropped) console.warn(`warning: hand-edited ${d} dropped: nothing in the beat sheet generates it any more`);
-  const exp = packToFiles(result.pack, { existingArt: out ? readExistingArt(out) : undefined, beatSheet: sheet });
+  const exp = packToFiles(result.pack, { existingArt: out ? readExistingArt(out) : undefined, beatSheet: sheet, trace: result.trace });
   if (out) writeFiles(out, exp.files);
   const zip = arg("zip");
   if (zip) writeFileSync(zip, zipFiles(exp.files, result.pack.manifest.pack_id));

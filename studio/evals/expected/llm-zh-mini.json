@@ -1,7 +1,7 @@
 {
   "fixture": "llm-zh-mini",
   "seed": "fog-1",
-  "digest": "f2e1e5b6cb1d2254",
+  "digest": "213649f602a46292",
   "shape": {
     "slot_keys": [
       "location:fog_docks",
@@ -137,22 +137,21 @@
     },
     "mean_score": {
       "art_slot": 0.909,
-      "branch": 0.997,
+      "branch": 0.998,
       "check": 1,
       "companion": 1,
       "creature": 1,
       "encounter": 0.958,
-      "location": 0.993,
+      "location": 0.994,
       "npc": 0.999,
-      "nsfw_beat": 1,
-      "scene": 0.937
+      "nsfw_beat": 0.979,
+      "scene": 0.935
     },
     "fallbacks": 0,
     "llm": {
-      "calls": 20,
+      "calls": 21,
       "rejected": [
         "nsfw_beat:nsfw_backstage_drink_0#c1",
-        "scene:sc_fog_arrival#c1",
         "scene:sc_lantern_song#c1"
       ]
     }
@@ -260,6 +259,10 @@
     },
     {
       "name": "llm_bad_candidates_rejected",
+      "ok": true
+    },
+    {
+      "name": "llm_rewrites_fixed",
       "ok": true
     },
     {

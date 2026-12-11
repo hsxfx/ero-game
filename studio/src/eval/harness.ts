@@ -31,6 +31,8 @@ export interface FixtureConfig {
     candidates_by_kind?: Partial<Record<SlotKind, number>>;
     /** Call keys whose recorded reply must be rejected by the screens (bad candidates on purpose). */
     expect_rejected?: string[];
+    /** Call keys whose recorded reply fails the screens and is fixed by the writer's rewrite round. */
+    expect_rewritten?: string[];
     /** Minimum share of runtime lines in the pack language (default 0.95). */
     min_language_share?: number;
   };
@@ -158,6 +160,9 @@ export async function runFixture(fx: Fixture, seed: string, opts: Partial<Pipeli
     add("llm_slots_written", fell.length === 0, fell.slice(0, 5).join(", "));
     const expected = (llmCfg.expect_rejected ?? []).map((k) => k.replace(/^[a-z]+:/, "")).sort();
     add("llm_bad_candidates_rejected", expected.every((k) => rejected.includes(k)), `expected ${expected.join(", ")}; got ${rejected.join(", ")}`);
+    const rewritten = res.trace.flatMap((s) => s.candidates.filter((c) => c.valid && c.rewrites?.length).map((c) => `${s.key}#c${c.index}`)).sort();
+    const expectFixed = (llmCfg.expect_rewritten ?? []).map((k) => k.replace(/^[a-z]+:/, "")).sort();
+    add("llm_rewrites_fixed", expectFixed.every((k) => rewritten.includes(k)), `expected ${expectFixed.join(", ")}; got ${rewritten.join(", ") || "none"}`);
     if (sheet.meta.language.startsWith("zh")) {
       const lines = exp.runtime.nodes.flatMap((n) => [n.text ?? "", ...(n.choices ?? []).map((c) => c.text)]).filter((t) => t.replace(/\[[^\]]*\]/g, "").trim().length >= 4);
       const share = lines.filter((t) => cjkRatio(t.replace(/\[[^\]]*\]/g, "")) >= 0.5).length / Math.max(1, lines.length);

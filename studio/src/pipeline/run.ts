@@ -198,7 +198,9 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
     let wsum = 0;
     for (const sc of scorers) {
       if (sc.kinds && !sc.kinds.includes(slot.kind)) continue;
-      const v = Math.max(0, Math.min(1, sc.score(res, ctx, slot)));
+      const raw = sc.score(res, ctx, slot);
+      if (raw === undefined) continue;
+      const v = Math.max(0, Math.min(1, raw));
       scores[sc.dimension] = Math.round(v * 1000) / 1000;
       total += v * weights[sc.dimension];
       wsum += weights[sc.dimension];
@@ -226,7 +228,8 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
           errors = [`generator threw: ${(e as Error).message}`];
         }
         const { scores, total } = errors.length ? { scores: {}, total: 0 } : scoreOf(res, ctx, slot);
-        out.push({ res, t: { index: i, valid: errors.length === 0, errors, scores, total } });
+        const rewrites = (res.notes ?? []).filter((n) => n.startsWith("writer rewrite ")).map((n) => n.slice("writer ".length));
+        out.push({ res, t: { index: i, valid: errors.length === 0, errors, scores, total, ...(rewrites.length ? { rewrites } : {}) } });
       }
       return out;
     };
@@ -235,7 +238,9 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
     const gen = (keepMain ? stubs[slot.kind] : registry[slot.kind]) as SlotGenerator;
     let cands = await run(gen, keepMain ? 1 : Math.max(1, opts.candidatesByKind?.[slot.kind] ?? nCand), "c");
     let fallback = false;
+    let rejected: CandidateTrace[] = [];
     if (!cands.some((c) => c.t.valid) && gen !== stubs[slot.kind]) {
+      rejected = cands.map((c) => c.t);
       cands = await run(stubs[slot.kind] as SlotGenerator, 1, "fallback");
       fallback = true;
     }
@@ -256,7 +261,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
       const l = record as TableRows["locations"];
       facts.push(`${l.id} is called ${textOf(l.name)} (${l.kind}).`);
     }
-    const st: SlotTrace = { key: slot.key, kind: slot.kind, id: slot.id, ...(slot.beat_id ? { beat_id: slot.beat_id } : {}), generator: used.id, candidates: cands.map((c) => c.t), chosen: best.t.index, fallback, ...(keepMain ? { kept: true } : {}) };
+    const st: SlotTrace = { key: slot.key, kind: slot.kind, id: slot.id, ...(slot.beat_id ? { beat_id: slot.beat_id } : {}), generator: used.id, candidates: cands.map((c) => c.t), ...(rejected.length ? { rejected } : {}), chosen: best.t.index, fallback, ...(keepMain ? { kept: true } : {}) };
     trace.push(st);
     opts.onSlot?.(st);
   }
