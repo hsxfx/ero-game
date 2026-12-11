@@ -4,6 +4,43 @@ Style authority for every character and scene asset in ero-game content packs.
 Slot sizes, file naming and prompt templates live in [`art-slots.md`](art-slots.md).
 Candidate history and selection notes live in [`art-candidates.md`](art-candidates.md).
 
+## 中文摘要
+
+本文是 ero-game 所有角色与场景美术的风格依据。下面的英文正文为准，本节只做摘要。出图提示词保持英文（生成器对英文最稳定）；玩家看得到的名字一律用中文别名（见 [`art-slots.md`](art-slots.md) 的 `label` 字段）。
+
+**硬性规则（违反即淘汰）**
+
+1. **只画成年人。** 画面里每个角色都是成年人（18 岁以上，观感 20 岁以上）。每条角色提示词都写明成年特征，每张候选图选用前都要过审核清单。凡是看起来像未成年的图，直接删除，不做修改。
+2. **主角是人类外观。** 默认主角是人类，或外观完全是人类的提夫林混血：圆耳朵、无角、无尾、人类肤色与眼睛，绝不画成精灵。
+3. **不使用第三方 IP。** 不出现官方 D&D／Pathfinder 角色、徽标、设定符号或真实画师名。
+4. **图里不烘焙可读文字。** 招牌只用图形；界面文字由运行时渲染。
+5. **可替换。** 每张图都填一个已声明的槽位；游戏逻辑只引用槽位 id，不引用文件路径。
+
+**风格支柱**
+
+- 日系动画／手游立绘风格，大而有神的眼睛，简洁的鼻和嘴。
+- 线条干净：细而均匀的线稿，形体闭合，剪影简洁。
+- 柔和的“面具式”阴影：平涂底色，加一到两层边缘干净的柔和阴影，再加一道柔和轮廓光。
+- 可爱比例：头部略大、形体圆润、表情温暖。不画 Q 版或超变形身体，也不画显幼的身材。
+
+**比例：可爱与成年的平衡**
+
+可爱靠头部大小和柔和的形体实现，身体始终是成年人。全身立绘的目标是 6–7 头身（6.5 最佳），**下限 6 头身**。生成器常把苗条角色画到 7 头身，可以接受。每个角色至少写两条成年特征：成年体格、成熟的脸部结构（下颌、颧骨）、与年龄相符的细节，以及明确的年龄数字。
+
+**色彩与光照**：角色用柔和、略偏粉彩的饱和度，第一章的点缀色是奶油色加森林绿。背景对比和细节都低于角色，暖色室内光配冷色阴影。
+
+**审核清单（每张候选图都要过）**：成年观感、风格、比例、解剖（手、握持、眼睛）、槽位规格、设定（主角是人类外观，精灵有尖耳）、无文字无水印。
+
+**NSFW 与事件 CG**
+
+- 所有在画面中的角色都是成年人，任何分级都一样。
+- **只画双方自愿的内容。** 黑暗、操控、诱惑、权力游戏等主题可以有，但不画非自愿的性内容，也不暗示。
+- **恶徒线的恶行不带性内容。**
+- `suggestive`／`explicit` 槽位必须标 `consent: true`。
+- 露骨版本在产出前保持 `needed`，运行时先显示非露骨的默认版。
+
+**第一章角色表**见 §5。玩家可见的中文名来自章节数据（`studio/characters`、`studio/items.json` 等），其余（CG 标题、界面）在 `art/labels.json` 中维护。
+
 ## 1. Hard rules (reject on violation)
 
 1. **Adults only.** Every depicted character is an adult (18+, and reads as 20+).
@@ -19,6 +56,9 @@ Candidate history and selection notes live in [`art-candidates.md`](art-candidat
    rendered by the runtime.
 5. **Replaceable.** Every image fills a declared slot (see `art-slots.md`). Nothing
    is referenced by path from game logic; the pack manifest maps slot ids to files.
+6. **Prompts in English, player-visible names in Chinese.** Prompt templates stay
+   English for the generator. Anything a player sees (gallery titles, item and
+   location names) uses the slot's zh-CN `label`, never the snake_case id.
 
 ## 2. Style pillars
 
@@ -89,6 +129,11 @@ Mandatory adult cues (at least two per character, stated in the prompt):
 | `faelan` | Honest gate sergeant (elf) | Adult elven man (looks late 20s), brown warrior braid, silver-green guard armor, oath-engraved shield (no text) |
 | `gorrick` | Smuggler boss (human) | Adult man ~41, bald, iron jaw plate, scarred arms, studded leather |
 | `thalorin` | Gate captain (elf) | Adult elven man (looks ~40), black hair tied back, cold eyes, polished silver-green breastplate |
+| `wren` | Loyal retainer companion (human rogue), recruitable | Adult woman 23, petite but about 7 heads with an adult face; chestnut bob with a thin side braid, hazel eyes, freckles, small fang; brown leather armor under a short forest-green tabard with the PC's crest; twin short swords, hand crossbow |
+| PC crest | Worn by the PC's household (Wren's tabard) | Cream oak leaf over a crossed sword on forest green (matches the PC's cloak); never with text |
+| `bandit`, `thug` | Black Cloth smugglers (human) | Adult men; black cloth headwrap or armband; patched leather (bandit) / studded vest, top knot (thug) |
+| `guard` | Thornveil rank-and-file guard (elf) | Adult elven man; closed-cheek silver-green leaf-crest helmet, chain shirt, spear; no braid (that is Faelan) |
+| `cellar_rat` | Giant cellar rat (beast) | Dog-sized, matted grey-brown fur, red eyes, yellow incisors |
 | `tavern_exterior` | Scene | Timber + pale stone elven inn, curved roof with leaf carvings, crescent-moon-and-cup sign (no text), ivy with lilac flowers, palisade and watchtower, pine forest, dusk |
 | `tavern_interior` | Scene | Living-wood pillars, curved bar with bottles, round tables, stone hearth, lute on small stage, curved stairs, round night windows |
 

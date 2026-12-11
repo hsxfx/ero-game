@@ -16,7 +16,8 @@
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Human, round ears, stubble. ~6.5 heads."
+      "notes": "Human, round ears, stubble. ~6.5 heads.",
+      "label": "旅人"
     },
     {
       "id": "pc_default.bust",
@@ -30,7 +31,8 @@
         1152
       ],
       "prompt_template": "character_bust",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "旅人"
     },
     {
       "id": "pc_default.portrait",
@@ -44,7 +46,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "旅人"
     },
     {
       "id": "pc_default.portrait.smile",
@@ -58,7 +61,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "旅人（微笑）"
     },
     {
       "status": "selected",
@@ -72,7 +76,8 @@
       "id": "pc_default.portrait.surprised",
       "subject": "pc_default",
       "variant": "surprised",
-      "file": "char/pc_default/pc_default__portrait__surprised__v1.jpg"
+      "file": "char/pc_default/pc_default__portrait__surprised__v1.jpg",
+      "label": "旅人（惊讶）"
     },
     {
       "id": "lyria.full",
@@ -87,7 +92,8 @@
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Elf bard-ranger companion. Adult figure and face. ~7 heads (bible range 6-7)."
+      "notes": "Elf bard-ranger companion. Adult figure and face. ~7 heads (bible range 6-7).",
+      "label": "莉瑞娅"
     },
     {
       "id": "lyria.bust",
@@ -101,7 +107,8 @@
         1152
       ],
       "prompt_template": "character_bust",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "莉瑞娅"
     },
     {
       "status": "selected",
@@ -115,7 +122,8 @@
       "id": "lyria.portrait",
       "subject": "lyria",
       "variant": "neutral",
-      "file": "char/lyria/lyria__portrait__v1.jpg"
+      "file": "char/lyria/lyria__portrait__v1.jpg",
+      "label": "莉瑞娅"
     },
     {
       "id": "lyria.portrait.smile",
@@ -129,7 +137,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "莉瑞娅（微笑）"
     },
     {
       "id": "lyria.portrait.blush",
@@ -143,7 +152,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "莉瑞娅（害羞）"
     },
     {
       "status": "selected",
@@ -157,7 +167,8 @@
       "id": "lyria.portrait.annoyed",
       "subject": "lyria",
       "variant": "annoyed",
-      "file": "char/lyria/lyria__portrait__annoyed__v1.jpg"
+      "file": "char/lyria/lyria__portrait__annoyed__v1.jpg",
+      "label": "莉瑞娅（不满）"
     },
     {
       "id": "tavern_exterior.scene_bg",
@@ -171,7 +182,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆"
     },
     {
       "id": "tavern_exterior.scene_bg.night",
@@ -185,7 +197,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆（夜）"
     },
     {
       "id": "tavern_interior.scene_bg",
@@ -199,7 +212,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆大堂"
     },
     {
       "id": "maelis.full",
@@ -213,7 +227,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝"
     },
     {
       "id": "maelis.portrait",
@@ -227,7 +242,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝"
     },
     {
       "id": "maelis.portrait.smile",
@@ -241,7 +257,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝（微笑）"
     },
     {
       "id": "maelis.portrait.blush",
@@ -255,7 +272,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝（害羞）"
     },
     {
       "id": "sera.full",
@@ -269,7 +287,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉"
     },
     {
       "id": "sera.portrait",
@@ -283,7 +302,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉"
     },
     {
       "id": "sera.portrait.smile",
@@ -297,7 +317,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉（微笑）"
     },
     {
       "id": "sera.portrait.blush",
@@ -311,7 +332,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉（害羞）"
     },
     {
       "id": "aldina.full",
@@ -325,7 +347,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜"
     },
     {
       "id": "aldina.portrait",
@@ -339,7 +362,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜"
     },
     {
       "id": "aldina.portrait.smile",
@@ -353,7 +377,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜（微笑）"
     },
     {
       "id": "aldina.portrait.blush",
@@ -367,7 +392,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜（害羞）"
     },
     {
       "id": "nyx.full",
@@ -381,7 +407,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝"
     },
     {
       "id": "nyx.portrait",
@@ -395,7 +422,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝"
     },
     {
       "id": "nyx.portrait.smile",
@@ -409,7 +437,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝（微笑）"
     },
     {
       "id": "nyx.portrait.blush",
@@ -423,7 +452,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝（害羞）"
     },
     {
       "id": "brom.full",
@@ -437,7 +467,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特"
     },
     {
       "id": "brom.portrait",
@@ -451,7 +482,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特"
     },
     {
       "id": "oswin.full",
@@ -465,7 +497,8 @@
         1152
       ],
       "prompt_template": "character_full",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "奥斯温"
     },
     {
       "id": "oswin.portrait",
@@ -479,7 +512,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "奥斯温"
     },
     {
       "id": "rhaedric.full",
@@ -494,7 +528,8 @@
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
-      "notes": "Provisional: ~8 heads and denser detail than the bible; re-roll pending."
+      "notes": "Provisional: ~8 heads and denser detail than the bible; re-roll pending.",
+      "label": "雷德里克统领"
     },
     {
       "id": "rhaedric.portrait",
@@ -508,7 +543,8 @@
         1024
       ],
       "prompt_template": "character_portrait",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "雷德里克统领"
     },
     {
       "id": "arrival.cg",
@@ -528,7 +564,8 @@
       "cast": [
         "pc_default",
         "maelis"
-      ]
+      ],
+      "label": "初到银枝"
     },
     {
       "id": "first_fight.cg",
@@ -548,7 +585,8 @@
       "cast": [
         "pc_default",
         "lyria"
-      ]
+      ],
+      "label": "地窖初战"
     },
     {
       "id": "heroic_oath.cg",
@@ -568,7 +606,8 @@
       "cast": [
         "pc_default",
         "aldina"
-      ]
+      ],
+      "label": "晨光之誓"
     },
     {
       "id": "evil_bargain.cg",
@@ -588,7 +627,8 @@
       "cast": [
         "pc_default",
         "rhaedric"
-      ]
+      ],
+      "label": "暗巷交易"
     },
     {
       "id": "sera_dance.cg",
@@ -608,7 +648,8 @@
       "cast": [
         "sera"
       ],
-      "consent": true
+      "consent": true,
+      "label": "舞台之舞"
     },
     {
       "id": "nyx_pact.cg",
@@ -628,7 +669,8 @@
       "cast": [
         "nyx"
       ],
-      "consent": true
+      "consent": true,
+      "label": "余烬契约"
     },
     {
       "id": "lyria_campfire.cg",
@@ -650,7 +692,8 @@
         "pc_default",
         "lyria"
       ],
-      "notes": "Romance payoff at the campfire after the first fight. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+      "notes": "Romance payoff at the campfire after the first fight. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "label": "营火之夜"
     },
     {
       "id": "lyria_campfire.cg.explicit",
@@ -667,7 +710,8 @@
         "pc_default",
         "lyria"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "label": "营火之夜（完整版）"
     },
     {
       "id": "sera_backroom.cg",
@@ -689,7 +733,8 @@
         "pc_default",
         "sera"
       ],
-      "notes": "Follows sera_dance; playful tease. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+      "notes": "Follows sera_dance; playful tease. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "label": "后台"
     },
     {
       "id": "sera_backroom.cg.explicit",
@@ -706,7 +751,8 @@
         "pc_default",
         "sera"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "label": "后台（完整版）"
     },
     {
       "id": "maelis_after_hours.cg",
@@ -728,7 +774,8 @@
         "pc_default",
         "maelis"
       ],
-      "notes": "Slow, warm, older-partner romance after closing. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+      "notes": "Slow, warm, older-partner romance after closing. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "label": "打烊之后"
     },
     {
       "id": "maelis_after_hours.cg.explicit",
@@ -745,7 +792,8 @@
         "pc_default",
         "maelis"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "label": "打烊之后（完整版）"
     },
     {
       "id": "aldina_vigil_night.cg",
@@ -767,7 +815,8 @@
         "pc_default",
         "aldina"
       ],
-      "notes": "Follows heroic_oath; tender, devoted. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+      "notes": "Follows heroic_oath; tender, devoted. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "label": "晨曦守夜"
     },
     {
       "id": "aldina_vigil_night.cg.explicit",
@@ -784,7 +833,8 @@
         "pc_default",
         "aldina"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "label": "晨曦守夜（完整版）"
     },
     {
       "id": "nyx_pact_sealed.cg",
@@ -806,7 +856,8 @@
         "pc_default",
         "nyx"
       ],
-      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Non-explicit default; runtime falls back to it while the explicit variant is needed."
+      "notes": "Follows nyx_pact; consensual power-play, Nyx dominant. Non-explicit default; runtime falls back to it while the explicit variant is needed.",
+      "label": "契约之夜"
     },
     {
       "id": "nyx_pact_sealed.cg.explicit",
@@ -823,7 +874,8 @@
         "pc_default",
         "nyx"
       ],
-      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected."
+      "notes": "Explicit art comes from another pipeline and passes the art-bible checklist (adults only, consensual only) before selected.",
+      "label": "契约之夜（完整版）"
     },
     {
       "id": "heroic_duel.cg",
@@ -845,7 +897,8 @@
         "aldina",
         "rhaedric"
       ],
-      "notes": "Heroic-path climax on the burning palisade."
+      "notes": "Heroic-path climax on the burning palisade.",
+      "label": "烈焰栅栏之决"
     },
     {
       "id": "evil_raid.cg",
@@ -866,7 +919,8 @@
         "pc_default",
         "rhaedric"
       ],
-      "notes": "Evil path: tax raid on a village. Non-sexual villainy."
+      "notes": "Evil path: tax raid on a village. Non-sexual villainy.",
+      "label": "夜袭征税"
     },
     {
       "id": "border_street.scene_bg",
@@ -879,7 +933,8 @@
         1920,
         1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "label": "边陲街道"
     },
     {
       "id": "forest_edge.scene_bg",
@@ -892,7 +947,8 @@
         1920,
         1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "label": "林缘"
     },
     {
       "id": "inn_room.scene_bg",
@@ -905,7 +961,8 @@
         1920,
         1080
       ],
-      "prompt_template": "scene_bg"
+      "prompt_template": "scene_bg",
+      "label": "客房"
     },
     {
       "id": "title_screen.ui",
@@ -919,7 +976,8 @@
         1080
       ],
       "prompt_template": "ui_title",
-      "notes": "Upper center left calm for the logo."
+      "notes": "Upper center left calm for the logo.",
+      "label": "标题画面"
     },
     {
       "id": "dialogue_frame.ui",
@@ -939,7 +997,8 @@
         110,
         70
       ],
-      "notes": "Transparent PNG. Name plate at top-left; nine_slice = left, top, right, bottom px margins."
+      "notes": "Transparent PNG. Name plate at top-left; nine_slice = left, top, right, bottom px margins.",
+      "label": "对话框"
     },
     {
       "id": "icon_d20.ui",
@@ -952,7 +1011,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "二十面骰"
     },
     {
       "id": "icon_moral_die.ui",
@@ -965,7 +1025,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "道德骰"
     },
     {
       "id": "icon_charm.ui",
@@ -978,7 +1039,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "魅力"
     },
     {
       "id": "icon_stamina.ui",
@@ -991,7 +1053,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "体力"
     },
     {
       "id": "icon_reputation.ui",
@@ -1004,7 +1067,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "声望"
     },
     {
       "id": "icon_gold.ui",
@@ -1017,7 +1081,8 @@
         256,
         256
       ],
-      "prompt_template": "ui_icon_sheet"
+      "prompt_template": "ui_icon_sheet",
+      "label": "金币"
     },
     {
       "id": "tamsin.portrait",
@@ -1032,7 +1097,8 @@
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "塔姆辛"
     },
     {
       "id": "faelan.portrait",
@@ -1047,7 +1113,8 @@
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "费兰军士"
     },
     {
       "id": "gorrick.portrait",
@@ -1062,7 +1129,8 @@
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "「铁颚」戈里克"
     },
     {
       "id": "thalorin.portrait",
@@ -1077,7 +1145,8 @@
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "萨洛林队长"
     },
     {
       "id": "vesna.bust",
@@ -1092,7 +1161,8 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "薇丝娜"
     },
     {
       "id": "vesna.portrait",
@@ -1107,7 +1177,8 @@
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
-      "notes": "Requested in studio/art-requests.json (chapter PR #6)."
+      "notes": "Requested in studio/art-requests.json (chapter PR #6).",
+      "label": "薇丝娜"
     },
     {
       "id": "tavern_interior.scene_bg.night",
@@ -1121,7 +1192,8 @@
         1080
       ],
       "prompt_template": "scene_bg_time_variant",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆大堂（夜）"
     },
     {
       "id": "bathhouse.scene_bg",
@@ -1135,7 +1207,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "温泉浴房"
     },
     {
       "id": "ember_dream.scene_bg",
@@ -1149,7 +1222,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "余烬之梦"
     },
     {
       "id": "tavern_cellar.scene_bg",
@@ -1163,7 +1237,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆地窖"
     },
     {
       "id": "thornveil_gate.scene_bg",
@@ -1177,7 +1252,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "荆幕镇边门"
     },
     {
       "id": "tavern_backyard.scene_bg.night",
@@ -1191,7 +1267,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆后院（夜）"
     },
     {
       "id": "tavern_courtyard.scene_bg.night",
@@ -1205,7 +1282,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "银枝酒馆中庭（夜）"
     },
     {
       "id": "tavern_private_room.scene_bg.night",
@@ -1219,7 +1297,8 @@
         1080
       ],
       "prompt_template": "scene_bg",
-      "notes": "Lanczos upscale of the selected 16:9 candidate."
+      "notes": "Lanczos upscale of the selected 16:9 candidate.",
+      "label": "二楼包厢（夜）"
     },
     {
       "id": "lyria.portrait.sad",
@@ -1233,7 +1312,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "莉瑞娅（难过）"
     },
     {
       "id": "lyria.portrait.surprised",
@@ -1247,7 +1327,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "莉瑞娅（惊讶）"
     },
     {
       "id": "maelis.portrait.annoyed",
@@ -1261,7 +1342,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝（不满）"
     },
     {
       "id": "maelis.portrait.sad",
@@ -1275,7 +1357,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝（难过）"
     },
     {
       "id": "maelis.portrait.surprised",
@@ -1289,7 +1372,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "梅莉丝（惊讶）"
     },
     {
       "id": "sera.portrait.annoyed",
@@ -1303,7 +1387,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉（不满）"
     },
     {
       "id": "sera.portrait.sad",
@@ -1317,7 +1402,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉（难过）"
     },
     {
       "id": "sera.portrait.surprised",
@@ -1331,7 +1417,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "瑟拉（惊讶）"
     },
     {
       "id": "aldina.portrait.annoyed",
@@ -1345,7 +1432,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜（不满）"
     },
     {
       "id": "aldina.portrait.sad",
@@ -1359,7 +1447,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜（难过）"
     },
     {
       "id": "aldina.portrait.surprised",
@@ -1373,7 +1462,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "阿尔蒂娜（惊讶）"
     },
     {
       "id": "nyx.portrait.annoyed",
@@ -1387,7 +1477,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝（不满）"
     },
     {
       "id": "nyx.portrait.sad",
@@ -1401,7 +1492,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝（难过）"
     },
     {
       "id": "nyx.portrait.surprised",
@@ -1415,7 +1507,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "妮克丝（惊讶）"
     },
     {
       "id": "tamsin.portrait.smile",
@@ -1429,7 +1522,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "塔姆辛（微笑）"
     },
     {
       "id": "tamsin.portrait.blush",
@@ -1443,7 +1537,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "塔姆辛（害羞）"
     },
     {
       "id": "tamsin.portrait.annoyed",
@@ -1457,7 +1552,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "塔姆辛（不满）"
     },
     {
       "id": "tamsin.portrait.sad",
@@ -1471,7 +1567,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "塔姆辛（难过）"
     },
     {
       "id": "tamsin.portrait.surprised",
@@ -1485,7 +1582,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "塔姆辛（惊讶）"
     },
     {
       "id": "vesna.portrait.smile",
@@ -1499,7 +1597,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "薇丝娜（微笑）"
     },
     {
       "id": "vesna.portrait.blush",
@@ -1513,7 +1612,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "薇丝娜（害羞）"
     },
     {
       "id": "vesna.portrait.annoyed",
@@ -1527,7 +1627,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "薇丝娜（不满）"
     },
     {
       "id": "vesna.portrait.sad",
@@ -1541,7 +1642,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "薇丝娜（难过）"
     },
     {
       "id": "vesna.portrait.surprised",
@@ -1555,7 +1657,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "薇丝娜（惊讶）"
     },
     {
       "id": "brom.portrait.smile",
@@ -1569,7 +1672,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特（微笑）"
     },
     {
       "id": "brom.portrait.blush",
@@ -1583,7 +1687,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特（害羞）"
     },
     {
       "id": "brom.portrait.annoyed",
@@ -1597,7 +1702,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特（不满）"
     },
     {
       "id": "brom.portrait.sad",
@@ -1611,7 +1717,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特（难过）"
     },
     {
       "id": "brom.portrait.surprised",
@@ -1625,7 +1732,8 @@
         1024
       ],
       "prompt_template": "expression_variant",
-      "adult_verified": true
+      "adult_verified": true,
+      "label": "布洛姆·霍尔特（惊讶）"
     },
     {
       "id": "rhaedric.bust",
@@ -1640,7 +1748,8 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "label": "雷德里克统领"
     },
     {
       "id": "maelis.bust",
@@ -1655,7 +1764,8 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "label": "梅莉丝"
     },
     {
       "id": "brom.bust",
@@ -1670,7 +1780,8 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "label": "布洛姆·霍尔特"
     },
     {
       "id": "sera.bust",
@@ -1685,7 +1796,528 @@
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief."
+      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "label": "瑟拉"
+    },
+    {
+      "id": "wren.full",
+      "subject": "wren",
+      "type": "full",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/wren/wren__full__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_full",
+      "adult_verified": true,
+      "notes": "Loyal retainer companion from PR #15 (companion-wren.json). Petite but about 7 heads with an adult face.",
+      "label": "葳恩"
+    },
+    {
+      "id": "wren.bust",
+      "subject": "wren",
+      "type": "bust",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/wren/wren__bust__v1.jpg",
+      "size": [
+        864,
+        1152
+      ],
+      "prompt_template": "character_bust",
+      "adult_verified": true,
+      "label": "葳恩"
+    },
+    {
+      "id": "wren.portrait",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "label": "葳恩"
+    },
+    {
+      "id": "wren.portrait.smile",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "smile",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__smile__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "葳恩（微笑）"
+    },
+    {
+      "id": "wren.portrait.blush",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "blush",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__blush__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "葳恩（害羞）"
+    },
+    {
+      "id": "wren.portrait.annoyed",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "annoyed",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__annoyed__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "葳恩（不满）"
+    },
+    {
+      "id": "wren.portrait.sad",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "sad",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__sad__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "葳恩（难过）"
+    },
+    {
+      "id": "wren.portrait.surprised",
+      "subject": "wren",
+      "type": "portrait",
+      "variant": "surprised",
+      "status": "selected",
+      "file": "char/wren/wren__portrait__surprised__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "expression_variant",
+      "adult_verified": true,
+      "label": "葳恩（惊讶）"
+    },
+    {
+      "id": "guard.portrait",
+      "subject": "guard",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/guard/guard__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "label": "荆幕卫兵"
+    },
+    {
+      "id": "bandit.portrait",
+      "subject": "bandit",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/bandit/bandit__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "label": "走私喽啰"
+    },
+    {
+      "id": "thug.portrait",
+      "subject": "thug",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/thug/thug__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "label": "走私打手"
+    },
+    {
+      "id": "cellar_rat.portrait",
+      "subject": "cellar_rat",
+      "type": "portrait",
+      "variant": "neutral",
+      "status": "selected",
+      "file": "char/cellar_rat/cellar_rat__portrait__v1.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "prompt_template": "character_portrait",
+      "adult_verified": true,
+      "notes": "Giant rat (beast). adult_verified only records that the art-bible check passed.",
+      "label": "地窖巨鼠"
+    },
+    {
+      "id": "token_ring_party.ui",
+      "subject": "token_ring_party",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/token_ring_party__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui",
+      "notes": "Procedural two-tone ring (PIL); the portrait disc sits inside radius 109.",
+      "label": "我方头像框"
+    },
+    {
+      "id": "token_ring_enemy.ui",
+      "subject": "token_ring_enemy",
+      "type": "ui",
+      "variant": "default",
+      "status": "selected",
+      "file": "ui/token_ring_enemy__ui__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "ui",
+      "notes": "Procedural two-tone ring (PIL); the portrait disc sits inside radius 109.",
+      "label": "敌方头像框"
+    },
+    {
+      "id": "pc_default.token",
+      "subject": "pc_default",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/pc_default/pc_default__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/pc_default/pc_default__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
+      "ring": "party",
+      "label": "旅人"
+    },
+    {
+      "id": "lyria.token",
+      "subject": "lyria",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/lyria/lyria__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/lyria/lyria__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
+      "ring": "party",
+      "label": "莉瑞娅"
+    },
+    {
+      "id": "brom.token",
+      "subject": "brom",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/brom/brom__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/brom/brom__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
+      "ring": "party",
+      "label": "布洛姆·霍尔特"
+    },
+    {
+      "id": "wren.token",
+      "subject": "wren",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/wren/wren__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/wren/wren__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
+      "ring": "party",
+      "label": "葳恩"
+    },
+    {
+      "id": "bandit.token",
+      "subject": "bandit",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/bandit/bandit__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/bandit/bandit__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "走私喽啰"
+    },
+    {
+      "id": "thug.token",
+      "subject": "thug",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/thug/thug__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/thug/thug__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "走私打手"
+    },
+    {
+      "id": "gorrick.token",
+      "subject": "gorrick",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/gorrick/gorrick__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/gorrick/gorrick__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "「铁颚」戈里克"
+    },
+    {
+      "id": "cellar_rat.token",
+      "subject": "cellar_rat",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/cellar_rat/cellar_rat__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/cellar_rat/cellar_rat__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "地窖巨鼠"
+    },
+    {
+      "id": "guard.token",
+      "subject": "guard",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/guard/guard__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/guard/guard__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "荆幕卫兵"
+    },
+    {
+      "id": "faelan.token",
+      "subject": "faelan",
+      "type": "token",
+      "variant": "default",
+      "status": "selected",
+      "file": "char/faelan/faelan__token__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "token_from_portrait",
+      "adult_verified": true,
+      "notes": "Built from char/faelan/faelan__portrait__v1.jpg with ui/token_ring_enemy__ui__v1.png.",
+      "ring": "enemy",
+      "label": "费兰军士"
+    },
+    {
+      "id": "buyer_ledger.icon",
+      "subject": "buyer_ledger",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/buyer_ledger__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "买家账页"
+    },
+    {
+      "id": "guard_badge.icon",
+      "subject": "guard_badge",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/guard_badge__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "门卫队徽"
+    },
+    {
+      "id": "hotspot_door.icon",
+      "subject": "hotspot_door",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/hotspot_door__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "出入口"
+    },
+    {
+      "id": "hotspot_hostile.icon",
+      "subject": "hotspot_hostile",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/hotspot_hostile__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "敌意"
+    },
+    {
+      "id": "hotspot_npc.icon",
+      "subject": "hotspot_npc",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/hotspot_npc__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "交谈"
+    },
+    {
+      "id": "hotspot_object.icon",
+      "subject": "hotspot_object",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/hotspot_object__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "调查"
+    },
+    {
+      "id": "oswin_ledger.icon",
+      "subject": "oswin_ledger",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/oswin_ledger__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "奥斯温的账簿"
+    },
+    {
+      "id": "potion_healing.icon",
+      "subject": "potion_healing",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/potion_healing__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "治疗药水"
+    },
+    {
+      "id": "smuggler_token.icon",
+      "subject": "smuggler_token",
+      "type": "icon",
+      "variant": "default",
+      "status": "selected",
+      "file": "icon/smuggler_token__icon__v1.png",
+      "size": [
+        256,
+        256
+      ],
+      "prompt_template": "icon",
+      "notes": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "label": "黑布信物"
     }
   ]
 }

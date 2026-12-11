@@ -161,3 +161,17 @@ mara → brom) now has the full six-expression portrait set: lyria, maelis,
 sera, aldina, nyx, tamsin, vesna and brom. Skipped per the cast decision:
 ninaril, ilvaine, aerendil, seliel and mara, which the chapter follow-up maps
 onto cast that is already drawn.
+
+## Round 12 — Wren, combat tokens, item and hotspot icons
+
+| Candidate | Verdict | Notes |
+| --- | --- | --- |
+| `wren_full_v1` | **Selected** | Petite but about 7 heads with an adult face; freckles, braid, fang, crest tabard, twin swords, crossbow |
+| `wren_full_v2` | Rejected | Grittier rendering, off the soft house style |
+| `wren_bust_v1`, `wren_portrait_v1`, `wren_portrait_{smile,blush,annoyed,sad,surprised}_v1` | **Selected** | Drawn from the selected full; all six expressions keep the adult face |
+| `guard_portrait_v1` | Rejected | Reads as Faelan (same braid, no helmet) |
+| `guard_portrait_v2`, `bandit_portrait_v1`, `thug_portrait_v1`, `cellar_rat_portrait_v1` | **Selected** | Enemy portraits used as token sources |
+| `token_ring_{party,enemy}_v1` | **Selected** → `token_ring_*.ui` | Procedural two-tone gold / crimson rings |
+| `<subject>.token` ×10 | **Built** with `art.mjs token` | Party: pc_default, lyria, brom, wren. Enemies (every chapter 1 encounter monster): bandit, thug, gorrick, cellar_rat, guard, faelan |
+| `icons_items_v1`, `icon_potion_healing_v1` | **Selected** → 5 item icons | smuggler_token, guard_badge, buyer_ledger, oswin_ledger (from PR #15), potion_healing |
+| `icons_hotspots_v1` | **Selected** → 4 hotspot markers | `hotspot_{npc,object,door,hostile}.icon`, all on a matching gold-rim badge |

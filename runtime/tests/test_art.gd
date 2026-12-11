@@ -95,7 +95,15 @@ func test_cg_slots() -> void:
 	ok(joined.contains("c.cg bad rating lewd"), "rating checked")
 
 
-func test_placeholder_pack_uses_contract() -> void:
+func test_token_and_icon_slots() -> void:
+	var a := _ch01()
+	eq(a.resolve("wren.token").fallback, "exact", "party token resolves")
+	eq(str(a.resolve("cellar_rat.token").slot.get("ring", "")), "enemy", "enemy token ring recorded")
+	eq(a.resolve("potion_healing.icon").fallback, "exact", "item icon resolves")
+	eq(a.resolve("hotspot_door.icon").fallback, "exact", "hotspot icon resolves")
+	eq(a.resolve("maelis.token").fallback, "portrait", "missing token falls back to the portrait")
+	ok(a.texture("guard.token") != null, "token png loads")
+	eq(str(a.resolve("wren.portrait.smile").slot.get("label", "")), "葳恩（微笑）", "zh-CN player-visible label")
 	var r := PackLoader.load_pack(PLACEHOLDER)
 	ok(r.pack != null, "loads")
 	eq(r.warnings, [], "art refs resolve to declared slots")

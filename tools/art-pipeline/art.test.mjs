@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  applyPick, checkPack, fileStem, imageSize, loadPack, nextVersion, parseSlotId, parseTemplates, renderPrompt, slotDir, slotsById,
+  applyLabels, applyPick, checkPack, fileStem, imageSize, loadPack, nextVersion, parseSlotId, parseTemplates, renderPrompt, slotDir, slotsById,
 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -94,6 +94,21 @@ test('picks enforce the art bible gates and move requests into the manifest', ()
   const cg = applyPick(state, { id: 'kiss.cg', file: 'cg/kiss__cg__v1.jpg', size: [1920, 1080], adultVerified: true, consent: true });
   assert.deepEqual([cg.rating, cg.consent, cg.cast], ['suggestive', true, ['lyria']]);
   assert.equal(slotsById(state).size, 2);
+});
+
+test('labels: chapter names win, labels.json fills gaps, variants get a suffix', () => {
+  const dir = tempPack([], [
+    { id: 'lyria.portrait.smile', subject: 'lyria', type: 'portrait', variant: 'smile', status: 'needed' },
+    { id: 'camp.cg', subject: 'camp', type: 'cg', status: 'needed' },
+    { id: 'mystery.icon', subject: 'mystery', type: 'icon', status: 'needed' },
+  ]);
+  mkdirSync(join(dir, 'studio/characters'));
+  writeFileSync(join(dir, 'studio/characters/companion-lyria.json'), JSON.stringify({ id: 'lyria', name: '莉瑞娅' }));
+  writeFileSync(join(dir, 'art/labels.json'), JSON.stringify({ subjects: { lyria: '别名', camp: '营火之夜' }, variants: { smile: '微笑' } }));
+  const state = loadPack(dir, DOCS);
+  assert.deepEqual(applyLabels(state), ['mystery.icon']);
+  assert.deepEqual(state.manifest.slots.map((s) => s.label), ['莉瑞娅（微笑）', '营火之夜', undefined]);
+  assert.match(checkPack(state).warnings.join('\n'), /mystery\.icon: no player-visible name/);
 });
 
 test('CLI: candidate → pick → check round trip on a temp pack', () => {

@@ -5,8 +5,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SCHEMA = 'ero-game.art_slots/1';
-export const TYPES = ['portrait', 'bust', 'full', 'scene_bg', 'cg', 'ui'];
-export const CHARACTER_TYPES = ['portrait', 'bust', 'full'];
+export const TYPES = ['portrait', 'bust', 'full', 'scene_bg', 'cg', 'ui', 'token', 'icon'];
+export const CHARACTER_TYPES = ['portrait', 'bust', 'full', 'token'];
 export const CG_RATINGS = ['sfw', 'suggestive', 'explicit'];
 const BARE_VARIANT = { portrait: 'neutral' };
 
@@ -30,7 +30,7 @@ export function fileStem(id) {
 export function slotDir(id) {
   const { subject, type } = parseSlotId(id);
   if (CHARACTER_TYPES.includes(type)) return `char/${subject}`;
-  return { scene_bg: 'bg', cg: 'cg', ui: 'ui' }[type];
+  return { scene_bg: 'bg', cg: 'cg', ui: 'ui', icon: 'icon' }[type];
 }
 
 /** Next unused v<N> for a slot stem among existing files of a directory. */
@@ -102,6 +102,7 @@ const AUTO_TEMPLATES = ['character_full', 'character_bust', 'character_portrait'
 export function templateFor(slot, selectedIds) {
   if (slot.prompt_template && !AUTO_TEMPLATES.includes(slot.prompt_template)) return slot.prompt_template;
   const { subject, type, variant } = parseSlotId(slot.id);
+  if (type === 'token') return 'token_from_portrait';
   const hasBase = variant && variant !== (BARE_VARIANT[type] ?? 'default') && selectedIds.has(`${subject}.${type}`);
   if (CHARACTER_TYPES.includes(type)) return hasBase ? 'expression_variant' : `character_${type}`;
   if (type === 'scene_bg') return hasBase ? 'scene_bg_time_variant' : 'scene_bg';
@@ -131,8 +132,8 @@ export function renderPrompt(slot, { templates, blocks }, fieldsDoc = {}, byId =
   const selectedIds = new Set([...byId.values()].filter((s) => s.status === 'selected').map((s) => s.id));
   const template = templateFor(slot, selectedIds);
   const body = templates[template];
-  if (!body) throw new Error(`${slot.id}: template ${template} not found in docs/art-slots.md`);
   const { subject, type, variant } = parseSlotId(slot.id);
+  if (!body) return { id: slot.id, template, prompt: null, aspect: null, references: referencesFor(slot, template, byId), missing: [`template:${template}`] };
   const v = variant ?? BARE_VARIANT[type] ?? 'default';
   const fields = {
     ...(fieldsDoc.defaults ?? {}),
@@ -179,6 +180,7 @@ export function loadPack(packDir, docsPath) {
     manifest,
     candidates: read(candidatesPath, { schema: 'ero-game.art_candidates/1', pack_id: manifest.pack_id, candidates: [] }),
     fieldsDoc: read(fieldsPath, {}),
+    labelsDoc: read(join(packDir, 'art/labels.json'), {}),
     templates: parseTemplates(readFileSync(docsPath, 'utf8')),
   };
 }
@@ -252,6 +254,8 @@ export function applyPick(state, { id, file, size, adultVerified = false, consen
   }
   const notes = note ?? prior.notes;
   if (notes) slot.notes = notes;
+  const label = slotLabel(id, subjectLabels(state), state.labelsDoc?.variants);
+  if (label) slot.label = label;
 
   const at = state.manifest.slots.findIndex((s) => s.id === id);
   if (at >= 0) state.manifest.slots[at] = slot;
@@ -263,6 +267,54 @@ export function applyPick(state, { id, file, size, adultVerified = false, consen
     else if (c.status === 'picked') c.status = 'superseded';
   }
   return slot;
+}
+
+/**
+ * Player-visible names per subject: studio characters / monsters / items / locations (chapter data
+ * wins, so writer renames flow through), then art/labels.json for the rest (CGs, UI, extra locations).
+ */
+export function subjectLabels(state) {
+  const out = {};
+  const studio = join(state.packDir, 'studio');
+  const read = (p) => {
+    try {
+      return JSON.parse(readFileSync(p, 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  for (const f of listDir(join(studio, 'characters'))) {
+    const c = read(join(studio, 'characters', f));
+    if (c?.id && c.name) out[c.id] = c.name;
+  }
+  for (const f of listDir(join(studio, 'monsters'))) for (const m of read(join(studio, 'monsters', f))?.monsters ?? []) if (m.id && m.name) out[m.id] ??= m.name;
+  for (const it of read(join(studio, 'items.json'))?.items ?? []) if (it.id && it.name) out[it.id] ??= it.name;
+  for (const l of read(join(studio, 'beats.json'))?.locations ?? []) {
+    const subject = typeof l.art === 'string' ? l.art.split('.')[0] : null;
+    if (subject && l.name) out[subject] ??= l.name;
+  }
+  for (const [k, v] of Object.entries(state.labelsDoc?.subjects ?? {})) out[k] ??= v;
+  return out;
+}
+
+/** `莉瑞娅（微笑）` for variants with a known label; the bare subject name otherwise. */
+export function slotLabel(id, subjects, variants = {}) {
+  const { subject, variant } = parseSlotId(id);
+  const base = subjects[subject];
+  if (!base) return null;
+  return variant && variants[variant] ? `${base}（${variants[variant]}）` : base;
+}
+
+/** Writes `label` on every slot that can be named; returns ids that stay unnamed. */
+export function applyLabels(state) {
+  const subjects = subjectLabels(state);
+  const unnamed = [];
+  for (const s of state.manifest.slots) {
+    const label = slotLabel(s.id, subjects, state.labelsDoc?.variants);
+    if (label) s.label = label;
+    else unnamed.push(s.id);
+  }
+  return unnamed;
 }
 
 /** Removes requests whose slot is already selected in the manifest; returns their ids. */
@@ -310,6 +362,12 @@ export function checkPack(state) {
   }
   const selected = new Set(state.manifest.slots.filter((s) => s.status === 'selected').map((s) => s.id));
   for (const r of state.requests.slots ?? []) if (selected.has(r.id)) warnings.push(`${r.id}: requested but already selected (run pick or drop the request)`);
+  const subjects = subjectLabels(state);
+  for (const s of state.manifest.slots) {
+    const want = slotLabel(s.id, subjects, state.labelsDoc?.variants);
+    if (!want) warnings.push(`${s.id}: no player-visible name (add the subject to art/labels.json)`);
+    else if (s.label !== want) warnings.push(`${s.id}: label ${s.label ?? '(none)'} should be ${want} (run art.mjs labels)`);
+  }
   return { errors, warnings };
 }
 

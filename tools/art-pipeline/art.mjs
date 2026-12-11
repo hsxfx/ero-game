@@ -4,6 +4,8 @@
 //   node tools/art-pipeline/art.mjs prompt    <pack> <slot-id>|--all [--json]
 //   node tools/art-pipeline/art.mjs candidate <pack> <slot-id> <image> [--note text]
 //   node tools/art-pipeline/art.mjs pick      <pack> <slot-id> <image> [--adult-verified] [--consent] [--resize WxH] [--version N] [--note text] [--dry-run]
+//   node tools/art-pipeline/art.mjs token     <pack> <subject> --ring party|enemy
+//   node tools/art-pipeline/art.mjs labels    <pack>
 //   node tools/art-pipeline/art.mjs sync      <pack>
 //   node tools/art-pipeline/art.mjs check     <pack>
 import { execFileSync } from 'node:child_process';
@@ -12,13 +14,16 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  applyPick, canonicalJson, checkPack, dropSelectedRequests, fileStem, findSlot, imageSize, listDir, loadPack, nextVersion,
+  applyLabels, applyPick, canonicalJson, checkPack, dropSelectedRequests, fileStem, findSlot, imageSize, listDir, loadPack, nextVersion,
   openSlots, recordCandidate, renderPrompt, sha256, slotDir, slotsById,
 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DOCS = resolve(here, '../../docs/art-slots.md');
 const UPSCALE = 'lanczos,unsharp=3:3:0.3';
+// 256 px token; the portrait disc (radius `inner`) sits under the ring's inner edge (radius 109).
+// zoom/top: square crop of the portrait (fraction of width, offset from the top) that keeps the face.
+const TOKEN = { size: 256, inner: 111, zoom: 0.72, top: 0.04 };
 
 const argv = process.argv.slice(2);
 const flags = {};
@@ -26,7 +31,7 @@ const pos = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (!a.startsWith('--')) pos.push(a);
-  else if (['--note', '--resize', '--version', '--docs'].includes(a)) flags[a.slice(2)] = argv[++i];
+  else if (['--note', '--resize', '--version', '--docs', '--ring'].includes(a)) flags[a.slice(2)] = argv[++i];
   else flags[a.slice(2)] = true;
 }
 const [cmd, packArg, idArg, imageArg] = pos;
@@ -108,6 +113,50 @@ switch (cmd) {
     if (tmp) rmSync(tmp, { recursive: true, force: true });
     save();
     console.log(`${flags['dry-run'] ? 'would pick' : 'picked'} ${idArg} → art/${rel} ${slot.size.join('x')}`);
+    break;
+  }
+  case 'token': {
+    // token <pack> <subject> --ring party|enemy : round combat token from the subject's selected portrait.
+    const subject = idArg ?? die('token <pack> <subject> --ring <name>');
+    const ring = flags.ring ?? die('--ring party|enemy (the token_ring_<name>.ui slot)');
+    const byId = slotsById(state);
+    const portrait = byId.get(`${subject}.portrait`);
+    const frame = byId.get(`token_ring_${ring}.ui`);
+    if (portrait?.status !== 'selected') die(`${subject}.portrait is not selected`);
+    if (frame?.status !== 'selected') die(`token_ring_${ring}.ui is not selected`);
+    const id = `${subject}.token`;
+    const dir = slotDir(id);
+    const absDir = join(packDir, 'art', dir);
+    const version = flags.version ? Number(flags.version) : nextVersion(listDir(absDir), fileStem(id));
+    const rel = `${dir}/${fileStem(id)}__v${version}.png`;
+    const tmp = mkdtempSync(join(tmpdir(), 'token-'));
+    const out = join(tmp, 'token.png');
+    const { size: d, inner, zoom, top } = TOKEN;
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(packDir, 'art', portrait.file), '-i', join(packDir, 'art', frame.file), '-filter_complex',
+      `[0]crop=iw*${zoom}:iw*${zoom}:(iw-iw*${zoom})/2:ih*${top},scale=${inner * 2}:${inner * 2}:flags=lanczos,format=rgba,` +
+      `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(${inner}-hypot(X-${inner},Y-${inner}),0,1)'[p];` +
+      `color=c=black@0:s=${d}x${d}:d=1,format=rgba[bg];[bg][p]overlay=${d / 2 - inner}:${d / 2 - inner}[b];[b][1]overlay=0:0,format=rgba`,
+      '-frames:v', '1', out]);
+    const buf = readFileSync(out);
+    rmSync(tmp, { recursive: true, force: true });
+    const slot = applyPick(state, {
+      id, file: rel, size: imageSize(buf), adultVerified: portrait.adult_verified === true,
+      note: flags.note ?? `Built from ${portrait.file} with ${frame.file}.`,
+    });
+    slot.prompt_template = 'token_from_portrait';
+    slot.ring = ring;
+    if (!flags['dry-run']) {
+      mkdirSync(absDir, { recursive: true });
+      writeFileSync(join(packDir, 'art', rel), buf);
+    }
+    save();
+    console.log(`${flags['dry-run'] ? 'would build' : 'built'} ${id} → art/${rel} (${ring} ring)`);
+    break;
+  }
+  case 'labels': {
+    const unnamed = applyLabels(state);
+    save();
+    console.log(`labelled ${state.manifest.slots.length - unnamed.length} slot(s)${unnamed.length ? `; unnamed: ${unnamed.join(', ')}` : ''}`);
     break;
   }
   case 'sync': {

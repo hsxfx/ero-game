@@ -2,26 +2,5 @@
   "schema": "ero-game.art_slots/1",
   "pack_id": "ch01_elven_border_tavern",
   "note": "Slots referenced by chapter 1 game data that art/art_slots.json does not provide yet. Same entry shape as the art manifest with status=needed; the art pipeline moves an entry into art/art_slots.json when it selects a file, and pack-lint warns on duplicates.",
-  "slots": [
-    {
-      "id": "wren.portrait",
-      "subject": "wren",
-      "type": "portrait",
-      "status": "needed",
-      "prompt_template": "character_portrait",
-      "description": "葳恩（wren），主角的初始忠诚侍从，成年人类女性，外表二十三岁上下：娇小，栗色短发编一条细辫，榛色大眼睛，鼻梁雀斑，笑时露一颗小虎牙；皮甲外套印主角家徽的短罩衫。可爱、忠心，但面孔与体态明确是成年人。",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    },
-    {
-      "id": "wren.full",
-      "subject": "wren",
-      "type": "full",
-      "status": "needed",
-      "prompt_template": "character_full",
-      "description": "葳恩（wren）全身：成年人类女侍从，娇小但比例明确成年，栗色短发细辫、雀斑；皮甲加家徽短罩衫，腰间双短剑，背手弩，轻快的游荡者站姿。",
-      "adult_verified": false,
-      "notes": "Adult character; must pass the art-bible adult checklist before selection."
-    }
-  ]
+  "slots": []
 }

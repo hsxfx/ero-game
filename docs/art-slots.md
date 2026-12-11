@@ -2,6 +2,54 @@
 
 How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bible.md).
 
+## 中文摘要
+
+本文规定内容包如何声明、命名和引用美术，以英文正文为准。§4 的提示词模板保持英文，供出图使用。玩家看到的名字一律用中文别名，即槽位的 `label` 字段。
+
+**槽位类型**
+
+| 类型 | 用途 | 规格 |
+| --- | --- | --- |
+| `portrait` 头像 | 对话框头像、队伍栏、存档 | 1:1，1024×1024 |
+| `bust` 半身 | 对话立绘 | 3:4，864×1152，头到腰 |
+| `full` 全身 | 全身立绘、角色面板 | 3:4，864×1152，头到脚 |
+| `scene_bg` 背景 | 场景背景，画面中不出现人物 | 16:9，1920×1080 |
+| `cg` 事件图 | 关键剧情、恋爱／成人剧情 | 16:9，1920×1080 |
+| `ui` 界面 | 标题画面、对话框、状态图标、头像框 | 透明 PNG，图标 256×256 |
+| `token` 战斗头像 | 队友与敌人的圆形战斗头像 | 256×256 透明 PNG，由头像自动生成 |
+| `icon` 图标 | 物品图标、地图热点标记 | 256×256 透明 PNG |
+
+**槽位 id 与文件名**
+
+- 槽位 id：`<主体>.<类型>[.<变体>]`，例如 `lyria.portrait.smile`。不带变体的 id 表示该主体的默认图。
+- 文件名：`<主体>__<类型>[__<变体>]__v<N>.<扩展名>`。
+- 游戏数据只引用槽位 id，不写文件路径。
+- 变体分三类：表情（平静、微笑、害羞、不满、难过、惊讶）、服装、时段（如 `night`）。
+
+**缺图回退**：精确变体 → 默认变体 → 头像（仅 `token`）→ 全身图裁切 → 色块占位。运行时不会因缺图崩溃。
+
+**CG 规则**：`suggestive`／`explicit` 必须标 `consent: true`，只画双方自愿的成年人。露骨版本是 `<剧情>.cg.explicit`，产出前保持 `needed`，运行时先显示非露骨版。
+
+**中文别名（`label`）**
+
+- 角色、怪物、物品、地点的名字来自章节数据，写手改名后会自动跟进。
+- CG 标题、界面元素等其余名字维护在 `art/labels.json`。
+- 变体带后缀，例如 `莉瑞娅（微笑）`、`后台（完整版）`。
+
+**流程工具**（§5）：`tools/art-pipeline/art.mjs`
+
+| 命令 | 作用 |
+| --- | --- |
+| `status` | 查看待办 |
+| `prompt` | 用本文模板渲染英文提示词 |
+| `candidate` | 记录候选图 |
+| `pick` | 入库：命名、写入清单、移除需求、写入中文名 |
+| `token` | 生成战斗头像 |
+| `labels` | 更新中文名 |
+| `check` | 校验，CI 运行 |
+
+`key_sheet.py` 负责去掉绿幕并切分图标。
+
 ## 1. Slot types
 
 | Type | Purpose | Aspect | Master size (px) | Framing | Background |
@@ -12,8 +60,12 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `scene_bg` | Location background behind sprites | 16:9 | 1920×1080 target (candidates 1280×720 accepted) | Eye-level, open floor in the center/foreground for sprites | Full scene, **no characters** |
 | `cg` | Event CG for key story beats, including romance/NSFW beats | 16:9 | 1920×1080 (candidates 1280×720 upscaled) | Full illustration, characters in scene, fills the frame (no letterbox/pillarbox) | Full scene |
 | `ui` | Title screen, dialogue frame, icons | any | Title 1920×1080 jpg; frames/icons transparent PNG (icons 256×256) | Frames carry `nine_slice` = [left, top, right, bottom] px | Transparent (generated on #00FF00, keyed) |
+| `token` | Round combat token for party members and enemies | 1:1 | 256×256 transparent PNG | Face disc inside a ring frame (`token_ring_party.ui` / `token_ring_enemy.ui`); built from the portrait | Transparent |
+| `icon` | Inventory items and map hotspot markers | 1:1 | 256×256 transparent PNG | Object centered, ~10% margin | Transparent (generated on #00FF00, keyed) |
 
-Reserved: `icon` (1:1 item/skill; current icons use `ui`).
+Ids: `<item_id>.icon` for items (the `items.json` id), `hotspot_<kind>.icon`
+for map hotspot markers (`npc`, `object`, `door`, plus `hostile`),
+`<subject>.token` for combat tokens. HUD and stat icons stay `icon_<name>.ui`.
 
 ### CG variants
 
@@ -74,10 +126,12 @@ packs/<pack_id>/art/
   art_slots.json            # slot manifest (below)
   prompt_fields.json        # template fields per subject (§5)
   candidates.json           # candidate log written by tools/art-pipeline
+  labels.json               # zh-CN player-visible names not in the chapter data
   char/<subject_id>/...     # portrait / bust / full
   bg/...                    # scene_bg
   cg/...                    # cg
   ui/...                    # ui
+  icon/...                  # icon
 ```
 
 Slot ids referenced by game data: `<subject_id>.<slot>[.<variant>]`, e.g.
@@ -117,6 +171,13 @@ Fields:
 - `file`: relative to `art/`; omitted while `needed`.
 - `adult_verified`: required `true` on every character slot before `selected`.
 - `prompt_template`: key into §4 so candidates can be regenerated.
+- `label`: player-visible name in the pack language (zh-CN), e.g. `莉瑞娅（微笑）`,
+  `营火之夜`. Characters, monsters, items and locations take the name from the
+  chapter data (`studio/characters/*.json`, `studio/monsters/*.json`,
+  `studio/items.json`, `beats.json` locations); everything else comes from
+  `art/labels.json` (`subjects` plus `variants` suffixes). `art.mjs pick` and
+  `art.mjs labels` write it; `check` warns when a slot has none. UI shows the
+  `label`, never the id.
 
 The Studio's `art_slots[]` key-point table exports into this manifest; the
 Runtime only reads this manifest.
@@ -224,6 +285,37 @@ with mask-like soft shadows. No text, no watermark.
 fully clothed, mutual and consensual." · `explicit` → produced outside this
 generator, with the same adult and consent rules (art-bible §6).
 
+### `icon`
+
+Item and map-hotspot icons, generated as a sheet on green and split per cell
+(same keying as `ui`):
+
+```
+Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00
+green background, each icon centered in its cell with a wide margin and no
+overlap. Clean anime game icon style: clean dark outline, flat cel shading
+with two soft shadow tones, small soft highlight, warm fantasy palette, no
+green in the outline. Icons, left to right, top to bottom: {icons}. No text,
+no letters, no numbers, no border around cells.
+```
+
+### `ui`
+
+```
+Fantasy game UI element on a solid pure #00FF00 green background: {element}.
+Clean anime game UI style: clean outline, flat two-tone shading, gold and
+dark wood palette matching the dialogue frame. No text, no letters.
+```
+
+### Combat tokens (`token_from_portrait`)
+
+Tokens are not generated: `art.mjs token <pack> <subject> --ring party|enemy`
+builds `<subject>.token` from the selected `<subject>.portrait` (square crop
+from the top, 72% of the width, as a disc of radius 111 px) under the
+`token_ring_<ring>.ui` frame, as a 256×256 transparent PNG. Re-run it after a
+portrait changes. The runtime falls back to the portrait when a token is
+missing.
+
 ### Species traits (Chapter 1)
 
 | Species | `species_traits` |
@@ -252,8 +344,14 @@ dependencies):
 | `prompt <pack> <id>\|--all [--json]` | Renders the §4 template for a slot: template choice, prompt, aspect, reference images, unfilled fields |
 | `candidate <pack> <id> <image> [--note]` | Logs a candidate (path, sha256, size, prompt, refs) in `art/candidates.json` |
 | `pick <pack> <id> <image> [--adult-verified] [--consent] [--resize WxH] [--version N]` | Copies the image to `art/<dir>/<stem>__v<N>.<ext>` (next free `N`), writes the `selected` slot into `art_slots.json`, drops the request, marks the candidate `picked` |
+| `token <pack> <subject> --ring party\|enemy` | Builds `<subject>.token` from the selected portrait under `token_ring_<ring>.ui` (needs `ffmpeg`) |
+| `labels <pack>` | Writes each slot's zh-CN `label` from the chapter data and `art/labels.json` |
 | `sync <pack>` | Drops requests whose slot is already `selected` |
 | `check <pack>` | Files exist, naming, recorded sizes match the files, `adult_verified` on character art, `consent: true` on non-`sfw` CGs, stale requests (CI runs it) |
+
+`tools/art-pipeline/key_sheet.py` (Pillow) keys a `#00FF00` sheet and splits it
+into 256×256 transparent icons before `pick`:
+`python3 tools/art-pipeline/key_sheet.py sheet.jpg --grid 2x2 --out /tmp/icons --names a,b,c,d`.
 
 `<pack>` is `packs/<pack_id>`. Example round:
 

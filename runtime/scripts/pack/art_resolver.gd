@@ -3,20 +3,21 @@ extends RefCounted
 ## Resolves art slot ids through a pack's `art/art_slots.json` (contract: docs/art-slots.md,
 ## schema "ero-game.art_slots/1"). Game data references slot ids, never file paths.
 ##
-## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg | cg | ui.
+## Slot id: <subject>.<type>[.<variant>], type in portrait | bust | full | scene_bg | cg | ui | token | icon.
 ## A bare id (no variant) means the subject's default for that slot.
-## Fallback order: exact variant -> slot default variant -> `full` of the same subject cropped
-## (bust/portrait only) -> procedural color-block placeholder. Never fails hard.
+## Fallback order: exact variant -> slot default variant -> (token only) the subject's portrait ->
+## `full` of the same subject cropped (bust/portrait/token) -> procedural color-block placeholder.
+## Never fails hard.
 
 const SCHEMA := "ero-game.art_slots/1"
-const TYPES := ["portrait", "bust", "full", "scene_bg", "cg", "ui"]
+const TYPES := ["portrait", "bust", "full", "scene_bg", "cg", "ui", "token", "icon"]
 ## Types that depict characters and so must be adult_verified before selection.
-const CHARACTER_TYPES := ["portrait", "bust", "full", "cg"]
+const CHARACTER_TYPES := ["portrait", "bust", "full", "cg", "token"]
 const CG_RATINGS := ["sfw", "suggestive", "explicit"]
 ## Which variant name counts as "default" per slot type when no bare-id slot exists.
-const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"], "ui": ["default"]}
+const DEFAULT_VARIANTS := {"portrait": ["neutral", "default"], "bust": ["default", "neutral"], "full": ["default"], "scene_bg": ["default"], "cg": ["default"], "ui": ["default"], "token": ["default"], "icon": ["default"]}
 ## Normalized crop rects inside a 3:4 `full` image used as a stand-in.
-const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6)}
+const CROPS := {"portrait": Rect2(0.25, 0.02, 0.5, 0.375), "bust": Rect2(0.1, 0.0, 0.8, 0.6), "token": Rect2(0.3, 0.03, 0.4, 0.3)}
 
 var art_dir := ""
 var manifest := {}
@@ -99,7 +100,7 @@ func _default_slot(subject: String, type: String) -> Dictionary:
 
 
 ## Returns {"path", "slot", "fallback", "crop" (Rect2, normalized; empty when none), "placeholder_color"}.
-## fallback: "exact" | "default" | "crop_full" | "placeholder".
+## fallback: "exact" | "default" | "portrait" (token only) | "crop_full" | "placeholder".
 func resolve(slot_id: String) -> Dictionary:
 	var id := parse_id(slot_id)
 	var out := {"id": slot_id, "path": "", "slot": {}, "fallback": "placeholder", "crop": Rect2(), "placeholder_color": ""}
@@ -112,6 +113,10 @@ func resolve(slot_id: String) -> Dictionary:
 	var d := _default_slot(id.subject, id.type)
 	if not d.is_empty():
 		return _hit(out, d, "default")
+	if id.type == "token":
+		var p := _default_slot(id.subject, "portrait")
+		if not p.is_empty():
+			return _hit(out, p, "portrait")
 	if id.type in CROPS:
 		var f := _default_slot(id.subject, "full")
 		if not f.is_empty():

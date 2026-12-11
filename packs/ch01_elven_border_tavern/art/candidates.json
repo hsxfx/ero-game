@@ -689,6 +689,388 @@
       "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
       "at": "2026-12-11T10:45:53.066Z",
       "status": "picked"
+    },
+    {
+      "id": "wren.full",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_full_v2.jpg",
+      "sha256": "abfad411367e791237b1e0217f8bb9982c6286bc3b45fea0b8ceb812cf3c4a3d",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Chestnut bob with one thin braid at the side, big hazel eyes, freckles across the nose, one small fang visible when smiling, calm neutral, relaxed mouth. Outfit: brown leather armor under a short forest-green tabard bearing the PC's crest (cream oak leaf over a crossed sword, no text), belt with twin short swords at the hips. hand crossbow slung on the back. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "rejected: grittier, less on-style than v1",
+      "at": "2026-12-11T10:57:41.117Z",
+      "status": "candidate"
+    },
+    {
+      "id": "wren.full",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_full_v1.jpg",
+      "sha256": "c5b22cfb28898c702a2345b06324f1711f6554d58614b57443a0b96cb8dd1de2",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Chestnut bob with one thin braid at the side, big hazel eyes, freckles across the nose, one small fang visible when smiling, calm neutral, relaxed mouth. Outfit: brown leather armor under a short forest-green tabard bearing the PC's crest (cream oak leaf over a crossed sword, no text), belt with twin short swords at the hips. hand crossbow slung on the back. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "Loyal retainer companion from PR #15 (companion-wren.json). Petite but about 7 heads with an adult face.",
+      "at": "2026-12-11T10:57:41.197Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.bust",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_bust_v1.jpg",
+      "sha256": "4c6818518de187fffbe16930505a6d46e6cf2f2ce1a03ada1ddf7f09899bb191",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Chestnut bob with one thin braid at the side, big hazel eyes, freckles across the nose, one small fang visible when smiling, expression: calm neutral, relaxed mouth. Outfit: brown leather armor under a short forest-green tabard bearing the PC's crest (cream oak leaf over a crossed sword, no text), belt with twin short swords at the hips. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/wren/wren__full__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.283Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_v1.jpg",
+      "sha256": "d4d922fb2f7e178b62dd9a6a5579bb04042fce19a49b6a8058018e3c17611b97",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Chestnut bob with one thin braid at the side, big hazel eyes, freckles across the nose, one small fang visible when smiling, expression: calm neutral, relaxed mouth. Collar of outfit: forest-green tabard collar over leather armor. Plain flat pale grey background, no text.",
+      "references": [
+        "char/wren/wren__full__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.368Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait.smile",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_smile_v1.jpg",
+      "sha256": "77d35ea02eeeb8303f93e2bdee226bb94028d840d21b0268c9101526e853cef2",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/wren/wren__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.454Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait.blush",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_blush_v1.jpg",
+      "sha256": "fe7c4d8525504b46e693a57f07da831438d93691b2317d3743d0ab4fe0c83a56",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/wren/wren__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.544Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait.annoyed",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_annoyed_v1.jpg",
+      "sha256": "2d72e2dc149c2e0aa9576174e62bd082e49265abe18bdd4e8d9dccd1b4790cb0",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/wren/wren__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.622Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait.sad",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_sad_v1.jpg",
+      "sha256": "f548888cd9ff39b4a35d0b091945d096776bd195ac23e6f21923af723cf828af",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/wren/wren__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:41.710Z",
+      "status": "picked"
+    },
+    {
+      "id": "wren.portrait.surprised",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/wren_portrait_surprised_v1.jpg",
+      "sha256": "d855e09813398b7b062e51137a18773d5497e796707336b630193e775668ce28",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 23 years old: petite but clearly adult proportions about 6.5 heads tall, adult face with defined cheekbones, adult bust and waist. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/wren/wren__portrait__v1.jpg"
+      ],
+      "at": "2026-12-11T10:57:52.462Z",
+      "status": "picked"
+    },
+    {
+      "id": "guard.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/guard_portrait_v1.jpg",
+      "sha256": "50642180c25667e52d4cc4283104c6352e778c4b0cded1f5ea5cb5c358307b61",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature adult face. Round human ears, no horns, no tail, no pointed ears. {hair}, {eyes}, expression: calm neutral, relaxed mouth. Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.",
+      "references": [],
+      "note": "rejected: reads as Faelan (same braid, no helmet)",
+      "at": "2026-12-11T10:57:52.668Z",
+      "status": "candidate"
+    },
+    {
+      "id": "guard.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/guard_portrait_v2.jpg",
+      "sha256": "897f4a5a94c48d99f08640427b00638a46a5dc9a9d7fb3dbb3d545acc0a8e46f",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature adult face. Round human ears, no horns, no tail, no pointed ears. {hair}, {eyes}, expression: calm neutral, relaxed mouth. Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.",
+      "references": [],
+      "note": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "at": "2026-12-11T10:57:52.752Z",
+      "status": "picked"
+    },
+    {
+      "id": "bandit.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/bandit_portrait_v1.jpg",
+      "sha256": "e1e6ad09442f64f3d4ff8fadf4054ffc630c21c3ec03dab3e28bb1e41c4c7470",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature adult face. Round human ears, no horns, no tail, no pointed ears. {hair}, {eyes}, expression: calm neutral, relaxed mouth. Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.",
+      "references": [],
+      "note": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "at": "2026-12-11T10:57:52.833Z",
+      "status": "picked"
+    },
+    {
+      "id": "thug.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/thug_portrait_v1.jpg",
+      "sha256": "ca2c738ad0b57ed36330f5a4405a9c4c10b511abd82f3df681e4b06cd857fb46",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature adult face. Round human ears, no horns, no tail, no pointed ears. {hair}, {eyes}, expression: calm neutral, relaxed mouth. Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.",
+      "references": [],
+      "note": "Enemy portrait (srd-monsters.json); source for the combat token.",
+      "at": "2026-12-11T10:57:52.916Z",
+      "status": "picked"
+    },
+    {
+      "id": "cellar_rat.portrait",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/cellar_rat_portrait_v1.jpg",
+      "sha256": "8400c3a12cec4b8c7cc8273e34b810801ebc82973389482108ada8a4cb594bd3",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Modern anime gacha-game character art. Very clean thin lineart, flat cel shading with two soft shadow tones like clean masks, minimal texture, soft pastel-leaning palette, subtle soft rim light. Cute stylized proportions about 6 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult {gender} around {age} years old: {adult_cues}. Mature adult face. Round human ears, no horns, no tail, no pointed ears. {hair}, {eyes}, expression: calm neutral, relaxed mouth. Collar of outfit: {outfit_collar}. Plain flat pale grey background, no text.",
+      "references": [],
+      "note": "Giant rat (beast). adult_verified only records that the art-bible check passed.",
+      "at": "2026-12-11T10:57:53.003Z",
+      "status": "picked"
+    },
+    {
+      "id": "token_ring_party.ui",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/token_ring_party_v1.png",
+      "sha256": "dbe13395552daf85aa812bef8aecb166552450106e94d009e07ec42c0e8892a2",
+      "size": [
+        256,
+        256
+      ],
+      "template": "ui",
+      "prompt": "Fantasy game UI element on a solid pure #00FF00 green background: {element}. Clean anime game UI style: clean outline, flat two-tone shading, gold and dark wood palette matching the dialogue frame. No text, no letters.",
+      "references": [],
+      "note": "Procedural two-tone ring (PIL); the portrait disc sits inside radius 109.",
+      "at": "2026-12-11T10:58:23.707Z",
+      "status": "picked"
+    },
+    {
+      "id": "token_ring_enemy.ui",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/token_ring_enemy_v1.png",
+      "sha256": "9741130b2d216a6c20acd1cb5b116a139dc2c6ef7d43c6c637358fc9020a495b",
+      "size": [
+        256,
+        256
+      ],
+      "template": "ui",
+      "prompt": "Fantasy game UI element on a solid pure #00FF00 green background: {element}. Clean anime game UI style: clean outline, flat two-tone shading, gold and dark wood palette matching the dialogue frame. No text, no letters.",
+      "references": [],
+      "note": "Procedural two-tone ring (PIL); the portrait disc sits inside radius 109.",
+      "at": "2026-12-11T10:58:23.747Z",
+      "status": "picked"
+    },
+    {
+      "id": "buyer_ledger.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_buyer_ledger_v1.png",
+      "sha256": "687fcff622dbf0fb0469be2f7d22a74a76389bbb7f54cdf1db9115ed98143faa",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:08.031Z",
+      "status": "picked"
+    },
+    {
+      "id": "guard_badge.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_guard_badge_v1.png",
+      "sha256": "9f0a12ea7788d347dd8468e83e0397fc1eb55b356fab519ae0a6d7dd31e47666",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:10.067Z",
+      "status": "picked"
+    },
+    {
+      "id": "hotspot_door.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_hotspot_door_v1.png",
+      "sha256": "b66f8f42b1790f72295973baf050be4b0c44819955edac7a66f0b23cd56852af",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:10.568Z",
+      "status": "picked"
+    },
+    {
+      "id": "hotspot_hostile.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_hotspot_hostile_v1.png",
+      "sha256": "650c7123b0cd5f765d58bd13f3381d24076bb71c1103717cabeb129c31faa0cb",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:11.086Z",
+      "status": "picked"
+    },
+    {
+      "id": "hotspot_npc.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_hotspot_npc_v1.png",
+      "sha256": "f3fc7af75d1d2c67c83ce9e889ffa6c48c5f6a59993a79b1e4d108caf6f074c2",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:11.588Z",
+      "status": "picked"
+    },
+    {
+      "id": "hotspot_object.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_hotspot_object_v1.png",
+      "sha256": "ff4cc32f6446b4af22405844ec3782867e65f2fab67fd40ba456ee92ee3bfbde",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:13.023Z",
+      "status": "picked"
+    },
+    {
+      "id": "oswin_ledger.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_oswin_ledger_v1.png",
+      "sha256": "0fef5347d3374fe6490e89e96f34964178c093908b27ab095fe8d8005ddc73de",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:13.663Z",
+      "status": "picked"
+    },
+    {
+      "id": "potion_healing.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_potion_healing_v1.png",
+      "sha256": "3f479fc0847c0b48deb7abbeaa11c31261b6c90b8b0baf11a3c50870dc5117db",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:15.156Z",
+      "status": "picked"
+    },
+    {
+      "id": "smuggler_token.icon",
+      "file": "/cursor/stores/bc-75515dff-a7b7-45eb-b39b-e67dc185c20d/media/ero-game/candidates/icon_smuggler_token_v1.png",
+      "sha256": "6bdd80c04bb49f9abaf658088fdf078f1881311abda77faf732e751959016c53",
+      "size": [
+        256,
+        256
+      ],
+      "template": "icon",
+      "prompt": "Game UI icon sheet, {grid} grid of separate icons on a solid pure #00FF00 green background, each icon centered in its cell with a wide margin and no overlap. Clean anime game icon style: clean dark outline, flat cel shading with two soft shadow tones, small soft highlight, warm fantasy palette, no green in the outline. Icons, left to right, top to bottom: {icons}. No text, no letters, no numbers, no border around cells.",
+      "references": [],
+      "note": "Keyed from a #00FF00 sheet with tools/art-pipeline/key_sheet.py.",
+      "at": "2026-12-11T11:00:15.978Z",
+      "status": "picked"
     }
   ]
 }

@@ -10,7 +10,7 @@ import type { RtChoice, RtEffect, RtNode, RtOutcome, RtReq, RuntimePack } from "
 import { RUNTIME_COLLECTIONS } from "./types";
 
 /** art_resolver.gd TYPES; a slot of any other type makes the runtime reject art_slots.json. */
-const RESOLVER_ART_TYPES = ["portrait", "bust", "full", "scene_bg", "cg"] as const;
+const RESOLVER_ART_TYPES = ["portrait", "bust", "full", "scene_bg", "cg", "ui", "token", "icon"] as const;
 
 export interface RuntimeReport {
   ok: boolean;

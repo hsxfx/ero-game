@@ -37,7 +37,7 @@
    "properties": {
     "id": {
      "type": "string",
-     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|cg|ui|icon)(\\.[a-z0-9_]+)?$"
+     "pattern": "^[a-z0-9_]+\\.(portrait|bust|full|scene_bg|cg|ui|token|icon)(\\.[a-z0-9_]+)?$"
     },
     "subject": {
      "type": "string",
@@ -51,6 +51,7 @@
       "scene_bg",
       "cg",
       "ui",
+      "token",
       "icon"
      ]
     },
@@ -124,6 +125,14 @@
      "minItems": 4,
      "maxItems": 4,
      "description": "ui only: left, top, right, bottom margins in px"
+    },
+    "label": {
+     "type": "string",
+     "description": "Player-visible name in the pack language (zh-CN), e.g. for the CG gallery; written by tools/art-pipeline from studio names and art/labels.json"
+    },
+    "ring": {
+     "type": "string",
+     "description": "token only: token_ring_<ring>.ui frame the token was built with (party | enemy)"
     }
    },
    "allOf": [

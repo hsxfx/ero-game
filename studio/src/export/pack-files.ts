@@ -41,7 +41,7 @@ export function mergeArtSlots(existing: ArtManifest | undefined, generated: ArtS
 }
 
 /** Slot types runtime/scripts/pack/art_resolver.gd loads; docs/art-slots.md reserves the rest for later packs. */
-export const RUNTIME_ART_TYPES = ["portrait", "bust", "full", "scene_bg", "cg"] as const;
+export const RUNTIME_ART_TYPES = ["portrait", "bust", "full", "scene_bg", "cg", "ui", "token", "icon"] as const;
 export const PENDING_ART_FILE = `${STUDIO_DIR}/art_pending.json`;
 
 const runtimeArt = (s: ArtSlot) => (RUNTIME_ART_TYPES as readonly string[]).includes(s.type);
