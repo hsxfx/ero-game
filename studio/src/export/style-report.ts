@@ -1,6 +1,8 @@
 import { textOf } from "../core/ids";
 import type { Pack, Text } from "../ir/types";
 import { screenStyle } from "../llm/screen";
+import { priorFromRuntime, type PriorChapter } from "../chain/prior";
+import type { RuntimePack } from "../runtime/types";
 
 /** Same player-visible line this many times or more reads as filler. */
 const REPEAT_LIMIT = 3;
@@ -53,6 +55,66 @@ export function styleReport(pack: Pack): string[] {
   }
   for (const [text, where] of seen) {
     if (where.length >= REPEAT_LIMIT) out.push(`style: repeated ×${where.length}: "${text.slice(0, 40)}" (${where.slice(0, 3).join(", ")}${where.length > 3 ? ", …" : ""})`);
+  }
+  return out;
+}
+
+/** Openers this close (character bigrams, names masked) read as the same sentence with new nouns. */
+const OPENER_SIMILARITY = 0.7;
+/** This many beats in a row playing exactly like a run of an earlier chapter is a repeated chapter. */
+const SHAPE_RUN = 3;
+
+function bigrams(t: string): Set<string> {
+  const cs = [...t.replace(/[\s\p{P}]/gu, "")];
+  return new Set(cs.slice(1).map((c, i) => cs[i]! + c));
+}
+
+function similarity(a: string, b: string): number {
+  const x = bigrams(a), y = bigrams(b);
+  if (!x.size || !y.size) return a === b ? 1 : 0;
+  let both = 0;
+  for (const g of x) if (y.has(g)) both++;
+  return both / (x.size + y.size - both);
+}
+
+function longestRun(a: readonly string[], b: readonly string[]): { len: number; at: number; from: number } {
+  let best = { len: 0, at: 0, from: 0 };
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j < b.length; j++) {
+      let k = 0;
+      while (i + k < a.length && j + k < b.length && a[i + k] === b[j + k]) k++;
+      if (k > best.len) best = { len: k, at: i, from: j };
+    }
+  }
+  return best;
+}
+
+/**
+ * Repetition against earlier chapters (the `continues` chain, or packs generated just before): the
+ * same player-visible line, a scene opening on the same sentence with new names, or a run of beats
+ * that play in the same shape and order. Warnings, like the rest of the style report.
+ */
+export function crossChapterReport(runtime: RuntimePack, priors: readonly PriorChapter[]): string[] {
+  if (!priors.length) return [];
+  const now = priorFromRuntime(runtime);
+  const names = [...new Set(runtime.characters.map((c) => c.name ?? "").concat(runtime.chapters.map((c) => c.title ?? "")).filter((n) => [...n].length > 1))]
+    .sort((x, y) => y.length - x.length);
+  const mask = (t: string) => names.reduce((acc, n) => acc.split(n).join("\u0000"), t);
+  const out: string[] = [];
+  for (const p of priors) {
+    const before = new Set(p.lines.filter((l) => [...l].length >= 6));
+    const counts = new Map<string, number>();
+    for (const l of now.lines) if (before.has(l)) counts.set(l, (counts.get(l) ?? 0) + 1);
+    for (const [l, n] of counts) out.push(`style: cross-chapter repeat of ${p.pack_id}${n > 1 ? ` ×${n}` : ""}: "${l.slice(0, 40)}"`);
+    const priorOpeners = p.openers.map(mask);
+    for (const o of now.openers) {
+      if (counts.has(o)) continue;
+      const m = mask(o);
+      const near = priorOpeners.findIndex((q) => similarity(m, q) >= OPENER_SIMILARITY);
+      if (near >= 0) out.push(`style: opener echoes ${p.pack_id}: "${o.slice(0, 30)}" ~ "${p.openers[near]!.slice(0, 30)}"`);
+    }
+    const run = longestRun(now.shapes, p.shapes);
+    if (run.len >= SHAPE_RUN) out.push(`style: beat shapes repeat ${p.pack_id}: ${run.len} beats in a row from beat ${run.at + 1} play like its beats ${run.from + 1}–${run.from + run.len} (${now.shapes.slice(run.at, run.at + run.len).join(", ")})`);
   }
   return out;
 }

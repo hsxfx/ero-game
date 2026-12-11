@@ -55,7 +55,7 @@ export function leastUsedIndex(parts: (i: number) => string[], start: number, co
   return best;
 }
 
-/** Every player-visible line generated so far in this pack (scenes, checks, adult beats, moral tables). */
+/** Every player-visible line generated so far in this pack (scenes, checks, adult beats, moral tables), plus earlier chapters'. */
 export function packCorpus(ctx: InjectedContext): string[] {
   const lang = ctx.constraints.language;
   const t = (x: Text | undefined) => (x === undefined ? "" : textOf(x, lang));
@@ -71,7 +71,7 @@ export function packCorpus(ctx: InjectedContext): string[] {
     out.push(t(n.title), t(n.summary), t(n.refusal.label), t(n.refusal.text), t(n.alternate.label), t(n.alternate.success.text), t(n.alternate.failure.text),
       t(n.outcomes.success.text), t(n.outcomes.failure.text), ...rows(n.moral_die), ...(n.mechanic.approaches ?? []).map((a) => t(a.label)));
   }
-  return out.filter(Boolean);
+  return [...(ctx.prior?.lines ?? []), ...out].filter(Boolean);
 }
 
 /** Start offset for a rotating pool: differs per pack, so chapters don't open with the same lines. */

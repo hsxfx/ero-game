@@ -221,10 +221,13 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       failure: { effects: [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] },
       beat_id: beat.id, srd_rule: `skill_${skill}`,
     });
+    // Approach wordings the pack or an earlier chapter already used are skipped (same partner, same tag, new words).
+    const approachCorpus = packCorpus(ctx);
+    const approachAt = (tag: string, salt: string) => leastUsedIndex((j) => [S.approach(tag, who, j)], poolStart(ctx, `${slot.id}:approach:${salt}`), approachCorpus, 8, (j) => S.approach(tag, who, j));
     const dc = 10 + Math.floor(intensity / 2) + Math.floor((ctx.constraints.level - 1) / 4);
     const mech: NsfwBeat["mechanic"] = { type: mechanic };
     if (mechanic === "check" || mechanic === "contest" || mechanic === "resource") {
-      checks.push({ ...mkCheck(check_id, primary.skill, dc, mechanic === "contest" ? lead : undefined), label: S.approach(tags[0]!, who, hashOf(slot.id)) });
+      checks.push({ ...mkCheck(check_id, primary.skill, dc, mechanic === "contest" ? lead : undefined), label: S.approach(tags[0]!, who, approachAt(tags[0]!, "main")) });
       mech.check_id = check_id;
     }
     if (mechanic === "choice") {
@@ -235,7 +238,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
         checks.push(mkCheck(cid, info.skill, dc - 1 + i * 2));
         return {
           id: `${slot.id}_${String.fromCharCode(97 + i)}`,
-          label: S.approach(t, who, i),
+          label: S.approach(t, who, approachAt(t, `alt${i}`) + i),
           check_id: cid,
           effects: i === 0 ? [{ op: "stat", target: "pc", stat: "stamina", delta: -1 }] : [{ op: "stat", target: "pc", stat: "charm", delta: 1 }],
         };
@@ -320,13 +323,17 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
       chosen.push(maskCast(part));
       return part;
     };
-    const clean = (j: number) => screenIntimate(S.nsfwSuccess(later, j), "failure", { kind, language: lang, textOnly: true }).length === 0;
+    const setting = pickPart(frame.setting, "set");
+    const ask = pickPart(frame.ask, "ask");
+    // The core line must not restate the setting's or the beat's weather or hour (no 「后半夜下起了雨」 under a rainy roof).
+    const scene = `${setting}${ask}${beat.summary}`;
+    const clean = (j: number) => screenIntimate(S.nsfwSuccess(later, j), "failure", { kind, language: lang, textOnly: true }).length === 0 && !S.markerClash(S.nsfwSuccess(later, j), scene);
     let okI = leastUsedIndex((j) => [S.nsfwSuccess("\u0000", j)], poolStart(ctx, `${slot.id}:ok`), outcomeCorpus);
-    for (let k = 0; k < 12 && !clean(okI); k++) okI++;
-    const head = [pickPart(frame.setting, "set"), pickPart(frame.ask, "ask"), S.nsfwSuccess(later, okI)];
+    for (let k = 0; k < 24 && !clean(okI); k++) okI++;
+    const head = [setting, ask, S.nsfwSuccess(later, okI)];
     const join = (parts: string[]) => parts.join(isZh(lang) ? "" : " ");
     chosen.push(maskCast(head[2]!));
-    const cost = (d: string) => corpusNow().filter((c) => c.includes(maskCast(d))).length;
+    const cost = (d: string) => corpusNow().filter((c) => c.includes(maskCast(d))).length + (S.markerClash(d, `${scene}${head[2]}`) ? 1000 : 0);
     const afters = [...frame.after].sort((x, y) => cost(x) - cost(y) || frame.after.indexOf(x) - frame.after.indexOf(y));
     const fits = (t: string) => !screenIntimate(t, "success", { kind, language: lang, textOnly: true }).some((h) => h.severity === "error");
     const compose = (core: string) => afters.map((d) => join([head[0]!, head[1]!, core, d])).find(fits) ?? join([head[0]!, head[1]!, core, afters[0]!]);
@@ -337,7 +344,8 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const mask = (title: string, name: string) => title.split(name).join("\u0000");
     const taken = new Set(ctx.canon.all("nsfw_beats").map((n) => mask(textOf(n.title, lang), n.participants.map((p) => nameOf(ctx, p)).join(S.and))));
     const titles = S.nsfwTitles(tags, who);
-    const title = titles.find((t) => !taken.has(mask(t, who))) ?? titles[0]!;
+    const before = new Set(ctx.prior?.lines ?? []);
+    const title = titles.find((t) => !taken.has(mask(t, who)) && !before.has(t)) ?? titles.find((t) => !taken.has(mask(t, who))) ?? titles[0]!;
     const record: NsfwBeat = {
       id: slot.id,
       beat_id: beat.id,
@@ -444,6 +452,14 @@ export const stubBranch: SlotGenerator<"branch"> = {
     }
     if (!effects.some((e) => e.op === "stat")) effects.push({ op: "stat", target: "pc", stat: m.axis_stat, delta: rng.pick([-5, 5]) });
     const reactions: NonNullable<Branch["companion_reactions"]> = [];
+    // Reaction wordings rotate over the pack, earlier branches and earlier chapters, so a companion doesn't nod the same way twice.
+    const reactCorpus = [...packCorpus(ctx), ...ctx.canon.all("branches").flatMap((b) => (b.companion_reactions ?? []).map((r) => textOf(r.line, ctx.constraints.language)))].filter(Boolean);
+    const reactionLine = (name: string, pos: boolean, cid: string) => {
+      const line = (j: number) => (pos ? S.reactPos(name, j) : S.reactNeg(name, j));
+      const t = line(leastUsedIndex((j) => [line(j)], poolStart(ctx, `${slot.id}:react:${cid}`), reactCorpus, 6, line));
+      reactCorpus.push(t);
+      return t;
+    };
     for (const c of ctx.sheet.companions) {
       const lean = c.leaning ?? "neutral";
       if (lean === "neutral" && option.path === "neutral") continue;
@@ -451,7 +467,7 @@ export const stubBranch: SlotGenerator<"branch"> = {
       reactions.push({
         companion: c.id,
         delta,
-        line: delta > 0 ? S.reactPos(c.name) : S.reactNeg(c.name),
+        line: reactionLine(c.name, delta > 0, c.id),
         ...(delta <= -3 ? { leaves_below: -5 } : {}),
       });
     }

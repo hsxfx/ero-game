@@ -6,6 +6,8 @@
 //   --record <file>       with --llm env: save every reply so the build can be replayed
 //   --keep <pack dir>     keep hand edits from that pack's _studio/model.json (default: the --out pack, if it has one)
 //   --fresh               ignore any previous model; regenerate everything
+//   --after <pack dir>    (repeatable) a chapter built just before this one; its lines, openers and beat shapes are
+//                         avoided and checked like the `continues:` chain's
 //   --playtime <30|45m|1h|off>  target playtime; Studio adds checks and side quests until the estimate reaches it
 //                         (default: the outline's `playtime:`/`时长:` front matter, else 30 minutes)
 // Usage: npm run pack -- --model <pack dir> [--out <dir>] [--zip <file>]
@@ -24,7 +26,7 @@ import { runPipeline } from "../pipeline/run";
 import { STUDIO_DIR } from "../export/pack-files";
 import { validatePack } from "../ir/validate";
 import { applyChain, resolveChain } from "../chain/chain";
-import { arg, readChainSource, readExistingArt, readStudioModel, writeFiles } from "./fs-pack";
+import { arg, argAll, readChainSource, readExistingArt, readPriorChain, readStudioModel, writeFiles } from "./fs-pack";
 
 /** `packs/x`, `packs/x/_studio` or `packs/x/_studio/model.json` → `packs/x`. */
 const packDir = (p: string) => (p.endsWith(".json") ? dirname(dirname(p)) : p.replace(/[/\\]_studio[/\\]?$/, ""));
@@ -74,6 +76,11 @@ async function main() {
       ? await analyzeWithLlm(readFileSync(outline!, "utf8"), client, { seed: Number.parseInt(seed, 36) || 1 })
       : analyzeOutline(readFileSync(outline!, "utf8"));
   const cont = sheet.meta.continues;
+  // Earlier chapters this one must not echo: the `continues` chain, then any `--after <pack dir>` built just before it.
+  const prior = [
+    ...(cont?.source ? readPriorChain(resolve(dirname(sheetPath ?? outline!), cont.source)) : []),
+    ...argAll("after").flatMap((d) => readPriorChain(resolve(d))),
+  ].filter((p, i, all) => all.findIndex((q) => q.pack_id === p.pack_id) === i);
   if (cont?.source && !cont.from_pack) {
     const parent = readChainSource(resolve(dirname(sheetPath ?? outline!), cont.source));
     if (parent && outline && !sheetPath && arg("analyzer") !== "llm") sheet = analyzeOutline(readFileSync(outline, "utf8"), { chain: parent });
@@ -95,7 +102,7 @@ async function main() {
   const keepDir = process.argv.includes("--fresh") ? undefined : arg("keep") ? packDir(arg("keep")!) : out;
   const keep = keepDir ? readStudioModel(keepDir) : undefined;
   const result = await runPipeline(sheet, {
-    seed, candidates: config.candidates ?? 3,
+    seed, candidates: config.candidates ?? 3, prior,
     ...(keep ? { keep } : {}),
     ...(client ? { generators: createLlmGenerators(client), candidatesByKind: config.llm?.candidates_by_kind ?? { scene: 3, nsfw_beat: 3, art_slot: 1, encounter: 1, creature: 1 } } : {}),
     onSlot: (t) => { if (client) console.warn(`slot ${t.key}: ${t.fallback ? "fallback to stub" : `candidate ${t.chosen}`} (${t.candidates.filter((c) => !c.valid).length} rejected)`); },
@@ -104,7 +111,7 @@ async function main() {
   if (recorder && llm !== "env" && (recorder.misses.length || recorder.drift.length)) console.warn(`recording: ${recorder.misses.length} missing, ${recorder.drift.length} drifted prompts`);
   if (result.edits.kept.length) console.warn(`kept ${result.edits.kept.length} hand-edited record(s) from ${keepDir}: ${result.edits.kept.join(", ")}`);
   for (const d of result.edits.dropped) console.warn(`warning: hand-edited ${d} dropped: nothing in the beat sheet generates it any more`);
-  const exp = packToFiles(result.pack, { existingArt: out ? readExistingArt(out) : undefined, beatSheet: sheet, trace: result.trace });
+  const exp = packToFiles(result.pack, { existingArt: out ? readExistingArt(out) : undefined, beatSheet: sheet, trace: result.trace, prior });
   if (out) writeFiles(out, exp.files);
   const zip = arg("zip");
   if (zip) writeFileSync(zip, zipFiles(exp.files, result.pack.manifest.pack_id));

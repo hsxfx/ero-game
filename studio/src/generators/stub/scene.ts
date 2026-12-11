@@ -6,6 +6,7 @@ import { checkMoralTable, DEFAULT_MORAL_WEIGHTS } from "./moral";
 import { countLines, leastUsed20, nameOf, STUB_VERSION } from "./util";
 import { strings } from "../../i18n/strings";
 import { hashString } from "../../core/rng";
+import { irSceneShape, shapeKey, type MenuKind } from "../../chain/prior";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
   const list = cs.filter((c): c is Condition => !!c);
@@ -33,12 +34,14 @@ export const stubScene: SlotGenerator<"scene"> = {
     const loc = beat.location_ids[0]!;
     const npc = beat.npc_ids[0];
     const hub = "hub";
-    // Lines earlier scenes already use; rotating pools skip them so no two beats share an exit or outro.
-    const taken = countLines(ctx.canon.all("scenes").flatMap((s) => s.nodes.flatMap((n) => [
+    // Lines earlier scenes (and earlier chapters) already use; rotating pools skip them so no two beats share an exit or outro.
+    const taken = countLines([...(ctx.prior?.lines ?? []), ...ctx.canon.all("scenes").flatMap((s) => s.nodes.flatMap((n) => [
       textOf(n.text, lang), textOf(n.default_label, lang), ...(n.cases ?? []).map((c) => textOf(c.label, lang)), ...(n.choices ?? []).map((c) => textOf(c.text, lang)),
-    ])));
+    ]))]);
+    // Pools start at a per-pack offset, so two chapters built without a chain still open differently.
+    const base = hashString(`${ctx.sheet.meta.pack_id}:scene`) % 997;
     const fresh = (line: (i: number) => string, start: number): string => {
-      const t = leastUsed20(line, start, taken);
+      const t = leastUsed20(line, base + start, taken);
       taken.set(t, (taken.get(t) ?? 0) + 1);
       return t;
     };
@@ -58,10 +61,10 @@ export const stubScene: SlotGenerator<"scene"> = {
         cases: routed.map(({ v, id }, k) => ({
           when: and(v.requires, v.path !== "neutral" ? { path: v.path as "heroic" | "evil" } : undefined)!,
           goto: { node: id },
-          label: v.requires ? fresh(S.recallPast, beat.order + k) : S.recallPath(v.path, beat.order),
+          label: v.requires ? fresh(S.recallPast, beat.order + k) : fresh((i) => S.recallPath(v.path, i), beat.order + k),
         })),
         next: { node: "intro_default" },
-        default_label: S.recallPath("neutral", beat.order),
+        default_label: fresh((i) => S.recallPath("neutral", i), beat.order),
       });
       for (const { v, id } of routed) nodes.push({ id, kind: "line", speaker: "narrator", text: v.summary, next: { node: greetOrHub } });
       nodes.push({ id: "intro_default", kind: "line", speaker: "narrator", text: beat.variants.find((v) => v.path === "neutral" && !v.requires)?.summary ?? introText, next: { node: greetOrHub } });
@@ -144,7 +147,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       const flag = ids.recruitedFlag(comp);
       choices.push({
         id: `c_recruit_${comp}`,
-        text: S.recruitAsk(nameOf(ctx, comp)),
+        text: fresh((i) => S.recruitAsk(nameOf(ctx, comp), i), beat.order),
         requires: { flag, eq: false },
         goto: { node: `recruit_${comp}` },
       });
@@ -153,7 +156,25 @@ export const stubScene: SlotGenerator<"scene"> = {
         { op: "flag", flag, value: true },
         { op: "relationship", relationship: ids.relPc(comp), delta: 2 },
       ];
-      tail.push({ id: `recruit_${comp}`, kind: "line", speaker: comp, portrait_slot: ids.art(comp, "portrait"), text: rng.pick(S.recruitLines), effects, next: { node: hub } });
+      tail.push({ id: `recruit_${comp}`, kind: "line", speaker: comp, portrait_slot: ids.art(comp, "portrait"), text: fresh(S.recruitLine, beat.order + rng.int(0, 9)), effects, next: { node: hub } });
+    }
+
+    // Beat shape: checks, adult beats and recruiting come in the order whose shape no earlier beat of this
+    // pack or of an earlier chapter used (decisions stay first, leaving stays last).
+    const menuKind = (c: Choice): MenuKind => (c.effects?.some((e) => e.op === "branch") ? "B" : c.check_id ? "C" : c.goto?.node?.endsWith("_play") ? "N" : c.id.startsWith("c_recruit_") ? "R" : "M");
+    const groups = (["C", "N", "R"] as const).filter((k) => choices.some((c) => menuKind(c) === k));
+    if (groups.length > 1) {
+      const perms = (xs: readonly MenuKind[]): MenuKind[][] => (xs.length <= 1 ? [[...xs]] : xs.flatMap((x, k) => perms([...xs.slice(0, k), ...xs.slice(k + 1)]).map((rest) => [x, ...rest])));
+      const used = [...(ctx.prior?.shapes ?? []), ...ctx.canon.all("scenes").map(irSceneShape)];
+      const heads = choices.filter((c) => menuKind(c) === "B").map(() => "B" as MenuKind);
+      const shapeOf = (order: MenuKind[]) => shapeKey([...heads, ...order, "M"], r.encounter_ids.length, !!beat.moral);
+      const all = perms(groups);
+      const at = hashString(`${ctx.sheet.meta.pack_id}:${slot.id}:shape`) % all.length;
+      const rotated = all.map((_, k) => all[(at + k) % all.length]!);
+      const order = rotated.reduce((best, o) => (used.filter((u) => u === shapeOf(o)).length < used.filter((u) => u === shapeOf(best)).length ? o : best), rotated[0]!);
+      const rank = (c: Choice) => { const k = menuKind(c); return k === "B" ? -1 : order.indexOf(k); };
+      const sorted = choices.map((c, k) => ({ c, k })).sort((a, b) => rank(a.c) - rank(b.c) || a.k - b.k).map((x) => x.c);
+      choices.splice(0, choices.length, ...sorted);
     }
 
     const afterFights = beat.moral ? "moral_roll" : "outro";
@@ -180,8 +201,8 @@ export const stubScene: SlotGenerator<"scene"> = {
       } else {
         nodes.push({ id: `fight_${eid}`, kind: "encounter", encounter_id: eid });
       }
-      nodes.push({ id: `${eid}_won`, kind: "line", speaker: "narrator", text: S.fightWon, next: { node: after } });
-      nodes.push({ id: `${eid}_lost`, kind: "line", speaker: "narrator", text: enc?.tutorial ? S.fightLostTutorial : S.fightLost, effects: [{ op: "hp", target: "party", amount: "1d8", kind: "heal" }], next: { node: after } });
+      nodes.push({ id: `${eid}_won`, kind: "line", speaker: "narrator", text: fresh(S.fightWon, beat.order + i), next: { node: after } });
+      nodes.push({ id: `${eid}_lost`, kind: "line", speaker: "narrator", text: fresh(enc?.tutorial ? S.fightLostTutorial : S.fightLost, beat.order + i), effects: [{ op: "hp", target: "party", amount: "1d8", kind: "heal" }], next: { node: after } });
     });
 
     if (beat.moral) {
@@ -203,7 +224,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       const asks = scene(nameOf(ctx, loc), npc ? nameOf(ctx, npc) : "", beat.branches[0]?.title ?? "");
       const raw = scene("\u0001", "\u0000", "\u0000");
       const templates = raw.map((t) => t.split(/[\u0000\u0001]/));
-      const prior = ctx.canon.all("scenes").flatMap((s) => s.nodes.filter((n) => n.kind === "moral").map((n) => textOf(n.text, lang)));
+      const prior = [...(ctx.prior?.lines ?? []), ...ctx.canon.all("scenes").flatMap((s) => s.nodes.filter((n) => n.kind === "moral").map((n) => textOf(n.text, lang)))];
       const cost = (k: number) => prior.filter((p) => templates[k]!.every((frag) => p.includes(frag))).length * 2 + (raw[k]!.includes("\u0000") ? 0 : 1);
       const start = hashString(`${ctx.sheet.meta.pack_id}:${slot.id}`) % asks.length;
       const order = asks.map((_, k) => (start + k) % asks.length);
@@ -218,7 +239,7 @@ export const stubScene: SlotGenerator<"scene"> = {
 
     const outroEffects: Effect[] = [{ op: "flag", flag: r.done_flag, value: true }, ...beat.flags.map((f): Effect => ({ op: "flag", flag: f, value: true }))];
     nodes.push(r.final
-      ? { id: "outro", kind: "end", text: S.chapterRests, effects: outroEffects }
+      ? { id: "outro", kind: "end", text: fresh(S.chapterRests, beat.order), effects: outroEffects }
       : {
         id: "outro", kind: "line", speaker: "narrator",
         text: r.next_scene_id ? fresh((i) => S.outroMore(nameOf(ctx, loc), i), beat.order) : fresh((i) => S.outroDone(nameOf(ctx, loc), i), beat.order),

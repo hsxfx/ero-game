@@ -1,5 +1,6 @@
 import type { BeatDraft, BeatSheet } from "../analyzer/types";
 import type { Rng } from "../core/rng";
+import type { PriorChapter } from "../chain/prior";
 import type {
   ArtKind, ArtSlot, ArtSubjectTable, Branch, Check, Faction, Path, Companion, Creature, Encounter, Location, Manifest, Npc, NsfwBeat,
   Pack, Relationship, Scene, StatDef, TableName, TableRows,
@@ -167,6 +168,8 @@ export interface InjectedContext {
   rng: Rng;
   /** Candidate label within the slot ("c0", "c1", "fallback0"); LLM generators key recordings by it. */
   candidate: string;
+  /** Earlier chapters (the `continues` chain, or packs generated just before): lines, openers and beat shapes to avoid. */
+  prior?: Readonly<PriorChapter>;
 }
 
 /**

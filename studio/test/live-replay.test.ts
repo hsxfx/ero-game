@@ -27,8 +27,11 @@ describe("live Grok replay: 30-minute dogfood, run 1", () => {
       const best = Math.max(...valid.map((c) => c.scores.novelty!));
       expect([s.key, s.candidates[s.chosen]!.scores.novelty]).toEqual([s.key, best]);
     }
-    // c0 and c1 copy sc_b04's drafts; c2 rewrote them.
-    expect(slot("scene:sc_b04").candidates.map((c) => c.scores.novelty)).toEqual([0, 0, 1]);
+    // c0 and c1 copied sc_b04's drafts as the stub wrote them at recording time; c2 rewrote them.
+    // The stub's pools have grown since, so the copies only partly match today's drafts.
+    const [c0, c1, c2] = slot("scene:sc_b04").candidates.map((c) => c.scores.novelty!);
+    expect(c2).toBe(1);
+    expect(Math.max(c0!, c1!)).toBeLessThan(0.75);
     expect(slot("scene:sc_b04").chosen).toBe(2);
     expect(slot("scene:sc_b01").chosen).not.toBe(0);
     expect(slot("branch:br_b01_0_evil").chosen).not.toBe(0);

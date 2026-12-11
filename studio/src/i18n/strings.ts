@@ -1,6 +1,6 @@
 import type { Skill } from "../ir/types";
 import {
-  CHECK_MORAL_ZH, DARK_MORAL_ZH, EDGE_ZH, intimateExitsZh, moralAskZh, moralCodasZh, NSFW_FAILURE_ZH, NSFW_MORAL_CODAS_ZH, NSFW_SUCCESS_ZH, WARM_MORAL_ZH,
+  CHECK_MORAL_ZH, DARK_MORAL_ZH, EDGE_ZH, intimateExitsZh, markerClashZh, moralAskZh, moralCodasZh, NSFW_FAILURE_ZH, NSFW_MORAL_CODAS_ZH, NSFW_SUCCESS_ZH, WARM_MORAL_ZH,
   type AltExit, type IntimateKind, type MoralScene, type RefuseExit,
 } from "./zh-variety";
 
@@ -34,14 +34,14 @@ export interface Strings {
   fightLooms(i: number): string;
   faceFight(i: number): string;
   greetFallback(name: string, i: number): string;
-  recruitAsk(name: string): string;
-  recruitLines: string[];
+  recruitAsk(name: string, i: number): string;
+  recruitLine(i: number): string;
   outroMore(loc: string, i: number): string;
   outroDone(loc: string, i: number): string;
-  chapterRests: string;
-  fightWon: string;
-  fightLostTutorial: string;
-  fightLost: string;
+  chapterRests(i: number): string;
+  fightWon(i: number): string;
+  fightLostTutorial(i: number): string;
+  fightLost(i: number): string;
   checkTag(skill: string, dc: number, moral: boolean): string;
   /** Check results always name concrete consequences, never "check succeeds". */
   checkOk(label: string, consequences: string[]): string;
@@ -66,14 +66,16 @@ export interface Strings {
   and: string;
   exitTo(name: string): string;
   branchSummary(title: string, path: string): string;
-  reactPos(name: string): string;
-  reactNeg(name: string): string;
+  reactPos(name: string, i: number): string;
+  reactNeg(name: string, i: number): string;
   /** Intimate titles in preference order: tag-specific first, then partner-rotated fallbacks; callers take the first one the pack hasn't used. */
   nsfwTitles(tags: string[], who: string): string[];
   nsfwSummary(flavour: string, dark: boolean, who: string): string;
   /** `i` rotates the wording so partners don't share one line. */
   nsfwSuccess(who: string, i: number): string;
   nsfwFailure(who: string, i: number): string;
+  /** Both texts pin the same weather or hour (see SCENE_MARKERS_ZH), so they must not sit in one passage. */
+  markerClash(a: string, b: string): boolean;
   /** Refuse / non-sexual alternate exits that fit the kind of moment, each a coherent label + outcome set. */
   intimateExits(kind: IntimateKind, who: string, loc: string): { alternates: AltExit[]; refusals: RefuseExit[] };
   /** Optional add-on modules (docs/intimate-modules.md); the first kind drives the wording. */
@@ -193,28 +195,34 @@ const ABILITY_ZH: Record<string, string> = { str: "力量", dex: "敏捷", con: 
 export const rot = <T>(xs: T[], i: number): T => xs[((i % xs.length) + xs.length) % xs.length]!;
 export const hashOf = (s: string): number => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-const TAG_ACTION_ZH: Record<string, (who: string) => string> = {
-  seduction: (w) => `压低声音，凑到${w}耳边说一句只有两人懂的话。`,
-  dance: (w) => `牵起${w}的手，带进人群中央的那支舞。`,
-  wager: (w) => `笑着跟${w}再加一注——这次赌的不是钱。`,
-  massage: (w) => `让${w}趴好，替对方揉开肩上的结。`,
-  bath: (w) => `解开外衣，跟着${w}一起踏进热水。`,
-  endurance: (w) => `迎着${w}的目光，看谁先撑不住。`,
-  tease: (w) => `欲擒故纵，偏不让${w}如愿。`,
-  drinking: (w) => `把酒杯推到${w}面前：「输的人听赢的。」`,
-  roleplay: (w) => `顺着${w}编的戏，把自己的角色演到底。`,
-  bondage: (w) => `先和${w}约好暗号，再系上那条丝带。`,
-  dominance: (w) => `握住主导权，看${w}肯不肯让。`,
-  stealth_tryst: (w) => `拉着${w}躲进没人的角落，屏住呼吸。`,
-  bargain: (w) => `把条件说清楚，和${w}各取所需。`,
-  manipulation: (w) => `顺着${w}的心意说下去，一步步把话题引到你要的地方。`,
-  corruption: (w) => `再递给${w}一杯，看对方的原则还能撑多久。`,
-  power_play: (w) => `立下规矩，让${w}心甘情愿地听你的。`,
-  leverage: (w) => `一边温存，一边从${w}嘴里套出你要的秘密。`,
-  flirt: (w) => `顺着${w}的话头，半真半假地撩回去。`,
-  performance: (w) => `请${w}只为你一个人再表演一次。`,
-  tender: (w) => `握住${w}的手，什么也不说。`,
+const TAG_ACTION_ZH: Record<string, ((who: string) => string)[]> = {
+  seduction: [(w) => `压低声音，凑到${w}耳边说一句只有两人懂的话。`, (w) => `替${w}把垂下来的一缕头发别回耳后，手指多停了一会儿。`, (w) => `隔着桌子勾住${w}的指尖，不说话，只看着对方。`],
+  dance: [(w) => `牵起${w}的手，带进人群中央的那支舞。`, (w) => `等乐声换成慢曲，再向${w}伸出手。`, (w) => `跟着${w}的拍子转一圈，故意踩慢半步。`],
+  wager: [(w) => `笑着跟${w}再加一注——这次赌的不是钱。`, (w) => `把骰盅推给${w}：「输的人，今晚听赢的。」`, (w) => `押上随身的一样东西，问${w}敢不敢跟。`],
+  massage: [(w) => `让${w}趴好，替对方揉开肩上的结。`, (w) => `把药油在掌心搓热，按住${w}后颈最僵的那一处。`, (w) => `顺着${w}的脊背一节节按下去，问对方哪里酸。`],
+  bath: [(w) => `解开外衣，跟着${w}一起踏进热水。`, (w) => `替${w}舀一瓢热水，从肩头慢慢淋下去。`, (w) => `坐到池边，等${w}招手再下水。`],
+  endurance: [(w) => `迎着${w}的目光，看谁先撑不住。`, (w) => `跟${w}比谁先开口讨饶。`, (w) => `咬紧牙关，不让${w}看出你已经快到极限。`],
+  tease: [(w) => `欲擒故纵，偏不让${w}如愿。`, (w) => `凑近了又退开，看${w}什么时候沉不住气。`, (w) => `学${w}刚才的腔调说话，惹得对方又气又笑。`],
+  drinking: [(w) => `把酒杯推到${w}面前：「输的人听赢的。」`, (w) => `跟${w}碰一杯，谁先放下杯子谁认罚。`, (w) => `替${w}斟满，自己那杯也一口闷了。`],
+  roleplay: [(w) => `顺着${w}编的戏，把自己的角色演到底。`, (w) => `换上${w}递来的那身行头，照着对方写的台词说。`, (w) => `替${w}的故事接一段，看对方怎么往下编。`],
+  bondage: [(w) => `先和${w}约好暗号，再系上那条丝带。`, (w) => `把丝带递给${w}，说清楚哪个字一出口就停。`, (w) => `让${w}先试试绳结的松紧，点头了再系牢。`],
+  dominance: [(w) => `握住主导权，看${w}肯不肯让。`, (w) => `抬起${w}的下巴，问对方今晚听不听你的。`, (w) => `把规矩一条条说给${w}听，等对方说「好」。`],
+  stealth_tryst: [(w) => `拉着${w}躲进没人的角落，屏住呼吸。`, (w) => `趁巡夜的人走远，和${w}溜进后院的柴房。`, (w) => `捂住${w}的嘴，听门外的脚步声过去。`],
+  bargain: [(w) => `把条件说清楚，和${w}各取所需。`, (w) => `报出你的价码，看${w}还不还价。`, (w) => `先问${w}要什么，再说你能给什么。`],
+  manipulation: [(w) => `顺着${w}的心意说下去，一步步把话题引到你要的地方。`, (w) => `夸${w}两句，把真正想问的话藏在第三句里。`, (w) => `替${w}说出对方不敢说的心事，再提你的要求。`],
+  corruption: [(w) => `再递给${w}一杯，看对方的原则还能撑多久。`, (w) => `告诉${w}今晚没人会知道。`, (w) => `把${w}守了半辈子的那条规矩，说成一句玩笑。`],
+  power_play: [(w) => `立下规矩，让${w}心甘情愿地听你的。`, (w) => `让${w}自己说出今晚想听谁的。`, (w) => `把主位让给${w}坐，再一样样把规矩收回来。`],
+  leverage: [(w) => `一边温存，一边从${w}嘴里套出你要的秘密。`, (w) => `等${w}最放松的时候，问出那个名字。`, (w) => `拿${w}的小秘密换一夜，账算得清清楚楚。`],
+  flirt: [(w) => `顺着${w}的话头，半真半假地撩回去。`, (w) => `接住${w}的玩笑，再加一句更大胆的。`, (w) => `冲${w}眨眨眼，把那句没说完的话留给对方猜。`],
+  performance: [(w) => `请${w}只为你一个人再表演一次。`, (w) => `替${w}打着拍子，请对方唱那首没唱完的歌。`, (w) => `点一支${w}最拿手的曲子，坐到最前面。`],
+  tender: [(w) => `握住${w}的手，什么也不说。`, (w) => `把${w}揽进怀里，下巴抵着对方的发顶。`, (w) => `陪${w}坐着，等对方先开口。`],
 };
+
+const APPROACH_FALLBACK_ZH: ((who: string) => string)[] = [
+  (w) => `放慢节奏，先陪${w}说说心里话。`, (w) => `不再绕弯子，直接向${w}表明心意。`, (w) => `把手覆在${w}手背上，等对方翻过手来握住。`,
+  (w) => `问${w}一句「可以吗」，听到回答再靠近。`, (w) => `替${w}挡住门口的风，顺势把人拉近。`, (w) => `把憋了一路的那句话，原原本本说给${w}听。`,
+  (w) => `摘下手套，把${w}冰凉的手捂进掌心。`, (w) => `关上门，背靠着门板看${w}。`,
+];
 
 const TAG_TITLE_ZH: Record<string, (who: string) => string> = {
   seduction: (w) => `引诱${w}`, dance: (w) => `邀${w}共舞`, wager: (w) => `和${w}打个私密的赌`, massage: (w) => `替${w}揉开肩背`,
@@ -229,7 +237,7 @@ const TAG_TITLE_ZH: Record<string, (who: string) => string> = {
 };
 const TITLE_FALLBACK_ZH = [
   (w: string) => `留下来陪${w}到天亮`, (w: string) => `跟${w}去没人打扰的地方`, (w: string) => `吹熄灯，把${w}拉近`,
-  (w: string) => `答应${w}今晚不走`, (w: string) => `把今夜交给${w}`, (w: string) => `与${w}共度良宵`,
+  (w: string) => `答应${w}今晚不走`, (w: string) => `把今夜交给${w}`, (w: string) => `陪${w}把这一夜熬过去`,
 ];
 
 const TAG_ZH: Record<string, [string, string]> = {
@@ -293,11 +301,27 @@ export const ZH: Strings = {
     `${npc}的目光落在你身上，没有催，也没有移开。`,
     `${loc}里人来人往，${npc}却只看着你，像在掂量你的分量。`,
     `${npc}把杯子往你面前推了推：「说吧，你想要什么？」`,
+    `${npc}用指节敲了两下桌面：「有话直说，我不爱猜。」`,
+    `${npc}往椅背上一靠，等着看你先出哪张牌。`,
+    `${npc}手里的活没停，只抬了抬下巴，示意你说下去。`,
+    `${npc}把袖口卷到手肘，压低声音：「这里耳朵多，挑要紧的说。」`,
+    `${npc}眯起眼看了你一会儿，忽然笑了：「你不是来闲聊的。」`,
+    `${npc}把一枚铜币在指间翻来翻去，等你开价。`,
+    `${loc}的门帘被风掀起一角，${npc}顺手按住，转头看你。`,
+    `${npc}给你腾出半张长凳，自己却没坐下。`,
   ] : [
     `${loc}的灯火摇晃，每个角落都像藏着一句没说出口的话。`,
     `风从${loc}穿过，带着潮气和陌生人的低语。`,
     `${loc}安静得过分，你听得见自己的心跳。`,
     `${loc}里的人都在忙自己的事，没人注意到你——暂时。`,
+    `${loc}的地板吱呀作响，有人在暗处换了个坐姿。`,
+    `${loc}墙上的告示被撕了一半，剩下的字还看得清。`,
+    `一只猫从${loc}的梁上跳下来，打翻了谁的空碗。`,
+    `${loc}的炉子噼啪响了一声，几个人同时抬头看你。`,
+    `${loc}门口的泥地上，新旧脚印叠了好几层。`,
+    `${loc}里飘着烤面包和湿木头的味道，角落里有人在数钱。`,
+    `有人在${loc}的另一头吹了声口哨，又很快住了口。`,
+    `${loc}的窗纸破了个洞，冷风一阵阵往里灌。`,
   ], i),
   moveOn: (loc, i) => rot([
     `把${loc}的事先搁下，转身离开。`,
@@ -308,6 +332,12 @@ export const ZH: Strings = {
     `拍拍衣襟上的灰，去下一个地方碰运气。`,
     `今晚到此为止，${loc}跑不了。`,
     `丢下一枚铜币，头也不回地离开。`,
+    `把兜帽拉低，从${loc}的侧门出去。`,
+    `趁没人留意，把椅子推回原处，起身走人。`,
+    `把刚才听见的名字在心里默念一遍，离开${loc}。`,
+    `系紧靴带，赶在天色变之前上路。`,
+    `把空杯子倒扣在桌上，算是跟${loc}告别。`,
+    `不跟任何人打招呼，贴着墙根走出去。`,
   ], i),
   moveOnNpc: (npc, loc, i) => rot([
     `朝${npc}点点头，起身离开${loc}。`,
@@ -316,43 +346,100 @@ export const ZH: Strings = {
     `留${npc}一个人在${loc}，你还有别处要去。`,
     `不等${npc}再开口，你已经走到了门边。`,
     `你没接${npc}的话茬，丢下一句「回头见」便走。`,
+    `把${npc}倒给你的那杯喝完，放下杯子走人。`,
+    `跟${npc}约好下回见面的暗号，先行告辞。`,
+    `冲${npc}摆摆手：「账先记着，我还会回来。」`,
+    `替${npc}把门带上，自己走进外面的风里。`,
+    `「这话我记下了。」你对${npc}说完，转身就走。`,
   ], i),
   recallPath: (path, i) => rot(path === "heroic" ? [
     "你没忘记自己为什么走到这里：护住该护的人。",
     "想起自己许下的承诺，你挺直了背。",
     "心里那杆秤还在，你朝该站的那一边走去。",
+    "你摸了摸腰间那枚旧徽记，它提醒你答应过谁。",
+    "那些等着你回去的人，你一个也没忘。",
+    "你答应过要把事情办干净，今天也一样。",
   ] : path === "evil" ? [
     "你记得自己要的是什么，也记得为此付过的代价。",
     "这一路你没心软过，今天也不打算。",
     "别人的规矩是别人的；你只认自己开的价。",
+    "你掂了掂钱袋，想起还有几笔账没收。",
+    "谁挡路，谁就得付过路钱——这是你立的规矩。",
+    "你记得每一个欠你人情的人，也记得他们怕什么。",
   ] : [
     "你定了定神，把心思收回眼前。",
     "深吸一口气，你迈步向前。",
     "先看清局面，再决定站哪一边。",
+    "你把手按在刀柄上，先不急着拔。",
+    "你把这几天听来的消息在心里排了排。",
+    "路还长，你不急着替谁出头。",
   ], i),
-  recallPast: (i) => rot(["你想起之前留下的那笔账。", "旧事还在心头，你没法装作不知道。", "有些事，你记得比谁都清楚。", "你没忘记那一夜发生过什么。"], i),
-  fightLooms: (i) => rot(["空气一下子绷紧了，有人的手按上了刀柄。", "对面的人慢慢围了上来。", "灯影里亮起一线刀光。"], i),
-  skipFight: (i) => rot(["这场架不归你打，你绕了过去。", "刀光留给别人，你从侧门溜走。", "你看了一眼混战，转身走另一条路。"], i),
-  faceFight: (i) => rot(["拔出武器，迎上前去。", "把同伴挡在身后，先动手的人是你。", "握紧兵刃，等对方先露破绽。", "不跟他们废话了，动手。", "深吸一口气，踏进刀光里。"], i),
-  greetFallback: (name, i) => rot([`${name}上下打量着你。`, `${name}抬眼看你，没先开口。`, `${name}朝你点了点头，等你说话。`, `${name}放下手里的活，转过身来。`], i),
-  recruitAsk: (name) => `开口邀请${name}与你同行。`,
-  recruitLines: ["行吧，总得有人看着你别送命。", "我正等你开口呢。", "带路吧，后背交给我。"],
+  recallPast: (i) => rot([
+    "你想起之前留下的那笔账。", "旧事还在心头，你没法装作不知道。", "有些事，你记得比谁都清楚。", "你没忘记那一夜发生过什么。",
+    "上回的伤疤还在隐隐作痒。", "那句没说完的话，你一直记着。", "你想起那张脸，还有那天的雨。", "你怀里还揣着那件旧东西。",
+  ], i),
+  fightLooms: (i) => rot([
+    "空气一下子绷紧了，有人的手按上了刀柄。", "对面的人慢慢围了上来。", "灯影里亮起一线刀光。",
+    "有人踢翻了凳子，挡住了你身后的门。", "角落里的人放下酒杯，手伸向了腰间。", "脚步声从两头同时逼近。",
+    "一声口哨之后，四下的人都站了起来。", "你听见弓弦被拉紧的细响。",
+  ], i),
+  skipFight: (i) => rot([
+    "这场架不归你打，你绕了过去。", "刀光留给别人，你从侧门溜走。", "你看了一眼混战，转身走另一条路。",
+    "你压低身子，从人群后面挤了出去。", "没人顾得上你，你趁乱走开。", "你把兜帽一拉，混进看热闹的人里。",
+  ], i),
+  faceFight: (i) => rot([
+    "拔出武器，迎上前去。", "把同伴挡在身后，先动手的人是你。", "握紧兵刃，等对方先露破绽。", "不跟他们废话了，动手。", "深吸一口气，踏进刀光里。",
+    "抄起手边的凳子，先砸倒最近的那个。", "喊同伴散开，各盯一个。", "抢在对方合围之前冲出去。", "背靠墙站定，让他们一个一个来。",
+  ], i),
+  greetFallback: (name, i) => rot([
+    `${name}上下打量着你。`, `${name}抬眼看你，没先开口。`, `${name}朝你点了点头，等你说话。`, `${name}放下手里的活，转过身来。`,
+    `${name}掸了掸袖子上的灰，冲你一扬眉。`, `${name}把挡路的箱子踢开，给你让出地方。`, `${name}笑了一下，像是早知道你会来。`, `${name}咳了一声，算是打过招呼。`,
+  ], i),
+  recruitAsk: (name, i) => rot([
+    `开口邀请${name}与你同行。`, `问${name}愿不愿意跟你走一趟。`, `替${name}结了账，顺口问对方要不要一起上路。`,
+    `跟${name}说路上缺个帮手，工钱好商量。`, `把空位让给${name}：「这一程，算你一个？」`, `直说你需要${name}这样的人。`,
+  ], i),
+  recruitLine: (i) => rot([
+    "行吧，总得有人看着你别送命。", "我正等你开口呢。", "带路吧，后背交给我。", "工钱照付，脏活我也干。", "你走前面，我替你看着两边。",
+    "算我一个。不过先说好，我不替人背黑锅。", "早该叫上我了。", "行李我自己背，你别嫌我话多。", "我跟你走一段，合不来就散。", "等你这句话等了半天了。",
+  ], i),
   outroMore: (loc, i) => rot([
     `${loc}在你身后合上了门，夜还长。`,
     `你把刚听到的话在心里又过了一遍，脚步没停。`,
     `身后${loc}的喧哗渐渐低下去，前路的灯一盏盏亮起。`,
     `你摸了摸怀里的东西，确认它还在，然后走进夜色。`,
     `有人在${loc}门口目送你离开，你没有回头。`,
+    `${loc}的灯在身后一盏盏熄了，你数着自己的脚步声。`,
+    `一辆空车从${loc}门前碾过，你跟在车辙后面走了一段。`,
+    `你在${loc}外的井边洗了把脸，冷水让脑子清醒了些。`,
+    `巷口的狗冲你叫了两声，又趴回去睡了。`,
+    `你把领子竖起来，挡住从${loc}那头刮来的风。`,
   ], i),
   outroDone: (loc, i) => rot([
     `${loc}的事算是了结了，至少今晚是。`,
     `你在${loc}留下的痕迹，迟早会有人发现。`,
     `这一页翻过去了，可${loc}的人不会忘记你。`,
+    `${loc}恢复了往常的吵闹，好像什么都没发生过。`,
+    `等你再回到${loc}，这里的人看你的眼神会不一样。`,
+    `${loc}的门在你身后吱呀一声合上，这件事到此为止。`,
   ], i),
-  chapterRests: "故事的这一章，暂且停在这里。",
-  fightWon: "最后一个敌人倒下，四周终于安静下来。",
-  fightLostTutorial: "你在治疗师的手中醒来——这一仗输了，但命还在。",
-  fightLost: "你醒过来，浑身是伤，颜面扫地。",
+  chapterRests: (i) => rot([
+    "故事的这一章，暂且停在这里。", "这一段路走完了，下一段还在前头。", "天边泛白，这一章的事落了地。",
+    "账算清了一半，剩下的留给下一章。", "你把这一路的事收进行囊，故事先停在这里。", "风停了，这一章也到了头。",
+  ], i),
+  fightWon: (i) => rot([
+    "最后一个敌人倒下，四周终于安静下来。", "对面的人扔下兵器，跑得一个不剩。", "你甩掉刀上的血，喘息声慢慢平下来。",
+    "最后一个人跪倒在地，再没力气爬起来。", "打斗声停了，只剩谁的靴子还在地上蹭。", "你收起武器，同伴靠着墙笑出了声。",
+    "地上横七竖八躺着人，站着的只剩你们。", "对方的头目捂着伤口退走，剩下的人跟着散了。",
+  ], i),
+  fightLostTutorial: (i) => rot([
+    "你在治疗师的手中醒来——这一仗输了，但命还在。", "有人往你嘴里灌了口苦药，你咳着醒过来：输了，可还活着。",
+    "你醒来时躺在一张硬板床上，治疗师说你运气好。", "绷带缠了半身，可你还喘着气——这回算是交了学费。",
+  ], i),
+  fightLost: (i) => rot([
+    "你醒过来，浑身是伤，颜面扫地。", "你从泥地里爬起来，钱袋轻了，脸也丢了。", "你醒来时天已经变了，身上的伤一碰就疼。",
+    "有人把你拖到了墙根底下，你记不得是谁。", "你捂着肋骨站起来，四周只剩看笑话的人。", "你在一阵剧痛里醒来，嘴里全是血腥味。",
+  ], i),
   checkTag: (skill, dc, moral) => `[${SKILL_ZH[skill] ?? ABILITY_ZH[skill] ?? "检定"}·难度${dc}${moral ? "·道德骰" : ""}]`,
   checkOk: (_label, c) => `${c.length ? c.join("，") : "局面朝你倾斜"}。`,
   checkFail: (_label, c) => `${c.length ? c.join("，") : "对方没给你第二次机会"}。`,
@@ -387,8 +474,14 @@ export const ZH: Strings = {
   and: "与",
   exitTo: (name) => `前往${name}`,
   branchSummary: (title, path) => `${title}（${path === "heroic" ? "善之路" : path === "evil" ? "恶之路" : "中立之路"}）`,
-  reactPos: (name) => `${name}点点头：「换我也会这么做。」`,
-  reactNeg: (name) => `${name}皱起眉：「这笔账我记下了。」`,
+  reactPos: (name, i) => rot([
+    `${name}点点头：「换我也会这么做。」`, `${name}冲你竖了竖拇指，没多说什么。`, `${name}松了口气：「我还担心你会选另一边。」`,
+    `${name}拍了拍你的肩：「这才像话。」`, `${name}嘴角动了动，难得没跟你抬杠。`, `${name}低声说：「我没看错人。」`,
+  ], i),
+  reactNeg: (name, i) => rot([
+    `${name}皱起眉：「这笔账我记下了。」`, `${name}别过脸去，半天没说话。`, `${name}冷笑一声：「你自己选的，别后悔。」`,
+    `${name}把刀插回鞘里，插得很重。`, `${name}看了你很久：「我以为你不是这种人。」`, `${name}一言不发地走到队伍最后面去了。`,
+  ], i),
   nsfwTitles: (tags, who) => [
     ...tags.map((t) => TAG_TITLE_ZH[t]?.(who)).filter((x): x is string => !!x),
     ...TITLE_FALLBACK_ZH.map((_, k) => rot(TITLE_FALLBACK_ZH, hashOf(who) + k)(who)),
@@ -398,6 +491,7 @@ export const ZH: Strings = {
     : `${who}的目光在你身上停了片刻——${flavour}，只等你一句话。`),
   nsfwSuccess: (who, i) => rot(NSFW_SUCCESS_ZH, i)(who),
   nsfwFailure: (who, i) => rot(NSFW_FAILURE_ZH, i)(who),
+  markerClash: markerClashZh,
   intimateExits: intimateExitsZh,
   module: {
     badge: (kinds) => `〔附加·${kinds.map((k) => MODULE_ZH[k]?.name ?? k).join("·")}〕`,
@@ -418,7 +512,7 @@ export const ZH: Strings = {
     },
     refuse: { label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).no(who), text: (who, i) => rot([`${who}耸耸肩，把那点心思收了回去，正事照办。`, `${who}「啧」了一声，坐直了身子，接着办事。`], i) },
   },
-  approach: (tag, who, i) => TAG_ACTION_ZH[tag]?.(who) ?? rot([`放慢节奏，先陪${who}说说心里话。`, `不再绕弯子，直接向${who}表明心意。`], i),
+  approach: (tag, who, i) => rot(TAG_ACTION_ZH[tag] ?? APPROACH_FALLBACK_ZH, i)(who),
   tag: (tag) => TAG_ZH[tag]?.[0] ?? "亲密",
   flavour: (tag) => TAG_ZH[tag]?.[1] ?? "两人之间有什么正悄悄改变",
   checkMoral: CHECK_MORAL_ZH,
@@ -504,14 +598,14 @@ export const EN: Strings = {
   skipFight: (i) => rot(["This fight isn't yours; you go around it.", "You leave the blades to others and slip past."], i),
   faceFight: (i) => rot(["Face what's coming.", "Step in front of your companions and strike first.", "Grip your weapon and wait for an opening."], i),
   greetFallback: (name, i) => rot([`${name} looks you over.`, `${name} glances up and waits.`, `${name} nods and lets you speak first.`], i),
-  recruitAsk: (name) => `Ask ${name} to join you.`,
-  recruitLines: ["Fine. Someone has to keep you alive.", "I was hoping you'd ask.", "Lead on — I'll watch your back."],
+  recruitAsk: (name, i) => rot([`Ask ${name} to join you.`, `Ask ${name} whether they'd ride with you.`, `Offer ${name} a share of the road.`], i),
+  recruitLine: (i) => rot(["Fine. Someone has to keep you alive.", "I was hoping you'd ask.", "Lead on — I'll watch your back.", "Pay me on time and I'll do the dirty work.", "Took you long enough to ask."], i),
   outroMore: (loc, i) => rot([`${loc}'s door swings shut behind you; the night is long.`, `You turn what you heard over in your head and keep walking.`, `The noise of ${loc} fades behind you.`], i),
   outroDone: (loc, i) => rot([`That's ${loc} settled, for tonight.`, `What you left in ${loc} will be found sooner or later.`], i),
-  chapterRests: "For now, this part of the story rests.",
-  fightWon: "The last of them falls. The room breathes again.",
-  fightLostTutorial: "You wake to a healer's hands — the fight was lost, but not your life.",
-  fightLost: "You come to, bruised and robbed of your pride.",
+  chapterRests: (i) => rot(["For now, this part of the story rests.", "One road walked; the next one waits.", "Dawn comes up grey, and this chapter settles."], i),
+  fightWon: (i) => rot(["The last of them falls. The room breathes again.", "They drop their weapons and scatter.", "You shake the blood off your blade; the shouting stops."], i),
+  fightLostTutorial: (i) => rot(["You wake to a healer's hands — the fight was lost, but not your life.", "Someone forces bitter medicine down your throat. You lost, but you're breathing."], i),
+  fightLost: (i) => rot(["You come to, bruised and robbed of your pride.", "You crawl out of the mud with a lighter purse and a heavier head."], i),
   checkTag: (skill, dc, moral) => `[${skill} DC ${dc}${moral ? " + moral die" : ""}]`,
   checkOk: (_label, c) => `It lands: ${c.length ? c.join("; ") : "the moment tips your way"}.`,
   checkFail: (_label, c) => `It falls flat: ${c.length ? c.join("; ") : "you get no second chance"}.`,
@@ -541,14 +635,15 @@ export const EN: Strings = {
   and: " & ",
   exitTo: (name) => `To ${name}`,
   branchSummary: (title, path) => `${title}. (${path} path)`,
-  reactPos: (name) => `${name} nods. "I'd have done the same."`,
-  reactNeg: (name) => `${name} frowns. "I won't forget this."`,
+  reactPos: (name, i) => rot([`${name} nods. "I'd have done the same."`, `${name} gives you a quiet thumbs-up.`, `${name} lets out a breath. "Good call."`], i),
+  reactNeg: (name, i) => rot([`${name} frowns. "I won't forget this."`, `${name} looks away and says nothing.`, `${name} snorts. "Your choice. Live with it."`], i),
   nsfwTitles: (tags, who) => [
     ...tags.map((t) => `${SKILL_EN(t).replace(/\b\w/g, (c) => c.toUpperCase())} with ${who}`),
     `Stay with ${who} until dawn`, `Find somewhere quiet with ${who}`, `Blow out the lamp and pull ${who} close`,
   ],
   nsfwSummary: (flavour, dark, who) => (dark ? `${who} lays out the terms: ${flavour}. Two adults, each after something; the answer is yours.` : `${who}'s gaze lingers on you: ${flavour}. One word from you is all it takes.`),
   nsfwSuccess: (who, i) => rot([`${who} doesn't pull away; the night grows long.`, `${who} dims the lamp with a low laugh; after tonight nothing is quite the same.`, `${who} won't let go of your hand until dawn.`, `${who} kisses you first, as if waiting for it.`, `Rain starts after midnight; ${who} sleeps curled against you.`], i),
+  markerClash: (a, b) => [/\brain/i, /\bsnow/i, /\bdawn\b|\bdaybreak/i, /\bmidnight\b/i, /\bwindow/i].some((m) => m.test(a) && m.test(b)),
   nsfwFailure: (who, i) => rot([`${who} stills your hand and shakes their head: "Not tonight." Kind, but final.`, `${who} steps back with a smile: "You haven't convinced me yet."`, `Footsteps pass the door and ${who} pulls away, suddenly sober.`, `${who} sighs: "It isn't you. It's tonight."`], i),
   intimateExits: (kind, who) => (kind === "contract"
     ? {
