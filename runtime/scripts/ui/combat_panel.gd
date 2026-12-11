@@ -15,6 +15,8 @@ var _title: Label
 var _selected_target := ""
 var _log_shown := 0
 
+const FOE_TIP := "威胁：该敌人每轮对你方的预期伤害（▲ 为最高）\n命中 / 期望：你的最佳攻击对它的命中率与预期伤害\n◎：上次攻击它的队友"
+
 
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -119,6 +121,17 @@ func _foe_detail(c: Creature, top_threat: float) -> String:
 	return " · ".join(parts)
 
 
+## Companion mode and whom each party member last went after.
+func _party_detail(c: Creature) -> String:
+	var parts: Array = []
+	if c.kind != "pc":
+		parts.append(Zh.mode(str(cb.companion_modes.get(c.id, "follow"))))
+	var t := cb.by_id(cb.last_target_of.get(c.id, ""))
+	if t != null and t.is_conscious() and t.is_party() != c.is_party():
+		parts.append("→ " + t.name)
+	return " · ".join(parts)
+
+
 func _select(cid: String) -> void:
 	_selected_target = cid
 	_refresh()
@@ -133,8 +146,12 @@ func _render_roster() -> void:
 	var top_threat := 0.0
 	for f in cb.living(cb.enemies()):
 		top_threat = maxf(top_threat, CompanionAI.threat_of(cb, f))
+	var fallen: Array = []
 	for cid in cb.order:
 		var c := cb.by_id(cid)
+		if c.dead and not c.is_party():
+			fallen.append(c.name)
+			continue
 		var row := UiKit.hbox(8)
 		var is_cur := cur == c and cb.outcome == ""
 		var targetable := not c.is_party() and c.is_conscious() and cb.is_player_turn()
@@ -142,10 +159,12 @@ func _render_roster() -> void:
 		var frame := PanelContainer.new()
 		frame.add_theme_stylebox_override("panel", _row_style(selected, is_cur))
 		frame.add_child(row)
+		if not c.is_party():
+			frame.tooltip_text = FOE_TIP
 		if targetable:
 			frame.mouse_filter = Control.MOUSE_FILTER_STOP
 			frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			frame.tooltip_text = "点击设为目标"
+			frame.tooltip_text = "点击设为目标\n" + FOE_TIP
 			frame.gui_input.connect(func(e):
 				if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
 					_select(c.id))
@@ -174,8 +193,11 @@ func _render_roster() -> void:
 		var nm := UiKit.label("%s%s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [mark, c.name, role, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
 		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		info.add_child(nm)
-		if not c.is_party() and c.is_conscious():
-			var det := UiKit.label(_foe_detail(c, top_threat), 13, UiKit.HEROIC if selected else UiKit.MUTED, true)
+		var detail := ""
+		if c.is_conscious():
+			detail = _party_detail(c) if c.is_party() else _foe_detail(c, top_threat)
+		if detail != "":
+			var det := UiKit.label(detail, 13, UiKit.HEROIC if selected else UiKit.MUTED, true)
 			det.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			info.add_child(det)
 		row.add_child(info)
@@ -188,6 +210,8 @@ func _render_roster() -> void:
 			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(tb)
 		_roster.add_child(frame)
+	if not fallen.is_empty():
+		_roster.add_child(UiKit.label("已倒下：" + "、".join(fallen), 13, UiKit.MUTED, true))
 
 
 func _render_modes() -> void:

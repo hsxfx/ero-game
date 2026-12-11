@@ -483,3 +483,29 @@ func test_combat_panel_renders_threat_and_highlight() -> void:
 	ok(all.contains("◉ 目标"), "a target is preselected")
 	ok(panel._target() == panel._selected_target, "actions use the highlighted target")
 	panel.free()
+
+
+func test_combat_panel_collapses_fallen_and_shows_party_targets() -> void:
+	var ctx := new_state(19)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	s.recruit("lyra")
+	r.start("brawl")
+	var panel := CombatPanel.new()
+	var cb := r.make_combat()
+	panel.start(cb, s)
+	var foes := cb.living(cb.enemies())
+	cb.deal_damage(null, foes[0], 999, "slashing")
+	cb.last_target_of["lyra"] = foes[1].id
+	panel._refresh()
+	var texts: Array = []
+	var stack: Array = [panel]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Label:
+			texts.append(n.text)
+		stack.append_array(n.get_children())
+	var all := "\n".join(texts)
+	ok(all.contains("已倒下：" + foes[0].name), "fallen foes collapse into one line")
+	ok(all.contains("→ " + foes[1].name), "companion's current target shown")
+	panel.free()
