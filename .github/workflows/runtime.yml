@@ -69,6 +69,15 @@ jobs:
         working-directory: runtime
         run: |
           set -o pipefail
-          ~/godot/godot --headless --path . -- --smoke-test 2>&1 | tee ../smoke.log
+          ~/godot/godot --headless --path . -- --smoke-test --pack=res://packs/placeholder 2>&1 | tee ../smoke.log
           grep -q "SMOKE OK" ../smoke.log
           if grep -q "SCRIPT ERROR" ../smoke.log; then echo "::error::GDScript errors during boot"; exit 1; fi
+
+      - name: Chapter 1 pack playthroughs
+        if: hashFiles('packs/ch01_elven_border_tavern/manifest.json') != ''
+        working-directory: runtime
+        run: |
+          set -o pipefail
+          cp ../tools/runtime-check/ch01_walk.gd ./ch01_walk.gd
+          ~/godot/godot --headless --path . -s res://ch01_walk.gd -- --pack=../packs/ch01_elven_border_tavern --walks=300 2>&1 | grep -v "^  warn " | tee ../ch01_walk.log
+          grep -q "RESULT OK" ../ch01_walk.log
