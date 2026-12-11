@@ -363,6 +363,7 @@ func choose(view_index: int) -> Dictionary:
 		shop_requested.emit(str(node.get("shop", "")))
 		return {"lines": [], "shop": str(node.get("shop", ""))}
 	var lines: Array[String] = []
+	var good_before := int(state.alignment.get("good_evil", 0))
 	var is_intimate := str(node.get("type", "")) == "intimate"
 	var cost := int(ch.get("stamina_cost", 0))
 	if cost != 0:
@@ -404,6 +405,7 @@ func choose(view_index: int) -> Dictionary:
 			tags[t] = int(tags.get(t, 0)) + 1
 		state.flags["_intimacy_tags"] = tags
 		lines.append_array(Effects.apply_all(state, node.get("afterglow", []), dice))
+	state.add_deed(deed_text(str(ch.get("text", ""))), int(state.alignment.get("good_evil", 0)) - good_before)
 	if not lines.is_empty():
 		lines_emitted.emit(lines)
 	for l in lines:
@@ -413,6 +415,20 @@ func choose(view_index: int) -> Dictionary:
 	else:
 		_enter(nxt)
 	return {"lines": lines, "check": result}
+
+
+## Choice text as a deed, without check / die tags such as 「[察觉·难度10] 」 or 「  [道德骰]」.
+static func deed_text(t: String) -> String:
+	var s := t.strip_edges()
+	if s.begins_with("[") or s.begins_with("【"):
+		var close := s.find("]" if s.begins_with("[") else "】")
+		if close > 0:
+			s = s.substr(close + 1).strip_edges()
+	if s.ends_with("]") or s.ends_with("】"):
+		var open := s.rfind("[" if s.ends_with("]") else "【")
+		if open >= 0:
+			s = s.substr(0, open).strip_edges()
+	return s
 
 
 ## Applies an outcome, then the moral branch inside it (if a moral roll happened). Returns next node id.
@@ -464,7 +480,8 @@ static func build_roster(pack: ContentPack, monsters: Array) -> Array:
 ## Roster plan for an encounter. `staged` (waves, surrender, companion variants) wins
 ## over the flat `monsters` list; the first variant whose requires pass replaces it.
 static func encounter_plan(state: GameState, enc: Dictionary) -> Dictionary:
-	var plan := {"monsters": enc.get("monsters", []), "surrender": {}, "variant": ""}
+	var plan := {"monsters": enc.get("monsters", []), "surrender": {}, "variant": "",
+		"boss": enc.get("boss", {}), "terrain": enc.get("terrain", [])}
 	var st: Dictionary = enc.get("staged", {})
 	if st.is_empty():
 		return plan
@@ -474,9 +491,23 @@ static func encounter_plan(state: GameState, enc: Dictionary) -> Dictionary:
 		if state != null and Effects.check_all(state, v.get("requires", [])):
 			plan.monsters = v.get("monsters", plan.monsters)
 			plan.surrender = v.get("surrender", plan.surrender)
+			plan.boss = v.get("boss", plan.boss)
+			plan.terrain = v.get("terrain", plan.terrain)
 			plan.variant = str(v.get("id", ""))
 			break
 	return plan
+
+
+## Character data for every creature a boss phase may summon.
+static func bestiary_for(pack: ContentPack, boss: Dictionary) -> Dictionary:
+	var out := {}
+	for ph in boss.get("phases", []):
+		for e in ph.get("effects", []):
+			if str(e.get("kind", "")) == "summon":
+				var d := pack.character(str(e.get("ref", "")))
+				if not d.is_empty():
+					out[str(e.ref)] = d
+	return out
 
 
 func make_combat() -> Combat:
@@ -484,7 +515,11 @@ func make_combat() -> Combat:
 	last_plan = encounter_plan(state, enc)
 	var cb := Combat.new(dice)
 	var roster := build_roster(state.pack, last_plan.monsters)
-	cb.setup(state.party().filter(func(c): return not c.dead), roster.filter(func(c): return int(c.data._arrives_round) <= 1), enc)
+	var fight := enc.duplicate()
+	fight.boss = last_plan.boss
+	fight.terrain = last_plan.terrain
+	cb.bestiary = bestiary_for(state.pack, last_plan.boss)
+	cb.setup(state.party().filter(func(c): return not c.dead), roster.filter(func(c): return int(c.data._arrives_round) <= 1), fight)
 	for c in roster:
 		if int(c.data._arrives_round) > 1:
 			cb.add_reinforcement(c, int(c.data._arrives_round))

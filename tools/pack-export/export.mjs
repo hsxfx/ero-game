@@ -457,10 +457,44 @@ const rulesOut = codex.entries
 
 // ---------- chapter + manifest ----------
 const entry = nid(studio.entry.scene, studio.entry.node);
+// ---------- journal (quest log, bond lines, ending titles) ----------
+// Journal conditions are Studio conditions plus { seen: 'scene:node' }, { flag, ne }, { anyOf: [...] } and { not: {...} }.
+const journalSeen = [];
+function mapJournalCondition(c) {
+  if ('seen' in c) {
+    const node = target(studio.entry.scene, c.seen);
+    journalSeen.push(node);
+    return [{ kind: 'seen', node }];
+  }
+  if ('anyOf' in c) return [{ kind: 'any', of: c.anyOf.flatMap(mapJournalCondition) }];
+  if ('not' in c) return [negate(mapJournalCondition(c.not))];
+  if ('flag' in c && 'ne' in c) return [{ kind: 'not', of: { kind: 'flag', flag: c.flag, value: c.ne } }];
+  return mapCondition(c);
+}
+const journalConds = (list = []) => list.flatMap(mapJournalCondition);
+const withConds = (obj, keys) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [keys[k] ?? k, keys[k] ? journalConds(v) : v]));
+const QUEST_KEYS = { showIf: 'show_if', doneIf: 'done_if', failedIf: 'failed_if' };
+function mapJournal(j) {
+  const out = {};
+  if (j.quests) out.quests = j.quests.map((q) => ({ ...withConds(q, QUEST_KEYS), ...(q.steps ? { steps: q.steps.map((st) => withConds(st, QUEST_KEYS)) } : {}) }));
+  if (j.bonds) {
+    out.bonds = {};
+    for (const [cid, lines] of Object.entries(j.bonds)) {
+      if (!charIds.has(cid)) errors.push(`journal: bond lines for unknown character ${cid}`);
+      out.bonds[cid] = lines.map((b) => withConds(b, { requires: 'requires' }));
+    }
+  }
+  if (j.endings) out.endings = j.endings;
+  return out;
+}
+const journal = F.journal ? mapJournal(read(F.journal)) : null;
+
 const chapter = {
   id: CH.id,
   title: studio.title,
   entry_node: entry,
+  ...(CH.endingFlag ? { ending_flag: CH.endingFlag } : {}),
+  ...(journal ? { journal } : {}),
   map: {
     ...CH.map,
     hotspots: CH.map.hotspots.map((h) => {
@@ -554,6 +588,7 @@ for (const n of nodesOut) {
 }
 for (const e of encountersOut) scanEffects(e.id, e.rewards);
 if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
+for (const n of journalSeen) if (!nodeIds.has(n)) errors.push(`journal: seen node ${n} does not exist`);
 
 // Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
 const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text']);

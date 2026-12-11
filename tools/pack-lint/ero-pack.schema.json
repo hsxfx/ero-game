@@ -1669,6 +1669,10 @@
             "moralDie": {
               "type": "string"
             },
+            "journal": {
+              "type": "string",
+              "description": "Journal/codex authoring (quests, bond lines, ending titles); exported to chapters[].journal."
+            },
             "items": {
               "type": "string"
             }

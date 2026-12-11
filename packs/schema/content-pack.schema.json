@@ -2893,6 +2893,150 @@
        }
       }
      }
+    },
+    "ending_flag": {
+     "type": "string",
+     "description": "Flag that holds this chapter's ending id once an ending is reached (journal endings gallery)."
+    },
+    "journal": {
+     "type": "object",
+     "description": "Optional journal/codex content: quest log, companion bond lines, ending titles. All text player-visible (zh-CN).",
+     "additionalProperties": false,
+     "properties": {
+      "quests": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_\\-#]+$"
+         },
+         "title": {
+          "type": "string"
+         },
+         "summary": {
+          "type": "string"
+         },
+         "show_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "done_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "failed_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "steps": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "text"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "show_if": {
+             "type": "array",
+             "items": {
+              "$ref": "#/$defs/requirement"
+             }
+            },
+            "done_if": {
+             "type": "array",
+             "items": {
+              "$ref": "#/$defs/requirement"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "bonds": {
+       "type": "object",
+       "description": "Character id -> lines in that character's own voice, shown while their requirements hold.",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "line"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "romance",
+            "bond",
+            "oath",
+            "rift"
+           ]
+          },
+          "title": {
+           "type": "string"
+          },
+          "line": {
+           "type": "string"
+          },
+          "requires": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/requirement"
+           }
+          }
+         }
+        }
+       }
+      },
+      "endings": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "value",
+         "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "value": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "path": {
+          "enum": [
+           "hero",
+           "villain",
+           "any"
+          ]
+         },
+         "line": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
     }
    }
   },
@@ -3062,11 +3206,23 @@
             "description": "Node to continue at instead of on_victory.next."
            }
           }
+         },
+         "boss": {
+          "$ref": "#/$defs/boss"
+         },
+         "terrain": {
+          "$ref": "#/$defs/terrain"
          }
         }
        }
       }
      }
+    },
+    "boss": {
+     "$ref": "#/$defs/boss"
+    },
+    "terrain": {
+     "$ref": "#/$defs/terrain"
     }
    }
   },
@@ -3539,6 +3695,306 @@
         "type": "boolean"
        }
       }
+     }
+    }
+   }
+  },
+  "boss_action": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "description": "Boss/lair action. Exactly one of attack (an attack id from the boss's stat block), save (a saving-throw effect), kind heal/withdraw, or hazard (toggle a terrain id).",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string",
+     "description": "zh-CN, shown in the combat log."
+    },
+    "bark": {
+     "type": "string",
+     "description": "Optional zh-CN line logged with a lair action."
+    },
+    "cost": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3,
+     "description": "Legendary points spent (legendary actions only)."
+    },
+    "attack": {
+     "type": "string"
+    },
+    "save": {
+     "enum": [
+      "str",
+      "dex",
+      "con",
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    "dc": {
+     "type": "integer",
+     "minimum": 5,
+     "maximum": 30
+    },
+    "damage": {
+     "$ref": "#/$defs/dice"
+    },
+    "damage_type": {
+     "type": "string"
+    },
+    "half_on_save": {
+     "type": "boolean"
+    },
+    "condition": {
+     "type": "string"
+    },
+    "rounds": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "targets": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "const": "all"
+      }
+     ]
+    },
+    "kind": {
+     "enum": [
+      "heal",
+      "withdraw"
+     ]
+    },
+    "amount": {
+     "$ref": "#/$defs/dice"
+    },
+    "hazard": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   }
+  },
+  "boss": {
+   "type": "object",
+   "required": [
+    "ref"
+   ],
+   "description": "Boss fight: phases with zh-CN barks, legendary actions (spent after party turns, refreshed on the boss's turn) and lair actions (one per round at the top of the round, rotating).",
+   "properties": {
+    "ref": {
+     "type": "string",
+     "description": "Monster character id in the roster."
+    },
+    "intro_bark": {
+     "type": "string",
+     "description": "zh-CN line when the fight starts."
+    },
+    "phases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "bark"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "at_hp_fraction": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1,
+        "description": "Triggers when the boss falls to this fraction of max HP; keep it above any surrender hp_fraction."
+       },
+       "at_round": {
+        "type": "integer",
+        "minimum": 2
+       },
+       "bark": {
+        "type": "string",
+        "description": "zh-CN line shouted at the phase change (required)."
+       },
+       "effects": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "kind"
+         ],
+         "properties": {
+          "kind": {
+           "enum": [
+            "modifier",
+            "heal",
+            "summon",
+            "hazard",
+            "legendary",
+            "cleanse"
+           ]
+          },
+          "key": {
+           "type": "string"
+          },
+          "value": {
+           "type": "integer"
+          },
+          "mode": {
+           "enum": [
+            "advantage",
+            "disadvantage"
+           ]
+          },
+          "die": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "amount": {
+           "$ref": "#/$defs/dice"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "count": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 4
+          },
+          "hazard": {
+           "type": "string"
+          },
+          "active": {
+           "type": "boolean"
+          },
+          "per_round": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 3
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "legendary": {
+     "type": "object",
+     "required": [
+      "per_round",
+      "actions"
+     ],
+     "properties": {
+      "per_round": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "actions": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/boss_action"
+       }
+      }
+     }
+    },
+    "lair": {
+     "type": "object",
+     "required": [
+      "actions"
+     ],
+     "properties": {
+      "actions": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/boss_action"
+       }
+      }
+     }
+    }
+   }
+  },
+  "terrain": {
+   "type": "array",
+   "description": "Battlefield features: fire (melee brawlers save each round from round 2; shoved-prone creatures fall in), deep_water (successful shoves knock foes in; climbing out takes an action and an Athletics check), cover (bonus AC vs ranged and DEX saves while not in melee).",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "kind": {
+      "enum": [
+       "fire",
+       "deep_water",
+       "cover"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "zh-CN, shown in the log and combat panel."
+     },
+     "active": {
+      "type": "boolean",
+      "description": "false = appears later via a boss phase/lair action."
+     },
+     "damage": {
+      "$ref": "#/$defs/dice"
+     },
+     "damage_type": {
+      "type": "string"
+     },
+     "save": {
+      "enum": [
+       "str",
+       "dex",
+       "con",
+       "int",
+       "wis",
+       "cha"
+      ]
+     },
+     "dc": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 30
+     },
+     "grade": {
+      "enum": [
+       "half",
+       "three_quarters"
+      ]
+     },
+     "side": {
+      "enum": [
+       "party",
+       "hostile",
+       "both"
+      ]
      }
     }
    }

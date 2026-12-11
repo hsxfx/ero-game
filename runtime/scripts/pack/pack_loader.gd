@@ -66,6 +66,30 @@ static func _load_audio(pack_dir: String, manifest: Dictionary, depth: int = 0) 
 	return audio
 
 
+## Chapters of every pack this one continues, oldest first: [{pack_id, chapter}]. The journal
+## reads their titles and ending lists; their state arrives through carried flags.
+static func _chain_chapters(pack_dir: String, manifest: Dictionary, depth: int = 0) -> Array:
+	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
+	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
+	if from_pack == "" or depth >= 8 or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+		return []
+	var pm = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join("manifest.json")))
+	if not pm is Dictionary:
+		return []
+	var out := _chain_chapters(parent_dir, pm, depth + 1)
+	var docs: Array = [pm]
+	for f in pm.get("content", []):
+		var fp := parent_dir.path_join(str(f))
+		if FileAccess.file_exists(fp):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(fp))
+			if d is Dictionary:
+				docs.append(d)
+	for d in docs:
+		for ch in d.get("chapters", []):
+			out.append({"pack_id": str(pm.get("id", from_pack)), "chapter": ch})
+	return out
+
+
 static func from_documents(manifest: Dictionary, docs: Array, source_path: String = "") -> Dictionary:
 	var merged := {}
 	for k in COLLECTIONS:
@@ -76,10 +100,12 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 				merged[k].append_array(doc[k])
 	var art := ArtResolver.new()
 	var audio := AudioResolver.new()
+	var chain: Array = []
 	if source_path != "":
 		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
 		art = _load_art(pack_dir, manifest)
 		audio = _load_audio(pack_dir, manifest)
+		chain = _chain_chapters(pack_dir, manifest)
 	var v := PackValidator.validate(manifest, merged)
 	v.errors.append_array(art.errors)
 	v.warnings.append_array(PackValidator.art_warnings(merged, art))
@@ -110,6 +136,7 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 		p.rules_entries[r.id] = r
 	p.art = art
 	p.audio = audio
+	p.chain_chapters = chain
 	for f in merged.factions:
 		p.factions[f.id] = f
 	p.set_classes(merged.classes)

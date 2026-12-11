@@ -1,0 +1,1852 @@
+{
+  "nodes": [
+    {
+      "id": "sc_b01__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾气拂过雾钟码头的铁栏，锈味混着咸风。哈尔把一块裹了油布的木盒推到你手边，目光在盒沿停留片刻，像在计算哪句话能换来更多的沉默。",
+      "next": "sc_b01__greet"
+    },
+    {
+      "id": "sc_b01__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔的声音压得很低，杯沿的酒痕还没干。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔抱着胳膊等你开口，码头嘈杂像被一根绳子勒紧了，只剩海浪拍击木桩的闷响。",
+      "choices": [
+        {
+          "id": "br_b01_0_heroic",
+          "text": "把账簿送去港务署",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 20
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": 10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": -10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "heroic",
+            "lawful"
+          ],
+          "next": "sc_b01__br_b01_0_heroic_commit"
+        },
+        {
+          "id": "br_b01_0_evil",
+          "text": "把白鸥号的账本卖给黑潮帮",
+          "requires": [
+            {
+              "kind": "exclusive_open",
+              "group": "bg_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "exclusive": "bg_b01_0",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -12
+            },
+            {
+              "kind": "alignment",
+              "axis": "law_chaos",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": -10
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": 10
+            },
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "lyria",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "brom",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "aldina",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "nyx",
+              "delta": -1
+            },
+            {
+              "kind": "relationship",
+              "npc": "ivette",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "evil",
+            "chaotic"
+          ],
+          "next": "sc_b01__br_b01_0_evil_commit"
+        },
+        {
+          "id": "c_chk_b01_0",
+          "text": "[洞悉·难度13·道德骰] 接过铁钩，看看他到底在怕什么",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b01_hub_c_chk_b01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "哈尔的指尖在酒杯沿上敲出两下，眼神松动。他把账簿藏在左手袖口，往前倾身：「看来你可以先听听价钱。」",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把三成酬金让给了救过你一命的码头女工。哈尔目光从你的手停在她的肩上，微微点头。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你只说了该说的，剩下的字一个没漏。哈尔把酒杯推到你面前，香气混着海藻味。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你让旁人以为是另一位老水手走漏了消息。哈尔嘴角一动，目光落在你身后那盏摇晃的油灯上。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "哈尔冷笑一声，把杯子猛地扣在桌上，酒沫溅到你袖口。「心神不宁」让你接下来的每句话都显得多余。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b01_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b01__chk_b01_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "你两手空空离开，左肩被铁钩划出一道新口子，血渗进布料。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "哈尔没给你台阶，你自己借雾气转过身，脚步声很快被浪声吞没。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你低声威胁后，哈尔把杯子推到桌沿，杯底与木头摩擦出刺耳的细响。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "朝哈尔点点头，起身离开雾钟码头",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "exclusive_open",
+                "group": "bg_b01_0"
+              }
+            }
+          ],
+          "next": "sc_b01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b01__br_b01_0_heroic_commit",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩指尖敲了敲船栏，雨水沿着铁钩滴到甲板，发出一下一下清脆的脆响。「换我也会这么做。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__br_b01_0_evil_commit",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩冷笑一声，靴底碾了碾青石地上的雨水。「那就别怪我日后收账。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔指尖在酒杯沿上敲了两下，眼神稍稍松动。他把账簿往左袖一藏，身体往前倾：「看来你可以先听听价钱。」",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__chk_b01_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔冷笑一声，把杯子猛扣在桌上，酒沫溅到你袖口，湿凉的痕迹立刻渗进布料。",
+      "next": "sc_b01__hub"
+    },
+    {
+      "id": "sc_b01__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "雾钟码头在你身后合上门，夜色才刚刚开始。",
+      "next": ""
+    },
+    {
+      "id": "sc_side_01__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头木桩沾满腥咸，哈尔站在灯影里，把一枚铜板扔进你脚边，叮的一声让海鸥都侧头。「秤砣」哈尔压低嗓音说：有批货在半路不见了，这事只能托外人。",
+      "next": "sc_side_01__greet"
+    },
+    {
+      "id": "sc_side_01__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔把指节放在烟管上，烟灰随风刮进夜潮。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔的目光落在你身上，像把旧铁秤砣压在湿木上，没有催促，也没移开。",
+      "choices": [
+        {
+          "id": "c_chk_side_01_0",
+          "text": "[说服·难度13] 笑着拍拍他的肩头",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "「秤砣」哈尔嘴角抽了抽，把半截烟蒂弹进夜潮里。他低声把沉船里那本账簿的去处告诉了你，随手把一枚油渍斑斑的铜钥匙塞进你掌心。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              },
+              {
+                "kind": "relationship",
+                "npc": "hal",
+                "delta": 2
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_ok"
+          },
+          "on_failure": {
+            "text": "「秤砣」哈尔闷哼一声，后退两步，把烟头踩灭在木板上；雾气里只剩下一个模糊的轮廓，钥匙声再没响起。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "hal",
+                "delta": -1
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_side_01_1",
+          "text": "[隐匿·难度10·道德骰] 压低身形悄悄靠近",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_01_hub_c_chk_side_01_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "stealth",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "你从码头湿木桩后绕到哈尔身后，衣角扫过盐渍斑斑的铁秤砣，撞得轻微的金属声被潮水声盖过。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "哈尔把一小袋冷硬的银币塞到你掌心，铜锈味混着海腥，雾钟码头巡查队把守住的铁门为你开了半扇。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "你接过三枚打磨过的银币，掌心贴到哈尔汗湿的袖口，钟楼敲了第三下，你转身走向雾钟码头那条最黑的巷子。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "哈尔在废账本上写下「欠人情一桩」，墨汁未干就折好塞进你胸前的皮袋，夜风卷来腐烂的海草味。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "你脚下一滑，踢翻了半桶臭鱼腥水，哈尔猛地转头，雾钟码头的巡夜灯晃过他的眼睛。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_side_01__chk_side_01_1_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "哈尔拍了拍你的肩，湿冷的掌印留在布料上，雾钟码头灯火的倒影在海面上散开一片。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "哈尔把门重重扣上，门环撞击声在雾里闷闷回荡，你一人站在盐渍斑驳的台阶上，膝盖酸痛。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "哈尔把记账的跑腿小子推到你面前，小子眼里的恨意像海潮里浸过的铁钉，你只好把臭水泼到自己靴上遮掩。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "把话记下，转身离开",
+          "next": "sc_side_01__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔嘴角抽动，把烟蒂弹进黑水。他把沉船里那本账簿的位置低声告诉你，油渍铜钥匙塞进你掌心，钥匙柄还带着他的体温。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔闷哼一声，后退两步踩灭烟头。雾气里只剩他的靴跟叩在木板上的两声，钥匙再没响起。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你从湿木桩后绕到哈尔身后，衣角扫过铁秤砣，金属轻碰的声音被潮水吞没。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__chk_side_01_1_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你脚下一滑，翻了半桶臭鱼腥水，哈尔猛转头，巡夜灯晃过他瞳孔，像两道碎光。",
+      "next": "sc_side_01__hub"
+    },
+    {
+      "id": "sc_side_01__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "side_01_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "雾钟码头湿木上留下一道浅痕，潮水推上来时，盐晶很快把痕迹盖住。",
+      "next": ""
+    },
+    {
+      "id": "sc_b02__intro",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "雾气在裂开的甲板上慢慢拉开，半退的潮水把贝壳和烂木碴推到你脚边。残骸里已有灯光在晃，说明别人也盯上了这艘船。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__hub",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "残骸安静得只剩你自己的呼吸声，靴底踩过海水和铁锈混在一起的味道。",
+      "choices": [
+        {
+          "id": "c_chk_b02_0",
+          "text": "[运动·难度13] 顺着暗流潜进船舱",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b02_hub_c_chk_b02_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "athletics",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "潮水在残破的船肋间拉出长长的回声，你屏住气把身子挤过一道裂口，右手摸到一截仍带着海藻腥味的木柱。呼出的气泡顺着脸颊向上窜，黑暗里亮起两点油灯的光——有人比你先一步。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_ok"
+          },
+          "on_failure": {
+            "text": "手指猛地一滑，匕首坠入船底，金属碰撞木板发出清脆的“叮”声，在空荡的船舱里传得老远。手臂酸麻，你退回裂口，胸口剧烈起伏，只能眼睁睁看着那点灯光灭了。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b02__chk_b02_0_fail"
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "握住兵刃，等待对方露头",
+          "next": "sc_b02__fight_enc_b02_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_b02__chk_b02_0_ok",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "你屏住气，把身子挤过一道被浪拍开的裂口，指尖摸到一段还挂着海藻的木柱。呼出的气泡顺着脸颊向上浮动，黑暗里忽然亮起两盏油灯——有人已经先到了。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__chk_b02_0_fail",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "匕首从指缝滑落，砸在船底发出清脆的一声响。灯光瞬间熄灭，你只能任由海水倒灌进肺里，胸口一阵刺痛。",
+      "next": "sc_b02__hub"
+    },
+    {
+      "id": "sc_b02__fight_enc_b02_0",
+      "background": "wreck.scene_bg",
+      "type": "combat",
+      "text": "收税打手",
+      "encounter": "enc_b02_0",
+      "on_victory": {
+        "next": "sc_b02__enc_b02_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_b02__enc_b02_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_b02__enc_b02_0_won",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "最后一人倒在水里，油灯摇晃两下，火焰重新亮起。空气里混着血腥和咸味，你伸手把那本账簿从浮木里捞了出来。",
+      "next": "sc_b02__outro"
+    },
+    {
+      "id": "sc_b02__enc_b02_0_lost",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你醒来时胸口被绑着麻布，血腥味混着药草。脸上的伤口疼得发麻，港口的人都会知道你栽在白鸥号残骸里。",
+      "next": "sc_b02__outro"
+    },
+    {
+      "id": "sc_b02__outro",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b02_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "潮水重新涌进裂口，把血迹冲淡。白鸥号残骸不会再给你第二次机会——港口的暗巷里已经有人在传你的名字。",
+      "next": ""
+    },
+    {
+      "id": "sc_side_02__intro",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "海水退至半丈，断裂的船舷在雾里露出油腻的残桩。「秤砣」哈尔从柱后闪出，靴底踩过一滩混着松油与血腥的积水，把声音压到风也听不清：「今夜有人撬了后门，我要你替我盯死。」",
+      "next": "sc_side_02__greet"
+    },
+    {
+      "id": "sc_side_02__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「秤砣」哈尔把一枚金币敲在湿木上，另一枚则捏在指尖：「一枚买你今天不问来路，再加一枚买我闭嘴。」",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__hub",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔把杯子往你面前推了推：「说吧，你想要什么？」",
+      "choices": [
+        {
+          "id": "c_chk_side_02_0",
+          "text": "[洞悉·难度13] 不动声色地打量他眼底",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "insight",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "哈尔喉结滚了滚，灰蓝外套下那只原本握紧的拳头松开半分，潮湿风从裂开的船板缝里钻进来，他向你低了半寸肩。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_0_ok"
+          },
+          "on_failure": {
+            "text": "哈尔的嘴角猛地扯起一道冷笑，灰暗的灯光在他左颧骨投下阴影，他忽然咳了一声，把刚才话里的尾巴全咽回去。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_side_02_0_rattled",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_0_fail"
+          }
+        },
+        {
+          "id": "c_chk_side_02_1",
+          "text": "[察觉·难度10·道德骰] 眯眼搜寻周围破口",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_1"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_side_02_hub_c_chk_side_02_1",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "perception",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "「秤砣」哈尔把一串湿漉漉的钥匙塞进你掌心，自己先往残骸阴影里退了两步。夜潮冲刷着船骨，发出黏湿的呼呼声；你听出两段脚步声在交错而过，其中一段明显放轻了重量。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_1_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "「秤砣」哈尔把酒瓶往你手里一推，干瘪的嘴唇扯出笑，走了两步又回头点头示意，雾钟码头的夜色里谁也没再开口。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "「秤砣」哈尔把两枚沾血的铜币拍在船肋上，转身消失在雾里，只剩潮水冲刷时一阵零星的脆响。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "「秤砣」哈尔把耳语转手卖给了黑潮的人，换来一小袋压得沉的硬币；码头灯柱下，有人用帽檐遮住眼睛，不再靠近。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "你拉住「秤砣」哈尔的袖口，却因手心打滑而抓空。低潮的木板吱呀一声，他的身影转瞬间没入雾里。你呼吸发紧，耳中余留的只能是水声与自己紊乱的心跳，接下来再想探听动静，每一次都比刚才更迟半拍。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_side_02_1_rattled",
+                  "key": "skill.perception",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_side_02__chk_side_02_1_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "「秤砣」哈尔冷眼把你从头到脚打量一遍，随后在残骸旁墙根抹掉鞋底泥，路过时低声说了一句「行」字，没再多留。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "「秤砣」哈尔把湿透的布条扔进潮水里，叹口气，脚印在沙上拖出一道长痕，随即被浪头抹平。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "「秤砣」哈尔被你吼得后退一步，鼻翼抽动；白鸥号残骸上的锈钉反射着碎光，旁边刚好有两名水手探出头，目光在你和哈尔之间来回。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_move_on",
+          "text": "拔出刀子，直接动手",
+          "next": "sc_side_02__fight_enc_side_02_0"
+        }
+      ]
+    },
+    {
+      "id": "sc_side_02__chk_side_02_0_ok",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔喉结滚动，握紧的拳头在灰蓝外套下松开半寸。潮湿风从裂开的船板缝里钻进来，他向你低了半寸肩，掌心朝上摊开，露出一枚沾满铁锈的钥匙。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_0_fail",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔嘴角猛地扯起冷笑，灰暗灯光在他左颧骨投下阴影。他忽然咳了一声，把刚才话里的尾巴全咽回去，肩膀重新绷直。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_1_ok",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "「秤砣」哈尔把一串湿漉漉的钥匙塞进你掌心，自己先往残骸阴影里退了两步。夜潮冲刷船骨，发出黏湿的呼呼声；你听出两段脚步在交错而过，其中一段明显放轻了重量。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__chk_side_02_1_fail",
+      "speaker": "hal",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "你拉住「秤砣」哈尔的袖口，却因手心打滑抓空。低潮的木板吱呀一声，他的身影转瞬间没入雾里。海水溅湿你靴底，潮味混着松脂与铁锈的味道，每一次呼吸都比刚才更迟半拍。",
+      "next": "sc_side_02__hub"
+    },
+    {
+      "id": "sc_side_02__fight_enc_side_02_0",
+      "background": "wreck.scene_bg",
+      "type": "combat",
+      "text": "收税打手",
+      "encounter": "enc_side_02_0",
+      "on_victory": {
+        "next": "sc_side_02__enc_side_02_0_won"
+      },
+      "on_defeat": {
+        "effects": [
+          {
+            "kind": "stat",
+            "stat": "stamina",
+            "delta": -2
+          }
+        ],
+        "next": "sc_side_02__enc_side_02_0_lost"
+      },
+      "rules_refs": [
+        "combat_turns"
+      ]
+    },
+    {
+      "id": "sc_side_02__enc_side_02_0_won",
+      "background": "wreck.scene_bg",
+      "type": "dialogue",
+      "text": "最后一个身影倒在木板上，血迹沿裂缝向下淌，滴进下层舱室。夜潮声重新把四周包裹，像是把刚才的打斗全吞回海里。",
+      "next": "sc_side_02__outro"
+    },
+    {
+      "id": "sc_side_02__enc_side_02_0_lost",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "heal",
+          "dice": "1d8",
+          "target": "party"
+        }
+      ],
+      "type": "dialogue",
+      "text": "你醒来时左臂麻木，太阳穴还带着被钝器敲过的钝痛；雾已经散开，残骸里只剩你一人，脸上淤青把雾钟码头的人都引来围观。",
+      "next": "sc_side_02__outro"
+    },
+    {
+      "id": "sc_side_02__outro",
+      "background": "wreck.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "side_02_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "残骸被夜潮洗刷干净，钥匙已在你掌心留下锈痕。雾钟码头今晚不再传出金属撞击声，至少表面如此。",
+      "next": ""
+    },
+    {
+      "id": "sc_b03__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头夜潮退尽，船底淤泥带着腥气。最后一页纸被灯芯照得半透，哈尔的名字赫然在目，字迹歪斜，像一根钉子扎进掌心。",
+      "next": "sc_b03__greet"
+    },
+    {
+      "id": "sc_b03__greet",
+      "speaker": "hal",
+      "portrait": "hal.portrait",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "met_hal",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "「一枚金币买你今天不问来路，再加一枚买我闭嘴。」哈尔的声音压在喉咙里，雾钟码头嘈杂如潮，却没人听见这句话。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "哈尔双臂抱在胸前，青灰色的粗布衫被雾气打湿一片，眼神像浸过盐水的刀。",
+      "choices": [
+        {
+          "id": "c_chk_b03_0",
+          "text": "[调查·难度13·道德骰] 搜寻破绽，逼问实情",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_chk_b03_0",
+              "value": true
+            }
+          ],
+          "check": {
+            "skill": "investigation",
+            "dc": 13,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            }
+          },
+          "on_success": {
+            "text": "苔痕浸透了破木板，你膝盖跪得发麻，账簿最后一页在指尖泛黄。哈尔的名字像盐粒一样刺着皮肤。",
+            "effects": [
+              {
+                "kind": "xp",
+                "amount": 30
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "你把一张沾水的布巾递给颤颤的拾荒妇，她没敢抬头就走了。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": 5
+                  }
+                ]
+              },
+              "grey": {
+                "text": "布洛姆递来一个结实的油布包，里面是三枚还温的硬币。",
+                "effects": [
+                  {
+                    "kind": "gold",
+                    "delta": 15
+                  }
+                ]
+              },
+              "evil": {
+                "text": "哈尔在雾钟码头的人堆里被你盯得低下了头，那一幕被不少眼睛看见。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "gold",
+                    "delta": 45
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "black_tide",
+                    "delta": 5
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "指尖一滑，残书砸在船肋上，清脆的回响惊飞了两只水耗子。之后每一页都像长了眼睛。",
+            "effects": [
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "chk_b03_0_rattled",
+                  "key": "skill.investigation",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "心神不宁"
+                }
+              }
+            ],
+            "next": "sc_b03__chk_b03_0_fail",
+            "moral_branches": {
+              "heroic": {
+                "text": "你摇头不接他半句客套，话虽冰，却句句都是实情。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "失足踩碎一板朽木，你默不作声地拍掉衣角，落荒而走。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": -1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "你把「秤砣」两个字咬得生响，码头的人都记住了这张脸。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "reputation",
+                    "faction": "harbor_office",
+                    "delta": -5
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "c_nsfw_b03_0",
+          "text": "接过葳恩递来的那杯酒",
+          "requires": [
+            {
+              "kind": "not_flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0"
+            }
+          ],
+          "hidden_if_locked": true,
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "once_sc_b03_hub_c_nsfw_b03_0",
+              "value": true
+            }
+          ],
+          "next": "sc_b03__nsfw_b03_0_play"
+        },
+        {
+          "id": "c_move_on",
+          "text": "不等哈尔再开口，径直走向门边",
+          "next": "sc_b03__moral_roll"
+        }
+      ]
+    },
+    {
+      "id": "sc_b03__chk_b03_0_ok",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "苔痕渗进破裂的木板，膝盖跪得发麻。最后一页在指尖泛黄，哈尔的名字像盐粒一样刺在皮肤上。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__chk_b03_0_fail",
+      "speaker": "hal",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "残书从指尖滑落，砸在船肋上回荡一声脆响。两只水耗子尖叫着逃入阴影，书页仿佛长了眼睛。",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_play",
+      "background": "nsfw_b03_0.cg",
+      "type": "intimate",
+      "speaker": "wren",
+      "text": "接下葳恩递来的那杯酒：雾钟码头酒馆里，葳恩把杯沿碰上你的指节，等着你喝下去——那目光里藏着今晚的赌注，只等你给个准信。",
+      "consent": true,
+      "participants": [
+        "pc_default",
+        "wren"
+      ],
+      "tags": [
+        "temptation",
+        "tease"
+      ],
+      "choices": [
+        {
+          "id": "nsfw_b03_0_a",
+          "role": "accept",
+          "text": "放慢节奏，先陪葳恩说说心里话",
+          "stamina_cost": 1,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": -1
+            }
+          ],
+          "tags": [
+            "temptation",
+            "tease"
+          ],
+          "check": {
+            "skill": "persuasion",
+            "dc": 10,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "酒馆后窗半掩，外面海风吹过松油味。葳恩把掌心覆在你手背上，指腹慢慢摩挲那道旧刀疤，等着你先开口。你手指反握住她的手腕，拇指按在脉搏处，感受到她心跳突然急了半拍。葳恩笑了一声，把脸埋进你肩窝，鼻息烫得像新斟的麦酒。「你先点头，我就把窗帘放下来。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "葳恩睡着后，你把她滑落的斗篷重新盖到肩头，自己倚在门框守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "两人半靠在椅背上笑着把酒瓶见底，像两个只偷了半日清闲的码头闲汉。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "她睡得沉时，你把她藏在靴子里的信封翻出来看了几行，重新塞回原处。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "葳恩把你的手轻轻放回自己膝盖，掌心还留着一点酒的暖意。她拍了拍你手背：「下回吧，明天码头还得早起。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_b",
+          "role": "accept",
+          "text": "欲擒故纵，偏不让葳恩如愿",
+          "stamina_cost": 1,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 1
+            }
+          ],
+          "tags": [
+            "temptation",
+            "tease"
+          ],
+          "check": {
+            "skill": "deception",
+            "dc": 12,
+            "moral": {
+              "axis": "good_evil",
+              "table": "w2_2_2_d6"
+            },
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "酒馆后窗半掩，外面海风吹过松油味。葳恩把掌心覆在你手背上，指腹慢慢摩挲那道旧刀疤，等着你先开口。你手指反握住她的手腕，拇指按在脉搏处，感受到她心跳突然急了半拍。葳恩笑了一声，把脸埋进你肩窝，鼻息烫得像新斟的麦酒。「你先点头，我就把窗帘放下来。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_afterglow",
+                  "key": "skill.persuasion",
+                  "value": 1,
+                  "duration": "long_rest",
+                  "label": "余韵"
+                }
+              },
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 3
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_ok",
+            "moral_branches": {
+              "heroic": {
+                "text": "葳恩睡着后，你把她滑落的斗篷重新盖到肩头，自己倚在门框守到天明。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": 3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 1
+                  }
+                ]
+              },
+              "grey": {
+                "text": "两人半靠在椅背上笑着把酒瓶见底，像两个只偷了半日清闲的码头闲汉。",
+                "effects": [
+                  {
+                    "kind": "stat",
+                    "stat": "stamina",
+                    "delta": 1
+                  }
+                ]
+              },
+              "evil": {
+                "text": "她睡得沉时，你把她藏在靴子里的信封翻出来看了几行，重新塞回原处。",
+                "effects": [
+                  {
+                    "kind": "alignment",
+                    "axis": "good_evil",
+                    "delta": -3
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "charm",
+                    "delta": 2
+                  }
+                ]
+              }
+            }
+          },
+          "on_failure": {
+            "text": "葳恩把你的手轻轻放回自己膝盖，掌心还留着一点酒的暖意。她拍了拍你手背：「下回吧，明天码头还得早起。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -2
+              },
+              {
+                "kind": "modifier",
+                "modifier": {
+                  "id": "nsfw_b03_0_flustered",
+                  "key": "skill.insight",
+                  "value": -1,
+                  "duration": "scene",
+                  "label": "面红耳赤"
+                }
+              }
+            ],
+            "next": "sc_b03__nsfw_b03_0_fail"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_alternate",
+          "role": "alternate",
+          "text": "推开窗，让夜风把这股热劲吹散，再和葳恩聊下去",
+          "check": {
+            "skill": "insight",
+            "dc": 9,
+            "target": "wren"
+          },
+          "on_success": {
+            "text": "冷风灌进窗缝，带着咸味的海藻。你把两只空杯并排摆到窗台，葳恩先开口把「秤砣」哈尔的名字列了一遍，语气比刚才清醒多了。",
+            "effects": [
+              {
+                "kind": "relationship",
+                "npc": "wren",
+                "delta": 2
+              },
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": 1
+              }
+            ],
+            "next": "sc_b03__hub"
+          },
+          "on_failure": {
+            "text": "风把桌上账本吹翻了一页，葳恩把杯子推到一边，笑得有些疲惫：「今晚不说了，明天再谈。」",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "stamina",
+                "delta": -1
+              }
+            ],
+            "next": "sc_b03__hub"
+          }
+        },
+        {
+          "id": "nsfw_b03_0_refuse",
+          "role": "refuse",
+          "text": "退到门边，对葳恩说你今晚只想一个人待着",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "wren",
+              "delta": -1
+            },
+            {
+              "kind": "journal",
+              "text": "门闩“吱”了一声，葳恩没追过来，只是把杯里的酒一口饮尽：「随你，雾钟码头从来不缺愿意陪酒的人。」"
+            }
+          ],
+          "next": "sc_b03__hub"
+        }
+      ],
+      "rules_refs": [
+        "house_intimacy"
+      ]
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_ok",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "酒馆后窗半掩，海风夹着松油味灌进来。葳恩把掌心覆在你手背，拇指缓缓摩挲那道旧刀疤。她等你先开口。你反握住她的手腕，感觉到脉搏猛地跳了一下。她笑了一声，额头贴上你的肩，鼻息烫得像刚斟的麦酒。「你先点头，我就把窗帘放下来。」",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__nsfw_b03_0_fail",
+      "speaker": "wren",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "葳恩把你的手轻轻放回她膝盖，掌心还留着酒的余温。她拍了拍你手背：「下回吧，明天码头还得早起。」",
+      "next": "sc_b03__hub"
+    },
+    {
+      "id": "sc_b03__moral_roll",
+      "background": "bell_docks.scene_bg",
+      "type": "moral",
+      "text": "哈尔的眼神沉在阴影里，等你决定把这件事往哪条路推。",
+      "moral": {
+        "axis": "good_evil",
+        "table": "w2_2_2_d6"
+      },
+      "moral_branches": {
+        "heroic": {
+          "text": "你守了约，码头上的酒客们私下里多了句「那人靠得住」。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": 5
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b03__moral_good"
+        },
+        "grey": {
+          "text": "你与哈尔无声对视，彼此都明白今晚的话不会再提。",
+          "effects": [
+            {
+              "kind": "gold",
+              "delta": 15
+            }
+          ],
+          "next": "sc_b03__moral_grey"
+        },
+        "evil": {
+          "text": "你故意在门外丢下一句风声，让旁人以为消息是别人泄的。",
+          "effects": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "delta": -5
+            },
+            {
+              "kind": "gold",
+              "delta": 45
+            },
+            {
+              "kind": "reputation",
+              "faction": "harbor_office",
+              "delta": -5
+            },
+            {
+              "kind": "reputation",
+              "faction": "black_tide",
+              "delta": 5
+            }
+          ],
+          "next": "sc_b03__moral_evil"
+        }
+      },
+      "roll_text": "顺从本心"
+    },
+    {
+      "id": "sc_b03__moral_good",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你守了约，码头上的酒客们私下里多了句「那人靠得住」。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__moral_grey",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你与哈尔无声对视，彼此都明白今晚的话不会再提。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__moral_evil",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "你故意在门外丢下一句风声，让旁人以为消息是别人泄的。",
+      "next": "sc_b03__outro"
+    },
+    {
+      "id": "sc_b03__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b03_done",
+          "value": true
+        }
+      ],
+      "type": "dialogue",
+      "text": "雾钟码头门口的油灯摇曳，你背影拉长，没人再多问一句话。",
+      "next": ""
+    },
+    {
+      "id": "sc_b04__intro",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头的木桩被潮水反复摩擦，发出黏乎乎的吱呀声，混着咸腥味飘进你的鼻腔。",
+      "choices": [
+        {
+          "id": "intro_case0",
+          "text": "心里那杆秤还在，你朝该站的那一边走去。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": ">=",
+              "value": 25
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_heroic"
+        },
+        {
+          "id": "intro_case1",
+          "text": "别人的规矩是别人的；你只认自己开的价。",
+          "requires": [
+            {
+              "kind": "alignment",
+              "axis": "good_evil",
+              "op": "<=",
+              "value": -25
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_evil"
+        },
+        {
+          "id": "intro_default",
+          "text": "先看清局面，再决定站哪一边。",
+          "requires": [
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": ">=",
+                "value": 25
+              }
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "alignment",
+                "axis": "good_evil",
+                "op": "<=",
+                "value": -25
+              }
+            }
+          ],
+          "hidden_if_locked": true,
+          "next": "sc_b04__intro_default"
+        }
+      ]
+    },
+    {
+      "id": "sc_b04__intro_heroic",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "胖官员把账簿捏在指间，油污的指肚在最后一页哈尔的名字上重重一按，角角落落全都抹上了港务署的印泥。「多谢你，」他把一张印着红章的报酬单塞到你手心，上面列着十枚金币的退税份额，哈尔的名字被划去一半。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__intro_evil",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "蒙面的掮客把麻袋甩在你脚边的缆桩上，里面传出沉甸甸的金币撞击声。「秤砣」哈尔的名字已经被一笔勾销。袋口半开，露出半截漆黑的账簿页角，上面盖着黑潮帮的紫色蜡印。报酬多了一倍，港务署的通缉令却多了一行你的名字。",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__intro_default",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "雾钟码头",
+      "next": "sc_b04__hub"
+    },
+    {
+      "id": "sc_b04__hub",
+      "background": "bell_docks.scene_bg",
+      "type": "dialogue",
+      "text": "潮水又一次涌来，冲刷着缆桩上的血迹，浪沫飞溅到你的靴面上。",
+      "choices": [
+        {
+          "id": "c_move_on",
+          "text": "拍拍衣襟上的灰，去下一个地方碰运气。",
+          "next": "sc_b04__outro"
+        }
+      ]
+    },
+    {
+      "id": "sc_b04__outro",
+      "background": "bell_docks.scene_bg",
+      "effects": [
+        {
+          "kind": "flag",
+          "flag": "b04_done",
+          "value": true
+        }
+      ],
+      "type": "end",
+      "text": "故事的这一章，暂且停在这里。"
+    }
+  ]
+}

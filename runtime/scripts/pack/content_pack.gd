@@ -22,6 +22,8 @@ var factions := {}
 ## Class catalog: runtime defaults (res://data/classes.json) with the pack's `classes` merged over them.
 var classes := {}
 var class_skills := {}
+## Chapters of the packs this one continues, oldest first: [{pack_id, chapter}] (PackLoader).
+var chain_chapters: Array = []
 ## The current run's character-creation result, merged over the pack PC (GameState owns it).
 var _overridden := {}
 var shops := {}
