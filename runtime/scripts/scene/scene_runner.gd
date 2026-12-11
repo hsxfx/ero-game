@@ -18,7 +18,7 @@ signal shop_requested(shop_id: String)
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
 ## Run flag for the evil-track 死战令 order (companions never retreat or yield); honoured only
-## while the PC is on an evil track.
+## while the PC's class tendency is evil (good/evil <= -ClassSystem.TRACK_THRESHOLD).
 const LAST_STAND_FLAG := "_order_last_stand"
 ## Suffixes that tell apart copies of the same monster (强盗甲、强盗乙…).
 const ORDINALS := "甲乙丙丁戊己庚辛壬癸"
@@ -532,7 +532,7 @@ func make_combat() -> Combat:
 			cb.add_reinforcement(c, int(c.data._arrives_round))
 	cb.surrender_rule = last_plan.surrender
 	cb.companion_modes = state.companion_modes
-	cb.evil_track = int(state.alignment.get("good_evil", 0)) <= -Morality.ALIGN_THRESHOLD
+	cb.evil_track = state.pc() != null and ClassSystem.tendency(state, state.pc()) == "evil"
 	cb.last_stand = bool(state.flags.get(LAST_STAND_FLAG, false))
 	cb.inventory = state.inventory
 	cb.item_defs = state.pack.items

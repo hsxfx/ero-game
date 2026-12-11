@@ -5,6 +5,7 @@ extends PanelContainer
 ##         morality (alignment, reputation, closed paths), affinity, journal.
 ##   职业: class levels, tendency and track, permanently learned class skills, locked skills with
 ##         reasons, and the change-class / multiclass flow (never removes learned skills).
+##   升级: pending level-up choices for the party (LevelUpView).
 
 var state: GameState
 ## Overrides UiKit.text_scale when > 0 (tests).
@@ -15,6 +16,8 @@ var _close: Button
 var _body: RichTextLabel
 var _class_box: ScrollContainer
 var _class_v: VBoxContainer
+var _level_box: ScrollContainer
+var _level: LevelUpView
 var _tab_buttons := {}
 var _tab := "stats"
 var _pending := {}
@@ -29,7 +32,7 @@ func _init() -> void:
 	_title = UiKit.label("角色", 24, UiKit.ACCENT)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_title)
-	for pair in [["stats", "属性"], ["class", "职业"]]:
+	for pair in [["stats", "属性"], ["class", "职业"], ["levelup", "升级"]]:
 		var key: String = pair[0]
 		var b := UiKit.button(pair[1], func(): show_tab(key), 96)
 		b.toggle_mode = true
@@ -49,6 +52,14 @@ func _init() -> void:
 	_class_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_class_box.add_child(_class_v)
 	v.add_child(_class_box)
+	_level_box = ScrollContainer.new()
+	_level_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_level_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_level = LevelUpView.new()
+	_level.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_level.answered.connect(_refresh_tabs)
+	_level_box.add_child(_level)
+	v.add_child(_level_box)
 	_apply_layout()
 
 
@@ -74,7 +85,11 @@ func _apply_layout() -> void:
 	_title.add_theme_font_size_override("font_size", _fs(24))
 	for b in _tab_buttons.values() + [_close]:
 		_size_button(b, 96)
+	if compact:
+		for b in _tab_buttons.values() + [_close]:
+			b.custom_minimum_size.x = 0
 	UiKit.rich_font_size(_body, _fs(18))
+	_level.ui_scale = _scale
 
 
 func _fs(base: int) -> int:
@@ -99,6 +114,7 @@ func open(p_state: GameState, tab: String = "") -> void:
 	visible = true
 	_pending = {}
 	_message = ""
+	_level.note = ""
 	if tab != "":
 		_tab = tab
 	_apply_layout()
@@ -114,12 +130,25 @@ func show_tab(key: String) -> void:
 func refresh() -> void:
 	if state == null:
 		return
-	for k in _tab_buttons:
-		_tab_buttons[k].button_pressed = k == _tab
 	_body.visible = _tab == "stats"
 	_class_box.visible = _tab == "class"
+	_level_box.visible = _tab == "levelup"
 	_body.text = build_text(state, _fs(22))
 	_build_class_tab()
+	_level.state = state
+	_level.refresh()
+	_refresh_tabs()
+
+
+## Tab buttons, with the party's pending level-up count on 升级.
+func _refresh_tabs() -> void:
+	for k in _tab_buttons:
+		_tab_buttons[k].button_pressed = k == _tab
+	var n := 0
+	for c in state.party():
+		if c != null:
+			n += ClassSystem.pending_count(state, c)
+	_tab_buttons.levelup.text = "升级（%d）" % n if n > 0 else "升级"
 
 
 # --- class tab -------------------------------------------------------------
@@ -133,7 +162,14 @@ func _build_class_tab() -> void:
 	summary.text = build_class_text(state, _fs(22))
 	_class_v.add_child(summary)
 	_class_v.add_child(UiKit.label("转职 / 兼修", _fs(22), UiKit.ACCENT))
-	_class_v.add_child(UiKit.label("转职：全部职业等级移入新职业。兼修：保留现有等级，之后的升级投入新职业。已习得的技能永不遗忘。每次长休只能转换一次。", _fs(17), UiKit.MUTED, true))
+	var rule := PanelContainer.new()
+	rule.add_theme_stylebox_override("panel", UiKit.style(Color("#2e2140"), 10, UiKit.ACCENT_2, roundi(10 * _scale)))
+	var rv := UiKit.vbox(roundi(4 * _scale))
+	rule.add_child(rv)
+	rv.add_child(UiKit.label("铁律：习得的技能永久保留", _fs(19), UiKit.ACCENT_2, true))
+	rv.add_child(UiKit.label("转职、兼修、倾向反转都不会让你失去任何已学技能、专长或其加成。", _fs(17), UiKit.TEXT, true))
+	rv.add_child(UiKit.label("转职：全部职业等级移入新职业，立刻学会新职业对应等级的技能，并补选它的进阶。兼修：现有等级不动，之后的升级投入新职业。每次长休只能转换一次。", _fs(16), UiKit.MUTED, true))
+	_class_v.add_child(rule)
 	var pc := state.pc()
 	for cid in state.pack.classes:
 		_class_v.add_child(_class_row(pc, cid))
@@ -150,11 +186,24 @@ func _class_row(pc: Creature, cid: String) -> Control:
 	v.add_child(UiKit.label(head, _fs(20), UiKit.HEROIC if lv > 0 else UiKit.TEXT))
 	v.add_child(UiKit.label(str(cdef.get("description", "")), _fs(17), UiKit.MUTED, true))
 	var tracks: Array = cdef.get("allowed_tracks", ClassSystem.TRACKS)
-	v.add_child(UiKit.label("接纳倾向：%s" % "、".join(tracks.map(func(t): return Zh.track(str(t)))), _fs(16), UiKit.MUTED, true))
+	var tnames: Array = []
+	for t in ["good", "evil"]:
+		if t in tracks and cdef.get("tracks", {}).has(t):
+			tnames.append("%s：%s" % [Zh.track(t), ClassSystem.track_name(state, cid, t)])
+	v.add_child(UiKit.label("接纳倾向：%s%s" % ["、".join(tracks.map(func(t): return Zh.track(str(t)))), ("  ·  " + "  ·  ".join(tnames)) if not tnames.is_empty() else ""], _fs(16), UiKit.MUTED, true))
 	if not _pending.is_empty() and _pending.cls == cid:
 		var mode: String = _pending.mode
-		var ask := "确认转职为%s？全部 %d 级将移入%s，已习得的技能全部保留。" % [cdef.get("name", cid), maxi(ClassSystem.total_levels(pc), pc.level), cdef.get("name", cid)] if mode == "change" else "确认兼修%s？现有等级不变，之后的升级投入%s。" % [cdef.get("name", cid), cdef.get("name", cid)]
+		var cname := str(cdef.get("name", cid))
+		var ask := "确认转职为%s？全部 %d 级将移入%s。" % [cname, maxi(ClassSystem.total_levels(pc), pc.level), cname] if mode == "change" else "确认兼修%s？现有等级不变，之后的升级投入%s。" % [cname, cname]
 		v.add_child(UiKit.label(ask, _fs(18), UiKit.ACCENT_2, true))
+		var gain: Array = ClassSystem.change_preview(state, pc, cid, mode).map(func(s): return str(s.get("name", s.id)))
+		var picks := ClassSystem.change_pick_count(state, pc, cid, mode)
+		var lines: Array = ["保留：全部 %d 项已学技能与专长" % pc.learned_skills.size()]
+		if not gain.is_empty():
+			lines.append("立即习得：" + "、".join(gain))
+		if picks > 0:
+			lines.append("可补选进阶：%d 项（在「升级」页选择）" % picks)
+		v.add_child(UiKit.label("\n".join(lines), _fs(17), UiKit.TEXT, true))
 		var row := UiKit.hbox(roundi(10 * _scale))
 		row.add_child(_button("确认", func(): _confirm(cid, mode)))
 		row.add_child(_button("取消", _cancel))
@@ -198,6 +247,9 @@ func _confirm(cid: String, mode: String) -> void:
 		var names: Array = r.learned.map(func(s): return str(s.get("name", s.id)))
 		var cname := ClassSystem.class_label(state, cid)
 		_message = ("完成。新习得：%s" % "、".join(names)) if not names.is_empty() else ("完成。下次升级时获得%s等级。" % cname if mode == "multiclass" else "完成。")
+		var picks := ClassSystem.pending_picks(state, state.pc()).size()
+		if picks > 0:
+			_message += " 有 %d 项进阶待选，见「升级」页。" % picks
 	else:
 		_message = str(r.reason)
 	refresh()

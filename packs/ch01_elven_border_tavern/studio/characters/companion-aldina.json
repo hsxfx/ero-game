@@ -24,6 +24,10 @@
   "class": {
     "id": "paladin",
     "level": 1,
+    "track": "good",
+    "trackFlags": {
+      "aldina_fallen": "evil"
+    },
     "features": [
       "Divine Sense",
       "Lay on Hands (5)"

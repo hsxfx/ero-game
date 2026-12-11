@@ -44,6 +44,11 @@ var class_levels := {}
 var current_class: String = ""
 var learned_skills: Array = []
 var track_mode: String = "auto"
+## {flag: track}: a set story flag overrides the tendency (e.g. a fallen paladin turns evil).
+var track_flags := {}
+## Answered level-up choices: {"class:level": skill_id} and {"<char level>": {kind: asi|feat, ...}}.
+var picks_done := {}
+var asi_done := {}
 
 var charm: int = 0
 var stamina: int = 10
@@ -118,6 +123,8 @@ static func from_dict(d: Dictionary) -> Creature:
 	c.current_class = str(d.get("current_class", cls if cls != "" else (c.class_levels.keys()[0] if not c.class_levels.is_empty() else "")))
 	c.learned_skills = d.get("learned_skills", []).duplicate()
 	c.track_mode = str(d.get("alignment_track", "auto"))
+	c.track_flags = d.get("track_flags", {}).duplicate()
+	c.picks_done = d.get("picks_done", {}).duplicate()
 	return c
 
 
@@ -407,7 +414,7 @@ func spend_feature(fid: String, slot_level: int = 0) -> int:
 
 
 func spell_save_dc(ability: String) -> int:
-	return 8 + prof_bonus() + ability_mod(ability)
+	return 8 + prof_bonus() + ability_mod(ability) + modifier_total(["spell_dc"])
 
 
 # --- persistence -----------------------------------------------------------
@@ -420,6 +427,7 @@ func to_save() -> Dictionary:
 		"feature_uses": feature_uses.duplicate(), "spell_slots": spell_slots.duplicate(),
 		"dead": dead, "abilities": abilities.duplicate(), "max_hp": max_hp,
 		"class_levels": class_levels.duplicate(), "current_class": current_class, "learned_skills": learned_skills.duplicate(),
+		"picks_done": picks_done.duplicate(), "asi_done": asi_done.duplicate(true),
 	}
 
 
@@ -449,3 +457,7 @@ func load_save(s: Dictionary) -> void:
 	for sid in s.get("learned_skills", []):
 		if not (str(sid) in learned_skills):
 			learned_skills.append(str(sid))
+	for k in s.get("picks_done", {}):
+		picks_done[str(k)] = str(s.picks_done[k])
+	for k in s.get("asi_done", {}):
+		asi_done[str(k)] = s.asi_done[k].duplicate(true)

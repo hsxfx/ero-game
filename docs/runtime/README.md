@@ -74,7 +74,7 @@ House rules (charm, stamina, intimate scenes, morality, reputation, moral die, c
 ```bash
 runtime/tools/sync_packs.sh            # copy packs/<id>/ (with manifest.json) into runtime/packs/ for bundling
 godot --headless --path runtime --import
-godot --headless --path runtime --export-release "Web" ../build/web/index.html
+(cd runtime && tools/export_web.sh ../build/web)   # web: base pck + per-chapter respacks/
 godot --headless --path runtime --export-release "Linux" ../build/linux/ero-game.x86_64
 godot --headless --path runtime --export-release "Windows" ../build/windows/ero-game.exe
 godot --headless --path runtime --export-debug "Android" ../build/android/ero-game-debug.apk
@@ -110,7 +110,9 @@ Packs declare `audio/audio_slots.json` (`scene_bgm`, `combat_bgm`, `ui_sfx`, `in
 
 ## Loading and build size
 
-- Bundled pack art is imported as lossy WebP (quality 0.8) capped at 2048 px (`[importer_defaults]` in `project.godot`); `tools/sync_packs.sh` keeps PNG UI art (frames, icons, rings) lossless. The web `index.pck` dropped from ~95 MB to ~20 MB; CI fails the export above 40 MiB.
+- Bundled pack art is imported as lossy WebP capped at 2048 px: quality 0.75 for pack photos (`tools/sync_packs.sh` writes their import settings), 0.8 elsewhere (`[importer_defaults]` in `project.godot`). PNG UI art (frames, icons, rings) stays lossless.
+- **Web chapter packs.** `tools/export_web.sh <out>` builds the web export with each content pack's art and audio moved out of `index.pck` into `respacks/<pack>.<hash>.pck` (`tools/respack.py` trims Godot's `--export-pack` output to that pack's media; the hash changes only when the media does). The base `index.pck` keeps the engine data, scripts, fonts and every pack's JSON, plus the index `res://respacks.json`. At run time the `ResPacks` autoload (`scripts/pack/res_packs.gd`) downloads a pack's media, and its parents', when that pack boots: the title waits behind a progress overlay on the first visit. It then fetches the chapters that continue it in the background and mounts each with `ProjectSettings.load_resource_pack`. Desktop and Android presets still bundle everything; without the index every pack counts as ready. CI fails the web export when the base `index.pck` exceeds 20 MiB or any chapter pack exceeds 24 MiB. A plain `--export-release "Web"` still works, but bundles all media.
+- Resolvers check for media with `ArtResolver.media_exists` (`FileAccess` or `ResourceLoader`). Exports carry only the imported copy of an image, and a plain `FileAccess.file_exists` misses it there.
 - The sync server sends the web build brotli- or gzip-compressed (wasm ~34 MB → ~6.5 MB) with ETag revalidation, so a phone's first load is ~26 MB and later loads are mostly `304`s.
 - `ArtResolver.texture` keeps the 24 most recently used textures; crop fallbacks are `AtlasTexture` regions instead of copied images. `prefetch()` starts loading upcoming scene backgrounds and speaker portraits (from the title screen, on entering a chapter, and on every dialogue node) on worker threads, or one per frame on the no-thread web build.
 - Boot prints `startup: title after N ms`.

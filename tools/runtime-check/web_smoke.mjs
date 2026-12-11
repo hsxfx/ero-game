@@ -4,6 +4,7 @@
 // Usage: node web_smoke.mjs <build/web dir> [chrome executable]
 // Needs playwright-core (npm i playwright-core); uses the system Chrome, no browser download.
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright-core";
@@ -11,6 +12,10 @@ import { chromium } from "playwright-core";
 const dir = process.argv[2];
 const chrome = process.argv[3] || process.env.CHROME_PATH || "/usr/bin/google-chrome";
 const TIMEOUT_MS = 240_000;
+// Builds from runtime/tools/export_web.sh keep chapter art in respacks/: the boot chapter's must
+// download and mount before the smoke playthrough starts.
+const split = existsSync(join(dir, "respacks"));
+let mounted = false;
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".pck": "application/octet-stream", ".png": "image/png" };
 
 const server = createServer(async (req, res) => {
@@ -37,7 +42,9 @@ const result = new Promise((resolve) => {
     const t = m.text();
     console.log(`[console] ${t}`);
     if (t.includes("SCRIPT ERROR")) errors.push(t);
-    if (t.includes("SMOKE OK")) resolve("ok");
+    if (/^respack \S+ mounted .* art ok/.test(t)) mounted = true;
+    if (/^respack \S+ mounted .* art missing/.test(t)) errors.push(t);
+    if (t.includes("SMOKE OK")) resolve(split && !mounted ? "no chapter resource pack mounted" : "ok");
     if (t.includes("SMOKE FAIL")) resolve("fail");
   });
   page.on("pageerror", (e) => { errors.push(String(e)); console.log(`[pageerror] ${e}`); });

@@ -695,11 +695,18 @@ func resolve_attack(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 		if crit:
 			_ref(["critical_hits"])
 		var dr := dice.roll(str(atk.get("damage", "1d4")), {}, crit)
-		var dmg: int = maxi(dr.total + attack_damage_bonus(a, atk), 0)
+		var extra := 0
+		var extra_txt := ""
+		if str(atk.get("ability", "")) != "spell":
+			for md in a.modifier_dice(["damage"]):
+				var x: int = dice.roll(str(md.die), {}, crit).total
+				extra += x
+				extra_txt += "，含 %s +%d" % [md.label, x]
+		var dmg: int = maxi(dr.total + extra + attack_damage_bonus(a, atk), 0)
 		a.modifier_total(["damage"], true)
-		_say("%s 用%s%s %s：%d%s 对护甲 %d —— %d 点%s伤害。" % [
+		_say("%s 用%s%s %s：%d%s 对护甲 %d —— %d 点%s伤害%s。" % [
 			a.name, atk.get("name", "攻击"), "重击" if crit else "命中", t.name, total, advtxt, ac,
-			dmg, Zh.damage(str(atk.get("damage_type", "")))], res)
+			dmg, Zh.damage(str(atk.get("damage_type", ""))), ("（%s）" % extra_txt.substr(1)) if extra_txt != "" else ""], res)
 		res.damage = deal_damage(a, t, dmg, str(atk.get("damage_type", "")), crit)
 		if t.is_conscious() and atk.has("on_hit"):
 			_apply_on_hit(a, t, atk.on_hit)
@@ -1045,11 +1052,32 @@ func act_feature(a: Creature, fid: String, target_id: String = "", slot_level: i
 				guardian_of[t.id] = a.id
 				reaction_ready[a.id] = true
 				_say("%s 护住 %s（守护）。" % [a.name, t.name])
+			"buff":
+				_feature_buff(a, f, t)
 			_:
 				_say("%s 使用「%s」。" % [a.name, f.get("name", fid)])
 	_check_outcome()
 	changed.emit()
 	return true
+
+
+## Class buffs (至圣斩, 吟游激励): modifiers last the encounter; `uses` on a modifier spends it on the next roll.
+## An ally buff aimed at its own user goes to the first standing companion instead, when there is one.
+func _feature_buff(a: Creature, f: Dictionary, t: Creature) -> void:
+	if t == a and str(f.get("target", "")) != "self":
+		for o in living(allies_of(a)):
+			if o != a:
+				t = o
+				break
+	var i := 0
+	for m in f.get("modifiers", []):
+		var mod: Dictionary = m.duplicate(true)
+		mod.id = "%s_%s_%d" % [f.id, a.id, i]
+		mod.source = a.id
+		mod.duration = "encounter"
+		t.add_modifier(mod)
+		i += 1
+	_say("%s 对 %s 使用「%s」。" % [a.name, t.name, f.get("name", f.id)] if t != a else "%s 使用「%s」。" % [a.name, f.get("name", f.id)])
 
 
 func act_item(a: Creature, item_id: String, target_id: String = "") -> bool:
