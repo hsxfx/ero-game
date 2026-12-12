@@ -88,6 +88,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			warnings.append("%s: unknown combat_role %s" % [where, c.combat_role])
 		if kind == "companion" and not str(c.get("default_mode", "follow")) in Combat.MODES:
 			errors.append("%s: default_mode must be follow/attack/defend" % where)
+		if c.has("devotion_floor") and (kind != "companion" or int(c.devotion_floor) < 1):
+			errors.append("%s: devotion_floor is for companions only and must be >= 1" % where)
 		var atk_ids: Array = []
 		for atk in c.get("attacks", []):
 			atk_ids.append(str(atk.get("id", "")))

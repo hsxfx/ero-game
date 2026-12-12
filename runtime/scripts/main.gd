@@ -19,6 +19,7 @@ var sheet: SheetPanel
 var journal: JournalPanel
 var shop_panel: ShopPanel
 var inventory_panel: InventoryPanel
+var party_panel: PartyPanel
 var sync_panel: SyncPanel
 var settings_panel: SettingsPanel
 var save_panel: SavePanel
@@ -73,6 +74,9 @@ func _ready() -> void:
 	inventory_panel = InventoryPanel.new()
 	root_ui.add_child(inventory_panel)
 	inventory_panel.closed.connect(func(): hud.refresh())
+	party_panel = PartyPanel.new()
+	root_ui.add_child(party_panel)
+	party_panel.closed.connect(func(): hud.refresh())
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
@@ -92,7 +96,7 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel, inventory_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel, inventory_panel, party_panel]:
 		p.visible = false
 	for p in _panels() + [journal]:
 		p.set_meta("min_top", p.offset_top)
@@ -110,6 +114,7 @@ func _ready() -> void:
 	hud.open_journal.connect(func(): journal.open(Game.state))
 	hud.open_levelup.connect(func(): sheet.open(Game.state, "levelup"))
 	hud.open_inventory.connect(func(): inventory_panel.open(Game.state))
+	hud.open_party.connect(func(): party_panel.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())
 	hud.save_pressed.connect(func(): save_panel.open(SavePanel.Mode.SAVE))
 	hud.load_pressed.connect(func(): save_panel.open(SavePanel.Mode.LOAD))
@@ -149,8 +154,8 @@ func _process(delta: float) -> void:
 		_pan_world()
 	if scene_bg != null:
 		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and (title == null or not title.visible)
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
-		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
+		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or party_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -165,7 +170,7 @@ func _apply_orientation() -> void:
 
 
 func _panels() -> Array:
-	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel, inventory_panel]
+	return [combat, sheet, wiki_panel, sync_panel, save_panel, shop_panel, inventory_panel, party_panel]
 
 
 func is_compact() -> bool:
@@ -182,6 +187,7 @@ func _layout_for_size() -> void:
 	wiki_panel.set_compact(compact)
 	shop_panel.set_compact(compact)
 	inventory_panel.set_compact(compact)
+	party_panel.set_compact(compact)
 	_fit_world()
 	if title != null and title.visible and title.get_meta("compact", false) != compact:
 		_show_title()
@@ -252,7 +258,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel, party_panel]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -379,6 +385,7 @@ func _enter_chapter() -> void:
 	dialogue.visible = false
 	combat.abandon()
 	shop_panel.visible = false
+	party_panel.visible = false
 	var cc := root_ui.get_node_or_null("ChapterComplete")  # zh-ok: node name
 	if cc != null:
 		cc.queue_free()
@@ -828,6 +835,8 @@ func _smoke_gear() -> int:
 			inventory_panel._equip(str(iid))
 			n += 1
 	inventory_panel.close()
+	party_panel.open(Game.state)
+	party_panel.close()
 	return n
 
 

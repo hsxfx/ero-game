@@ -169,6 +169,8 @@ func _fill_bonds() -> void:
 		var tags := "好感 %s · %s" % [Srd.fmt_mod(b.affinity), b.tier]
 		if b.in_party:
 			tags += " · 同行中"
+		if b.mood != "":
+			tags += " · " + b.mood
 		info.add_child(UiKit.label(tags, 15, UiKit.ACCENT_2))
 		for l in b.lines:
 			var head: String = l.kind_name if l.title == "" else "%s · %s" % [l.kind_name, l.title]

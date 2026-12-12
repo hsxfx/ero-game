@@ -11,6 +11,7 @@ signal open_sheet
 signal open_journal
 signal open_levelup
 signal open_inventory
+signal open_party
 signal open_wiki
 signal save_pressed
 signal load_pressed
@@ -41,7 +42,7 @@ func _init() -> void:
 	offset_right = -8
 	offset_top = 8
 	add_theme_stylebox_override("panel", UiKit.style(Color("#2b1d38e0"), 10, Color("#4a3560"), 8))
-	_actions = [["角色", open_sheet], ["背包", open_inventory], ["日志", open_journal], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["设置", settings_pressed], ["菜单", menu_pressed]]
+	_actions = [["角色", open_sheet], ["背包", open_inventory], ["队伍", open_party], ["日志", open_journal], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["设置", settings_pressed], ["菜单", menu_pressed]]
 	var v := UiKit.vbox(6)
 	add_child(v)
 	_top = UiKit.hbox(SEP)

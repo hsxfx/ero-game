@@ -475,18 +475,6 @@
           "id": "rw_stayed",
           "text": "她还在。嘴还是那么碎，碎得让人安心。",
           "goto": "recap_corin"
-        },
-        {
-          "id": "rw_left",
-          "text": "她不在了。她留在了某个你回不去的码头上。",
-          "effects": [
-            {
-              "op": "flag",
-              "id": "wren_left",
-              "value": true
-            }
-          ],
-          "goto": "recap_companion"
         }
       ]
     },
@@ -1005,46 +993,6 @@
             }
           ],
           "hidden": true,
-          "goto": "regroup_aldina"
-        },
-        {
-          "id": "rgw_left",
-          "text": "是你自己。从前这种事都是葳恩干的。",
-          "requires": [
-            {
-              "flag": "wren_left",
-              "eq": true
-            }
-          ],
-          "hidden": true,
-          "effects": [
-            {
-              "op": "dismiss",
-              "companion": "wren"
-            }
-          ],
-          "goto": "regroup_aldina"
-        },
-        {
-          "id": "rgw_isle",
-          "text": "是你自己。葳恩留在了沉钟岛的晒网场上。",
-          "requires": [
-            {
-              "flag": "wren_left",
-              "eq": false
-            },
-            {
-              "flag": "wren_stays_isle",
-              "eq": true
-            }
-          ],
-          "hidden": true,
-          "effects": [
-            {
-              "op": "dismiss",
-              "companion": "wren"
-            }
-          ],
           "goto": "regroup_aldina"
         }
       ]

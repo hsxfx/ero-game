@@ -19,7 +19,6 @@
       "summary": "葳恩替她哥哥柯林签过一张借据，如今落在了黑布帮手里。",
       "showIf": [{ "seen": "s05_wren:cabin" }],
       "doneIf": [{ "flag": "wren_debt_resolved" }],
-      "failedIf": [{ "flag": "wren_left" }],
       "steps": [
         { "text": "听她把话说完", "doneIf": [{ "flag": "wren_fear_known" }] },
         { "text": "决定这张借据怎么了结", "doneIf": [{ "flag": "wren_debt_resolved" }] }
@@ -86,14 +85,8 @@
       {
         "kind": "rift",
         "title": "被拿捏的借据",
-        "line": "拿我的借据压我……老大，你学得真快。我照做就是。别指望我笑。",
-        "requires": [{ "flag": "wren_leveraged" }, { "flag": "wren_left", "eq": false }]
-      },
-      {
-        "kind": "rift",
-        "title": "解约",
-        "line": "侍从约是我自己立的，也是我自己解的。别来找我，老大。",
-        "requires": [{ "flag": "wren_left" }]
+        "line": "拿我的借据压我……老大，你学得真快。我照做，我也不走。气是气，爱是爱，别指望我今天笑。",
+        "requires": [{ "flag": "wren_leveraged" }]
       }
     ],
     "aldina": [

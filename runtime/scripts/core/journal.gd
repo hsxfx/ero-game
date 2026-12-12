@@ -7,6 +7,7 @@ extends RefCounted
 
 ## Lower bounds, highest first.
 const AFFINITY_TIERS := [[40, "交心"], [20, "信赖"], [8, "亲近"], [1, "熟识"], [-9, "冷淡"]]
+const DEVOTED_TIER := "深爱"
 const BOND_KIND := {"romance": "情缘", "bond": "羁绊", "oath": "誓约", "rift": "裂痕"}
 const RECENT_DEEDS := 8
 
@@ -73,8 +74,30 @@ static func affinity_tier(v: int) -> String:
 	return "疏远"
 
 
+## Tier of one character: devoted retainers are always 深爱 (their floor), others by score.
+static func tier_of(state: GameState, cid: String) -> String:
+	if state.is_devoted(cid):
+		return DEVOTED_TIER
+	return affinity_tier(int(state.relationships.get(cid, 0)))
+
+
+## Mood from the last affinity change; "" when nothing has moved yet.
+static func mood(state: GameState, cid: String) -> String:
+	if not state.moods.has(cid):
+		return ""
+	var d := int(state.moods[cid])
+	var devoted := state.is_devoted(cid)
+	if d <= -5:
+		return "气得发抖，却还是跟着你" if devoted else "怒气未消"
+	if d < 0:
+		return "心里有疙瘩，嘴上不说" if devoted else "心存芥蒂"
+	if d >= 4:
+		return "满心欢喜"
+	return "心情不错"
+
+
 ## Companions, then NPCs, the player has met: in the party, with an affinity score, or with a
-## bond line that currently holds. [{id, name, affinity, tier, in_party, companion, lines: [{kind, kind_name, title, line}]}]
+## bond line that currently holds. [{id, name, affinity, tier, mood, devoted, in_party, companion, lines: [{kind, kind_name, title, line}]}]
 static func bonds(state: GameState) -> Array:
 	var authored: Dictionary = _journal(chapter(state)).get("bonds", {})
 	var out: Array = []
@@ -92,7 +115,7 @@ static func bonds(state: GameState) -> Array:
 		if lines.is_empty() and not cid in state.party_ids and not state.relationships.has(cid):
 			continue
 		out.append({"id": cid, "name": str(state.pack.character(cid).get("name", cid)), "affinity": aff,
-			"tier": affinity_tier(aff), "in_party": cid in state.party_ids,
+			"tier": tier_of(state, cid), "mood": mood(state, cid), "devoted": state.is_devoted(cid), "in_party": cid in state.party_ids,
 			"companion": str(state.pack.character(cid).get("kind", "")) == "companion", "lines": lines})
 	return out
 

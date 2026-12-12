@@ -154,9 +154,11 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			return ""
 		"relationship":
 			var npc := str(e.npc)
-			state.relationships[npc] = int(state.relationships.get(npc, 0)) + int(e.get("delta", 0))
+			var r := state.change_relationship(npc, int(e.get("delta", 0)))
 			var nm = state.pack.character(npc).get("name", npc)
-			return "%s 好感 %s（当前 %d）" % [nm, Srd.fmt_mod(int(e.get("delta", 0))), state.relationships[npc]]
+			if r.floored:
+				return "%s 心里起了波澜，好感 %s（当前 %d，%s：爱意不会再低）" % [nm, Srd.fmt_mod(int(e.get("delta", 0))), r.after, Journal.DEVOTED_TIER]
+			return "%s 好感 %s（当前 %d）" % [nm, Srd.fmt_mod(int(e.get("delta", 0))), r.after]
 		"item":
 			var item := str(e.item)
 			var n := int(e.get("count", 1))
@@ -178,8 +180,10 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			state.recruit(str(e.companion))
 			return "%s 加入了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
 		"dismiss":
-			state.dismiss(str(e.companion))
-			return "%s 离开了队伍。" % state.pack.character(str(e.companion)).get("name", e.companion)
+			var dname = state.pack.character(str(e.companion)).get("name", e.companion)
+			if not state.dismiss(str(e.companion)):
+				return "%s 没有走：无论如何，都会留在你身边。" % dname
+			return "%s 离开了队伍。" % dname
 		"rest":
 			if str(e.get("type", "long")) == "short":
 				state.short_rest()

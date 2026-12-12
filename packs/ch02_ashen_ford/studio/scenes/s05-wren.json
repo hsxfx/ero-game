@@ -518,32 +518,29 @@
           "text": "……原来在你眼里，我是一张借据。"
         },
         {
-          "text": "她解下腰间印着你家徽的短罩衫，叠好，放在床上。"
+          "text": "她解下腰间印着你家徽的短罩衫，攥在手里，攥得指节发白。你以为她要把它扔在床上。"
+        },
+        {
+          "text": "她没有。她把罩衫抖开，重新穿上，一颗一颗扣好扣子，手抖得扣错了一颗，又解开重扣。"
         },
         {
           "speaker": "葳恩",
           "portrait": "wren.portrait",
-          "text": "侍从约是我自己立的。现在，我自己解开它。"
+          "text": "侍从约是我自己立的，用不着借据来拴。你拿它压我，我照做；你不拿，我也照做。"
         },
         {
-          "text": "她走了。你留下了借据，失去了唯一一个从一开始就站在你身边的人。"
+          "speaker": "葳恩",
+          "portrait": "wren.portrait",
+          "text": "可今晚这一笔，我记下了。你是我的人，老大——我气你，跟我爱你，是两本账。"
+        },
+        {
+          "text": "她转身去收拾行李，背挺得笔直。从头到尾，她没让眼泪掉下来。"
         }
       ],
       "choices": [
         {
           "id": "leveraged_back",
-          "text": "把那件叠好的罩衫塞进箱底，不去看它。",
-          "effects": [
-            {
-              "op": "dismiss",
-              "companion": "wren"
-            },
-            {
-              "op": "flag",
-              "id": "wren_left",
-              "value": true
-            }
-          ],
+          "text": "看着她把最后一颗扣子扣好，什么也没说。",
           "goto": "s02_ford:hub"
         }
       ]
@@ -560,19 +557,19 @@
           "text": "老大……今晚，能不能别让我一个人？",
           "requires": [
             {
-              "relationship": "wren",
-              "gte": 4
+              "flag": "owns_corin_debt",
+              "eq": false
             }
           ]
         },
         {
           "speaker": "葳恩",
           "portrait": "wren.portrait",
-          "text": "谢谢你。……早点睡吧。",
+          "text": "柯林的债，现在在你手里了。……我知道你有你的打算。我就是今晚心里堵得慌。",
           "requires": [
             {
-              "relationship": "wren",
-              "lte": 3
+              "flag": "owns_corin_debt",
+              "eq": true
             }
           ]
         },
@@ -586,8 +583,8 @@
           "text": "「留下吧。钱袋还归你管。」",
           "requires": [
             {
-              "relationship": "wren",
-              "gte": 4
+              "flag": "owns_corin_debt",
+              "eq": false
             }
           ],
           "hidden": true,
@@ -598,8 +595,8 @@
           "text": "[说服] 「今晚……要不要留下？」",
           "requires": [
             {
-              "relationship": "wren",
-              "lte": 3
+              "flag": "owns_corin_debt",
+              "eq": true
             }
           ],
           "check": {

@@ -129,6 +129,7 @@ function crossCheck(pack) {
   const effectRefs = (where, effects = []) => {
     for (const e of effects) {
       if ((e.op === 'recruit' || e.op === 'dismiss') && chars.get(e.companion)?.kind !== 'companion') errors.push(`${where}: recruit of non-companion ${e.companion}`);
+      if (e.op === 'dismiss' && chars.get(e.companion)?.devotionFloor) errors.push(`${where}: ${e.companion} is a devoted retainer and never leaves the party`);
       if (e.op === 'relationship' && !chars.has(e.npc)) errors.push(`${where}: relationship with unknown ${e.npc}`);
       if (e.op === 'codex' && !codex.has(e.entry)) errors.push(`${where}: unknown codex entry ${e.entry}`);
       if (e.op === 'flag') flagsUsed.add(e.id);
@@ -146,6 +147,8 @@ function crossCheck(pack) {
       if ('flag' in c) flagsUsed.add(c.flag);
       if ('companion' in c && chars.get(c.companion)?.kind !== 'companion') errors.push(`${where}: unknown companion ${c.companion}`);
       if ('relationship' in c && !chars.has(c.relationship)) errors.push(`${where}: unknown relationship ${c.relationship}`);
+      const floor = chars.get(c.relationship)?.devotionFloor;
+      if (floor && c.lte !== undefined && c.lte < floor) errors.push(`${where}: ${c.relationship} never drops below ${floor} (devoted retainer); gate on a story flag instead of low affinity`);
       if ('class' in c && !classIds.has(c.class)) errors.push(`${where}: unknown class ${c.class}`);
       if ('learnedSkill' in c && !classSkillIds.has(c.learnedSkill)) errors.push(`${where}: unknown class skill ${c.learnedSkill}`);
     }
