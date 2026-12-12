@@ -3,7 +3,8 @@ import { buildChapter, chainCheck, chapterSeed, regenerateChapter, type Campaign
 import { planCampaign, type CampaignPlan, type ThreadKind } from "../campaign/plan";
 import { priorFromRuntime } from "../chain/prior";
 import { MIN_CHAPTER_MINUTES, parseMinutes } from "../core/playtime";
-import { zipFiles } from "../export/pack-files";
+import { STUDIO_DIR, zipFiles } from "../export/pack-files";
+import { parseArcsSidecar, renderArcBoard } from "./arcs";
 import { L, localize } from "../i18n/messages";
 import { createLlmGenerators } from "../llm/registry";
 import type { Condition } from "../ir/types";
@@ -185,6 +186,11 @@ export function renderCampaign(root: HTMLElement, h0: CampaignHost) {
               state.chain ? h("span", { id: "chain-state", class: `pill ${state.chain.ok ? "ok" : "err"}` }, state.chain.ok ? L("章节衔接通过", "Chain OK") : L(`章节衔接有 ${state.chain.errors.length} 个问题`, `Chain: ${state.chain.errors.length} problem(s)`)) : null,
             ),
             chapterTable(state.plan),
+            h("h4", {}, L("角色支线", "Character arcs")),
+            h("div", { class: "campaign-arcs" }, ...state.plan.chapters.map((c) => h("details", { open: c.index === 0 },
+              h("summary", {}, L(`第${c.index + 1}章 · ${c.title}`, `Ch. ${c.index + 1} · ${c.title}`)),
+              renderArcBoard(c.sheet, () => {}, parseArcsSidecar(state.chapters[c.index]?.export.files[`${STUDIO_DIR}/arcs.json`])),
+            ))),
             state.chain?.errors.length ? h("ul", { class: "msgs" }, ...state.chain.errors.map((e) => h("li", { class: "err" }, e))) : null,
             h("h4", {}, L("线索图", "Thread map"), h("span", { class: "hint" }, L("  ● 设置旗标  ◆ 读取前章旗标", "  ● sets a flag  ◆ reads an earlier flag"))),
             threadMap(state.plan),

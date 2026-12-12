@@ -8,7 +8,9 @@ import {
   analyze, editText, exportZip, generate, importFiles, intimateRows, moveBeat, newSession, removeBeat, setSheet, textRows, unzipText, updateBeat,
 } from "./session";
 import { $, download, h, toast } from "./dom";
+import { STUDIO_DIR } from "../export/pack-files";
 import { mountCampaign } from "./campaign";
+import { parseArcsSidecar, renderArcBoard } from "./arcs";
 
 const KINDS: BeatKind[] = ["intro", "hook", "twist", "recruit", "side", "climax", "resolution"];
 const PATHS: (Path | "")[] = ["", "heroic", "evil", "neutral"];
@@ -223,7 +225,13 @@ function renderBeats() {
   const sheet = session.sheet;
   $("beat-count").textContent = sheet ? `(${sheet.beats.length})` : "";
   if (!sheet) return box.replaceChildren(h("div", { class: "empty" }, L("分析大纲或打开内容包后，即可编辑节拍。", "Analyze an outline or open a pack to edit beats.")));
-  box.replaceChildren(...sheet.beats.map((b, i) => beatCard(b, i, sheet.beats.length)));
+  const sidecar = !session.stale ? parseArcsSidecar(session.exported?.files[`${STUDIO_DIR}/arcs.json`]) : undefined;
+  const board = renderArcBoard(sheet, (id) => {
+    open.add(id);
+    renderBeats();
+    document.querySelector(`[data-beat="${id}"]`)?.scrollIntoView({ block: "nearest" });
+  }, sidecar);
+  box.replaceChildren(board, ...sheet.beats.map((b, i) => beatCard(b, i, sheet.beats.length)));
 }
 
 function beatCard(b: BeatDraft, i: number, n: number): HTMLElement {
