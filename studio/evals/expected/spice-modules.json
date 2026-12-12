@@ -1,7 +1,7 @@
 {
   "fixture": "spice-modules",
   "seed": "spice-1",
-  "digest": "b9e29a8e57e391aa",
+  "digest": "3ff0037f7a180f95",
   "shape": {
     "slot_keys": [
       "location:ashen_ford",
@@ -21,6 +21,7 @@
       "scene:sc_b01",
       "scene:sc_b02",
       "scene:sc_b03",
+      "scene:sc_b_wrap",
       "art_slot:pc_default.portrait",
       "art_slot:pc_default.bust",
       "art_slot:pc_default.full",
@@ -41,7 +42,8 @@
       "beats": [
         "b01",
         "b02",
-        "b03"
+        "b03",
+        "b_wrap"
       ],
       "locations": [
         "ashen_ford",
@@ -65,7 +67,8 @@
       "scenes": [
         "sc_b01",
         "sc_b02",
-        "sc_b03"
+        "sc_b03",
+        "sc_b_wrap"
       ],
       "bestiary": [
         "cr_thug"
@@ -75,6 +78,8 @@
         "br_b02_0_heroic"
       ],
       "relationships": [
+        "rel_pc_cen",
+        "rel_pc_vessa",
         "rel_pc_wren"
       ]
     },
@@ -85,18 +90,18 @@
   "stats": {
     "counts": {
       "art_slots": 15,
-      "beats": 3,
+      "beats": 4,
       "bestiary": 1,
       "branches": 2,
       "checks": 6,
       "companions": 1,
       "encounters": 1,
-      "flags": 11,
+      "flags": 16,
       "locations": 3,
       "npcs": 2,
       "nsfw_beats": 2,
-      "relationships": 1,
-      "scenes": 3
+      "relationships": 3,
+      "scenes": 4
     },
     "nsfw": {
       "tags": [
@@ -124,13 +129,13 @@
     "moral_dice": 3,
     "runtime": {
       "nodes": {
-        "dialogue": 23,
+        "dialogue": 26,
         "intimate": 2,
         "combat": 1,
         "end": 1
       },
       "characters": 5,
-      "hotspots": 2,
+      "hotspots": 3,
       "moral_tables": [
         "w2_2_2_d6"
       ],
@@ -139,14 +144,14 @@
     "mean_score": {
       "art_slot": 0.91,
       "branch": 0.974,
-      "check": 0.995,
+      "check": 0.999,
       "companion": 1,
       "creature": 1,
       "encounter": 0.75,
       "location": 0.99,
       "npc": 1,
       "nsfw_beat": 0.956,
-      "scene": 0.964
+      "scene": 0.936
     },
     "fallbacks": 0
   },
@@ -237,6 +242,22 @@
     },
     {
       "name": "style_clean",
+      "ok": true
+    },
+    {
+      "name": "chapter_wrap_beat",
+      "ok": true
+    },
+    {
+      "name": "runtime_wrap_node",
+      "ok": true
+    },
+    {
+      "name": "studio_arcs_board",
+      "ok": true
+    },
+    {
+      "name": "storybook_pc_pov",
       "ok": true
     }
   ],

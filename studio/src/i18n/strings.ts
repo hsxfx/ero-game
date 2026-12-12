@@ -39,6 +39,8 @@ export interface Strings {
   outroMore(loc: string, i: number): string;
   outroDone(loc: string, i: number): string;
   chapterRests(i: number): string;
+  /** Wrap-up beat: recap named arcs from the protagonist's POV, then end. */
+  wrapRecap(cast: string[], i: number): string;
   fightWon(i: number): string;
   fightLostTutorial(i: number): string;
   fightLost(i: number): string;
@@ -427,6 +429,16 @@ export const ZH: Strings = {
     "故事的这一章，暂且停在这里。", "这一段路走完了，下一段还在前头。", "天边泛白，这一章的事落了地。",
     "账算清了一半，剩下的留给下一章。", "你把这一路的事收进行囊，故事先停在这里。", "风停了，这一章也到了头。",
   ], i),
+  wrapRecap: (cast, i) => {
+    const names = cast.filter(Boolean);
+    const who = names.length ? names.join("、") : "这一路遇见的人";
+    return rot([
+      `你把这一章在心里过了一遍。${who}还在你眼前。有些线头没解开，但这一章到此为止。`,
+      `章末你回头看：${who}。话没说完的，先留着。这一章到此收束。`,
+      `你把${who}的事一一收进行囊。风停了，这一章也到了头。`,
+      `${who}——你在心里又点了一遍。账算清了一半，剩下的留给下一章。`,
+    ], i);
+  },
   fightWon: (i) => rot([
     "最后一个敌人倒下，四周终于安静下来。", "对面的人扔下兵器，跑得一个不剩。", "你甩掉刀上的血，喘息声慢慢平下来。",
     "最后一个人跪倒在地，再没力气爬起来。", "打斗声停了，只剩谁的靴子还在地上蹭。", "你收起武器，同伴靠着墙笑出了声。",
@@ -603,6 +615,14 @@ export const EN: Strings = {
   outroMore: (loc, i) => rot([`${loc}'s door swings shut behind you; the night is long.`, `You turn what you heard over in your head and keep walking.`, `The noise of ${loc} fades behind you.`], i),
   outroDone: (loc, i) => rot([`That's ${loc} settled, for tonight.`, `What you left in ${loc} will be found sooner or later.`], i),
   chapterRests: (i) => rot(["For now, this part of the story rests.", "One road walked; the next one waits.", "Dawn comes up grey, and this chapter settles."], i),
+  wrapRecap: (cast, i) => {
+    const who = cast.filter(Boolean).join(", ") || "the people you met";
+    return rot([
+      `You walk the chapter back in your head. ${who} still stand in front of you. Some threads stay loose, but this chapter ends here.`,
+      `At the close you look back: ${who}. Unsaid words can wait. This chapter wraps.`,
+      `You pack away what ${who} left with you. The wind drops, and the chapter does too.`,
+    ], i);
+  },
   fightWon: (i) => rot(["The last of them falls. The room breathes again.", "They drop their weapons and scatter.", "You shake the blood off your blade; the shouting stops."], i),
   fightLostTutorial: (i) => rot(["You wake to a healer's hands — the fight was lost, but not your life.", "Someone forces bitter medicine down your throat. You lost, but you're breathing."], i),
   fightLost: (i) => rot(["You come to, bruised and robbed of your pride.", "You crawl out of the mud with a lighter purse and a heavier head."], i),

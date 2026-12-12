@@ -285,7 +285,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
   const beats: Beat[] = [...sheet.beats].sort((a, b) => a.order - b.order).map((b) => {
     const refs = plan.beatRefs.get(b.id)!;
     const scene = canon.get("scenes", ids.scene(b.id));
-    const moralNode = scene?.nodes.find((n) => n.kind === "moral");
+    const moralNode = scene?.nodes?.find((n) => n.kind === "moral");
     const groups = plan.branchGroups.filter((g) => g.beat_id === b.id).map((g) => g.id);
     return {
       id: b.id, order: b.order, kind: b.kind, title: b.title, summary: b.summary,

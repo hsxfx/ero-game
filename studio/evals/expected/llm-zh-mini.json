@@ -1,7 +1,7 @@
 {
   "fixture": "llm-zh-mini",
   "seed": "fog-1",
-  "digest": "38c2e752128176b7",
+  "digest": "a22eaef06979f9e6",
   "shape": {
     "slot_keys": [
       "location:fog_docks",
@@ -20,6 +20,7 @@
       "scene:sc_lantern_song",
       "scene:sc_backstage_drink",
       "scene:sc_warehouse_showdown",
+      "scene:sc_b_wrap",
       "art_slot:pc_default.portrait",
       "art_slot:pc_default.bust",
       "art_slot:pc_default.full",
@@ -39,6 +40,7 @@
     ],
     "ids": {
       "beats": [
+        "b_wrap",
         "backstage_drink",
         "fog_arrival",
         "lantern_song",
@@ -63,6 +65,7 @@
         "nsfw_backstage_drink_0"
       ],
       "scenes": [
+        "sc_b_wrap",
         "sc_backstage_drink",
         "sc_fog_arrival",
         "sc_lantern_song",
@@ -77,6 +80,7 @@
       ],
       "relationships": [
         "rel_pc_fei_ying",
+        "rel_pc_lao_han",
         "rel_pc_saira"
       ]
     },
@@ -87,18 +91,18 @@
   "stats": {
     "counts": {
       "art_slots": 16,
-      "beats": 4,
+      "beats": 5,
       "bestiary": 1,
       "branches": 2,
       "checks": 3,
       "companions": 1,
       "encounters": 1,
-      "flags": 12,
+      "flags": 15,
       "locations": 3,
       "npcs": 2,
       "nsfw_beats": 1,
-      "relationships": 2,
-      "scenes": 4
+      "relationships": 3,
+      "scenes": 5
     },
     "nsfw": {
       "tags": [
@@ -122,14 +126,14 @@
     "moral_dice": 2,
     "runtime": {
       "nodes": {
-        "dialogue": 26,
+        "dialogue": 29,
         "moral": 1,
         "intimate": 1,
         "combat": 1,
         "end": 1
       },
       "characters": 5,
-      "hotspots": 3,
+      "hotspots": 4,
       "moral_tables": [
         "w2_2_2_d6"
       ],
@@ -145,7 +149,7 @@
       "location": 0.994,
       "npc": 0.999,
       "nsfw_beat": 0.981,
-      "scene": 0.935
+      "scene": 0.919
     },
     "fallbacks": 0,
     "llm": {
@@ -243,6 +247,22 @@
     },
     {
       "name": "style_clean",
+      "ok": true
+    },
+    {
+      "name": "chapter_wrap_beat",
+      "ok": true
+    },
+    {
+      "name": "runtime_wrap_node",
+      "ok": true
+    },
+    {
+      "name": "studio_arcs_board",
+      "ok": true
+    },
+    {
+      "name": "storybook_pc_pov",
       "ok": true
     },
     {

@@ -3,87 +3,87 @@
   "model": "hand-authored",
   "entries": {
     "analyze:outline#0": {
-      "prompt_sha256": "32f1570adab9234e2bdc8325813c9d93de9dd3591d05153e581350420e7e5d21",
+      "prompt_sha256": "2b8552c85cc4a4741276beedfd392e17caf9216ca73358e0dbd347be82dc7a68",
       "reply": "{\"meta\": {\"title\": \"雾港夜曲\", \"pack_id\": \"studio_fog_harbor\", \"chapter\": 1, \"level\": 1, \"party_size\": 3, \"tone\": [\"港口黑色\", \"暧昧\", \"幽默\"], \"themes\": [\"走私\", \"抉择\"], \"factions\": [{\"id\": \"harbor_office\", \"name\": \"港务署\", \"favours\": \"heroic\"}, {\"id\": \"smugglers\", \"name\": \"走私团伙\", \"favours\": \"evil\"}]}, \"locations\": [{\"id\": \"fog_docks\", \"name\": \"雾港码头\", \"kind\": \"exterior\", \"tags\": [\"harbor\", \"night\"]}, {\"id\": \"lantern_tavern\", \"name\": \"灯笼酒馆\", \"kind\": \"interior\", \"tags\": [\"tavern\", \"music\"]}, {\"id\": \"old_warehouse\", \"name\": \"旧仓库\", \"kind\": \"interior\", \"tags\": [\"warehouse\", \"smugglers\"]}], \"npcs\": [{\"id\": \"lao_han\", \"name\": \"老韩\", \"ancestry\": \"human\", \"role\": \"码头管事\", \"age\": 52, \"tags\": [\"shrewd\"]}, {\"id\": \"fei_ying\", \"name\": \"绯樱\", \"ancestry\": \"human\", \"role\": \"驻唱歌姬\", \"age\": 26, \"tags\": [\"singer\", \"flirt\"]}], \"companions\": [{\"id\": \"saira\", \"name\": \"赛拉\", \"ancestry\": \"tiefling\", \"class\": \"rogue\", \"roles\": [\"striker\"], \"leaning\": \"evil\", \"age\": 29, \"tags\": [\"thief\", \"tsundere\"]}], \"beats\": [{\"id\": \"fog_arrival\", \"order\": 0, \"kind\": \"intro\", \"title\": \"雾港夜泊\", \"summary\": \"主角乘夜船抵达雾港码头，管事老韩透露走私团伙在旧仓库出没，港务署正在悬赏。\", \"key_points\": [\"夜船靠岸，雾气笼罩码头\", \"老韩拦下主角，打量来意\", \"说服老韩交出走私线索\"], \"tone\": [\"港口黑色\"], \"optional\": false, \"location_ids\": [\"fog_docks\"], \"npc_ids\": [\"lao_han\"], \"companion_ids\": [], \"checks\": [{\"skill\": \"persuasion\", \"difficulty\": \"easy\", \"label\": \"说服老韩交出线索\"}], \"fights\": [], \"nsfw\": [], \"branches\": [], \"art\": [], \"flags\": [], \"notes\": \"\"}, {\"id\": \"lantern_song\", \"order\": 1, \"kind\": \"hook\", \"title\": \"灯笼酒馆的歌声\", \"summary\": \"线索指向灯笼酒馆。歌姬绯樱知道接头暗号，女盗贼赛拉想入伙分一杯羹；主角要决定把情报交给港务署还是与走私团伙谈条件。\", \"key_points\": [\"绯樱的歌声里藏着接头暗号\", \"赛拉主动搭话，想分一杯羹\", \"抉择：交给港务署，或与走私团伙谈抽成\"], \"tone\": [\"暧昧\"], \"optional\": false, \"location_ids\": [\"lantern_tavern\"], \"npc_ids\": [\"fei_ying\"], \"companion_ids\": [\"saira\"], \"checks\": [], \"fights\": [], \"nsfw\": [], \"moral\": {\"die\": \"d6\", \"weights\": {\"good\": 2, \"grey\": 2, \"evil\": 2}}, \"branches\": [{\"title\": \"走私情报的去向\", \"options\": [{\"path\": \"heroic\", \"title\": \"把情报交给港务署\", \"alignment\": [\"lawful\", \"good\"]}, {\"path\": \"evil\", \"title\": \"与走私团伙谈抽成\", \"alignment\": [\"chaotic\", \"evil\"]}]}], \"art\": [], \"flags\": [], \"notes\": \"\"}, {\"id\": \"backstage_drink\", \"order\": 2, \"kind\": \"side\", \"title\": \"后台的邀约\", \"summary\": \"演出结束后，绯樱邀主角到后台单独喝一杯，两个成年人你情我愿地调情；也可以婉拒或只聊正事。\", \"key_points\": [\"绯樱递来一杯酒，邀请明确而轻松\", \"表演检定决定气氛\", \"婉拒或只谈正事同样被尊重\"], \"tone\": [\"暧昧\"], \"optional\": true, \"location_ids\": [\"lantern_tavern\"], \"npc_ids\": [\"fei_ying\"], \"companion_ids\": [], \"checks\": [], \"fights\": [], \"nsfw\": [{\"tags\": [\"flirt\", \"performance\"], \"with\": [\"fei_ying\"], \"mechanic\": \"check\", \"intensity\": 2, \"framing\": \"warm\"}], \"branches\": [], \"art\": [], \"flags\": [], \"notes\": \"\"}, {\"id\": \"warehouse_showdown\", \"order\": 3, \"kind\": \"climax\", \"title\": \"旧仓库对决\", \"summary\": \"雨夜的旧仓库里，主角与走私打手对决，赛拉在战斗中正式加入队伍。\", \"key_points\": [\"雨夜潜入旧仓库\", \"与走私打手交手\", \"赛拉出手相助并正式入伙\"], \"tone\": [\"港口黑色\"], \"optional\": false, \"location_ids\": [\"old_warehouse\"], \"npc_ids\": [], \"companion_ids\": [\"saira\"], \"checks\": [], \"fights\": [{\"difficulty\": \"medium\", \"enemies\": [{\"hint\": \"bandit\", \"count\": 3}]}], \"nsfw\": [], \"branches\": [], \"art\": [{\"subject\": \"old_warehouse\", \"kind\": \"scene_bg\", \"variant\": \"rain\", \"note\": \"雨夜版本\"}, {\"subject\": \"saira\", \"kind\": \"bust\", \"variant\": \"combat\", \"note\": \"战斗表情\"}], \"flags\": [], \"notes\": \"\"}]}"
     },
     "write:location:fog_docks#c0": {
-      "prompt_sha256": "ef8deccea53594d84870cf26eb51d6e271e728b378e0f3272e10e864c2f863e8",
+      "prompt_sha256": "492054a30f930173e035b37c6c08c9c19c48fe0502432dcb6fb0a4832b0bb919",
       "reply": "{\"texts\": {\"record.description\": \"潮湿的木栈道在浓雾里伸向远处，桅灯一盏接一盏地晃，咸腥的海风里夹着焦油味。\", \"record.exits[0].label\": \"前往灯笼酒馆\"}}"
     },
     "write:location:lantern_tavern#c0": {
-      "prompt_sha256": "8bfe433b9a51b922285db4eb18200e84944d459b2b9e2c88eee6bc5bd3e80fbf",
+      "prompt_sha256": "7420db8ba10d5a753225a5cb9bbeb2ef476f1331503999756d3568b3524c56a2",
       "reply": "{\"texts\": {\"record.description\": \"红纸灯笼挂满梁柱，低矮的酒桌围着下沉的火塘，二楼回廊上总有人倚着栏杆听歌。\", \"record.exits[0].label\": \"回到雾港码头\", \"record.exits[1].label\": \"前往旧仓库\"}}"
     },
     "write:location:old_warehouse#c0": {
-      "prompt_sha256": "e68555f62a0b8d64b6d80a888eaecf317d47ac3f17abee431e003f7e9cf986ca",
+      "prompt_sha256": "495050f3f4f1b5ada8776a40579cc884ec40b12fe6601640cadb5e282f7b2d83",
       "reply": "{\"texts\": {\"record.description\": \"废弃的货仓里堆满发霉的麻袋和断裂的木箱，屋顶漏雨，滴答声在黑暗中回荡。\", \"record.exits[0].label\": \"回到灯笼酒馆\"}}"
     },
     "character:npc:lao_han#c0": {
-      "prompt_sha256": "e4df2e546f615acd2a3a85c199ebf18be9ad0834195fa9e5b45ed3d9baaa1e27",
+      "prompt_sha256": "088d81e181c3bcb1f28e237631b70c945358fe3afcff39efdd5440f1cb3a07fb",
       "reply": "{\"age\": 52, \"apparent_age\": 52, \"pronouns\": \"he/him\", \"role\": \"码头管事\", \"alignment\": {\"lean\": \"neutral\", \"tags\": [\"lawful\"]}, \"attitude\": \"indifferent\", \"voice\": {\"style\": \"dry_wit\", \"sample_lines\": [\"这年头，雾比人老实。\", \"想要线索？先让我看看你值几个铜板。\"]}, \"motivation\": \"守住码头这碗饭，谁给的好处多，他就替谁多看一眼。\", \"bio\": \"老韩在雾港守了三十年码头，见过的走私船比渔船还多。他既拿港务署的俸禄，也收船老大的茶钱，却从不让码头上闹出人命。\", \"secret\": \"他年轻时替走私团伙望过风，至今还欠着旧账。\", \"appearance\": \"Weathered human dock master in his fifties, salt-and-pepper stubble, oilskin coat, brass lantern, shrewd narrow eyes.\"}"
     },
     "character:npc:fei_ying#c0": {
-      "prompt_sha256": "71cab4593ebf77ad26ac8fb82430f2a10c9d02af664025ec48196fe9ed61607a",
+      "prompt_sha256": "221839d0d7c03198d410e3b03c4675b8e6e93fa46da6aa85e82497333ebd73ee",
       "reply": "{\"age\": 26, \"apparent_age\": 26, \"pronouns\": \"she/her\", \"role\": \"驻唱歌姬\", \"alignment\": {\"lean\": \"neutral\", \"tags\": [\"chaotic\"]}, \"attitude\": \"friendly\", \"voice\": {\"style\": \"teasing\", \"sample_lines\": [\"听歌要付钱，听秘密要付更多。\", \"你盯着我看了一整首歌，想说什么就说吧。\"]}, \"motivation\": \"攒够钱离开雾港，去王都的大剧院唱一回主角。\", \"bio\": \"绯樱的歌声是灯笼酒馆的招牌。走私团伙借她的曲目传递暗号，她心知肚明，却一直在等一个能带她脱身的人。\", \"secret\": \"暗号的最后一句是她自己改的，只有她知道真正的接头时间。\", \"appearance\": \"Adult human singer in her mid-twenties, long black hair with a red ribbon, crimson qipao-style stage dress, confident smile, holding a paper fan.\"}"
     },
     "character:companion:saira#c0": {
-      "prompt_sha256": "5f02a4b2770b928d0994c23a3ccfc4b7217894ae6d1e79b1c7b33c949d33f3df",
+      "prompt_sha256": "8eab00b4d2bf75a9347bd16ef5d78981f4028f9f74737ce7b1cc1f2bcfd584b1",
       "reply": "{\"age\": 29, \"apparent_age\": 27, \"pronouns\": \"she/her\", \"background\": \"criminal\", \"abilities\": {\"str\": 8, \"dex\": 15, \"con\": 14, \"int\": 12, \"wis\": 10, \"cha\": 13}, \"skills\": [\"stealth\", \"sleight_of_hand\", \"deception\"], \"alignment\": {\"lean\": \"evil\", \"tags\": [\"chaotic\"]}, \"voice\": {\"style\": \"blunt\", \"sample_lines\": [\"别误会，我帮你只是因为分成。\", \"要偷就偷大的，小打小闹丢人。\"]}, \"motivation\": \"抢在所有人之前拿下走私团伙的金库，证明自己不需要任何人。\", \"bio\": \"赛拉在码头的阴影里长大，靠一双快手活到今天。她嘴上只认钱，却总会在同伴陷入危险时第一个冲上去，事后再骂对方拖累自己。\", \"banter\": {\"combat_start\": \"站我后面，别碍事。\", \"low_hp\": \"啧……我还没拿到分成呢！\", \"victory\": \"收工。战利品我先挑。\", \"nsfw_after\": \"刚才的事，敢说出去你就死定了。\"}, \"appearance\": \"Adult tiefling rogue woman, late twenties, short ash-grey hair, small swept-back horns, amber eyes, dark leather armor, twin daggers, smirking.\"}"
     },
     "write:branch:br_lantern_song_0_heroic#c0": {
-      "prompt_sha256": "058c415af10e12cd074fea9ea7384c8d7b84a45d4a7dc403d1ecbaa553565064",
+      "prompt_sha256": "624f6effb8721d206ad95c36830f8e1147d0b6841c600984accc869adf38da67",
       "reply": "{\"texts\": {\"record.title\": \"把情报交给港务署\", \"record.summary\": \"你把接头暗号写成密信，送进港务署的值房，换来赏金和一份好名声。\", \"record.companion_reactions[0].line\": \"赛拉皱起眉：「把到手的钱推出去？这笔账我记下了。」\"}}"
     },
     "write:branch:br_lantern_song_0_evil#c0": {
-      "prompt_sha256": "1413021268d67516b683bf8f5c8e00307ff50f6dd4562b76924a4fcb8cf82371",
+      "prompt_sha256": "2f7868a05f73f74ac0cf67e91febed2ec82ba9de7606e1aa7bcb6ac279df9f80",
       "reply": "{\"texts\": {\"record.title\": \"与走私团伙谈抽成\", \"record.summary\": \"你带着暗号去见走私团伙的账房，用沉默换一成抽水，港务署的悬赏从此与你无关。\", \"record.companion_reactions[0].line\": \"赛拉咧嘴一笑：「这才像话，换我也这么干。」\"}}"
     },
     "write:check:chk_fog_arrival_0#c0": {
-      "prompt_sha256": "9ccc1dd102ff71091a2db2d89e1ae525fc8c2f40d196dcb4b169782ad75203de",
+      "prompt_sha256": "309381f8e56c6fab0ed32cf5fb197cce2408191bd513acbde0cf29c2077f49d4",
       "reply": "{\"texts\": {\"record.label\": \"压低嗓音，许老韩一份赏金分成\", \"record.success.text\": \"老韩咂了咂嘴，从怀里摸出一张皱巴巴的货单：旧仓库，三更天。\", \"record.failure.text\": \"老韩把烟斗一磕，冷笑着让你别在码头上碍眼。\", \"record.failure.effects[0].label\": \"心神不宁\"}}"
     },
     "write:nsfw_beat:nsfw_backstage_drink_0#c0": {
-      "prompt_sha256": "bffff4fa8f39acbd162e628762f5b3aa353e93c7636b2377cd8c497531d07965",
+      "prompt_sha256": "b777ab4f906ad0e577cd2399e893851d3c00ef1f4af1a1242fb7ca5ef22725cd",
       "reply": "{\"texts\": {\"record.title\": \"后台的一杯酒\", \"record.summary\": \"演出散场后，绯樱邀你到后台对饮；两个成年人你情我愿的调情。\", \"record.outcomes.success.text\": \"后台只点着一盏化妆灯，铜镜里映出绯樱还没卸的眼妆，脂粉味混着没喝完的梅子酒香。她把酒杯递到你唇边，却没松手：「想清楚了？现在还能说不。」你就着她的手喝了一口。她的指尖顺着你的下颌滑到领口，停在那里等你点头；你点了头，她便笑着用脚尖勾上了门，解开胸衣，把你的手覆上她的乳房，另一只手探进你的衣摆，握住你。散场的锣声早就歇了，只剩她贴在你耳边，把那支没唱完的小调一句一句哼给你听。\", \"record.outcomes.success.effects[1].label\": \"余韵\", \"record.outcomes.failure.text\": \"绯樱轻轻推开你的手：「今晚还不行，下次唱得更好时再说吧。」\", \"record.outcomes.failure.effects[1].label\": \"面红耳赤\", \"record.refusal.label\": \"今晚不了——温柔地婉拒绯樱\", \"record.refusal.text\": \"绯樱耸耸肩，笑容里带着一丝落寞，你们之间似乎冷了几分。\", \"record.alternate.label\": \"只和绯樱喝一杯，聊聊正事\", \"record.alternate.success.text\": \"一杯酒的工夫，你对绯樱的了解胜过旁人一整年。她顺口提起了接头的真正时间。\", \"record.alternate.failure.text\": \"话题总是接不上，绯樱很快借口要卸妆。\", \"record.moral_die.table[0].text\": \"温柔而慷慨，你们之间的信任更深了。\", \"record.moral_die.table[1].text\": \"只为一夜欢愉，不问明天。\", \"record.moral_die.table[2].text\": \"你暗中算计着得失，拿走的比给出的多。\", \"extras.checks[0].label\": \"接住绯樱的玩笑，半真半假地撩回去\"}}"
     },
     "write:nsfw_beat:nsfw_backstage_drink_0#c1": {
-      "prompt_sha256": "bffff4fa8f39acbd162e628762f5b3aa353e93c7636b2377cd8c497531d07965",
+      "prompt_sha256": "b777ab4f906ad0e577cd2399e893851d3c00ef1f4af1a1242fb7ca5ef22725cd",
       "reply": "{\"texts\": {\"record.title\": \"后台的一杯酒\", \"record.summary\": \"演出散场后，绯樱邀你到后台对饮；两个成年人你情我愿的调情。\", \"record.outcomes.success.text\": \"绯樱被迫答应了你的要求，只好留在后台陪你。\", \"record.outcomes.success.effects[1].label\": \"余韵\", \"record.outcomes.failure.text\": \"绯樱轻轻推开你的手：「今晚还不行，下次唱得更好时再说吧。」\", \"record.outcomes.failure.effects[1].label\": \"面红耳赤\", \"record.refusal.label\": \"今晚不了——温柔地婉拒绯樱\", \"record.refusal.text\": \"绯樱耸耸肩，笑容里带着一丝落寞，你们之间似乎冷了几分。\", \"record.alternate.label\": \"只和绯樱喝一杯，聊聊正事\", \"record.alternate.success.text\": \"一杯酒的工夫，你对绯樱的了解胜过旁人一整年。她顺口提起了接头的真正时间。\", \"record.alternate.failure.text\": \"话题总是接不上，绯樱很快借口要卸妆。\", \"record.moral_die.table[0].text\": \"温柔而慷慨，你们之间的信任更深了。\", \"record.moral_die.table[1].text\": \"只为一夜欢愉，不问明天。\", \"record.moral_die.table[2].text\": \"你暗中算计着得失，拿走的比给出的多。\", \"extras.checks[0].label\": \"接住绯樱的玩笑，半真半假地撩回去\"}}"
     },
     "write:scene:sc_fog_arrival#c0": {
-      "prompt_sha256": "c6a01a1ac8b23e9c71fcd9059b2f7365a350db3aa1ea57cc1369e1dae23e803d",
+      "prompt_sha256": "c99df13be04bfb7cab01dcc02166e544eca944a93ae9e1ce1bee88d4b7919de5",
       "reply": "{\"texts\": {\"record.title\": \"雾港夜泊\", \"record.nodes[0].text\": \"夜船在浓雾中靠岸，桅灯像漂在水上的鬼火。管事老韩提着灯笼拦在跳板尽头。\", \"record.nodes[1].text\": \"老韩眯起眼：「生面孔啊。来雾港做什么买卖？」\", \"record.nodes[2].text\": \"雾气压在码头上。你打算怎么做？\", \"record.nodes[2].choices[0].text\": \"说服老韩交出走私线索\", \"record.nodes[2].choices[1].text\": \"点头离开\", \"record.nodes[3].text\": \"老韩压低声音：「旧仓库，三更天。港务署的赏金可不少，别说是我讲的。」\", \"record.nodes[4].text\": \"老韩冷哼一声：「线索？我只知道潮水几点涨。」\", \"record.nodes[5].text\": \"你紧了紧衣领，今夜的雾港还有很多事要做。\"}}"
     },
     "write:scene:sc_fog_arrival#c1": {
-      "prompt_sha256": "c6a01a1ac8b23e9c71fcd9059b2f7365a350db3aa1ea57cc1369e1dae23e803d",
+      "prompt_sha256": "c99df13be04bfb7cab01dcc02166e544eca944a93ae9e1ce1bee88d4b7919de5",
       "reply": "{\"texts\": {\"record.title\": \"雾港夜泊\", \"record.nodes[0].text\": \"The night ferry docks in thick fog while 老韩 waits with a lantern.\", \"record.nodes[1].text\": \"老韩眯起眼：「生面孔啊。来雾港做什么买卖？」\", \"record.nodes[2].text\": \"雾气压在码头上。你打算怎么做？\", \"record.nodes[2].choices[0].text\": \"说服老韩交出走私线索\", \"record.nodes[2].choices[1].text\": \"点头离开\", \"record.nodes[3].text\": \"老韩压低声音：「旧仓库，三更天。港务署的赏金可不少，别说是我讲的。」\", \"record.nodes[4].text\": \"老韩冷哼一声：「线索？我只知道潮水几点涨。」\", \"record.nodes[5].text\": \"你紧了紧衣领，今夜的雾港还有很多事要做。\"}}"
     },
     "write:scene:sc_lantern_song#c0": {
-      "prompt_sha256": "695cb21cfaf6f241e735617a845fc93ebdcb5bbb21991784ca2624a0e3dc638b",
+      "prompt_sha256": "5e020d21bd43cc04b70a5fafc70878457f4a077520c6e21dbf6bbccaef766e83",
       "reply": "{\"texts\": {\"record.title\": \"灯笼酒馆的歌声\", \"record.nodes[0].text\": \"灯笼酒馆里人声鼎沸。台上的绯樱一曲唱罢，尾音里藏着走私团伙的接头暗号；角落里，一个长着小角的女人冲你举了举杯。\", \"record.nodes[1].text\": \"绯樱倚着台边轻笑：「在这儿，客气不要钱，别的都要。」\", \"record.nodes[2].text\": \"暗号已经到手。你打算怎么处理？\", \"record.nodes[2].choices[0].text\": \"把情报交给港务署\", \"record.nodes[2].choices[1].text\": \"与走私团伙谈抽成\", \"record.nodes[2].choices[2].text\": \"邀请赛拉同行\", \"record.nodes[2].choices[3].text\": \"暂且离开\", \"record.nodes[3].text\": \"赛拉皱起眉：「把到手的钱推出去？这笔账我记下了。」\", \"record.nodes[4].text\": \"赛拉咧嘴一笑：「这才像话，换我也这么干。」\", \"record.nodes[5].text\": \"赛拉把匕首插回靴筒：「带路吧，后背交给我。」\", \"record.nodes[6].text\": \"绯樱的歌停了。那份暗号捏在你手里，是烫手还是值钱，全看你怎么想。\", \"record.nodes[6].moral_die.table[0].text\": \"你办成了事，而且光明磊落。\", \"record.nodes[6].moral_die.table[1].text\": \"你办成了事，没人多问一句。\", \"record.nodes[6].moral_die.table[2].text\": \"你靠恐吓与把柄办成了事。\", \"record.nodes[7].text\": \"你办成了事，而且光明磊落，酒馆里有人朝你点头致意。\", \"record.nodes[8].text\": \"你办成了事，没人多问一句，灯笼照旧摇晃。\", \"record.nodes[9].text\": \"你靠恐吓与把柄办成了事，账房先生的手一直在抖。\", \"record.nodes[10].text\": \"你喝干杯中酒，今夜还长。\"}}"
     },
     "write:scene:sc_lantern_song#c1": {
-      "prompt_sha256": "af8884a2968ae42539a224d1c52b72db7697b7826c55b0f99b4fbd408935445e",
+      "prompt_sha256": "007edf9150c797439b2b7a26f409ef231ad7ab38286904df4cdf3757f286dd8b",
       "reply": "{\"texts\": {\"record.title\": \"灯笼酒馆的歌声\", \"record.nodes[0].text\": \"你是一名精灵游侠，灯笼酒馆里人人都盯着你的尖耳朵。绯樱的歌声里藏着暗号。\", \"record.nodes[1].text\": \"绯樱倚着台边轻笑：「在这儿，客气不要钱，别的都要。」\", \"record.nodes[2].text\": \"暗号已经到手。你打算怎么处理？\", \"record.nodes[2].choices[0].text\": \"把情报交给港务署\", \"record.nodes[2].choices[1].text\": \"与走私团伙谈抽成\", \"record.nodes[2].choices[2].text\": \"邀请赛拉同行\", \"record.nodes[2].choices[3].text\": \"暂且离开\", \"record.nodes[3].text\": \"赛拉皱起眉：「把到手的钱推出去？这笔账我记下了。」\", \"record.nodes[4].text\": \"赛拉咧嘴一笑：「这才像话，换我也这么干。」\", \"record.nodes[5].text\": \"赛拉把匕首插回靴筒：「带路吧，后背交给我。」\", \"record.nodes[6].text\": \"绯樱的歌停了。那份暗号捏在你手里，是烫手还是值钱，全看你怎么想。\", \"record.nodes[6].moral_die.table[0].text\": \"你办成了事，而且光明磊落。\", \"record.nodes[6].moral_die.table[1].text\": \"你办成了事，没人多问一句。\", \"record.nodes[6].moral_die.table[2].text\": \"你靠恐吓与把柄办成了事。\", \"record.nodes[7].text\": \"你办成了事，而且光明磊落，酒馆里有人朝你点头致意。\", \"record.nodes[8].text\": \"你办成了事，没人多问一句，灯笼照旧摇晃。\", \"record.nodes[9].text\": \"你靠恐吓与把柄办成了事，账房先生的手一直在抖。\", \"record.nodes[10].text\": \"你喝干杯中酒，今夜还长。\"}}"
     },
     "write:scene:sc_backstage_drink#c0": {
-      "prompt_sha256": "9d097dbfc9de1c379cc2aafae72b065c5f19315f177b5658ea5a103eaed662d4",
+      "prompt_sha256": "7e9fbda7a53656f06ae56518b4e4d2702182bdc9d4e8efc95b9c624a11a47b3f",
       "reply": "{\"texts\": {\"record.title\": \"后台的邀约\", \"record.nodes[0].text\": \"演出散场，绯樱撩开后台的珠帘，冲你晃了晃手里的两只酒杯。\", \"record.nodes[1].text\": \"绯樱眨眨眼：「陪我喝一杯？只是喝酒也行，我不勉强。」\", \"record.nodes[2].text\": \"后台只剩你们两个人。你想怎么做？\", \"record.nodes[2].choices[0].text\": \"和绯樱调情\", \"record.nodes[2].choices[1].text\": \"道声晚安离开\", \"record.nodes[4].text\": \"绯樱笑得眉眼弯弯：「你比台下那些人有意思多了。」\", \"record.nodes[5].text\": \"绯樱摇摇头：「今晚就到这儿吧，改天再聊。」\", \"record.nodes[6].text\": \"你走出后台，夜风吹散了脸上的热度。\"}}"
     },
     "write:scene:sc_backstage_drink#c1": {
-      "prompt_sha256": "9d097dbfc9de1c379cc2aafae72b065c5f19315f177b5658ea5a103eaed662d4",
+      "prompt_sha256": "7e9fbda7a53656f06ae56518b4e4d2702182bdc9d4e8efc95b9c624a11a47b3f",
       "reply": "{\"texts\": {\"record.title\": \"后台的邀约\", \"record.nodes[0].text\": \"演出散场，绯樱撩开后台的珠帘，冲你晃了晃手里的两只酒杯。\", \"record.nodes[1].text\": \"绯樱眨眨眼：「陪我喝一杯？只是喝酒也行，我不勉强。」\", \"record.nodes[2].text\": \"后台只剩你们两个人。你想怎么做？\", \"record.nodes[2].choices[0].text\": \"和绯樱调情\", \"record.nodes[2].choices[1].text\": \"道声晚安离开\", \"record.nodes[4].text\": \"绯樱笑得眉眼弯弯：「你比台下那些人有意思多了。」\", \"record.nodes[5].text\": \"绯樱摇摇头：「今晚就到这儿吧，改天再聊。」\", \"record.nodes[6].text\": \"你走出后台，正撞见老韩在门口抽烟，他意味深长地看了你一眼。\"}}"
     },
     "write:scene:sc_warehouse_showdown#c0": {
-      "prompt_sha256": "90f576f4f4c052a2a728066ba4940e3538ba0c960ab8801603042b357079ace1",
+      "prompt_sha256": "78d4255ff961ffc8a8ff7c1d93a80b365c22b86813bd0a631c32c257034d6ffa",
       "reply": "{\"texts\": {\"record.title\": \"旧仓库对决\", \"record.nodes[0].text\": \"雨水顺着破屋顶灌进旧仓库，三个走私打手正围着货箱分赃。\", \"record.nodes[1].text\": \"雨声掩住了你的脚步。下一步怎么做？\", \"record.nodes[1].choices[0].text\": \"拔出武器迎战\", \"record.nodes[3].text\": \"最后一个打手倒在泥水里，仓库重新安静下来。\", \"record.nodes[4].text\": \"你在泥水里醒来，浑身酸痛，钱袋也不见了。\", \"record.nodes[5].text\": \"雨还在下，这一段故事暂且告一段落。\"}}"
     },
     "write:scene:sc_warehouse_showdown#c1": {
-      "prompt_sha256": "90f576f4f4c052a2a728066ba4940e3538ba0c960ab8801603042b357079ace1",
+      "prompt_sha256": "78d4255ff961ffc8a8ff7c1d93a80b365c22b86813bd0a631c32c257034d6ffa",
       "reply": "{\"texts\": {\"record.title\": \"旧仓库对决\", \"record.nodes[0].text\": \"雨水顺着破屋顶灌进旧仓库。赛拉蹲在横梁上冲你比了个手势：三个打手，正在分赃。\", \"record.nodes[1].text\": \"雨声掩住了你的脚步。下一步怎么做？\", \"record.nodes[1].choices[0].text\": \"拔出武器迎战\", \"record.nodes[3].text\": \"最后一个打手倒下，赛拉甩掉匕首上的雨水：「行吧，算我一个。分成按老规矩。」\", \"record.nodes[4].text\": \"你在泥水里醒来，浑身酸痛，钱袋也不见了。\", \"record.nodes[5].text\": \"雨还在下，这一段故事暂且告一段落。\"}}"
     },
     "write:scene:sc_fog_arrival#c1/fix1": {
-      "prompt_sha256": "d7d3ba951ea4b4d5bbed917b432e6807e1dc48d30d63e983b5732b0b64d9635e",
+      "prompt_sha256": "025164da87e85e117efaa9c711698db20a14cfea3f1116a23619a670b1073436",
       "reply": "{\"texts\": {\"record.nodes[0].text\": \"夜渡船摸黑靠上雾港的栈桥，雾浓得看不清船头；老韩提着一盏马灯，在缆桩边等你。\"}}"
     }
   }
