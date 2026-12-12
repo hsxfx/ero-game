@@ -13,6 +13,37 @@ func _check_node(r: SceneRunner, check: Dictionary, extra: Dictionary = {}) -> v
 	r.start("t_check")
 
 
+func test_check_choice_shows_bonus_before_rolling() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var d: Dice = ctx[1]
+	var r: SceneRunner = ctx[2]
+	s.flags["knows_secret"] = true
+	var check := {"skill": "athletics", "dc": 30, "advantage_if": [{"kind": "flag", "flag": "knows_secret"}], "advantage_label": "秘辛", "stat_bonus": ["charm"]}
+	_check_node(r, check)
+	var ch: Dictionary = r.view().choices[0]
+	var info: Dictionary = ch.check_info
+	d.forced_d20 = [3, 17]
+	var res := r.choose(0)
+	eq(info.bonus, res.check.bonus, "shown bonus equals the rolled bonus")
+	eq(info.advantage, res.check.advantage_sources, "shown advantage sources equal the rolled ones")
+	ok(str(ch.text).contains("补正 %s" % Srd.fmt_mod(res.check.bonus)), "choice text carries the bonus: " + str(ch.text))
+	ok(str(ch.text).contains("优势（秘辛）"), "choice text carries the advantage source")
+
+
+func test_check_breakdown_has_no_side_effects() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	_check_node(r, {"skill": "persuasion", "dc": 10, "stat_bonus": ["charm"]})
+	var rules := s.used_rules.keys()
+	var mods := JSON.stringify(s.pc().modifiers.map(func(m): return m.uses if "uses" in m else 0))
+	for i in 5:
+		r.view()
+	eq(s.used_rules.keys(), rules, "rendering the choices records no rule use")
+	eq(JSON.stringify(s.pc().modifiers.map(func(m): return m.uses if "uses" in m else 0)), mods, "rendering spends no effect uses")
+
+
 func test_flag_add_and_numeric_compare() -> void:
 	var ctx := new_state(1)
 	var s: GameState = ctx[0]

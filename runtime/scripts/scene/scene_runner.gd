@@ -230,8 +230,12 @@ func view() -> Dictionary:
 			enabled = false
 			reason = "需要 %d 金币（现有 %d）" % [price, state.gold]
 		var label := fmt(str(ch.get("text", "...")))
-		if ch.has("check") and ch.get("id", "") != "_roll":
-			label += "  [%s]" % check_label(ch.check)
+		var check_info := {}
+		if ch.has("check"):
+			check_info = check_breakdown(ch.check)
+		if ch.has("check"):
+			label = ("掷骰：%s  [%s]" % [check_label(ch.check), check_bonus_text(check_info)]) if ch.get("id", "") == "_roll" \
+				else label + "  [%s  %s]" % [check_label(ch.check), check_bonus_text(check_info)]
 		elif ch.has("moral") and ch.get("id", "") != "_moral":
 			label += "  [道德骰]"
 		if cost > 0:
@@ -243,7 +247,7 @@ func view() -> Dictionary:
 		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
 			kind = "check_moral"
 		choices.append({"index": i, "text": label, "enabled": enabled, "reason": reason, "kind": kind,
-			"check": ch.get("check", {}), "role": str(ch.get("role", ""))})
+			"check": ch.get("check", {}), "check_info": check_info, "role": str(ch.get("role", ""))})
 		i += 1
 	var speaker := str(node.get("speaker", ""))
 	return {
@@ -306,10 +310,10 @@ func _check_actor(c: Dictionary) -> Creature:
 	return cr if cr != null else state.pc()
 
 
-func roll_check(c: Dictionary) -> Dictionary:
-	var dc := Difficulty.dc(Srd.resolve_dc(c.get("dc", 10)), state.difficulty)
-	var skill := str(c.get("skill", ""))
-	var ability := str(c.get("ability", Srd.skill_ability(skill)))
+## Roll options for a check on the current node: situational advantage, social bonuses on CHA
+## checks, stat bonuses. `mutate` = false builds the same options without spending effect uses
+## or recording rules, so the dialogue can show what roll_check() will add.
+func _check_opts(c: Dictionary, ability: String, mutate: bool) -> Dictionary:
 	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false)}
 	if not c.get("advantage_if", []).is_empty() and Effects.check_all(state, c.advantage_if):
 		opts.advantage = true
@@ -326,15 +330,110 @@ func roll_check(c: Dictionary) -> Dictionary:
 		var target := str(c.get("target", node.get("speaker", "")))
 		if target != "" and target != state.pc_id():
 			opts.bonus_parts = Morality.social_parts(state, state.pack.character(target))
-			if not opts.bonus_parts.is_empty():
+			if mutate and not opts.bonus_parts.is_empty():
 				state.mark_rules(["house_reputation", "house_morality"])
 	var actor := _check_actor(c)
 	for st in c.get("stat_bonus", []):
-		var sb := stat_bonus(actor, str(st), ability if not c.has("save") else "")
+		var sb := stat_bonus(actor, str(st), ability if not c.has("save") else "", mutate)
 		if sb != 0:
 			if not opts.has("bonus_parts"):
 				opts.bonus_parts = []
 			opts.bonus_parts.append({"label": str(st).replace("_", " ").capitalize(), "value": sb})
+	return opts
+
+
+## "补正 +5（魅力 +2、熟练 +2、魅惑 +1）" plus advantage / disadvantage sources; passive checks
+## show the passive total instead.
+func check_bonus_text(info: Dictionary) -> String:
+	if info.has("members"):
+		var ms: Array = []
+		for m in info.members:
+			ms.append("%s %s" % [m.name, Srd.fmt_mod(int(m.bonus))])
+		return "各人补正：" + "，".join(ms)
+	var bits: Array = []
+	for p in info.parts:
+		if p.has("die"):
+			bits.append("%s %s" % [p.label.rstrip(" " + str(p.die)), p.die])
+		elif int(p.value) != 0:
+			bits.append("%s %s" % [p.label, Srd.fmt_mod(int(p.value))])
+	var s := ("被动值 %d" % (10 + int(info.bonus))) if info.passive else ("补正 %s" % Srd.fmt_mod(int(info.bonus)))
+	if not bits.is_empty():
+		s += "（%s）" % "、".join(bits)
+	var adv: Array = info.advantage
+	var dis: Array = info.disadvantage
+	if not adv.is_empty() and not dis.is_empty():
+		s += "  优势与劣势抵消"
+	elif not adv.is_empty():
+		s += "  优势（%s）" % "、".join(adv)
+	elif not dis.is_empty():
+		s += "  劣势（%s）" % "、".join(dis)
+	return s
+
+
+## Everything added to the d20 for check `c` before it is rolled, as {actor, bonus, parts
+## [{label, value}], advantage: [sources], disadvantage: [sources], passive: bool}; a group
+## check adds "members". Reads the same bonus functions the roll uses, without side effects.
+func check_breakdown(c: Dictionary) -> Dictionary:
+	var skill := str(c.get("skill", ""))
+	var ability := str(c.get("ability", Srd.skill_ability(skill)))
+	if c.has("save"):
+		ability = str(c.save)
+	var actor := _check_actor(c)
+	var opts := _check_opts(c, ability, false)
+	var parts: Array = []
+	var adv: Array = []
+	var dis: Array = []
+	if c.get("passive", false):
+		var pk := RulesChecks.check_keys(ability, skill)
+		parts = RulesChecks.check_bonus(actor, ability, skill).parts
+		if actor.has_mode(pk, "adv"):
+			adv.append("效果")
+		if actor.has_mode(pk, "dis") or actor.has_condition("poisoned"):
+			dis.append("中毒" if actor.has_condition("poisoned") else "效果")
+	elif c.has("save"):
+		parts = RulesChecks.save_bonus(actor, ability).parts.duplicate()
+		var sk := ["save.all", "save." + ability]
+		for md in actor.modifier_dice(sk):
+			parts.append({"label": "%s %s" % [md.label, md.die], "value": 0, "die": str(md.die)})
+		if opts.get("advantage", false):
+			adv.append(str(opts.get("advantage_source", "情境")))
+		if opts.get("disadvantage", false):
+			dis.append(str(opts.get("disadvantage_source", "情境")))
+		if actor.has_mode(sk, "adv"):
+			adv.append("效果")
+		if actor.has_mode(sk, "dis"):
+			dis.append("效果")
+		if actor.has_condition("dodging") and ability == "dex":
+			adv.append("闪避")
+		if actor.has_condition("restrained") and ability == "dex":
+			dis.append("束缚")
+	else:
+		parts = RulesChecks.check_bonus(actor, ability, skill).parts.duplicate()
+		var a := RulesChecks._check_adv(actor, ability, RulesChecks.check_keys(ability, skill), opts)
+		adv = a.advantage_sources
+		dis = a.disadvantage_sources
+	parts.append_array(opts.get("bonus_parts", []))
+	var bonus := 0
+	for p in parts:
+		bonus += int(p.get("value", 0))
+	var out := {"actor": actor.name, "bonus": bonus, "parts": parts, "advantage": adv, "disadvantage": dis,
+		"passive": c.get("passive", false)}
+	if c.get("group", false) and not c.has("save"):
+		var ms: Array = []
+		for m in state.party():
+			if m.is_conscious():
+				var mv := RulesChecks.check_bonus(m, ability, skill)
+				ms.append({"name": m.name, "bonus": mv.total, "parts": mv.parts})
+		out.members = ms
+	return out
+
+
+func roll_check(c: Dictionary) -> Dictionary:
+	var dc := Difficulty.dc(Srd.resolve_dc(c.get("dc", 10)), state.difficulty)
+	var skill := str(c.get("skill", ""))
+	var ability := str(c.get("ability", Srd.skill_ability(skill)))
+	var opts := _check_opts(c, ability, true)
+	var actor := _check_actor(c)
 	var r: Dictionary
 	if c.has("contest"):
 		var ct: Dictionary = c.contest
@@ -373,7 +472,7 @@ func roll_check(c: Dictionary) -> Dictionary:
 
 ## Bonus a pack stat adds to a check via check.stat_bonus. Charm is already part of every
 ## CHA check (check_bonus), so it isn't counted twice there.
-static func stat_bonus(c: Creature, stat: String, ability: String) -> int:
+static func stat_bonus(c: Creature, stat: String, ability: String, _mutate: bool = true) -> int:
 	if stat in Srd.ABILITIES:
 		return c.ability_mod(stat)
 	if stat == "charm":
