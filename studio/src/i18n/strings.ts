@@ -83,13 +83,15 @@ export interface Strings {
   /** Optional add-on modules (docs/intimate-modules.md); the first kind drives the wording. */
   module: {
     badge(kinds: string[]): string;
+    /** In-scene hub choice; no 〔附加〕 prefix — it should read as part of the beat. */
+    entry(kinds: string[], who: string): string;
     titles(kinds: string[], who: string): string[];
     summary(kinds: string[], who: string, observers: string): string;
     approach(kinds: string[], who: string): string;
     success(kinds: string[], who: string, observers: string, i: number): string;
     failure(kinds: string[], who: string, observers: string, i: number): string;
-    alt: { label(kinds: string[], who: string): string; ok(who: string, i: number): string; fail(i: number): string };
-    refuse: { label(kinds: string[], who: string): string; text(who: string, i: number): string };
+    alt: { label(kinds: string[], who: string): string; ok(kinds: string[], who: string, i: number): string; fail(kinds: string[], i: number): string };
+    refuse: { label(kinds: string[], who: string): string; text(kinds: string[], who: string, i: number): string };
   };
   /** Intimate approach choice: an action with a stance toward the partner. `i` keeps two approaches distinct. */
   approach(tag: string, who: string, i: number): string;
@@ -130,56 +132,172 @@ export interface Strings {
 }
 
 type ModuleLine = (who: string, obs: string) => string;
-const MODULE_ZH: Record<string, { name: string; titles: ((who: string) => string)[]; setup: ModuleLine; approach: (who: string) => string; ok: ModuleLine[]; fail: ModuleLine[]; alt: (who: string) => string; no: (who: string) => string }> = {
+type ModulePool = {
+  name: string; entry: (who: string) => string; titles: ((who: string) => string)[]; setup: ModuleLine; approach: (who: string) => string;
+  ok: ModuleLine[]; fail: ModuleLine[]; alt: (who: string) => string; no: (who: string) => string;
+  altOk: ((who: string) => string)[]; altFail: string[]; refuseText: ((who: string) => string)[];
+};
+const MODULE_ZH: Record<string, ModulePool> = {
   exhibition: {
     name: "露出",
+    entry: (w) => `灯还亮着。把${w}拉近，不躲开。`,
     titles: [(w) => `和${w}站进灯光里`, (w) => `让人看见，${w}也不躲`],
     setup: (_w, o) => `${o}点过头，说不介意；隔得远的人只看得见两道影子`,
     approach: (w) => `迎着灯光把${w}拉进怀里，不躲`,
-    ok: [(w, o) => `光扫过来的时候，${w}没有低头，只把衣襟往下扯开，露出乳房，拉着你的手按进自己裙底。${o}看了一会儿才转开眼，嘴角压着笑；她就在那目光里高潮了。`, (w) => `${w}背靠着栏杆，把裙子撩到腰上，一丝不挂的下身贴着你；你进入她，她故意把下巴抬高，风把衣角吹得猎猎作响。`],
-    fail: [(w, o) => `风把灯吹得一晃，你们手忙脚乱地站稳，影子在墙上张牙舞爪。${o}笑出了声，${w}的耳根红透了。`],
+    ok: [
+      (w, o) => `光扫过来时，${w}没低头。她把衣襟扯开，露出乳房，拉你的手按进裙底，摸到腿间已经湿了。${o}看了一会儿才转开眼。她就在那目光里高潮，指甲掐进你的胳膊。`,
+      (w) => `${w}背靠栏杆，把裙子撩到腰上。你进入她，她抬起下巴让灯照着两人交合的地方，每一下抽送都故意不躲。`,
+      (w, o) => `${w}把你按在窗边，解开裤子含住你。灯把她跪着的影子投到墙上。${o}看见了，点了点头，没出声。她含到底，直到你射在她嘴里。`,
+    ],
+    fail: [(w, o) => `风把灯吹歪了，你们手忙脚乱地站稳。${o}笑出了声。${w}把衣襟拉回去，脸红了。`],
     alt: (w) => `陪${w}在灯下站一会儿，衣裳穿得好好的`,
     no: () => "「回屋里去，外头风大。」",
+    altOk: [(w) => `灯下站着，${w}把披肩拉紧，只跟你并肩看远处。`, (w) => `${w}靠着栏杆，衣服一件没解，话却比平时多。`],
+    altFail: ["灯芯爆了一下，两人都愣住，只好下楼。", "风太大，站了片刻就冻得说不出话。"],
+    refuseText: [(w) => `${w}点点头，自己把灯捻暗了一点，没再说第二句。`, (w) => `${w}把披肩裹紧：「那就回屋里。」她先走了。`],
   },
   discreet: {
     name: "隐蔽",
+    entry: (w) => `${w}朝暗处偏了偏头。跟着她。`,
     titles: [(w) => `和${w}躲进一墙之隔的暗处`, (w) => `趁没人注意，把${w}拉到货堆后面`],
     setup: () => "外头人来人往，隔着一层帘子、一垛货，谁也看不见",
     approach: (w) => `压低呼吸，把${w}拉进暗处`,
-    ok: [(w) => `一墙之隔就是人声。${w}撩起裙子，引你进入她，一边咬着你的肩膀不出声；外头的脚步过去时，她正好高潮，才松开牙，喘着气笑。`, (w) => `货堆后只容得下两个人。${w}解开裤子，背对着你坐了下去，捂住你的嘴；你每一下抽送，麻袋就被撞得往里陷一分，外头的吆喝声一句没断。`],
-    fail: [(w) => `脚步声停在帘子外。${w}一把按住你，等那人走远，两个人才敢喘气——今天只能到这儿了。`],
+    ok: [
+      (w) => `一墙之隔就是人声。${w}撩起裙子，让你进入她，牙齿咬着你的肩膀不出声。外头脚步过去时她高潮了，才松开牙，喘着气笑。`,
+      (w) => `货堆后只站得下两个人。${w}解开裤子，背对着你坐下去，捂住你的嘴。你每抽送一下，麻袋就往里陷一分。外头的吆喝一句没断。`,
+      (w) => `${w}蹲下去，在暗处含住你。她用手捂着自己的嘴，不让水声传出去。你射在她舌头上时，帘外有人喊收摊。`,
+    ],
+    fail: [(w) => `脚步声停在帘子外。${w}一把按住你。等那人走远，两人才敢喘气。今天只能到这儿了。`],
     alt: (w) => `和${w}并肩躲着，只盯紧外头的动静`,
     no: (w) => `按住${w}的手：「先盯梢。」`,
+    altOk: [(w) => `货堆后只有呼吸声。${w}把人数完，拍了拍你的手腕。`, (w) => `${w}竖起一根手指，你们把外头的脚步一句句听完。`],
+    altFail: ["帘外有人停了半步，你们只好装成找货的。", "麻袋塌了一角，只好提前出来。"],
+    refuseText: [(w) => `${w}缩回手，重新把帽檐压低，去盯梢。`, (w) => `${w}哼了一声，自己钻进暗处，留你在亮处。`],
   },
   quest_tease: {
     name: "撩拨",
+    entry: (w) => `${w}还在办事。贴过去，把手伸进她衣服里。`,
     titles: [(w) => `${w}办正事时，在耳边捣乱`, (w) => `一边办事，一边撩${w}`],
     setup: (w) => `${w}照样把事情办完，只是每说一句，你都可以捣一次乱`,
     approach: (w) => `贴着${w}的耳朵捣乱，看还能不能把话说完`,
-    ok: [(w) => `${w}被你的手指撩得腿间湿透，声音发颤，事情却一件没落下；说完最后一句，她回头瞪你，腿还夹着你的手不放。`, (w) => `${w}的指甲掐进你的手背，桌下你的手一直揉着她的乳尖；她脸上还挂着笑，跟人把价钱谈到了最低，起身时大腿内侧已经湿了。`],
+    ok: [
+      (w) => `${w}被你的手指摸得腿间湿透，声音发颤，事情却一件没落下。说完最后一句，她回头瞪你，腿还夹着你的手不放。`,
+      (w) => `桌下你一直揉着${w}的乳尖。她脸上还挂着笑，跟人把价钱谈到最低。起身时大腿内侧已经湿了。`,
+      (w) => `${w}报数时报到一半，你的拇指按上她的阴蒂。她咬住嘴唇把剩下的数字说完，然后抓住你的手腕：「说完了。别停。」`,
+    ],
     fail: [(w) => `你闹过了头，${w}说岔了一句话，回头狠狠踩了你一脚。`],
     alt: (w) => `替${w}看着周围，一句话也不插`,
     no: () => "退开半步：「你先把事办完。」",
+    altOk: [(w) => `${w}把事情办完，回头只丢给你一个「还行」的眼神。`, (w) => `你帮${w}挡着闲人，她把价码压到最低。`],
+    altFail: ["你插了一句，对方听出破绽，价钱立刻抬了回去。", "她被你的眼神分了神，数字报错一位，只好重来。"],
+    refuseText: [(w) => `${w}把袖口拉好，正事一句没落下。`, (w) => `${w}瞪你一眼：「先办事。」她把账本翻过一页。`],
   },
   mid_task: {
     name: "不停手",
+    entry: (w) => `正事接着谈。桌下由着${w}。`,
     titles: [(w) => `正事照谈，桌下归${w}`, (w) => `手上的活不停，${w}也不停`],
     setup: (w) => `桌面上的话你照说，桌面下的事交给${w}`,
     approach: (w) => `面不改色地接着谈，由着${w}`,
-    ok: [(w) => `你一句话没说错。桌面下${w}解开你的裤子含住你，一直没停；她停下时你已经射进她嘴里，正事也谈完了。`, (w) => `对面的人只当你喝多了，脸才这么红；其实是${w}的手在桌下握住你，一直抚弄到你硬得发疼，才收回手，替你把最后一句说完。`],
-    fail: [(w) => `你手里的杯子一晃，酒洒了一桌。对面的人看看你，又看看${w}，笑而不语。`],
+    ok: [
+      (w) => `你一句话没说错。桌下${w}解开你的裤子含住你，一直没停。她抬起头时你已经射进她嘴里。正事也谈完了。`,
+      (w) => `对面的人只当你喝多了。其实是${w}的手在桌下握住你，一直摸到你硬得发疼，才收回手，替你把最后一句说完。`,
+      (w) => `${w}侧过身，裙子底下分开腿，把你的手指按进她腿间。她一边点头应着对面的话，一边在你手上高潮，咬着杯沿没出声。`,
+    ],
+    fail: [(w) => `你手里的杯子一晃，酒洒了一桌。对面的人看看你，又看看${w}，没说话，只笑了一下。`],
     alt: (w) => "把手放回桌面上，专心跟人周旋",
     no: (w) => `在桌下拍开${w}的手`,
+    altOk: [(w) => `双手都在桌面上。${w}把最后一句说到位，杯子碰都不碰。`, (w) => `${w}收起膝盖，你们把这场谈完，谁也没先笑。`],
+    altFail: ["话赶话，两人都漏了一句，只好改口圆回去。", "杯子碰到杯托，叮一声，对面抬眼看了看。"],
+    refuseText: [(w) => `${w}把手收回来，正了正领口，接着谈。`, (w) => `${w}在桌下停住，只拿眼睛扫你一下，没再碰。`],
   },
   observed: {
     name: "旁观",
+    entry: (w) => `当着旁人的面靠近${w}，看她怎么接。`,
     titles: [(w) => `当着旁人的面，看${w}怎么接招`],
     setup: (_w, o) => `${o}看得见，也点头说了由你们去`,
     approach: (w) => `当着众人的面迎上去，看${w}怎么回应`,
-    ok: [(w, o) => `${o}看见了：${w}解开胸衣，赤裸的乳房贴上你，骑在你腿上自己动。有人别开脸，有人低声笑。她谁也没理，高潮时只看着你。`],
+    ok: [
+      (w, o) => `${o}看见了：${w}解开胸衣，赤裸的乳房贴上你，骑在你腿上自己动。有人别开脸，有人低声笑。她谁也没理，高潮时只看着你。`,
+      (w, o) => `${w}拉着你的手按上自己的乳尖，转头问${o}：「看着可以。不许碰。」${o}点头。她才让你进入她。`,
+    ],
     fail: [(w, o) => `${o}的目光扫过来，${w}一下子红了脸，把你的手推开了。`],
     alt: (w) => `拉开一点距离，只跟${w}碰一下杯`,
     no: () => "「这么多人看着，算了。」",
+    altOk: [(w) => `碰杯时${w}冲你眨眨眼，旁人只当是敬酒。`, (w) => `${w}把杯子挡在两人中间，像是无意，其实划了一道界。`],
+    altFail: ["杯子碰得太响，几个人同时转过头来。", "你退得太开，她只好自己把话圆过去。"],
+    refuseText: [(w) => `${w}收回手，转身去跟别人说话。`, (w) => `${w}点点头：「那就只喝酒。」她把椅子挪开半寸。`],
+  },
+  fondle: {
+    name: "爱抚",
+    entry: (w) => `说话不停。手伸进${w}的衣服里。`,
+    titles: [(w) => `一边听${w}说话，一边把手伸进去`, (w) => `隔着衣服摸${w}`],
+    setup: (w) => `${w}还在说话，由你把手伸进她衣服里`,
+    approach: (w) => `手伸进${w}衣襟，正事照听`,
+    ok: [
+      (w) => `${w}把你的手按在自己乳房上，隔着布揉了两下，自己解开扣子让你摸到乳尖。她说话没停，只是越说越慢。你的另一只手滑进她腿间，摸到她湿了。`,
+      (w) => `你从${w}腰后伸进裙子。她没有躲开。手指探到腿根，她夹住你的手，低声说：「上面那句再问一遍。」你问的时候，拇指正好按上她的阴蒂。`,
+      (w) => `${w}抓住你的手腕，把你的手按进自己裤子。那里已经湿透。她咬着你的肩膀，让你两根手指进去，自己前后蹭，直到高潮，才把你的手抽出来。`,
+    ],
+    fail: [(w) => `${w}按住你的手：「这儿不行。手拿开。」她把扣子重新扣上。`],
+    alt: (w) => `手只放在${w}腰上，听她把话说完`,
+    no: (w) => `把手从${w}衣服里抽出来`,
+    altOk: [(w) => `手停在${w}腰侧。她把话说完，才轻轻拍开你。`, (w) => `${w}按住你的手腕，却没推开，只让它停在原处。`],
+    altFail: ["她说话说到一半卡住，把你的手挪回桌边。", "扣子绊住手指，只好作罢，听她把剩下的说完。"],
+    refuseText: [(w) => `${w}自己把衣襟理平，话题转回正事。`, (w) => `${w}抓住你的手指抽出来，握了一下又松开。`],
+  },
+  oral: {
+    name: "口",
+    entry: (w) => `${w}已经蹲下去了。由着她。`,
+    titles: [(w) => `让${w}用嘴`, (w) => `蹲下去，含住${w}`],
+    setup: (w) => `${w}用嘴，正事还在进行`,
+    approach: (w) => `由着${w}解开你的裤子`,
+    ok: [
+      (w) => `${w}解开你的裤子，含住你。她抬头看你一眼，确认你没拦，才含得更深。你射在她嘴里时，她咽下去，用拇指抹了抹唇角，把正事的下一句接着说完。`,
+      (w) => `你把${w}按在墙上，撩起裙子，舔她的腿间。她已经湿了。她按着你的头发，低声数你舔的次数，数到高潮时把你的名字咬碎。`,
+      (w) => `${w}和你轮流：她先含住你，舔到你快射；你再低头舔她，直到她夹着你的头高潮。两个人都没把正事耽误。`,
+    ],
+    fail: [(w) => `有人经过。${w}把你的裤子拉回去，只剩唇上一点水光。她摇头：「下回。」`],
+    alt: (w) => `只吻${w}的嘴，不再往下`,
+    no: () => "按住她的肩：「现在不行。」",
+    altOk: [(w) => `只吻到${w}的唇。她舔了舔嘴角，把下一句话说完。`, (w) => `${w}抬头看你，停在吻上，没有再往下。`],
+    altFail: ["门外脚步近了，她把唇移开，只剩呼吸还乱。", "她的膝盖磕到箱子，两人都笑出声，只好停。"],
+    refuseText: [(w) => `${w}擦了擦嘴，站起来把正事接着办。`, (w) => `${w}从地上起来，拍拍裙子：「下回再说。」`],
+  },
+  mark: {
+    name: "印记",
+    entry: (w) => `在${w}颈侧留下吻痕。她没躲。`,
+    titles: [(w) => `在${w}身上留下吻痕`, (w) => `让${w}咬你`],
+    setup: (w) => `${w}要你留下痕迹，或自己咬上来`,
+    approach: (w) => `吻${w}的颈侧，等她说停不停`,
+    ok: [
+      (w) => `${w}偏过头，把颈侧给你。你吻下去，再咬一口。她哼了一声，抓住你的手按上自己乳房：「下面也要。」你的手伸进她腿间，她湿了。吻痕留在锁骨上，紫红一块。`,
+      (w) => `${w}咬你的肩，留下牙印。她自己解开胸衣，让你含住乳尖，同时她的手握住你，套到你射在她掌心。她看了看手上，笑着擦在你衣摆上。`,
+      (w) => `你们互相在锁骨和大腿内侧留下吻痕。${w}最后跨坐上来，让你进入她，抽送时那些吻痕蹭着你的胸口。她高潮时咬住你另一侧肩膀。`,
+    ],
+    fail: [(w) => `${w}推开你的嘴：「别留印。今天还要见人。」`],
+    alt: (w) => `只吻${w}的嘴角，不留痕迹`,
+    no: () => "「别留印。」你退开。",
+    altOk: [(w) => `吻停在${w}嘴角。她摸了摸颈侧，确认没有印。`, (w) => `${w}把领口拉高，你们只交换了一个不留痕的吻。`],
+    altFail: ["她偏头太快，牙碰到锁骨，两人都停住。", "领口滑了一下，她立刻拽回去，不许再碰。"],
+    refuseText: [(w) => `${w}捂住颈侧：「今天见人。」她把领子扣上。`, (w) => `${w}摇头，把你的唇推开，自己往前走。`],
+  },
+  clothes: {
+    name: "半褪",
+    entry: (w) => `解开${w}的扣子，衣裳只褪到一半。`,
+    titles: [(w) => `把${w}的衣裳褪到一半`, (w) => `解开${w}的皮带，停在那里`],
+    setup: (w) => `${w}的衣裳只解开一半，正事还在手上`,
+    approach: (w) => `解开${w}的扣子，问她要不要再往下`,
+    ok: [
+      (w) => `${w}的外衣挂在肘弯，胸衣解开，乳房露着。你含住一边乳尖，手从半褪的裙子伸进去。她湿了。皮带还挂在胯上，叮一声，她按住你：「扣子别全解开。就这样进来。」你进入她，裙子堆在腰上。`,
+      (w) => `你解开${w}的裤子，只褪到大腿。她没法迈步，只能扶着你。你的手指从后面伸进她腿间，她夹紧，高潮时裤子还卡在膝弯。`,
+      (w) => `${w}把你的裤子解开，却不脱。她隔着衣裳坐上来，布料湿了一块，才把那块布拨开，自己坐下去把你吃进去。抽送时扣子一下一下碰着。`,
+    ],
+    fail: [(w) => `扣子卡住了。${w}笑出声，自己重新扣上：「算了，穿好再说。」`],
+    alt: (w) => `只帮${w}把松开的带子重新系上`,
+    no: (w) => `把${w}的衣襟拉回去：「穿好。」`,
+    altOk: [(w) => `你替${w}把松开的带子系回去，她低声道谢，扣子一颗没再开。`, (w) => `${w}自己把皮带扣上，让你帮她把外衣拉齐。`],
+    altFail: ["带子打了死结，她只好自己解，耽误了半句正事。", "扣子崩开一颗，滚到桌下，只好蹲下去找。"],
+    refuseText: [(w) => `${w}把扣子一颗颗扣回去，看也不看你。`, (w) => `${w}抓住衣襟：「穿好再谈。」她退后一步。`],
   },
 };
 
@@ -208,6 +326,10 @@ const TAG_ACTION_ZH: Record<string, ((who: string) => string)[]> = {
   bath: [(w) => `解开外衣，跟着${w}一起踏进热水。`, (w) => `替${w}舀一瓢热水，从肩头慢慢淋下去。`, (w) => `坐到池边，等${w}招手再下水。`],
   endurance: [(w) => `迎着${w}的目光，看谁先撑不住。`, (w) => `跟${w}比谁先开口讨饶。`, (w) => `咬紧牙关，不让${w}看出你已经快到极限。`],
   tease: [(w) => `欲擒故纵，偏不让${w}如愿。`, (w) => `凑近了又退开，看${w}什么时候沉不住气。`, (w) => `学${w}刚才的腔调说话，惹得对方又气又笑。`],
+  fondle: [(w) => `从${w}衣襟伸进去，正事照听。`, (w) => `隔着布揉${w}的乳尖，看她还说不说得下去。`, (w) => `手滑进${w}腿间，等她夹不夹。`],
+  oral: [(w) => `由着${w}解开裤子含住。`, (w) => `把${w}按到墙边，撩裙去舔。`, (w) => `先让${w}含着，再低头换过来。`],
+  mark: [(w) => `吻${w}的颈侧，等她说停不停。`, (w) => `在${w}锁骨上留一块印。`, (w) => `让${w}咬你的肩。`],
+  clothes: [(w) => `解开${w}两颗扣子，停在那里。`, (w) => `把${w}的裙子褪到膝弯。`, (w) => `皮带还挂着，只把${w}的衣裳拨开。`],
   drinking: [(w) => `把酒杯推到${w}面前：「输的人听赢的。」`, (w) => `跟${w}碰一杯，谁先放下杯子谁认罚。`, (w) => `替${w}斟满，自己那杯也一口闷了。`],
   roleplay: [(w) => `顺着${w}编的戏，把自己的角色演到底。`, (w) => `换上${w}递来的那身行头，照着对方写的台词说。`, (w) => `替${w}的故事接一段，看对方怎么往下编。`],
   bondage: [(w) => `先和${w}约好暗号，再系上那条丝带。`, (w) => `把丝带递给${w}，说清楚哪个字一出口就停。`, (w) => `让${w}先试试绳结的松紧，点头了再系牢。`],
@@ -231,7 +353,7 @@ const APPROACH_FALLBACK_ZH: ((who: string) => string)[] = [
 
 const TAG_TITLE_ZH: Record<string, (who: string) => string> = {
   seduction: (w) => `引诱${w}`, dance: (w) => `邀${w}共舞`, wager: (w) => `和${w}打个私密的赌`, massage: (w) => `替${w}揉开肩背`,
-  bath: (w) => `与${w}共浴`, endurance: (w) => `和${w}较一较劲`, tease: (w) => `撩拨${w}`, drinking: (w) => `和${w}斗酒`,
+  bath: (w) => `与${w}共浴`, endurance: (w) => `和${w}较一较劲`, tease: (w) => `撩拨${w}`, fondle: (w) => `隔着衣料摸${w}`, oral: (w) => `低头含住${w}`, mark: (w) => `在${w}颈侧留印`, clothes: (w) => `只解开${w}一半扣子`, drinking: (w) => `和${w}斗酒`,
   roleplay: (w) => `陪${w}演一出戏`, bondage: (w) => `与${w}玩丝带游戏`, dominance: (w) => `和${w}争夺主导`,
   stealth_tryst: (w) => `与${w}秘密幽会`, bargain: (w) => `和${w}做一笔私下交易`, manipulation: (w) => `把${w}引向你的目的`,
   corruption: (w) => `哄${w}放纵一回`, power_play: (w) => `与${w}立下主从之约`, leverage: (w) => `用一夜温存换${w}的秘密`,
@@ -252,7 +374,11 @@ const TAG_ZH: Record<string, [string, string]> = {
   massage: ["按摩", "用熟练的双手揉开紧绷的肌肉"],
   bath: ["共浴", "在蒸汽氤氲的温泉里一同浸泡"],
   endurance: ["较劲", "比谁先认输的一场较量"],
-  tease: ["撩拨", "若即若离、欲拒还迎的游戏"],
+  tease: ["撩拨", "凑近了又退开，看她什么时候沉不住气"],
+  fondle: ["爱抚", "办事时把手伸进她衣服里"],
+  oral: ["口", "用嘴含住、舔"],
+  mark: ["印记", "吻和咬，在身上留下痕迹"],
+  clothes: ["半褪", "扣子解开，衣裳只褪到一半"],
   drinking: ["斗酒", "输了要受罚的拼酒游戏"],
   roleplay: ["角色扮演", "在私密幻想里各演一角"],
   bondage: ["束缚", "事先谈妥、以信任为前提的丝带游戏"],
@@ -510,6 +636,7 @@ export const ZH: Strings = {
   intimateExits: intimateExitsZh,
   module: {
     badge: (kinds) => `〔附加·${kinds.map((k) => MODULE_ZH[k]?.name ?? k).join("·")}〕`,
+    entry: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).entry(who),
     titles: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).titles.map((t) => t(who)),
     summary: (kinds, who, obs) => {
       const first = MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!;
@@ -522,10 +649,10 @@ export const ZH: Strings = {
     failure: (kinds, who, obs, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).fail, i)(who, obs || "在场的人"),
     alt: {
       label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).alt(who),
-      ok: (who, i) => rot([`${who}把正事办得利利落落，临走前拿肩膀撞了你一下。`, `${who}办完事，回头冲你眨了眨眼，像是说下回再算。`], i),
-      fail: (i) => rot(["两个人都有点心不在焉，正事办得磕磕绊绊。", "你们各自憋着一口气，事情办完了，谁也没先开口。"], i),
+      ok: (kinds, who, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).altOk, i)(who),
+      fail: (kinds, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).altFail, i),
     },
-    refuse: { label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).no(who), text: (who, i) => rot([`${who}耸耸肩，把那点心思收了回去，正事照办。`, `${who}「啧」了一声，坐直了身子，接着办事。`], i) },
+    refuse: { label: (kinds, who) => (MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).no(who), text: (kinds, who, i) => rot((MODULE_ZH[kinds[0]!] ?? MODULE_ZH.discreet!).refuseText, i)(who) },
   },
   approach: (tag, who, i) => rot(TAG_ACTION_ZH[tag] ?? APPROACH_FALLBACK_ZH, i)(who),
   tag: (tag) => TAG_ZH[tag]?.[0] ?? "亲密",
@@ -716,16 +843,162 @@ export const EN: Strings = {
     }),
   module: {
     badge: (kinds) => `[Optional: ${kinds.map((k) => k.replace("_", " ")).join(", ")}] `,
-    titles: (kinds, who) => [`Keep the job going while ${who} keeps you busy`, `Slip somewhere close with ${who}`],
+    entry: (kinds, who) => {
+      switch (kinds[0]) {
+        case "exhibition": return `The lamp is still on. Pull ${who} close and don't hide.`;
+        case "discreet": return `${who} nods toward the dark. Follow her.`;
+        case "quest_tease": return `${who} is still working. Put your hand inside her clothes.`;
+        case "mid_task": return `Keep talking. Let ${who} handle what's under the table.`;
+        case "observed": return `Move in on ${who} where people can see, and watch how she answers.`;
+        case "fondle": return `Keep talking. Slide your hand into ${who}'s clothes.`;
+        case "oral": return `${who} is already kneeling. Let her.`;
+        case "mark": return `Leave a kiss-mark on ${who}'s neck. She doesn't pull away.`;
+        case "clothes": return `Undo ${who}'s buttons. Leave the rest half-on.`;
+        default: return `Stay close to ${who} while you finish this.`;
+      }
+    },
+    titles: (kinds, who) => {
+      switch (kinds[0]) {
+        case "fondle": return [`Keep talking while your hand finds ${who}`, `Stroke ${who} through her clothes`];
+        case "oral": return [`Let ${who} use her mouth`, `Kneel and lick ${who}`];
+        case "mark": return [`Leave a kiss-mark on ${who}`, `Let ${who} bite you`];
+        case "clothes": return [`Undo ${who} only halfway`, `Stop at ${who}'s belt`];
+        case "exhibition": return [`Stand in the light with ${who}`, `Let people see ${who} and you`];
+        case "discreet": return [`Slip behind the stacks with ${who}`, `Hide with ${who} one wall away`];
+        case "quest_tease": return [`Tease ${who} while she works`, `Keep ${who} talking with your hand busy`];
+        case "mid_task": return [`Keep the talk going; let ${who} work below`, `Don't stop the job or ${who}`];
+        default: return [`Watch how ${who} answers in front of people`, `Stay close to ${who} while you finish this`];
+      }
+    },
     summary: (kinds, who, obs) => `${who} leans in: the job still gets done, just differently${kinds.includes("exhibition") || kinds.includes("observed") ? ` — ${obs || "the people here"} can see, and say they don't mind` : " — nobody can see from where they stand"}. Say no and ${who} lets it go.`,
-    approach: (_kinds, who) => `Keep a straight face and let ${who} carry on.`,
-    success: (_kinds, who, _obs, i) => rot([
-      `${who} never drops the thread of the job, and never stops either: her hand slides into your trousers, your fingers find her wet under her skirt, and she comes without a sound.`,
-      `Not a word out of place, and ${who}'s hand never leaves you; she kneels out of sight to lick you, then rises with her thighs still wet.`,
-    ], i),
-    failure: (_kinds, who, _obs, i) => rot([`Your cup tips over; everyone looks at you, then at ${who}.`, `Footsteps stop right outside; ${who} goes still until they pass.`], i),
-    alt: { label: (kinds, who) => (kinds[0] === "mid_task" ? `Put your hands back on the table and keep ${who} out of it.` : kinds[0] === "exhibition" ? `Stand in the light with ${who}, fully dressed.` : `Hands off ${who}; just finish the job together.`), ok: (who, i) => rot([`${who} wraps up the job neatly and bumps your shoulder on the way out.`, `${who} finishes the job and winks at you: later.`], i), fail: (i) => rot(["Neither of you can focus; the job drags.", "You both hold your breath through it; neither speaks first."], i) },
-    refuse: { label: (kinds, who) => (kinds[0] === "mid_task" ? `Brush ${who}'s hand away under the table.` : kinds[0] === "exhibition" ? "\"Back inside; it's cold.\"" : "Shake your head: \"Work first.\""), text: (who, i) => rot([`${who} shrugs and gets back to work.`, `${who} clicks their tongue, sits up straight and carries on.`], i) },
+    approach: (kinds, who) => {
+      switch (kinds[0]) {
+        case "fondle": return `Slide a hand into ${who}'s clothes and keep listening`;
+        case "oral": return `Let ${who} unfasten you`;
+        case "mark": return `Kiss ${who}'s neck and wait`;
+        case "clothes": return `Undo ${who}'s buttons and ask if she wants more`;
+        case "exhibition": return `Pull ${who} into the light and don't hide`;
+        case "discreet": return `Pull ${who} into the dark and keep quiet`;
+        case "quest_tease": return `Lean to ${who}'s ear and see if she can still talk`;
+        case "mid_task": return `Keep a straight face and let ${who} carry on`;
+        default: return `Move in on ${who} where people can see`;
+      }
+    },
+    success: (kinds, who, obs, i) => {
+      const lines: Record<string, string[]> = {
+        fondle: [
+          `${who} presses your hand to her breast, then into her trousers; she is already wet, and she comes on your fingers without dropping the sentence she was saying.`,
+          `Your hand finds ${who} under her skirt. She grips your wrist, two fingers inside her, and rides them until she comes, then pulls you out and keeps talking.`,
+        ],
+        oral: [
+          `${who} unfastens you and takes you in her mouth. She swallows, wipes her lip, and finishes the next line of business.`,
+          `You kneel, lift ${who}'s skirt and lick her until she comes with your name between her teeth; the job still gets done.`,
+        ],
+        mark: [
+          `${who} turns her throat to you. You bite; she puts your hand between her thighs, already wet, and a dark mark sits on her collarbone.`,
+          `${who} bites your shoulder, bares her breasts, and strokes you until you come in her palm; she wipes it on your hem.`,
+        ],
+        clothes: [
+          `${who}'s dress hangs at her elbows, breasts bare. She says leave the rest on, and you enter her with the skirt still at her waist.`,
+          `You push ${who}'s trousers only to her thighs. She can't step; your fingers find her wet from behind until she comes with the cloth still at her knees.`,
+        ],
+        exhibition: [
+          `${who} opens her bodice in the light, puts your hand under her skirt, already wet, and comes where ${obs || "someone"} can see.`,
+          `${who} leans on the rail, skirt at her waist. You enter her; she lifts her chin so the lamp shows every thrust.`,
+        ],
+        discreet: [
+          `One wall away from voices, ${who} lifts her skirt and you enter her; she bites your shoulder and comes without a sound.`,
+          `${who} kneels in the dark and takes you in her mouth, a hand over her own lips, until you come on her tongue.`,
+        ],
+        quest_tease: [
+          `Your fingers keep ${who} wet under the table while she finishes every number; she glares, thighs still closed on your hand.`,
+          `You roll ${who}'s nipple under the cloth. She smiles through the bargain; her inner thigh is wet when she stands.`,
+        ],
+        mid_task: [
+          `${who} unfastens you under the table and doesn't stop until you come in her mouth; the last sentence lands clean.`,
+          `${who} puts your fingers between her legs and comes on them while nodding at the person across the table.`,
+        ],
+        observed: [
+          `${obs || "Someone"} watches: ${who} bares her breasts, straddles you, and comes looking only at you.`,
+          `${who} puts your hand on her nipple, tells ${obs || "the watcher"} they may look, not touch, then lets you inside her.`,
+        ],
+      };
+      return rot(lines[kinds[0]!] ?? lines.discreet!, i);
+    },
+    failure: (kinds, who, _obs, i) => rot({
+      fondle: [`${who} stills your hand. "Not here." She buttons up.`, `${who} catches your wrist and puts it back on the table.`],
+      oral: [`Someone passes. ${who} fastens you again, a shine still on her lip. "Later."`, `Footsteps. ${who} sits up and wipes her mouth.`],
+      mark: [`${who} pushes your mouth away. "No marks. I still have to be seen."`, `${who} covers her throat. "Not today."`],
+      clothes: [`A button jams. ${who} laughs and does it up. "Leave it."`, `${who} pulls her dress closed. "Dressed first."`],
+      exhibition: [`The lamp swings. You both scramble. ${who} covers herself, face hot.`, `Wind takes her wrap; it turns into a joke, and she pulls you inside.`],
+      discreet: [`Footsteps stop outside. ${who} pins you still until they go. That's all for today.`, `A face appears at the stacks. ${who} hugs you like a couple waiting for a boat.`],
+      quest_tease: [`You go too far; ${who} misspeaks and stamps your foot.`, `${who} loses the number and glares you off.`],
+      mid_task: [`Your cup tips; everyone looks at you, then at ${who}.`, `Wine hits the table. ${who} sits up straight and talks faster.`],
+      observed: [`Eyes find you. ${who} flushes and pushes your hand away.`, `${who} steps back the moment someone looks over.`],
+    }[kinds[0]!] ?? [`Footsteps stop right outside; ${who} goes still until they pass.`, `Your cup tips over; everyone looks at you, then at ${who}.`], i),
+    alt: {
+      label: (kinds, who) => {
+        switch (kinds[0]) {
+          case "mid_task": return `Put your hands back on the table and keep ${who} out of it.`;
+          case "exhibition": return `Stand in the light with ${who}, fully dressed.`;
+          case "fondle": return `Leave your hand on ${who}'s waist and just listen.`;
+          case "oral": return `Kiss ${who}'s mouth and go no further.`;
+          case "mark": return `Kiss the corner of ${who}'s mouth; leave no mark.`;
+          case "clothes": return `Only retie ${who}'s loosened strap.`;
+          case "discreet": return `Hide with ${who} and only watch the door.`;
+          case "quest_tease": return `Watch ${who}'s back and don't interrupt.`;
+          default: return `Clink glasses with ${who} and keep a little space.`;
+        }
+      },
+      ok: (kinds, who, i) => rot({
+        fondle: [`Your hand stays at ${who}'s waist until she finishes talking.`, `${who} holds your wrist still, and leaves it there.`],
+        oral: [`You stop at ${who}'s mouth. She licks her lip and says the next line.`, `${who} looks up, and the kiss is all.`],
+        mark: [`The kiss stays at ${who}'s mouth. She checks her throat: no mark.`, `${who} pulls her collar up after one unmarked kiss.`],
+        clothes: [`You retie ${who}'s strap. She thanks you, buttons still closed.`, `${who} buckles her belt and lets you straighten her coat.`],
+        exhibition: [`${who} pulls her wrap tight and only stands with you in the light.`, `${who} leans on the rail, fully dressed, and talks more than usual.`],
+        discreet: [`Behind the stacks, ${who} counts heads and taps your wrist.`, `${who} holds up one finger; you listen the footsteps out.`],
+        quest_tease: [`${who} finishes the job and gives you a look that says it'll do.`, `You keep the idle away while ${who} talks the price down.`],
+        mid_task: [`Both hands on the table. ${who} lands the last line clean.`, `${who} tucks her knees in; the talk ends, no one smiles first.`],
+        observed: [`${who} winks over the glass; everyone else sees a toast.`, `${who} sets her cup between you, a quiet line.`],
+      }[kinds[0]!] ?? [`${who} wraps up the job neatly and bumps your shoulder on the way out.`, `${who} finishes the job and winks at you: later.`], i),
+      fail: (kinds, i) => rot({
+        fondle: ["She loses the sentence and moves your hand back.", "A button catches; you stop and let her finish talking."],
+        oral: ["Footsteps. She turns her mouth away, breath still uneven.", "Her knee hits a crate; you both laugh and stop."],
+        mark: ["She turns too fast; teeth click on bone, and you both freeze.", "Her collar slips; she yanks it back and forbids another touch."],
+        clothes: ["The strap knots. She has to pick it apart mid-sentence.", "A button pops and rolls; you both kneel to find it."],
+        exhibition: ["The lamp pops. You go downstairs.", "The wind steals the words; you last a minute and leave."],
+        discreet: ["Someone pauses outside; you pretend to hunt for cargo.", "A sack slumps; you have to come out early."],
+        quest_tease: ["You cut in; they hear the slip and raise the price.", "She loses a digit and has to start the count again."],
+        mid_task: ["You both miss a line and have to walk it back.", "A cup ticks the saucer; the other side looks up."],
+        observed: ["The glasses meet too loud; several heads turn.", "You step too far back; she has to cover the pause."],
+      }[kinds[0]!] ?? ["Neither of you can focus; the job drags.", "You both hold your breath through it; neither speaks first."], i),
+    },
+    refuse: {
+      label: (kinds, who) => {
+        switch (kinds[0]) {
+          case "mid_task": return `Brush ${who}'s hand away under the table.`;
+          case "exhibition": return "\"Back inside; it's cold.\"";
+          case "fondle": return `Take your hand out of ${who}'s clothes.`;
+          case "oral": return `Hold her shoulder: "Not now."`;
+          case "mark": return `"No marks." You step back.`;
+          case "clothes": return `Pull ${who}'s collar closed: "Stay dressed."`;
+          case "discreet": return `Catch ${who}'s hand: "Watch first."`;
+          case "quest_tease": return `Step back: "Finish the job first."`;
+          default: return `"Too many eyes. Never mind."`;
+        }
+      },
+      text: (kinds, who, i) => rot({
+        fondle: [`${who} smooths her collar and turns back to the work.`, `${who} draws your fingers out, squeezes once, and lets go.`],
+        oral: [`${who} wipes her mouth and stands, back to business.`, `${who} gets up, brushes her skirt: "Another time."`],
+        mark: [`${who} covers her throat. "I have to be seen today." She buttons the collar.`, `${who} shakes her head, turns your mouth away, and walks on.`],
+        clothes: [`${who} does every button without looking at you.`, `${who} catches her collar: "Dressed, then talk." She steps back.`],
+        exhibition: [`${who} nods, dims the lamp herself, and says nothing else.`, `${who} wraps up: "Inside, then." She goes first.`],
+        discreet: [`${who} tugs her cap down and goes to watch.`, `${who} huffs and slips into the dark without you.`],
+        quest_tease: [`${who} sets her cuffs and doesn't miss a line.`, `${who} glares: "Work first." She turns a page.`],
+        mid_task: [`${who} draws her hand back, straightens her collar, and talks on.`, `${who} stops under the table, glances once, and doesn't touch again.`],
+        observed: [`${who} takes her hand back and talks to someone else.`, `${who} nods. "Drinks only." She shifts her chair.`],
+      }[kinds[0]!] ?? [`${who} shrugs and gets back to work.`, `${who} clicks their tongue, sits up straight and carries on.`], i),
+    },
   },
   approach: (tag, who, i) => rot([`Slow down and let ${who} set the pace (${SKILL_EN(tag)}).`, `Stop circling and tell ${who} what you want (${SKILL_EN(tag)}).`], i),
   tag: (tag) => SKILL_EN(tag),
@@ -820,7 +1093,7 @@ export const EN: Strings = {
 const EN_FLAVOUR: Record<string, string> = {
   seduction: "a slow game of glances and promises", dance: "a close, heated dance in front of the crowd", wager: "a bet where the stakes are more than coin",
   massage: "easing knotted muscles with practised hands", bath: "a shared soak in the steaming root-baths", endurance: "a contest of who gives in first",
-  tease: "a game of almost-touches and denials", drinking: "a drinking game with forfeits", roleplay: "playing parts in a private fantasy",
+  tease: "a game of almost-touches and denials", fondle: "a hand inside her clothes while the talk goes on", oral: "mouth, not hands, and the job still gets done", mark: "a kiss-mark left where a collar can hide it", clothes: "buttons undone, the rest still on", drinking: "a drinking game with forfeits", roleplay: "playing parts in a private fantasy",
   bondage: "silk ties and trust, negotiated up front", dominance: "a negotiated struggle for control", stealth_tryst: "a tryst that must not be overheard",
   bargain: "a favour traded for a favour, terms set by you", manipulation: "a willing partner steered toward your ends",
   corruption: "coaxing a principled partner, eyes open, into indulgence", power_play: "an agreed game of command and surrender with real stakes",

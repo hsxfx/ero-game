@@ -531,7 +531,7 @@ function crossCheck(pack) {
     if (!(beats.nsfw_beats ?? []).some((b) => b.path === kind)) errors.push(`no nsfw beat for path ${kind}`);
   }
   const regions = checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclared });
-  checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots: pack.manifest.chapter.map.hotspots });
+  checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots: pack.manifest.chapter.map.hotspots, nsfwBeats });
 
   return {
     scenes: scenes.size,
@@ -670,7 +670,7 @@ function checkModules({ nsfwBeats, nodeAt, edges, proposals, chars, flagsDeclare
       errors.push(`${where}: entry ${m.entry} is not a choice on host ${m.host}`);
       continue;
     }
-    if (!entry.text.startsWith('〔附加')) errors.push(`${where}: entry choice text must start with 〔附加…〕 so players see it is optional`);
+    if (/^〔附加/.test(entry.text)) errors.push(`${where}: entry is a cut-in menu tag; write an in-scene action (no 〔附加〕 prefix). Optional is already clear because the host has a skip choice`);
     if (entry.check || !entry.goto) {
       errors.push(`${where}: entry must go straight to the beat's proposal node (no roll on the way in)`);
       continue;
@@ -766,7 +766,7 @@ function acceptOutcomes(sceneId, proposal) {
   return out;
 }
 
-function checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots }) {
+function checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotspots, nsfwBeats }) {
   const inModule = new Set([...regions.values()].flatMap((r) => [...r.region]));
   const relTouched = new Set();
   const statTouched = new Set();
@@ -850,9 +850,10 @@ function checkModuleConsequences({ regions, scenes, nodeAt, flagsDeclared, hotsp
       for (const e of [...nodeEffects(node), ...lineEffects(node)]) if (e.op === 'standing') errors.push(`scene ${key}: standing changes belong inside intimate modules`);
       const choices = node.choices ?? [];
       for (const ch of choices) {
-        if (ch.text.startsWith('〔附加')) continue;
+        const isModuleEntry = nsfwBeats && [...nsfwBeats.values()].some((b) => b.module?.entry === `${key}#${ch.id}`);
+        if (isModuleEntry || /^〔附加/.test(ch.text)) continue;
         const gated = condFlags(ch.requires).filter((f) => moduleFlags.has(f));
-        if (gated.length) errors.push(`scene ${key} choice ${ch.id ?? ch.text.slice(0, 12)}: gated on module-only flag ${gated.join(', ')}; only lines and 〔附加〕 choices may read it`);
+        if (gated.length) errors.push(`scene ${key} choice ${ch.id ?? ch.text.slice(0, 12)}: gated on module-only flag ${gated.join(', ')}; only lines and module-entry choices may read it`);
         else if (touchesModule(ch.requires) && !choices.some((o) => o !== ch && !touchesModule(o.requires))) {
           errors.push(`scene ${key} choice ${ch.id ?? ch.text.slice(0, 12)}: needs a sibling not gated on affinity or stats that modules move, so skipping modules never blocks the plot`);
         }

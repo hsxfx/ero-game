@@ -141,6 +141,7 @@ const KIND_OF_TAG: Record<string, IntimateKind> = {
   bargain: "contract", leverage: "contract", power_play: "contract", manipulation: "contract", contract: "contract",
   temptation: "temptation", corruption: "temptation", seduction: "temptation", drinking: "temptation", wager: "temptation",
   dance: "play", tease: "play", flirt: "play", performance: "play", roleplay: "play", endurance: "play", stealth_tryst: "play",
+  fondle: "play", oral: "play", mark: "tender", clothes: "play", exhibition: "play", discreet: "play", quest_tease: "play", mid_task: "play", observed: "play",
   massage: "care", bath: "care",
   bondage: "control", dominance: "control",
 };

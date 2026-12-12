@@ -413,8 +413,13 @@ export interface Relationship {
 export type NsfwFraming = "warm" | "dark";
 export type NsfwMechanicType = "check" | "contest" | "choice" | "resource";
 /** Optional add-on kinds (docs/intimate-modules.md). */
-export type IntimateModuleKind = "exhibition" | "discreet" | "quest_tease" | "mid_task" | "observed";
-export const MODULE_KINDS: readonly IntimateModuleKind[] = ["exhibition", "discreet", "quest_tease", "mid_task", "observed"];
+export type IntimateModuleKind =
+  | "exhibition" | "discreet" | "quest_tease" | "mid_task" | "observed"
+  | "fondle" | "oral" | "mark" | "clothes";
+export const MODULE_KINDS: readonly IntimateModuleKind[] = [
+  "exhibition", "discreet", "quest_tease", "mid_task", "observed",
+  "fondle", "oral", "mark", "clothes",
+];
 
 export interface NsfwApproach {
   id: Id;

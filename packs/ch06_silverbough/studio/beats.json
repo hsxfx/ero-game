@@ -130,7 +130,7 @@
       "id": "b03n_watch",
       "order": 33,
       "kind": "nsfw",
-      "title": "〔附加〕山脊上数火把",
+      "title": "山脊上数火把",
       "summary": "可选附加模块（不停手 + 隐蔽）：英雄线，晨曦堂之后的阿尔蒂娜在山脊上一边数火把一边和你亲热；接受、另一条路（只牵手一起数）、拒绝都能拿到火把数，跳过模块也能靠察觉检定数清。",
       "scene": "s03_woodcamp",
       "required": true,
@@ -140,7 +140,7 @@
       "id": "b03n_seal",
       "order": 34,
       "kind": "nsfw",
-      "title": "〔附加〕刻印",
+      "title": "刻印",
       "summary": "可选附加模块（办事撩拨 + 不停手）：恶徒线，妮克丝在账房里仿刻霜叶印，你在她身后捣乱，巴恩在门外转悠；跳过模块也能靠巧手检定自己刻。",
       "scene": "s03_woodcamp",
       "required": true,
@@ -927,6 +927,7 @@
       "module": {
         "kinds": [
           "mid_task",
+          "mark",
           "discreet"
         ],
         "host": "s03_woodcamp:watch",
@@ -976,6 +977,7 @@
       "module": {
         "kinds": [
           "quest_tease",
+          "clothes",
           "mid_task"
         ],
         "host": "s03_woodcamp:ledger",
