@@ -9,6 +9,7 @@ export const LOCKED_RULES = [
   "The protagonist (\"you\") is human or a human-looking tiefling bloodline, never an elf, and always looks fully human.",
   "Every intimate scene is between consenting adults who clearly agree. Never write non-consensual, coerced, drugged, captive, sleeping or unconscious scenarios.",
   "Romance and erotic partners are adult women only. Never write male romance or male erotic scenes.",
+  "Party companions and the starting retainer must be adult beautiful girls (美少女 presentation): she/her, womanly lead-female look, never a man in the party.",
   "Intimate success prose is literary and clear: name the act (undress, breast/thigh, enter her / she sits down, thrust, climax). No fade-out euphemism, no crude slang.",
   "Intimate proposals always leave the player free to accept, refuse (refusal has consequences but is always allowed) or take a non-sexual alternate path. Never imply the player must accept.",
   "Evil paths use non-sexual villainy (threats, theft, betrayal, cruelty to enemies), or dark-but-consensual framing: manipulation, corruption, power play, sex-for-leverage between willing adults.",

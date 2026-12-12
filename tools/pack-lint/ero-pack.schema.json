@@ -1276,6 +1276,38 @@
           "type": "integer",
           "minimum": 1,
           "description": "Devoted retainer: affinity swings with choices but never drops below this floor (深爱); never dismissed, never gated on low affinity."
+        },
+        "pronouns": {
+          "type": "string",
+          "description": "Party companions must be she/her. NPCs may be he/him or she/her."
+        },
+        "storybook": {
+          "type": "array",
+          "description": "Protagonist-POV intros (second person 你) by story stage.",
+          "items": {
+            "type": "object",
+            "required": [
+              "stage",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "enum": [
+                  "meet",
+                  "party",
+                  "climax",
+                  "wrap"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "requires": {
+                "type": "array"
+              }
+            }
+          }
         }
       }
     },

@@ -412,9 +412,19 @@ const charsOut = characters.map((c) => {
   if (c.kind === 'companion' || pc) out.combat_role = ROLE[c.role] ?? '';
   if (c.kind === 'companion') out.default_mode = c.defaultMode ?? 'follow';
   if (c.kind === 'companion' && c.devotionFloor) out.devotion_floor = c.devotionFloor;
+  const tags = c.appearance?.tags ?? [];
+  if (tags.includes('female') && !tags.includes('male')) out.sex = 'female';
+  else if (tags.includes('male') && !tags.includes('female')) out.sex = 'male';
   if (c.faction) out.faction = c.faction;
   if (c.values) out.values = c.values;
   out.bio = [c.appearance.summary, c.personality].filter(Boolean).join('\n\n');
+  if (c.storybook?.length) {
+    out.storybook = c.storybook.map((st) => ({
+      stage: st.stage,
+      text: st.text,
+      ...(st.requires?.length ? { requires: mapConditions(st.requires) } : {}),
+    }));
+  }
   if (pc && c.bloodline) out.bloodline = { id: c.bloodline.id, flag: `bloodline_${c.bloodline.id}`, appearance: c.bloodline.appearance, grants: c.bloodline.grants };
   return out;
 });

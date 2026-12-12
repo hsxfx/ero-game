@@ -5,6 +5,7 @@
   "nameEn": "Nyx",
   "age": 30,
   "ancestry": "tiefling",
+  "pronouns": "she/her",
   "appearance": {
     "summary": "成年提夫林女性，林中古神教团的术士，外表三十岁上下。淡紫色皮肤，弯曲的黑角，铲形尾尖，深紫色波浪长发，金色眼睛，黑红两色长袍，掌心常燃着一簇紫焰。",
     "humanLooking": false,
@@ -115,5 +116,20 @@
   "values": {
     "good_evil": -1,
     "law_chaos": -1
-  }
+  },
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——妮克丝。紫焰在掌心里转，她冲你笑，像已经把价钱开好了。"
+    },
+    {
+      "stage": "party",
+      "text": "从她入队起，你走路都会下意识听妮克丝袍角扫过地面。她跟在你身边，这事已经不必再问。",
+      "requires": [
+        {
+          "companion": "nyx"
+        }
+      ]
+    }
+  ]
 }

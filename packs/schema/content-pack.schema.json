@@ -2486,6 +2486,13 @@
     "appearance": {
      "type": "string"
     },
+    "sex": {
+     "enum": [
+      "female",
+      "male"
+     ],
+     "description": "Party companions must be female. NPCs may be either."
+    },
     "class": {
      "type": "string"
     },

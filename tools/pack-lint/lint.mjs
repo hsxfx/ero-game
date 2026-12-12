@@ -459,6 +459,7 @@ function crossCheck(pack) {
   // Romance and erotic content is female-only: every partner is a woman, and so is anyone who knowingly watches.
   const isFemale = (c) => (c?.appearance?.tags ?? []).includes('female') && !(c.appearance.tags ?? []).includes('male');
   for (const c of chars.values()) {
+    if (c.kind === 'companion' && !isFemale(c)) errors.push(`character ${c.id}: party companions must be beautiful girls (appearance.tags "female", not "male")`);
     if ((c.tags ?? []).some((t) => t === 'romanceable' || t === 'nsfw_partner') && !isFemale(c)) errors.push(`character ${c.id}: romanceable / nsfw_partner must be a woman (appearance.tags "female")`);
   }
   for (const [id, b] of nsfwBeats) {

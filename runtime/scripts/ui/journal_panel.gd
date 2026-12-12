@@ -143,7 +143,7 @@ static func _hex(c: Color) -> String:
 
 func _fill_story() -> void:
 	var sb := Journal.storybook(state)
-	_heading("你眼中的他们")
+	_heading("你眼中的人")
 	if sb.people.is_empty():
 		_empty("还没有谁走进你的故事。")
 	for p in sb.people:

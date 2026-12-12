@@ -33,7 +33,7 @@ carry_flags: path, lyria_lover
 
 ## [recruit] 老兵
 @loc(渡口酒馆:ford_inn, interior, in=ford) @companion(布洛姆·霍尔特) 布洛姆在角落喝酒，像是早就在等你。@companion(新人:rookie, class=rogue, age=24)
-@check(persuasion medium, label=拿旧交情压他一头)
+@check(persuasion medium, label=拿旧交情压她一头)
 @nsfw(romance; with=葳恩)
 
 ## [hook] 税站

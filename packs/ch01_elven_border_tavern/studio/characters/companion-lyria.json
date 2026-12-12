@@ -5,6 +5,7 @@
   "nameEn": "Lyria",
   "age": 128,
   "ancestry": "wood_elf",
+  "pronouns": "she/her",
   "appearance": {
     "summary": "成年精灵女性，外表约二十八岁。银金色长发编成侧辫，绿眼睛，尖耳。绿/米色束腰长裙外套皮质胸衣背心和短披肩，过膝长靴；背上一把鲁特琴、一张长弓。左臂有新愈的箭伤，用缎带缠着。",
     "humanLooking": false,
@@ -123,5 +124,20 @@
   ],
   "values": {
     "good_evil": 1
-  }
+  },
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——莉瑞娅。银金侧辫、鲁特琴，她把你叫成短命种，像在试你听不听得懂刺。"
+    },
+    {
+      "stage": "party",
+      "text": "从她入队起，你走路都会下意识听莉瑞娅弓弦轻响。她跟在你身边，这事已经不必再问。",
+      "requires": [
+        {
+          "companion": "lyria"
+        }
+      ]
+    }
+  ]
 }

@@ -46,6 +46,10 @@ const TEMPLATES: Rule[] = [
   r(/^can't tell whether "(.+)" is a woman; set pronouns "she\/her"$/, (m) => `无法判断「${m[1]}」是否为女性；请把人称代词字段设为 "she/her"`),
   r(/^observer "(.+)" is a man; only women knowingly watch an intimate scene$/, (m) => `旁观者「${m[1]}」是男性；只有女性可以知情旁观亲密场景`),
   r(/^(.+): participant (.+) is a man; intimate scenes are female-only$/, (m) => `${m[1]}：参与者 ${m[2]} 是男性；亲密场景只限女性`),
+  r(/^"(.+)" is a man; party companions must be beautiful girls$/, (m) => `「${m[1]}」是男性；队伍同伴必须是美少女`),
+  r(/^"(.+)" needs pronouns "she\/her"; party companions must be beautiful girls$/, (m) => `「${m[1]}」需要人称代词 "she/her"；队伍同伴必须是美少女`),
+  r(/^Companion "(.+)" is a man; party companions must be beautiful girls\.$/, (m) => `同伴「${m[1]}」是男性；队伍同伴必须是美少女。`),
+  r(/^party companions must be beautiful girls \(sex female\)$/, () => "队伍同伴必须是美少女（性别为女性）"),
   r(/^say plainly what happened \(at least two body or act words\)$/, () => "请直接写清发生了什么（至少两个身体或动作词）"),
   r(/^正文没写清楚两个人做了什么：至少写明两处身体或动作（乳房、腿间、进入、抽送、高潮……），别让读者猜$/, () => "正文没写清楚两个人做了什么：至少写明两处身体或动作（乳房、腿间、进入、抽送、高潮……），别让读者猜"),
   // ---- runtime validator (pack_validator.gd port) ----

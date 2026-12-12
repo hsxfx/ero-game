@@ -5,6 +5,7 @@
   "nameEn": "Aldina",
   "age": 30,
   "ancestry": "human",
+  "pronouns": "she/her",
   "appearance": {
     "summary": "成年人类女性，晨曦誓约的圣武士，外表三十岁上下。金色高马尾，蓝眼睛，银色板甲外罩无字的旭日罩袍，蓝色披风，旭日纹圆盾。",
     "humanLooking": true,
@@ -118,5 +119,20 @@
   "values": {
     "good_evil": 1,
     "law_chaos": 1
-  }
+  },
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——阿尔蒂娜。金色马尾、圆盾上的旭日，她把你当成一个还没证明自己的短命种。"
+    },
+    {
+      "stage": "party",
+      "text": "从她入队起，你走路都会下意识听阿尔蒂娜甲叶轻响。她的盾在你身侧，这事已经不必再问。",
+      "requires": [
+        {
+          "companion": "aldina"
+        }
+      ]
+    }
+  ]
 }

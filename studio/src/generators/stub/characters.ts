@@ -10,7 +10,7 @@ import { isZh, strings } from "../../i18n/strings";
 import type { Rng } from "../../core/rng";
 import { genderOf } from "../../core/female-only";
 
-/** Pronouns only when the name settles them (布洛姆 → he/him, 白隼夫人 → she/her); otherwise left unset. */
+/** NPCs: pronouns only when the name settles them (卡兰 → he/him, 白隼夫人 → she/her). Companions are always she/her. */
 function stubPronouns(name: string, lang: string): string | undefined {
   const g = genderOf({ id: "", name }, lang);
   return g === "male" ? "he/him" : g === "female" ? "she/her" : undefined;
@@ -127,6 +127,7 @@ export const stubCompanion: SlotGenerator<"companion"> = {
     const record: Companion = {
       id: slot.id,
       name: draft.name,
+      pronouns: "she/her",
       ancestry,
       adult: true,
       age,

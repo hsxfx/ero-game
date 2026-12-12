@@ -53,17 +53,18 @@ export function createCharacterGenerator<K extends "npc" | "companion">(base: Sl
       const authored = (slot.request as { draft: { leaning?: Path; age?: number; role?: string } }).draft;
       const fixedLean = isComp ? authored.leaning : undefined;
       const contract = isComp
-        ? `{"age": int>=18, "apparent_age": int>=18, "pronouns": "she/her|he/him|they/them", "background": one of ${JSON.stringify(BACKGROUNDS)},
+        ? `{"age": int>=18, "apparent_age": int>=18, "pronouns": "she/her", "background": one of ${JSON.stringify(BACKGROUNDS)},
  "abilities": {"str","dex","con","int","wis","cha"} (standard array 15,14,13,12,10,8 in any order, or a 27-point buy), "skills": 2-4 of ${JSON.stringify(SKILLS)},
  "alignment": {"lean": "heroic|neutral|evil"${fixedLean ? ` (must be "${fixedLean}")` : " (grey/neutral and evil companions are welcome)"}, "tags": subset of ["lawful","chaotic","good","evil"]},
  "voice": {"style": one of ${JSON.stringify(VOICE_STYLES)}, "sample_lines": [2-3 lines]}, "motivation": text, "bio": 2-4 sentences,
- "banter": {"combat_start","low_hp","victory","nsfw_after": one line each}, "appearance": English art-prompt description (adult, 1-2 sentences)}`
+ "banter": {"combat_start","low_hp","victory","nsfw_after": one line each}, "appearance": English art-prompt description of an adult beautiful girl (lead-female look, 1-2 sentences)}`
         : `{"age": int>=18, "apparent_age": int>=18, "pronouns": "she/her|he/him|they/them", "role": short role title${authored.role ? ` (keep: ${authored.role})` : ""},
  "alignment": {"lean": "heroic|neutral|evil", "tags": subset of ["lawful","chaotic","good","evil"]}, "attitude": one of ${JSON.stringify(ATTITUDES)},
  "voice": {"style": one of ${JSON.stringify(VOICE_STYLES)}, "sample_lines": [2-3 lines]}, "motivation": text, "bio": 2-4 sentences, "secret"?: text,
  "appearance": English art-prompt description (adult, 1-2 sentences)}`;
       const system = [
         `You design one ${isComp ? "party companion" : "non-player character"} for an adult (18+) fantasy CRPG built on 5e SRD rules.`,
+        ...(isComp ? ["Party companions must be adult beautiful girls (美少女): pronouns she/her, womanly lead-female look, never a man."] : []),
         languageGuide(lang),
         rulesBlock(),
         styleBlock(lang),
@@ -123,7 +124,8 @@ export function createCharacterGenerator<K extends "npc" | "companion">(base: Sl
       }
       out.age = age as number;
       out.apparent_age = Math.min(age as number, apparent as number);
-      if (typeof r.pronouns === "string" && /^[a-z]+\/[a-z]+$/.test(r.pronouns)) out.pronouns = r.pronouns;
+      if (isComp) out.pronouns = "she/her";
+      else if (typeof r.pronouns === "string" && /^[a-z]+\/[a-z]+$/.test(r.pronouns)) out.pronouns = r.pronouns;
       out.alignment = { lean: lean!, ...(tags.length ? { tags } : {}) };
       out.motivation = (r.motivation as string).trim();
       out.bio = (r.bio as string).trim();
