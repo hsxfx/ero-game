@@ -572,7 +572,29 @@
           "text": "【第四章 · 完】英雄线：钟声止息。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "沉钟哑了。网角村的人掏出了耳朵里的蜡，第一次听见了自己村子的声音。钟声止息。",
+        "closed": [
+          {
+            "id": "q_sunken_bell",
+            "status": "resolved",
+            "summary": "沉钟岛这一摊了结：钟声止息。"
+          },
+          {
+            "id": "q_tithe",
+            "status": "resolved",
+            "summary": "钟税停了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "账簿最后几页记的是运往南方白隼城的结界石。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     },
     {
       "id": "end_hero_fled",
@@ -591,7 +613,24 @@
           "text": "【第四章 · 完】英雄线：钟裂了，人跑了。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "钟还在，只是裂了。钟母逃进了海里，带着她的手铃和她三十年的耐心。",
+        "closed": [
+          {
+            "id": "q_sunken_bell",
+            "status": "failed",
+            "summary": "钟裂了，人跑了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "岛上的石头仍有一部分要运往白隼城。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     },
     {
       "id": "end_hero_lost",
@@ -610,7 +649,24 @@
           "text": "【第四章 · 完】英雄线：钟声依旧，来年再算。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你输了一仗，在礁石上醒来，听着水底的钟一下一下地响。今年的钟税被领走了。可你还活着。",
+        "closed": [
+          {
+            "id": "q_tithe",
+            "status": "failed",
+            "summary": "钟税还是被领走了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "来年再算。石头仍会往南走。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     },
     {
       "id": "end_villain_queen",
@@ -656,7 +712,29 @@
           "text": "【第四章 · 完】恶徒线：沉钟之主。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "崖顶的庙换了主人。网角村的人每天清晨还是会低一次头——只是现在，他们是冲你低的。",
+        "closed": [
+          {
+            "id": "q_sunken_bell",
+            "status": "abandoned",
+            "summary": "钟没有哑，岛换了主人。"
+          },
+          {
+            "id": "q_tithe",
+            "status": "resolved",
+            "summary": "钟税现在归你收。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "沉钟之主手里的石头，账簿上仍写着白隼城。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     },
     {
       "id": "end_villain_hand",
@@ -680,7 +758,24 @@
           "text": "【第四章 · 完】恶徒线：钟母之手。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你成了钟母的新「手」。腰间的手铃一摇，全村的人都会低头。",
+        "closed": [
+          {
+            "id": "q_tithe",
+            "status": "resolved",
+            "summary": "你替钟母收税。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "钟母的手也要把石头送到白隼城。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     },
     {
       "id": "end_villain_debt",
@@ -699,7 +794,24 @@
           "text": "【第四章 · 完】恶徒线：一身鱼腥，一身债。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你从沉钟岛走的时候，身上背着三个人的账：莫德雷的，维萨的，和这座岛的。",
+        "closed": [
+          {
+            "id": "q_sunken_bell",
+            "status": "failed",
+            "summary": "岛上的活没做成，一身鱼腥，一身债。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "falcon_stones",
+            "summary": "三本账还会结到白隼城。"
+          }
+        ],
+        "handoff": "沉钟岛的账簿最后几页，记的不是人名，是石头：结界石若干，运往南方白隼城。想知道是谁在收这些石头，就得去白隼城。"
+      }
     }
   ]
 }

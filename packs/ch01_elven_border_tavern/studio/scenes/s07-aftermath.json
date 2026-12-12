@@ -597,7 +597,29 @@
           "text": "第一章完。荆幕镇的结界灯重新亮起，而你——一个人类——的名字第一次被精灵们记进了歌里。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "母灯复明。雷德里克倒台，戈里克进了牢。荆幕镇的结界灯重新亮起，一个人类的名字第一次被精灵们记进了歌里。",
+        "closed": [
+          {
+            "id": "q_lantern",
+            "status": "resolved",
+            "summary": "灯芯石的去向已经了断，母灯重新亮起。"
+          },
+          {
+            "id": "q_keeper",
+            "status": "resolved",
+            "summary": "守灯人的委托完成。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "river_stones",
+            "summary": "黑布帮的货顺着银枝河往下走，灰烬渡口是第一个落脚处。"
+          }
+        ],
+        "handoff": "黑布帮的货顺着银枝河往下走，第一个落脚的地方就是灰烬渡口。要拆他们的买卖也好，要接他们的活也好，船票都只买到那儿。"
+      }
     },
     {
       "id": "hero_end_pyrrhic",
@@ -614,7 +636,29 @@
           "text": "第一章完。你输了一场仗，但还没输掉这片林子。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "母灯只亮回了一半。你输了一场仗，但还没输掉这片林子。",
+        "closed": [
+          {
+            "id": "q_lantern",
+            "status": "failed",
+            "summary": "灯芯石没有全部回来，母灯只亮了一半。"
+          },
+          {
+            "id": "q_keeper",
+            "status": "failed",
+            "summary": "守灯人的委托没有做完。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "river_stones",
+            "summary": "剩下的灯芯石还在林子里，要追回来。"
+          }
+        ],
+        "handoff": "黑布帮的货顺着银枝河往下走，第一个落脚的地方就是灰烬渡口。要拆他们的买卖也好，要接他们的活也好，船票都只买到那儿。"
+      }
     },
     {
       "id": "villain_deliver",
@@ -1094,7 +1138,29 @@
           "text": "第一章完。荆幕镇的一盏结界灯熄了，而你的钱袋从来没有这么沉过。林子里的东西在等月圆——你也是。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "一盏结界灯熄了，钱袋从来没有这么沉过。林子里的东西在等月圆。",
+        "closed": [
+          {
+            "id": "q_captain",
+            "status": "resolved",
+            "summary": "统领的生意做成了，灯芯石卖进了林子。"
+          },
+          {
+            "id": "q_keeper",
+            "status": "failed",
+            "summary": "守灯人的委托被你卖掉了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "river_stones",
+            "summary": "黑布帮的货顺着银枝河往下走，灰烬渡口是第一个落脚处。"
+          }
+        ],
+        "handoff": "黑布帮的货顺着银枝河往下走，第一个落脚的地方就是灰烬渡口。要拆他们的买卖也好，要接他们的活也好，船票都只买到那儿。"
+      }
     },
     {
       "id": "villain_caught",
@@ -1110,7 +1176,24 @@
           "text": "第一章完。你欠了一条毒蛇一个人情。精灵的人情比金子保值——毒蛇的人情比命贵。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你欠了一条毒蛇一个人情。精灵的人情比金子保值，毒蛇的人情比命贵。",
+        "closed": [
+          {
+            "id": "q_captain",
+            "status": "failed",
+            "summary": "统领的生意没做成，你被按在了人情里。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "river_stones",
+            "summary": "这笔人情会顺着银枝河往下走，灰烬渡口是下一个结账处。"
+          }
+        ],
+        "handoff": "黑布帮的货顺着银枝河往下走，第一个落脚的地方就是灰烬渡口。要拆他们的买卖也好，要接他们的活也好，船票都只买到那儿。"
+      }
     },
     {
       "id": "night_lyria",

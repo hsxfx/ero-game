@@ -359,7 +359,29 @@
           "text": "【第二章 · 完】英雄线：灰执事落网。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "黑布帮在银枝河下游的执事进了牢。关税站的人说，你的名字会传到河口。",
+        "closed": [
+          {
+            "id": "q_ashen_ford",
+            "status": "resolved",
+            "summary": "灰烬渡口这一摊了结：灰执事落网。"
+          },
+          {
+            "id": "q_mordrey_job",
+            "status": "failed",
+            "summary": "莫德雷的活没有替他做成。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "tide_lord",
+            "summary": "河上人人都在提盐雾港的「潮主」维萨。"
+          }
+        ],
+        "handoff": "渡口那一摊了结以后，河上人人都在提同一个名字：盐雾港的「潮主」维萨。账在海边结，所以你们往海边去。"
+      }
     },
     {
       "id": "end_hero_secured",
@@ -378,7 +400,24 @@
           "text": "【第二章 · 完】英雄线：守住了货，放走了人。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "结界石回到了关税站。莫德雷逃了——但他知道你在找他。",
+        "closed": [
+          {
+            "id": "q_ashen_ford",
+            "status": "resolved",
+            "summary": "渡口的货保住了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "tide_lord",
+            "summary": "莫德雷还在河上，账会结到盐雾港。"
+          }
+        ],
+        "handoff": "渡口那一摊了结以后，河上人人都在提同一个名字：盐雾港的「潮主」维萨。账在海边结，所以你们往海边去。"
+      }
     },
     {
       "id": "end_hero_lost",
@@ -397,7 +436,24 @@
           "text": "【第二章 · 完】英雄线：惨败而归，来日再算。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你输了一仗。结界石没了，莫德雷笑着走了。可你还站着，伙伴们也还在。",
+        "closed": [
+          {
+            "id": "q_ashen_ford",
+            "status": "failed",
+            "summary": "渡口这一仗输了，货没守住。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "tide_lord",
+            "summary": "来日再算。河上的账会结到盐雾港。"
+          }
+        ],
+        "handoff": "渡口那一摊了结以后，河上人人都在提同一个名字：盐雾港的「潮主」维萨。账在海边结，所以你们往海边去。"
+      }
     },
     {
       "id": "end_villain_delivered",
@@ -430,7 +486,29 @@
           "text": "【第二章 · 完】恶徒线：黑布帮的新红人。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "货安全送到。莫德雷在账本上给你添了一行，黑布帮的灰旗为你让路。",
+        "closed": [
+          {
+            "id": "q_mordrey_job",
+            "status": "resolved",
+            "summary": "莫德雷的活做成了，你成了黑布帮的新红人。"
+          },
+          {
+            "id": "q_ashen_ford",
+            "status": "abandoned",
+            "summary": "关税站这一边，你没有替他们守货。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "tide_lord",
+            "summary": "下游的账在盐雾港的潮主手里。"
+          }
+        ],
+        "handoff": "渡口那一摊了结以后，河上人人都在提同一个名字：盐雾港的「潮主」维萨。账在海边结，所以你们往海边去。"
+      }
     },
     {
       "id": "end_villain_bailed",
@@ -449,7 +527,24 @@
           "text": "【第二章 · 完】恶徒线：一身债，一条命。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你从牢里出来了，欠着一笔算不清的账。黑布帮记着，关税站也记着。",
+        "closed": [
+          {
+            "id": "q_mordrey_job",
+            "status": "failed",
+            "summary": "莫德雷的活没做成，你欠下一身债。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "tide_lord",
+            "summary": "这笔债会漂到盐雾港。"
+          }
+        ],
+        "handoff": "渡口那一摊了结以后，河上人人都在提同一个名字：盐雾港的「潮主」维萨。账在海边结，所以你们往海边去。"
+      }
     }
   ]
 }

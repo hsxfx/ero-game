@@ -20,6 +20,28 @@ describe("runtime compile", () => {
     expect(validateRuntimeFiles(docs)).toEqual([]);
   });
 
+  it("emits wrap_node and wrap on the chapter-end node", async () => {
+    const { runtime } = await build();
+    const wrapNode = runtime.chapters[0]?.wrap_node;
+    expect(wrapNode).toBeTruthy();
+    const ends = runtime.nodes.filter((n) => n.type === "end");
+    expect(ends.length).toBeGreaterThan(0);
+    expect(ends.some((n) => n.id === wrapNode)).toBe(true);
+    for (const n of ends) {
+      expect(n.wrap?.recap).toBeTruthy();
+      expect(n.wrap?.handoff).toBeTruthy();
+      expect((n.wrap?.closed?.length ?? 0) + (n.wrap?.continuing?.length ?? 0)).toBeGreaterThan(0);
+    }
+  });
+
+  it("rejects an end node that drops wrap", async () => {
+    const { runtime } = await build();
+    const broken: RuntimePack = structuredClone(runtime);
+    const node = broken.nodes.find((n) => n.type === "end")!;
+    delete node.wrap;
+    expect(validateRuntimePack(broken).errors.some((e) => e.includes("wrap"))).toBe(true);
+  });
+
   it("keeps accept / refuse-with-consequences / alternate on every intimate node", async () => {
     const { runtime } = await build();
     const intimate = runtime.nodes.filter((n) => n.type === "intimate");

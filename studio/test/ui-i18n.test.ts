@@ -160,7 +160,7 @@ describe("zh-CN UI and CLI text", () => {
   it("CLI prefixes, writer violations and screen hits read as Chinese", () => {
     const samples = [
       "error studio difficulty_band encounters.e1: declared medium but adjusted XP 50 is easy for party 2×L1",
-      "warning runtime nodes.n1: dead end (no next/choices) — returns to map",
+      "warning runtime nodes.n1: dead end (no next/choices) — returns to chapter hub",
       "error schema nodes.json/0: must have required property 'id'",
       "error runtime schema: nodes.json/3/kind: must be equal to one of the allowed values (dialogue, check)",
       "warning style: nodes.n1.text generic_outcome: \"你成功了\"",
@@ -173,7 +173,7 @@ describe("zh-CN UI and CLI text", () => {
     ];
     const left = samples.map((s) => localize(s)).filter((z) => untranslatedWords(z).length);
     expect(left).toEqual([]);
-    expect(localize(samples[1]!)).toBe("警告 运行时 nodes.n1：死路（没有下一节点或选项），会回到地图");
+    expect(localize(samples[1]!)).toBe("警告 运行时 nodes.n1：死路（没有下一节点或选项），会回到章节据点");
   });
 
   it("messages from real fixture builds and a broken pack read as Chinese", async () => {
@@ -236,7 +236,7 @@ describe("zh-CN UI and CLI text", () => {
   });
 
   it("English stays available behind the flag", () => {
-    const msg = "warning runtime nodes.n1: dead end (no next/choices) — returns to map";
+    const msg = "warning runtime nodes.n1: dead end (no next/choices) — returns to chapter hub";
     expect(localize(msg, "en")).toBe(msg);
     setUiLang("en");
     expect(L("内容包有效", "Pack valid")).toBe("Pack valid");

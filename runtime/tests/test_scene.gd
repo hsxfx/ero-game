@@ -149,6 +149,9 @@ func test_rest_and_end() -> void:
 	var reasons := []
 	r.ended.connect(func(why): reasons.append(why))
 	r.start("chapter_end")
+	var wrap_view := r.view()
+	ok(str(wrap_view.text).contains("【本章收束】"), "wrap recap shown")
+	ok(str(wrap_view.text).contains("下一程"), "wrap handoff shown")
 	r.choose(0)
 	eq(reasons, ["chapter_end"], "chapter end")
 	ok(s.flags.get("chapter_complete:ch0_tavern", false), "completion flag")

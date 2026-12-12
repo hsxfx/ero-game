@@ -251,12 +251,41 @@ func view() -> Dictionary:
 		"speaker": speaker, "speaker_name": state.pack.character(speaker).get("name", "") if speaker != "" else "",
 		"portrait": node.get("portrait", (state.pack.character_art_id(speaker, "portrait", "blush" if str(node.get("type", "")) == "intimate" else "")) if speaker != "" else ""),
 		"background": node.get("background", ""),
-		"text": fmt(str(node.get("text", ""))), "choices": choices,
+		"text": fmt(str(node.get("text", ""))) + wrap_suffix(node.get("wrap", {})), "choices": choices,
 		"tags": node.get("tags", []), "participants": node.get("participants", []),
 		"last_check": last_check,
 		"alignment": state.alignment_name(),
 		"read": _read,
 	}
+
+
+## Formats the chapter-end wrap contract for the dialogue box: recap, closed/continuing beats, handoff.
+## `chapters[].wrap_node` names this end node; wrap is the structured recap on it.
+static func wrap_suffix(w: Dictionary) -> String:
+	if w.is_empty():
+		return ""
+	var parts: PackedStringArray = []
+	var recap := str(w.get("recap", "")).strip_edges()
+	if recap != "":
+		parts.append("【本章收束】\n" + recap)
+	var closed: Array = w.get("closed", [])
+	if not closed.is_empty():
+		var lines: PackedStringArray = ["已了结："]
+		for b in closed:
+			if b is Dictionary:
+				lines.append("· %s" % str(b.get("summary", b.get("id", ""))))
+		parts.append("\n".join(lines))
+	var cont: Array = w.get("continuing", [])
+	if not cont.is_empty():
+		var lines: PackedStringArray = ["未完待续："]
+		for b in cont:
+			if b is Dictionary:
+				lines.append("· %s" % str(b.get("summary", b.get("id", ""))))
+		parts.append("\n".join(lines))
+	var handoff := str(w.get("handoff", "")).strip_edges()
+	if handoff != "":
+		parts.append("下一程：%s" % handoff)
+	return "" if parts.is_empty() else "\n\n" + "\n\n".join(parts)
 
 
 func _check_actor(c: Dictionary) -> Creature:

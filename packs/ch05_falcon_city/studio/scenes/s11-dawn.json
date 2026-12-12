@@ -536,7 +536,29 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "破界弩的弦断了。结界还在，银枝林还在，混血巷的晾衣绳又拉了起来。结界无恙。",
+        "closed": [
+          {
+            "id": "q_falcon_city",
+            "status": "resolved",
+            "summary": "白隼城这一摊了结：弩弦断了，结界还在。"
+          },
+          {
+            "id": "q_dawn_disc",
+            "status": "resolved",
+            "summary": "晨曦圣盘回到了石台上。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "北边捎来消息：结界脚下落的银枝叶，今年是灰的。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     },
     {
       "id": "end_hero_fled",
@@ -556,7 +578,29 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "弩哑了，可织主跑了。他的账本还在，只是换了一个地方装订。",
+        "closed": [
+          {
+            "id": "q_weaver",
+            "status": "failed",
+            "summary": "织主跑了。"
+          },
+          {
+            "id": "q_falcon_city",
+            "status": "resolved",
+            "summary": "弩哑了，城还在。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "账本换了装订的地方，墙脚的叶子发灰。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     },
     {
       "id": "end_hero_lost",
@@ -576,7 +620,24 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "那一箭射出去了。结界没塌，可裂了。你还活着，伙伴们也还在。裂缝总有人要去补。",
+        "closed": [
+          {
+            "id": "q_falcon_city",
+            "status": "failed",
+            "summary": "结界裂了一道。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "裂缝要回到墙脚下去补。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     },
     {
       "id": "end_villain_hand",
@@ -601,7 +662,29 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "那一箭射穿了结界。河湾那块地写上了你的名字，罗薇娜在每一份文书上都叫你「我的手」。",
+        "closed": [
+          {
+            "id": "q_regent_job",
+            "status": "resolved",
+            "summary": "摄政的弩射出去了，你成了她的手。"
+          },
+          {
+            "id": "q_dawn_disc",
+            "status": "failed",
+            "summary": "圣盘没有守住结界。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "墙被射穿以后，银枝叶会更灰。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     },
     {
       "id": "end_villain_throne",
@@ -626,7 +709,24 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "白隼城换了主人。墙上的石隼还朝着北边，弩上的箭还没射。什么时候射，你说了算。",
+        "closed": [
+          {
+            "id": "q_falcon_city",
+            "status": "abandoned",
+            "summary": "城换了主人，结界的账还没算完。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "石隼朝着北边，墙脚的账还在银枝林。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     },
     {
       "id": "end_villain_debt",
@@ -646,7 +746,24 @@
         }
       ],
       "end": "chapter_complete",
-      "art": "water_gate.scene_bg.dawn"
+      "art": "water_gate.scene_bg.dawn",
+      "wrap": {
+        "recap": "你从白隼城走的时候，背上多了两个字。莫德雷、维萨、钟母、罗薇娜——账一本比一本厚。",
+        "closed": [
+          {
+            "id": "q_falcon_city",
+            "status": "failed",
+            "summary": "城里的活没做成，背上是通敌之名。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "grey_leaves",
+            "summary": "四本账还会结到结界脚下。"
+          }
+        ],
+        "handoff": "白隼城的事了结之后，北边捎来消息：结界脚下落的银枝叶，今年是灰的。石头、弩和墙，这笔账要回到墙脚下去算。"
+      }
     }
   ]
 }

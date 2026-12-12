@@ -17,9 +17,9 @@ godot --path runtime -- --touch                        # desktop run with touch-
 godot --path runtime -- --pack=/abs/path/to/pack       # force a specific pack
 ```
 
-Controls: WASD/arrows or tap to move, E/Space or tap again to interact. You control only the PC; companions are set to Follow / Attack / Defend from the HUD or the combat panel.
+Controls: tap a destination (or press 1–9) on the chapter hub to enter a scene. There is no character walking. Companions are set to Follow / Attack / Defend from the HUD or the combat panel.
 
-Touch and screen size: touch mode (touchscreen, mobile or mobile-web builds, or `--touch`) makes every tappable control at least 48 px tall and lets a finger drag scroll lists and long text; a drag that scrolls does not also press the button it started on. Held upright, the base resolution switches from 1280×720 to 720×1280. Below 900 px of width, panels drop their side margins and stack their columns (combat ranks above the log, wiki list above the entry), the top bar collapses its actions into 更多, and the map stays at 1:1 and pans with the PC instead of shrinking. Dialogue portraits sit in a rounded gold frame with a soft edge; combat is two facing ranks (party left, foes right) so distance is visible without a grid.
+Touch and screen size: touch mode (touchscreen, mobile or mobile-web builds, or `--touch`) makes every tappable control at least 48 px tall and lets a finger drag scroll lists and long text; a drag that scrolls does not also press the button it started on. Held upright, the base resolution switches from 1280×720 to 720×1280. Below 900 px of width, panels drop their side margins and stack their columns (combat ranks above the log, wiki list above the entry), the top bar collapses its actions into 更多, and the hub of destinations scales to fit the screen. Dialogue portraits sit in a rounded gold frame with a soft edge; combat is two facing ranks (party left, foes right) so distance is visible without a grid.
 
 ## Pack discovery
 

@@ -322,6 +322,15 @@ export function validatePack(pack: Pack): ValidationReport {
       needArt(n.portrait_slot, `${np}.portrait_slot`);
       if (n.speaker && n.speaker !== "pc" && n.speaker !== "narrator" && !isChar(n.speaker)) err("missing_ref", `${np}.speaker`, `unknown speaker "${n.speaker}"`);
       n.choices?.forEach((c) => need("checks", c.check_id, `${np}.choices[${c.id}].check_id`));
+      if (n.kind === "end" && n.wrap) {
+        const wrap = n.wrap;
+        if (!String(wrap.recap ?? "").trim()) err("chapter_wrap", `${np}.wrap.recap`, "wrap.recap is empty");
+        if (!String(wrap.handoff ?? "").trim()) err("chapter_wrap", `${np}.wrap.handoff`, "wrap.handoff is empty");
+        if (!(wrap.closed?.length) && !(wrap.continuing?.length)) err("chapter_wrap", `${np}.wrap`, "wrap needs at least one closed or continuing beat");
+        for (const b of wrap.closed ?? []) {
+          if (!b.status) err("chapter_wrap", `${np}.wrap.closed[${b.id}]`, "wrap.closed needs status (resolved | failed | abandoned)");
+        }
+      }
     }
     for (const unreachable of unreachableNodes(s, pack)) warn("unreachable_node", `${p}.nodes[${unreachable}]`, "node not reachable from entry");
   }

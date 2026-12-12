@@ -83,7 +83,7 @@ export interface SlotRequestMap {
     next_scene_id?: string;
     /** Done flag of the previous main beat; this scene's map hotspot appears once it is set. */
     unlock_flag?: string;
-    /** Last main beat: its outro ends the chapter. Every other scene returns to the chapter map. */
+    /** Last main beat: its outro is wrap_node (recap/closed/continuing/handoff). Every other scene returns to the chapter hub. */
     final?: boolean;
     done_flag: string;
     check_ids: string[];

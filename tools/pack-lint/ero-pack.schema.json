@@ -797,6 +797,36 @@
         }
       }
     },
+    "wrapBeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["resolved", "failed", "abandoned"] },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "chapterWrap": {
+      "description": "Chapter-end wrap-up compiled to wrap_node: recap; closed beats (status required); continuing threads; handoff to the next chapter's opening, not a new arc.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recap", "closed", "continuing", "handoff"],
+      "properties": {
+        "recap": { "type": "string", "minLength": 1 },
+        "closed": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/wrapBeat" },
+              { "required": ["status"] }
+            ]
+          }
+        },
+        "continuing": { "type": "array", "items": { "$ref": "#/$defs/wrapBeat" } },
+        "handoff": { "type": "string", "minLength": 1 }
+      }
+    },
     "line": {
       "type": "object",
       "required": [
@@ -903,6 +933,10 @@
             "chapter_complete",
             "game_over"
           ]
+        },
+        "wrap": {
+          "$ref": "#/$defs/chapterWrap",
+          "description": "Required on end=chapter_complete. Recap, close beats or mark them continuing, then hand off. Scene/hub flow only — not a walkable overworld."
         },
         "art": {
           "$ref": "#/$defs/artId"

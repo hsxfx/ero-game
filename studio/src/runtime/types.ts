@@ -134,6 +134,23 @@ export interface RtNode {
   afterglow?: RtEffect[];
   /** shop nodes: id of a pack shop. */
   shop?: string;
+  /** type=end: chapter wrap-up (recap, closed/continuing beats, handoff). wrap_node names this node. */
+  wrap?: RtWrap;
+}
+
+export type RtWrapBeatStatus = "resolved" | "failed" | "abandoned";
+
+export interface RtWrapBeat {
+  id: string;
+  status?: RtWrapBeatStatus;
+  summary: string;
+}
+
+export interface RtWrap {
+  recap: string;
+  closed: RtWrapBeat[];
+  continuing: RtWrapBeat[];
+  handoff: string;
 }
 
 export interface RtAttack {
@@ -207,6 +224,7 @@ export interface RtChapter {
     spawn?: [number, number];
     background?: string;
     background_color?: string;
+    /** Hub of destinations. Not a walkable overworld. */
     hotspots?: RtHotspot[];
   };
 }

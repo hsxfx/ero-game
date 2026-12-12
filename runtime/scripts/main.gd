@@ -1,6 +1,6 @@
 extends Node
 ## Boot: load the best available content pack, show the title screen, then run the chapter:
-## exploration map -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
+## scene/hub destinations -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
 ##
 ## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK";
 ## `-- --campaign-smoke` plays every chained chapter from the booted pack on and prints "CAMPAIGN OK".
@@ -150,8 +150,6 @@ func _process(delta: float) -> void:
 			toast.text = ""
 	if Game.pack != null:
 		Game.pack.art.pump()
-	if world != null:
-		_pan_world()
 	if scene_bg != null:
 		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and (title == null or not title.visible)
 		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
@@ -193,26 +191,16 @@ func _layout_for_size() -> void:
 		_show_title()
 
 
-## Fits the map below the top bar, but never shrinks it under 1:1 (hotspot labels and tap
-## areas would get too small on a portrait phone); a map wider than the screen pans with the PC.
+## Fits the hub of destinations below the top bar so every tap target stays on screen.
 func _fit_world() -> void:
 	var view := root_ui.size
 	if view.x <= 0 or world.map_size.x <= 0:
 		return
 	var top := hud.position.y + hud.size.y if hud.visible and is_compact() else 0.0
 	var avail := Vector2(view.x, view.y - top)
-	var fit := minf(avail.x / world.map_size.x, avail.y / world.map_size.y)
-	var k := minf(avail.y / world.map_size.y, maxf(fit, 1.0))
+	var k := minf(avail.x / world.map_size.x, avail.y / world.map_size.y)
 	world.scale = Vector2(k, k)
 	world.position = Vector2((view.x - world.map_size.x * k) / 2, top + (avail.y - world.map_size.y * k) / 2)
-	_pan_world()
-
-
-func _pan_world() -> void:
-	var view_w := root_ui.size.x
-	var map_w := world.map_size.x * world.scale.x
-	if map_w > view_w + 0.5:
-		world.position.x = clampf(view_w / 2 - world.pc_pos.x * world.scale.x, view_w - map_w, 0.0)
 
 
 ## Finger drags scroll lists and text; once a drag really scrolls, the button the finger
@@ -511,7 +499,7 @@ func _show_chapter_complete() -> void:
 		v.add_child(b)
 		if go == null:
 			go = b
-	v.add_child(UiKit.button("留在本章地图", func(): bg.queue_free()))
+	v.add_child(UiKit.button("留在本章据点", func(): bg.queue_free()))
 	root_ui.add_child(bg)
 	UiKit.focus_later(go)
 
@@ -704,7 +692,7 @@ func _demo_next_hotspot() -> Dictionary:
 
 
 ## Pack-agnostic smoke, the same for every pack: play the entry chapter through the real UI,
-## taking the first enabled choice, returning to the map hotspots (unseen first) whenever a scene
+## taking the first enabled choice, returning to hub destinations (unseen first) whenever a scene
 ## ends with `next: ""`, autoplaying every fight; then sheet / wiki / save / load.
 func _smoke_walk() -> void:
 	SaveManager.save_dir = "user://smoke_saves"

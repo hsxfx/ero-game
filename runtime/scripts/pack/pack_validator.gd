@@ -146,6 +146,12 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		var where := "chapters.%s" % chid
 		if ch.has("entry_node") and not nodes.has(ch.entry_node):
 			errors.append("%s: entry_node %s missing" % [where, ch.entry_node])
+		if str(ch.get("wrap_node", "")) != "":
+			var wn := str(ch.wrap_node)
+			if not nodes.has(wn):
+				errors.append("%s: wrap_node %s missing" % [where, wn])
+			elif str(nodes[wn].get("type", "")) != "end":
+				errors.append("%s: wrap_node %s must be a type=end node" % [where, wn])
 		var map: Dictionary = ch.get("map", {})
 		for h in map.get("hotspots", []):
 			if not h.has("id") or not h.has("node"):
@@ -187,7 +193,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					for i in cases.size():
 						var cw := "%s.cases[%d]" % [where, i]
 						if typeof(cases[i]) != TYPE_DICTIONARY or not cases[i].has("next"):
-							errors.append("%s: case needs next (\"\" returns to the map)" % cw)
+							errors.append("%s: case needs next (\"\" returns to the chapter hub)" % cw)
 							continue
 						_reqs(cases[i].get("requires", []), cw, ids, errors)
 						_next(cases[i].next, cw, nodes, errors)
@@ -201,7 +207,7 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 				if n.has("on_yield"):
 					_outcome(n.on_yield, where + ".on_yield", ids, errors)
 				if not n.has("on_defeat"):
-					warnings.append("%s: combat node has no on_defeat; losing only injures the party and returns to the map" % where)
+					warnings.append("%s: combat node has no on_defeat; losing only injures the party and returns to the chapter hub" % where)
 			"intimate":
 				_intimate(n, where, ids, errors, warnings)
 			"moral":
@@ -215,8 +221,10 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 			"shop":
 				if not ids.shops.has(n.get("shop", "")):
 					errors.append("%s: shop %s missing" % [where, n.get("shop", "")])
+			"end":
+				_wrap(n.get("wrap", {}), where, errors)
 		if not t in ["end", "combat", "check", "moral", "switch"] and not n.has("next") and n.get("choices", []).is_empty():
-			warnings.append("%s: dead end (no next/choices) — returns to map" % where)
+			warnings.append("%s: dead end (no next/choices) — returns to chapter hub" % where)
 
 	for eid in ids.encounters:
 		var e: Dictionary = ids.encounters[eid]
@@ -925,6 +933,38 @@ static func _battlefield(boss: Dictionary, terrain: Array, monsters: Array, surr
 				errors.append("%s: action needs attack, save, kind (heal/withdraw) or hazard" % aw)
 			if act.has("hazard") and not tids.has(str(act.hazard)):
 				errors.append("%s: hazard %s is not in terrain" % [aw, act.hazard])
+
+
+## Chapter-end wrap: recap what happened, close beats or mark them continuing, then hand off.
+## Required on type=end. chapters[].wrap_node names the wrap beat's end node.
+static func _wrap(w, where: String, errors: Array[String]) -> void:
+	if typeof(w) != TYPE_DICTIONARY or w.is_empty():
+		errors.append("%s: end nodes need a wrap (recap, closed/continuing beats, handoff)" % where)
+		return
+	if str(w.get("recap", "")).strip_edges() == "":
+		errors.append("%s.wrap.recap is empty" % where)
+	if str(w.get("handoff", "")).strip_edges() == "":
+		errors.append("%s.wrap.handoff is empty" % where)
+	var closed: Array = w.get("closed", [])
+	var cont: Array = w.get("continuing", [])
+	if closed.is_empty() and cont.is_empty():
+		errors.append("%s.wrap needs at least one closed or continuing beat" % where)
+	for b in closed:
+		_wrap_beat(b, where + ".wrap.closed", true, errors)
+	for b in cont:
+		_wrap_beat(b, where + ".wrap.continuing", false, errors)
+
+
+static func _wrap_beat(b, where: String, need_status: bool, errors: Array[String]) -> void:
+	if typeof(b) != TYPE_DICTIONARY:
+		errors.append("%s: beat must be an object" % where)
+		return
+	if str(b.get("id", "")) == "":
+		errors.append("%s: beat needs id" % where)
+	if str(b.get("summary", "")).strip_edges() == "":
+		errors.append("%s: beat needs summary" % where)
+	if need_status and not str(b.get("status", "")) in ["resolved", "failed", "abandoned"]:
+		errors.append("%s: wrap.closed needs status (resolved | failed | abandoned)" % where)
 
 
 ## Optional Studio provenance (manifest.build). The runtime ignores it but rejects a
