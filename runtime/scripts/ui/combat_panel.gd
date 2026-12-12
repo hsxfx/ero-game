@@ -17,6 +17,7 @@ var _selected_target := ""
 var _log_shown := 0
 var _split: BoxContainer
 var _left: ScrollContainer
+var stage: CombatStage
 
 const FOE_TIP := "威胁：该敌人每轮对你方的预期伤害（▲ 为最高）\n命中 / 期望：你的最佳攻击对它的命中率与预期伤害\n◎：上次攻击它的队友"
 
@@ -33,6 +34,11 @@ func _init() -> void:
 	v.add_child(_title)
 	_field = UiKit.label("", 14, UiKit.MUTED, true)
 	v.add_child(_field)
+	stage = CombatStage.new()
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.size_flags_stretch_ratio = 1.15
+	stage.target_clicked.connect(_select)
+	v.add_child(stage)
 	_split = BoxContainer.new()
 	_split.add_theme_constant_override("separation", 16)
 	_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -61,12 +67,18 @@ func set_compact(on: bool) -> void:
 	_split.vertical = on
 	_left.custom_minimum_size = Vector2(0, 240) if on else Vector2(580, 0)
 	_left.size_flags_vertical = Control.SIZE_EXPAND_FILL if on else Control.SIZE_FILL
-	_log.custom_minimum_size.y = 140 if on else 200
+	_log.custom_minimum_size.y = 140 if on else 110
+	stage.custom_minimum_size.y = 240 if on else 150
+	stage.size_flags_vertical = Control.SIZE_FILL if on else Control.SIZE_EXPAND_FILL
 
 
-func start(p_cb: Combat, p_state: GameState) -> void:
+## `bg_slot`: the combat node's scene background; the chapter map background stands in without one.
+func start(p_cb: Combat, p_state: GameState, bg_slot: String = "") -> void:
 	cb = p_cb
 	state = p_state
+	if bg_slot == "" or p_state.pack.art_slot(bg_slot).path == "":
+		bg_slot = str(p_state.pack.chapter(p_state.chapter_id).get("map", {}).get("background", ""))
+	stage.setup(p_cb, p_state.pack, bg_slot)
 	visible = true
 	_log_shown = 0
 	_log.text = ""
@@ -101,6 +113,7 @@ func _refresh() -> void:
 	_field.text = field_text(cb)
 	_field.visible = _field.text != ""
 	_render_roster()
+	stage.refresh(_selected_target, cb.is_player_turn() and cb.outcome == "")
 	_render_modes()
 	_render_actions()
 

@@ -11,10 +11,14 @@ signal wiki_requested(entry_id: String)
 const TEXT_MIN_H := 96.0
 const TEXT_MAX_H := 240.0
 const BASE_TOP := -356.0
+const PORTRAIT_SIZE := Vector2(176, 222)
+const PORTRAIT_SMALL := Vector2(140, 176)
+const PORTRAIT_FADE := 0.22
 
 var runner: SceneRunner
 var pack: ContentPack
 var _portrait_box: Control
+var _portrait_key := ""
 var _speaker: Label
 var _tags: Label
 var _text: RichTextLabel
@@ -57,7 +61,8 @@ func _init() -> void:
 	var h := UiKit.hbox(16)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	outer.add_child(h)
-	_portrait_box = UiKit.vbox()
+	_portrait_box = Control.new()
+	_portrait_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(_portrait_box)
 	var v := UiKit.vbox(6)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -109,6 +114,7 @@ func _reflow() -> void:
 func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
 	runner = p_runner
 	pack = p_pack
+	_portrait_key = ""
 	runner.node_changed.connect(_on_node)
 	runner.lines_emitted.connect(func(lines): _pending_lines.append_array(lines))
 
@@ -137,11 +143,41 @@ func _fmt_line(l: String) -> String:
 	return "[color=#b9a7c4]%s[/color]" % l
 
 
-func _render(v: Dictionary) -> void:
+## Portrait-shaped (taller than wide) so the feathered bust reads as a figure, not a square tile.
+func portrait_size() -> Vector2:
+	var narrow := is_inside_tree() and get_viewport_rect().size.x < 900.0
+	return PORTRAIT_SMALL if narrow else PORTRAIT_SIZE
+
+
+## Same speaker and expression keeps the portrait in place; a change fades the new one in.
+func _show_portrait(speaker: String, slot_id: String) -> void:
+	var key := "%s|%s" % [speaker, slot_id]
+	if key == _portrait_key and _portrait_box.get_child_count() > 0:
+		return
+	_portrait_key = key
 	UiKit.clear(_portrait_box)
-	var speaker := str(v.get("speaker", ""))
-	if speaker != "":
-		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(150, 150), str(v.get("portrait", ""))))
+	_portrait_box.visible = speaker != ""
+	if speaker == "":
+		_portrait_box.custom_minimum_size = Vector2.ZERO
+		return
+	var sz := portrait_size()
+	_portrait_box.custom_minimum_size = sz
+	var p := UiKit.portrait(pack, speaker, sz, slot_id)
+	# The box reserves the space; a minimum size here would be folded into the offsets while the
+	# box is still zero-sized and leave the portrait twice as large once it is laid out.
+	p.custom_minimum_size = Vector2.ZERO
+	p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_portrait_box.add_child(p)
+	if is_inside_tree():
+		p.modulate.a = 0.0
+		p.position.y = 8.0
+		var tw := p.create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(p, "modulate:a", 1.0, PORTRAIT_FADE)
+		tw.tween_property(p, "position:y", 0.0, PORTRAIT_FADE)
+
+
+func _render(v: Dictionary) -> void:
+	_show_portrait(str(v.get("speaker", "")), str(v.get("portrait", "")))
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	var shown := Zh.tags(v.tags)

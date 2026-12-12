@@ -420,7 +420,7 @@ func _on_hotspot(h: Dictionary) -> void:
 func _on_combat_requested(eid: String, _node: Dictionary) -> void:
 	dialogue.visible = false
 	AudioBus.on_combat(eid)
-	combat.start(Game.runner.make_combat(), Game.state)
+	combat.start(Game.runner.make_combat(), Game.state, str(Game.runner.node.get("background", "")))
 
 
 func _on_shop_requested(shop_id: String) -> void:

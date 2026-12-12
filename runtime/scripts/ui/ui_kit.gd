@@ -225,18 +225,16 @@ static func branch_color(branch: String) -> Color:
 	return GREY
 
 
-## Portrait for a character via the pack's art slots; color-block placeholder when art is missing.
+## Portrait for a character via the pack's art slots, feathered into the panel behind it (see
+## SoftArt); color-block placeholder when art is missing.
 ## `slot_id` overrides the character's default portrait (e.g. "lyria.portrait.blush").
 static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2(150, 150), slot_id: String = "") -> Control:
 	var c := pack.character(char_id)
 	var sid := slot_id if slot_id != "" else pack.character_art_id(char_id, "portrait")
 	var tex := pack.art.texture(sid)
 	if tex != null:
-		var tr := TextureRect.new()
-		tr.texture = tex
+		var tr := SoftArt.rect(tex, 0.3, 0.3)
 		tr.custom_minimum_size = size
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.tooltip_text = pack.art.label(sid)
 		return tr
 	var slot := pack.art_slot(sid)
