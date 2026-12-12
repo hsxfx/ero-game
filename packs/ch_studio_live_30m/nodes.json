@@ -1846,7 +1846,24 @@
         }
       ],
       "type": "end",
-      "text": "故事的这一章，暂且停在这里。"
+      "text": "故事的这一章，暂且停在这里。",
+      "wrap": {
+        "recap": "故事的这一章，暂且停在这里。",
+        "closed": [
+          {
+            "id": "chapter",
+            "status": "resolved",
+            "summary": "故事的这一章，暂且停在这里。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "road_ahead",
+            "summary": "这一路还没算清的账，下一章接着。"
+          }
+        ],
+        "handoff": "这一章到此收束。旗标、同伴和未完的线，会接到下一程。"
+      }
     }
   ]
 }

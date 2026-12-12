@@ -6,7 +6,7 @@ import type { ErrorObject, ValidateFunction } from "ajv";
 import contentPackSchema from "../../../packs/schema/content-pack.schema.json";
 import artSlotsSchema from "../../../packs/schema/art-slots.schema.json";
 import type { ArtManifest } from "../ir/types";
-import type { RtCharacter, RtChoice, RtEffect, RtEncounter, RtNode, RtOutcome, RtReq, RuntimePack } from "./types";
+import type { RtCharacter, RtChoice, RtEffect, RtEncounter, RtNode, RtOutcome, RtReq, RtWrap, RuntimePack } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
 
 /** art_resolver.gd TYPES; a slot of any other type makes the runtime reject art_slots.json. */
@@ -187,6 +187,24 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
     (list ?? []).some((e) => NUMERIC_EFFECTS.includes(e.kind) || (e.kind === "if" && (numeric(e.then) || numeric(e.else))));
   const outcomeNumeric = (o: RtOutcome | undefined): boolean =>
     !!o && (numeric(o.effects) || Object.values(o.moral_branches ?? {}).some((b) => numeric(b?.effects)));
+  const wrap = (w: RtWrap | undefined, where: string) => {
+    if (!w) {
+      errors.push(`${where}: end nodes need a wrap (recap, closed/continuing beats, handoff)`);
+      return;
+    }
+    if (!w.recap?.trim()) errors.push(`${where}.wrap.recap is empty`);
+    if (!w.handoff?.trim()) errors.push(`${where}.wrap.handoff is empty`);
+    if (!(w.closed?.length) && !(w.continuing?.length)) errors.push(`${where}.wrap needs at least one closed or continuing beat`);
+    for (const b of w.closed ?? []) {
+      if (!b.id) errors.push(`${where}.wrap.closed: beat needs id`);
+      if (!b.summary?.trim()) errors.push(`${where}.wrap.closed: beat needs summary`);
+      if (!["resolved", "failed", "abandoned"].includes(b.status ?? "")) errors.push(`${where}: wrap.closed needs status (resolved | failed | abandoned)`);
+    }
+    for (const b of w.continuing ?? []) {
+      if (!b.id) errors.push(`${where}.wrap.continuing: beat needs id`);
+      if (!b.summary?.trim()) errors.push(`${where}.wrap.continuing: beat needs summary`);
+    }
+  };
 
   for (const n of p.nodes) {
     const w = `nodes.${n.id}`;
@@ -214,6 +232,9 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
         break;
       case "shop":
         if (!n.shop || !shops.has(n.shop)) errors.push(`${w}: shop ${n.shop ?? ""} missing`);
+        break;
+      case "end":
+        wrap(n.wrap, w);
         break;
       case "intimate": {
         if (n.consent !== true) errors.push(`${w}: intimate nodes must declare consent: true`);
@@ -248,7 +269,7 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
       }
     }
     if (!["end", "combat", "check", "moral"].includes(t) && n.next === undefined && !(n.choices ?? []).length) {
-      warnings.push(`${w}: dead end (no next/choices) — returns to map`);
+      warnings.push(`${w}: dead end (no next/choices) — returns to chapter hub`);
     }
   }
   for (const e of p.encounters) {
@@ -259,6 +280,11 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
   for (const ch of p.chapters) {
     const w = `chapters.${ch.id}`;
     if (ch.entry_node && !nodes.has(ch.entry_node)) errors.push(`${w}: entry_node ${ch.entry_node} missing`);
+    if (ch.wrap_node) {
+      const wn = nodes.get(ch.wrap_node);
+      if (!wn) errors.push(`${w}: wrap_node ${ch.wrap_node} missing`);
+      else if (wn.type !== "end") errors.push(`${w}: wrap_node ${ch.wrap_node} must be a type=end node`);
+    }
     for (const h of ch.map?.hotspots ?? []) {
       if (!nodes.has(h.node)) errors.push(`${w}.hotspot.${h.id}: node ${h.node} missing`);
       reqs(h.requires, `${w}.hotspot.${h.id}`);

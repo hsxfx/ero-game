@@ -610,7 +610,29 @@
           "text": "【第六章 · 完】英雄线：心木长出了新叶。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "心木保住了。结界还在，界下村的竹筐里，落进了今年第一片银叶子。",
+        "closed": [
+          {
+            "id": "q_silverbough",
+            "status": "resolved",
+            "summary": "银枝林这一摊了结：心木长出了新叶。"
+          },
+          {
+            "id": "q_orsalan",
+            "status": "resolved",
+            "summary": "霜弦这一线已经收束。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "心木和结界上的伤，还记在身上。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     },
     {
       "id": "end_hero_fled",
@@ -629,7 +651,29 @@
           "text": "【第六章 · 完】英雄线：霜弦未断。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "心木保住了，可霜弦跑了。墙外的某个地方，一个灰头发的精灵在等他的下一场仗。",
+        "closed": [
+          {
+            "id": "q_silverbough",
+            "status": "resolved",
+            "summary": "心木保住了。"
+          },
+          {
+            "id": "q_orsalan",
+            "status": "failed",
+            "summary": "霜弦未断，人跑了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "霜弦还在墙外等下一场仗。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     },
     {
       "id": "end_hero_scarred",
@@ -648,7 +692,24 @@
           "text": "【第六章 · 完】英雄线：带疤的树。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "心木活下来了，带着半边树冠的伤。结界薄了，薄得能看见对面的人影。",
+        "closed": [
+          {
+            "id": "q_silverbough",
+            "status": "failed",
+            "summary": "心木带着疤活下来，结界薄了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "带疤的树和薄了的墙，都还在。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     },
     {
       "id": "end_villain_sap",
@@ -672,7 +733,29 @@
           "text": "【第六章 · 完】恶徒线：放血之主。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "心木活着，为你流血。白隼城的炼金铺排着队收你的桶，一桶五十金，一滴都不赊。",
+        "closed": [
+          {
+            "id": "q_woodcamp",
+            "status": "resolved",
+            "summary": "放血做成了买卖。"
+          },
+          {
+            "id": "q_silverbough",
+            "status": "abandoned",
+            "summary": "林子没有被你救下来。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "心木还在流血，墙还在。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     },
     {
       "id": "end_villain_felled",
@@ -696,7 +779,24 @@
           "text": "【第六章 · 完】恶徒线：倒下的心木。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "心木倒了，墙塌了。银枝林第一次向整个世界敞开，而你站在最前面。",
+        "closed": [
+          {
+            "id": "q_silverbough",
+            "status": "abandoned",
+            "summary": "心木倒了，墙塌了。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "倒下的心木和敞开的林子，都还在眼前。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     },
     {
       "id": "end_villain_exile",
@@ -715,7 +815,24 @@
           "text": "【第六章 · 完】恶徒线：林外之人。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你背着两支箭的伤，被赶出了银枝林。墙那边的每一棵树都记得你的脸。",
+        "closed": [
+          {
+            "id": "q_silverbough",
+            "status": "failed",
+            "summary": "你成了林外之人。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "barrier_scar",
+            "summary": "墙那边的树还记得你的脸。"
+          }
+        ],
+        "handoff": "这一章到此为止。心木和结界上的伤，还记在身上。"
+      }
     }
   ]
 }

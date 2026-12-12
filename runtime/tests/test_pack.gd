@@ -9,8 +9,10 @@ func _min_docs() -> Array:
 	return [{
 		"characters": [{"id": "p", "kind": "pc", "name": "P", "age": 20, "ancestry": "human", "appearance": "human",
 			"abilities": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10}, "hp": 8}],
-		"chapters": [{"id": "c", "title": "C", "entry_node": "n"}],
-		"nodes": [{"id": "n", "type": "end", "text": "x"}],
+		"chapters": [{"id": "c", "title": "C", "entry_node": "n", "wrap_node": "n"}],
+		"nodes": [{"id": "n", "type": "end", "text": "x",
+			"wrap": {"recap": "本章收束。", "closed": [{"id": "q", "status": "resolved", "summary": "正事了结。"}],
+				"continuing": [{"id": "road", "summary": "下一程还在前头。"}], "handoff": "接下章。"}}],
 	}]
 
 
@@ -29,6 +31,14 @@ func test_placeholder_pack_loads_clean() -> void:
 func test_minimal_pack_ok() -> void:
 	var r := PackLoader.from_documents(_min_manifest(), _min_docs())
 	ok(r.pack != null, "minimal pack valid: %s" % str(r.errors))
+
+
+func test_end_needs_wrap() -> void:
+	var docs := _min_docs()
+	docs[0].nodes[0].erase("wrap")
+	var r := PackLoader.from_documents(_min_manifest(), docs)
+	ok(r.pack == null, "end without wrap rejected")
+	ok(" ".join(r.errors).contains("wrap"), "wrap error: %s" % str(r.errors))
 
 
 func test_rejects_minor_characters() -> void:

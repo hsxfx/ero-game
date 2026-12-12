@@ -5,12 +5,12 @@ import { catalogItem } from "../core/items";
 import { isZh, strings, type Strings } from "../i18n/strings";
 import { bandsForWeights, sides, tableName, toBranch } from "../core/moral-die";
 import type {
-  Attack, BossAction, Check, Choice, Companion, Condition, Creature, DieSize, Effect, EncounterBoss, Goto, MoralDie, MoralRow,
-  Npc, NsfwBeat, Pack, Scene, SceneNode, SrdClass, StatDef, Text,
+  Attack, BossAction, ChapterWrap, Check, Choice, Companion, Condition, Creature, DieSize, Effect, EncounterBoss, Goto, MoralDie, MoralRow,
+  Npc, NsfwBeat, Pack, Scene, SceneNode, SrdClass, StatDef, Text, WrapBeat,
 } from "../ir/types";
 import type {
   Axis, Branch, RtAttack, RtBand, RtBoss, RtBossAction, RtChapter, RtCharacter, RtCheck, RtChoice, RtEffect,
-  RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RtShop, RuntimePack,
+  RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RtShop, RtWrap, RtWrapBeat, RuntimePack,
 } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
 import { genderOf } from "../core/female-only";
@@ -375,6 +375,24 @@ class Compiler {
 
   // ---------------------------------------------------------------- scenes → nodes
 
+  private wrapBeat(b: WrapBeat): RtWrapBeat {
+    return { id: b.id, summary: this.text(b.summary), ...(b.status ? { status: b.status } : {}) };
+  }
+
+  /** Structured wrap on type=end. `chapters[].wrap_node` points at this node. Synthesize if the stub/LLM omitted it. */
+  private wrap(w: ChapterWrap | undefined, fallback: string): RtWrap | undefined {
+    if (!w) {
+      // Stub wrap scenes are recap text only; fill the structured contract here so wrap_node is a real wrap.
+      return { recap: fallback, closed: [{ id: "chapter", status: "resolved", summary: fallback }], continuing: [{ id: "road_ahead", summary: this.S.wrapRoad }], handoff: this.S.wrapHandoff(this.pack.manifest.chapter?.index ?? 1) };
+    }
+    return {
+      recap: this.text(w.recap) || fallback,
+      closed: w.closed.map((b) => this.wrapBeat(b)),
+      continuing: w.continuing.map((b) => this.wrapBeat(b)),
+      handoff: this.text(w.handoff) || this.S.wrapHandoff(this.pack.manifest.chapter?.index ?? 1),
+    };
+  }
+
   private goto(sceneId: string, g: Goto | undefined): string | undefined {
     if (!g || g.end) return undefined;
     const s = g.scene ?? sceneId;
@@ -403,7 +421,7 @@ class Compiler {
       const next = this.goto(sc.id, n.next);
       switch (n.kind) {
         case "line":
-          // An explicit empty `next` returns to the chapter map (runtime scene_runner._enter("")).
+          // An explicit empty `next` returns to the chapter hub (runtime scene_runner._enter("")).
           out.push({ ...base, type: "dialogue", text: this.text(n.text), ...(next ? { next } : n.next?.end ? { next: "" } : {}) });
           break;
         case "choice":
@@ -451,9 +469,12 @@ class Compiler {
           });
           break;
         }
-        case "end":
-          out.push({ ...base, type: "end", text: this.text(n.text) || this.S.chapterEnds });
+        case "end": {
+          const text = this.text(n.text) || this.S.chapterEnds;
+          const wrap = this.wrap(n.wrap, text);
+          out.push({ ...base, type: "end", text, ...(wrap ? { wrap } : {}) });
           break;
+        }
         case "shop": {
           if (!n.shop) break;
           const prev = this.shops.get(n.shop.id);

@@ -526,6 +526,22 @@ export interface Choice {
 
 export type NodeKind = "line" | "choice" | "check" | "encounter" | "nsfw" | "switch" | "moral" | "end" | "shop";
 
+export type WrapBeatStatus = "resolved" | "failed" | "abandoned";
+
+/** Chapter-end wrap: recap, close beats or mark them continuing, then hand off. Compiled onto the wrap_node end node. */
+export interface WrapBeat {
+  id: Id;
+  status?: WrapBeatStatus;
+  summary: Text;
+}
+
+export interface ChapterWrap {
+  recap: Text;
+  closed: WrapBeat[];
+  continuing: WrapBeat[];
+  handoff: Text;
+}
+
 export interface SceneNode {
   id: Id;
   kind: NodeKind;
@@ -547,6 +563,8 @@ export interface SceneNode {
   moral_die?: MoralDie;
   /** Shop nodes: the shop opened here; the same id in several chapters is the same shop. */
   shop?: { id: Id; name: Text; keeper?: Id; stock: { item: Id; price?: number }[] };
+  /** kind=end: recap / closed / continuing / handoff. Runtime wrap UI reads this on wrap_node. */
+  wrap?: ChapterWrap;
 }
 
 export interface Scene {

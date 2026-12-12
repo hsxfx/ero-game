@@ -27,6 +27,7 @@ var gold := 0
 var xp := 0
 var chapter_id := ""
 var node_id := ""
+## Legacy save field from the retired walkable map; scene/hub play no longer writes it.
 var map_position := Vector2.ZERO
 var used_rules := {}
 var seen_nodes := {}

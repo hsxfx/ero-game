@@ -4,7 +4,7 @@ extends SceneTree
 ## 1. Static reachability: BFS from the entry chapter's entry node and every map hotspot, following
 ##    every `next` anywhere inside a node (choices, check outcomes, moral branches, switch cases,
 ##    combat on_victory / on_defeat / on_yield) and in a combat node's encounter (surrender jumps). Nodes nothing can reach are errors.
-## 2. Random walks with the real SceneRunner and Combat engine. When a scene returns to the map
+## 2. Random walks with the real SceneRunner and Combat engine. When a scene returns to the hub
 ##    (`next: ""`), the walker takes a visible hotspot like the player would, preferring ones whose
 ##    node it has not seen this run. Choices leading to globally unvisited nodes are preferred.
 ##

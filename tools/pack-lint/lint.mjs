@@ -313,6 +313,35 @@ function crossCheck(pack) {
   });
   if (endings.length === 0) errors.push('no reachable chapter_complete ending');
 
+  const wrapBeat = (b, where, needStatus) => {
+    if (!b || typeof b !== 'object') {
+      errors.push(`${where}: beat must be an object`);
+      return;
+    }
+    if (!b.id) errors.push(`${where}: beat needs id`);
+    if (!String(b.summary ?? '').trim()) errors.push(`${where}: beat needs summary`);
+    if (needStatus && !['resolved', 'failed', 'abandoned'].includes(b.status)) {
+      errors.push(`${where}: wrap.closed needs status (resolved | failed | abandoned)`);
+    }
+  };
+  for (const k of endings) {
+    const [s, nid] = k.split(':');
+    const n = scenes.get(s)?.nodes.find((x) => x.id === nid);
+    const where = `scene ${k}`;
+    const w = n?.wrap;
+    if (!w) {
+      errors.push(`${where}: chapter_complete needs a wrap (recap, closed/continuing beats, handoff)`);
+      continue;
+    }
+    if (!String(w.recap ?? '').trim()) errors.push(`${where}.wrap.recap is empty`);
+    if (!String(w.handoff ?? '').trim()) errors.push(`${where}.wrap.handoff is empty`);
+    if (!(w.closed ?? []).length && !(w.continuing ?? []).length) {
+      errors.push(`${where}.wrap needs at least one closed or continuing beat`);
+    }
+    for (const b of w.closed ?? []) wrapBeat(b, `${where}.wrap.closed`, true);
+    for (const b of w.continuing ?? []) wrapBeat(b, `${where}.wrap.continuing`, false);
+  }
+
   // Locked rule: only PC death ends the game. Endings are chapter_complete (story continues) or death,
   // and a lost fight must reach a real choice (soft failure) before any ending.
   const nodeAt = (k) => {

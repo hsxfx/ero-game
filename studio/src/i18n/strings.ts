@@ -110,6 +110,9 @@ export interface Strings {
   moralPrompt: string;
   moralRoll: string;
   chapterEnds: string;
+  /** Final-beat wrap: threads the next chapter still owes the player. */
+  wrapRoad: string;
+  wrapHandoff(chapter: number): string;
   continue: string;
   refuse: string;
   leavesParty(name: string): string;
@@ -537,6 +540,8 @@ export const ZH: Strings = {
   moralPrompt: "你的心更偏向哪一边？",
   moralRoll: "顺从本心",
   chapterEnds: "本章结束。",
+  wrapRoad: "这一路还没算清的账，下一章接着。",
+  wrapHandoff: (chapter) => `第${chapter}章到此收束。旗标、同伴和未完的线，会接到下一程。`,
   continue: "继续",
   refuse: "拒绝。",
   leavesParty: (name) => `${name}受够了，离开了队伍。`,
@@ -755,6 +760,8 @@ export const EN: Strings = {
   moralPrompt: "Which way do you lean?",
   moralRoll: "Follow your conscience",
   chapterEnds: "The chapter ends.",
+  wrapRoad: "Unsettled threads wait on the next chapter.",
+  wrapHandoff: (chapter) => `Chapter ${chapter} settles here. Flags, companions and open threads carry into the next.`,
   continue: "Continue",
   refuse: "Refuse.",
   leavesParty: (name) => `${name} has had enough and leaves the party.`,

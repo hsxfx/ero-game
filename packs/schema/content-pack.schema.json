@@ -1993,6 +1993,10 @@
     "shop": {
      "type": "string",
      "description": "shop nodes: id of a pack shop. The node offers 交易 (opens the shop) plus its own choices, or 离开 → next when it has none"
+    },
+    "wrap": {
+     "$ref": "#/$defs/chapter_wrap",
+     "description": "Required on type=end. Recap this ending, close open beats or mark them continuing, then hand off. chapters[].wrap_node names this node. Scene/hub flow; not a walkable overworld."
     }
    },
    "allOf": [
@@ -2171,6 +2175,24 @@
      "then": {
       "required": [
        "cases"
+      ]
+     }
+    },
+    {
+     "$comment": "Chapter wrap: recap, close beats or mark them continuing, then hand off. wrap_node points here.",
+     "if": {
+      "properties": {
+       "type": {
+        "const": "end"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "wrap"
       ]
      }
     },
@@ -2922,6 +2944,35 @@
     }
    }
   },
+  "wrap_beat": {
+   "type": "object",
+   "required": ["id", "summary"],
+   "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["resolved", "failed", "abandoned"] },
+    "summary": { "type": "string", "minLength": 1 }
+   }
+  },
+  "chapter_wrap": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["recap", "closed", "continuing", "handoff"],
+   "description": "Chapter-end wrap-up on wrap_node: recap, closed beats, continuing beats, then a clean handoff. Do not hard-cut mid-thread.",
+   "properties": {
+    "recap": { "type": "string", "minLength": 1 },
+    "closed": {
+     "type": "array",
+     "items": {
+      "allOf": [
+       { "$ref": "#/$defs/wrap_beat" },
+       { "required": ["status"] }
+      ]
+     }
+    },
+    "continuing": { "type": "array", "items": { "$ref": "#/$defs/wrap_beat" } },
+    "handoff": { "type": "string", "minLength": 1 }
+   }
+  },
   "chapter": {
    "type": "object",
    "required": [
@@ -2940,13 +2991,14 @@
     },
     "wrap_node": {
      "type": "string",
-     "description": "End node of the chapter wrap-up beat. Studio emits this; the wrap UI reads it."
+     "description": "End node of the chapter wrap-up beat. Must be type=end. The wrap UI reads this node's wrap (recap, closed/continuing, handoff)."
     },
     "next_chapter": {
      "type": "string"
     },
     "map": {
      "type": "object",
+     "description": "Chapter hub of destinations (hotspots). The runtime shows a tap list; there is no character walking. Scene/hub nodes are the play loop. `next: \"\"` returns here.",
      "properties": {
       "size": {
        "type": "array",

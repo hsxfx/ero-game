@@ -167,7 +167,7 @@ func test_shop_node_trade_then_leave() -> void:
 	eq(asked, [SHOP], "UI asked to open the shop")
 	ok(runner.active and str(runner.node.id) == "faelwen_shop", "still at the counter")
 	runner.choose(1)
-	ok(not runner.active, "leaving returns to the map")
+	ok(not runner.active, "leaving returns to the chapter hub")
 
 
 func test_validator_checks_shops_and_rewards() -> void:

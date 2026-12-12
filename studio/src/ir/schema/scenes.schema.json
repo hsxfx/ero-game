@@ -23,7 +23,7 @@
   },
   "$defs": {
     "goto": {
-      "description": "Jump target. {node} = same scene; {scene} = that scene's entry; {scene, node} = specific node; {end: true} = end the scene and return to free exploration.",
+      "description": "Jump target. {node} = same scene; {scene} = that scene's entry; {scene, node} = specific node; {end: true} = leave the scene and return to the chapter hub (scene/hub flow; not a walkable overworld).",
       "type": "object",
       "minProperties": 1,
       "additionalProperties": false,
@@ -37,6 +37,36 @@
         "end": {
           "const": true
         }
+      }
+    },
+    "wrapBeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "status": { "enum": ["resolved", "failed", "abandoned"] },
+        "summary": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    },
+    "chapterWrap": {
+      "description": "Chapter-end wrap-up compiled onto chapters[].wrap_node (type=end). recap / closed (status required) / continuing / handoff. Scene/hub flow only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recap", "closed", "continuing", "handoff"],
+      "properties": {
+        "recap": { "$ref": "common.schema.json#/$defs/text" },
+        "closed": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/wrapBeat" },
+              { "required": ["status"] }
+            ]
+          }
+        },
+        "continuing": { "type": "array", "items": { "$ref": "#/$defs/wrapBeat" } },
+        "handoff": { "$ref": "common.schema.json#/$defs/text" }
       }
     },
     "choice": {
@@ -128,7 +158,7 @@
           "$ref": "common.schema.json#/$defs/id"
         },
         "kind": {
-          "description": "line = narration/dialogue then `next`; choice = player picks from `choices`; check = roll check_id then on_success/on_failure; encounter = start combat (exits defined on the encounter); nsfw = play nsfw_beat_id then on_success/on_failure; end = scene ends. switch = no UI; jump to the first case whose `when` holds, else `next` (used for per-path variants of a shared beat). moral = roll only the moral die (`moral_die`, else the beat's) and follow the matching row's goto, else `next`. shop = open a shop (`shop`), then `next`.",
+          "description": "line = narration/dialogue then `next`; choice = player picks from `choices`; check = roll check_id then on_success/on_failure; encounter = start combat (exits defined on the encounter); nsfw = play nsfw_beat_id then on_success/on_failure; end = chapter ends (compiled to wrap_node; wrap recap/closed/continuing/handoff). switch = no UI; jump to the first case whose `when` holds, else `next` (used for per-path variants of a shared beat). moral = roll only the moral die (`moral_die`, else the beat's) and follow the matching row's goto, else `next`. shop = open a shop (`shop`), then `next`.",
           "enum": [
             "line",
             "choice",
@@ -210,6 +240,9 @@
         },
         "moral_die": {
           "$ref": "common.schema.json#/$defs/moralDie"
+        },
+        "wrap": {
+          "$ref": "#/$defs/chapterWrap"
         },
         "shop": {
           "description": "shop nodes: the shop this node opens. The same id in several scenes or chapters is the same shop.",

@@ -387,7 +387,29 @@
           "text": "【第三章 · 完】英雄线：盐雾港重见天光。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "潮主进了港务厅的地牢。黑潮号底舱里找到了结界石，也找到了十一年来「失踪」的人留下的名字。盐雾港重见天光。",
+        "closed": [
+          {
+            "id": "q_saltmist",
+            "status": "resolved",
+            "summary": "盐雾港这一摊了结：潮主落网。"
+          },
+          {
+            "id": "q_shell_ring",
+            "status": "resolved",
+            "summary": "贝壳戒指这一线已经收束。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "结界石有一部分装船送去了外海那座夜里有钟声的岛。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     },
     {
       "id": "end_hero_fled",
@@ -415,7 +437,24 @@
           "text": "【第三章 · 完】英雄线：船沉了，人跑了。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "黑潮号是你的战利品，也是你的麻烦。维萨逃进了雾里。港口烧了一夜的大火，到天亮才灭。",
+        "closed": [
+          {
+            "id": "q_saltmist",
+            "status": "failed",
+            "summary": "潮主跑了，港口烧过一夜。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "船上的石头还是要送到那座有钟声的岛。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     },
     {
       "id": "end_hero_lost",
@@ -434,7 +473,24 @@
           "text": "【第三章 · 完】英雄线：退潮之后，来日再算。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你输了一仗，在礁石上醒来，看着那条黑船消失在海平线上。可你还活着，伙伴们也还在。",
+        "closed": [
+          {
+            "id": "q_saltmist",
+            "status": "failed",
+            "summary": "退潮之后，港口这一仗没有打赢。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "来日再算。钟税还在往外海走。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     },
     {
       "id": "end_villain_heir",
@@ -467,7 +523,29 @@
           "text": "【第三章 · 完】恶徒线：潮主的继承人。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "维萨把那枚贝壳戒指换到了你的食指上。「潮主」的位置，总有一天是你的——只要你等得起。",
+        "closed": [
+          {
+            "id": "q_shell_ring",
+            "status": "resolved",
+            "summary": "贝壳戒指戴上了，你成了潮主的继承人。"
+          },
+          {
+            "id": "q_saltmist",
+            "status": "abandoned",
+            "summary": "港口重见天光这条路，你没有走。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "潮主的船还要去收钟税。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     },
     {
       "id": "end_villain_usurper",
@@ -494,7 +572,29 @@
           "text": "【第三章 · 完】恶徒线：新潮主。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "维萨被绑在她自己的舵轮上，看着你接过她的船。黑潮号的旗还是那块黑布，只是那道白浪现在是你的。",
+        "closed": [
+          {
+            "id": "q_saltmist",
+            "status": "abandoned",
+            "summary": "港口没有重见天光，换了新潮主。"
+          },
+          {
+            "id": "q_shell_ring",
+            "status": "resolved",
+            "summary": "戒指和船都到了你手里。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "新潮主要去收那座岛上的钟税。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     },
     {
       "id": "end_villain_debt",
@@ -514,7 +614,24 @@
           "text": "【第三章 · 完】恶徒线：一身盐霜，一身债。"
         }
       ],
-      "end": "chapter_complete"
+      "end": "chapter_complete",
+      "wrap": {
+        "recap": "你从盐雾港的地牢里出来，身上背着两个人的账：莫德雷的，和维萨的。",
+        "closed": [
+          {
+            "id": "q_saltmist",
+            "status": "failed",
+            "summary": "港口的活没做成，一身盐霜，一身债。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "bell_tax",
+            "summary": "两本账还会结到外海那座岛。"
+          }
+        ],
+        "handoff": "盐雾港的老水手说，往外海三天有一座黑岛，夜里却有钟声。黑布帮收来的结界石，有一部分装船送去了那座岛——岛上的人管它叫「钟税」。"
+      }
     }
   ]
 }

@@ -338,6 +338,8 @@ function compileNode(scene, node) {
   if (node.end) {
     last.type = 'end';
     last.tags = [node.end];
+    if (node.wrap) last.wrap = node.wrap;
+    else if (node.end === 'chapter_complete') errors.push(`${scene.id}:${node.id}: chapter_complete needs a wrap (recap, closed/continuing beats, handoff)`);
   }
   // Only nsfw nodes that offer a real choice become runtime intimate (proposal) nodes; single-path
   // aftermath nodes stay dialogue. The scene's own effects apply on entry either way.
@@ -544,10 +546,13 @@ function mapJournal(j) {
 }
 const journal = F.journal ? mapJournal(read(F.journal)) : null;
 
+const wrapEnds = nodesOut.filter((n) => n.type === 'end' && (n.tags ?? []).includes('chapter_complete'));
+const wrapNode = wrapEnds.at(-1)?.id;
 const chapter = {
   id: CH.id,
   title: studio.title,
   entry_node: entry,
+  ...(wrapNode ? { wrap_node: wrapNode } : {}),
   ...(CH.endingFlag ? { ending_flag: CH.endingFlag } : {}),
   ...(journal ? { journal } : {}),
   map: {
