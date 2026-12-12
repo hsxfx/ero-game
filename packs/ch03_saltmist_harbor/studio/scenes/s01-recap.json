@@ -181,22 +181,6 @@
           "id": "recap_wren_stayed",
           "text": "她还在。嘴还是那么碎，钱袋还是她管。",
           "goto": "recap_companion"
-        },
-        {
-          "id": "recap_wren_left",
-          "text": "她在渡口搭上了往北的船，没有回头。",
-          "effects": [
-            {
-              "op": "flag",
-              "id": "wren_left",
-              "value": true
-            },
-            {
-              "op": "dismiss",
-              "companion": "wren"
-            }
-          ],
-          "goto": "recap_companion"
         }
       ]
     },

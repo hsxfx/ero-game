@@ -2610,6 +2610,11 @@
       "defend"
      ]
     },
+    "devotion_floor": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Devoted retainer (companion only): affinity still moves with every choice but never drops below this value (tier 深爱), and the character never leaves the party."
+    },
     "faction": {
      "type": "string"
     },

@@ -338,7 +338,7 @@ static func build_text(s: GameState, head_size: int = 22) -> String:
 		out += "  已做出的抉择：%d 处\n" % s.exclusive.size()
 	out += "\n[b]队伍[/b]\n"
 	for c in s.companions():
-		out += "  %s —— 生命值 %d/%d，模式：%s，好感 %d\n" % [c.name, c.hp, c.max_hp, Zh.mode(str(s.companion_modes.get(c.id, "follow"))), int(s.relationships.get(c.id, 0))]
+		out += "  %s —— 生命值 %d/%d，模式：%s，好感 %d（%s）\n" % [c.name, c.hp, c.max_hp, Zh.mode(str(s.companion_modes.get(c.id, "follow"))), int(s.relationships.get(c.id, 0)), Journal.tier_of(s, c.id)]
 	var others := s.relationships.keys().filter(func(k): return not (k in s.party_ids))
 	if not others.is_empty():
 		out += "\n[b]好感[/b]\n"

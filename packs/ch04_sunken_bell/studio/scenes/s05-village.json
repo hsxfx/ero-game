@@ -627,33 +627,6 @@
             }
           ],
           "goto": "wren_rejoined"
-        },
-        {
-          "id": "reunion_stay",
-          "text": "「你在这儿挺好。替我看着伊尔莎。」",
-          "effects": [
-            {
-              "op": "flag",
-              "id": "wren_found",
-              "value": true
-            },
-            {
-              "op": "flag",
-              "id": "wren_stays_isle",
-              "value": true
-            },
-            {
-              "op": "relationship",
-              "npc": "wren",
-              "delta": -1
-            },
-            {
-              "op": "stat",
-              "target": "charm",
-              "delta": -1
-            }
-          ],
-          "goto": "square"
         }
       ]
     },

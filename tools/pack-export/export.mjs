@@ -409,6 +409,7 @@ const charsOut = characters.map((c) => {
   if (c.resources) out.resources = { charm: c.resources.charm ?? 0, stamina: c.resources.stamina ?? 10, stamina_max: c.resources.staminaMax ?? 10 };
   if (c.kind === 'companion' || pc) out.combat_role = ROLE[c.role] ?? '';
   if (c.kind === 'companion') out.default_mode = c.defaultMode ?? 'follow';
+  if (c.kind === 'companion' && c.devotionFloor) out.devotion_floor = c.devotionFloor;
   if (c.faction) out.faction = c.faction;
   if (c.values) out.values = c.values;
   out.bio = [c.appearance.summary, c.personality].filter(Boolean).join('\n\n');

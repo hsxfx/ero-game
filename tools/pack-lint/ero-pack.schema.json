@@ -1237,6 +1237,11 @@
             "support"
           ],
           "description": "Companion AI default order."
+        },
+        "devotionFloor": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Devoted retainer: affinity swings with choices but never drops below this floor (深爱); never dismissed, never gated on low affinity."
         }
       }
     },

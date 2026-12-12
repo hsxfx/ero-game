@@ -94,12 +94,6 @@
         {
           "id": "w_ask",
           "text": "[说服] 把她从水里抱上岸：「葳恩。今晚，我想要你——不是侍从，是你。」",
-          "requires": [
-            {
-              "relationship": "wren",
-              "lte": 4
-            }
-          ],
           "check": {
             "id": "chk_wren_ask",
             "skill": "persuasion",

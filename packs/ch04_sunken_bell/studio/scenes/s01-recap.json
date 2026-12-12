@@ -193,18 +193,6 @@
           "id": "recap_wren_stayed",
           "text": "她还在。钱袋还是她管，嘴还是那么碎。",
           "goto": "recap_companion"
-        },
-        {
-          "id": "recap_wren_left",
-          "text": "她早就走了。上一次见她，是在渡口往北的船上。",
-          "effects": [
-            {
-              "op": "flag",
-              "id": "wren_left",
-              "value": true
-            }
-          ],
-          "goto": "recap_companion"
         }
       ]
     },
@@ -575,24 +563,6 @@
             }
           ],
           "hidden": true,
-          "goto": "regroup_aldina"
-        },
-        {
-          "id": "rgw_left",
-          "text": "是你自己。从前这种事都是葳恩干的。",
-          "requires": [
-            {
-              "flag": "wren_left",
-              "eq": true
-            }
-          ],
-          "hidden": true,
-          "effects": [
-            {
-              "op": "dismiss",
-              "companion": "wren"
-            }
-          ],
           "goto": "regroup_aldina"
         }
       ]

@@ -53,6 +53,12 @@ moral total = signed die + alignment/25 + lean + "moral" modifiers + companion p
 
 The total is looked up in a band table: inline `moral.table`, a named table in manifest `moral_tables`, or the default (≤-3 evil, -2..+2 grey, ≥+3 heroic). The d20 still decides success or failure; the branch decides **how** it plays out. Branch outcomes live in `moral_branches: {heroic, grey, evil}` inside the success/failure outcome (or on the choice), and apply after the base outcome. A branch's `next` overrides the base `next`; a missing branch falls back to `grey`, then to the base outcome alone.
 
+## Affinity and the starting retainer
+
+Every `relationship` effect moves a character's affinity and records it as their mood (the sign and size of the last change: angry, uneasy, pleased, delighted), shown in the journal's bonds tab.
+
+A companion with `devotion_floor` is the PC's starting retainer. Their affinity still rises and dips with each choice, but it never drops below the floor (tier 深爱); a dip that would go lower stops there and the log says so. They can't be dismissed (`dismiss` effects leave them in the party), and saves or carried runs that lost them put them back. Studio sources set `devotionFloor`; the lint rejects `dismiss` of a retainer and `relationship … lte` gates below the floor (gate on a story flag instead). Other companions have no floor and can leave.
+
 ## Companion modes
 
 | Mode | In combat | On the map |

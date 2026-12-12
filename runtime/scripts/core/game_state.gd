@@ -14,6 +14,8 @@ var party_ids: Array = []
 var companion_modes := {}
 var flags := {}
 var relationships := {}
+## Character id -> the last affinity change (signed), i.e. their current mood toward the PC.
+var moods := {}
 var alignment := {"good_evil": 0, "law_chaos": 0}
 var reputation := {}
 ## exclusive group -> chosen choice id (mutually exclusive branches)
@@ -50,6 +52,7 @@ func new_game(pc_id: String = "") -> void:
 	party_ids.clear()
 	flags = pack.start.get("flags", {}).duplicate(true)
 	relationships.clear()
+	moods.clear()
 	var al: Dictionary = pack.start.get("alignment", {})
 	alignment = {"good_evil": int(al.get("good_evil", 0)), "law_chaos": int(al.get("law_chaos", 0))}
 	reputation.clear()
@@ -115,6 +118,7 @@ func carry_from(prev: GameState) -> Dictionary:
 		creature(cid).faction = "party"
 	companion_modes = prev.companion_modes.duplicate()
 	relationships = prev.relationships.duplicate()
+	moods = prev.moods.duplicate()
 	alignment = prev.alignment.duplicate()
 	for f in prev.reputation:
 		reputation[f] = int(prev.reputation[f])
@@ -143,6 +147,7 @@ func carry_from(prev: GameState) -> Dictionary:
 	journal = prev.journal.duplicate()
 	playtime_s = prev.playtime_s
 	rng_seed = prev.rng_seed
+	keep_devoted()
 	Gear.reapply_all(self)
 	# Chapter packs have no rest nodes: without this, HP, spell slots, feature uses, stamina and
 	# injuries would never recover across the campaign.
@@ -205,14 +210,56 @@ func recruit(cid: String) -> void:
 	c.faction = "party"
 	if not companion_modes.has(cid):
 		companion_modes[cid] = str(pack.character(cid).get("default_mode", "follow"))
+	if is_devoted(cid):
+		relationships[cid] = maxi(int(relationships.get(cid, 0)), devotion_floor(cid))
 	changed.emit()
 
 
-func dismiss(cid: String) -> void:
+## Returns false when the companion stays: devoted retainers never leave the PC.
+func dismiss(cid: String) -> bool:
+	if is_devoted(cid):
+		return false
 	if party_ids.find(cid) > 0:
 		Gear.strip(self, cid)
 		party_ids.erase(cid)
 		changed.emit()
+	return true
+
+
+## A devoted retainer (character `devotion_floor`) loves the PC no matter what: their affinity
+## still swings with every choice but never drops below the floor, and they never leave.
+func is_devoted(cid: String) -> bool:
+	return pack.character(cid).has("devotion_floor")
+
+
+func devotion_floor(cid: String) -> int:
+	return int(pack.character(cid).get("devotion_floor", 0))
+
+
+## Applies an affinity change and records it as the character's mood.
+## Returns {before, after, floored} (floored: a devoted retainer's dip stopped at the floor).
+func change_relationship(cid: String, delta: int) -> Dictionary:
+	var before := int(relationships.get(cid, 0))
+	var after := before + delta
+	var floored := false
+	if is_devoted(cid) and after < devotion_floor(cid):
+		after = devotion_floor(cid)
+		floored = delta < 0
+	relationships[cid] = after
+	if delta != 0:
+		moods[cid] = delta
+	return {"before": before, "after": after, "floored": floored}
+
+
+## Devoted retainers the pack starts in the party are always in it, at or above their floor
+## (older saves and carried runs could have lost them).
+func keep_devoted() -> void:
+	for cid in pack.start.get("party", []):
+		if is_devoted(str(cid)) and not str(cid) in party_ids:
+			recruit(str(cid))
+	for cid in party_ids:
+		if is_devoted(cid):
+			relationships[cid] = maxi(int(relationships.get(cid, 0)), devotion_floor(cid))
 
 
 func set_mode(cid: String, mode: String) -> void:
@@ -313,7 +360,7 @@ func to_save() -> Dictionary:
 		"format": SAVE_FORMAT,
 		"pack": {"id": pack.id, "version": pack.version, "schema_version": pack.schema_version},
 		"party_ids": party_ids.duplicate(), "companion_modes": companion_modes.duplicate(),
-		"creatures": cs, "flags": flags.duplicate(true), "relationships": relationships.duplicate(),
+		"creatures": cs, "flags": flags.duplicate(true), "relationships": relationships.duplicate(), "moods": moods.duplicate(),
 		"alignment": alignment.duplicate(), "reputation": reputation.duplicate(), "exclusive": exclusive.duplicate(),
 		"inventory": inventory.duplicate(), "equipment": equipment.duplicate(true), "gold": gold, "xp": xp,
 		"chapter_id": chapter_id, "node_id": node_id,
@@ -348,6 +395,7 @@ func load_save(s: Dictionary) -> void:
 			c.faction = "party"
 	flags = s.get("flags", {}).duplicate(true)
 	relationships = s.get("relationships", {}).duplicate()
+	moods = s.get("moods", {}).duplicate()
 	var al: Dictionary = s.get("alignment", {})
 	alignment = {"good_evil": int(al.get("good_evil", 0)), "law_chaos": int(al.get("law_chaos", 0))}
 	reputation = {}
@@ -376,4 +424,5 @@ func load_save(s: Dictionary) -> void:
 	rng_seed = int(s.get("rng_seed", 0))
 	class_change_used = bool(s.get("class_change_used", false))
 	difficulty = Difficulty.valid(str(s.get("difficulty", Difficulty.DEFAULT)))
+	keep_devoted()
 	changed.emit()

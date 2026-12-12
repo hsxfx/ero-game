@@ -19,30 +19,21 @@
               "companion": "wren"
             },
             {
-              "relationship": "wren",
-              "gte": 6
+              "flag": "wren_leveraged",
+              "eq": false
             }
           ]
         },
         {
           "speaker": "葳恩",
           "portrait": "wren.portrait",
-          "text": "老大。我还在。",
+          "text": "老大。我还在。借据那笔账我没忘，气也还没消——可我还在，以后也在。",
           "requires": [
             {
               "companion": "wren"
             },
             {
-              "relationship": "wren",
-              "lte": 5
-            }
-          ]
-        },
-        {
-          "text": "葳恩的位置空着。码头上有人说，看见一个栗色头发的姑娘搭上了往北的船。",
-          "requires": [
-            {
-              "flag": "wren_left",
+              "flag": "wren_leveraged",
               "eq": true
             }
           ]
