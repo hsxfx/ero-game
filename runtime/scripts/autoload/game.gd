@@ -10,6 +10,8 @@ const RISK_SLOT := "autosave_risk"
 
 var pack: ContentPack
 var pack_path := ""
+## Pack the session first booted (the campaign start); continuing or loading moves `pack` on.
+var start_pack_path := ""
 var pack_warnings: Array = []
 var load_errors: Array = []
 var state: GameState
@@ -42,9 +44,18 @@ func boot_pack(path: String = "") -> bool:
 	pack = r.pack
 	pack_path = r.get("path", path)
 	pack_warnings = r.warnings
+	if start_pack_path == "":
+		start_pack_path = pack_path
 	wiki = RulesWiki.load_default(pack)
 	pack_loaded.emit(pack)
 	return true
+
+
+## Switches back to the campaign start pack (no-op when it is already loaded), for a new game.
+func boot_start_pack() -> bool:
+	if pack != null and pack_path == start_pack_path:
+		return true
+	return boot_pack(start_pack_path)
 
 
 func new_game(seed_value: int = -1) -> void:
