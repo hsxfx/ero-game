@@ -244,7 +244,8 @@ func test_storybook_pov_changes_with_stage() -> void:
 	ok("wren" in names, "starting retainer is known")
 	ok(not ("aldina" in names), "unmet companion hidden")
 	var wren := _person(s, "wren")
-	ok(str(wren.pov).contains("同行"), "derived party POV")
+	eq(wren.stage, "party", "retainer starts at party stage")
+	ok(str(wren.pov).contains("跟着"), "authored party POV")
 	ok(not str(wren.pov).contains("三年前自己找上门"), "bio is not the intro")
 	s.flags["met_aldina"] = true
 	names = Journal.people(s).map(func(p): return p.id)
