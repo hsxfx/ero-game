@@ -2,7 +2,8 @@ extends SceneTree
 ## Touch / orientation check: boots the real main scene in touch mode inside SubViewports sized
 ## like phones held upright and sideways, opens every screen (title, each new-game creation step,
 ## dialogue, character sheet, wiki, cloud sync, save / load, combat), and fails when a tap target is
-## under 44 px tall, a control leaves the screen horizontally, or a finger drag does not scroll a long text.
+## under 44 px tall, a control leaves the screen horizontally, a finger drag does not scroll a long text
+## or list, or a drag scrolls a list on a layer underneath the one on top.
 ##
 ## Usage (from runtime/): godot --headless --path . -s res://tests/touch_check.gd -- [--pack=<dir>]
 
@@ -51,6 +52,7 @@ func _check_size(sz: Vector2i) -> void:
 	for i in CreationPanel.STEPS.size():
 		await _frames(2)
 		_check_screen("%s creation %s" % [tag, creation.step_key()], creation, sz)
+		await _check_drag("%s creation %s" % [tag, creation.step_key()], vp, creation._scroll)
 		creation._go_next()
 	await _frames(4)
 	if main.dialogue.visible:
@@ -76,10 +78,20 @@ func _check_size(sz: Vector2i) -> void:
 		main.sheet._level.refresh()
 		await _frames(3)
 		_check_screen("%s levelup %s" % [tag, mode], main.sheet, sz)
+		await _check_drag("%s levelup %s" % [tag, mode], vp, main.sheet._level_box)
 	main.sheet.open(st, "class")
 	await _frames(3)
 	_check_screen(tag + " class", main.sheet, sz)
+	await _check_drag(tag + " class", vp, main.sheet._class_box)
 	main.sheet.visible = false
+
+	for i in 40:
+		st.add_journal("触控滚动检查 %d" % i)
+	main.journal.open(st)
+	await _frames(3)
+	await _check_drag(tag + " journal", vp, main.journal._scroll)
+	main.journal.visible = false
+	await _check_layers(tag, vp, main.root_ui)
 
 	main.wiki_panel.open()
 	await _frames(3)
@@ -96,6 +108,7 @@ func _check_size(sz: Vector2i) -> void:
 		main.save_panel.open(m)
 		await _frames(3)
 		_check_screen(tag + (" save" if m == 0 else " load"), main.save_panel, sz)
+		await _check_drag(tag + (" save" if m == 0 else " load"), vp, main.save_panel.find_children("*", "ScrollContainer", true, false)[0])
 		main.save_panel.visible = false
 
 	var game := _game()
@@ -149,13 +162,40 @@ func _check_screen(tag: String, screen: Control, sz: Vector2i, insets_owned_else
 			problems.append("%s: %s '%s' off screen x=[%.0f, %.0f]" % [tag, c.get_class(), _text(c), rc.position.x, rc.end.x])
 
 
-## A long text must follow a finger: a touch + upward drag through the viewport's input path.
-func _check_drag(tag: String, vp: SubViewport, body: RichTextLabel) -> void:
-	var bar := body.get_v_scroll_bar()
-	if bar.max_value - bar.page <= 1:
+## A long text or list must follow a finger: a touch + upward drag through the viewport's input path.
+## Skipped when the content fits.
+func _check_drag(tag: String, vp: SubViewport, c: Control) -> void:
+	if _scroll_room(c) <= 1:
 		return
-	var at := body.get_global_rect().get_center()
-	var before := bar.value
+	var before := _scroll_pos(c)
+	await _drag(vp, c.get_global_rect().get_center())
+	if _scroll_pos(c) <= before:
+		problems.append("%s: finger drag did not scroll (%.0f -> %.0f)" % [tag, before, _scroll_pos(c)])
+
+
+## Two overlapping lists: the one opened later is on top and must take the drag even though the
+## one underneath is smaller.
+func _check_layers(tag: String, vp: SubViewport, parent: Control) -> void:
+	var lists: Array[ScrollContainer] = []
+	for r in [Rect2(40, 200, 300, 200), Rect2(20, 150, 500, 400)]:
+		var sc := ScrollContainer.new()
+		sc.position = r.position
+		sc.size = r.size
+		var tall := Control.new()
+		tall.custom_minimum_size = Vector2(10, 2000)
+		sc.add_child(tall)
+		parent.add_child(sc)
+		UiKit.drag_scroll(sc)
+		lists.append(sc)
+	await _frames(3)
+	await _drag(vp, Vector2(150, 300))
+	if lists[0].scroll_vertical != 0 or lists[1].scroll_vertical <= 0:
+		problems.append("%s: drag went to the layer underneath (under %d, top %d)" % [tag, lists[0].scroll_vertical, lists[1].scroll_vertical])
+	for sc in lists:
+		sc.queue_free()
+
+
+func _drag(vp: SubViewport, at: Vector2) -> void:
 	var t := InputEventScreenTouch.new()
 	t.pressed = true
 	t.position = at
@@ -169,8 +209,20 @@ func _check_drag(tag: String, vp: SubViewport, body: RichTextLabel) -> void:
 	t.pressed = false
 	vp.push_input(t)
 	await _frames(1)
-	if bar.value <= before:
-		problems.append("%s: finger drag did not scroll (%.0f -> %.0f)" % [tag, before, bar.value])
+
+
+func _scroll_room(c: Control) -> float:
+	if c is ScrollContainer:
+		var b := (c as ScrollContainer).get_v_scroll_bar()
+		return b.max_value - b.page
+	var bar: VScrollBar = c.call("get_v_scroll_bar")
+	return bar.max_value - bar.page
+
+
+func _scroll_pos(c: Control) -> float:
+	if c is ScrollContainer:
+		return float((c as ScrollContainer).scroll_vertical)
+	return (c.call("get_v_scroll_bar") as VScrollBar).value
 
 
 func _controls(n: Node) -> Array:

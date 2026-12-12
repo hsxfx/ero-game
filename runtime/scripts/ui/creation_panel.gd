@@ -310,6 +310,7 @@ func _build_abilities() -> void:
 	# Fixed height: swapping the rules text for a one-line ability note must not move the rows.
 	info.fit_content = false
 	info.scroll_active = true
+	UiKit.drag_scroll(info)
 	info.custom_minimum_size.y = roundi(_fs(18) * 7.5)
 	_body.add_child(info)
 	var bonus: Dictionary = CharacterBuilder.origin(str(choices.origin)).get("bonuses", {})

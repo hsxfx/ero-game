@@ -39,6 +39,9 @@ static func tap_h(desktop: int = 40) -> int:
 ## Buttons inside a list stop touch events from bubbling, so drags are routed by position in
 ## `touch_drag` instead of through gui_input.
 static func drag_scroll(c: Control) -> void:
+	if c.has_meta("drag_scroll"):
+		return
+	c.set_meta("drag_scroll", true)
 	_scrollables.append(weakref(c))
 	if c is ScrollContainer:
 		# ScrollContainer's own touch drag only sees presses that miss its children and would
@@ -48,31 +51,43 @@ static func drag_scroll(c: Control) -> void:
 				c.accept_event())
 
 
-## Scrolls the innermost registered scrollable under `pos` by a drag of `dy`; true if one moved.
+## Scrolls the topmost registered scrollable under `pos` by a drag of `dy`; true if one moved.
+## Topmost is last in tree order: a nested list comes after its container, and a panel opened
+## over the dialogue comes after the dialogue's text, so the layer underneath never scrolls.
+## When the topmost one is already at its end the drag passes to its enclosing scrollables only.
 static func touch_drag(pos: Vector2, dy: float) -> bool:
-	var best: Control = null
-	var best_area := INF
+	var hits: Array[Control] = []
 	var alive: Array = []
 	for w in _scrollables:
 		var c: Control = w.get_ref()
 		if c == null:
 			continue
 		alive.append(w)
-		if not c.is_visible_in_tree() or not c.get_global_rect().has_point(pos):
-			continue
-		var area := c.size.x * c.size.y
-		if area < best_area:
-			best = c
-			best_area = area
+		if c.is_inside_tree() and c.is_visible_in_tree() and c.get_global_rect().has_point(pos):
+			hits.append(c)
 	_scrollables = alive
-	if best == null:
-		return false
-	if best is ScrollContainer:
-		var sc := best as ScrollContainer
+	var best: Control = null
+	for c in hits:
+		if best == null or (c.get_viewport() == best.get_viewport() and c.is_greater_than(best)):
+			best = c
+	while best != null:
+		if _scroll_by(best, dy):
+			return true
+		var outer: Control = null
+		for c in hits:
+			if c.is_ancestor_of(best) and (outer == null or c.is_greater_than(outer)):
+				outer = c
+		best = outer
+	return false
+
+
+static func _scroll_by(c: Control, dy: float) -> bool:
+	if c is ScrollContainer:
+		var sc := c as ScrollContainer
 		var before := sc.scroll_vertical
 		sc.scroll_vertical = int(before - dy)
 		return sc.scroll_vertical != before
-	var bar: VScrollBar = best.call("get_v_scroll_bar")
+	var bar: VScrollBar = c.call("get_v_scroll_bar")
 	var was := bar.value
 	bar.value = was - dy
 	return bar.value != was
