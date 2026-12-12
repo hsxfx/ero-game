@@ -3,6 +3,8 @@ extends PanelContainer
 ## 队伍: every party member with portrait, health, affinity tier, mood and current bonds.
 ## Companions can switch combat mode here; ordinary companions can be asked to leave.
 ## The starting retainer (devotion_floor) cannot be dismissed.
+## 交谈 plays a follow-up from the companion's current mood and authored bond lines
+## (framework only: no new plot chapters).
 
 signal closed
 
@@ -144,17 +146,17 @@ func _companion_card(c: Creature, bond: Dictionary) -> Control:
 		b.toggle_mode = true
 		b.button_pressed = cur == m
 		modes.add_child(b)
+	var actions := UiKit.hbox(8)
+	v.add_child(actions)
+	actions.add_child(UiKit.button("交谈", _talk.bind(c.id), 88))
 	if state.is_devoted(c.id):
 		v.add_child(UiKit.label("%s不会离开你。无论你怎么选，她都跟着。" % c.name, 14, UiKit.MUTED, true))
 	elif pending_leave == c.id:
 		v.add_child(UiKit.label("确定让%s离开队伍？" % c.name, 15, UiKit.ACCENT_2, true))
-		var ask := UiKit.hbox(8)
-		ask.add_child(UiKit.button("确认离开", _confirm_leave.bind(c.id), 110))
-		ask.add_child(UiKit.button("取消", _cancel_leave, 80))
-		v.add_child(ask)
+		actions.add_child(UiKit.button("确认离开", _confirm_leave.bind(c.id), 110))
+		actions.add_child(UiKit.button("取消", _cancel_leave, 80))
 	else:
-		var leave := UiKit.button("请离", _ask_leave.bind(c.id), 88)
-		v.add_child(leave)
+		actions.add_child(UiKit.button("请离", _ask_leave.bind(c.id), 88))
 	return panel
 
 
@@ -181,3 +183,26 @@ func _confirm_leave(cid: String) -> void:
 	else:
 		_msg.text = "%s没有走。" % name
 	refresh()
+
+
+## In-party follow-up: speak the latest authored bond, or a mood line. Packs supply the
+## words; this panel is the hook after they join.
+func _talk(cid: String) -> void:
+	var name := str(state.pack.character(cid).get("name", cid))
+	var spoken := ""
+	for b in Journal.bonds(state):
+		if b.id != cid:
+			continue
+		var lines: Array = b.get("lines", [])
+		if not lines.is_empty():
+			spoken = str(lines[-1].line)
+		break
+	if spoken == "":
+		var mood := Journal.mood(state, cid)
+		if mood != "":
+			spoken = mood + "。"
+		else:
+			var bio := str(state.pack.character(cid).get("bio", "")).strip_edges()
+			spoken = "我还在。有事就说。" if bio == "" else "我跟着你。有话现在就能说。"
+	_msg.text = "%s：「%s」" % [name, spoken]
+	state.add_journal("你找%s谈了谈。" % name)

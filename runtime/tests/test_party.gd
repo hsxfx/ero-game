@@ -1,6 +1,6 @@
 extends "res://tests/test_base.gd"
-## Party screen: lists the party, switches modes, and can ask an ordinary companion to leave.
-## The starting retainer has no leave path.
+## Party screen: lists the party, switches modes, talks (post-join follow-up), and can ask
+## an ordinary companion to leave. The starting retainer has no leave path.
 
 
 func _pack_state(dir: String) -> GameState:
@@ -40,6 +40,7 @@ func test_lists_party_and_retainer_stays() -> void:
 	ok(texts.has("莉瑞娅"), "companion listed")
 	ok(texts.any(func(t): return str(t).contains("不会离开")), "retainer note")
 	ok(not texts.has("请离") or texts.count("请离") == 1, "only the ordinary companion can be asked to leave")
+	ok(texts.count("交谈") == 2, "each companion can be talked to")
 	p.free()
 
 
@@ -57,4 +58,18 @@ func test_mode_and_leave() -> void:
 	ok(not "lyria" in s.party_ids, "ordinary companion left")
 	ok(not s.dismiss("wren"), "retainer dismiss refused")
 	ok("wren" in s.party_ids, "retainer still here")
+	p.free()
+
+
+func test_talk_is_post_join_followup() -> void:
+	var s := _pack_state("ch01_elven_border_tavern")
+	if s == null:
+		return
+	var before := s.journal.size()
+	var p := _panel(s)
+	p._talk("wren")
+	ok(p._msg.text.begins_with("葳恩：「"), "spoken line: " + p._msg.text)
+	ok(p._msg.text.length() > 8, "follow-up has words")
+	eq(s.journal.size(), before + 1, "journal records the talk")
+	ok(str(s.journal[-1]).contains("葳恩"), "journal names her")
 	p.free()
