@@ -1,0 +1,184 @@
+{
+  "schema": "ero-studio.storybook/1",
+  "pack_id": "ch_studio_dogfood_30m",
+  "pov": "pc",
+  "language": "zh-CN",
+  "entries": [
+    {
+      "character_id": "hal",
+      "name": "「秤砣」哈尔",
+      "kind": "npc",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "meet",
+          "text": "你第一次看见她——「秤砣」哈尔。当时你还不知道这一章会把你们绑在同一条线上。",
+          "requires": {
+            "flag": "b01_done",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了「秤砣」哈尔一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "wren",
+      "name": "葳恩",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "meet",
+          "text": "你第一次看见她——葳恩。当时你还不知道这一章会把你们绑在同一条线上。",
+          "requires": {
+            "flag": "b01_done",
+            "eq": true
+          }
+        },
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听葳恩兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_wren",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了葳恩一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "lyria",
+      "name": "莉瑞娅",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听莉瑞娅兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_lyria",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了莉瑞娅一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "brom",
+      "name": "布洛姆·霍尔特",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听布洛姆·霍尔特兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_brom",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了布洛姆·霍尔特一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "aldina",
+      "name": "阿尔蒂娜",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听阿尔蒂娜兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_aldina",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了阿尔蒂娜一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "nyx",
+      "name": "妮克丝",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听妮克丝兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_nyx",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了妮克丝一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    },
+    {
+      "character_id": "ivette",
+      "name": "伊薇特·罗安",
+      "kind": "companion",
+      "pov": "pc",
+      "intros": [
+        {
+          "stage": "party",
+          "text": "从她入队起，你走路都会下意识听伊薇特·罗安兵器轻响。她跟在你身边，这事已经不必再问。",
+          "requires": {
+            "flag": "recruited_ivette",
+            "eq": true
+          }
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了伊薇特·罗安一眼。有些话没说完，但她还在。",
+          "requires": {
+            "flag": "b04_done",
+            "eq": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -79,7 +79,7 @@ A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level
 | `@requires(flag, !flag, flag=value, flag!=value, party:id)` / `@if(…)` | flag gate on the whole beat: its map hotspot opens only when every term holds, and the beat leaves the main chain so an unmet gate never blocks the chapter |
 | `requires=…` on `@check`, `@fight`, `@nsfw` | flag gate on one piece of a beat (terms joined by spaces or `&`). A gated check is hidden until it holds. A gated fight is skipped by everyone else. A gated adult beat stays visible but locked, like path locks |
 | `@variant(lyria_lover: …; chapter2_ending=hero: …; heroic&wren_left: …)` | flag variants of the beat's opening; they win over plain path variants |
-| `@flag(id)`, `@optional`, `@tone(…)`, `@note(…)` | misc |
+| `@flag(id)`, `@optional`, `@tone(…)`, `@note(…)`, `@wrap` | misc; `@wrap` marks the chapter wrap-up beat (injected on generate if missing) |
 
 A plain prose outline or a JSON beat sheet also works; the analyzer fills in gaps and reports warnings.
 
@@ -111,6 +111,10 @@ Front matter `continues: ../ch01_elven_border_tavern` (a runtime pack folder, re
 | `cliche` | yes | Stock romance metaphors on top of #52's AI-speak list: 如潮水, 触电, 融化, 欲火, 情不自禁, 小鹿乱撞… (`CLICHES_ZH`) |
 | `exposition` | yes | Telling instead of showing: 你感到很幸福, 气氛变得暧昧, 共度良宵, 一切尽在不言中 |
 | `success_template` | half the prose shared, or one sentence in 4+ beats | One success template reused across partners (character and location names masked). A sentence shared by 2–3 beats only warns. |
+| `veiled` | yes | Fade-out euphemism: 后来的事, 想不起顺序, 尽了兴, 一夜过去 |
+| `crude` | yes | Slang that is not the literary register: 鸡巴, 肉棒, 小穴, 浪叫… |
+| `unclear` | yes | Success prose that never names the act (need ≥2 literary body/act tokens: 乳房, 腿间, 进入, 抽送, 高潮…) |
+| `male_partner` | yes | Intimate participant whose pronouns are male (he/him/他). Romance is female-only. |
 | `consent_cue`, `name_repeat` | no | Text-only prose that never shows the partner asking or waiting; a name repeated 4+ times in one scene |
 
 The stub builds success prose from a setting, the partner's ask (`i18n/intimate-prose.ts`, one pool per scene kind), #52's core line, and an aftermath. Each part is picked least-used with names masked, and the aftermath is the first that clears the text-only floor.
@@ -121,7 +125,12 @@ The stub builds success prose from a setting, the partner's ask (`i18n/intimate-
 
 - **Flow.** The first scene is `chapter.entry_node`. Every later scene is a map hotspot, unlocked by the previous main beat's flag and gated by path. Scenes end with `next: ""`, which returns the player to the map. The final main scene ends on an `end` node.
 - **Morality.** The `good_evil` and `law_chaos` alignment axes and `rep_<faction>` all run on ±100. Branch choices compile to `exclusive` groups. Moral-die weights compile to named band tables `w{good}_{grey}_{evil}_{die}` in `manifest.moral_tables`, fitted to the runtime's signed die. The runtime adds `trunc(alignment / 25)` to the roll.
-- **Studio state.** `_studio/model.json` holds the editable IR and `_studio/beat_sheet.json` the analyzed outline. The runtime and `validate_pack.py` ignore `_studio/`.
+- **Studio state.** `_studio/model.json` holds the editable IR and `_studio/beat_sheet.json` the analyzed outline. `_studio/arcs.json` is the character-arc board (crossings and overlaps) for the arc-board UI; `_studio/storybook.json` is protagonist-POV stage intros for the storybook log. The runtime and `validate_pack.py` ignore `_studio/`. Generated packs also set `chapters[].wrap_node` to the wrap beat's end node.
+- **Character arcs.** Generation is arranged on named character arcs. A beat with two named characters is a crossing; the board lists pairwise overlaps. Writer prompts receive the arc recap for the current beat.
+- **Chapter wrap.** Every generated pack has a wrap beat (`wrap: true` on a resolution). If the outline omits one, the pipeline injects it after the last beat (playtime scaling treats it as last). The wrap scene recaps arcs from the PC's POV, then ends.
+- **Storybook intros.** Each NPC and companion gets `characters[].storybook` stages `meet` / `party` / `climax` / `wrap`, second person (你), gated on beat-done / recruited flags so later stages do not spoil.
+
+Romance and erotic partners are adult women only. Intimate success prose must name the act (literary, not a fade-out, not crude slang).
 
 ### Hand edits
 

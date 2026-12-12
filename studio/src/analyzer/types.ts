@@ -151,6 +151,8 @@ export interface BeatDraft {
   nsfw: NsfwRequest[];
   flags: string[];
   notes: string;
+  /** Chapter wrap-up: last main beat recaps arcs from PC POV. Injected if the outline omits it. */
+  wrap?: boolean;
   /** Restrict the whole beat to one path. */
   path?: Path;
   /** Beat-level moral die: default for its checks and a moral roll at the beat's end. */

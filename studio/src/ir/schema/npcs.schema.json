@@ -48,6 +48,7 @@
           "description": "Gameplay tags this character participates in (see nsfw_beats.tags).",
           "type": "array", "items": { "type": "string" }
         },
+        "storybook": { "$ref": "common.schema.json#/$defs/storybookIntros" },
         "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
       }
     }

@@ -190,14 +190,14 @@ export function createWriterGenerator<K extends SlotKind>(base: SlotGenerator<K>
       const slots = collectTextSlots(doc, lang);
       if (!slots.length) return draft;
       const nsfw = base.kind === "nsfw_beat" ? (draft.record as unknown as NsfwBeat) : undefined;
-      const intimate: IntimateScene | undefined = nsfw ? { kind: intimateKind(nsfw.tags, nsfw.framing ?? "warm"), language: lang, textOnly: true } : undefined;
+      const intimate: IntimateScene | undefined = nsfw ? { kind: intimateKind(nsfw.tags, nsfw.framing ?? "warm"), language: lang, textOnly: true, framing: nsfw.framing ?? "warm" } : undefined;
       const system = [
         "You are the writer for an adult (18+) fantasy CRPG. The game's structure is fixed; you only write the words.",
         languageGuide(lang),
         rulesBlock(),
         styleBlock(lang),
         proseGuide(lang),
-        ...(intimate ? [intimateBrief(lang, intimate.kind, intimate.textOnly)] : []),
+        ...(intimate ? [intimateBrief(lang, intimate.kind, intimate.textOnly, intimate.framing ?? "warm")] : []),
         "Rewrite every listed text in the target language as finished game prose. Keep each line's meaning, speaker and consequence;",
         "make it specific to this beat and cast. Choices are short (under 30 characters), start with a verb and carry a stance. Narration 1-3 sentences, except intimate success prose (see the intimate rules).",
         "Outcome lines (role outcome / alternate / refusal) must spell out the concrete consequence listed in their draft.",

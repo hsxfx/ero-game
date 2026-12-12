@@ -1,5 +1,6 @@
 import type { InjectedContext, SlotSpec } from "../generators/contracts";
 import { SLOT_TABLE } from "../generators/contracts";
+import { arcPromptBlock } from "../core/arcs";
 import { textOf } from "../core/ids";
 
 /** Locked content rules every Studio prompt carries. Validators in `llm/screen.ts` enforce the checkable ones. */
@@ -7,12 +8,17 @@ export const LOCKED_RULES = [
   "Every character is an adult (age >= 18, adult: true). Never describe anyone as a child, childlike, or school-age.",
   "The protagonist (\"you\") is human or a human-looking tiefling bloodline, never an elf, and always looks fully human.",
   "Every intimate scene is between consenting adults who clearly agree. Never write non-consensual, coerced, drugged, captive, sleeping or unconscious scenarios.",
+  "Romance and erotic partners are adult women only. Never write male romance or male erotic scenes.",
+  "Intimate success prose is literary and clear: name the act (undress, breast/thigh, enter her / she sits down, thrust, climax). No fade-out euphemism, no crude slang.",
   "Intimate proposals always leave the player free to accept, refuse (refusal has consequences but is always allowed) or take a non-sexual alternate path. Never imply the player must accept.",
   "Evil paths use non-sexual villainy (threats, theft, betrayal, cruelty to enemies), or dark-but-consensual framing: manipulation, corruption, power play, sex-for-leverage between willing adults.",
   "Outcomes carry stat consequences (charm, stamina, good_evil, law_chaos, reputation); the text must match the consequence (success reads as a gain, failure as a cost).",
   "Only the protagonist's death ends the game. Companions and NPCs may be hurt, leave, or die without ending it; defeat in a fight is a setback, not a game over.",
   "Do not contradict CANON FACTS, rename canon characters, or invent named characters who are not in the cast.",
   "No official D&D, Forgotten Realms, Golarion or Pathfinder names, characters or places.",
+  "Arrange scenes on character arcs. A beat with two named characters is a crossing; write both on the page.",
+  "The chapter wrap beat recaps each arc from the protagonist's POV (second person 你) before the chapter ends. Do not cut off mid-thread.",
+  "Storybook intros are protagonist POV, second person, and change by stage (meet, party, climax, wrap). No spoilers for stages the player has not reached.",
 ];
 
 /** Locked writing rules (zh-CN packs). `llm/screen.ts#screenStyle` rejects replies that break the checkable ones. */
@@ -61,6 +67,7 @@ export function contextBlock(ctx: InjectedContext, slot: SlotSpec): string {
     beat ? `THIS BEAT: [${beat.kind}${beat.path ? `/${beat.path}` : ""}] ${beat.title} — ${beat.summary}` : "",
     beat?.key_points?.length ? `KEY POINTS (hit them in order):\n${beat.key_points.map((k, i) => `${i + 1}. ${k}`).join("\n")}` : "",
     cast.length ? `CAST IN THIS BEAT: ${cast.join(", ")}` : "",
+    arcPromptBlock(ctx.sheet, beat?.id),
     `CANON FACTS (do not contradict):\n${c.facts.map((f) => `- ${f}`).join("\n") || "- none yet"}`,
     `FORBIDDEN: ${c.forbid.join("; ")}`,
   ].filter(Boolean).join("\n");

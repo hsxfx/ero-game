@@ -1,6 +1,7 @@
 import { ITEM_CATALOG } from "../core/items";
 import { isMale } from "../core/female-only";
 import { parseMinutes } from "../core/playtime";
+import { markWrapBeats } from "../core/wrap";
 import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
 import { SKILLS, ABILITIES } from "../core/srd";
@@ -19,7 +20,7 @@ const KIND_KEYWORDS: [BeatKind, RegExp][] = [
   ["recruit", /\b(recruit|joins?)\b|入队|结识/i],
   ["twist", /\btwist\b|转折/i],
   ["climax", /\b(climax|boss|showdown)\b|高潮/i],
-  ["resolution", /\b(resolution|ending|epilogue|aftermath)\b|收束|结局|尾声/i],
+  ["resolution", /\b(resolution|ending|epilogue|aftermath|wrap)\b|收束|结局|尾声|章末|收尾/i],
   ["side", /\b(side|optional)\b|支线/i],
 ];
 const BEAT_KINDS: BeatKind[] = ["intro", "hook", "twist", "climax", "resolution", "side", "recruit"];
@@ -617,6 +618,7 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
         case "flag": for (const f of tag.positional) beat.flags.push(slugify(f, "flag")); break;
         case "tone": beat.tone.push(...tag.positional); break;
         case "kind": if (first && BEAT_KINDS.includes(first as BeatKind)) beat.kind = first as BeatKind; break;
+        case "wrap": beat.wrap = true; if (beat.kind === "side") beat.kind = "resolution"; break;
         case "optional": beat.optional = true; break;
         case "note": beat.notes += tag.positional.join(", "); break;
         default: warnings.push(`Beat "${titleClean}": unknown tag @${tag.type}(…) ignored.`);
@@ -650,6 +652,7 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
     beats.push(beat);
   });
 
+  markWrapBeats(beats);
   if (beats.length === 0) warnings.push("Outline produced no beats.");
   if (!beats.some((b) => b.fights.length > 0)) warnings.push("No @fight in outline; Runtime minimum needs at least one encounter.");
   if (!beats.some((b) => b.nsfw.length > 0)) warnings.push("No @nsfw beat in outline; chapter goal expects at least one adult side line with stat effects.");
@@ -700,6 +703,7 @@ export function normalizeSheet(input: Partial<BeatSheet>): BeatSheet {
     ...(b.art?.length ? { art: b.art } : {}),
     ...(b.shop ? { shop: b.shop } : {}),
     ...(b.rewards?.length ? { rewards: b.rewards } : {}),
+    ...(b.wrap ? { wrap: true } : {}),
   })).map((b) => ({
     ...b,
     nsfw: b.nsfw.map((n) => ({

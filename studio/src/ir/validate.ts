@@ -95,6 +95,9 @@ export function validatePack(pack: Pack): ValidationReport {
   }
   const orders = t.beats.map((b) => b.order);
   if (new Set(orders).size !== orders.length) warn("beat_order", "beats", "beat order values are not unique");
+  if (!t.beats.some((b) => b.wrap)) {
+    err("chapter_wrap", "beats", "generated packs need a wrap beat (resolution with wrap: true) so the chapter does not cut off mid-thread");
+  }
 
   // Locations
   for (const l of t.locations) {

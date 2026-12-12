@@ -204,6 +204,9 @@ function renderAnalyzer() {
         h("label", { class: "l" }, L("内容包 id", "Pack id"), h("input", { value: sheet.meta.pack_id, pattern: "[a-z0-9_]+", oninput: (e: Event) => { sheet.meta.pack_id = (e.target as HTMLInputElement).value; edited(); } })),
       ),
       h("p", { class: "hint" }, L(`${sheet.locations.length} 个地点 · ${sheet.npcs.length} 个 NPC · ${sheet.companions.length} 名同伴 · ${sheet.meta.factions.length} 个阵营`, `${sheet.locations.length} locations · ${sheet.npcs.length} NPCs · ${sheet.companions.length} companions · ${sheet.meta.factions.length} factions`)),
+      sheet.beats.some((b) => b.wrap)
+        ? h("p", { class: "hint" }, L("生成按角色弧线排拍；交叉节拍会写入 _studio/arcs.json。章末收束编译为 wrap_node。", "Generation is arranged on character arcs; crossings go to _studio/arcs.json. The wrap beat compiles to wrap_node."))
+        : h("p", { class: "hint" }, L("生成时若没有收束节拍，会自动补一节章末，避免章节在线头中途切断。", "If no wrap beat is marked, generate injects one so the chapter does not cut off mid-thread.")),
     ),
     sheet.warnings.length
       ? h("div", { class: "sub" }, h("h4", {}, L(`分析警告（${sheet.warnings.length}）`, `Analyzer warnings (${sheet.warnings.length})`)), h("ul", { class: "msgs" }, ...sheet.warnings.map((w) => h("li", { class: "warn" }, localize(w)))))
@@ -241,6 +244,7 @@ function beatCard(b: BeatDraft, i: number, n: number): HTMLElement {
     titleEl,
     h("span", { class: "pill kind" }, KIND_LABEL[b.kind] ?? b.kind),
     pathPill(b.path),
+    b.wrap ? h("span", { class: "pill" }, L("章末", "Wrap")) : null,
     b.nsfw.length ? h("span", { class: "pill adult" }, L(`${b.nsfw.length} 个成人节拍`, `${b.nsfw.length} adult beat(s)`)) : null,
     b.optional ? h("span", { class: "pill" }, L("可选", "Optional")) : null,
     h("button", { class: "small ghost", title: L("上移", "Move up"), disabled: i === 0, onclick: () => { moveBeat(session, b.id, -1); edited(); renderBeats(); } }, "↑"),
@@ -254,6 +258,7 @@ function beatCard(b: BeatDraft, i: number, n: number): HTMLElement {
       h("label", { class: "l" }, L("类型", "Kind"), select(b.kind, KINDS, (v) => set({ kind: v }, true), KIND_LABEL)),
       h("label", { class: "l" }, L("路线", "Path"), select((b.path ?? "") as Path | "", PATHS, (v) => set({ path: v || undefined }, true), PATH_LABEL)),
       h("label", { class: "check" }, h("input", { type: "checkbox", checked: b.optional, onchange: (e: Event) => set({ optional: (e.target as HTMLInputElement).checked }, true) }), L("可选", "Optional")),
+      h("label", { class: "check" }, h("input", { type: "checkbox", checked: !!b.wrap, onchange: (e: Event) => set({ wrap: (e.target as HTMLInputElement).checked || undefined }, true) }), L("章末收束", "Chapter wrap")),
     ),
     h("label", { class: "l" }, L("梗概", "Summary"), h("textarea", { name: "summary", rows: 3, value: b.summary, oninput: (e: Event) => set({ summary: (e.target as HTMLTextAreaElement).value }) })),
     checksEditor(b, set),
@@ -301,7 +306,14 @@ function adultEditor(b: BeatDraft, set: Setter) {
         h("label", { class: "l" }, L("强度", "Intensity"), h("input", { type: "number", min: 1, max: 5, value: n.intensity ?? 3, oninput: (e: Event) => patch({ intensity: (e.target as HTMLInputElement).valueAsNumber || 3 }) })),
       ),
       h("div", { class: "row" },
-        h("span", { class: "hint" }, L("仅限双方自愿。玩家始终可以接受、拒绝（有后果）或选择非性向的替代方案。", "Consensual only. The player can always accept, refuse (with consequences) or pick a non-sexual alternative.")),
+        h("span", { class: "hint" }, L(
+          n.framing === "dark"
+            ? "暗黑（双方自愿）：权柄可以进床第，但她仍会问、你仍可停。写清动作，不要含蓄到看不懂。仅限成年女性。"
+            : "温情：互相靠近、事后温存。写清动作（解开、进入她、抽送、高潮），不要含蓄到看不懂。仅限成年女性。双方自愿；玩家始终可以接受、拒绝（有后果）或选择非性向的替代方案。",
+          n.framing === "dark"
+            ? "Dark (still consensual): leverage may colour the scene, but she asks and you can stop. Name the act. Adult women only."
+            : "Warm: mutual approach and aftercare. Name the act. Adult women only. Consensual; the player can always accept, refuse (with consequences) or pick a non-sexual alternative.",
+        )),
         h("button", { class: "small ghost", onclick: () => set({ nsfw: b.nsfw.filter((_, j) => j !== i) }, true) }, L("移除", "Remove")),
       ),
     );

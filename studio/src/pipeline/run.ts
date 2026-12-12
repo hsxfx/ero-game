@@ -1,4 +1,6 @@
 import { estimatePack, scaleSheet } from "../core/playtime";
+import { attachStudioContracts } from "../core/studio-contracts";
+import { ensureWrapBeat } from "../core/wrap";
 import type { BeatSheet, ChainInfo } from "../analyzer/types";
 import { textOf } from "../core/ids";
 import { Rng } from "../core/rng";
@@ -101,7 +103,7 @@ function storySoFar(sheet: BeatSheet, order: number | undefined): string {
 
 function carriedManifest(c: ChainInfo): NonNullable<Manifest["continues"]> {
   return {
-    from_pack: c.from_pack, characters: c.characters,
+    from_pack: c.from_pack, ...(c.source ? { source: c.source } : {}), characters: c.characters,
     flags: c.flags.map((f) => ({ id: f.id, default: f.default === null || typeof f.default === "object" ? false : f.default })),
     party: c.party, inherited: c.inherited, ...(c.art?.length ? { art: c.art } : {}),
   };
@@ -118,6 +120,12 @@ function deriveFlags(pack: Pack): Flag[] {
   }
   for (const { condition: c } of sites.conditions) {
     if ("flag" in c) note(c.flag, c.eq !== undefined ? (typeof c.eq === "boolean" ? "bool" : typeof c.eq === "number" ? "int" : "string") : c.gte !== undefined || c.lte !== undefined ? "int" : "bool");
+  }
+  for (const row of [...pack.tables.npcs, ...pack.tables.companions]) {
+    for (const intro of row.storybook ?? []) {
+      const c = intro.requires;
+      if (c && "flag" in c) note(c.flag, "bool");
+    }
   }
   for (const b of pack.tables.beats) b.sets_flags?.forEach((f) => note(f, "bool"));
   const carried = new Map((pack.manifest.continues?.flags ?? []).map((f) => [f.id, f.default]));
@@ -136,8 +144,9 @@ function deriveFlags(pack: Pack): Flag[] {
  * generators ⇒ identical pack. The trace records every candidate's validity and scores.
  */
 export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Promise<PipelineResult> {
-  const scale = input.meta.playtime_minutes ? scaleSheet(input, input.meta.playtime_minutes) : undefined;
-  const sheet = scale?.sheet ?? input;
+  const wrapped = ensureWrapBeat(input);
+  const scale = wrapped.meta.playtime_minutes ? scaleSheet(wrapped, wrapped.meta.playtime_minutes) : undefined;
+  const sheet = scale?.sheet ?? wrapped;
   const registry: GeneratorRegistry = { ...createStubRegistry(), ...(opts.generators ?? {}) } as GeneratorRegistry;
   const stubs = createStubRegistry();
   const nCand = Math.max(1, opts.candidates ?? 3);
@@ -240,7 +249,8 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
     };
     // A hand-edited main record is not rewritten: only the stub runs, for any extras the slot owns.
     const keepMain = edited.get(SLOT_TABLE[slot.kind])?.has(slot.id) ?? false;
-    const gen = (keepMain ? stubs[slot.kind] : registry[slot.kind]) as SlotGenerator;
+    const wrapScene = slot.kind === "scene" && !!sheet.beats.find((b) => b.id === slot.beat_id)?.wrap;
+    const gen = (keepMain || wrapScene ? stubs[slot.kind] : registry[slot.kind]) as SlotGenerator;
     let cands = await run(gen, keepMain ? 1 : Math.max(1, opts.candidatesByKind?.[slot.kind] ?? nCand), "c");
     let fallback = false;
     let rejected: CandidateTrace[] = [];
@@ -295,6 +305,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
       ...(b.requires ? { requires: b.requires } : {}),
       sets_flags: [ids.doneFlag(b.id), ...b.flags],
       ...(b.notes ? { notes: b.notes } : {}),
+      ...(b.wrap ? { wrap: true } : {}),
     };
   });
 
@@ -318,7 +329,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
       files: Object.fromEntries(TABLE_NAMES.map((t) => [t, { path: TABLE_PATHS[t] }])) as Manifest["files"],
       assets_dir: "art",
       attribution: "ATTRIBUTION.md",
-      ...(sheet.meta.continues?.from_pack ? { continues: carriedManifest(sheet.meta.continues) } : {}),
+      ...(sheet.meta.continues?.from_pack || sheet.meta.continues?.source ? { continues: carriedManifest(sheet.meta.continues) } : {}),
       ...(sheet.meta.playtime_minutes ? { playtime: { target_minutes: sheet.meta.playtime_minutes } } : {}),
       build: {
         tool: "ero-studio",
@@ -334,6 +345,7 @@ export async function runPipeline(input: BeatSheet, opts: PipelineOptions): Prom
   };
   const rebalanced = rebalanceEncounters(pack, new Set(edited.get("encounters")?.keys() ?? []));
   for (const st of trace) if (st.kind === "encounter" && rebalanced.has(st.id)) st.rebalanced = rebalanced.get(st.id);
+  attachStudioContracts(pack, sheet);
   pack.tables.flags = deriveFlags(pack);
   for (const t of TABLE_NAMES) pack.manifest.files[t].count = pack.tables[t].length;
   if (pack.manifest.playtime) pack.manifest.playtime.estimated_minutes = estimatePack(pack).minutes;

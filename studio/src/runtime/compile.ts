@@ -209,7 +209,16 @@ class Compiler {
       ...(block ? { attacks: block.attacks.map((a) => this.attack(a)) } : {}),
       ...(this.artOf(n.id, n.art_slot_ids) ? { art: this.artOf(n.id, n.art_slot_ids)! } : {}),
       bio,
+      ...(this.storybookOf(n.storybook) ? { storybook: this.storybookOf(n.storybook) } : {}),
     };
+  }
+
+  private storybookOf(rows: Npc["storybook"]): RtCharacter["storybook"] {
+    if (!rows?.length) return undefined;
+    return rows.map((s) => {
+      const requires = this.reqs(s.requires);
+      return { stage: s.stage, text: this.text(s.text), ...(requires.length ? { requires } : {}) };
+    });
   }
 
   private companion(c: Companion, resources: RtCharacter["resources"]): RtCharacter {
@@ -239,6 +248,7 @@ class Compiler {
       } : {}),
       ...(this.artOf(c.id, c.art_slot_ids) ? { art: this.artOf(c.id, c.art_slot_ids)! } : {}),
       bio: [this.text(c.bio), this.text(c.motivation)].filter(Boolean).join(isZh(this.lang) ? "" : " "),
+      ...(this.storybookOf(c.storybook) ? { storybook: this.storybookOf(c.storybook) } : {}),
     };
   }
 
@@ -334,10 +344,15 @@ class Compiler {
     });
     const entryLoc = this.pack.manifest.entry.location;
     const bg = this.t.locations.find((l) => l.id === entryLoc)?.bg_art_slot ?? `${entryLoc}.scene_bg`;
+    const wrapBeat = this.t.beats.find((b) => b.wrap) ?? [...this.t.beats].filter((b) => b.kind === "resolution" && !b.optional).sort((a, b) => a.order - b.order).at(-1);
+    const wrapScene = wrapBeat ? this.t.scenes.find((s) => s.beat_id === wrapBeat.id) : undefined;
+    const wrapLocal = wrapScene?.nodes.find((n) => n.kind === "end") ?? wrapScene?.nodes.find((n) => n.id === "outro");
+    const wrapNode = wrapScene && wrapLocal ? nodeId(wrapScene.id, wrapLocal.id) : undefined;
     return {
       id: chapterId(this.pack),
       title: this.text(this.pack.manifest.chapter?.title ?? this.pack.manifest.title),
       ...(entryNode ? { entry_node: entryNode } : {}),
+      ...(wrapNode ? { wrap_node: wrapNode } : {}),
       map: { size: [1280, 720], spawn: [640, 600], background: bg, background_color: "#2b2230", hotspots },
     };
   }

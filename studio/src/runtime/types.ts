@@ -175,6 +175,8 @@ export interface RtCharacter {
   values?: { good_evil?: number; law_chaos?: number };
   art?: Record<string, string>;
   bio?: string;
+  /** Protagonist-POV intros by story stage (storybook-log-ui). Extra field; schema allows it. */
+  storybook?: { stage: "meet" | "party" | "climax" | "wrap"; text: string; requires?: RtReq[] }[];
   srd?: string;
   spells?: string[];
   spell_slots?: Record<string, number>;
@@ -197,6 +199,8 @@ export interface RtChapter {
   id: string;
   title?: string;
   entry_node?: string;
+  /** End node of the wrap-up beat. PACA-94 runtime wrap reads this; Studio only emits it. */
+  wrap_node?: string;
   next_chapter?: string;
   map?: {
     size?: [number, number];

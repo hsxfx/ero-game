@@ -8,6 +8,7 @@ import { strings } from "../../i18n/strings";
 import { hashString } from "../../core/rng";
 import { shopLines } from "../../core/items";
 import { irSceneShape, shapeKey, type MenuKind } from "../../chain/prior";
+import { buildArcBoard } from "../../core/arcs";
 
 const and = (...cs: (Condition | undefined)[]): Condition | undefined => {
   const list = cs.filter((c): c is Condition => !!c);
@@ -49,7 +50,7 @@ export const stubScene: SlotGenerator<"scene"> = {
 
     // Intro, with per-path tellings of the same beat.
     const introText = `${beat.summary}`;
-    const greetOrHub = npc ? "greet" : hub;
+    const greetOrHub = npc && !beat.wrap ? "greet" : hub;
     const routed = [
       ...beat.variants.filter((v) => v.requires).map((v, k) => ({ v, id: `intro_if${k}` })),
       ...beat.variants.filter((v) => !v.requires && v.path !== "neutral").map((v) => ({ v, id: `intro_${v.path}` })),
@@ -72,7 +73,7 @@ export const stubScene: SlotGenerator<"scene"> = {
     } else {
       nodes.push({ id: "intro", kind: "line", speaker: "narrator", text: introText, next: { node: greetOrHub } });
     }
-    if (npc) {
+    if (npc && !beat.wrap) {
       const n = ctx.canon.get("npcs", npc) ?? ctx.canon.get("companions", npc);
       const lines = (n?.voice.sample_lines ?? []).map((l) => textOf(l, lang)).filter(Boolean);
       nodes.push({
@@ -254,8 +255,11 @@ export const stubScene: SlotGenerator<"scene"> = {
       ...beat.flags.map((f): Effect => ({ op: "flag", flag: f, value: true })),
       ...(beat.rewards ?? []).map((w): Effect => (w.item ? { op: "item", item: w.item, count: w.count ?? 1 } : { op: "gold", delta: w.gold ?? 0 })),
     ];
-    nodes.push(r.final
-      ? { id: "outro", kind: "end", text: fresh(S.chapterRests, beat.order), effects: outroEffects }
+    const wrapCast = beat.wrap || r.final
+      ? buildArcBoard(ctx.sheet).arcs.map((a) => a.name).filter(Boolean)
+      : [];
+    nodes.push(r.final || beat.wrap
+      ? { id: "outro", kind: "end", text: wrapCast.length ? S.wrapRecap(wrapCast, beat.order) : fresh(S.chapterRests, beat.order), effects: outroEffects }
       : {
         id: "outro", kind: "line", speaker: "narrator",
         text: r.next_scene_id ? fresh((i) => S.outroMore(nameOf(ctx, loc), i), beat.order) : fresh((i) => S.outroDone(nameOf(ctx, loc), i), beat.order),

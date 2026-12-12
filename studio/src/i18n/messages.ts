@@ -25,7 +25,7 @@ export const L = (zh: string, en: string): string => (current === "en" ? en : zh
 export const RULE_ZH: Record<string, string> = {
   ai_speak: "AI 套话", prose_qa: "AI 套话", flat_narration: "流水账", tag_dump: "正文露出数值或标签", run_on: "流水句",
   generic_outcome: "空泛结果", stanceless_choice: "选项没有立场", thin: "正文太薄", cliche: "空泛比喻", exposition: "总结式交代",
-  consent_cue: "正文缺少征询", veiled: "含糊带过", crude: "粗口", unclear: "没写清楚", name_repeat: "名字重复", success_template: "正文模板重复", templated_exit: "退出选项模板化",
+  consent_cue: "正文缺少征询", veiled: "含糊带过", crude: "粗口", unclear: "没写清楚", clear: "动作写不清", male_partner: "男性恋爱对象", name_repeat: "名字重复", success_template: "正文模板重复", templated_exit: "退出选项模板化",
   alternate_mismatch: "替代选项与场景不符", minor: "疑似未成年", non_consent: "非自愿内容", elf_pc: "主角写成了精灵",
   missing: "缺少文本", chars: "超出长度",
 };
@@ -226,6 +226,12 @@ const TEMPLATES: Rule[] = [
   r(/^review tags (.+): the partner must knowingly and freely agree to the sex itself$/, (m) => `请复核标签 ${m[1]}：对方必须清楚且自愿地同意发生关系`),
   r(/^age (.+); every character must be an adult$/, (m) => `年龄 ${m[1] === "missing" ? "缺失" : m[1]}；所有角色都必须是成年人`),
   r(/^Nothing to import: expected an outline, a beat sheet, a Studio pack \(_studio\/\) or a studio\/ source tree$/, () => "没有可导入的内容：需要大纲、节拍表、Studio 导出包（_studio/）或 studio/ 源目录"),
+  r(/^generated packs need a wrap beat \(resolution with wrap: true\) so the chapter does not cut off mid-thread$/, () => "生成的内容包需要一节收束节拍（resolution 且 wrap: true），避免章节在线头中途切断"),
+  r(/^outline continues (.+) but the parent pack was not loaded; characters and flags were not carried$/, (m) => `大纲继承 ${m[1]}，但没有载入上一章，角色和旗标没有带过来`),
+  r(/^continues (.+) but carried no characters$/, (m) => `继承 ${m[1]} 却没有带上任何角色`),
+  r(/^carried character (.+) is missing from the pack$/, (m) => `继承角色 ${m[1]} 不在内容包里`),
+  r(/^party member (.+) is not a carried companion$/, (m) => `队伍成员 ${m[1]} 不是继承的同伴`),
+  r(/^(\S+) participants male_partner: (.+)$/, (m) => `${m[1]} 对象是男性（${m[2]}）；恋爱与情事仅限成年女性`),
   // ---- compile notes ----
   r(/^encounter on_flee is not supported by the runtime; fleeing is handled by combat rules$/, () => "运行时不支持遭遇的 on_flee，逃跑由战斗规则处理"),
   r(/^switch nodes compile to dialogue nodes whose single visible choice is picked by requirements \(hidden_if_locked\)$/, () => "switch 节点编译为对话节点，由条件选出唯一可见的选项（hidden_if_locked）"),
@@ -314,6 +320,7 @@ const PREFIXES: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^balance: /, () => "战斗平衡："],
   [/^language: (\S+) /, (m) => `语言：${m[1]} `],
   [/^playtime: /, () => "游玩时长："],
+  [/^carryover: /, () => "继承："],
 ];
 
 function localizeBody(msg: string): string {
@@ -371,6 +378,7 @@ const ALLOWED_WORDS = new Set([
   "role", "accept", "refuse", "alternate", "heroic", "evil", "neutral", "grey", "human", "true", "false", "group", "key", "kind", "pc", "hp",
   "flag", "value", "party", "with", "observers", "exhibition", "discreet", "observed", "switch", "modifier", "exclusive", "seen", "add", "moral", "axis",
   "effects", "manifest", "characters", "continues", "studio", "check", "dialogue", "side",
+  "wrap", "meet", "party", "climax", "storybook",
   "terrain", "save", "bark", "attack", "hazard", "heal", "withdraw",
   "object", "string", "number", "integer", "boolean", "array", "null",
 ]);

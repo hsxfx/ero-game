@@ -1,0 +1,104 @@
+{
+  "schema": "ero-studio.arcs/1",
+  "pack_id": "ch_studio_dogfood_ch04_side",
+  "arcs": [
+    {
+      "id": "arc_ose",
+      "subject": "ose",
+      "name": "「守灯人」欧丝",
+      "kind": "romance",
+      "beat_ids": [
+        "b01",
+        "side_01",
+        "b02"
+      ],
+      "beats": [
+        {
+          "beat_id": "b01",
+          "order": 0,
+          "kind": "hook",
+          "title": "熄灭的灯塔",
+          "role": "lead"
+        },
+        {
+          "beat_id": "side_01",
+          "order": 1,
+          "kind": "side",
+          "title": "「守灯人」欧丝的私事",
+          "role": "lead"
+        },
+        {
+          "beat_id": "b02",
+          "order": 2,
+          "kind": "side",
+          "title": "欧丝的骰子",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "id": "arc_wren",
+      "subject": "wren",
+      "name": "葳恩",
+      "kind": "romance",
+      "beat_ids": [
+        "b01",
+        "b05"
+      ],
+      "beats": [
+        {
+          "beat_id": "b01",
+          "order": 0,
+          "kind": "hook",
+          "title": "熄灭的灯塔",
+          "role": "lead"
+        },
+        {
+          "beat_id": "b05",
+          "order": 5,
+          "kind": "resolution",
+          "title": "灯又亮了",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "id": "arc_nyx",
+      "subject": "nyx",
+      "name": "妮克丝",
+      "kind": "romance",
+      "beat_ids": [
+        "b04"
+      ],
+      "beats": [
+        {
+          "beat_id": "b04",
+          "order": 4,
+          "kind": "side",
+          "title": "妮克丝的条件",
+          "role": "lead"
+        }
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "beat_id": "b01",
+      "title": "熄灭的灯塔",
+      "subjects": [
+        "ose",
+        "wren"
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "a": "ose",
+      "b": "wren",
+      "beat_ids": [
+        "b01"
+      ],
+      "share": 1
+    }
+  ]
+}

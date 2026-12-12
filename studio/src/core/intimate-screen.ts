@@ -1,4 +1,5 @@
 import type { IntimateKind } from "../i18n/strings";
+import type { NsfwFraming } from "../ir/types";
 
 /**
  * Intimate-prose screens on top of `llm/screen.ts#screenProse` (AI-speak): stock romance metaphors
@@ -15,6 +16,7 @@ export interface IntimateScene {
   textOnly: boolean;
   /** CG caption (art slot notes or description) the prose must out-detail. */
   caption?: string;
+  framing?: NsfwFraming;
 }
 
 export const CLICHES_ZH = [
@@ -53,10 +55,11 @@ export const VEILED_ZH: [RegExp, string][] = [
   [/(再|已)?不(再)?是从前|不言而喻|无需多言|不必多说|一切尽在|夜色一下子变得很长/, "含糊收束"],
   [/尽了兴|胡闹|折腾了?(一夜|半夜|一晚)|该做的事|成年人的事|大人的事|那种事/, "用代称略过了亲密本身"],
   [/换成了(她|他)自己/, "「换成了她自己」是哑谜"],
+  [/心照不宣地关上/, "「心照不宣地关上」跳过了正文"],
 ];
 export const CRUDE_ZH = /鸡巴|肉棒|小穴|骚穴|淫水|浪叫|操(你|她|我)|干(死|翻)|贱(货|人)|母狗|骚货|爽死/g;
 /** Plainly named bodies and acts (literary words, no slang). */
-export const CLEAR_ZH = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|坐了?下去|骑(在|上)|跨坐|握住(你|她)的|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)|握住(你|她)|解开(你的|她的)?裤子|裤子里/g;
+export const CLEAR_ZH = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|把你吃进去|坐了?下(去|来)|骑(在|上)|跨坐|握住(你|她)的|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)|握住(你|她)|解开(你的|她的)?裤子|裤子里/g;
 export const clearCount = (t: string) => new Set(t.match(CLEAR_ZH) ?? []).size;
 const VEILED_EN = [/\bthe rest (is|was) (left )?(unsaid|implied)\b/i, /\bwhat happened next\b/i, /\bnothing (was|would be) the same\b/i, /\bthe night (grew|was) long\b/i];
 const CLEAR_EN = /\b(naked|undress\w*|breasts?|nipples?|thighs?|legs around|wet|hard|inside her|thrust\w*|climax\w*|c[oa]me|orgasm|straddl\w*|rides? you|mouth)\b/gi;
@@ -110,12 +113,25 @@ export function screenIntimate(text: string, role: IntimateRole, scene: Intimate
   return hits;
 }
 
+/** Warm vs dark-but-consensual: what the prose is allowed to do. */
+export function framingBrief(language: string, framing: NsfwFraming): string {
+  if (isZh(language)) {
+    return framing === "dark"
+      ? "基调 dark（双方自愿）：权柄、交换、操控可以写进床第，但她仍会问、你仍可停；恶行（威胁、偷、背叛）留在床外，不要把残忍写成情事。"
+      : "基调 warm：互相靠近、事后温存；她问、你答，谁先伸手都写清楚。";
+  }
+  return framing === "dark"
+    ? "Framing dark (still consensual): leverage and control may colour the scene, but she asks and you can stop. Villainy (threats, theft, betrayal) stays off the bed."
+    : "Framing warm: mutual approach and aftercare; she asks, you answer, and who reaches first is on the page.";
+}
+
 /** Writing brief for model calls on intimate beats; `screenIntimate` enforces the checkable parts. */
-export function intimateBrief(language: string, kind: IntimateKind, textOnly: boolean): string {
+export function intimateBrief(language: string, kind: IntimateKind, textOnly: boolean, framing: NsfwFraming = "warm"): string {
   const f = (isZh(language) ? PROSE_FLOOR.zh : PROSE_FLOOR.en)[textOnly ? "textOnly" : "withCg"];
   if (isZh(language)) {
     return [
       `Intimate beat (scene kind: ${kind}). Rules for the adult-flagged texts (hard, screened):`,
+      framingBrief(language, framing),
       `- outcomes.success.text 是这一场的正文，${textOnly ? "没有 CG，文字要独自撑起画面" : "有 CG，但文字要比 CG 说明更细"}：至少 ${f.chars} 字、${f.sentences} 句，写到至少 ${f.senses} 种感官（触感／光影／声音／气味），只写这两个人、这个地点才有的细节。`,
       "- 写出对方在询问或等你回应（如「可以吗？」、等你点头、「你要是想走，我也不拦」），双方都清醒、都情愿。",
       "- 用具体动作推进：谁先伸手、碰到哪里、对方怎么回应、事后留下什么痕迹；不写「你感到很幸福」「气氛变得暧昧」「共度良宵」这类总结。",
@@ -126,6 +142,7 @@ export function intimateBrief(language: string, kind: IntimateKind, textOnly: bo
   }
   return [
     `Intimate beat (scene kind: ${kind}). Rules for adult-flagged texts (hard, screened):`,
+    framingBrief(language, framing),
     `- outcomes.success.text carries the scene${textOnly ? " with no CG" : ", finer than its CG caption"}: at least ${f.chars} words, ${f.sentences} sentences, ${f.senses} senses (touch, light, sound, smell), details only this pair in this place would have.`,
     "- Show the partner asking or waiting for your answer; both clearly willing.",
     "- Concrete actions, no summaries, no stock metaphors (waves of desire, melting into each other).",

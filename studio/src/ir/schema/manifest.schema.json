@@ -332,6 +332,7 @@
       "additionalProperties": false,
       "properties": {
         "from_pack": { "$ref": "common.schema.json#/$defs/id" },
+        "source": { "type": "string", "description": "Outline path of the parent pack; kept when the parent was not loaded so export can fail closed." },
         "characters": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } },
         "flags": {
           "type": "array",

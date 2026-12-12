@@ -42,7 +42,7 @@ export const VEILED = [
 // Gutter slang and web-novel porn diction: keep the language literary.
 export const CRUDE = /鸡巴|肉棒|小穴|骚穴|淫水|浪叫|操(你|她|我)|干(死|翻)|贱(货|人)|母狗|骚货|爽死/;
 // What a reader must be able to see: bodies and acts named plainly.
-export const CLEAR = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|坐了?下去|骑(在|上)|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)/g;
+export const CLEAR = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|把你吃进去|坐了?下(去|来)|骑(在|上)|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)/g;
 const SOFTENERS = /轻轻|缓缓|慢慢|微微|淡淡|静静/g;
 
 export function clearHits(lines) {

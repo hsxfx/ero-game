@@ -2634,6 +2634,23 @@
     "bio": {
      "type": "string"
     },
+    "storybook": {
+     "type": "array",
+     "description": "Protagonist-POV character intros that change by story stage (meet, party, climax, wrap).",
+     "items": {
+      "type": "object",
+      "required": ["stage", "text"],
+      "additionalProperties": false,
+      "properties": {
+       "stage": { "enum": ["meet", "party", "climax", "wrap"] },
+       "text": { "type": "string" },
+       "requires": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/requirement" }
+       }
+      }
+     }
+    },
     "srd": {
      "type": "string"
     },
@@ -2915,6 +2932,10 @@
     },
     "entry_node": {
      "type": "string"
+    },
+    "wrap_node": {
+     "type": "string",
+     "description": "End node of the chapter wrap-up beat. Studio emits this; the wrap UI reads it."
     },
     "next_chapter": {
      "type": "string"

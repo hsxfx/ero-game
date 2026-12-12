@@ -100,6 +100,10 @@
           "type": "string",
           "description": "Author notes; never shown to players."
         },
+        "wrap": {
+          "type": "boolean",
+          "description": "Chapter wrap-up beat. Generated packs require one; compiled to chapters[].wrap_node."
+        },
         "provenance": {
           "$ref": "common.schema.json#/$defs/provenance"
         },

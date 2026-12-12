@@ -1,11 +1,15 @@
 import type { IntimateKind } from "./zh-variety";
+import type { Location, NsfwFraming } from "../ir/types";
 
 /**
  * Frame for an intimate beat's success prose: the stub joins setting + the partner asking + the
  * beat's core line (`nsfwSuccess`) + aftermath, so a text-only scene is finer than a CG caption
- * (core/intimate-screen.ts#PROSE_FLOOR). Every combination clears the text-only floor.
+ * (core/intimate-screen.ts#PROSE_FLOOR). Settings follow the location's kind so a cave does not
+ * grow candles and a dock does not grow beeswax. Every combination clears the text-only floor
+ * and the clarity screen.
  */
 export interface IntimateFrame { setting: string[]; ask: string[]; after: string[] }
+export type LocKind = Location["kind"];
 
 const ASK_ZH: Record<IntimateKind, ((who: string) => string)[]> = {
   contract: [
@@ -46,14 +50,40 @@ const ASK_ZH: Record<IntimateKind, ((who: string) => string)[]> = {
   ],
 };
 
-const SETTING_ZH: ((loc: string) => string)[] = [
-  (loc) => `${loc}的灯芯噼啪响了一声，墙上两个人的影子跟着晃了晃，又挨近了些。`,
-  () => "窗外的潮声一阵紧过一阵，屋里只剩一盏快燃尽的油灯，灯罩上蒙着一层盐霜。",
-  (loc) => `${loc}里还留着白天的酒气和松脂味，炉火压得很低，只映红了半边墙。`,
-  (loc) => `雨点敲着${loc}的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。`,
-  (loc) => `夜里的${loc}很静，檐下的灯笼还亮着，远处有人收摊，木板一块块合上的声音传得很远。`,
-  (loc) => `${loc}里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。`,
-];
+/** Location-typed settings: interior lamps vs exterior tide vs dungeon drip. */
+const SETTING_ZH: Record<LocKind, ((loc: string) => string)[]> = {
+  interior: [
+    (loc) => `${loc}的灯芯噼啪响了一声，墙上两个人的影子跟着晃了晃，又挨近了些。`,
+    (loc) => `${loc}里还留着白天的酒气和松脂味，炉火压得很低，只映红了半边墙。`,
+    (loc) => `${loc}里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。`,
+    (loc) => `雨点敲着${loc}的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。`,
+    (loc) => `${loc}的门闩刚落下，过道里脚步声远了，只剩梁上老鼠轻跑。`,
+    (loc) => `${loc}角落那张旧桌还温着一壶酒，木纹里沁着去年的渍。`,
+    (loc) => `${loc}的窗纸被风鼓起来又瘪下去，灯焰斜了斜，又立直。`,
+    (loc) => `${loc}地面铺着干芦苇，踩上去沙沙响，像有人怕惊醒外头。`,
+  ],
+  exterior: [
+    (loc) => `${loc}的潮声一阵紧过一阵，栈板被打湿，灯笼在盐风里晃。`,
+    (loc) => `夜里的${loc}很静，檐下的灯笼还亮着，远处有人收摊，木板一块块合上的声音传得很远。`,
+    (loc) => `${loc}的栏杆上结了一层盐霜，风把你们的衣角吹到一起。`,
+    (loc) => `${loc}的水面把远处一点灯火揉碎了，脚下的木板还在渗水。`,
+  ],
+  district: [
+    (loc) => `${loc}的巷子里还飘着摊位收起来的香料味，布帘一放，人声立刻远了。`,
+    (loc) => `${loc}尽头那盏灯笼被风吹得来回晃，布幌子拍在墙上，一下一下。`,
+    (loc) => `${loc}的石阶还留着白天的油渍，你们挤在两摊之间，谁也看不见。`,
+  ],
+  wilderness: [
+    (loc) => `${loc}的苔藓踩上去很软，远处有一声狼嚎，近处只有你们的呼吸。`,
+    (loc) => `${loc}的蕨叶刮过小腿，夜露顺着叶尖滴在你手背上。`,
+    (loc) => `${loc}没有路灯，只有你随身那一点火折子，把${loc}的树干照出一块暖色。`,
+  ],
+  dungeon: [
+    (loc) => `${loc}的石壁在滴水，每滴都响在空处，空气里全是盐和朽木的味道。`,
+    (loc) => `${loc}里潮气贴着皮肤，船骨或者梁木在暗处咯吱一声。`,
+    (loc) => `${loc}没有窗，只有缝里渗进来的一点光，照见地上一层细盐。`,
+  ],
+};
 
 const AFTER_ZH: ((who: string) => string)[] = [
   (who) => `天快亮时，${who}裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。`,
@@ -72,22 +102,37 @@ const ASK_EN: Record<IntimateKind, ((who: string) => string)[]> = {
   care: [(who) => `${who} turns you around and tests the pressure on your shoulder: "Tell me if it hurts."`, (who) => `Steam rises; ${who} wrings out the cloth, lays it warm on your shoulder, and asks if you want it hotter.`],
   control: [(who) => `${who} lifts your chin and asks, "Tonight you follow my rules. Say the word and I stop. Yes?" You nod.`, (who) => `${who} holds your wrists together without force and asks, "Is this all right?"`],
 };
-const SETTING_EN: ((loc: string) => string)[] = [
-  (loc) => `The lamp in ${loc} gutters and the shadows on the wall sway with it.`,
-  (loc) => `Rain ticks on the roof of ${loc}; the fire is banked low and smells of pine.`,
-  () => "Outside, the tide hushes in and out; one candle is left burning.",
-];
+const SETTING_EN: Record<LocKind, ((loc: string) => string)[]> = {
+  interior: [(loc) => `The lamp in ${loc} gutters and the shadows on the wall sway with it.`, (loc) => `Rain ticks on the roof of ${loc}; the fire is banked low and smells of pine.`],
+  exterior: [(loc) => `Tide hushes against ${loc}; lanterns rock in the salt wind.`, (loc) => `The boards of ${loc} are wet; a far stall is being shut, plank by plank.`],
+  district: [(loc) => `Spice from the packed stalls still hangs in ${loc}; a curtain drops and the noise falls away.`],
+  wilderness: [(loc) => `Moss underfoot in ${loc}; a wolf calls far off, and only your breath is close.`],
+  dungeon: [(loc) => `${loc} drips. Salt and rotten timber. No window, just a seam of light.`],
+};
 const AFTER_EN: ((who: string) => string)[] = [
   (who) => `Near dawn ${who} falls asleep in your cloak, breathing softly.`,
   (who) => `When the oil runs out, ${who} counts your heartbeat aloud in the dark.`,
   (who) => `${who} leaves the scent of soap on the pillow and is already lacing boots by the window.`,
 ];
 
-/** `who` names the partner in full; `later` is the bare name or pronoun used after the first mention. */
-export function intimateFrame(lang: string, kind: IntimateKind, who: string, later: string, loc: string): IntimateFrame {
+const pool = <T>(m: Record<LocKind, T[]>, k: LocKind | undefined): T[] => m[k ?? "interior"] ?? m.interior;
+
+/**
+ * Setting / ask / after pools for one beat. `locKind` picks the setting (candles stay indoors;
+ * salt and drip stay in wrecks). `framing` is reserved for callers that already chose the ask kind.
+ */
+export function intimateFrame(
+  lang: string,
+  kind: IntimateKind,
+  who: string,
+  later: string,
+  loc: string,
+  locKind: LocKind = "interior",
+  _framing: NsfwFraming = "warm",
+): IntimateFrame {
   const zh = lang.toLowerCase().startsWith("zh");
   return {
-    setting: (zh ? SETTING_ZH : SETTING_EN).map((f) => f(loc)),
+    setting: pool(zh ? SETTING_ZH : SETTING_EN, locKind).map((f) => f(loc)),
     ask: (zh ? ASK_ZH : ASK_EN)[kind].map((f) => f(who)),
     after: (zh ? AFTER_ZH : AFTER_EN).map((f) => f(later)),
   };

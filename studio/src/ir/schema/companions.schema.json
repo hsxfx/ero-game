@@ -107,6 +107,7 @@
         "relationship_id": { "$ref": "common.schema.json#/$defs/id", "description": "PC↔companion relationship track." },
         "art_slot_ids": { "$ref": "common.schema.json#/$defs/artSlotRefList" },
         "nsfw_prefs": { "type": "array", "items": { "type": "string" } },
+        "storybook": { "$ref": "common.schema.json#/$defs/storybookIntros" },
         "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
       }
     }

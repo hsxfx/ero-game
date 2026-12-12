@@ -862,6 +862,20 @@
           }
         }
       }
+    },
+    "storybookIntros": {
+      "description": "Protagonist-POV character intros that change by story stage. Compiled onto characters[].storybook.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "stage": { "enum": ["meet", "party", "climax", "wrap"] },
+          "text": { "$ref": "#/$defs/text" },
+          "requires": { "$ref": "#/$defs/condition" }
+        }
+      }
     }
   }
 }

@@ -27,12 +27,13 @@ describe("live Grok replay: 30-minute dogfood, run 1", () => {
       const best = Math.max(...valid.map((c) => c.scores.novelty!));
       expect([s.key, s.candidates[s.chosen]!.scores.novelty]).toEqual([s.key, best]);
     }
-    // c0 and c1 copied sc_b04's drafts as the stub wrote them at recording time; c2 rewrote them.
-    // The stub's pools have grown since, so the copies only partly match today's drafts.
-    const [c0, c1, c2] = slot("scene:sc_b04").candidates.map((c) => c.scores.novelty!);
-    expect(c2).toBe(1);
-    expect(Math.max(c0!, c1!)).toBeLessThan(0.75);
-    expect(slot("scene:sc_b04").chosen).toBe(2);
+    // Wrap scenes always use the stub (PACA-94 contract); they have no writer draft_copy / novelty.
+    const wrapBeat = res.pack.tables.beats.find((b) => b.wrap);
+    const wrapSlot = res.trace.find((s) => s.kind === "scene" && s.beat_id === wrapBeat?.id);
+    expect(wrapSlot?.generator).toMatch(/stub/);
+    // c2 rewrote sc_b03 at recording time. Pick the best rewritten candidate.
+    const b03 = slot("scene:sc_b03");
+    expect(b03.candidates[b03.chosen]!.scores.novelty).toBe(Math.max(...b03.candidates.filter((c) => c.valid).map((c) => c.scores.novelty ?? 0)));
     expect(slot("scene:sc_b01").chosen).not.toBe(0);
     expect(slot("branch:br_b01_0_evil").chosen).not.toBe(0);
 

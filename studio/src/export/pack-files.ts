@@ -1,6 +1,8 @@
 import { strToU8, zipSync } from "fflate";
 import { isZh } from "../i18n/strings";
 import { balanceErrors, balanceReport, type BalanceStat } from "./balance";
+import { attachStudioContracts } from "../core/studio-contracts";
+import { carryoverErrors } from "./carryover";
 import { intimateProseQa, intimateQa } from "./intimate-qa";
 import { estimatePack, type PlaytimeEstimate } from "../core/playtime";
 import { languageGate } from "./language-gate";
@@ -119,6 +121,9 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   for (const [path, value] of Object.entries(docs)) files[path] = canonicalJson(value);
   files["ATTRIBUTION.md"] = SRD_ATTRIBUTION;
   files[`${STUDIO_DIR}/model.json`] = canonicalJson(studioModel(pack));
+  const contracts = attachStudioContracts(pack);
+  files[`${STUDIO_DIR}/arcs.json`] = canonicalJson(contracts.arcs);
+  files[`${STUDIO_DIR}/storybook.json`] = canonicalJson(contracts.storybook);
   if (opts.beatSheet) files[`${STUDIO_DIR}/beat_sheet.json`] = canonicalJson(opts.beatSheet);
   if (pending.length) files[PENDING_ART_FILE] = canonicalJson({ slots: pending });
 
@@ -128,6 +133,7 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
   // Shipped packs are zh-CN; other languages are dev fixtures, where the QA findings only warn.
   const qa = intimateQa(pack, art.slots);
   const qaBlocks = isZh(pack.manifest.language);
+  const carry = carryoverErrors(pack);
   const balance = balanceReport(pack, runtime);
   const unbalanced = balanceErrors(balance);
   const estimate = estimatePack(pack);
@@ -136,8 +142,8 @@ export function packToFiles(pack: Pack, opts: ExportOptions = {}): ExportResult 
     ? [`playtime: 预计约 ${estimate.minutes} 分钟，低于目标 ${target} 分钟（检定 ${estimate.parts.checks}、战斗 ${estimate.parts.fights}、亲密 ${estimate.parts.intimate}、场景 ${estimate.parts.scenes}）`]
     : [];
   const report: RuntimeReport = {
-    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0) && unbalanced.length === 0 && short.length === 0,
-    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short],
+    ok: schemaErrors.length === 0 && semantic.ok && foreign.length === 0 && (!qaBlocks || qa.length === 0) && unbalanced.length === 0 && short.length === 0 && carry.length === 0,
+    errors: [...schemaErrors.map((e) => `schema: ${e}`), ...semantic.errors, ...foreign, ...(qaBlocks ? qa : []), ...unbalanced, ...short, ...carry],
     warnings: [...semantic.warnings, ...(qaBlocks ? [] : qa)],
   };
   return { files, runtime, notes, report, style: [...styleReport(pack), ...crossChapterReport(runtime, opts.prior ?? []), ...intimateProseQa(pack, art.slots).warnings, ...writerRewriteReport(opts.trace ?? [])], balance, playtime: { ...estimate, ...(target ? { target } : {}) } };

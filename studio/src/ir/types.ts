@@ -105,6 +105,8 @@ export interface Beat {
   requires?: Condition;
   sets_flags?: Id[];
   notes?: string;
+  /** Last main beat: chapter wrap-up. Compiled to chapters[].wrap_node. */
+  wrap?: boolean;
   provenance?: Provenance;
 }
 
@@ -147,7 +149,17 @@ export interface Npc {
   attitude?: "hostile" | "unfriendly" | "indifferent" | "friendly" | "helpful";
   art_slot_ids?: Id[];
   nsfw_prefs?: string[];
+  /** Protagonist-POV intros that change by story stage (storybook-log-ui sibling). */
+  storybook?: StorybookIntro[];
   provenance?: Provenance;
+}
+
+export type StorybookStage = "meet" | "party" | "climax" | "wrap";
+
+export interface StorybookIntro {
+  stage: StorybookStage;
+  text: Text;
+  requires?: Condition;
 }
 
 export type DamageType =
@@ -210,6 +222,8 @@ export interface Companion {
   relationship_id?: Id;
   art_slot_ids?: Id[];
   nsfw_prefs?: string[];
+  /** Protagonist-POV intros that change by story stage (storybook-log-ui sibling). */
+  storybook?: StorybookIntro[];
   provenance?: Provenance;
 }
 
@@ -652,6 +666,8 @@ export interface Manifest {
   /** Previous chapter this pack continues: carried characters, flags and starting party. */
   continues?: {
     from_pack: Id;
+    /** Outline path of the parent pack; kept when the parent was not loaded so export can fail closed. */
+    source?: string;
     characters: Id[];
     flags: { id: Id; default: unknown }[];
     party: Id[];
@@ -679,6 +695,11 @@ export interface Pack {
   art_style?: string;
   /** branches.json `groups`. */
   branch_groups: BranchGroup[];
+  /** `_studio/` sidecars the runtime ignores (arc board, storybook). Shapes live in core/arcs.ts and core/storybook.ts. */
+  studio?: {
+    arcs?: { schema: string; pack_id: string; arcs: unknown[]; crossings: unknown[]; overlaps: unknown[] };
+    storybook?: { schema: string; pack_id: string; pov: "pc"; language: string; entries: unknown[] };
+  };
 }
 
 /** Where each table lives inside a pack folder. */

@@ -185,7 +185,7 @@
       },
       "flags": {
         "path": "flags.json",
-        "count": 97
+        "count": 103
       },
       "relationships": {
         "path": "relationships.json",
@@ -216,6 +216,7 @@
     "attribution": "ATTRIBUTION.md",
     "continues": {
       "from_pack": "ch04_sunken_bell",
+      "source": "../ch04_sunken_bell",
       "characters": [
         "pc_default",
         "wren",
@@ -1203,7 +1204,8 @@
         ],
         "sets_flags": [
           "b05_done"
-        ]
+        ],
+        "wrap": true
       }
     ],
     "bestiary": [
@@ -1292,7 +1294,7 @@
           {
             "companion": "wren",
             "delta": 1,
-            "line": "葳恩点点头：「换我也会这么做。」"
+            "line": "葳恩冲你竖了竖拇指，没多说什么。"
           },
           {
             "companion": "lyria",
@@ -1302,22 +1304,22 @@
           {
             "companion": "brom",
             "delta": 1,
-            "line": "布洛姆·霍尔特点点头：「换我也会这么做。」"
+            "line": "布洛姆·霍尔特嘴角动了动，难得没跟你抬杠。"
           },
           {
             "companion": "aldina",
             "delta": 1,
-            "line": "阿尔蒂娜点点头：「换我也会这么做。」"
+            "line": "阿尔蒂娜嘴角动了动，难得没跟你抬杠。"
           },
           {
             "companion": "nyx",
             "delta": 1,
-            "line": "妮克丝点点头：「换我也会这么做。」"
+            "line": "妮克丝松了口气：「我还担心你会选另一边。」"
           },
           {
             "companion": "ivette",
             "delta": 1,
-            "line": "伊薇特·罗安点点头：「换我也会这么做。」"
+            "line": "伊薇特·罗安松了口气：「我还担心你会选另一边。」"
           }
         ],
         "provenance": {
@@ -1325,7 +1327,7 @@
           "version": "0.1.0",
           "seed": "1/branch:br_b03_0_heroic/c0",
           "score": 1,
-          "hash": "05016c88238cc49a"
+          "hash": "b36a4b0bcf904e1d"
         }
       },
       {
@@ -1367,27 +1369,27 @@
           {
             "companion": "wren",
             "delta": -1,
-            "line": "葳恩皱起眉：「这笔账我记下了。」"
+            "line": "葳恩一言不发地走到队伍最后面去了。"
           },
           {
             "companion": "lyria",
             "delta": -1,
-            "line": "莉瑞娅皱起眉：「这笔账我记下了。」"
+            "line": "莉瑞娅看了你很久：「我以为你不是这种人。」"
           },
           {
             "companion": "brom",
             "delta": -1,
-            "line": "布洛姆·霍尔特皱起眉：「这笔账我记下了。」"
+            "line": "布洛姆·霍尔特一言不发地走到队伍最后面去了。"
           },
           {
             "companion": "aldina",
             "delta": -1,
-            "line": "阿尔蒂娜皱起眉：「这笔账我记下了。」"
+            "line": "阿尔蒂娜一言不发地走到队伍最后面去了。"
           },
           {
             "companion": "nyx",
             "delta": -1,
-            "line": "妮克丝皱起眉：「这笔账我记下了。」"
+            "line": "妮克丝看了你很久：「我以为你不是这种人。」"
           },
           {
             "companion": "ivette",
@@ -1399,8 +1401,8 @@
           "generator": "stub.branch",
           "version": "0.1.0",
           "seed": "1/branch:br_b03_0_evil/c0",
-          "score": 0.973,
-          "hash": "6e82c0a450c6c71d"
+          "score": 0.986,
+          "hash": "d22f529f388b65c5"
         }
       }
     ],
@@ -2426,8 +2428,34 @@
           "version": "0.1.0",
           "seed": "1/companion:wren/c0",
           "score": 1,
-          "hash": "9a77a3f66c6566dc"
-        }
+          "hash": "35605715aa72f13a"
+        },
+        "storybook": [
+          {
+            "stage": "meet",
+            "text": "你第一次看见她——葳恩。当时你还不知道这一章会把你们绑在同一条线上。",
+            "requires": {
+              "flag": "b01_done",
+              "eq": true
+            }
+          },
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听葳恩兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_wren",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了葳恩一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       },
       {
         "id": "lyria",
@@ -2531,8 +2559,26 @@
           "version": "0.1.0",
           "seed": "1/companion:lyria/c0",
           "score": 0.988,
-          "hash": "1f3d0ad45dd48315"
-        }
+          "hash": "0301937e66c6c3b6"
+        },
+        "storybook": [
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听莉瑞娅兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_lyria",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了莉瑞娅一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       },
       {
         "id": "brom",
@@ -2635,8 +2681,26 @@
           "version": "0.1.0",
           "seed": "1/companion:brom/c2",
           "score": 0.976,
-          "hash": "7685407b07e6e094"
-        }
+          "hash": "ae5e3b3d04082312"
+        },
+        "storybook": [
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听布洛姆·霍尔特兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_brom",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了布洛姆·霍尔特一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       },
       {
         "id": "aldina",
@@ -2739,8 +2803,26 @@
           "version": "0.1.0",
           "seed": "1/companion:aldina/c1",
           "score": 0.984,
-          "hash": "6288d2b1b174834e"
-        }
+          "hash": "21d7450cb41c32f7"
+        },
+        "storybook": [
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听阿尔蒂娜兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_aldina",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了阿尔蒂娜一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       },
       {
         "id": "nyx",
@@ -2865,8 +2947,34 @@
           "version": "0.1.0",
           "seed": "1/companion:nyx/c0",
           "score": 0.987,
-          "hash": "7982f500e8a617cb"
-        }
+          "hash": "c67f2f759203b0bd"
+        },
+        "storybook": [
+          {
+            "stage": "meet",
+            "text": "你第一次看见她——妮克丝。当时你还不知道这一章会把你们绑在同一条线上。",
+            "requires": {
+              "flag": "b04_done",
+              "eq": true
+            }
+          },
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听妮克丝兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_nyx",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了妮克丝一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       },
       {
         "id": "ivette",
@@ -2971,8 +3079,26 @@
           "version": "0.1.0",
           "seed": "1/companion:ivette/c0",
           "score": 0.974,
-          "hash": "718853ab73e7359c"
-        }
+          "hash": "3eb71907baba5e13"
+        },
+        "storybook": [
+          {
+            "stage": "party",
+            "text": "从她入队起，你走路都会下意识听伊薇特·罗安兵器轻响。她跟在你身边，这事已经不必再问。",
+            "requires": {
+              "flag": "recruited_ivette",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了伊薇特·罗安一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       }
     ],
     "encounters": [
@@ -3418,6 +3544,42 @@
         "scope": "campaign"
       },
       {
+        "id": "recruited_aldina",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "recruited_brom",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "recruited_ivette",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "recruited_lyria",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "recruited_nyx",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
+        "id": "recruited_wren",
+        "type": "bool",
+        "default": false,
+        "scope": "chapter"
+      },
+      {
         "id": "rel_pc_aldina_intimate",
         "type": "bool",
         "default": false,
@@ -3712,8 +3874,26 @@
           "version": "0.1.0",
           "seed": "1/npc:ose/c0",
           "score": 1,
-          "hash": "31c825acdd346962"
-        }
+          "hash": "26bd7ecd674240ee"
+        },
+        "storybook": [
+          {
+            "stage": "meet",
+            "text": "你第一次看见她——「守灯人」欧丝。当时你还不知道这一章会把你们绑在同一条线上。",
+            "requires": {
+              "flag": "b01_done",
+              "eq": true
+            }
+          },
+          {
+            "stage": "wrap",
+            "text": "这一章收束时，你在心里又看了「守灯人」欧丝一眼。有些话没说完，但她还在。",
+            "requires": {
+              "flag": "b05_done",
+              "eq": true
+            }
+          }
+        ]
       }
     ],
     "nsfw_beats": [
@@ -3739,7 +3919,7 @@
           "approaches": [
             {
               "id": "nsfw_b02_0_a",
-              "label": "欲擒故纵，偏不让「守灯人」欧丝如愿。",
+              "label": "学「守灯人」欧丝刚才的腔调说话，惹得对方又气又笑。",
               "check_id": "chk_nsfw_b02_0_a",
               "effects": [
                 {
@@ -3775,7 +3955,7 @@
         ],
         "outcomes": {
           "success": {
-            "text": "雨点敲着雾角灯塔的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」后半夜下起了雨，欧丝蜷在你怀里，睡得比谁都沉。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
+            "text": "雾角灯塔的水面把远处一点灯火揉碎了，脚下的木板还在渗水。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」欧丝把你拉到她两腿之间，褪下最后一层，扶着你进入她。她高潮时把脸埋进你肩窝。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
             "effects": [
               {
                 "op": "stat",
@@ -3800,7 +3980,7 @@
             ]
           },
           "failure": {
-            "text": "「守灯人」欧丝按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。",
+            "text": "「守灯人」欧丝把你的手放回你膝上，拍了拍：「下回吧。」",
             "effects": [
               {
                 "op": "stat",
@@ -3928,7 +4108,7 @@
           "version": "0.1.0",
           "seed": "1/nsfw_beat:nsfw_b02_0/c0",
           "score": 1,
-          "hash": "726b81b24f0e03be"
+          "hash": "ae00aee066ee6d62"
         }
       },
       {
@@ -3955,7 +4135,7 @@
           "approaches": [
             {
               "id": "nsfw_b04_0_a",
-              "label": "把条件说清楚，和妮克丝各取所需。",
+              "label": "报出你的价码，看妮克丝还不还价。",
               "check_id": "chk_nsfw_b04_0_a",
               "effects": [
                 {
@@ -3968,7 +4148,7 @@
             },
             {
               "id": "nsfw_b04_0_b",
-              "label": "顺着妮克丝的心意说下去，一步步把话题引到你要的地方。",
+              "label": "替妮克丝说出对方不敢说的心事，再提你的要求。",
               "check_id": "chk_nsfw_b04_0_b",
               "effects": [
                 {
@@ -3994,7 +4174,7 @@
         ],
         "outcomes": {
           "success": {
-            "text": "黑礁货仓里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝靠在你肩上，轻声说了句只有你听见的话。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
+            "text": "黑礁货仓没有窗，只有缝里渗进来的一点光，照见地上一层细盐。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝把你的手按在乳尖上，自己抬腰把你含进去，抽送了几下就高潮了，指甲扣进你的后背。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
             "effects": [
               {
                 "op": "stat",
@@ -4031,7 +4211,7 @@
             ]
           },
           "failure": {
-            "text": "妮克丝把你的手放回你膝上，拍了拍：「下回吧。」",
+            "text": "妮克丝别过脸去，话题被轻轻岔开了。",
             "effects": [
               {
                 "op": "stat",
@@ -4208,7 +4388,7 @@
           "version": "0.1.0",
           "seed": "1/nsfw_beat:nsfw_b04_0/c0",
           "score": 0.95,
-          "hash": "6ff9d09b63460dd1"
+          "hash": "428200219ae10805"
         }
       },
       {
@@ -4269,7 +4449,7 @@
         ],
         "outcomes": {
           "success": {
-            "text": "窗外的潮声一阵紧过一阵，屋里只剩一盏快燃尽的油灯，灯罩上蒙着一层盐霜。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」窗外的声响远了，只剩葳恩的心跳贴着你的胸口。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
+            "text": "夜里的雾角灯塔很静，檐下的灯笼还亮着，远处有人收摊，木板一块块合上的声音传得很远。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」葳恩解开扣子，把你按进她胸口，自己骑上来。抽送到后来她腿软，你射在她体内她才肯停。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
             "effects": [
               {
                 "op": "stat",
@@ -4294,7 +4474,7 @@
             ]
           },
           "failure": {
-            "text": "葳恩笑着退开半步：「你还没让我想好。」",
+            "text": "葳恩眨了眨眼：「急什么？我又不会跑。」说完便起身走了。",
             "effects": [
               {
                 "op": "stat",
@@ -4422,7 +4602,7 @@
           "version": "0.1.0",
           "seed": "1/nsfw_beat:nsfw_b05_0/c0",
           "score": 0.948,
-          "hash": "f4f77a2369df5e34"
+          "hash": "a6413b0618a665e4"
         }
       }
     ],
@@ -4708,7 +4888,7 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "「守灯人」欧丝抱着胳膊等你开口，雾角灯塔里的嘈杂像是一下子远了。",
+            "text": "「守灯人」欧丝把袖口卷到手肘，压低声音：「这里耳朵多，挑要紧的说。」",
             "choices": [
               {
                 "id": "c_chk_b01_0",
@@ -4724,7 +4904,7 @@
               },
               {
                 "id": "c_move_on",
-                "text": "朝「守灯人」欧丝点点头，起身离开雾角灯塔。",
+                "text": "替「守灯人」欧丝把门带上，自己走进外面的风里。",
                 "goto": {
                   "node": "outro"
                 }
@@ -4753,7 +4933,7 @@
             "id": "outro",
             "kind": "line",
             "speaker": "narrator",
-            "text": "雾角灯塔在你身后合上了门，夜还长。",
+            "text": "你把领子竖起来，挡住从雾角灯塔那头刮来的风。",
             "effects": [
               {
                 "op": "flag",
@@ -4771,7 +4951,7 @@
           "version": "0.1.0",
           "seed": "1/scene:sc_b01/c0",
           "score": 0.928,
-          "hash": "8ece8e10fa6b9fb1"
+          "hash": "13023106a0f82af7"
         }
       },
       {
@@ -4828,7 +5008,7 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "「守灯人」欧丝的目光落在你身上，没有催，也没有移开。",
+            "text": "「守灯人」欧丝眯起眼看了你一会儿，忽然笑了：「你不是来闲聊的。」",
             "choices": [
               {
                 "id": "c_chk_side_01_0",
@@ -4856,7 +5036,7 @@
               },
               {
                 "id": "c_move_on",
-                "text": "把「守灯人」欧丝的话记在心里，先走一步。",
+                "text": "「这话我记下了。」你对「守灯人」欧丝说完，转身就走。",
                 "goto": {
                   "node": "outro"
                 }
@@ -4903,7 +5083,7 @@
             "id": "outro",
             "kind": "line",
             "speaker": "narrator",
-            "text": "你在雾角灯塔留下的痕迹，迟早会有人发现。",
+            "text": "这一页翻过去了，可雾角灯塔的人不会忘记你。",
             "effects": [
               {
                 "op": "flag",
@@ -4921,7 +5101,7 @@
           "version": "0.1.0",
           "seed": "1/scene:sc_side_01/c0",
           "score": 0.993,
-          "hash": "b30c327dcf1a4ea5"
+          "hash": "2e39003efff4ab72"
         }
       },
       {
@@ -4962,7 +5142,7 @@
             "kind": "line",
             "speaker": "ose",
             "portrait_slot": "ose.portrait",
-            "text": "「守灯人」欧丝朝你点了点头，等你说话。",
+            "text": "「守灯人」欧丝抬眼看你，没先开口。",
             "effects": [
               {
                 "op": "flag",
@@ -4978,8 +5158,16 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "雾角灯塔里人来人往，「守灯人」欧丝却只看着你，像在掂量你的分量。",
+            "text": "「守灯人」欧丝把一枚铜币在指间翻来翻去，等你开价。",
             "choices": [
+              {
+                "id": "c_nsfw_b02_0",
+                "text": "撩拨「守灯人」欧丝",
+                "once": true,
+                "goto": {
+                  "node": "nsfw_b02_0_play"
+                }
+              },
               {
                 "id": "c_chk_b02_0",
                 "text": "[调查·难度13] 翻查线索，找出破绽",
@@ -4993,16 +5181,8 @@
                 }
               },
               {
-                "id": "c_nsfw_b02_0",
-                "text": "撩拨「守灯人」欧丝",
-                "once": true,
-                "goto": {
-                  "node": "nsfw_b02_0_play"
-                }
-              },
-              {
                 "id": "c_move_on",
-                "text": "「改天再聊。」你冲「守灯人」欧丝抬了抬下巴，转身出门。",
+                "text": "朝「守灯人」欧丝点点头，起身离开雾角灯塔。",
                 "goto": {
                   "node": "outro"
                 }
@@ -5045,7 +5225,7 @@
             "id": "nsfw_b02_0_ok",
             "kind": "line",
             "speaker": "ose",
-            "text": "雨点敲着雾角灯塔的屋檐，炉边烘着的斗篷冒出一点湿热的羊毛味。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」后半夜下起了雨，欧丝蜷在你怀里，睡得比谁都沉。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
+            "text": "雾角灯塔的水面把远处一点灯火揉碎了，脚下的木板还在渗水。「守灯人」欧丝把骰子扣进你手心：「掷吧，点数大的先开口要，点数小的可以说不。」欧丝把你拉到她两腿之间，褪下最后一层，扶着你进入她。她高潮时把脸埋进你肩窝。天快亮时，欧丝裹着你的斗篷睡着了，呼吸声很轻，一只手还攥着你的衣角。",
             "next": {
               "node": "hub"
             }
@@ -5054,7 +5234,7 @@
             "id": "nsfw_b02_0_fail",
             "kind": "line",
             "speaker": "ose",
-            "text": "「守灯人」欧丝按住你的手，摇了摇头：「今晚不行。」语气不冷，却也没留余地。",
+            "text": "「守灯人」欧丝把你的手放回你膝上，拍了拍：「下回吧。」",
             "next": {
               "node": "hub"
             }
@@ -5063,7 +5243,7 @@
             "id": "outro",
             "kind": "line",
             "speaker": "narrator",
-            "text": "这一页翻过去了，可雾角灯塔的人不会忘记你。",
+            "text": "雾角灯塔恢复了往常的吵闹，好像什么都没发生过。",
             "effects": [
               {
                 "op": "flag",
@@ -5081,7 +5261,7 @@
           "version": "0.1.0",
           "seed": "1/scene:sc_b02/c0",
           "score": 0.993,
-          "hash": "3cf645953e519fbe"
+          "hash": "a9ca2256cde6d200"
         }
       },
       {
@@ -5121,7 +5301,7 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "黑礁货仓里的人都在忙自己的事，没人注意到你——暂时。",
+            "text": "有人在黑礁货仓的另一头吹了声口哨，又很快住了口。",
             "choices": [
               {
                 "id": "c_br_b03_0_heroic",
@@ -5179,7 +5359,7 @@
               },
               {
                 "id": "c_move_on",
-                "text": "不跟他们废话了，动手。",
+                "text": "深吸一口气，踏进刀光里。",
                 "requires": {
                   "branch_group": "bg_b03_0",
                   "decided": true
@@ -5195,7 +5375,7 @@
             "id": "br_b03_0_heroic_commit",
             "kind": "line",
             "speaker": "wren",
-            "text": "葳恩点点头：「换我也会这么做。」",
+            "text": "葳恩冲你竖了竖拇指，没多说什么。",
             "next": {
               "node": "hub"
             }
@@ -5204,7 +5384,7 @@
             "id": "br_b03_0_evil_commit",
             "kind": "line",
             "speaker": "wren",
-            "text": "葳恩皱起眉：「这笔账我记下了。」",
+            "text": "葳恩一言不发地走到队伍最后面去了。",
             "next": {
               "node": "hub"
             }
@@ -5236,7 +5416,7 @@
             "id": "enc_b03_0_won",
             "kind": "line",
             "speaker": "narrator",
-            "text": "最后一个敌人倒下，四周终于安静下来。",
+            "text": "你甩掉刀上的血，喘息声慢慢平下来。",
             "next": {
               "node": "outro"
             }
@@ -5245,7 +5425,7 @@
             "id": "enc_b03_0_lost",
             "kind": "line",
             "speaker": "narrator",
-            "text": "你醒过来，浑身是伤，颜面扫地。",
+            "text": "你捂着肋骨站起来，四周只剩看笑话的人。",
             "effects": [
               {
                 "op": "hp",
@@ -5262,7 +5442,7 @@
             "id": "outro",
             "kind": "line",
             "speaker": "narrator",
-            "text": "你摸了摸怀里的东西，确认它还在，然后走进夜色。",
+            "text": "身后黑礁货仓的喧哗渐渐低下去，前路的灯一盏盏亮起。",
             "effects": [
               {
                 "op": "flag",
@@ -5279,8 +5459,8 @@
           "generator": "stub.scene",
           "version": "0.1.0",
           "seed": "1/scene:sc_b03/c0",
-          "score": 0.994,
-          "hash": "e04184c0ac0276d9"
+          "score": 0.995,
+          "hash": "a3e1c84a9c5ee835"
         }
       },
       {
@@ -5327,7 +5507,7 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "黑礁货仓的灯火摇晃，每个角落都像藏着一句没说出口的话。",
+            "text": "黑礁货仓的窗纸破了个洞，冷风一阵阵往里灌。",
             "choices": [
               {
                 "id": "c_chk_b04_0",
@@ -5356,7 +5536,7 @@
               },
               {
                 "id": "c_move_on",
-                "text": "朝暗处点点头，悄悄退出黑礁货仓。",
+                "text": "该听的都听到了，抬脚走人。",
                 "goto": {
                   "node": "outro"
                 }
@@ -5399,7 +5579,7 @@
             "id": "nsfw_b04_0_ok",
             "kind": "line",
             "speaker": "nyx",
-            "text": "黑礁货仓里只点着一根蜡烛，烛泪顺着烛台淌下来，空气里有股淡淡的蜂蜡香。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝靠在你肩上，轻声说了句只有你听见的话。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
+            "text": "黑礁货仓没有窗，只有缝里渗进来的一点光，照见地上一层细盐。「先说好，这是买卖，也是我情愿的。」妮克丝伸出手，等你自己来握。妮克丝把你的手按在乳尖上，自己抬腰把你含进去，抽送了几下就高潮了，指甲扣进你的后背。后半夜灯油烧干了，黑暗里只听见妮克丝在你耳边一下一下数你的心跳。",
             "next": {
               "node": "hub"
             }
@@ -5408,7 +5588,7 @@
             "id": "nsfw_b04_0_fail",
             "kind": "line",
             "speaker": "nyx",
-            "text": "妮克丝把你的手放回你膝上，拍了拍：「下回吧。」",
+            "text": "妮克丝别过脸去，话题被轻轻岔开了。",
             "next": {
               "node": "hub"
             }
@@ -5417,7 +5597,7 @@
             "id": "outro",
             "kind": "line",
             "speaker": "narrator",
-            "text": "你在黑礁货仓留下的痕迹，迟早会有人发现。",
+            "text": "黑礁货仓的门在你身后吱呀一声合上，这件事到此为止。",
             "effects": [
               {
                 "op": "flag",
@@ -5434,8 +5614,8 @@
           "generator": "stub.scene",
           "version": "0.1.0",
           "seed": "1/scene:sc_b04/c0",
-          "score": 0.993,
-          "hash": "9501c431bcaf89b6"
+          "score": 0.996,
+          "hash": "b00ba79df737eab9"
         }
       },
       {
@@ -5465,7 +5645,7 @@
           {
             "id": "intro",
             "kind": "switch",
-            "text": "雾角灯塔安静得过分，你听得见自己的心跳。",
+            "text": "风从雾角灯塔穿过，带着潮气和陌生人的低语。",
             "cases": [
               {
                 "when": {
@@ -5474,7 +5654,7 @@
                 "goto": {
                   "node": "intro_heroic"
                 },
-                "label": "心里那杆秤还在，你朝该站的那一边走去。"
+                "label": "你没忘记自己为什么走到这里：护住该护的人。"
               },
               {
                 "when": {
@@ -5483,13 +5663,13 @@
                 "goto": {
                   "node": "intro_evil"
                 },
-                "label": "别人的规矩是别人的；你只认自己开的价。"
+                "label": "这一路你没心软过，今天也不打算。"
               }
             ],
             "next": {
               "node": "intro_default"
             },
-            "default_label": "先看清局面，再决定站哪一边。"
+            "default_label": "你定了定神，把心思收回眼前。"
           },
           {
             "id": "intro_heroic",
@@ -5522,7 +5702,7 @@
             "id": "hub",
             "kind": "choice",
             "speaker": "narrator",
-            "text": "风从雾角灯塔穿过，带着潮气和陌生人的低语。",
+            "text": "雾角灯塔的灯火摇晃，每个角落都像藏着一句没说出口的话。",
             "choices": [
               {
                 "id": "c_nsfw_b05_0",
@@ -5534,7 +5714,7 @@
               },
               {
                 "id": "c_move_on",
-                "text": "拍拍衣襟上的灰，去下一个地方碰运气。",
+                "text": "朝暗处点点头，悄悄退出雾角灯塔。",
                 "goto": {
                   "node": "outro"
                 }
@@ -5559,7 +5739,7 @@
             "id": "nsfw_b05_0_ok",
             "kind": "line",
             "speaker": "wren",
-            "text": "窗外的潮声一阵紧过一阵，屋里只剩一盏快燃尽的油灯，灯罩上蒙着一层盐霜。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」窗外的声响远了，只剩葳恩的心跳贴着你的胸口。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
+            "text": "夜里的雾角灯塔很静，檐下的灯笼还亮着，远处有人收摊，木板一块块合上的声音传得很远。葳恩蒙住你的眼睛，凑在你耳边问：「猜猜我下一步碰哪里？猜错了，就停。」葳恩解开扣子，把你按进她胸口，自己骑上来。抽送到后来她腿软，你射在她体内她才肯停。葳恩起身倒水，回来时带进一股夜风的凉意，又钻回你怀里，冰凉的脚贴着你的小腿。",
             "next": {
               "node": "hub"
             }
@@ -5568,7 +5748,7 @@
             "id": "nsfw_b05_0_fail",
             "kind": "line",
             "speaker": "wren",
-            "text": "葳恩笑着退开半步：「你还没让我想好。」",
+            "text": "葳恩眨了眨眼：「急什么？我又不会跑。」说完便起身走了。",
             "next": {
               "node": "hub"
             }
@@ -5576,7 +5756,7 @@
           {
             "id": "outro",
             "kind": "end",
-            "text": "故事的这一章，暂且停在这里。",
+            "text": "章末你回头看：「守灯人」欧丝、葳恩、妮克丝。话没说完的，先留着。这一章到此收束。",
             "effects": [
               {
                 "op": "flag",
@@ -5590,8 +5770,8 @@
           "generator": "stub.scene",
           "version": "0.1.0",
           "seed": "1/scene:sc_b05/c0",
-          "score": 0.924,
-          "hash": "03609be9459beb67"
+          "score": 0.897,
+          "hash": "0dd58dfc716c93fc"
         }
       }
     ]

@@ -492,7 +492,29 @@
         "portrait": "ose.portrait",
         "bust": "ose.bust"
       },
-      "bio": "本地人。查出是谁一直在克扣商队的过路费"
+      "bio": "本地人。查出是谁一直在克扣商队的过路费",
+      "storybook": [
+        {
+          "stage": "meet",
+          "text": "你第一次看见她——「守灯人」欧丝。当时你还不知道这一章会把你们绑在同一条线上。",
+          "requires": [
+            {
+              "kind": "flag",
+              "flag": "b01_done"
+            }
+          ]
+        },
+        {
+          "stage": "wrap",
+          "text": "这一章收束时，你在心里又看了「守灯人」欧丝一眼。有些话没说完，但她还在。",
+          "requires": [
+            {
+              "kind": "flag",
+              "flag": "b05_done"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cr_thug",

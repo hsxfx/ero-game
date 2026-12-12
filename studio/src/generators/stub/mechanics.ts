@@ -317,7 +317,9 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const leadRow = participants.length === 1 ? ctx.canon.get("companions", participants[0]!) ?? ctx.canon.get("npcs", participants[0]!) : undefined;
     const pronoun = isZh(lang) && leadRow?.pronouns ? (/^(she|her|她)/i.test(leadRow.pronouns) ? "她" : /^(he|him|他)/i.test(leadRow.pronouns) ? "他" : undefined) : undefined;
     const later = participants.length === 1 ? (who.replace(/「[^」]*」/g, "").trim() || who) : who;
-    const frame = intimateFrame(lang, kind, who, pronoun ?? later, nameOf(ctx, beat.location_ids[0]!));
+    const locId = beat.location_ids[0]!;
+    const locKind = ctx.canon.get("locations", locId)?.kind ?? "interior";
+    const frame = intimateFrame(lang, kind, who, pronoun ?? later, nameOf(ctx, locId), locKind, framing);
     // Frame parts are counted with every character and location name masked, and a beat that already shares a chosen part
     // weighs ten times, so no two beats end up sharing half their prose.
     const castNames = [...ctx.canon.all("npcs"), ...ctx.canon.all("companions"), ...ctx.canon.all("locations")].map((r) => textOf(r.name, lang)).filter((x) => x.length > 1)

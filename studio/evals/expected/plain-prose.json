@@ -1,7 +1,7 @@
 {
   "fixture": "plain-prose",
   "seed": "prose-1",
-  "digest": "bc30e488c65ea4ed",
+  "digest": "c0e6dd537b285c1b",
   "shape": {
     "slot_keys": [
       "location:night_market",
@@ -167,6 +167,22 @@
     },
     {
       "name": "style_clean",
+      "ok": true
+    },
+    {
+      "name": "chapter_wrap_beat",
+      "ok": true
+    },
+    {
+      "name": "runtime_wrap_node",
+      "ok": true
+    },
+    {
+      "name": "studio_arcs_board",
+      "ok": true
+    },
+    {
+      "name": "storybook_pc_pov",
       "ok": true
     }
   ],

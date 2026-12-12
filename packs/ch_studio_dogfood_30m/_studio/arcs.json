@@ -1,0 +1,86 @@
+{
+  "schema": "ero-studio.arcs/1",
+  "pack_id": "ch_studio_dogfood_30m",
+  "arcs": [
+    {
+      "id": "arc_hal",
+      "subject": "hal",
+      "name": "「秤砣」哈尔",
+      "kind": "romance",
+      "beat_ids": [
+        "b01",
+        "side_01",
+        "side_02",
+        "b03"
+      ],
+      "beats": [
+        {
+          "beat_id": "b01",
+          "order": 0,
+          "kind": "hook",
+          "title": "码头上的旧账",
+          "role": "lead"
+        },
+        {
+          "beat_id": "side_01",
+          "order": 1,
+          "kind": "side",
+          "title": "「秤砣」哈尔的私事",
+          "role": "lead"
+        },
+        {
+          "beat_id": "side_02",
+          "order": 3,
+          "kind": "side",
+          "title": "白鸥号残骸夜里的动静",
+          "role": "lead"
+        },
+        {
+          "beat_id": "b03",
+          "order": 4,
+          "kind": "twist",
+          "title": "账簿上的名字",
+          "role": "lead"
+        }
+      ]
+    },
+    {
+      "id": "arc_wren",
+      "subject": "wren",
+      "name": "葳恩",
+      "kind": "companion",
+      "beat_ids": [
+        "b01"
+      ],
+      "beats": [
+        {
+          "beat_id": "b01",
+          "order": 0,
+          "kind": "hook",
+          "title": "码头上的旧账",
+          "role": "lead"
+        }
+      ]
+    }
+  ],
+  "crossings": [
+    {
+      "beat_id": "b01",
+      "title": "码头上的旧账",
+      "subjects": [
+        "hal",
+        "wren"
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "a": "hal",
+      "b": "wren",
+      "beat_ids": [
+        "b01"
+      ],
+      "share": 1
+    }
+  ]
+}

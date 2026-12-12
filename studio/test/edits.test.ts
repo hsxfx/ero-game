@@ -40,7 +40,7 @@ describe("hand edits", () => {
     const sheet = analyzeOutline(outline);
     const first = await runPipeline(sheet, { seed: "zh-1", candidates: 1 });
     const prev = structuredClone(first.pack);
-    const last = prev.tables.scenes[prev.tables.scenes.length - 1]!;
+    const last = [...prev.tables.scenes].reverse().find((s) => !prev.tables.beats.find((b) => b.id === s.beat_id)?.wrap)!;
     last.title = "改过的标题";
     sheet.beats = sheet.beats.filter((b) => b.id !== last.beat_id);
     const again = await runPipeline(sheet, { seed: "zh-1", candidates: 1, keep: prev });

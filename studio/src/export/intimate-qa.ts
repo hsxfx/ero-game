@@ -122,6 +122,10 @@ export function intimateProseQa(pack: Pack, art: ArtSlot[] = []): { errors: stri
       const name = row ? t(row.name as Text) : "";
       const times = name ? s.split(name).length - 1 : 0;
       if (times >= 4) warnings.push(`qa: nsfw_beats.${n.id}.success name_repeat: 「${name}」出现 ${times} 次，后文用称呼或代词`);
+      const pronouns = (row?.pronouns ?? "").trim();
+      if (/^(he|him|his|他)$/i.test(pronouns) || /\bhe\/him\b/i.test(pronouns)) {
+        errors.push(`qa: nsfw_beats.${n.id}.participants male_partner: ${p} (${pronouns || name})`);
+      }
     }
   }
   const where = new Map<string, string[]>();

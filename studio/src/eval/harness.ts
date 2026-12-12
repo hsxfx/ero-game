@@ -137,6 +137,14 @@ function invariantsOf(pack: Pack, sheet: BeatSheet, cfg: FixtureConfig, issues: 
   ].map((h) => `${c.id}: ${h.rule} "${h.match.slice(0, 30)}"`));
   add("checks_concrete_and_stanced", styleHits.length === 0, styleHits.slice(0, 3).join("; "));
   add("style_clean", exp.style.length === 0, exp.style.slice(0, 3).join("; "));
+  const wrapBeat = t.beats.find((b) => b.wrap);
+  add("chapter_wrap_beat", !!wrapBeat, "generated packs need a wrap beat");
+  const wrapNode = exp.runtime.chapters[0]?.wrap_node;
+  add("runtime_wrap_node", !!wrapNode && exp.runtime.nodes.some((n) => n.id === wrapNode && n.type === "end"), wrapNode ?? "missing wrap_node");
+  add("studio_arcs_board", (pack.studio?.arcs?.arcs.length ?? 0) >= 0 && !!exp.files["_studio/arcs.json"]);
+  const book = pack.studio?.storybook;
+  const entries = (book?.entries ?? []) as { intros?: { stage: string; text: string }[] }[];
+  add("storybook_pc_pov", book?.pov === "pc" && entries.every((e) => (e.intros ?? []).some((i) => i.stage === "meet" && /你|You /.test(i.text))), "storybook intros must be protagonist POV");
   return inv;
 }
 
