@@ -372,7 +372,7 @@ func choose(view_index: int) -> Dictionary:
 		return {"lines": [], "shop": str(node.get("shop", ""))}
 	if v.choices.size() > 1 or not str(ch.get("id", "")).begins_with("_"):
 		var said := deed_text(fmt(str(ch.get("text", ""))))
-		if said != "继续":
+		if said != "" and not said in ["继续", "结束"]:
 			state.add_log("choice", said)
 	var lines: Array[String] = []
 	var good_before := int(state.alignment.get("good_evil", 0))
