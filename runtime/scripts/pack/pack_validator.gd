@@ -121,6 +121,14 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		for cond in c.get("condition_immunities", []):
 			if not str(cond) in Srd.CONDITIONS:
 				errors.append("%s: condition immunity %s unknown" % [where, cond])
+		for i in c.get("storybook", []).size():
+			var st: Dictionary = c.storybook[i]
+			if str(st.get("text", st.get("pov", ""))).strip_edges() == "":
+				errors.append("%s.storybook[%d]: intro needs text" % [where, i])
+			var stage := str(st.get("stage", ""))
+			if stage != "" and not stage in ["meet", "party", "climax", "wrap"]:
+				errors.append("%s.storybook[%d]: stage must be meet/party/climax/wrap" % [where, i])
+			_reqs(st.get("requires", []) if st.get("requires", []) is Array else [], "%s.storybook[%d]" % [where, i], ids, errors)
 	if not has_pc:
 		errors.append("characters: pack needs at least one kind=pc")
 
@@ -637,6 +645,15 @@ static func _journal(j: Dictionary, where: String, ids: Dictionary, errors: Arra
 	for e in j.get("endings", []):
 		if str(e.get("value", "")) == "" or str(e.get("title", "")) == "":
 			errors.append("%s.endings: ending needs value and title" % where)
+	var portraits: Dictionary = j.get("portraits", {})
+	for cid in portraits:
+		if not ids.characters.has(cid):
+			errors.append("%s.portraits: unknown character %s" % [where, cid])
+		for i in portraits[cid].size():
+			var st: Dictionary = portraits[cid][i]
+			if str(st.get("pov", st.get("text", ""))).strip_edges() == "":
+				errors.append("%s.portraits.%s[%d]: stage needs pov" % [where, cid, i])
+			_reqs(st.get("requires", []) if st.get("requires", []) is Array else [], "%s.portraits.%s[%d]" % [where, cid, i], ids, errors)
 
 
 static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[String]) -> void:

@@ -125,6 +125,7 @@ func _enter(node_id: String) -> void:
 			state.mark_rules(["house_intimacy"])
 		"end":
 			state.flags["chapter_complete:" + state.chapter_id] = true
+	_log_enter()
 	node_changed.emit(view())
 
 
@@ -513,6 +514,12 @@ func choose(view_index: int) -> Dictionary:
 	if str(ch.get("id", "")) == "_shop":
 		shop_requested.emit(str(node.get("shop", "")))
 		return {"lines": [], "shop": str(node.get("shop", ""))}
+	if not _is_filler_choice(ch):
+		state.add_dialogue({
+			"kind": "choice",
+			"choice_id": str(ch.get("id", "")),
+			"text": deed_text(fmt(str(ch.get("text", "")))),
+		})
 	var lines: Array[String] = []
 	var good_before := int(state.alignment.get("good_evil", 0))
 	var is_intimate := str(node.get("type", "")) == "intimate"
@@ -586,17 +593,69 @@ static func deed_text(t: String) -> String:
 ## Branch fallback order: exact branch -> "grey" -> nothing.
 func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt: String) -> String:
 	if o.has("text"):
-		lines.append(fmt(str(o.text)))
+		var reply := fmt(str(o.text))
+		lines.append(reply)
+		_log_reply(reply)
 	lines.append_array(Effects.apply_all(state, o.get("effects", []), dice))
 	nxt = str(o.get("next", nxt))
 	var branches: Dictionary = o.get("moral_branches", {})
 	if not moral.is_empty() and not branches.is_empty():
 		var b: Dictionary = branches.get(moral.branch, branches.get("grey", {}))
 		if b.has("text"):
-			lines.append(fmt(str(b.text)))
+			var reply := fmt(str(b.text))
+			lines.append(reply)
+			_log_reply(reply)
 		lines.append_array(Effects.apply_all(state, b.get("effects", []), dice))
 		nxt = str(b.get("next", nxt))
 	return nxt
+
+
+func _is_filler_choice(ch: Dictionary) -> bool:
+	var cid := str(ch.get("id", ""))
+	if cid in ["_continue", "_roll", "_moral", "_shop"]:
+		return true
+	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束"]
+
+
+func _speaker_name() -> String:
+	var speaker := str(node.get("speaker", ""))
+	return str(state.pack.character(speaker).get("name", "")) if speaker != "" else ""
+
+
+func _log_enter() -> void:
+	var text := fmt(str(node.get("text", ""))).strip_edges()
+	var offered: Array = []
+	for ch in _choices_raw():
+		if _is_filler_choice(ch):
+			continue
+		if not Effects.check_all(state, ch.get("requires", [])):
+			continue
+		var group := str(ch.get("exclusive", ""))
+		if group != "" and state.exclusive.has(group) and str(state.exclusive[group]) != str(ch.get("id", "")):
+			continue
+		offered.append({"id": str(ch.get("id", "")), "text": deed_text(fmt(str(ch.get("text", ""))))})
+	if text == "" and offered.is_empty():
+		return
+	state.add_dialogue({
+		"kind": "line",
+		"type": str(node.get("type", "dialogue")),
+		"speaker": str(node.get("speaker", "")),
+		"name": _speaker_name(),
+		"text": text,
+		"offered": offered,
+	})
+
+
+func _log_reply(text: String) -> void:
+	if text.strip_edges() == "":
+		return
+	state.add_dialogue({
+		"kind": "line",
+		"type": "reply",
+		"speaker": str(node.get("speaker", "")),
+		"name": _speaker_name(),
+		"text": text,
+	})
 
 
 static func build_enemies(pack: ContentPack, enc: Dictionary) -> Array:

@@ -1,15 +1,19 @@
 class_name Journal
 extends RefCounted
-## Read-only views over GameState for the journal/codex screen: quest log, bonds, faction
-## standing, the good/evil track with recent deeds, and the endings gallery across chapters.
+## Read-only views over GameState for the journal/codex screen: storybook, dialogue history,
+## quest log, bonds, faction standing, the good/evil track with recent deeds, and the endings
+## gallery across chapters.
 ## Authored content comes from `chapters[].journal` (quests, bonds, endings); without it the
-## views fall back to what the run state alone can say.
+## views fall back to what the run state alone can say. The storybook never invents plot:
+## done beats and open clues are derived from seen nodes, visible map hotspots, shown choices
+## and already-visible quest steps.
 
 ## Lower bounds, highest first.
 const AFFINITY_TIERS := [[40, "交心"], [20, "信赖"], [8, "亲近"], [1, "熟识"], [-9, "冷淡"]]
 const DEVOTED_TIER := "深爱"
 const BOND_KIND := {"romance": "情缘", "bond": "羁绊", "oath": "誓约", "rift": "裂痕"}
 const RECENT_DEEDS := 8
+const STORYBOOK_STAGE_RANK := {"meet": 0, "party": 1, "climax": 2, "wrap": 3}
 
 
 static func chapter(state: GameState) -> Dictionary:
@@ -170,3 +174,312 @@ static func endings(state: GameState) -> Array:
 			reached_title = "已达成的结局"
 		out.append({"chapter": str(ch.get("id", "")), "title": str(ch.get("title", "")), "reached": reached, "reached_title": reached_title, "entries": entries})
 	return out
+
+
+# --- dialogue history ----------------------------------------------------------------------
+
+## Newest first. Each entry is a dict with kind "line" | "choice" | "note".
+static func dialogue_history(state: GameState) -> Array:
+	var out: Array = state.dialogue_log.duplicate(true)
+	out.reverse()
+	return out
+
+
+# --- storybook (done beats, open clues, protagonist-POV people) -----------------------------
+
+## {done, clues, people}. Done/clues never include unseen node text, hidden quests, or
+## hotspots whose requires have not passed. people[].pov is the PC's current belief:
+## characters[].storybook / `_studio/storybook.json` (meet/party/climax/wrap), else a derived memory.
+## Never bios, secrets, or unseen nodes.
+static func storybook(state: GameState) -> Dictionary:
+	return {"done": _story_done(state), "clues": _story_clues(state), "people": people(state)}
+
+
+## Characters the PC has actually met, with a POV intro for the current story stage.
+## [{id, name, pov, stage, kind, affinity, tier, in_party, companion}]
+static func people(state: GameState) -> Array:
+	var by := {}
+	for b in bonds(state):
+		by[b.id] = b
+	for cid in _heard_ids(state):
+		if by.has(cid):
+			continue
+		var d: Dictionary = state.pack.character(cid)
+		if d.is_empty() or str(d.get("kind", "")) in ["pc", "monster"]:
+			continue
+		var aff := int(state.relationships.get(cid, 0))
+		by[cid] = {"id": cid, "name": str(d.get("name", cid)), "affinity": aff, "tier": affinity_tier(aff),
+			"in_party": cid in state.party_ids, "companion": str(d.get("kind", "")) == "companion", "lines": []}
+	var out: Array = []
+	for cid in by:
+		var p: Dictionary = by[cid].duplicate(true)
+		var st := _current_stage(state, str(cid))
+		var pov := str(st.get("pov", "")).strip_edges()
+		if pov == "":
+			pov = _derived_pov(state, str(cid), p)
+		p.pov = pov
+		p.stage = str(st.get("stage", st.get("id", st.get("flag", ""))))
+		p.kind = str(st.get("kind", p.stage))
+		out.append(p)
+	out.sort_custom(func(a, b):
+		if a.in_party != b.in_party:
+			return a.in_party
+		return str(a.name) < str(b.name))
+	return out
+
+
+static func _story_done(state: GameState) -> Array:
+	var out: Array = []
+	var seen := {}
+	for row in endings(state):
+		if str(row.get("reached", "")) == "":
+			continue
+		_story_add(out, seen, "chapter", str(row.title), str(row.get("reached_title", "")))
+	for q in quests(state):
+		if q.id == "_main" and q.status != "done":
+			continue
+		if q.status == "done":
+			_story_add(out, seen, "quest", str(q.title), str(q.get("summary", "")))
+		elif q.status == "active":
+			for st in q.steps:
+				if st.done:
+					_story_add(out, seen, "step", str(st.text), str(q.title))
+	var ch := chapter(state)
+	for h in ch.get("map", {}).get("hotspots", []):
+		var nid := str(h.get("node", ""))
+		if nid == "" or not state.seen_nodes.has(nid):
+			continue
+		var label := str(h.get("label", h.get("id", "")))
+		_story_add(out, seen, "place", label, _node_memory(state, nid))
+	for e in state.dialogue_log:
+		if str(e.get("kind", "")) == "note" and str(e.get("text", "")).strip_edges() != "":
+			_story_add(out, seen, "note", str(e.text), "")
+	for d in state.deeds:
+		_story_add(out, seen, "deed", str(d.get("text", "")), "")
+	return out
+
+
+static func _story_clues(state: GameState) -> Array:
+	var out: Array = []
+	var seen := {}
+	for q in quests(state):
+		if q.status != "active" or q.id == "_main":
+			continue
+		var any_open := false
+		for st in q.steps:
+			if not st.done:
+				any_open = true
+				_story_add(out, seen, "step", str(st.text), str(q.title))
+		if not any_open and q.steps.is_empty():
+			_story_add(out, seen, "quest", str(q.title), str(q.get("summary", "")))
+	var ch := chapter(state)
+	var visitable := {}
+	for h in ch.get("map", {}).get("hotspots", []):
+		if not Effects.check_all(state, h.get("requires", [])):
+			continue
+		var nid := str(h.get("node", ""))
+		var label := str(h.get("label", h.get("id", "")))
+		visitable[nid] = label
+		if nid == "" or state.seen_nodes.has(nid):
+			continue
+		_story_add(out, seen, "place", label, "还没走近")
+	for miss in _open_missed_choices(state, visitable):
+		_story_add(out, seen, "choice", miss.title, miss.detail)
+	return out
+
+
+## Shown choices on a still-reachable visited hotspot that the PC has never taken.
+static func _open_missed_choices(state: GameState, visitable: Dictionary) -> Array:
+	var taken := {}
+	var offered := {}
+	for e in state.dialogue_log:
+		var nid := str(e.get("node", ""))
+		if nid == "":
+			continue
+		if str(e.get("kind", "")) == "choice":
+			if not taken.has(nid):
+				taken[nid] = {}
+			var key := str(e.get("choice_id", ""))
+			if key == "":
+				key = str(e.get("text", ""))
+			taken[nid][key] = true
+			taken[nid][str(e.get("text", ""))] = true
+		elif str(e.get("kind", "")) == "line":
+			var off = e.get("offered", [])
+			if off is Array and not off.is_empty():
+				offered[nid] = off
+	var out: Array = []
+	for nid in visitable:
+		if not state.seen_nodes.has(nid):
+			continue
+		var got: Dictionary = taken.get(nid, {})
+		for o in offered.get(nid, []):
+			var oid := str(o.get("id", ""))
+			var text := str(o.get("text", "")).strip_edges()
+			if text == "":
+				continue
+			if got.has(oid) or got.has(text):
+				continue
+			out.append({"title": "当时没有选：%s" % text, "detail": str(visitable[nid])})
+	return out
+
+
+static func _story_add(out: Array, seen: Dictionary, kind: String, title: String, detail: String) -> void:
+	var t := title.strip_edges()
+	if t == "" or seen.has(t):
+		return
+	seen[t] = true
+	out.append({"kind": kind, "title": t, "detail": detail.strip_edges()})
+
+
+static func _heard_ids(state: GameState) -> Array:
+	var ids: Array = []
+	for e in state.dialogue_log:
+		var sp := str(e.get("speaker", ""))
+		if sp != "" and not sp in ids:
+			ids.append(sp)
+	for nid in state.seen_nodes:
+		var sp := str(state.pack.node(str(nid)).get("speaker", ""))
+		if sp != "" and not sp in ids:
+			ids.append(sp)
+	return ids
+
+
+static func _portrait_stages(state: GameState, cid: String) -> Array:
+	var out: Array = []
+	for st in state.pack.character(cid).get("storybook", []):
+		out.append(_as_storybook_stage(st))
+	if out.is_empty():
+		for e in state.pack.storybook.get("entries", []):
+			if str(e.get("character_id", "")) != cid:
+				continue
+			for st in e.get("intros", []):
+				out.append(_as_storybook_stage(st))
+	for c in state.pack.chain_chapters:
+		var p = _journal(c.chapter).get("portraits", {})
+		if p is Dictionary and p.has(cid):
+			for st in p[cid]:
+				out.append(_as_storybook_stage(st))
+	var cur = _journal(chapter(state)).get("portraits", {})
+	if cur is Dictionary and cur.has(cid):
+		for st in cur[cid]:
+			out.append(_as_storybook_stage(st))
+	for st in state.pack.character(cid).get("story_stages", []):
+		out.append(_as_storybook_stage(st))
+	return out
+
+
+## Map studio `stage`/`text` (and legacy portraits `id`/`pov`) onto one journal stage dict.
+static func _as_storybook_stage(st) -> Dictionary:
+	if not st is Dictionary:
+		return {}
+	var text := str(st.get("text", st.get("pov", ""))).strip_edges()
+	var stage := str(st.get("stage", st.get("id", st.get("kind", ""))))
+	return {
+		"id": stage,
+		"stage": stage,
+		"kind": str(st.get("kind", stage)),
+		"pov": text,
+		"flag": str(st.get("flag", "")),
+		"requires": _norm_storybook_requires(st.get("requires", [])),
+	}
+
+
+## Compiler emits a runtime requirement array; `_studio/storybook.json` still has IR `{flag, eq}`.
+static func _norm_storybook_requires(raw) -> Array:
+	if raw is Array:
+		var out: Array = []
+		for r in raw:
+			out.append_array(_norm_storybook_requires(r))
+		return out
+	if not raw is Dictionary:
+		return []
+	if str(raw.get("kind", "")) != "":
+		return [raw]
+	if raw.has("flag"):
+		if raw.get("eq", true) == false:
+			return [{"kind": "not_flag", "flag": str(raw.flag)}]
+		return [{"kind": "flag", "flag": str(raw.flag)}]
+	return []
+
+
+## Highest matching stage wins (meet → party → climax → wrap). Untyped stages: last match.
+static func _current_stage(state: GameState, cid: String) -> Dictionary:
+	var hit := {}
+	var rank := -1
+	for st in _portrait_stages(state, cid):
+		if not st is Dictionary or not _stage_active(state, st) or str(st.get("pov", "")).strip_edges() == "":
+			continue
+		var r := int(STORYBOOK_STAGE_RANK.get(str(st.get("stage", "")), -1))
+		if r >= rank:
+			rank = r
+			hit = st
+	return hit
+
+
+static func _stage_active(state: GameState, st: Dictionary) -> bool:
+	var reqs: Array = st.get("requires", []).duplicate()
+	var flag := str(st.get("flag", ""))
+	if flag != "":
+		reqs.append({"kind": "flag", "flag": flag})
+	return reqs.is_empty() or Effects.check_all(state, reqs)
+
+
+static func _derived_pov(state: GameState, cid: String, person: Dictionary) -> String:
+	var parts: Array = []
+	if person.get("in_party", false):
+		parts.append("与你同行。")
+	if int(person.get("affinity", 0)) != 0:
+		parts.append("眼下你们的关系是%s。" % person.get("tier", affinity_tier(int(person.affinity))))
+	for l in person.get("lines", []):
+		var title := str(l.get("title", "")).strip_edges()
+		if title != "":
+			parts.append("你记得你们之间的「%s」。" % title)
+	var first := ""
+	var last := ""
+	for e in state.dialogue_log:
+		if str(e.get("kind", "")) != "line" or str(e.get("speaker", "")) != cid:
+			continue
+		var t := str(e.get("text", "")).strip_edges()
+		if t == "":
+			continue
+		if first == "":
+			first = t
+		last = t
+	if first != "":
+		parts.append("初见时你听见：%s" % _snippet(first))
+	if last != "" and last != first:
+		parts.append("最近一次，你听见：%s" % _snippet(last))
+	if parts.is_empty():
+		return "你已经见过%s。" % person.get("name", cid)
+	return " ".join(parts)
+
+
+static func _node_memory(state: GameState, nid: String) -> String:
+	var n: Dictionary = state.pack.node(nid)
+	var text := _plain(state, str(n.get("text", ""))).strip_edges()
+	if text == "":
+		return "已经去过"
+	return _snippet(text)
+
+
+static func _plain(state: GameState, text: String) -> String:
+	var out := text
+	var pc := state.pc()
+	if pc != null:
+		out = out.replace("{pc}", pc.name)
+	for cid in state.pack.characters:
+		if out.contains("{" + cid + "}"):
+			out = out.replace("{" + cid + "}", str(state.pack.character(cid).get("name", cid)))
+	return out
+
+
+static func _snippet(text: String, n := 48) -> String:
+	var s := text.strip_edges().replace("\n", " ")
+	for sep in ["。", "！", "？"]:
+		var i := s.find(sep)
+		if i >= 0 and i < n:
+			return s.substr(0, i + 1)
+	if s.length() <= n:
+		return s
+	return s.substr(0, n) + "……"

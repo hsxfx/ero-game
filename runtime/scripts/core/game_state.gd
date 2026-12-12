@@ -32,6 +32,8 @@ var map_position := Vector2.ZERO
 var used_rules := {}
 var seen_nodes := {}
 var journal: Array = []
+## Spoken lines, player choices and pack journal notes, oldest first. See Journal.dialogue_history.
+var dialogue_log: Array = []
 ## Choices that moved good/evil, newest last: [{text, delta, chapter}] (journal moral track).
 var deeds: Array = []
 var playtime_s := 0.0
@@ -74,6 +76,7 @@ func new_game(pc_id: String = "") -> void:
 	used_rules.clear()
 	seen_nodes.clear()
 	journal.clear()
+	dialogue_log.clear()
 	deeds.clear()
 	playtime_s = 0.0
 	rng_seed = randi()
@@ -84,7 +87,7 @@ func new_game(pc_id: String = "") -> void:
 
 ## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
 ## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
-## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
+## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal, dialogue log, deeds and
 ## playtime. The party then takes a long rest. Sets `<previous chapter>_imported` so the recap is skipped. Returns
 ## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
 func carry_from(prev: GameState) -> Dictionary:
@@ -146,6 +149,8 @@ func carry_from(prev: GameState) -> Dictionary:
 	xp = prev.xp
 	used_rules = prev.used_rules.duplicate()
 	journal = prev.journal.duplicate()
+	dialogue_log = prev.dialogue_log.duplicate(true)
+	deeds = prev.deeds.duplicate(true)
 	playtime_s = prev.playtime_s
 	rng_seed = prev.rng_seed
 	keep_devoted()
@@ -308,7 +313,20 @@ func add_journal(text: String) -> void:
 		journal = journal.slice(journal.size() - 200)
 
 
+const MAX_DIALOGUE := 300
 const MAX_DEEDS := 40
+
+
+## Appends a dialogue-history entry {kind, text, ...}. Caps at MAX_DIALOGUE, oldest dropped.
+func add_dialogue(entry: Dictionary) -> void:
+	var e := entry.duplicate(true)
+	if str(e.get("chapter", "")) == "":
+		e.chapter = chapter_id
+	if str(e.get("node", "")) == "":
+		e.node = node_id
+	dialogue_log.append(e)
+	if dialogue_log.size() > MAX_DIALOGUE:
+		dialogue_log = dialogue_log.slice(dialogue_log.size() - MAX_DIALOGUE)
 
 
 func add_deed(text: String, delta: int) -> void:
@@ -367,7 +385,8 @@ func to_save() -> Dictionary:
 		"chapter_id": chapter_id, "node_id": node_id,
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
-		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
+		"journal": journal.duplicate(), "dialogue_log": dialogue_log.duplicate(true),
+		"deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
 		"class_change_used": class_change_used, "difficulty": difficulty,
 		"pc_build": pc_build.duplicate(true),
 	}
@@ -420,6 +439,7 @@ func load_save(s: Dictionary) -> void:
 	for n in s.get("seen_nodes", []):
 		seen_nodes[n] = true
 	journal = s.get("journal", []).duplicate()
+	dialogue_log = s.get("dialogue_log", []).duplicate(true)
 	deeds = s.get("deeds", []).duplicate(true)
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))

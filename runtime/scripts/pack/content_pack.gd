@@ -24,6 +24,8 @@ var classes := {}
 var class_skills := {}
 ## Chapters of the packs this one continues, oldest first: [{pack_id, chapter}] (PackLoader).
 var chain_chapters: Array = []
+## Optional `_studio/storybook.json` sidecar (ero-studio.storybook/1). Characters also carry compiled `storybook`.
+var storybook := {}
 ## The current run's character-creation result, merged over the pack PC (GameState owns it).
 var _overridden := {}
 var shops := {}

@@ -86,10 +86,14 @@ func _check_size(sz: Vector2i) -> void:
 	main.sheet.visible = false
 
 	for i in 40:
-		st.add_journal("触控滚动检查 %d" % i)
-	main.journal.open(st)
+		st.add_dialogue({"kind": "line", "name": "记事", "text": "触控滚动检查 %d" % i})
+	main.journal.open(st, "log")
 	await _frames(3)
-	await _check_drag(tag + " journal", vp, main.journal._scroll)
+	_check_screen(tag + " journal log", main.journal, sz)
+	await _check_drag(tag + " journal log", vp, main.journal._scroll)
+	main.journal.open(st, "story")
+	await _frames(3)
+	_check_screen(tag + " journal story", main.journal, sz)
 	main.journal.visible = false
 	await _check_layers(tag, vp, main.root_ui)
 

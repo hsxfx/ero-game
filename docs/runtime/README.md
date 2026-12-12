@@ -33,11 +33,17 @@ First match wins (`PackLoader.candidate_paths`):
 
 A pack is a `manifest.json` plus content files, or one JSON file, or a zip. Format: [`packs/schema/README.md`](../../packs/schema/README.md).
 
+## Journal (故事书 / 对话)
+
+`Journal` / the 日志 panel. 故事书 reconstructs what the PC already knows: done beats, open clues, and protagonist-POV character intros.
+
+Intros prefer `characters[].storybook` (`stage` `meet` | `party` | `climax` | `wrap`, `text`, compiled `requires`), then `_studio/storybook.json` if the compiled field is missing, then optional `journal.portraits`. Highest matching stage wins. Packs without authored intros get a derived memory from party status, visible bond titles, and dialogue already heard — never bios or unseen nodes. 对话 is the SceneRunner log (spoken lines, replies, non-filler choices), saved and carried across chapters.
+
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `character_builder.gd`, `game_state.gd`, `rules_wiki.gd` |
+| `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `character_builder.gd`, `game_state.gd`, `journal.gd`, `rules_wiki.gd` |
 | `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd`, `audio_resolver.gd` |
 | `scripts/audio/audio_synth.gd`, `scripts/autoload/audio_bus.gd` | Procedural placeholder audio; the `AudioBus` autoload mixer (Music / Ambience / SFX buses, cross-fades, settings) |
 | `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
@@ -86,7 +92,7 @@ You need Godot 4.3 export templates. Android also needs the Android SDK path and
 
 ## Campaign (chained chapters)
 
-A pack continues another through `start.carry` in its manifest: `from_pack`, the `flags` to keep and the `characters` whose progress moves on. When a chapter ends and a continuing pack is installed (next to the current pack, in `user://packs` or bundled), 本章完成 offers 进入：<next chapter> (several if side stories also continue it; the main line sorts first). The new chapter starts from the previous end state (`GameState.carry_from`): listed flags, party, levels, HP, classes and learned class skills of carried characters, gold, XP, inventory, relationships, alignment, reputation, journal and playtime, and it sets `<previous chapter>_imported` so the recap is skipped. A continued pack inherits the item definitions of the packs it continues, so carried items keep their names and effects. Loading a save from another installed chapter switches to that pack.
+A pack continues another through `start.carry` in its manifest: `from_pack`, the `flags` to keep and the `characters` whose progress moves on. When a chapter ends and a continuing pack is installed (next to the current pack, in `user://packs` or bundled), 本章完成 offers 进入：<next chapter> (several if side stories also continue it; the main line sorts first). The new chapter starts from the previous end state (`GameState.carry_from`): listed flags, party, levels, HP, classes and learned class skills of carried characters, gold, XP, inventory, relationships, alignment, reputation, journal, dialogue log, deeds and playtime, and it sets `<previous chapter>_imported` so the recap is skipped. A continued pack inherits the item definitions of the packs it continues, so carried items keep their names and effects. Loading a save from another installed chapter switches to that pack.
 
 `godot --headless --path runtime -- --campaign-smoke --pack=../packs/ch01_elven_border_tavern` plays every chained chapter from there with the smoke-test policy. At each boundary it checks that a save/load round trip restores the state exactly and that the next chapter starts with the carried values, then prints `CAMPAIGN OK` or one `CARRY PROBLEM` line per mismatch. CI runs it from every first chapter.
 
