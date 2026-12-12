@@ -22,6 +22,25 @@ func test_recruit_via_dialogue() -> void:
 	eq(r.node.id, "lyra_joined", "next node")
 
 
+func test_resume_restored_node() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	r.start("lyra_intro")
+	r.choose(_pick(r, "跟我一起"))
+	var saved := JSON.stringify(s.to_save())
+	var s2 := GameState.new(s.pack)
+	s2.load_save(JSON.parse_string(saved))
+	var r2 := SceneRunner.new(s2, ctx[1])
+	var shown: Array = []
+	r2.node_changed.connect(func(v): shown.append(v.id))
+	ok(r2.resume(s2.node_id), "resumed")
+	ok(r2.active, "scene active after resume")
+	eq(shown, ["lyra_joined"], "restored node shown")
+	eq(JSON.stringify(s2.to_save()), saved, "node effects not applied again")
+	ok(not SceneRunner.new(s2, ctx[1]).resume("no_such_node"), "unknown node not resumed")
+
+
 func test_check_choice_branches() -> void:
 	var ctx := new_state(1)
 	var s: GameState = ctx[0]

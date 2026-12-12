@@ -82,7 +82,7 @@ func _ready() -> void:
 	root_ui.add_child(settings_panel)
 	save_panel = SavePanel.new()
 	root_ui.add_child(save_panel)
-	save_panel.loaded.connect(_enter_chapter)
+	save_panel.loaded.connect(_enter_loaded)
 	save_panel.closed.connect(func(): if title != null and title.visible: _show_title())
 	creation = CreationPanel.new()
 	root_ui.add_child(creation)
@@ -289,7 +289,7 @@ func _show_title() -> void:
 	v.add_child(UiKit.label("仅限成人。所有角色均已年满 18 岁。", 14, UiKit.MUTED))
 	v.add_child(UiKit.button("新游戏", _new_game))
 	var latest := SaveManager.latest_slot()
-	var cont := UiKit.button("继续（%s）" % Zh.slot(latest) if latest != "" else "继续", func(): if Game.load_game(latest).ok: _enter_chapter())
+	var cont := UiKit.button("继续（%s）" % Zh.slot(latest) if latest != "" else "继续", func(): if Game.load_game(latest).ok: _enter_loaded())
 	cont.disabled = latest == ""
 	v.add_child(cont)
 	var load_b := UiKit.button("读取存档", func(): save_panel.open(SavePanel.Mode.LOAD))
@@ -335,8 +335,8 @@ func _show_game_over() -> void:
 	v.add_child(UiKit.label("%s 死去了。" % (hero.name if hero else "你"), 20, UiKit.TEXT, true))
 	var buttons: Array[Button] = []
 	if FileAccess.file_exists(SaveManager.slot_path(Game.RISK_SLOT)):
-		buttons.append(UiKit.button("重试这一幕（危险前自动存档）", func(): bg.queue_free(); if Game.load_game(Game.RISK_SLOT).ok: _enter_chapter()))
-	var cont := UiKit.button("读取自动存档", func(): bg.queue_free(); if Game.load_game().ok: _enter_chapter())
+		buttons.append(UiKit.button("重试这一幕（危险前自动存档）", func(): bg.queue_free(); if Game.load_game(Game.RISK_SLOT).ok: _enter_loaded()))
+	var cont := UiKit.button("读取自动存档", func(): bg.queue_free(); if Game.load_game().ok: _enter_loaded())
 	cont.disabled = not FileAccess.file_exists(SaveManager.slot_path(Game.AUTOSAVE_SLOT))
 	buttons.append(cont)
 	buttons.append(UiKit.button("返回标题", func(): bg.queue_free(); _show_title()))
@@ -377,6 +377,11 @@ func _enter_chapter() -> void:
 	hud.visible = true
 	_fit_world.call_deferred()
 	dialogue.visible = false
+	combat.abandon()
+	shop_panel.visible = false
+	var cc := root_ui.get_node_or_null("ChapterComplete")  # zh-ok: node name
+	if cc != null:
+		cc.queue_free()
 	dialogue.bind(Game.runner, Game.pack)
 	Game.runner.combat_requested.connect(_on_combat_requested)
 	Game.runner.node_changed.connect(func(_v): _prefetch_nodes(next_node_ids(Game.runner.node)))
@@ -397,6 +402,11 @@ func _show_node_background(v: Dictionary) -> void:
 	var bg := str(v.get("background", ""))
 	if bg != "":
 		scene_bg.texture = Game.pack.art.texture(bg)
+## After a load: a save taken mid-scene continues on the node it was taken on.
+func _enter_loaded() -> void:
+	_enter_chapter()
+	if Game.state.node_id != "":
+		Game.runner.resume(Game.state.node_id)
 
 
 ## Every node id a node can lead to (choices, check outcomes, branches), at any depth.
