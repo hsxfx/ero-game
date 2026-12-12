@@ -126,6 +126,11 @@ func _check_size(sz: Vector2i) -> void:
 	_check_screen(tag + " inventory", main.inventory_panel, sz)
 	main.inventory_panel.visible = false
 
+	main.party_panel.open(game.state)
+	await _frames(3)
+	_check_screen(tag + " party", main.party_panel, sz)
+	main.party_panel.visible = false
+
 	var enc_ids: Array = game.pack.encounters.keys()
 	if not enc_ids.is_empty():
 		# A 队伍 HUD button (party screen) must not let combat spill past 720.

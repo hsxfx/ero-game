@@ -57,7 +57,7 @@ The total is looked up in a band table: inline `moral.table`, a named table in m
 
 Every `relationship` effect moves a character's affinity and records it as their mood (the sign and size of the last change: angry, uneasy, pleased, delighted), shown in the journal's bonds tab.
 
-A companion with `devotion_floor` is the PC's starting retainer. Their affinity still rises and dips with each choice, but it never drops below the floor (tier 深爱); a dip that would go lower stops there and the log says so. They can't be dismissed (`dismiss` effects leave them in the party), and saves or carried runs that lost them put them back. Studio sources set `devotionFloor`; the lint rejects `dismiss` of a retainer and `relationship … lte` gates below the floor (gate on a story flag instead). Other companions have no floor and can leave.
+A companion with `devotion_floor` is the PC's starting retainer. Their affinity still rises and dips with each choice, but it never drops below the floor (tier 深爱); a dip that would go lower stops there and the log says so. They can't be dismissed (`dismiss` effects leave them in the party), and saves or carried runs that lost them put them back. Studio sources set `devotionFloor`; the lint rejects `dismiss` of a retainer and `relationship … lte` gates below the floor (gate on a story flag instead). Other companions have no floor and can leave. The 队伍 screen (top bar) lists the party, their bonds and moods, switches companion modes, and can ask an ordinary companion to leave. The retainer has no leave button.
 
 ## Companion modes
 
