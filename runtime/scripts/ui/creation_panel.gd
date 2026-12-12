@@ -383,17 +383,21 @@ func _build_identity() -> void:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_pressed = picked
-		var tex := pack.art.texture(sid)
+		var side := roundi(130 * _scale)
+		var rad := clampi(int(side * 0.14), 12, 24)
+		var ring := UiKit.ACCENT if picked else UiKit.PORTRAIT_RING
+		b.add_theme_stylebox_override("normal", UiKit.style(Color("#22182e"), rad, ring, 6))
+		b.add_theme_stylebox_override("hover", UiKit.style(Color("#3a2850"), rad, UiKit.ACCENT, 6))
+		b.add_theme_stylebox_override("pressed", UiKit.style(Color("#5a3d7a"), rad, UiKit.ACCENT, 6))
+		var tex := UiKit.portrait_texture(pack, pc_id, maxi(side - 12, 48), sid)
 		if tex != null:
 			b.icon = tex
 			b.expand_icon = true
 		else:
 			b.text = "头像 %d" % (i + 1)
-		b.custom_minimum_size = Vector2.ONE * roundi(130 * _scale)
+		b.custom_minimum_size = Vector2.ONE * side
 		b.tooltip_text = pack.art.label(sid)
 		b.pressed.connect(func(): choices.portrait = sid; refresh())
-		if picked:
-			b.add_theme_stylebox_override("normal", UiKit.style(Color("#5a3d7a"), 8, UiKit.ACCENT, 6))
 		flow.add_child(b)
 	_body.add_child(flow)
 

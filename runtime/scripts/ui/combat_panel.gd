@@ -27,6 +27,8 @@ func _init() -> void:
 	offset_top = 64
 	offset_right = -16
 	offset_bottom = -16
+	# See-through chrome so chapter scene art sits behind the two facing ranks.
+	add_theme_stylebox_override("panel", UiKit.style(Color("#1d1426b0"), 14, Color("#4a356088"), 10))
 	var v := UiKit.vbox(8)
 	add_child(v)
 	_title = UiKit.label("战斗", 24, UiKit.ACCENT)
@@ -45,9 +47,14 @@ func _init() -> void:
 	_roster = UiKit.vbox(6)
 	_roster.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_child(_roster)
+	var log_frame := PanelContainer.new()
+	log_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	log_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_frame.add_theme_stylebox_override("panel", UiKit.style(Color("#1d1426d0"), 10, Color("#4a356066"), 8))
 	_log = UiKit.rich(200)
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_split.add_child(_log)
+	log_frame.add_child(_log)
+	_split.add_child(log_frame)
 	v.add_child(UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED))
 	_modes = HFlowContainer.new()
 	v.add_child(_modes)
@@ -56,10 +63,10 @@ func _init() -> void:
 	set_compact(false)
 
 
-## Narrow (portrait) screens stack the roster above the log instead of beside it.
+## Narrow (portrait) screens stack the battlefield above the log instead of beside it.
 func set_compact(on: bool) -> void:
 	_split.vertical = on
-	_left.custom_minimum_size = Vector2(0, 240) if on else Vector2(580, 0)
+	_left.custom_minimum_size = Vector2(0, 280) if on else Vector2(580, 0)
 	_left.size_flags_vertical = Control.SIZE_EXPAND_FILL if on else Control.SIZE_FILL
 	_log.custom_minimum_size.y = 140 if on else 200
 
@@ -117,12 +124,12 @@ static func field_text(p_cb: Combat) -> String:
 	return "　｜　".join(parts)
 
 
-func _bar(c: Creature) -> ProgressBar:
+func _bar(c: Creature, width: int = 120) -> ProgressBar:
 	var pb := ProgressBar.new()
 	pb.max_value = c.max_hp
 	pb.value = c.hp
 	pb.show_percentage = false
-	pb.custom_minimum_size = Vector2(120, 14)
+	pb.custom_minimum_size = Vector2(width, 10)
 	pb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if c.is_party():
 		pb.add_theme_stylebox_override("fill", UiKit.style(Color("#5ac08a"), 6, Color.TRANSPARENT, 0))
@@ -182,72 +189,294 @@ func _render_roster() -> void:
 	var top_threat := 0.0
 	for f in cb.living(cb.enemies()):
 		top_threat = maxf(top_threat, CompanionAI.threat_of(cb, f))
+	_roster.add_child(_initiative_strip(cur))
+	_roster.add_child(_render_stage(cur, top_threat))
+	_roster.add_child(_render_focus(cur, top_threat))
 	var fallen: Array = []
 	for cid in cb.order:
 		var c := cb.by_id(cid)
 		if c.dead and not c.is_party():
 			fallen.append(c.name)
-			continue
-		var row := UiKit.hbox(8)
-		var is_cur := cur == c and cb.outcome == ""
-		var targetable := not c.is_party() and c.is_conscious() and cb.is_player_turn()
-		var selected := targetable and _selected_target == c.id
-		var frame := PanelContainer.new()
-		frame.add_theme_stylebox_override("panel", _row_style(selected, is_cur))
-		frame.add_child(row)
-		if not c.is_party():
-			frame.tooltip_text = FOE_TIP
-		if targetable:
-			frame.mouse_filter = Control.MOUSE_FILTER_STOP
-			frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			frame.tooltip_text = "点击设为目标\n" + FOE_TIP
-			frame.gui_input.connect(func(e):
-				if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
-					_select(c.id))
-		row.add_child(UiKit.token(state.pack, c.id.split("#")[0], 44, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious()))
-		var mark := "▶ " if is_cur else ""
-		var status := ""
-		if c.dead:
-			status = " ✝"
-		elif c.hp <= 0:
-			status = "（倒地 %d/%d）" % [c.death_successes, c.death_failures]
-		for cond in c.conditions:
-			if cond != "unconscious":
-				status += " [%s]" % Zh.condition(cond)
-		if cb.guardian_of.has(c.id):
-			status += " [受守护]"
-		if not c.concentration.is_empty():
-			status += " {%s}" % c.concentration.name
-		var foes := cb.engaged_with(c)
-		if c.is_conscious() and not foes.is_empty():
-			status += " ⚔ " + "、".join(foes.map(func(o): return o.name.split(" ")[0]))
-		var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
-		var role := "（%s）" % Zh.role(CompanionAI.role_of(c)) if c.is_party() and c.kind != "pc" else ""
-		var info := UiKit.vbox(2)
-		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var nm := UiKit.label("%s%s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [mark, c.name, role, cb.initiative.get(cid, 0), c.ac(), c.hp, c.max_hp, status], 15, name_col, true)
-		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		info.add_child(nm)
-		var detail := ""
-		if c.is_conscious():
-			detail = _party_detail(c) if c.is_party() else _foe_detail(c, top_threat)
-		if detail != "":
-			var det := UiKit.label(detail, 13, UiKit.HEROIC if selected else UiKit.MUTED, true)
-			det.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			info.add_child(det)
-		row.add_child(info)
-		row.add_child(_bar(c))
-		if targetable:
-			for ch in row.get_children():
-				ch.mouse_filter = Control.MOUSE_FILTER_PASS
-			var sel := "◉" if selected else "○"
-			var tb := UiKit.button(sel + " 目标", func(): _select(c.id), 84)
-			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			row.add_child(tb)
-		_roster.add_child(frame)
 	if not fallen.is_empty():
 		_roster.add_child(UiKit.label("已倒下：" + "、".join(fallen), 13, UiKit.MUTED, true))
+
+
+## Preferred rank 1 (front, nearest the clash) … 4 (back). Presentation only.
+static func preferred_rank(p_cb: Combat, c: Creature) -> int:
+	var role := CompanionAI.role_of(c)
+	var engaged: bool = p_cb != null and c.is_conscious() and p_cb.is_engaged(c)
+	if engaged:
+		if role == "healer" or role == "support" or role == "control":
+			return 2
+		return 1
+	if role == "tank":
+		return 1
+	if role == "healer" or role == "support":
+		return 4
+	if role == "control":
+		return 3
+	return 2 if _melee_primary(c) else 3
+
+
+static func _melee_primary(c: Creature) -> bool:
+	var melee := false
+	var ranged := false
+	for atk in c.attacks:
+		if int(atk.get("range", 5)) <= 5:
+			melee = true
+		else:
+			ranged = true
+	if melee and not ranged:
+		return true
+	if ranged and not melee:
+		return false
+	return melee or c.attacks.is_empty()
+
+
+## Unique ranks 1–4 per side; extras stack in the back.
+static func assign_ranks(p_cb: Combat, members: Array) -> Dictionary:
+	var slots := {1: [], 2: [], 3: [], 4: []}
+	var ranked: Array = members.duplicate()
+	ranked.sort_custom(func(a, b):
+		var ra: int = preferred_rank(p_cb, a)
+		var rb: int = preferred_rank(p_cb, b)
+		if ra != rb:
+			return ra < rb
+		return str(a.id) < str(b.id))
+	for c in ranked:
+		var want := preferred_rank(p_cb, c)
+		var placed := false
+		var order: Array = [want]
+		for d in range(1, 4):
+			if want - d >= 1:
+				order.append(want - d)
+			if want + d <= 4:
+				order.append(want + d)
+		for r in order:
+			if slots[r].is_empty():
+				slots[r].append(c)
+				placed = true
+				break
+		if not placed:
+			slots[4].append(c)
+	var out := {}
+	for r in slots:
+		for c in slots[r]:
+			out[c.id] = r
+	return out
+
+
+static func rank_label(rank: int) -> String:
+	match clampi(rank, 1, 4):
+		1: return "前排"
+		2: return "近距"
+		3: return "远距"
+		4: return "后排"
+	return "后排"
+
+
+func _rank_token_size(rank: int) -> int:
+	var sizes: Array = [64, 56, 50, 44] if _split.vertical else [80, 70, 60, 52]
+	return int(sizes[clampi(rank, 1, 4) - 1])
+
+
+func _initiative_strip(cur: Creature) -> Control:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 4)
+	for cid in cb.order:
+		var c := cb.by_id(cid)
+		if c.dead and not c.is_party():
+			continue
+		var is_cur := cur == c and cb.outcome == ""
+		flow.add_child(UiKit.token(state.pack, c.id.split("#")[0], 28, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious()))
+	return flow
+
+
+func _render_stage(cur: Creature, _top_threat: float) -> Control:
+	var stage := PanelContainer.new()
+	stage.name = "combat_stage"
+	stage.custom_minimum_size.y = 168 if _split.vertical else 200
+	stage.add_theme_stylebox_override("panel", UiKit.style(Color("#120c18a8"), 12, Color("#3a2a4888"), 8))
+	var row := UiKit.hbox(8)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	stage.add_child(row)
+	var party: Array = []
+	var foes: Array = []
+	for cid in cb.order:
+		var c := cb.by_id(cid)
+		if c.dead and not c.is_party():
+			continue
+		if c.is_party():
+			party.append(c)
+		else:
+			foes.append(c)
+	row.add_child(_side_lane(party, true, cur))
+	var clash := UiKit.vbox(4)
+	clash.name = "clash"
+	clash.custom_minimum_size.x = 56
+	clash.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var blade := UiKit.label("⚔", 22, UiKit.ACCENT)
+	blade.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	clash.add_child(blade)
+	var near := UiKit.label("近战", 12, UiKit.MUTED)
+	near.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	clash.add_child(near)
+	row.add_child(clash)
+	row.add_child(_side_lane(foes, false, cur))
+	return stage
+
+
+func _side_lane(members: Array, is_party: bool, cur: Creature) -> Control:
+	var lane := UiKit.hbox(6)
+	lane.name = "party_lane" if is_party else "enemy_lane"
+	lane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lane.alignment = BoxContainer.ALIGNMENT_END if is_party else BoxContainer.ALIGNMENT_BEGIN
+	var ranks: Dictionary = assign_ranks(cb, members)
+	var by_rank := {1: [], 2: [], 3: [], 4: []}
+	for c in members:
+		by_rank[int(ranks.get(c.id, 4))].append(c)
+	var order: Array = [4, 3, 2, 1] if is_party else [1, 2, 3, 4]
+	for rank in order:
+		var rnk: int = int(rank)
+		var stack: Array = by_rank[rnk]
+		if stack.is_empty():
+			lane.add_child(_elevate(_empty_rank(rnk), rnk))
+			continue
+		var col := UiKit.vbox(4)
+		col.size_flags_vertical = Control.SIZE_SHRINK_END
+		for item in stack:
+			var c: Creature = item
+			var is_cur: bool = cur == c and cb.outcome == ""
+			var targetable: bool = not c.is_party() and c.is_conscious() and cb.is_player_turn()
+			var selected: bool = targetable and _selected_target == c.id
+			col.add_child(_combatant_slot(c, rnk, is_cur, selected, targetable))
+		lane.add_child(_elevate(col, rnk))
+	return lane
+
+
+func _elevate(inner: Control, rank: int) -> Control:
+	var v := UiKit.vbox(0)
+	v.size_flags_vertical = Control.SIZE_SHRINK_END
+	v.add_child(inner)
+	if rank >= 3:
+		var sp := Control.new()
+		sp.custom_minimum_size.y = 12 + (rank - 2) * 8
+		v.add_child(sp)
+	return v
+
+
+func _empty_rank(rank: int) -> Control:
+	var sz := _rank_token_size(rank)
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(sz + 8, sz + 28)
+	p.add_theme_stylebox_override("panel", UiKit.style(Color("#ffffff08"), 10, Color("#ffffff22"), 4))
+	var v := UiKit.vbox(2)
+	p.add_child(v)
+	var hole := ColorRect.new()
+	hole.custom_minimum_size = Vector2(sz, sz)
+	hole.color = Color("#ffffff08")
+	v.add_child(hole)
+	var lab := UiKit.label(rank_label(rank), 11, UiKit.MUTED)
+	lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(lab)
+	return p
+
+
+func _combatant_slot(c: Creature, rank: int, is_cur: bool, selected: bool, targetable: bool) -> Control:
+	var frame := PanelContainer.new()
+	frame.set_meta("side", "party" if c.is_party() else "enemy")
+	frame.set_meta("rank", rank)
+	frame.set_meta("cid", c.id)
+	frame.add_theme_stylebox_override("panel", _row_style(selected, is_cur))
+	if not c.is_party():
+		frame.tooltip_text = FOE_TIP
+	var col := UiKit.vbox(3)
+	frame.add_child(col)
+	var tok_size := _rank_token_size(rank)
+	var tok := UiKit.token(state.pack, c.id.split("#")[0], tok_size, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious())
+	if not c.is_party():
+		_flip_token(tok)
+	col.add_child(tok)
+	var mark := "▶ " if is_cur else ""
+	var role := "（%s）" % Zh.role(CompanionAI.role_of(c)) if c.is_party() and c.kind != "pc" else ""
+	var short := c.name.split("·")[0].split(" ")[0]
+	var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
+	var nm := UiKit.label("%s%s%s" % [mark, short, role], 13, name_col)
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(nm)
+	col.add_child(_bar(c, tok_size))
+	var rl := UiKit.label(rank_label(rank), 11, UiKit.MUTED)
+	rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(rl)
+	if c.is_party() and c.is_conscious():
+		var pd := _party_detail(c)
+		if pd != "":
+			var pdl := UiKit.label(pd, 11, UiKit.MUTED)
+			pdl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			pdl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			col.add_child(pdl)
+	if targetable:
+		frame.mouse_filter = Control.MOUSE_FILTER_STOP
+		frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		frame.tooltip_text = "点击设为目标\n" + FOE_TIP
+		var cid := c.id
+		frame.gui_input.connect(func(e):
+			if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
+				_select(cid))
+		for ch in col.get_children():
+			ch.mouse_filter = Control.MOUSE_FILTER_PASS
+		var sel := "◉" if selected else "○"
+		var tb := UiKit.button(sel + " 目标", func(): _select(cid), 84)
+		tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		col.add_child(tb)
+	return frame
+
+
+func _flip_token(tok: Control) -> void:
+	for ch in tok.get_children():
+		if ch is TextureRect:
+			(ch as TextureRect).flip_h = true
+
+
+func _render_focus(cur: Creature, top_threat: float) -> Control:
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UiKit.style(Color("#22182ec8"), 8, Color("#4a356066"), 8))
+	var v := UiKit.vbox(4)
+	box.add_child(v)
+	if cur != null and cb.outcome == "":
+		var status := _status_bits(cur)
+		var role := "（%s）" % Zh.role(CompanionAI.role_of(cur)) if cur.is_party() and cur.kind != "pc" else ""
+		v.add_child(UiKit.label("▶ %s%s  先攻 %d  护甲 %d  生命 %d/%d%s" % [cur.name, role, cb.initiative.get(cur.id, 0), cur.ac(), cur.hp, cur.max_hp, status], 15, UiKit.ACCENT_2 if cur.is_party() else Color("#f0a0a0"), true))
+		var pd := _party_detail(cur) if cur.is_party() else _foe_detail(cur, top_threat)
+		if pd != "":
+			v.add_child(UiKit.label(pd, 13, UiKit.MUTED, true))
+	var tgt := cb.by_id(_selected_target)
+	if tgt != null and tgt.is_conscious() and not tgt.is_party():
+		v.add_child(UiKit.label("目标　%s  护甲 %d  生命 %d/%d" % [tgt.name, tgt.ac(), tgt.hp, tgt.max_hp], 14, UiKit.ACCENT, true))
+		v.add_child(UiKit.label(_foe_detail(tgt, top_threat), 13, UiKit.HEROIC, true))
+	return box
+
+
+func _status_bits(c: Creature) -> String:
+	var status := ""
+	if c.dead:
+		status = " ✝"
+	elif c.hp <= 0:
+		status = "（倒地 %d/%d）" % [c.death_successes, c.death_failures]
+	for cond in c.conditions:
+		if cond != "unconscious":
+			status += " [%s]" % Zh.condition(cond)
+	if cb.guardian_of.has(c.id):
+		status += " [受守护]"
+	if not c.concentration.is_empty():
+		status += " {%s}" % c.concentration.name
+	var foes := cb.engaged_with(c)
+	if c.is_conscious() and not foes.is_empty():
+		status += " ⚔ " + "、".join(foes.map(func(o): return o.name.split(" ")[0]))
+	return status
 
 
 func _render_modes() -> void:

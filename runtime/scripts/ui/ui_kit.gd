@@ -13,11 +13,13 @@ const EVIL := Color("#c04050")
 const GREY := Color("#9a9aa8")
 const PARTY_RING := Color("#5ac08a")
 const FOE_RING := Color("#e05a6a")
+const PORTRAIT_RING := Color("#d4b56a")
 
 ## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
 const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚", "xp": "▲"}
 
 static var _token_cache := {}
+static var _portrait_cache := {}
 
 ## Touch screens get finger-sized controls (Apple HIG 44 pt / Material 48 dp) and drag-to-scroll.
 const TAP := 48
@@ -242,27 +244,93 @@ static func branch_color(branch: String) -> Color:
 
 ## Portrait for a character via the pack's art slots; color-block placeholder when art is missing.
 ## `slot_id` overrides the character's default portrait (e.g. "lyria.portrait.blush").
+## Soft frame: rounded clip, gold ring, edge vignette so square grey art does not sit as a brick.
 static func portrait(pack: ContentPack, char_id: String, size: Vector2 = Vector2(150, 150), slot_id: String = "") -> Control:
 	var c := pack.character(char_id)
 	var sid := slot_id if slot_id != "" else pack.character_art_id(char_id, "portrait")
-	var tex := pack.art.texture(sid)
+	var side := mini(int(size.x), int(size.y))
+	var radius := clampi(int(side * 0.16), 10, 22)
+	var frame := PanelContainer.new()
+	frame.name = "portrait_frame"
+	frame.set_meta("framed", true)
+	frame.custom_minimum_size = size
+	var chrome := style(Color("#1a1220"), radius, PORTRAIT_RING, 0)
+	chrome.set_border_width_all(2)
+	chrome.border_color = PORTRAIT_RING
+	chrome.content_margin_left = 4
+	chrome.content_margin_right = 4
+	chrome.content_margin_top = 4
+	chrome.content_margin_bottom = 4
+	chrome.shadow_color = Color(0, 0, 0, 0.45)
+	chrome.shadow_size = 6
+	chrome.shadow_offset = Vector2(0, 3)
+	frame.add_theme_stylebox_override("panel", chrome)
+	var tex := portrait_texture(pack, char_id, maxi(side - 8, 24), sid)
 	if tex != null:
 		var tr := TextureRect.new()
 		tr.texture = tex
-		tr.custom_minimum_size = size
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.tooltip_text = pack.art.label(sid)
-		return tr
+		frame.tooltip_text = tr.tooltip_text
+		frame.add_child(tr)
+		return frame
 	var slot := pack.art_slot(sid)
-	var p := PanelContainer.new()
-	p.custom_minimum_size = size
-	p.add_theme_stylebox_override("panel", style(Color(str(slot.placeholder_color if slot.placeholder_color != "" else "#6a5a7a")), 16, Color("#ffffff40")))
-	var l := label(str(c.get("name", char_id)).substr(0, 1), 56, Color("#ffffffd0"))
+	chrome.bg_color = Color(str(slot.placeholder_color if slot.placeholder_color != "" else "#6a5a7a"))
+	frame.add_theme_stylebox_override("panel", chrome)
+	var l := label(str(c.get("name", char_id)).substr(0, 1), clampi(int(side * 0.38), 22, 56), Color("#ffffffd0"))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	p.add_child(l)
-	return p
+	frame.add_child(l)
+	return frame
+
+
+## Masked portrait image (rounded rect + edge fade) for widgets that take a Texture2D icon.
+static func portrait_texture(pack: ContentPack, char_id: String, size: int, slot_id: String = "") -> Texture2D:
+	if pack == null:
+		return null
+	var sid := slot_id if slot_id != "" else pack.character_art_id(char_id, "portrait")
+	var key := "%s|%s|%d" % [pack.id, sid, size]
+	if _portrait_cache.has(key):
+		return _portrait_cache[key]
+	var src := pack.art.texture(sid)
+	var out: Texture2D = null
+	if src != null:
+		var img := src.get_image()
+		if img == null:
+			_portrait_cache[key] = null
+			return null
+		if img.is_compressed():
+			img.decompress()
+		var side := mini(img.get_width(), img.get_height())
+		img = img.get_region(Rect2i((img.get_width() - side) / 2, (img.get_height() - side) / 2, side, side))
+		img.resize(size, size, Image.INTERPOLATE_LANCZOS)
+		img.convert(Image.FORMAT_RGBA8)
+		_soften_portrait(img)
+		out = ImageTexture.create_from_image(img)
+	_portrait_cache[key] = out
+	return out
+
+
+## Rounded-rect alpha plus a radial vignette so pale-grey corners dissolve into the frame.
+static func _soften_portrait(img: Image) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var r := minf(w, h) * 0.16
+	var half := Vector2(w, h) * 0.5
+	var box := half - Vector2(r, r)
+	var vig := 0.82 if w >= 100 else 0.55
+	for y in h:
+		for x in w:
+			var p := Vector2(x + 0.5, y + 0.5) - half
+			var q := p.abs() - box
+			var d := Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length() + minf(maxf(q.x, q.y), 0.0) - r
+			var aa := clampf(0.75 - d, 0.0, 1.0)
+			var radial := Vector2(p.x / half.x, p.y / half.y).length()
+			var fade := 1.0 - smoothstep(0.62, 1.12, radial) * vig
+			var c := img.get_pixel(x, y)
+			c.a *= aa * fade
+			img.set_pixel(x, y, c)
 
 
 # --- pack UI kit (art slots of type "ui") ------------------------------------------

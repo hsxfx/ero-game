@@ -511,3 +511,73 @@ func test_combat_panel_collapses_fallen_and_shows_party_targets() -> void:
 	ok(all.contains("已倒下：" + foes[0].name), "fallen foes collapse into one line")
 	ok(all.contains("→ " + foes[1].name), "companion's current target shown")
 	panel.free()
+
+
+func test_combat_ranks_tank_front_healer_back() -> void:
+	var tank := creature({"id": "t", "kind": "companion", "combat_role": "tank",
+		"attacks": [{"id": "a", "range": 5, "damage": "1d6"}]})
+	var healer := creature({"id": "h", "kind": "companion", "combat_role": "healer",
+		"attacks": [{"id": "b", "range": 5, "damage": "1d6"}]})
+	var mage := creature({"id": "m", "kind": "companion", "combat_role": "control",
+		"attacks": [{"id": "c", "range": 60, "damage": "1d8"}]})
+	eq(CombatPanel.preferred_rank(null, tank), 1, "tank front")
+	eq(CombatPanel.preferred_rank(null, healer), 4, "healer back")
+	eq(CombatPanel.preferred_rank(null, mage), 3, "control mid-back")
+	var placed := CombatPanel.assign_ranks(null, [healer, tank, mage])
+	eq(placed["t"], 1, "tank unique front")
+	eq(placed["h"], 4, "healer unique back")
+	eq(placed["m"], 3, "mage unique far")
+	eq(CombatPanel.rank_label(1), "前排", "front label")
+	eq(CombatPanel.rank_label(4), "后排", "back label")
+
+
+func test_combat_panel_two_sided_stage() -> void:
+	var ctx := new_state(19)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	s.recruit("lyra")
+	r.start("brawl")
+	var panel := CombatPanel.new()
+	var cb := r.make_combat()
+	panel.start(cb, s)
+	var guard := 0
+	while not cb.is_player_turn() and cb.outcome == "" and guard < 20:
+		guard += 1
+		cb.run_until_player()
+	panel._refresh()
+	var stage := panel.find_child("combat_stage", true, false)
+	ok(stage != null, "battlefield stage")
+	var party := panel.find_child("party_lane", true, false)
+	var enemy := panel.find_child("enemy_lane", true, false)
+	ok(party != null and enemy != null, "two facing lanes")
+	var party_ids: Array = []
+	var enemy_ids: Array = []
+	var stack: Array = [panel]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Control and (n as Control).has_meta("side"):
+			if str(n.get_meta("side")) == "party":
+				party_ids.append(n.get_meta("cid"))
+			else:
+				enemy_ids.append(n.get_meta("cid"))
+		stack.append_array(n.get_children())
+	ok(not party_ids.is_empty(), "party on the left lane")
+	ok(not enemy_ids.is_empty(), "foes on the right lane")
+	for cid in party_ids:
+		ok(cb.by_id(str(cid)).is_party(), "left slot is party")
+	for cid in enemy_ids:
+		ok(not cb.by_id(str(cid)).is_party(), "right slot is foe")
+	ok(panel.find_child("clash", true, false) != null, "distance gap between the ranks")
+	var texts: Array = []
+	stack = [panel]
+	while not stack.is_empty():
+		var n2: Node = stack.pop_back()
+		if n2 is Label:
+			texts.append(n2.text)
+		stack.append_array(n2.get_children())
+	var all := "\n".join(texts)
+	ok(all.contains("前排") and all.contains("后排"), "front and back rank labels")
+	ok(all.contains("近战"), "melee distance marked at the clash")
+	panel.set_compact(true)
+	eq(panel._split.vertical, true, "compact stacks stage above the log")
+	panel.free()

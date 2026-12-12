@@ -141,7 +141,7 @@ func _render(v: Dictionary) -> void:
 	UiKit.clear(_portrait_box)
 	var speaker := str(v.get("speaker", ""))
 	if speaker != "":
-		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(150, 150), str(v.get("portrait", ""))))
+		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(164, 164), str(v.get("portrait", ""))))
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	var shown := Zh.tags(v.tags)

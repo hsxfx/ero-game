@@ -64,6 +64,8 @@ How packs declare, name and reference art. Style rules: [`art-bible.md`](art-bib
 | `token` | Round combat token for party members and enemies | 1:1 | 256×256 transparent PNG | Face disc inside a ring frame (`token_ring_party.ui` / `token_ring_enemy.ui`); built from the portrait | Transparent |
 | `icon` | Inventory items and map hotspot markers | 1:1 | 256×256 transparent PNG | Object centered, ~10% margin | Transparent (generated on #00FF00, keyed) |
 
+Dialogue `portrait` files stay square with a flat field (no baked circle or vignette). The runtime draws a rounded gold frame and fades the grey corners at display time.
+
 Ids: `<item_id>.icon` for items (the `items.json` id), `hotspot_<kind>.icon`
 for map hotspot markers (`npc`, `object`, `door`, plus `hostile`),
 `<subject>.token` for combat tokens. HUD and stat icons stay `icon_<name>.ui`.
