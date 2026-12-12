@@ -3,6 +3,7 @@ import { validateManifest, validateTableFile } from "./schema";
 import { TABLE_NAMES, type Effect, type Goto, type MoralDie, type Pack, type Scene, type TableName } from "./types";
 import { collectSites } from "./walk";
 import { MORAL_ORDER, sides } from "../core/moral-die";
+import { isFemale, isMale } from "../core/female-only";
 
 export type IssueLevel = "error" | "warning";
 
@@ -62,6 +63,7 @@ export function validatePack(pack: Pack): ValidationReport {
     if (ref !== undefined && !resolveArtSlot(pack, ref)) warn("missing_art", path, `art slot "${ref}" not declared; runtime will use a placeholder`);
   };
   const isChar = (id: string) => ids.npcs.has(id) || ids.companions.has(id);
+  const rowOf = (id: string) => t.npcs.find((n) => n.id === id) ?? t.companions.find((c) => c.id === id);
   const needTarget = (target: string, path: string) => {
     if (target !== "pc" && target !== "party" && !isChar(target)) err("missing_ref", path, `unknown target "${target}"`);
   };
@@ -169,6 +171,9 @@ export function validatePack(pack: Pack): ValidationReport {
     need("locations", n.location_id, `${p}.location_id`);
     for (const who of n.participants) {
       if (!isChar(who)) err("missing_ref", `${p}.participants`, `unknown character "${who}"`);
+      // Female-only romance: a man is an error; a character whose gender can't be told is a warning.
+      else if (isMale(rowOf(who), pack.manifest.language)) err("female_only", `${p}.participants`, `"${who}" is a man; intimate beats are female-only`);
+      else if (!isFemale(rowOf(who), pack.manifest.language)) warn("gender_unknown", `${p}.participants`, `can't tell whether "${who}" is a woman; set pronouns "she/her"`);
     }
     need("checks", n.mechanic.check_id, `${p}.mechanic.check_id`);
     need("checks", n.alternate.check_id, `${p}.alternate.check_id`);
@@ -180,7 +185,10 @@ export function validatePack(pack: Pack): ValidationReport {
     if (!inScene) err("unplayable", p, `scene "${n.scene_id}" has no nsfw node for this beat`);
     if (n.module) {
       // docs/intimate-modules.md: an add-on never withholds plot, so every route sets what it carries.
-      for (const o of n.module.observers) if (!isChar(o)) err("missing_ref", `${p}.module.observers`, `unknown character "${o}"`);
+      for (const o of n.module.observers) {
+        if (!isChar(o)) err("missing_ref", `${p}.module.observers`, `unknown character "${o}"`);
+        else if (isMale(rowOf(o), pack.manifest.language)) err("female_only", `${p}.module.observers`, `observer "${o}" is a man; only women knowingly watch an intimate scene`);
+      }
       if (n.module.kinds.includes("exhibition") && !n.module.observers.length) err("module_observers", `${p}.module`, "exhibition needs at least one consenting observer");
       const routes: [string, Effect[]][] = [
         ["success", n.outcomes.success.effects], ["failure", n.outcomes.failure.effects], ["refusal", n.refusal.effects],

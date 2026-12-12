@@ -8,6 +8,13 @@ import {
 import { fill, nameOf, STUB_VERSION } from "./util";
 import { isZh, strings } from "../../i18n/strings";
 import type { Rng } from "../../core/rng";
+import { genderOf } from "../../core/female-only";
+
+/** Pronouns only when the name settles them (布洛姆 → he/him, 白隼夫人 → she/her); otherwise left unset. */
+function stubPronouns(name: string, lang: string): string | undefined {
+  const g = genderOf({ id: "", name }, lang);
+  return g === "male" ? "he/him" : g === "female" ? "she/her" : undefined;
+}
 
 function ancestryAge(rng: Rng, ancestry: string | undefined, draftAge: number | undefined) {
   const known = ADULT_ANCESTRIES.find((a) => a.id === ancestry);
@@ -45,6 +52,7 @@ export const stubNpc: SlotGenerator<"npc"> = {
     const record: Npc = {
       id: slot.id,
       name: draft.name,
+      ...(stubPronouns(draft.name, lang) ? { pronouns: stubPronouns(draft.name, lang)! } : {}),
       ancestry,
       adult: true,
       age,

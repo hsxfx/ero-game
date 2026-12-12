@@ -155,6 +155,8 @@ export interface RtCharacter {
   age?: number;
   ancestry?: string;
   appearance?: string;
+  /** Set by Studio from pronouns; intimate-scene participants must not be "male". */
+  sex?: "female" | "male";
   class?: string;
   level?: number;
   hp_per_level?: number;

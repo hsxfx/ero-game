@@ -25,7 +25,7 @@ export const L = (zh: string, en: string): string => (current === "en" ? en : zh
 export const RULE_ZH: Record<string, string> = {
   ai_speak: "AI 套话", prose_qa: "AI 套话", flat_narration: "流水账", tag_dump: "正文露出数值或标签", run_on: "流水句",
   generic_outcome: "空泛结果", stanceless_choice: "选项没有立场", thin: "正文太薄", cliche: "空泛比喻", exposition: "总结式交代",
-  consent_cue: "正文缺少征询", name_repeat: "名字重复", success_template: "正文模板重复", templated_exit: "退出选项模板化",
+  consent_cue: "正文缺少征询", veiled: "含糊带过", crude: "粗口", unclear: "没写清楚", name_repeat: "名字重复", success_template: "正文模板重复", templated_exit: "退出选项模板化",
   alternate_mismatch: "替代选项与场景不符", minor: "疑似未成年", non_consent: "非自愿内容", elf_pc: "主角写成了精灵",
   missing: "缺少文本", chars: "超出长度",
 };
@@ -39,6 +39,15 @@ const r = (re: RegExp, f: (m: RegExpMatchArray) => string): Rule => [re, f];
 
 /** Whole-message templates (after any prefix is removed). Order matters: specific before general. */
 const TEMPLATES: Rule[] = [
+  // ---- female-only romance and intimate clarity ----
+  r(/^Beat "(.+)": @nsfw partner "(.+)" is a man; intimate scenes are female-only, partner dropped\.$/, (m) => `节拍「${m[1]}」：@nsfw 伴侣「${m[2]}」是男性；亲密场景只限女性，已去掉该伴侣。`),
+  r(/^Beat "(.+)": @spice observer "(.+)" is a man; intimate scenes are female-only, observer dropped\.$/, (m) => `节拍「${m[1]}」：@spice 旁观者「${m[2]}」是男性；亲密场景只限女性，已去掉该旁观者。`),
+  r(/^"(.+)" is a man; intimate beats are female-only$/, (m) => `「${m[1]}」是男性；亲密场景只限女性`),
+  r(/^can't tell whether "(.+)" is a woman; set pronouns "she\/her"$/, (m) => `无法判断「${m[1]}」是否为女性；请把人称代词字段设为 "she/her"`),
+  r(/^observer "(.+)" is a man; only women knowingly watch an intimate scene$/, (m) => `旁观者「${m[1]}」是男性；只有女性可以知情旁观亲密场景`),
+  r(/^(.+): participant (.+) is a man; intimate scenes are female-only$/, (m) => `${m[1]}：参与者 ${m[2]} 是男性；亲密场景只限女性`),
+  r(/^say plainly what happened \(at least two body or act words\)$/, () => "请直接写清发生了什么（至少两个身体或动作词）"),
+  r(/^正文没写清楚两个人做了什么：至少写明两处身体或动作（乳房、腿间、进入、抽送、高潮……），别让读者猜$/, () => "正文没写清楚两个人做了什么：至少写明两处身体或动作（乳房、腿间、进入、抽送、高潮……），别让读者猜"),
   // ---- runtime validator (pack_validator.gd port) ----
   r(/^unsupported schema_version (.+)$/, (m) => `不支持的 schema_version ${m[1]}`),
   r(/^adult_only must be true$/, () => "adult_only 必须为 true"),

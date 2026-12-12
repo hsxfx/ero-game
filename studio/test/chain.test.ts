@@ -34,7 +34,7 @@ carry_flags: path, lyria_lover
 ## [recruit] 老兵
 @loc(渡口酒馆:ford_inn, interior, in=ford) @companion(布洛姆·霍尔特) 布洛姆在角落喝酒，像是早就在等你。@companion(新人:rookie, class=rogue, age=24)
 @check(persuasion medium, label=拿旧交情压他一头)
-@nsfw(romance; with=布洛姆·霍尔特)
+@nsfw(romance; with=葳恩)
 
 ## [hook] 税站
 @loc(关税站:toll, interior, in=ford) @npc(税吏:taxman, human, tax_collector, age=40)
@@ -62,7 +62,7 @@ describe("chapter chaining", () => {
     const brom = sheet.companions.find((c) => c.id === "brom")!;
     expect(brom.existing).toBe(true);
     expect(sheet.companions.find((c) => c.id === "rookie")?.existing).toBeUndefined();
-    expect(sheet.beats[1]!.nsfw[0]!.with).toEqual(["brom"]);
+    expect(sheet.beats[1]!.nsfw[0]!.with).toEqual(["wren"]);
 
     const res = await runPipeline(sheet, { seed: "chain", candidates: 1 });
     expect(res.issues.errors).toEqual([]);
@@ -145,7 +145,7 @@ describe("no generic choices", () => {
   });
 
   it("varies intimate titles per partner instead of one template", async () => {
-    const two = outline.replace("@nsfw(romance; with=布洛姆·霍尔特)", "@nsfw(romance; with=布洛姆·霍尔特) @nsfw(romance; with=葳恩)");
+    const two = outline.replace("@nsfw(romance; with=葳恩)", "@nsfw(romance; with=布洛姆·霍尔特) @nsfw(romance; with=葳恩)");
     const res = await runPipeline(analyzeOutline(two, { chain: readChainSource(join(PACKS, "ch01_elven_border_tavern"))! }), { seed: "titles", candidates: 1 });
     const titles = res.pack.tables.nsfw_beats.map((n) => n.title as string);
     expect(titles).toHaveLength(2);

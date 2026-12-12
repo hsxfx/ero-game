@@ -14,7 +14,7 @@ const scene = { kind: "temptation", language: "zh-CN", textOnly: true } as const
 const caught = (t: string) =>
   screenProse(t).length > 0 || screenProseQa(t).length > 0 || screenIntimate(t, "failure", scene).some((h) => h.rule === "cliche" || h.rule === "exposition");
 
-const FINE = "后台只点着一盏化妆灯，铜镜里映出绯樱还没卸的眼妆，脂粉味混着没喝完的梅子酒香。她把酒杯递到你唇边，却没松手：「想清楚了？现在还能说不。」你就着她的手喝了一口。她的指尖顺着你的下颌滑到领口，停在那里等你点头；你点了头，她便笑着用脚尖勾上了门。";
+const FINE = "后台只点着一盏化妆灯，铜镜里映出绯樱还没卸的眼妆，脂粉味混着没喝完的梅子酒香。她把酒杯递到你唇边，却没松手：「想清楚了？现在还能说不。」你就着她的手喝了一口。她的指尖顺着你的下颌滑到领口，停在那里等你点头；你点了头，她便笑着用脚尖勾上了门，解开胸衣，把你的手覆上她的乳房，另一只手探进你的衣摆，握住你。";
 
 const outline = `# 夜话
 pack_id: qa_rewrite

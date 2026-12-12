@@ -1,4 +1,5 @@
 import { ITEM_CATALOG } from "../core/items";
+import { isMale } from "../core/female-only";
 import { parseMinutes } from "../core/playtime";
 import { DEFAULT_LANGUAGE, isZh } from "../i18n/strings";
 import { slugify, uniqueId } from "../core/ids";
@@ -624,6 +625,14 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
     for (const n of beat.nsfw) {
       if (!n.path && beat.path) n.path = beat.path;
       if (n.path === "evil") n.framing = "dark";
+      // Female-only romance: drop men named as partners or onlookers right here, so the warning says why.
+      const isMan = (id: string) => isMale(companions.get(id) ?? npcs.get(id), meta.language);
+      for (const id of n.with.filter(isMan)) warnings.push(`Beat "${titleClean}": @nsfw partner "${id}" is a man; intimate scenes are female-only, partner dropped.`);
+      n.with = n.with.filter((id) => !isMan(id));
+      if (n.module) {
+        for (const id of n.module.observers.filter(isMan)) warnings.push(`Beat "${titleClean}": @spice observer "${id}" is a man; intimate scenes are female-only, observer dropped.`);
+        n.module.observers = n.module.observers.filter((id) => !isMan(id));
+      }
     }
     if (beat.location_ids.length === 0) {
       if (lastLocation) beat.location_ids.push(lastLocation);

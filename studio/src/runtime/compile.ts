@@ -13,6 +13,13 @@ import type {
   RtEncounter, RtHotspot, RtItem, RtManifest, RtModifier, RtMoral, RtNode, RtOutcome, RtReq, RtShop, RuntimePack,
 } from "./types";
 import { RUNTIME_COLLECTIONS } from "./types";
+import { genderOf } from "../core/female-only";
+
+/** "female" / "male" when pronouns or the name settle it; left out when unknown. */
+function sexOf(c: { id: string; name?: unknown; pronouns?: string }, lang: string): "female" | "male" | undefined {
+  const g = genderOf(c, lang);
+  return g === "unknown" ? undefined : g;
+}
 
 export const RUNTIME_SCHEMA_VERSION = "0.1.1";
 export const PC_ID = "pc_default";
@@ -195,6 +202,7 @@ class Compiler {
       name: this.text(n.name),
       age: n.age,
       ancestry: n.ancestry,
+      ...(sexOf(n, this.lang) ? { sex: sexOf(n, this.lang)! } : {}),
       abilities: block?.abilities ?? { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 12 },
       ac: block?.ac ?? 10,
       hp: block?.hp ?? 4,
@@ -213,6 +221,7 @@ class Compiler {
       name: this.text(c.name),
       age: c.age,
       ancestry: c.ancestry,
+      ...(sexOf(c, this.lang) ? { sex: sexOf(c, this.lang)! } : {}),
       class: c.class,
       level: c.level,
       hp_per_level: HIT_DIE_AVG[c.class],

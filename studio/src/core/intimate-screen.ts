@@ -5,7 +5,7 @@ import type { IntimateKind } from "../i18n/strings";
  * it doesn't list, telling instead of showing, and success prose no finer than a CG caption.
  */
 export type IntimateRole = "success" | "failure" | "summary" | "refusal" | "alternate" | "label";
-export type IntimateRule = "cliche" | "exposition" | "thin" | "consent_cue";
+export type IntimateRule = "cliche" | "exposition" | "thin" | "consent_cue" | "veiled" | "crude" | "unclear";
 export interface IntimateHit { rule: IntimateRule; severity: "error" | "warn"; match: string }
 
 export interface IntimateScene {
@@ -42,6 +42,25 @@ const SENSES_EN: [string, RegExp][] = [
 const CONSENT_ZH = /点头|等你|问你|问：|可以吗|还能说不|说不|你呢|你说要|要不要|就说|不拦|由你|你先|你愿意|愿意吗|好不好|答应|喊停|说停/;
 const CONSENT_EN = /\b(asks?|waits? for|nod|willing|for you to|tell me|if you want|say no|may I|is this all right|you decide|your call)\b/i;
 
+/**
+ * Clarity (playtest: 太含蓄到看不懂). Success prose must let a reader say what the two people did with
+ * their bodies; fade-outs and gutter slang both fail. Literary register, plain events.
+ */
+export const VEILED_ZH: [RegExp, string][] = [
+  [/(后来|之后|接下来|剩下)的事/, "「后来的事」跳过了正文"],
+  [/(想不起|记不清)(来)?(顺序|后来|是怎么)/, "「想不起顺序」跳过了正文"],
+  [/别的(声音|响动)|一阵.{0,16}响动/, "「别的声音」让读者去猜"],
+  [/(再|已)?不(再)?是从前|不言而喻|无需多言|不必多说|一切尽在|夜色一下子变得很长/, "含糊收束"],
+  [/尽了兴|胡闹|折腾了?(一夜|半夜|一晚)|该做的事|成年人的事|大人的事|那种事/, "用代称略过了亲密本身"],
+  [/换成了(她|他)自己/, "「换成了她自己」是哑谜"],
+];
+export const CRUDE_ZH = /鸡巴|肉棒|小穴|骚穴|淫水|浪叫|操(你|她|我)|干(死|翻)|贱(货|人)|母狗|骚货|爽死/g;
+/** Plainly named bodies and acts (literary words, no slang). */
+export const CLEAR_ZH = /乳(房|尖|头|晕)?|胸脯|双乳|阴(唇|蒂|阜|茎)|腿间|腿根|大腿内侧|下身|私处|臀|湿(了|透|得|滑)|勃起|硬(了|挺|得)|进入(她|你)|挺进|顶进|插进|含住|含进|吞进|坐了?下去|骑(在|上)|跨坐|握住(你|她)的|抽送|顶到最深|高潮|泄(了|身)|射(在|进|了)|交合|做爱|口交|舔(她|你|过|着)|赤裸|一丝不挂|脱(光|掉|下)|握住(你|她)|解开(你的|她的)?裤子|裤子里/g;
+export const clearCount = (t: string) => new Set(t.match(CLEAR_ZH) ?? []).size;
+const VEILED_EN = [/\bthe rest (is|was) (left )?(unsaid|implied)\b/i, /\bwhat happened next\b/i, /\bnothing (was|would be) the same\b/i, /\bthe night (grew|was) long\b/i];
+const CLEAR_EN = /\b(naked|undress\w*|breasts?|nipples?|thighs?|legs around|wet|hard|inside her|thrust\w*|climax\w*|c[oa]me|orgasm|straddl\w*|rides? you|mouth)\b/gi;
+
 const isZh = (lang: string) => lang.toLowerCase().startsWith("zh");
 const sentenceCount = (t: string) => t.split(/[。！？!?\n]+|(?<=[.」”])\s+/).filter((s) => s.replace(/[\s\p{P}]/gu, "").length >= 4).length;
 /** Characters for zh, words otherwise. */
@@ -62,7 +81,18 @@ export function screenIntimate(text: string, role: IntimateRole, scene: Intimate
   if (cliches.length) hits.push({ rule: "cliche", severity: "error", match: cliches.join("、") });
   const told = [...new Set(body.match(zh ? EXPOSITION_ZH : EXPOSITION_EN) ?? [])];
   if (told.length) hits.push({ rule: "exposition", severity: "error", match: told.join("、") });
+  if (zh && (role === "success" || role === "failure" || role === "alternate")) {
+    const crude = [...new Set(body.match(CRUDE_ZH) ?? [])];
+    if (crude.length) hits.push({ rule: "crude", severity: "error", match: crude.join("、") });
+  }
+  if (role === "success") {
+    const veiled = zh ? VEILED_ZH.filter(([re]) => re.test(body)).map(([, why]) => why) : VEILED_EN.filter((re) => re.test(body)).map((re) => body.match(re)![0]);
+    if (veiled.length) hits.push({ rule: "veiled", severity: "error", match: veiled.join("；") });
+  }
   if (role !== "success") return hits;
+  if (zh ? clearCount(body) < 2 : new Set(body.match(CLEAR_EN) ?? []).size < 2) {
+    hits.push({ rule: "unclear", severity: "error", match: zh ? "正文没写清楚两个人做了什么：至少写明两处身体或动作（乳房、腿间、进入、抽送、高潮……），别让读者猜" : "say plainly what happened (at least two body or act words)" });
+  }
   const floor = (zh ? PROSE_FLOOR.zh : PROSE_FLOOR.en)[scene.textOnly ? "textOnly" : "withCg"];
   const len = proseLength(body, scene.language);
   const need = Math.max(floor.chars, scene.caption ? proseLength(scene.caption, scene.language) + (zh ? 20 : 12) : 0);
@@ -89,6 +119,8 @@ export function intimateBrief(language: string, kind: IntimateKind, textOnly: bo
       `- outcomes.success.text 是这一场的正文，${textOnly ? "没有 CG，文字要独自撑起画面" : "有 CG，但文字要比 CG 说明更细"}：至少 ${f.chars} 字、${f.sentences} 句，写到至少 ${f.senses} 种感官（触感／光影／声音／气味），只写这两个人、这个地点才有的细节。`,
       "- 写出对方在询问或等你回应（如「可以吗？」、等你点头、「你要是想走，我也不拦」），双方都清醒、都情愿。",
       "- 用具体动作推进：谁先伸手、碰到哪里、对方怎么回应、事后留下什么痕迹；不写「你感到很幸福」「气氛变得暧昧」「共度良宵」这类总结。",
+      "- 写得清楚：文雅但要让读者明白两个人的身体做了什么，点明身体和动作（乳房、腿间、进入、抽送、口交、高潮……），至少两处；不要用「后来的事」「不言而喻」「尽了兴」「夜色变长」这类含糊说法跳过正文，也不要让读者猜。",
+      "- 用词文雅克制，不用粗口和网文黄文的词；伴侣和旁观者都是成年女性。",
       `- 禁用空泛比喻：${CLICHES_ZH.slice(0, 14).join("、")}……`,
     ].join("\n");
   }
@@ -97,5 +129,7 @@ export function intimateBrief(language: string, kind: IntimateKind, textOnly: bo
     `- outcomes.success.text carries the scene${textOnly ? " with no CG" : ", finer than its CG caption"}: at least ${f.chars} words, ${f.sentences} sentences, ${f.senses} senses (touch, light, sound, smell), details only this pair in this place would have.`,
     "- Show the partner asking or waiting for your answer; both clearly willing.",
     "- Concrete actions, no summaries, no stock metaphors (waves of desire, melting into each other).",
+    "- Clear, not coy: elegant wording, but name what the bodies do (naked, breasts, thighs, wet, inside her, thrust, climax), at least two; no fade-outs the reader has to guess through.",
+    "- Partners and onlookers are adult women.",
   ].join("\n");
 }

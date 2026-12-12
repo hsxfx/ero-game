@@ -129,7 +129,8 @@ function main() {
   for (const b of beats.nsfw_beats ?? []) {
     const nodes = scenes.flatMap((s) => s.nodes.filter((n) => n.nsfw?.beat === b.id));
     const best = Math.max(0, ...nodes.map((n) => new Set(clearHits(n.lines ?? [])).size));
-    if (best < 2) errors.push(`${b.id}: 没有一个节点把身体和动作写清楚（明确的身体/动作词 ${best} 个 < 2）；读者不该靠猜`);
+    // Campaign chapters predate the clarity bar: warn by default, fail only under --strict-all.
+    if (best < 2) (strictAll ? errors : warnings).push(`${b.id}: 没有一个节点把身体和动作写清楚（明确的身体/动作词 ${best} 个 < 2）；读者不该靠猜`);
   }
   for (const w of warnings) console.warn(`warn: ${w}`);
   for (const e of errors) console.error(`error: ${e}`);

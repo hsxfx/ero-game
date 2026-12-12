@@ -224,6 +224,7 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
           const c = chars.get(pid);
           if (!c) errors.push(`${w}: unknown participant ${pid}`);
           else if (c.kind === "monster" || (c.age ?? 0) < 18) errors.push(`${w}: participant ${pid} must be an adult character`);
+          else if (c.sex === "male") errors.push(`${w}: participant ${pid} is a man; intimate scenes are female-only`);
         }
         if (!n.tags?.length) errors.push(`${w}: intimate nodes need play-style tags`);
         if (!n.choices?.length) errors.push(`${w}: intimate nodes need choices`);

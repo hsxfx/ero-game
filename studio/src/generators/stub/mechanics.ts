@@ -9,6 +9,7 @@ import { leastUsedIndex, nameOf, packCorpus, poolStart, STUB_VERSION } from "./u
 import { hashOf, isZh, rot, strings } from "../../i18n/strings";
 import { intimateFrame } from "../../i18n/intimate-prose";
 import { screenIntimate } from "../../core/intimate-screen";
+import { genderOf, isFemale, isMale } from "../../core/female-only";
 import { andCond } from "../../analyzer/outline";
 
 const textOfName = (t: import("../../ir/types").Text) => textOf(t);
@@ -193,7 +194,15 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const used = ctx.constraints.nsfw;
     const lang = ctx.constraints.language;
     const S = strings(lang);
-    const participants = req.with.length ? req.with : [...beat.npc_ids, ...beat.companion_ids].slice(0, 1);
+    // Female-only romance: men named in `with=` are dropped; if nobody is left, the beat goes to the first woman present.
+    const rowOf = (id: string) => ctx.canon.get("npcs", id) ?? ctx.canon.get("companions", id);
+    const notMan = (id: string) => !isMale(rowOf(id), lang);
+    const asked = req.with.length ? req.with : [...beat.npc_ids, ...beat.companion_ids].slice(0, 1);
+    const present = [...beat.npc_ids, ...beat.companion_ids, ...ctx.canon.all("companions").map((c) => c.id), ...ctx.canon.all("npcs").map((n) => n.id)];
+    const kept = asked.filter(notMan);
+    const participants = kept.length ? kept : present.filter((id) => isFemale(rowOf(id), lang)).slice(0, 1);
+    // A partner nobody gendered is a woman by the female-only rule; record it so later passes know.
+    for (const id of participants) { const r = rowOf(id); if (r && genderOf(r, lang) === "unknown") r.pronouns = "she/her"; }
     const prefs = participants.flatMap((p) => ctx.canon.get("npcs", p)?.nsfw_prefs ?? ctx.canon.get("companions", p)?.nsfw_prefs ?? []);
     const framing = req.framing;
     const vocab = framing === "dark" ? DARK_TAGS : WARM_TAGS;
@@ -327,9 +336,12 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
     const ask = pickPart(frame.ask, "ask");
     // The core line must not restate the setting's or the beat's weather or hour (no 「后半夜下起了雨」 under a rainy roof).
     const scene = `${setting}${ask}${beat.summary}`;
-    const clean = (j: number) => screenIntimate(S.nsfwSuccess(later, j), "failure", { kind, language: lang, textOnly: true }).length === 0 && !S.markerClash(S.nsfwSuccess(later, j), scene);
+    // ...and no other beat in this pack may already use the same core line (masked names), or two beats read as one template.
+    const usedCore = (j: number) => outcomeCorpus.some((c) => c.includes(S.nsfwSuccess("", j)));
+    const clean = (j: number) => screenIntimate(S.nsfwSuccess(later, j), "failure", { kind, language: lang, textOnly: true }).length === 0 && !S.markerClash(S.nsfwSuccess(later, j), scene) && !usedCore(j);
     let okI = leastUsedIndex((j) => [S.nsfwSuccess("\u0000", j)], poolStart(ctx, `${slot.id}:ok`), outcomeCorpus);
     for (let k = 0; k < 24 && !clean(okI); k++) okI++;
+    if (!clean(okI)) for (let k = 0; k < 24 && !clean(okI); k++) okI = k;
     const head = [setting, ask, S.nsfwSuccess(later, okI)];
     const join = (parts: string[]) => parts.join(isZh(lang) ? "" : " ");
     chosen.push(maskCast(head[2]!));
@@ -404,7 +416,9 @@ const MODULE_SKILL: Record<IntimateModuleKind, Skill> = {
  */
 function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: NonNullable<NsfwBeat["module"]>, who: string, taken: Set<string>, mask: (t: string, n: string) => string, compose: (core: string) => string): void {
   const S = strings(ctx.constraints.language);
-  const observers = mod.observers.filter((o) => o !== nb.participants[0]);
+  const rowOf = (id: string) => ctx.canon.get("npcs", id) ?? ctx.canon.get("companions", id);
+  const observers = mod.observers.filter((o) => o !== nb.participants[0] && !isMale(rowOf(o), ctx.constraints.language));
+  for (const o of observers) { const r = rowOf(o); if (r && genderOf(r, ctx.constraints.language) === "unknown") r.pronouns = "she/her"; }
   const obsNames = observers.map((o) => nameOf(ctx, o)).join(S.and);
   const salt = hashOf(nb.id);
   const titles = S.module.titles(mod.kinds, who);
