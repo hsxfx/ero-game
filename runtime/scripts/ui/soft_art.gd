@@ -74,7 +74,11 @@ static func rect(tex: Texture2D, edge: float = 0.25, bottom: float = 0.25, key: 
 	mat.set_shader_parameter("key_uv_a", uv[0])
 	mat.set_shader_parameter("key_uv_b", uv[1])
 	tr.material = mat
-	tr.resized.connect(func(): mat.set_shader_parameter("rect_size", tr.size.max(Vector2.ONE)))
+	# The rect is often unlaid-out when the material is created; keep the mask in sync every frame.
+	var sync := func(): mat.set_shader_parameter("rect_size", tr.size.max(Vector2.ONE))
+	tr.resized.connect(sync)
+	tr.draw.connect(sync)
+	sync.call()
 	return tr
 
 
