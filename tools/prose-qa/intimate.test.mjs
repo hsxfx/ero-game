@@ -37,6 +37,10 @@ test('flags gutter slang', () => {
   assert.ok(qaLines([{ text: '她的小穴湿透了。' }]).some((p) => p.includes('粗口')));
 });
 
+test('flags stiff literary phrasing', () => {
+  assert.ok(qaLines([{ text: '风把衣角吹得猎猎作响，她笑而不语。' }]).some((p) => p.includes('文言腔')));
+});
+
 test('counts plainly named bodies and acts', () => {
   assert.equal(new Set(clearHits([{ text: '她的心跳贴着你的胸口，灯影晃了晃。' }])).size, 0);
   assert.ok(new Set(clearHits([{ text: '她跨坐上来，扶着你一点点坐了下去，乳尖蹭过你的胸膛。' }])).size >= 2);

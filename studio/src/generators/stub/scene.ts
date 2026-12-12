@@ -134,7 +134,7 @@ export const stubScene: SlotGenerator<"scene"> = {
       if (!n) continue;
       choices.push({
         id: `c_${nid}`,
-        text: `${n.module ? S.module.badge(n.module.kinds) : ""}${textOf(n.title, lang)}`,
+        text: n.module ? S.module.entry(n.module.kinds, nameOf(ctx, n.participants[0] ?? "")) : textOf(n.title, lang),
         once: n.repeatable !== "always",
         ...(n.path ? { path: n.path } : {}),
         ...(n.requires ? { requires: n.requires, show_locked: true } : {}),

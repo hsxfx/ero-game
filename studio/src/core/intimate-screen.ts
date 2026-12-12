@@ -22,6 +22,7 @@ export interface IntimateScene {
 export const CLICHES_ZH = [
   "如潮水", "潮水般", "触电", "融化", "欲火", "欲望的火焰", "干柴烈火", "天雷勾动地火", "情不自禁", "不由自主", "小鹿乱撞",
   "沉沦", "仿佛被点燃", "点燃了彼此", "炽热的目光", "前所未有", "漏跳了一拍", "说不出的感觉", "夜色一下子变得很长", "空气变得暧昧",
+  "欲拒还迎", "若即若离", "猎猎作响", "笑而不语", "张牙舞爪", "耳根红透",
 ];
 const CLICHE_ZH = new RegExp(CLICHES_ZH.join("|"), "g");
 const CLICHE_EN = /\b(waves? of (pleasure|desire)|melt(ed|ing) into|fire of desire|like never before|heart skipped a beat|souls? (entwined|intertwined))\b/gi;
@@ -134,8 +135,9 @@ export function intimateBrief(language: string, kind: IntimateKind, textOnly: bo
       `- outcomes.success.text 是这一场的正文，${textOnly ? "没有 CG，文字要独自撑起画面" : "有 CG，但文字要比 CG 说明更细"}：至少 ${f.chars} 字、${f.sentences} 句，写到至少 ${f.senses} 种感官（触感／光影／声音／气味），只写这两个人、这个地点才有的细节。`,
       "- 写出对方在询问或等你回应（如「可以吗？」、等你点头、「你要是想走，我也不拦」），双方都清醒、都情愿。",
       "- 用具体动作推进：谁先伸手、碰到哪里、对方怎么回应、事后留下什么痕迹；不写「你感到很幸福」「气氛变得暧昧」「共度良宵」这类总结。",
-      "- 写得清楚：文雅但要让读者明白两个人的身体做了什么，点明身体和动作（乳房、腿间、进入、抽送、口交、高潮……），至少两处；不要用「后来的事」「不言而喻」「尽了兴」「夜色变长」这类含糊说法跳过正文，也不要让读者猜。",
+      "- 写得清楚好懂：短句，先说谁做了什么，再说身体哪一处。点明乳房、腿间、进入、抽送、口交、高潮……至少两处。不要文言腔、对仗和读者要猜的比喻；不要用「后来的事」「不言而喻」「尽了兴」「夜色变长」跳过正文。",
       "- 用词文雅克制，不用粗口和网文黄文的词；伴侣和旁观者都是成年女性。",
+      "- 花样要换：同一章里不要反复写同一种进入／同一种桌下；手、口、乳、腿间、半褪、吻痕、旁观轮着来。",
       `- 禁用空泛比喻：${CLICHES_ZH.slice(0, 14).join("、")}……`,
     ].join("\n");
   }
@@ -145,7 +147,8 @@ export function intimateBrief(language: string, kind: IntimateKind, textOnly: bo
     `- outcomes.success.text carries the scene${textOnly ? " with no CG" : ", finer than its CG caption"}: at least ${f.chars} words, ${f.sentences} sentences, ${f.senses} senses (touch, light, sound, smell), details only this pair in this place would have.`,
     "- Show the partner asking or waiting for your answer; both clearly willing.",
     "- Concrete actions, no summaries, no stock metaphors (waves of desire, melting into each other).",
-    "- Clear, not coy: elegant wording, but name what the bodies do (naked, breasts, thighs, wet, inside her, thrust, climax), at least two; no fade-outs the reader has to guess through.",
+    "- Clear, not coy: short sentences, elegant wording, name what the bodies do (naked, breasts, thighs, wet, inside her, thrust, climax), at least two; no fade-outs or stiff literary phrasing the reader has to decode.",
+    "- Vary the act: hands, mouth, breasts, half-undressed, marks, watching — do not repeat one penetration template.",
     "- Partners and onlookers are adult women.",
   ].join("\n");
 }

@@ -189,6 +189,8 @@ const TEMPLATES: Rule[] = [
   r(/^@spice dropped: name at least one module kind first, e\.g\. (.+)\.$/, (m) => `已删除 @spice：请先写至少一个模块类型，例如 ${m[1]}。`),
   r(/^@spice uses a single check; mechanic "(.+)" ignored\.$/, (m) => `@spice 只用一次检定，已忽略机制 "${m[1]}"。`),
   r(/^@spice\(exhibition\) needs observers=… naming the adults who agree to watch; nobody else ever sees more than a shadow\.$/, () => "@spice(exhibition) 需要 observers=… 写明同意观看的成年人；其他人最多只看到影子。"),
+  r(/^All @spice modules use the same first kind \((.+)\); mix (.+)\.$/, (m) => `所有 @spice 模块都用同一种类（${m[1]}）；请混用 ${m[2]}。`),
+  r(/^Optional spice is sparse: attach @spice to more talk beats, or name a female partner so auto-spice can\.$/, () => "可选加料太少：请在更多对话节拍上写 @spice，或写明女性伴侣以便自动加料。"),
   r(/^@branch option "(.+)" needs a heroic:\/evil:\/neutral: prefix\.$/, (m) => `@branch 选项 "${m[1]}" 需要 heroic:/evil:/neutral: 前缀。`),
   // ---- campaign (campaign/plan.ts, campaign/build.ts) ----
   r(/^campaign: the outline has (\d+) beat\(s\); a campaign needs at least two$/, (m) => `战役：大纲只有 ${m[1]} 个节拍，至少需要两个`),
@@ -308,7 +310,7 @@ const TEMPLATES: Rule[] = [
   r(/^usage: (.+)$/, (m) => `用法：${m[1]}`),
   r(/^(.+)\/config\.json has no "llm" section$/, (m) => `${m[1]}/config.json 没有 "llm" 配置段`),
   // ---- screen hits: "path rule: match" (QA) and "path: rule (match)" (writer) ----
-  r(/^(\S+) (\w+): (.*)$/s, (m) => (RULE_ZH[m[2]!] ? `${m[1]} ${zhRule(m[2]!)}：${m[3]}` : m[0]!)),
+  r(/^(\S+) (\w+): (.*)$/s, (m) => (RULE_ZH[m[2]!] ? `${m[1]} ${zhRule(m[2]!)}：${localizeBody(m[3]!)}` : m[0]!)),
   r(/^(\S+): not (\S+) \((\d+)% CJK\)$/, (m) => `${m[1]}：不是 ${m[2]}（中文占 ${m[3]}%）`),
   r(/^(\S+): (?:intimate )?(\w+)(?: \((.*)\))?$/s, (m) => (RULE_ZH[m[2]!] ? `${m[1]}：${zhRule(m[2]!)}${m[3] ? `（${m[3].replace(/^(\d+) > (\d+)$/, "$1 字 > $2")}）` : ""}` : m[0]!)),
 ];
@@ -391,7 +393,7 @@ const ALLOWED_WORDS = new Set([
   "DC", "CG", "NPC", "JSON", "Studio", "AI", "HTTP", "LLM", "XP", "CJK", "Grok", "xAI", "id", "zip", "md", "json", "schema", "fixture", "seed", "min", "max", "off",
   // fields, keywords and enum values of the pack and outline formats
   "role", "accept", "refuse", "alternate", "heroic", "evil", "neutral", "grey", "human", "true", "false", "group", "key", "kind", "pc", "hp",
-  "flag", "value", "party", "with", "observers", "exhibition", "discreet", "observed", "switch", "modifier", "exclusive", "seen", "add", "moral", "axis",
+  "flag", "value", "party", "with", "observers", "exhibition", "discreet", "observed", "fondle", "oral", "mark", "clothes", "quest_tease", "mid_task", "switch", "modifier", "exclusive", "seen", "add", "moral", "axis",
   "effects", "manifest", "characters", "continues", "studio", "check", "dialogue", "side",
   "wrap", "meet", "party", "climax", "storybook", "wrap_node", "recap", "closed", "continuing", "handoff", "resolved", "failed", "abandoned",
   "terrain", "save", "bark", "attack", "hazard", "heal", "withdraw",

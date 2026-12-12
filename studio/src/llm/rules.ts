@@ -10,7 +10,8 @@ export const LOCKED_RULES = [
   "Every intimate scene is between consenting adults who clearly agree. Never write non-consensual, coerced, drugged, captive, sleeping or unconscious scenarios.",
   "Romance and erotic partners are adult women only. Never write male romance or male erotic scenes.",
   "Party companions and the starting retainer must be adult beautiful girls (美少女 presentation): she/her, womanly lead-female look, never a man in the party.",
-  "Intimate success prose is literary and clear: name the act (undress, breast/thigh, enter her / she sits down, thrust, climax). No fade-out euphemism, no crude slang.",
+  "Intimate success prose is clear and easy to follow: short sentences, name the act (undress, breast/thigh, enter her / she sits down, thrust, climax). Elegant adult wording, not stiff literary phrasing or opaque euphemism. No fade-out, no crude slang.",
+  "Optional spice rides on an existing beat: the entry choice is an in-scene action (no 〔附加〕 menu tag), plot still completes if the player skips it, and successive spice modules must use different kinds (fondle, oral, mark, clothes, exhibition, discreet, quest_tease, mid_task, observed).",
   "Intimate proposals always leave the player free to accept, refuse (refusal has consequences but is always allowed) or take a non-sexual alternate path. Never imply the player must accept.",
   "Evil paths use non-sexual villainy (threats, theft, betrayal, cruelty to enemies), or dark-but-consensual framing: manipulation, corruption, power play, sex-for-leverage between willing adults.",
   "Outcomes carry stat consequences (charm, stamina, good_evil, law_chaos, reputation); the text must match the consequence (success reads as a gain, failure as a cost).",
@@ -45,7 +46,7 @@ export function styleBlock(language: string): string {
 
 export function languageGuide(language: string): string {
   if (language.startsWith("zh")) {
-    return "Write all player-facing text in Simplified Chinese (zh-CN): natural, literary web-novel prose; dialogue in 「」 or “”; keep character names exactly as given in CANON; second person (你) for the protagonist.";
+    return "Write all player-facing text in Simplified Chinese (zh-CN): natural spoken Chinese, short clear sentences; dialogue in 「」 or “”; keep character names exactly as given in CANON; second person (你) for the protagonist. Intimate lines stay elegant but easy to follow — no stiff literary phrasing the reader has to decode.";
   }
   return `Write all player-facing text in ${language}.`;
 }

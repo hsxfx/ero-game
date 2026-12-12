@@ -11,6 +11,7 @@ import { MODULE_KINDS } from "../ir/types";
 import type {
   BeatDraft, BeatSheet, BranchOption, ChainInfo, BranchRequest, CheckRequest, MoralRequest, CompanionDraft, FightRequest, LocationDraft, NpcDraft, NsfwRequest, RewardRequest, SheetMeta,
 } from "./types";
+import { fillSpice } from "./spice";
 
 export const ANALYZER_ID = "outline-analyzer@0.1.0";
 
@@ -313,6 +314,10 @@ const SPICE_ALIASES: Record<string, IntimateModuleKind> = {
   quest_tease: "quest_tease", tease: "quest_tease", 撩拨: "quest_tease",
   mid_task: "mid_task", 不停手: "mid_task",
   observed: "observed", 旁观: "observed",
+  fondle: "fondle", 爱抚: "fondle", 手: "fondle", groping: "fondle",
+  oral: "oral", 口: "oral", 含: "oral",
+  mark: "mark", 印记: "mark", 吻痕: "mark", bite: "mark",
+  clothes: "clothes", 半褪: "clothes", 解开: "clothes", straps: "clothes",
 };
 
 /**
@@ -652,6 +657,7 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
     beats.push(beat);
   });
 
+  fillSpice(beats, companions, npcs, meta.language, warnings);
   markWrapBeats(beats);
   if (beats.length === 0) warnings.push("Outline produced no beats.");
   if (!beats.some((b) => b.fights.length > 0)) warnings.push("No @fight in outline; Runtime minimum needs at least one encounter.");

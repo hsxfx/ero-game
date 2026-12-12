@@ -410,6 +410,7 @@ export const stubNsfwBeat: SlotGenerator<"nsfw_beat"> = {
 
 const MODULE_SKILL: Record<IntimateModuleKind, Skill> = {
   exhibition: "performance", discreet: "stealth", quest_tease: "deception", mid_task: "deception", observed: "insight",
+  fondle: "sleight_of_hand", oral: "stealth", mark: "persuasion", clothes: "sleight_of_hand",
 };
 
 /**
@@ -436,12 +437,12 @@ function applyModule(ctx: InjectedContext, nb: NsfwBeat, checks: Check[], mod: N
   const watched = (d: number): Effect[] => observers.flatMap((o) => relEffect(ctx, o, d));
   nb.outcomes.success = { text: compose(S.module.success(mod.kinds, who, obsNames, salt)), effects: [...nb.outcomes.success.effects, ...carry, ...watched(1)] };
   nb.outcomes.failure = { text: S.module.failure(mod.kinds, who, obsNames, salt), effects: [...nb.outcomes.failure.effects, ...carry] };
-  nb.refusal = { label: S.module.refuse.label(mod.kinds, who), text: S.module.refuse.text(who, salt), effects: [...nb.refusal.effects, ...carry] };
+  nb.refusal = { label: S.module.refuse.label(mod.kinds, who), text: S.module.refuse.text(mod.kinds, who, salt), effects: [...nb.refusal.effects, ...carry] };
   nb.alternate = {
     ...nb.alternate,
     label: S.module.alt.label(mod.kinds, who),
-    success: { text: S.module.alt.ok(who, salt), effects: [...nb.alternate.success.effects, ...carry] },
-    failure: { text: S.module.alt.fail(salt), effects: [...nb.alternate.failure.effects, ...carry] },
+    success: { text: S.module.alt.ok(mod.kinds, who, salt), effects: [...nb.alternate.success.effects, ...carry] },
+    failure: { text: S.module.alt.fail(mod.kinds, salt), effects: [...nb.alternate.failure.effects, ...carry] },
   };
 }
 
