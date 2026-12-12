@@ -7,6 +7,7 @@
   ],
   "age": 31,
   "ancestry": "human",
+  "pronouns": "she/her",
   "appearance": {
     "summary": "灰烬渡口唯一敢在夜里跑急流的渡船船长，成年人类女性，三十一岁。晒得黝黑，深棕卷发用红头巾扎起，手臂上有缆绳磨出的旧疤，皮背心，腰间一把短弓和一柄剥皮刀。笑起来很凶，也很好看。",
     "humanLooking": true,
@@ -93,5 +94,20 @@
     "good_evil": 1,
     "law_chaos": -1
   },
-  "defaultMode": "attack"
+  "defaultMode": "attack",
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——伊薇特。红头巾的穗子被河风吹直，她笑起来很凶，也很好看。"
+    },
+    {
+      "stage": "party",
+      "text": "从她入队起，你走路都会下意识听伊薇特篙点河面。她跟在你身边，这事已经不必再问。",
+      "requires": [
+        {
+          "companion": "ivette"
+        }
+      ]
+    }
+  ]
 }

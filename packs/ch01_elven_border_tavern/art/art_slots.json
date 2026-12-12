@@ -477,13 +477,14 @@
       "type": "full",
       "variant": "default",
       "status": "selected",
-      "file": "char/brom/brom__full__v1.jpg",
+      "file": "char/brom/brom__full__v2.jpg",
       "size": [
-        864,
-        1152
+        1296,
+        1728
       ],
       "prompt_template": "character_full",
       "adult_verified": true,
+      "notes": "female brom 美少女 redesign",
       "label": "布洛姆·霍尔特"
     },
     {
@@ -492,13 +493,14 @@
       "type": "portrait",
       "variant": "neutral",
       "status": "selected",
-      "file": "char/brom/brom__portrait__v1.jpg",
+      "file": "char/brom/brom__portrait__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "character_portrait",
       "adult_verified": true,
+      "notes": "female brom 美少女 redesign",
       "label": "布洛姆·霍尔特"
     },
     {
@@ -1740,13 +1742,14 @@
       "type": "portrait",
       "variant": "smile",
       "status": "selected",
-      "file": "char/brom/brom__portrait__smile__v1.jpg",
+      "file": "char/brom/brom__portrait__smile__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "female brom smile",
       "label": "布洛姆·霍尔特（微笑）"
     },
     {
@@ -1755,13 +1758,14 @@
       "type": "portrait",
       "variant": "blush",
       "status": "selected",
-      "file": "char/brom/brom__portrait__blush__v1.jpg",
+      "file": "char/brom/brom__portrait__blush__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "female brom blush",
       "label": "布洛姆·霍尔特（害羞）"
     },
     {
@@ -1770,13 +1774,14 @@
       "type": "portrait",
       "variant": "annoyed",
       "status": "selected",
-      "file": "char/brom/brom__portrait__annoyed__v1.jpg",
+      "file": "char/brom/brom__portrait__annoyed__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "female brom annoyed",
       "label": "布洛姆·霍尔特（不满）"
     },
     {
@@ -1785,13 +1790,14 @@
       "type": "portrait",
       "variant": "sad",
       "status": "selected",
-      "file": "char/brom/brom__portrait__sad__v1.jpg",
+      "file": "char/brom/brom__portrait__sad__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "female brom sad",
       "label": "布洛姆·霍尔特（难过）"
     },
     {
@@ -1800,13 +1806,14 @@
       "type": "portrait",
       "variant": "surprised",
       "status": "selected",
-      "file": "char/brom/brom__portrait__surprised__v1.jpg",
+      "file": "char/brom/brom__portrait__surprised__v2.jpg",
       "size": [
         1024,
         1024
       ],
       "prompt_template": "expression_variant",
       "adult_verified": true,
+      "notes": "female brom surprised",
       "label": "布洛姆·霍尔特（惊讶）"
     },
     {
@@ -1847,14 +1854,14 @@
       "type": "bust",
       "variant": "default",
       "status": "selected",
-      "file": "char/brom/brom__bust__v1.jpg",
+      "file": "char/brom/brom__bust__v2.jpg",
       "size": [
-        864,
-        1152
+        1296,
+        1728
       ],
       "prompt_template": "character_bust",
       "adult_verified": true,
-      "notes": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
+      "notes": "female brom 美少女 redesign",
       "label": "布洛姆·霍尔特"
     },
     {
@@ -2135,16 +2142,16 @@
       "type": "token",
       "variant": "default",
       "status": "selected",
-      "file": "char/brom/brom__token__v1.png",
+      "file": "char/brom/brom__token__v2.png",
       "size": [
         256,
         256
       ],
       "prompt_template": "token_from_portrait",
       "adult_verified": true,
-      "notes": "Built from char/brom/brom__portrait__v1.jpg with ui/token_ring_party__ui__v1.png.",
-      "ring": "party",
-      "label": "布洛姆·霍尔特"
+      "notes": "Built from char/brom/brom__portrait__v2.jpg with ui/token_ring_party__ui__v1.png.",
+      "label": "布洛姆·霍尔特",
+      "ring": "party"
     },
     {
       "id": "wren.token",

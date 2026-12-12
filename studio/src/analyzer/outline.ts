@@ -657,6 +657,9 @@ export function analyzeOutline(src: string, opts: { chain?: ChainSource } = {}):
   if (!beats.some((b) => b.fights.length > 0)) warnings.push("No @fight in outline; Runtime minimum needs at least one encounter.");
   if (!beats.some((b) => b.nsfw.length > 0)) warnings.push("No @nsfw beat in outline; chapter goal expects at least one adult side line with stat effects.");
   if (companions.size === 0) warnings.push("No @companion declared; chapter goal expects a recruitable companion.");
+  for (const c of companions.values()) {
+    if (isMale(c, meta.language)) warnings.push(`Companion "${c.name}" is a man; party companions must be beautiful girls.`);
+  }
   if (!beats.some((b) => b.branches.some((br) => br.options.some((o) => o.path === "heroic") && br.options.some((o) => o.path === "evil")))) {
     warnings.push("No @branch with both heroic and evil options; the design expects mutually exclusive moral paths.");
   }

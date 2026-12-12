@@ -23,7 +23,7 @@ continues: ../ch01_elven_border_tavern
 
 ## [recruit] 老兵
 @loc(渡口酒馆:ford_inn, interior, in=ford) @companion(布洛姆·霍尔特) 布洛姆在角落喝酒。@companion(新人:rookie, class=rogue, age=24)
-@check(persuasion medium, label=拿旧交情压他一头)
+@check(persuasion medium, label=拿旧交情压她一头)
 @nsfw(romance; with=布洛姆·霍尔特)
 
 ## [hook] 税站
@@ -52,7 +52,7 @@ continues: ../ch01_elven_border_tavern
 
 ## [recruit] 斗坑
 @loc(断桅酒馆:mast_inn, interior, in=harbor) @companion(布洛姆·霍尔特) 布洛姆刚从斗坑里下来，指节还在流血。@companion(水手:deckhand, class=fighter, age=30)
-@check(athletics medium, label=替他挡下坑主的打手)
+@check(athletics medium, label=替她挡下坑主的打手)
 @nsfw(romance; with=布洛姆·霍尔特)
 
 ## [hook] 灯塔

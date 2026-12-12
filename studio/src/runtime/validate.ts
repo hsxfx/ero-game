@@ -104,6 +104,7 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
       if (!["human", "tiefling_bloodline"].includes(c.ancestry ?? "")) errors.push(`${w}: PC ancestry must be human or tiefling_bloodline`);
       if (c.appearance !== "human") errors.push(`${w}: PC appearance must be 'human'`);
     }
+    if (c.kind === "companion" && c.sex === "male") errors.push(`${w}: party companions must be beautiful girls (sex female)`);
     for (const a of ABILITIES) {
       const v = c.abilities[a as keyof typeof c.abilities];
       if (v === undefined) errors.push(`${w}: missing ability ${a}`);
@@ -243,6 +244,7 @@ export function validateRuntimePack(p: RuntimePack, art?: ArtManifest): RuntimeR
         for (const pid of parts) {
           if (pid === "pc") continue;
           const c = chars.get(pid);
+          if (c?.kind === "pc") continue;
           if (!c) errors.push(`${w}: unknown participant ${pid}`);
           else if (c.kind === "monster" || (c.age ?? 0) < 18) errors.push(`${w}: participant ${pid} must be an adult character`);
           else if (c.sex === "male") errors.push(`${w}: participant ${pid} is a man; intimate scenes are female-only`);

@@ -522,7 +522,7 @@
         "char/brom/brom__portrait__v1.jpg"
       ],
       "at": "2026-12-11T10:38:57.730Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "brom.portrait.blush",
@@ -538,7 +538,7 @@
         "char/brom/brom__portrait__v1.jpg"
       ],
       "at": "2026-12-11T10:39:07.035Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "brom.portrait.annoyed",
@@ -554,7 +554,7 @@
         "char/brom/brom__portrait__v1.jpg"
       ],
       "at": "2026-12-11T10:39:07.527Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "brom.portrait.sad",
@@ -570,7 +570,7 @@
         "char/brom/brom__portrait__v1.jpg"
       ],
       "at": "2026-12-11T10:39:08.036Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "brom.portrait.surprised",
@@ -586,7 +586,7 @@
         "char/brom/brom__portrait__v1.jpg"
       ],
       "at": "2026-12-11T10:39:22.150Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "rhaedric.bust",
@@ -671,7 +671,7 @@
       ],
       "note": "Requested by the chapter art-cast mapping (#12); look follows the drawn character, not the stale request brief.",
       "at": "2026-12-11T10:45:53.026Z",
-      "status": "picked"
+      "status": "superseded"
     },
     {
       "id": "sera.bust",
@@ -2390,6 +2390,140 @@
       ],
       "note": "round 25 scene coverage",
       "at": "2026-12-11T13:54:35.747Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-v2.jpg",
+      "sha256": "bf56e5cb7aa719f1cab73ace574a1097b3c76a06e1e54ae2c49cda98fe6bf37b",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "character_portrait",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Square face portrait, head and top of shoulders, face centered. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Long silver-white hair in a high messy ponytail tied with a long streaming crimson cord, loose strands framing her face, sharp gold-amber eyes, expression: calm neutral, relaxed mouth. Collar of outfit: steel pauldron, dark leather collar, crimson sash and silver-white ponytail. Plain flat pale grey background, no text.",
+      "references": [
+        "char/brom/brom__full__v1.jpg"
+      ],
+      "note": "female brom 美少女 redesign",
+      "at": "2026-12-12T12:35:47.698Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.bust",
+      "file": "/opt/cursor/artifacts/assets/brom-bust-v2.jpg",
+      "sha256": "19b05bdcf84daec267dce39eb7d3072453fe76a224f6cefcbb3d2d5bde2f62ea",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_bust",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Bust shot from head to waist, slight three-quarter view. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Long silver-white hair in a high messy ponytail tied with a long streaming crimson cord, loose strands framing her face, sharp gold-amber eyes, expression: calm neutral, relaxed mouth. Outfit: signature silhouette and colors crimson and steel-silver: dark tooled leather cuirass that cinches the waist, a single heavy steel pauldron on the left shoulder, a long crimson sash knotted at the hip whose tails stream behind her, fitted dark trousers and strapped boots; a two-handed greataxe resting on her shoulder. Plain flat pale grey background, no text, no watermark.",
+      "references": [
+        "char/brom/brom__full__v1.jpg"
+      ],
+      "note": "female brom 美少女 redesign",
+      "at": "2026-12-12T12:35:47.990Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.full",
+      "file": "/opt/cursor/artifacts/assets/brom-full-v2.jpg",
+      "sha256": "4bb22d9cfe65cca1be4eb70526987e5f5a8a338ee7eef41c3645b55442a05371",
+      "size": [
+        864,
+        1152
+      ],
+      "template": "character_full",
+      "prompt": "Polished high-end anime gacha-game character art, finished splash-art quality. Clean thin lineart with fine detail, cel shading with two soft shadow tones cut like clean masks plus gentle highlights, layered outfit with visible fabric, leather and metal materials, trims, stitching, buckles and small accessories, richly rendered eyes with catchlights, soft warm key light on the face and a subtle colored rim light. Soft pastel-leaning palette. Stylized proportions about 6.5 heads tall with a slightly larger head, soft rounded shapes. Full body standing sprite. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Round human ears, no horns, no tail, no pointed ears. Long silver-white hair in a high messy ponytail tied with a long streaming crimson cord, loose strands framing her face, sharp gold-amber eyes, calm neutral, relaxed mouth. Outfit: signature silhouette and colors crimson and steel-silver: dark tooled leather cuirass that cinches the waist, a single heavy steel pauldron on the left shoulder, a long crimson sash knotted at the hip whose tails stream behind her, fitted dark trousers and strapped boots; a two-handed greataxe resting on her shoulder. a notched two-handed greataxe and a wolf-fang earring on the left ear. Front three-quarter view, full body head to toe, centered, plain flat pale grey background, no text, no watermark.",
+      "references": [],
+      "note": "female brom 美少女 redesign",
+      "at": "2026-12-12T12:35:48.206Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.smile",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-smile-v2.jpg",
+      "sha256": "b6990e2a22d8d5de96fc26736c426cf69164599a67ed5684788be0a0e4775ab9",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: warm smile, eyes slightly crinkled. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v2.jpg"
+      ],
+      "note": "female brom smile",
+      "at": "2026-12-12T12:35:48.354Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.blush",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-blush-v2.jpg",
+      "sha256": "67641cedb312aa135c3813dd2fc06f489461e4d7a4c3b1353c6ea17adf876b9e",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: blushing, pink flush across cheeks, shy small smile, eyes glancing aside. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v2.jpg"
+      ],
+      "note": "female brom blush",
+      "at": "2026-12-12T12:35:48.474Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.annoyed",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-annoyed-v2.jpg",
+      "sha256": "d4d74ec0fa56ed7a9c85bca61daeb1b3710772d2d1b0e0efc46f0ffd8ee7e06f",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: annoyed, eyebrows lowered in a frown, eyes narrowed, lips pressed flat. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v2.jpg"
+      ],
+      "note": "female brom annoyed",
+      "at": "2026-12-12T12:35:48.601Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.sad",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-sad-v2.jpg",
+      "sha256": "d68dc3139519f29633e6af85b274d21aeb8add55400d2217584df1b80317ed12",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: sad, eyebrows drawn up and together, eyes lowered, small downturned mouth. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v2.jpg"
+      ],
+      "note": "female brom sad",
+      "at": "2026-12-12T12:35:48.823Z",
+      "status": "picked"
+    },
+    {
+      "id": "brom.portrait.surprised",
+      "file": "/opt/cursor/artifacts/assets/brom-portrait-surprised-v2.jpg",
+      "sha256": "fcb33840d77c8718afbc75defa24e3900c7dc78dbc04c8d458d0a7255834e3b3",
+      "size": [
+        1024,
+        1024
+      ],
+      "template": "expression_variant",
+      "prompt": "Same character, same framing, same outfit and same art style as the reference image; only the expression changes. Expression: surprised, eyes wide open, eyebrows raised high, small open mouth. Clearly grown adult woman around 28 years old: mature adult woman's face around 28 with a defined jaw, a thin scar cutting the left brow, athletic womanly build with a narrow waist and strong shoulders, calloused greataxe hands. Mature adult face. Plain flat uniform pale grey background filling the whole frame, no circle, no vignette. Very clean thin lineart, flat cel shading with soft mask-like shadow tones. No text.",
+      "references": [
+        "char/brom/brom__portrait__v2.jpg"
+      ],
+      "note": "female brom surprised",
+      "at": "2026-12-12T12:35:48.961Z",
       "status": "picked"
     }
   ]

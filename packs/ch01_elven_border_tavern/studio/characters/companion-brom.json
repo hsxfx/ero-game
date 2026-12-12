@@ -3,21 +3,24 @@
   "kind": "companion",
   "name": "布洛姆·霍尔特",
   "nameEn": "Brom Holt",
-  "age": 38,
+  "age": 28,
   "ancestry": "human",
+  "pronouns": "she/her",
   "appearance": {
-    "summary": "成年人类男佣兵，银枝酒馆的看场人，外表三十八岁上下。肌肉结实，灰白相间的络腮胡，眉骨上一道旧疤，左肩一块钢制护肩，腰间系红腰带，背一柄双手巨斧。笑起来很大声。",
+    "summary": "成年人类女性佣兵，银枝酒馆的看场人，外表二十八岁上下。身材高挑结实，银白长发高高束成马尾，用一条猩红发绳束着，左眉骨一道细疤，金琥珀色眼睛。左肩钢制护肩，腰间系红腰带，深色皮甲勒出腰线，背一柄双手巨斧。笑起来很大声。",
     "humanLooking": true,
     "tags": [
       "human",
       "adult",
-      "male",
-      "muscular",
-      "beard",
+      "female",
+      "beautiful_girl",
+      "silver_ponytail",
       "brow_scar",
+      "amber_eyes",
       "pauldron",
       "red_sash",
-      "greataxe"
+      "greataxe",
+      "wolf_fang_earring"
     ]
   },
   "class": {
@@ -83,7 +86,7 @@
     "stamina": 10,
     "staminaMax": 10
   },
-  "personality": "他原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩他一个。佣兵脾气：先谈价钱，再谈对错；对敌人从不手软，对讨价还价的雇主更没耐心。他会跟着英雄线走，但会嘲笑「免费的善心」；在恶徒线他如鱼得水。豪爽、贪酒，认定的战友就拿命护着。",
+  "personality": "她原来的佣兵团「灰獠」在边境被精灵巡林队「误伤」到只剩她一个。佣兵脾气：先谈价钱，再谈对错；对敌人从不手软，对讨价还价的雇主更没耐心。她会跟着英雄线走，但会嘲笑「免费的善心」；在恶徒线她如鱼得水。豪爽、贪酒，认定的战友就拿命护着。",
   "voice": {
     "style": "大嗓门、粗口、爱打赌；认真时声音会突然压低。",
     "samples": [
@@ -113,5 +116,20 @@
   "values": {
     "good_evil": -1,
     "law_chaos": -1
-  }
+  },
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——布洛姆。吧台尽头那柄巨斧比人还醒目，红腰带一晃，银白马尾扫过肩甲。你当时只当她是酒馆看场的。"
+    },
+    {
+      "stage": "party",
+      "text": "从她入队起，你走路都会下意识听布洛姆兵器轻响。她把斧柄靠在你这边的墙上，这事已经不必再问。",
+      "requires": [
+        {
+          "companion": "brom"
+        }
+      ]
+    }
+  ]
 }

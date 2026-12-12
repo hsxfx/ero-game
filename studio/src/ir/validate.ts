@@ -3,7 +3,7 @@ import { validateManifest, validateTableFile } from "./schema";
 import { TABLE_NAMES, type Effect, type Goto, type MoralDie, type Pack, type Scene, type TableName } from "./types";
 import { collectSites } from "./walk";
 import { MORAL_ORDER, sides } from "../core/moral-die";
-import { isFemale, isMale } from "../core/female-only";
+import { companionGenderError, isFemale, isMale } from "../core/female-only";
 
 export type IssueLevel = "error" | "warning";
 
@@ -117,6 +117,8 @@ export function validatePack(pack: Pack): ValidationReport {
   }
   for (const c of t.companions) {
     const p = `companions[${c.id}]`;
+    const genderErr = companionGenderError(c, pack.manifest.language);
+    if (genderErr) err("party_female", p, genderErr);
     need("beats", c.recruit.beat_id, `${p}.recruit.beat_id`);
     need("relationships", c.relationship_id, `${p}.relationship_id`);
     needAll("art_slots", c.art_slot_ids, `${p}.art_slot_ids`);

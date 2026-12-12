@@ -16,13 +16,13 @@
     {
       "id": "q_brom_debt",
       "title": "灰獠的账",
-      "summary": "布洛姆在斗坑里替卡兰打黑拳，他欠的那笔旧账终于找上门了。",
+      "summary": "布洛姆在斗坑里替卡兰打黑拳，她欠的那笔旧账终于找上门了。",
       "showIf": [{ "seen": "s04_brom:pit" }],
       "doneIf": [{ "flag": "brom_arc_done" }],
       "failedIf": [{ "anyOf": [{ "flag": "brom_declined" }, { "flag": "brom_took_money" }] }],
       "steps": [
         { "text": "在斗坑找到布洛姆", "doneIf": [{ "flag": "brom_found" }] },
-        { "text": "了结他和卡兰的事", "doneIf": [{ "flag": "brom_arc_done" }] }
+        { "text": "了结她和卡兰的事", "doneIf": [{ "flag": "brom_arc_done" }] }
       ]
     },
     {

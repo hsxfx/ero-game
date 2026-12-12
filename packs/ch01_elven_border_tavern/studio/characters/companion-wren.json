@@ -5,6 +5,7 @@
   "nameEn": "Wren",
   "age": 23,
   "ancestry": "human",
+  "pronouns": "she/her",
   "appearance": {
     "summary": "成年人类女性，主角的贴身侍从，外表二十三岁上下。娇小，栗色短发编着一条细辫，榛色大眼睛，鼻梁上一片雀斑。皮甲外套印着主角家徽的短罩衫，腰间两把短剑，背一把手弩。笑起来露出一颗小虎牙。",
     "humanLooking": true,
@@ -120,5 +121,20 @@
   "values": {
     "good_evil": 0,
     "law_chaos": 1
-  }
+  },
+  "storybook": [
+    {
+      "stage": "meet",
+      "text": "你第一次看见她——不，葳恩一直在你身侧。栗色细辫，家徽短罩衫，她叫你主人的时候带一点玩笑。"
+    },
+    {
+      "stage": "party",
+      "text": "从开局起她就跟着。你走路都会下意识听葳恩兵器轻响。她会生气、会怀疑，可她不走。",
+      "requires": [
+        {
+          "companion": "wren"
+        }
+      ]
+    }
+  ]
 }
