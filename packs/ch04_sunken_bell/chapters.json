@@ -348,6 +348,277 @@
       "title": "一身鱼腥，一身债",
       "line": "你从沉钟岛走的时候，背着三个人的账。"
      }
+    ],
+    "story": [
+     {
+      "id": "st_arrive",
+      "kind": "main",
+      "done": "你在网角村那座用沉船龙骨搭的码头上了岸。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__arrive"
+       }
+      ]
+     },
+     {
+      "id": "st_marta",
+      "kind": "main",
+      "done": "你爬上崖顶的三百级石阶，拜见了钟母玛尔塔。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ],
+      "hint": "崖顶那座灰石庙的门一直开着。有人说，钟母从不关门，因为没人敢不请自来。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_nyx",
+      "kind": "bond",
+      "done": "妮克丝把她和那口钟的事，说给了你听。",
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "seen",
+          "node": "s04_nyx__confess"
+         },
+         {
+          "kind": "seen",
+          "node": "s04_nyx__pier"
+         }
+        ]
+       }
+      ],
+      "hint": "岛上有一个人在这里长大，却一直不肯提起这座岛。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ]
+     },
+     {
+      "id": "st_seventh",
+      "kind": "main",
+      "done": "钟里那第七个名字的事，你替妮克丝做了决定。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_arc_done"
+       }
+      ],
+      "hint": "钟声每响一次，妮克丝的尾巴就缠紧一点。那口钟里，铸着她的什么东西。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ]
+     },
+     {
+      "id": "st_village",
+      "kind": "side",
+      "done": "你去了晒网场，见到了今年的钟税伊尔莎。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s05_village__square"
+       }
+      ],
+      "hint": "晒网场上的人都在躲一个姑娘的眼睛。今年的钟税，已经点了名。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_find_wren",
+      "kind": "bond",
+      "done": "你在网角村找到了那个替渔民记账的姑娘。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_found"
+       }
+      ],
+      "hint": "有人在网角村见过一个替渔民记账的姑娘，嘴很碎，算账很快。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_left"
+       }
+      ],
+      "closed_if": [
+       {
+        "kind": "flag",
+        "flag": "wren_stays_isle"
+       }
+      ]
+     },
+     {
+      "id": "st_wren_tide",
+      "kind": "tender",
+      "done": "潮线上那个人影是葳恩。那一夜，你们重新说了一遍誓。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s06_night__wren_tide"
+       }
+      ],
+      "hint": "有一夜醒来，葳恩的铺位会空着。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_arc_done"
+       }
+      ]
+     },
+     {
+      "id": "st_nyx_contract",
+      "kind": "tender",
+      "done": "门缝底下那张紫火烫字的纸条，你应了约。",
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "seen",
+          "node": "s06_night__nyx_contract"
+         },
+         {
+          "kind": "seen",
+          "node": "s06_night__nyx_tempt"
+         }
+        ]
+       }
+      ],
+      "hint": "妮克丝说过，等钟的事了了，要和你谈一份合同。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "nyx_arc_done"
+       }
+      ]
+     },
+     {
+      "id": "st_aldina",
+      "kind": "bond",
+      "done": "黄昏的崖顶上，你和阿尔蒂娜说了一阵话。",
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "seen",
+          "node": "s02_isle__al4_camp"
+         },
+         {
+          "kind": "seen",
+          "node": "s02_isle__al4_cross"
+         }
+        ]
+       }
+      ],
+      "hint": "崖顶灰石庙对面的空地上，黄昏时会有人做晚祷。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ]
+     },
+     {
+      "id": "st_straps",
+      "kind": "tender",
+      "done": "大潮之前，你替阿尔蒂娜把盾带重新系了一遍。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__straps_offer"
+       }
+      ],
+      "hint": "大潮之前的那个清晨，阿尔蒂娜也许会抱着盾来敲你的门。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       },
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ],
+      "closed_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      ]
+     },
+     {
+      "id": "st_bounty",
+      "kind": "side",
+      "done": "你应了那个缺门牙的老渔夫，下了一趟潮洞。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "m4_job_done"
+       }
+      ],
+      "hint": "晒网场边上，有个缺门牙的老渔夫一直冲你使眼色。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_isle__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_bell",
+      "kind": "main",
+      "done": "大潮退去的那天，你走下了水底那座庙的台阶。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s07_bell__approach"
+       }
+      ],
+      "hint": "后天退大潮，水底那座庙的门会露出海面。在那之前，岛上还有事要做。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_marta"
+       }
+      ]
+     },
+     {
+      "id": "st_lowtide",
+      "kind": "main",
+      "done": "涨潮时，你站在码头上，看着那座岛。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter4_ending",
+         "value": ""
+        }
+       }
+      ]
+     }
     ]
    },
    "map": {

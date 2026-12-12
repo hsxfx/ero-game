@@ -539,6 +539,15 @@ function mapJournal(j) {
     }
   }
   if (j.endings) out.endings = j.endings;
+  if (j.story) {
+    const ids = new Set();
+    out.story = j.story.map((t) => {
+      if (ids.has(t.id)) errors.push(`journal: duplicate story thread ${t.id}`);
+      ids.add(t.id);
+      if (!t.done || !t.doneIf?.length) errors.push(`journal: story thread ${t.id} needs done and doneIf`);
+      return withConds(t, { ...QUEST_KEYS, closedIf: 'closed_if' });
+    });
+  }
   return out;
 }
 const journal = F.journal ? mapJournal(read(F.journal)) : null;
@@ -654,7 +663,7 @@ if (!nodeIds.has(entry)) errors.push(`entry ${entry} missing`);
 for (const n of journalSeen) if (!nodeIds.has(n)) errors.push(`journal: seen node ${n} does not exist`);
 
 // Locked rule: every player-visible string is Simplified Chinese. Dice notation (1d6, d20) is the only Latin allowed.
-const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text', 'bark', 'intro_bark']);
+const VISIBLE = new Set(['text', 'name', 'title', 'label', 'description', 'body', 'bio', 'lean_label', 'locked_text', 'bark', 'intro_bark', 'done', 'hint']);
 const latin = (s) => (s.match(/[A-Za-z0-9]+/g) ?? []).filter((w) => /[A-Za-z]/.test(w) && !/^\d*d\d+$/i.test(w));
 const scanVisible = (where, o) => {
   if (Array.isArray(o)) return o.forEach((v, i) => scanVisible(`${where}[${i}]`, v));

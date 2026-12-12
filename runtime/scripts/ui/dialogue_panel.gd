@@ -7,6 +7,8 @@ extends PanelContainer
 ## nodes at once and moves past their lone 继续 quickly, and the font size scales the reading text.
 
 signal wiki_requested(entry_id: String)
+## 回看 button, or the mouse wheel rolled up past the top of the text: open the dialogue history.
+signal log_requested
 
 const TEXT_MIN_H := 96.0
 const TEXT_MAX_H := 240.0
@@ -24,6 +26,7 @@ var _pending_lines: Array = []
 var _plate: MarginContainer
 var _scroll: ScrollContainer
 var _inner: VBoxContainer
+var log_button: Button
 ## Set by the owner while another panel covers the dialogue: freezes reveal and auto-advance.
 var paused := false
 var _view := {}
@@ -81,6 +84,12 @@ func _init() -> void:
 	inner.add_child(_text)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
+	var side := UiKit.vbox(4)
+	side.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	log_button = UiKit.button("回看", func(): log_requested.emit(), 64)
+	log_button.tooltip_text = "翻看之前的对话"
+	side.add_child(log_button)
+	h.add_child(side)
 	gui_input.connect(_on_gui_input)
 	var st := _settings()
 	if st != null:
@@ -302,6 +311,9 @@ func _on_gui_input(e: InputEvent) -> void:
 	var tap: bool = (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
 	if tap and revealing():
 		_finish_reveal()
+		accept_event()
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP and _scroll.scroll_vertical == 0:
+		log_requested.emit()
 		accept_event()
 
 

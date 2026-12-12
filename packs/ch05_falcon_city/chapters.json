@@ -443,6 +443,277 @@
       "title": "通敌之名",
       "line": "你从白隼城走的时候，背上多了两个字。莫德雷、维萨、钟母、罗薇娜——账一本比一本厚。"
      }
+    ],
+    "story": [
+     {
+      "id": "st_gate",
+      "kind": "main",
+      "done": "你过了白隼城的水门，进了城。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s02_city__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_regent",
+      "kind": "main",
+      "done": "你在白隼厅见了摄政罗薇娜，看清了塔顶那架东西。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ],
+      "hint": "摄政府的请帖已经送到了客栈，约在申时。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_city__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_yard",
+      "kind": "side",
+      "done": "你去城东的隼羽校场转了一圈。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s04_yard__yard"
+       }
+      ],
+      "hint": "城东的校场里整天都是刀剑声和喝彩声，旁边的老誓堂也开着门。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_city__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_arena",
+      "kind": "side",
+      "done": "你戴着面具，在斗技场上和银隼冠军交过手。",
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "arena_champion"
+         },
+         {
+          "kind": "seen",
+          "node": "s04_yard__arena_lost"
+         }
+        ]
+       }
+      ],
+      "hint": "斗技场的冠军戴着一张银色的隼面具，听说已经赢了五十场。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s04_yard__arena_gate"
+       }
+      ]
+     },
+     {
+      "id": "st_dawnhall",
+      "kind": "bond",
+      "done": "你陪阿尔蒂娜走进了晨曦堂，听到了那一夜的事。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "dawnhall_done"
+       }
+      ],
+      "hint": "城南那座屋顶立着铜旭日的白石小堂，阿尔蒂娜从前就是从那里出发的。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ]
+     },
+     {
+      "id": "st_lyria",
+      "kind": "bond",
+      "done": "银枝使节的事，你陪莉瑞娅做了了结。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "lyria_arc_done"
+       }
+      ],
+      "hint": "有人一整天站在窗口看着北边。精灵派来的使节，她认得。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ]
+     },
+     {
+      "id": "st_archive",
+      "kind": "main",
+      "done": "你在档案馆的旧账里，找到了织主的痕迹。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "archive_done"
+       }
+      ],
+      "hint": "档案馆的老学士托人捎话，说有一份关于结界石的旧账，你可能想看。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ]
+     },
+     {
+      "id": "st_quarter",
+      "kind": "bond",
+      "done": "你跟着葳恩回了一趟混血巷。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "quarter_done"
+       }
+      ],
+      "hint": "城西的混血巷被白隼卫围了起来。那条巷子里，有人认得葳恩小时候的样子。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ]
+     },
+     {
+      "id": "st_masque",
+      "kind": "side",
+      "done": "假面舞会那一夜，你戴着面具进了摄政府。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "masque_done"
+       }
+      ],
+      "hint": "摄政府要办一场假面舞会，请帖上只写着：「戴上面具，说真话。」",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "lyria_arc_done"
+       }
+      ]
+     },
+     {
+      "id": "st_wren_floor",
+      "kind": "tender",
+      "done": "舞池正中，你牵着戴白隼面具的葳恩跳了一支舞。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "ball_wren_done"
+       }
+      ],
+      "hint": "舞会上谁都可以跟谁跳。葳恩站在柱子边上，假装自己不想跳。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s09_masque__ball"
+       }
+      ]
+     },
+     {
+      "id": "st_aldina_dance",
+      "kind": "tender",
+      "done": "舞会上，你和阿尔蒂娜跳了一支两个人都不会的舞。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "ball_aldina_done"
+       }
+      ],
+      "hint": "阿尔蒂娜说她从没跳过舞。今夜的舞池，正好缺一个不会跳的人。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s09_masque__ball"
+       }
+      ]
+     },
+     {
+      "id": "st_rowena",
+      "kind": "tender",
+      "done": "舞会上，罗薇娜和你单独说了一会儿话。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "ball_rowena_done"
+       }
+      ],
+      "hint": "摄政腰间挂着一串钥匙，其中一把是黑铁的。她今夜似乎想和你单独谈谈。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s09_masque__ball"
+       }
+      ]
+     },
+     {
+      "id": "st_fence",
+      "kind": "rumor",
+      "done": "你和鱼市后巷那个收东西不问来路的人做过一笔买卖。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "fence_done"
+       }
+      ],
+      "hint": "鱼市后巷有个收东西不问来路的人，消息比货还多。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_city__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_tower",
+      "kind": "main",
+      "done": "破界弩开弦的那夜，你登上了隼塔。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s10_tower__approach"
+       }
+      ],
+      "hint": "塔顶那架弩总会开弦。在那之前，城里还有几个人、几件事等着你。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_regent"
+       }
+      ]
+     },
+     {
+      "id": "st_dawn",
+      "kind": "main",
+      "done": "天亮时，你站在白隼城的城墙上，看着北边。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter5_ending",
+         "value": ""
+        }
+       }
+      ]
+     }
     ]
    },
    "map": {

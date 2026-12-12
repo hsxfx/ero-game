@@ -131,5 +131,200 @@
     { "value": "hero_pyrrhic", "path": "hero", "title": "惨胜", "line": "你输了一场仗，但还没输掉这片林子。" },
     { "value": "villain_stone_sold", "path": "villain", "title": "灯芯石卖进林子", "line": "一盏结界灯熄了，而你的钱袋从来没有这么沉过。" },
     { "value": "villain_caught", "path": "villain", "title": "欠了毒蛇一个人情", "line": "精灵的人情比金子保值，毒蛇的人情比命贵。" }
+  ],
+  "story": [
+    {
+      "id": "st_gate",
+      "kind": "main",
+      "done": "你在荆幕镇边门和萨洛林队长周旋了一番，进了镇子。",
+      "doneIf": [{ "seen": "s02_common_room:arrive" }],
+      "hint": "边门的队长还在等你报上姓名和来意。"
+    },
+    {
+      "id": "st_lantern",
+      "kind": "main",
+      "done": "你弄清了一件事：银枝酒馆母灯的灯芯石，是被人偷走的。",
+      "doneIf": [{ "flag": "knows_lantern_theft", "eq": true }],
+      "hint": "镇上的结界灯一夜比一夜暗。酒馆里的人说起这件事，都会压低声音。",
+      "showIf": [{ "seen": "s02_common_room:arrive" }]
+    },
+    {
+      "id": "st_hero",
+      "kind": "fork",
+      "done": "你走到吧台尽头，听完了守灯人梅莉丝的请求，站到了她那一边。",
+      "doneIf": [{ "flag": "path", "eq": "hero" }],
+      "hint": "今晚有两个人想请你办事。你还没给出答复。",
+      "showIf": [{ "seen": "s02_common_room:hook_pivot" }],
+      "closedIf": [{ "flag": "path", "eq": "villain" }]
+    },
+    {
+      "id": "st_villain",
+      "kind": "fork",
+      "done": "你上了二楼包厢，接下了统领雷德里克的活。",
+      "doneIf": [{ "flag": "path", "eq": "villain" }],
+      "closedIf": [{ "flag": "path", "eq": "hero" }]
+    },
+    {
+      "id": "st_companion",
+      "kind": "main",
+      "done": "你在两张桌子之间，挑好了今晚同行的伙伴。",
+      "doneIf": [{ "flag": "companion_chosen", "ne": "" }],
+      "hint": "门边抱着鲁特琴的弓手，吧台尽头扔醉汉的壮汉——今晚下地窖，你得带上一个。",
+      "showIf": [{ "flag": "path", "ne": "undecided" }]
+    },
+    {
+      "id": "st_maelis_talk",
+      "kind": "rumor",
+      "done": "你陪梅莉丝说了一会儿话，听她讲那盏母灯的来历。",
+      "doneIf": [{ "flag": "done_maelis_talk", "eq": true }],
+      "hint": "吧台后的守灯人擦着杯子，眼睛却一直看着门。她像是还有话没说完。",
+      "showIf": [{ "seen": "s04_evening:hub" }],
+      "closedIf": [{ "flag": "maelis_hostile", "eq": true }]
+    },
+    {
+      "id": "st_refugees",
+      "kind": "side",
+      "done": "边门那场争吵，你没有装作没听见。",
+      "doneIf": [{ "flag": "done_refugees", "eq": true }],
+      "hint": "入夜以后，边门那边隐约传来争吵声。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_ledger",
+      "kind": "rumor",
+      "done": "你和壁炉边的掮客奥斯温，为那本皮面账簿打过交道。",
+      "doneIf": [{ "anyOf": [{ "flag": "done_ledger", "eq": true }, { "flag": "robbed_oswin", "eq": true }] }],
+      "hint": "壁炉边那个戴满戒指的掮客，膝头的账簿像是故意摊给人看的。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_bounty",
+      "kind": "side",
+      "done": "你接下了边门告示板上那张高额悬赏。",
+      "doneIf": [{ "flag": "m1_job_done", "eq": true }],
+      "hint": "边门的告示板上钉了张新悬赏，赏金那一栏的数字很大。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_wren_room",
+      "kind": "bond",
+      "done": "你回房陪葳恩待了一会儿。",
+      "doneIf": [{ "flag": "wren_room_done", "eq": true }],
+      "hint": "葳恩一直在房里整理行李，没有下楼。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_lyria_talk",
+      "kind": "bond",
+      "done": "下地窖之前，你和莉瑞娅坐下来聊了聊那条地道。",
+      "doneIf": [{ "flag": "talked_companion", "eq": true }, { "flag": "companion_chosen", "eq": "lyria" }],
+      "hint": "同行的弓手话不多，可她看地道入口的眼神，像是认得那里。",
+      "showIf": [{ "flag": "companion_chosen", "eq": "lyria" }],
+      "closedIf": [{ "flag": "companion_chosen", "ne": "lyria" }]
+    },
+    {
+      "id": "st_vesna",
+      "kind": "tender",
+      "done": "你去后院浴房见了薇丝娜。",
+      "doneIf": [{ "flag": "done_massage", "eq": true }],
+      "hint": "后院浴房的灯还亮着。听说那里的按摩师，认得镇上每个人身上的伤。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_sera",
+      "kind": "tender",
+      "done": "你在台下看了瑟拉跳舞。",
+      "doneIf": [{ "flag": "done_dance", "eq": true }],
+      "hint": "舞台上的铃声每隔一会儿就响一阵，像在叫谁。",
+      "showIf": [{ "seen": "s04_evening:hub" }]
+    },
+    {
+      "id": "st_lyria_spar",
+      "kind": "tender",
+      "done": "你在中庭陪莉瑞娅过了几招。",
+      "doneIf": [{ "flag": "done_spar", "eq": true }],
+      "hint": "中庭里有人在磨刀，磨得很慢，像在等谁来搭话。",
+      "showIf": [{ "flag": "met_lyria", "eq": true }, { "seen": "s04_evening:hub" }],
+      "closedIf": [{ "flag": "lyria_refused", "eq": true }]
+    },
+    {
+      "id": "st_tamsin",
+      "kind": "tender",
+      "done": "后厨门口，你应了塔姆辛的招手。",
+      "doneIf": [{ "flag": "done_tamsin", "eq": true }],
+      "hint": "后厨的门半开着，有人探出头来，又缩了回去。",
+      "showIf": [{ "flag": "path", "eq": "hero" }, { "flag": "tamsin_saved", "eq": true }],
+      "closedIf": [{ "flag": "path", "eq": "villain" }]
+    },
+    {
+      "id": "st_aldina",
+      "kind": "side",
+      "done": "你在酒馆门口结识了一位盾上绘着旭日的圣武士。",
+      "doneIf": [{ "flag": "met_aldina", "eq": true }],
+      "hint": "听说今晚有个南边来的圣武士，正一路追着圣物贩子。",
+      "showIf": [{ "flag": "path", "eq": "hero" }, { "seen": "s04_evening:hub" }],
+      "closedIf": [{ "flag": "path", "eq": "villain" }]
+    },
+    {
+      "id": "st_nyx",
+      "kind": "side",
+      "done": "楼梯的阴影里，你和一个长角的女人碰了杯。",
+      "doneIf": [{ "flag": "met_nyx", "eq": true }],
+      "hint": "楼梯的阴影里，好像一直有人在看你。",
+      "showIf": [{ "flag": "path", "eq": "villain" }, { "seen": "s04_evening:hub" }],
+      "closedIf": [{ "flag": "path", "eq": "hero" }]
+    },
+    {
+      "id": "st_cellar",
+      "kind": "main",
+      "done": "午夜，你下到地窖，把灯芯石的事做了个了断。",
+      "doneIf": [{ "seen": "s06_cellar_fight:descend" }],
+      "hint": "午夜的地窖里会有动静。下去之前，最好把想做的事都做完。",
+      "showIf": [{ "flag": "path", "ne": "undecided" }]
+    },
+    {
+      "id": "st_oath",
+      "kind": "bond",
+      "done": "黎明前，你和阿尔蒂娜立下了晨曦誓约。",
+      "doneIf": [{ "flag": "aldina_sworn", "eq": true }],
+      "hint": "那位圣武士说过，天亮时会在门外等你。",
+      "showIf": [{ "flag": "aldina_ally", "eq": true }],
+      "closedIf": [{ "anyOf": [{ "flag": "aldina_left", "eq": true }, { "flag": "aldina_doubts", "eq": true }] }]
+    },
+    {
+      "id": "st_aldina_vigil",
+      "kind": "tender",
+      "done": "守夜之后，你和阿尔蒂娜之间多了一样誓约以外的东西。",
+      "doneIf": [{ "flag": "aldina_lover", "eq": true }],
+      "hint": "立过誓的人肩并肩坐着守夜，离天亮还很远。",
+      "showIf": [{ "flag": "aldina_sworn", "eq": true }]
+    },
+    {
+      "id": "st_ward_rite",
+      "kind": "tender",
+      "done": "梅莉丝兑现了她那句「怎么还」。",
+      "doneIf": [{ "flag": "ward_bonded", "eq": true }],
+      "hint": "守灯人欠你的那句「怎么还」，还没有等到答案。",
+      "showIf": [{ "flag": "path", "eq": "hero" }, { "flag": "lantern_restored", "eq": true }],
+      "closedIf": [{ "flag": "path", "eq": "villain" }]
+    },
+    {
+      "id": "st_lyria_night",
+      "kind": "tender",
+      "done": "那一夜，莉瑞娅没有让你一个人上楼。",
+      "doneIf": [{ "flag": "lyria_lover", "eq": true }],
+      "hint": "同行的弓手今晚睡得很晚，楼梯口的灯也一直没熄。",
+      "showIf": [{ "flag": "companion_chosen", "eq": "lyria" }],
+      "closedIf": [{ "anyOf": [{ "flag": "lyria_betrayed", "eq": true }, { "flag": "companion_chosen", "ne": "lyria" }] }]
+    },
+    {
+      "id": "st_nyx_pact",
+      "kind": "fork",
+      "done": "你和妮克丝签下了契约。",
+      "doneIf": [{ "flag": "nyx_pact", "eq": true }],
+      "hint": "窗台上那个长角的身影，带着一份还没签的东西。",
+      "showIf": [{ "flag": "met_nyx", "eq": true }],
+      "closedIf": [{ "anyOf": [{ "flag": "nyx_spurned", "eq": true }, { "flag": "path", "eq": "hero" }] }]
+    }
   ]
 }

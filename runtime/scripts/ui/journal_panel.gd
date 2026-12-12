@@ -1,13 +1,16 @@
 class_name JournalPanel
 extends PanelContainer
-## Journal / codex with four tabs (data from Journal):
+## Journal / codex with six tabs (data from Journal and GameState):
 ##   任务: the current chapter's quests with steps, active first.
+##   故事书: what the player has done, threads not yet triggered (as non-spoiler hints), threads
+##          missed, how much of the chapter was read, and pages of earlier chapters.
+##   对话: dialogue history (lines, the player's choices, roll and outcome text), newest at the bottom.
 ##   关系: companions and NPCs (affinity, bond lines in the character's own voice), faction standing.
 ##   善恶: the good/evil meter with alignment, tendency and recent deeds.
 ##   结局: endings gallery across every chapter of the chain; unreached endings stay hidden.
 ## One scrolling column of cards, so it reads the same on a phone held upright.
 
-const TABS := [["quests", "任务"], ["bonds", "关系"], ["moral", "善恶"], ["endings", "结局"]]
+const TABS := [["quests", "任务"], ["story", "故事书"], ["log", "对话"], ["bonds", "关系"], ["moral", "善恶"], ["endings", "结局"]]
 const STATUS := {"active": ["进行中", UiKit.ACCENT_2], "done": ["已完成", UiKit.HEROIC], "failed": ["已失败", UiKit.EVIL]}
 const PATH := {"hero": "英雄线", "villain": "恶徒线"}
 const COMPACT_W := 900.0
@@ -96,11 +99,23 @@ func refresh() -> void:
 	if state == null:
 		return
 	match tab:
+		"story": _fill_story()
+		"log": _fill_log()
 		"bonds": _fill_bonds()
 		"moral": _fill_moral()
 		"endings": _fill_endings()
 		_: _fill_quests()
 	_scroll.scroll_vertical = 0
+	if tab == "log":
+		_scroll_to_end.call_deferred()
+
+
+## The newest line sits at the bottom of the log; the scroll range is known after one layout pass.
+func _scroll_to_end() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
 
 
 # --- building blocks ---------------------------------------------------------------------
@@ -247,3 +262,80 @@ func _fill_endings() -> void:
 				v.add_child(_rich("%s[b][color=#%s]%s[/color][/b]%s" % [tag, _hex(UiKit.ACCENT), e.title, ("\n[i]%s[/i]" % e.line) if e.line != "" else ""]))
 			else:
 				v.add_child(_rich("%s[color=#%s]？？？[/color]" % [tag, _hex(UiKit.MUTED)]))
+
+
+func _fill_story() -> void:
+	var sb := Journal.storybook(state)
+	_heading(sb.title)
+	var cov: Dictionary = sb.coverage
+	if int(cov.scenes_total) > 0:
+		_body.add_child(UiKit.label("这一章你走过 %d / %d 处场景。" % [cov.scenes_seen, cov.scenes_total], 15, UiKit.MUTED, true))
+	var v := _card(UiKit.HEROIC)
+	v.add_child(UiKit.label("你做过的事", 18, UiKit.HEROIC))
+	if sb.done.is_empty():
+		v.add_child(UiKit.label("这一章的故事才刚开始。", 15, UiKit.MUTED, true))
+	for d in sb.done:
+		v.add_child(_rich("[color=#%s]● [/color]%s" % [_hex(UiKit.HEROIC), d.text]))
+	if not sb.ended:
+		var o := _card(UiKit.ACCENT_2)
+		o.add_child(UiKit.label("尚未触发的线索", 18, UiKit.ACCENT_2))
+		for t in sb.open:
+			o.add_child(_rich("[color=#%s][font_size=14]%s[/font_size][/color]\n%s" % [_hex(UiKit.ACCENT_2), t.label, t.hint]))
+		var tail: Array = []
+		if int(sb.hidden) > 0:
+			tail.append("还有 %d 条线索尚未浮现。" % sb.hidden)
+		if int(cov.forks) > 0:
+			tail.append("有 %d 处路口，你只走过其中一边。" % cov.forks)
+		if sb.open.is_empty() and tail.is_empty():
+			tail.append("眼下没有悬着的线索。")
+		o.add_child(UiKit.label("\n".join(tail), 15, UiKit.MUTED, true))
+	if not sb.missed.is_empty():
+		var m := _card()
+		m.add_child(UiKit.label("错过的", 18, UiKit.MUTED))
+		for t in sb.missed:
+			m.add_child(_rich("[color=#%s][font_size=14]%s[/font_size][/color]%s" % [_hex(UiKit.MUTED), t.label,
+				("\n[color=#%s]%s[/color]" % [_hex(UiKit.MUTED), t.hint]) if t.hint != "" else ""]))
+	if sb.archive.is_empty():
+		return
+	_heading("前几章")
+	for i in range(sb.archive.size() - 1, -1, -1):
+		var p: Dictionary = sb.archive[i]
+		var a := _card()
+		a.add_child(_rich("[b]%s[/b]%s" % [str(p.get("title", "")),
+			("  [color=#%s][font_size=14]%s[/font_size][/color]" % [_hex(UiKit.ACCENT), str(p.ending)]) if str(p.get("ending", "")) != "" else ""]))
+		for t in p.get("done", []):
+			a.add_child(_rich("[color=#%s]● [/color][color=#%s]%s[/color]" % [_hex(UiKit.HEROIC), _hex(UiKit.MUTED), str(t)]))
+		if int(p.get("missed", 0)) > 0:
+			a.add_child(UiKit.label("那一章还有 %d 条线索没有走到。" % int(p.missed), 14, UiKit.MUTED, true))
+
+
+static func _esc(t: String) -> String:
+	return t.replace("[", "[lb]")
+
+
+func _fill_log() -> void:
+	var entries: Array = state.dialogue_log
+	if entries.is_empty():
+		_heading("对话记录")
+		_empty("还没有人和你说过话。")
+		return
+	var chapter := ""
+	var r: RichTextLabel = null
+	for e in entries:
+		var ch := str(e.get("chapter", ""))
+		if r == null or ch != chapter:
+			chapter = ch
+			_heading(str(state.pack.chapter(ch).get("title", "对话记录")) if ch != "" else "对话记录")
+			r = UiKit.rich()
+			_body.add_child(r)
+		else:
+			r.append_text("\n\n")
+		var text := str(e.get("text", ""))
+		match str(e.get("kind", "line")):
+			"choice":
+				r.append_text("[color=#%s]【你】%s[/color]" % [_hex(UiKit.ACCENT), _esc(text)])
+			"result":
+				r.append_text("[color=#%s][i]%s[/i][/color]" % [_hex(UiKit.MUTED), _esc(text)])
+			_:
+				var who := str(e.get("who", ""))
+				r.append_text(("[color=#%s][b]%s[/b][/color]\n" % [_hex(UiKit.ACCENT_2), who] if who != "" else "") + text)

@@ -3089,6 +3089,60 @@
          }
         }
        }
+      },
+      "story": {
+       "type": "array",
+       "description": "Storybook threads. `done` (past tense) shows once done_if holds; until then `hint` shows while show_if holds. A thread is missed when closed_if holds or the chapter ends without it. Hints invite and never reveal how a thread turns out.",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "done",
+         "done_if"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_\\-#]+$"
+         },
+         "kind": {
+          "enum": [
+           "main",
+           "side",
+           "rumor",
+           "bond",
+           "tender",
+           "fork"
+          ]
+         },
+         "done": {
+          "type": "string"
+         },
+         "hint": {
+          "type": "string"
+         },
+         "done_if": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "show_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         },
+         "closed_if": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/requirement"
+          }
+         }
+        }
+       }
       }
      }
     }

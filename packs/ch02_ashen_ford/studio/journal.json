@@ -123,5 +123,102 @@
     { "value": "hero_stones_lost", "path": "hero", "title": "惨败而归", "line": "结界石没了，莫德雷笑着走了。可你还站着，伙伴们也还在。" },
     { "value": "villain_mordrey_promoted", "path": "villain", "title": "灰旗让路", "line": "货安全送到。莫德雷在账本上给你添了一行。" },
     { "value": "villain_in_debt", "path": "villain", "title": "一身债，一条命", "line": "你从牢里出来了，欠着一笔算不清的账。" }
+  ],
+  "story": [
+    {
+      "id": "st_arrive",
+      "kind": "main",
+      "done": "你顺着银枝河一路往下，在灰烬渡口靠了岸。",
+      "doneIf": [{ "seen": "s02_ford:arrive" }]
+    },
+    {
+      "id": "st_mordrey",
+      "kind": "main",
+      "done": "你在税馆二楼喝了灰执事莫德雷的茶，听他开了价。",
+      "doneIf": [{ "flag": "met_mordrey", "eq": true }],
+      "hint": "税馆的白石台阶上，有人一直在等你去喝茶。请陌生人喝茶的人，通常是来收账的。",
+      "showIf": [{ "seen": "s02_ford:hub" }]
+    },
+    {
+      "id": "st_wren_debt",
+      "kind": "bond",
+      "done": "你听葳恩把那张借据的事说完，替她做了了断。",
+      "doneIf": [{ "flag": "wren_debt_resolved", "eq": true }],
+      "hint": "葳恩一下午都没吭声。她有话要说，只是还没找到开口的时候。",
+      "showIf": [{ "flag": "met_mordrey", "eq": true }],
+      "closedIf": [{ "flag": "wren_left", "eq": true }]
+    },
+    {
+      "id": "st_ivette",
+      "kind": "side",
+      "done": "你在码头最外头的红船上，见识了伊薇特撑篙的本事。",
+      "doneIf": [{ "seen": "s04_ivette:docks" }],
+      "hint": "码头最外头那条红船的船长，据说敢在夜里跑急流，也敢骂黑布帮。",
+      "showIf": [{ "seen": "s02_ford:hub" }]
+    },
+    {
+      "id": "st_ivette_join",
+      "kind": "bond",
+      "done": "伊薇特把红帆船的缆绳，系在了你的船边。",
+      "doneIf": [{ "flag": "ivette_joined", "eq": true }],
+      "hint": "红船的船长和黑布帮有旧账。她缺的，也许只是一个同路的人。",
+      "showIf": [{ "flag": "ivette_met", "eq": true }]
+    },
+    {
+      "id": "st_cover",
+      "kind": "tender",
+      "done": "码头的盐包后面，你和葳恩挽着手躲过了眼线。",
+      "doneIf": [{ "seen": "s02_ford:cover_offer" }],
+      "hint": "码头上眼线很多。葳恩说过，两个人搂在一起，眼线就不看脸了。",
+      "showIf": [{ "seen": "s02_ford:arrive" }]
+    },
+    {
+      "id": "st_ivette_night",
+      "kind": "tender",
+      "done": "船尾那盏红灯亮着的夜里，你上了伊薇特的船。",
+      "doneIf": [{ "seen": "s06_night:ivette_boat" }],
+      "hint": "伊薇特说过，船尾那盏红灯亮的时候，船上有酒。",
+      "showIf": [{ "flag": "path", "eq": "hero" }, { "flag": "ivette_joined", "eq": true }],
+      "closedIf": [{ "flag": "path", "eq": "villain" }]
+    },
+    {
+      "id": "st_natalia",
+      "kind": "tender",
+      "done": "税馆后屋的灯下，你和账房娜塔莉亚当面算过一笔账。",
+      "doneIf": [{ "seen": "s06_night:natalia_office" }],
+      "hint": "税馆后屋的灯总是最晚熄。那里的账房，似乎有一笔账只肯当面算。",
+      "showIf": [{ "flag": "path", "eq": "villain" }, { "flag": "met_mordrey", "eq": true }],
+      "closedIf": [{ "flag": "path", "eq": "hero" }]
+    },
+    {
+      "id": "st_aldina",
+      "kind": "bond",
+      "done": "夜深时，你和阿尔蒂娜在缆桩边说了一阵话。",
+      "doneIf": [{ "anyOf": [{ "seen": "s02_ford:al2_camp" }, { "seen": "s02_ford:al2_cross" }] }],
+      "hint": "夜深以后，码头最外头的缆桩边，好像总有人醒着。",
+      "showIf": [{ "seen": "s02_ford:hub" }]
+    },
+    {
+      "id": "st_bounty",
+      "kind": "side",
+      "done": "你接下了关税站白石柱上那张水贼悬赏。",
+      "doneIf": [{ "flag": "m2_job_done", "eq": true }],
+      "hint": "关税站的白石柱上贴着一张新告示，赏金不小。",
+      "showIf": [{ "seen": "s02_ford:hub" }]
+    },
+    {
+      "id": "st_warehouse",
+      "kind": "main",
+      "done": "午夜钟响，你去了关税站的仓库，站定了自己的一边。",
+      "doneIf": [{ "seen": "s07_warehouse:approach" }],
+      "hint": "午夜的钟一响，仓库那边就会出事。去之前，先把渡口的事理一理。",
+      "showIf": [{ "flag": "met_mordrey", "eq": true }]
+    },
+    {
+      "id": "st_dawn",
+      "kind": "main",
+      "done": "天亮时，你在渡口把伙伴们叫到了一起。",
+      "doneIf": [{ "flag": "chapter2_ending", "ne": "" }]
+    }
   ]
 }

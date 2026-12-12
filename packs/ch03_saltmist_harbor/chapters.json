@@ -306,6 +306,293 @@
       "title": "一身盐霜，一身债",
       "line": "你从地牢里出来，背着莫德雷和维萨两个人的账。"
      }
+    ],
+    "story": [
+     {
+      "id": "st_arrive",
+      "kind": "main",
+      "done": "你从雾里驶进了入海口的盐雾港。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__arrive"
+       }
+      ]
+     },
+     {
+      "id": "st_vessa",
+      "kind": "main",
+      "done": "你上了黑潮号，和潮主维萨吃了一顿晚饭。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "met_vessa"
+       }
+      ],
+      "hint": "栈桥尽头的小艇上，有人递来一张请帖，上面只写着「潮水不等人」。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_table",
+      "kind": "tender",
+      "done": "黑潮号的晚宴上，桌布底下另有一场你和伊薇特的较量。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s03_vessa__table_offer"
+       }
+      ],
+      "hint": "晚宴的长桌很长，桌布垂得很低。同行的船长坐在你身边，一直不太安分。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "ivette_joined"
+       }
+      ]
+     },
+     {
+      "id": "st_brom_pit",
+      "kind": "bond",
+      "done": "你在断桅酒馆后面的斗坑，找到了布洛姆。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s04_brom__pit"
+       }
+      ],
+      "hint": "断桅酒馆后面整夜有人下注，听说一个大胡子已经连赢了好几场。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__hub"
+       },
+       {
+        "kind": "not_flag",
+        "flag": "brom_found"
+       }
+      ]
+     },
+     {
+      "id": "st_brom_arc",
+      "kind": "bond",
+      "done": "布洛姆和卡兰之间那笔旧账，你陪他算到了头。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "brom_arc_done"
+       }
+      ],
+      "hint": "布洛姆有一整天没碰酒了。这不对劲。",
+      "show_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "brom_found"
+         },
+         {
+          "kind": "seen",
+          "node": "s04_brom__tavern"
+         }
+        ]
+       }
+      ],
+      "closed_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "flag",
+          "flag": "brom_declined"
+         },
+         {
+          "kind": "flag",
+          "flag": "brom_took_money"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "st_lighthouse",
+      "kind": "side",
+      "done": "你爬上灯塔的一百三十七级台阶，见到了看塔的赛琳。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s05_lighthouse__tower"
+       }
+      ],
+      "hint": "港口尽头的灯塔上住着一个女人，听说什么都数得清，包括黑潮号上有几个人。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_lamp",
+      "kind": "tender",
+      "done": "灯室外的回廊上，你和莉瑞娅看着两个人的影子在雾里转。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s05_lighthouse__lamp_offer"
+       }
+      ],
+      "hint": "灯塔顶上的光一圈一圈扫过海面。站在回廊上，影子会被投得很远。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s05_lighthouse__tower"
+       }
+      ]
+     },
+     {
+      "id": "st_selin",
+      "kind": "tender",
+      "done": "灯塔多亮一刻的那夜，你上去陪赛琳添了灯油。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s06_night__selin_lamp"
+       }
+      ],
+      "hint": "灯塔顶上的灯，有一夜会比平时多亮一刻。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       },
+       {
+        "kind": "flag",
+        "flag": "selin_ally"
+       }
+      ],
+      "closed_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       }
+      ]
+     },
+     {
+      "id": "st_vessa_cabin",
+      "kind": "tender",
+      "done": "黑潮号船长室的窗亮着的那夜，你推开了维萨没锁的门。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s06_night__vessa_cabin"
+       }
+      ],
+      "hint": "黑潮号船长室的窗总是很晚才熄。维萨说过，她的门不锁。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "villain"
+       },
+       {
+        "kind": "flag",
+        "flag": "vessa_job"
+       }
+      ],
+      "closed_if": [
+       {
+        "kind": "flag",
+        "flag": "path",
+        "value": "hero"
+       }
+      ]
+     },
+     {
+      "id": "st_aldina",
+      "kind": "bond",
+      "done": "阿尔蒂娜攥着那张纸来找你，你们把话说开了一些。",
+      "done_if": [
+       {
+        "kind": "any",
+        "of": [
+         {
+          "kind": "seen",
+          "node": "s02_harbor__al3_camp"
+         },
+         {
+          "kind": "seen",
+          "node": "s02_harbor__al3_cross"
+         }
+        ]
+       }
+      ],
+      "hint": "阿尔蒂娜这几天看你的眼神不太一样。她像是听说了什么。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_vessa"
+       }
+      ]
+     },
+     {
+      "id": "st_bounty",
+      "kind": "side",
+      "done": "你接下了港务厅门口那桩沉船悬赏。",
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "m3_job_done"
+       }
+      ],
+      "hint": "港务厅门口围着一圈人，在说一条沉在外礁的船。",
+      "show_if": [
+       {
+        "kind": "seen",
+        "node": "s02_harbor__hub"
+       }
+      ]
+     },
+     {
+      "id": "st_blacktide",
+      "kind": "main",
+      "done": "三更起锚之前，你登上了黑潮号。",
+      "done_if": [
+       {
+        "kind": "seen",
+        "node": "s07_blacktide__approach"
+       }
+      ],
+      "hint": "黑潮号会在某个涨潮的夜里起锚。到那时候，你得已经选好站在哪一边。",
+      "show_if": [
+       {
+        "kind": "flag",
+        "flag": "met_vessa"
+       }
+      ]
+     },
+     {
+      "id": "st_tide",
+      "kind": "main",
+      "done": "退潮的滩涂上，你问伙伴们还愿不愿意跟你出海。",
+      "done_if": [
+       {
+        "kind": "not",
+        "of": {
+         "kind": "flag",
+         "flag": "chapter3_ending",
+         "value": ""
+        }
+       }
+      ]
+     }
     ]
    },
    "map": {

@@ -108,7 +108,9 @@ func _enter(node_id: String) -> void:
 			state.mark_rules(["house_intimacy"])
 		"end":
 			state.flags["chapter_complete:" + state.chapter_id] = true
-	node_changed.emit(view())
+	var v := view()
+	state.add_log("line", str(v.text), str(v.speaker_name))
+	node_changed.emit(v)
 
 
 func _finish(reason: String) -> void:
@@ -368,6 +370,10 @@ func choose(view_index: int) -> Dictionary:
 	if str(ch.get("id", "")) == "_shop":
 		shop_requested.emit(str(node.get("shop", "")))
 		return {"lines": [], "shop": str(node.get("shop", ""))}
+	if v.choices.size() > 1 or not str(ch.get("id", "")).begins_with("_"):
+		var said := deed_text(fmt(str(ch.get("text", ""))))
+		if said != "继续":
+			state.add_log("choice", said)
 	var lines: Array[String] = []
 	var good_before := int(state.alignment.get("good_evil", 0))
 	var is_intimate := str(node.get("type", "")) == "intimate"
@@ -389,6 +395,7 @@ func choose(view_index: int) -> Dictionary:
 	if ch.has("check"):
 		result = roll_check(ch.check)
 		lines.append(describe_check(result))
+		state.add_log("result", lines[-1])
 		var o: Dictionary = ch.get("on_success", {}) if result.success else ch.get("on_failure", {})
 		var crit_key := "on_crit_" + str(result.get("crit", ""))
 		if ch.has(crit_key) and result.success == (result.crit == "success"):
@@ -442,6 +449,7 @@ static func deed_text(t: String) -> String:
 func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt: String) -> String:
 	if o.has("text"):
 		lines.append(fmt(str(o.text)))
+		state.add_log("result", lines[-1])
 	lines.append_array(Effects.apply_all(state, o.get("effects", []), dice))
 	nxt = str(o.get("next", nxt))
 	var branches: Dictionary = o.get("moral_branches", {})
@@ -449,6 +457,7 @@ func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt:
 		var b: Dictionary = branches.get(moral.branch, branches.get("grey", {}))
 		if b.has("text"):
 			lines.append(fmt(str(b.text)))
+			state.add_log("result", lines[-1])
 		lines.append_array(Effects.apply_all(state, b.get("effects", []), dice))
 		nxt = str(b.get("next", nxt))
 	return nxt
@@ -593,6 +602,7 @@ func resolve_combat(outcome: String) -> Array[String]:
 				lines.append(Effects.apply(state, {"kind": "injury", "target": cid}, dice))
 	if o.has("text"):
 		lines.append(fmt(str(o.text)))
+		state.add_log("result", lines[-1])
 	lines.append_array(Effects.apply_all(state, o.get("effects", []), dice))
 	if not lines.is_empty():
 		lines_emitted.emit(lines)

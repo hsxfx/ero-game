@@ -99,6 +99,7 @@ func _ready() -> void:
 	_layout_for_size()
 	hud.open_sheet.connect(func(): sheet.open(Game.state))
 	hud.open_journal.connect(func(): journal.open(Game.state))
+	dialogue.log_requested.connect(func(): if Game.state != null: journal.open(Game.state, "log"))
 	hud.open_levelup.connect(func(): sheet.open(Game.state, "levelup"))
 	hud.open_inventory.connect(func(): inventory_panel.open(Game.state))
 	hud.open_wiki.connect(func(): wiki_panel.open())

@@ -147,3 +147,114 @@ static func endings(state: GameState) -> Array:
 			reached_title = "已达成的结局"
 		out.append({"chapter": str(ch.get("id", "")), "title": str(ch.get("title", "")), "reached": reached, "reached_title": reached_title, "entries": entries})
 	return out
+
+
+# --- storybook -----------------------------------------------------------------------------
+# Authored threads live in `chapters[].journal.story`: [{id, kind, done, done_if, hint, show_if,
+# closed_if}]. A thread is done when done_if holds; missed when closed_if holds or the chapter has
+# ended without it; otherwise its hint shows while show_if holds, and it is only counted while
+# it does not. Hints invite, they never tell how a thread turns out.
+
+const THREAD_OPEN := {"main": "眼前的事", "side": "一条未走的岔路", "rumor": "未听完的闲话",
+	"bond": "一段未诉的心事", "tender": "一段未曾开始的亲昵", "fork": "另一条路"}
+const THREAD_MISSED := {"main": "没走到的一步", "side": "错过的岔路", "rumor": "没听完的闲话",
+	"bond": "没说出口的心事", "tender": "没有发生的亲昵", "fork": "没有选的那条路"}
+
+
+static func _threads(ch: Dictionary) -> Array:
+	var story = _journal(ch).get("story", [])
+	if story is Array and not story.is_empty():
+		return story
+	# No authored storybook: the quest log stands in (done quests, visible ones as open threads).
+	var out: Array = []
+	for q in _journal(ch).get("quests", []):
+		out.append({"id": str(q.id), "kind": "main", "done": "了结了「%s」。" % str(q.title),
+			"done_if": q.get("done_if", []), "closed_if": q.get("failed_if", []),
+			"hint": "「%s」：%s" % [str(q.title), str(q.get("summary", ""))] if str(q.get("summary", "")) != "" else "「%s」" % str(q.title),
+			"show_if": q.get("show_if", [])})
+	return out
+
+
+static func _thread_status(state: GameState, t: Dictionary, ended: bool) -> String:
+	var done_if: Array = t.get("done_if", [])
+	if not done_if.is_empty() and Effects.check_all(state, done_if):
+		return "done"
+	var closed_if: Array = t.get("closed_if", [])
+	if ended or (not closed_if.is_empty() and Effects.check_all(state, closed_if)):
+		return "missed"
+	return "open" if Effects.check_all(state, t.get("show_if", [])) else "hidden"
+
+
+## Scene of a node id: the part before "__" (exported packs name nodes `<scene>__<node>`).
+static func _scene_of(nid: String) -> String:
+	var i := nid.find("__")
+	return nid.substr(0, i) if i > 0 else ""
+
+
+## {scenes_seen, scenes_total, nodes_seen, nodes_total, forks}: how much of the chapter's graph
+## this run has read. `forks` counts distinct unread places a read node's choices lead to.
+static func coverage(state: GameState) -> Dictionary:
+	var scenes := {}
+	var seen_scenes := {}
+	var seen := 0
+	var forks := {}
+	for nid in state.pack.nodes:
+		var sc := _scene_of(str(nid))
+		if sc != "":
+			scenes[sc] = true
+		if not state.seen_nodes.has(nid):
+			continue
+		seen += 1
+		if sc != "":
+			seen_scenes[sc] = true
+		var choices: Array = state.pack.nodes[nid].get("choices", [])
+		if choices.size() < 2:
+			continue
+		for c in choices:
+			for o in [c, c.get("on_success", {}), c.get("on_failure", {})]:
+				var to := str(o.get("next", "")) if o is Dictionary else ""
+				if to != "" and state.pack.nodes.has(to) and not state.seen_nodes.has(to):
+					forks[to] = true
+	return {"scenes_seen": seen_scenes.size(), "scenes_total": scenes.size(), "nodes_seen": seen,
+		"nodes_total": state.pack.nodes.size(), "forks": forks.size()}
+
+
+## The current chapter's storybook: {title, ended, done: [{kind, text}], open: [{kind, label,
+## hint}], missed: [{kind, label, hint}], hidden, coverage, archive}. `archive` holds the pages of
+## chapters finished earlier in this run (archive_page), oldest first.
+static func storybook(state: GameState) -> Dictionary:
+	var ch := chapter(state)
+	var ended := ending_reached(state, ch) != ""
+	var out := {"title": str(ch.get("title", state.pack.title)), "ended": ended, "done": [], "open": [],
+		"missed": [], "hidden": 0, "coverage": coverage(state), "archive": state.story_archive}
+	for t in _threads(ch):
+		var kind := str(t.get("kind", "side"))
+		var hint := str(t.get("hint", ""))
+		match _thread_status(state, t, ended):
+			"done":
+				if str(t.get("done", "")) != "":
+					out.done.append({"kind": kind, "text": str(t.done)})
+			"missed":
+				out.missed.append({"kind": kind, "label": str(THREAD_MISSED.get(kind, THREAD_MISSED.side)), "hint": hint})
+			"open":
+				if hint != "":
+					out.open.append({"kind": kind, "label": str(THREAD_OPEN.get(kind, THREAD_OPEN.side)), "hint": hint})
+				else:
+					out.hidden += 1
+			_:
+				out.hidden += 1
+	return out
+
+
+## A finished chapter's storybook page, kept when the run moves on to the next chapter:
+## {chapter, title, ending, done: [text], missed, scenes_seen, scenes_total}.
+static func archive_page(state: GameState) -> Dictionary:
+	var sb := storybook(state)
+	var ending := ""
+	for r in endings(state):
+		if r.chapter == state.chapter_id:
+			ending = r.reached_title
+	return {"chapter": state.chapter_id, "title": sb.title, "ending": ending,
+		"done": sb.done.map(func(d): return d.text),
+		"missed": sb.missed.size() + sb.open.size() + int(sb.hidden),
+		"scenes_seen": sb.coverage.scenes_seen, "scenes_total": sb.coverage.scenes_total}

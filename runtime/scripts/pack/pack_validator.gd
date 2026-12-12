@@ -627,6 +627,18 @@ static func _journal(j: Dictionary, where: String, ids: Dictionary, errors: Arra
 	for e in j.get("endings", []):
 		if str(e.get("value", "")) == "" or str(e.get("title", "")) == "":
 			errors.append("%s.endings: ending needs value and title" % where)
+	var threads := {}
+	for t in j.get("story", []):
+		var tw := "%s.story.%s" % [where, t.get("id", "?")]
+		if str(t.get("id", "")) == "" or str(t.get("done", "")) == "" or t.get("done_if", []).is_empty():
+			errors.append("%s: story thread needs id, done and done_if" % where)
+		elif threads.has(t.id):
+			errors.append("%s: duplicate story thread id" % tw)
+		threads[t.get("id", "")] = true
+		if t.has("kind") and not str(t.kind) in Journal.THREAD_OPEN:
+			errors.append("%s: unknown thread kind %s" % [tw, t.kind])
+		for key in ["done_if", "show_if", "closed_if"]:
+			_reqs(t.get(key, []), "%s.%s" % [tw, key], ids, errors)
 
 
 static func _reqs(list: Array, where: String, ids: Dictionary, errors: Array[String]) -> void:

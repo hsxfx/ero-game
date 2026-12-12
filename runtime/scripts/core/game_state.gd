@@ -31,6 +31,11 @@ var seen_nodes := {}
 var journal: Array = []
 ## Choices that moved good/evil, newest last: [{text, delta, chapter}] (journal moral track).
 var deeds: Array = []
+## What was said and chosen, oldest first: [{kind: line|choice|result, who, text, chapter}]
+## (dialogue history the player can scroll back through).
+var dialogue_log: Array = []
+## One storybook page per finished chapter of this run, oldest first (Journal.archive_page).
+var story_archive: Array = []
 var playtime_s := 0.0
 var rng_seed := 0
 ## Change class / multiclass is allowed once per long rest (ClassSystem).
@@ -71,6 +76,8 @@ func new_game(pc_id: String = "") -> void:
 	seen_nodes.clear()
 	journal.clear()
 	deeds.clear()
+	dialogue_log.clear()
+	story_archive.clear()
 	playtime_s = 0.0
 	rng_seed = randi()
 	class_change_used = false
@@ -80,8 +87,8 @@ func new_game(pc_id: String = "") -> void:
 
 ## Starts this pack (after new_game()) from the end state of the chapter it continues, per the
 ## manifest's `start.carry`: the listed flags and characters (level, HP, classes, learned
-## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal and
-## playtime. The party then takes a long rest. Sets `<previous chapter>_imported` so the recap is skipped. Returns
+## skills), the created PC (pc_build), the run's difficulty, plus party, gold, XP, inventory, relationships, alignment, reputation, journal,
+## dialogue history and playtime; the previous chapter's storybook page is archived. The party then takes a long rest. Sets `<previous chapter>_imported` so the recap is skipped. Returns
 ## {"dropped_items": [...], "dropped_party": [...]} for things this pack doesn't define.
 func carry_from(prev: GameState) -> Dictionary:
 	var carry: Dictionary = pack.start.get("carry", {})
@@ -141,6 +148,9 @@ func carry_from(prev: GameState) -> Dictionary:
 	xp = prev.xp
 	used_rules = prev.used_rules.duplicate()
 	journal = prev.journal.duplicate()
+	dialogue_log = prev.dialogue_log.duplicate(true)
+	story_archive = prev.story_archive.duplicate(true)
+	story_archive.append(Journal.archive_page(prev))
 	playtime_s = prev.playtime_s
 	rng_seed = prev.rng_seed
 	Gear.reapply_all(self)
@@ -261,6 +271,20 @@ func add_journal(text: String) -> void:
 
 
 const MAX_DEEDS := 40
+const MAX_LOG := 300
+
+
+## Appends to the dialogue history. A repeat of the newest entry (re-rendered node) is dropped.
+func add_log(kind: String, text: String, who: String = "") -> void:
+	var t := text.strip_edges()
+	if t == "":
+		return
+	var e := {"kind": kind, "who": who, "text": t, "chapter": chapter_id}
+	if not dialogue_log.is_empty() and dialogue_log[-1] == e:
+		return
+	dialogue_log.append(e)
+	if dialogue_log.size() > MAX_LOG:
+		dialogue_log = dialogue_log.slice(dialogue_log.size() - MAX_LOG)
 
 
 func add_deed(text: String, delta: int) -> void:
@@ -320,6 +344,7 @@ func to_save() -> Dictionary:
 		"map_position": [map_position.x, map_position.y],
 		"used_rules": used_rules.keys(), "seen_nodes": seen_nodes.keys(),
 		"journal": journal.duplicate(), "deeds": deeds.duplicate(true), "playtime_s": playtime_s, "rng_seed": rng_seed,
+		"dialogue_log": dialogue_log.duplicate(true), "story_archive": story_archive.duplicate(true),
 		"class_change_used": class_change_used, "difficulty": difficulty,
 		"pc_build": pc_build.duplicate(true),
 	}
@@ -372,6 +397,8 @@ func load_save(s: Dictionary) -> void:
 		seen_nodes[n] = true
 	journal = s.get("journal", []).duplicate()
 	deeds = s.get("deeds", []).duplicate(true)
+	dialogue_log = s.get("dialogue_log", []).duplicate(true)
+	story_archive = s.get("story_archive", []).duplicate(true)
 	playtime_s = float(s.get("playtime_s", 0.0))
 	rng_seed = int(s.get("rng_seed", 0))
 	class_change_used = bool(s.get("class_change_used", false))

@@ -422,5 +422,93 @@
       "title": "林外之人",
       "line": "你背着两支箭的伤，被赶出了银枝林。墙那边的每一棵树都记得你的脸。"
     }
+  ],
+  "story": [
+    {
+      "id": "st_village",
+      "kind": "main",
+      "done": "你顺着结界一路往东，走到了界下村。",
+      "doneIf": [{ "seen": "s02_village:hub" }]
+    },
+    {
+      "id": "st_moss",
+      "kind": "rumor",
+      "done": "你坐在老苔的火塘边，听她讲这堵墙是怎么烂掉的。",
+      "doneIf": [{ "flag": "moss_done", "eq": true }],
+      "hint": "村口的老苔知道很多结界的事，只是不肯一次说完。",
+      "showIf": [{ "seen": "s02_village:hub" }]
+    },
+    {
+      "id": "st_camp",
+      "kind": "main",
+      "done": "你上了山脊，了结了伐木营的事。",
+      "doneIf": [{ "flag": "camp_done", "eq": true }],
+      "hint": "压得最深的那道车辙一直通到山脊上。上去是空车，下来是满的。",
+      "showIf": [{ "seen": "s02_village:hub" }]
+    },
+    {
+      "id": "st_wren_axe",
+      "kind": "bond",
+      "done": "界碑后那棵银枝树上的斧子，你陪葳恩一起面对了。",
+      "doneIf": [{ "flag": "wren_done", "eq": true }],
+      "hint": "葳恩在村口那块界碑跟前站了很久，一句话也没说。",
+      "showIf": [{ "seen": "s02_village:hub" }],
+      "closedIf": [{ "flag": "wren_left", "eq": true }]
+    },
+    {
+      "id": "st_wolf",
+      "kind": "side",
+      "done": "你接下了告示柱上那张白狼王的悬赏。",
+      "doneIf": [{ "flag": "wolf_done", "eq": true }],
+      "hint": "井边的告示柱上钉着一张悬赏，活的死的都行，赶走也行。",
+      "showIf": [{ "seen": "s02_village:hub" }]
+    },
+    {
+      "id": "st_gate",
+      "kind": "main",
+      "done": "你穿过了结界的裂缝，进了银枝林。",
+      "doneIf": [{ "seen": "s05_gate:gate" }],
+      "hint": "结界上有一道裂缝。伐木营的事不了结，你过不去。",
+      "showIf": [{ "seen": "s02_village:hub" }]
+    },
+    {
+      "id": "st_council",
+      "kind": "main",
+      "done": "你走进了银枝议庭，当着林母的面说了话。",
+      "doneIf": [{ "seen": "s07_council:court" }],
+      "hint": "林子深处有一圈议庭。心木的事，最后要在那里说清楚。",
+      "showIf": [{ "seen": "s05_gate:gate" }]
+    },
+    {
+      "id": "st_aldina",
+      "kind": "bond",
+      "done": "银叶下的营火边，你和阿尔蒂娜守了一夜。",
+      "doneIf": [{ "seen": "s08_aldina:camp" }],
+      "hint": "林子里的夜很长。营火边，总有一个人醒得比你久。",
+      "showIf": [{ "seen": "s05_gate:gate" }]
+    },
+    {
+      "id": "st_letter",
+      "kind": "bond",
+      "done": "晨曦堂追来的那封信，阿尔蒂娜给了它一个回答。",
+      "doneIf": [{ "anyOf": [{ "flag": "aldina_path6", "ne": "" }, { "flag": "aldina_dark6", "ne": "" }] }],
+      "hint": "晨曦堂的信追到了林边。阿尔蒂娜得给它一个回答，你也是。",
+      "showIf": [{ "anyOf": [{ "seen": "s08_aldina:dawn_letter" }, { "seen": "s08_aldina:fallen_blood" }, { "seen": "s08_aldina:bound_face" }] }],
+      "closedIf": [{ "flag": "aldina_left_ch6", "eq": true }]
+    },
+    {
+      "id": "st_heart",
+      "kind": "main",
+      "done": "你下到了心木底下。",
+      "doneIf": [{ "seen": "s09_heart:approach" }],
+      "hint": "心木还在流血。议庭之后，就只剩下它了。",
+      "showIf": [{ "seen": "s07_council:court" }]
+    },
+    {
+      "id": "st_fall",
+      "kind": "main",
+      "done": "落叶的时候，你回头看了一眼那堵墙。",
+      "doneIf": [{ "flag": "chapter6_ending", "ne": "" }]
+    }
   ]
 }
