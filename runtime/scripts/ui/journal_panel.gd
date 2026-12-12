@@ -1,19 +1,22 @@
 class_name JournalPanel
 extends PanelContainer
-## Journal / codex with four tabs (data from Journal):
+## Journal / codex (data from Journal):
+##   故事书: protagonist-POV people (current story stage), done beats, non-spoiler open clues.
+##   对话: spoken lines, replies and choices as they happened.
 ##   任务: the current chapter's quests with steps, active first.
 ##   关系: companions and NPCs (affinity, bond lines in the character's own voice), faction standing.
 ##   善恶: the good/evil meter with alignment, tendency and recent deeds.
 ##   结局: endings gallery across every chapter of the chain; unreached endings stay hidden.
 ## One scrolling column of cards, so it reads the same on a phone held upright.
 
-const TABS := [["quests", "任务"], ["bonds", "关系"], ["moral", "善恶"], ["endings", "结局"]]
+const TABS := [["story", "故事书"], ["log", "对话"], ["quests", "任务"], ["bonds", "关系"], ["moral", "善恶"], ["endings", "结局"]]
+const STORY_KIND := {"place": "地点", "quest": "任务", "step": "任务", "choice": "未选", "note": "记下", "deed": "抉择", "chapter": "章节"}
 const STATUS := {"active": ["进行中", UiKit.ACCENT_2], "done": ["已完成", UiKit.HEROIC], "failed": ["已失败", UiKit.EVIL]}
 const PATH := {"hero": "英雄线", "villain": "恶徒线"}
 const COMPACT_W := 900.0
 
 var state: GameState
-var tab := "quests"
+var tab := "story"
 var compact := false
 var _tab_buttons := {}
 var _scroll: ScrollContainer
@@ -39,7 +42,7 @@ func _init() -> void:
 	tabs.add_theme_constant_override("v_separation", 6)
 	for pair in TABS:
 		var key: String = pair[0]
-		var b := UiKit.button(pair[1], func(): show_tab(key), 88)
+		var b := UiKit.button(pair[1], func(): show_tab(key), 80)
 		b.toggle_mode = true
 		_tab_buttons[key] = b
 		tabs.add_child(b)
@@ -84,7 +87,7 @@ func set_compact(on: bool) -> void:
 	offset_right = -8 if on else -60
 	offset_bottom = -8 if on else -40
 	for k in _tab_buttons:
-		_tab_buttons[k].custom_minimum_size.x = 64 if on else 88
+		_tab_buttons[k].custom_minimum_size.x = 70 if on else 80
 	if visible:
 		refresh()
 
@@ -96,6 +99,8 @@ func refresh() -> void:
 	if state == null:
 		return
 	match tab:
+		"story": _fill_story()
+		"log": _fill_log()
 		"bonds": _fill_bonds()
 		"moral": _fill_moral()
 		"endings": _fill_endings()
@@ -135,6 +140,72 @@ static func _hex(c: Color) -> String:
 
 
 # --- tabs ----------------------------------------------------------------------------------
+
+func _fill_story() -> void:
+	var sb := Journal.storybook(state)
+	_heading("你眼中的他们")
+	if sb.people.is_empty():
+		_empty("还没有谁走进你的故事。")
+	for p in sb.people:
+		var v := _card(UiKit.ACCENT if p.in_party else Color("#4a3560"))
+		var row := UiKit.hbox(12)
+		v.add_child(row)
+		var side := 56 if compact else 72
+		row.add_child(UiKit.portrait(state.pack, p.id, Vector2(side, side)))
+		var info := UiKit.vbox(4)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(info)
+		info.add_child(UiKit.label(p.name, 20, UiKit.TEXT))
+		var tags := str(p.tier) if int(p.get("affinity", 0)) != 0 else ""
+		if p.in_party:
+			tags = "同行中" + (" · " + tags if tags != "" else "")
+		if tags != "":
+			info.add_child(UiKit.label(tags, 15, UiKit.ACCENT_2))
+		if str(p.get("pov", "")) != "":
+			v.add_child(UiKit.label(p.pov, 15, UiKit.TEXT, true))
+	_heading("已做之事")
+	if sb.done.is_empty():
+		_empty("还没有写下做过的事。")
+	for it in sb.done:
+		_story_card(it, UiKit.HEROIC)
+	_heading("未触发线索")
+	if sb.clues.is_empty():
+		_empty("眼前暂时没有未跟进的线索。")
+	for it in sb.clues:
+		_story_card(it, UiKit.ACCENT_2)
+
+
+func _story_card(it: Dictionary, border: Color) -> void:
+	var v := _card(border)
+	var tag := str(STORY_KIND.get(str(it.get("kind", "")), ""))
+	var head := str(it.title)
+	if tag != "":
+		head = "[color=#%s][font_size=14]%s[/font_size][/color]  [b]%s[/b]" % [_hex(UiKit.MUTED), tag, it.title]
+		v.add_child(_rich(head))
+	else:
+		v.add_child(_rich("[b]%s[/b]" % head))
+	if str(it.get("detail", "")) != "":
+		v.add_child(UiKit.label(str(it.detail), 15, UiKit.MUTED, true))
+
+
+func _fill_log() -> void:
+	var entries := Journal.dialogue_history(state)
+	if entries.is_empty():
+		_empty("还没有对话记录。")
+		return
+	for e in entries:
+		var kind := str(e.get("kind", ""))
+		var v := _card(UiKit.ACCENT if kind == "choice" else Color("#4a3560"))
+		if kind == "choice":
+			v.add_child(UiKit.label("你：%s" % e.get("text", ""), 15, UiKit.TEXT, true))
+		elif kind == "note":
+			v.add_child(UiKit.label(str(e.get("text", "")), 15, UiKit.MUTED, true))
+		else:
+			var who := str(e.get("name", ""))
+			if who != "":
+				v.add_child(UiKit.label(who, 16, UiKit.ACCENT_2))
+			v.add_child(UiKit.label(str(e.get("text", "")), 15, UiKit.TEXT, true))
+
 
 func _fill_quests() -> void:
 	var ch := Journal.chapter(state)

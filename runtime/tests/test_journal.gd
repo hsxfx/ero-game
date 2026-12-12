@@ -173,6 +173,171 @@ func test_validator_rejects_bad_journal() -> void:
 	ok(all.contains("duplicate"), "duplicate quest id: " + all)
 	ok(all.contains("nobody"), "unknown bond character: " + all)
 	ok(all.contains("value"), "ending without value: " + all)
+	ch["journal"]["portraits"] = {"nobody": [{"pov": "不该出现"}]}
+	errors.clear()
+	PackValidator._journal(ch.journal, "chapters[0].journal", _ids(p), errors)
+	ok("\n".join(errors).contains("nobody"), "unknown portrait character")
+
+
+func test_dialogue_log_records_speech_and_choice() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	r.start("intro")
+	eq(s.dialogue_log.size(), 1, "intro line logged")
+	eq(s.dialogue_log[0].kind, "line", "kind line")
+	ok(str(s.dialogue_log[0].text).contains("灯叶酒馆"), "spoken text")
+	eq(s.dialogue_log[0].offered.size(), 1, "shown choice snapshotted")
+	r.choose(0)
+	var kinds: Array = s.dialogue_log.map(func(e): return e.kind)
+	ok("choice" in kinds, "player choice logged")
+	var t := GameState.new(s.pack)
+	t.load_save(s.to_save())
+	eq(t.dialogue_log.size(), s.dialogue_log.size(), "dialogue survives save")
+	eq(t.dialogue_log[-1].kind, s.dialogue_log[-1].kind, "last entry kept")
+
+
+func test_dialogue_log_skips_continue_and_carries() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	s.add_dialogue({"kind": "line", "text": "记得上一章"})
+	s.add_deed("放走了他", 2)
+	for i in GameState.MAX_DIALOGUE + 5:
+		s.add_dialogue({"kind": "note", "text": "记%d" % i})
+	eq(s.dialogue_log.size(), GameState.MAX_DIALOGUE, "dialogue capped")
+	eq(s.dialogue_log[0].text, "记%d" % 5, "oldest dropped")
+	var nxt := GameState.new(s.pack)
+	nxt.new_game()
+	nxt.carry_from(s)
+	eq(nxt.dialogue_log.size(), GameState.MAX_DIALOGUE, "dialogue carried")
+	eq(nxt.deeds.size(), 1, "deeds carried")
+
+
+func test_storybook_hotspots_and_no_spoilers() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var sb := Journal.storybook(s)
+	var clue_titles: Array = sb.clues.map(func(c): return c.title)
+	ok("菲尔温（吧台）" in clue_titles, "visible unvisited hotspot is a clue")
+	ok("告示板" in clue_titles, "ungated hotspot listed")
+	ok(not ("后巷的门" in clue_titles), "gated hotspot hidden before rumor")
+	ok(not ("巷子里的影子" in clue_titles), "gated hotspot hidden before brawl")
+	var blob := JSON.stringify(sb)
+	ok(not blob.contains("荆棘绣纹"), "unseen node text stays out")
+	ok(not blob.contains("笑声促狭"), "wiki bio stays out")
+	s.flags["heard_rumor"] = true
+	clue_titles = Journal.storybook(s).clues.map(func(c): return c.title)
+	ok("后巷的门" in clue_titles, "rumor unlocks the alley clue")
+	s.seen_nodes["brawl_start"] = true
+	var done_titles: Array = Journal.storybook(s).done.map(func(c): return c.title)
+	ok("后巷的门" in done_titles, "visited hotspot moves to done")
+	clue_titles = Journal.storybook(s).clues.map(func(c): return c.title)
+	ok(not ("后巷的门" in clue_titles), "visited hotspot leaves clues")
+	ok(str(Journal.storybook(s).done.filter(func(c): return c.title == "后巷的门")[0].detail) != "", "visited place remembers the scene")
+
+
+func test_storybook_pov_changes_with_stage() -> void:
+	var s := _pack_state("ch01_elven_border_tavern")
+	if s == null:
+		return
+	var names: Array = Journal.people(s).map(func(p): return p.id)
+	ok("wren" in names, "starting retainer is known")
+	ok(not ("aldina" in names), "unmet companion hidden")
+	var wren := _person(s, "wren")
+	ok(str(wren.pov).contains("同行"), "derived party POV")
+	ok(not str(wren.pov).contains("三年前自己找上门"), "bio is not the intro")
+	s.flags["met_aldina"] = true
+	names = Journal.people(s).map(func(p): return p.id)
+	ok("aldina" in names, "meeting reveals her")
+	var row: Dictionary = s.pack.characters["wren"].duplicate(true)
+	row["storybook"] = [
+		{"stage": "meet", "text": "你第一次看见她——葳恩。当时你还不知道这一章会把你们绑在同一条线上。"},
+		{"stage": "party", "text": "从她入队起，你走路都会下意识听葳恩兵器轻响。", "requires": [{"kind": "flag", "flag": "wren_lover"}]},
+		{"stage": "climax", "text": "到了最紧的时候，你回头就能看见葳恩。", "requires": [{"kind": "flag", "flag": "wren_climax"}]},
+		{"stage": "wrap", "text": "这一章收束时，你在心里又看了葳恩一眼。", "requires": [{"kind": "flag", "flag": "b04_done"}]},
+	]
+	s.pack.characters["wren"] = row
+	eq(_person(s, "wren").pov, "你第一次看见她——葳恩。当时你还不知道这一章会把你们绑在同一条线上。", "meet is the current belief")
+	eq(_person(s, "wren").stage, "meet", "stage id is meet")
+	s.flags["wren_lover"] = true
+	eq(_person(s, "wren").pov, "从她入队起，你走路都会下意识听葳恩兵器轻响。", "party replaces meet")
+	eq(_person(s, "wren").stage, "party", "stage id is party")
+	s.flags["b04_done"] = true
+	eq(_person(s, "wren").stage, "wrap", "wrap outranks party even if listed last")
+	ok(str(_person(s, "wren").pov).contains("收束"), "wrap text is the current belief")
+	ok(not str(_person(s, "wren").pov).contains("三年前自己找上门"), "bio stays out of authored intros")
+
+
+func test_storybook_sidecar_when_character_field_missing() -> void:
+	var s := _pack_state("ch01_elven_border_tavern")
+	if s == null:
+		return
+	s.pack.characters["wren"].erase("storybook")
+	s.pack.storybook = {
+		"schema": "ero-studio.storybook/1",
+		"pack_id": s.pack.id,
+		"pov": "pc",
+		"entries": [{
+			"character_id": "wren",
+			"name": "葳恩",
+			"kind": "companion",
+			"pov": "pc",
+			"intros": [
+				{"stage": "meet", "text": "你第一次看见她——葳恩。", "requires": {"flag": "met_wren", "eq": true}},
+				{"stage": "wrap", "text": "这一章收束时，你在心里又看了葳恩一眼。", "requires": {"flag": "b04_done", "eq": true}},
+			],
+		}],
+	}
+	ok(str(_person(s, "wren").pov).contains("同行"), "gated sidecar stay hidden until flags")
+	s.flags["met_wren"] = true
+	eq(_person(s, "wren").pov, "你第一次看见她——葳恩。", "sidecar IR requires compile to flags")
+	eq(_person(s, "wren").stage, "meet", "sidecar stage is meet")
+	s.flags["b04_done"] = true
+	eq(_person(s, "wren").stage, "wrap", "sidecar wrap replaces meet")
+
+
+func test_storybook_dogfood_pack_contract() -> void:
+	var s := _pack_state("ch_studio_dogfood_30m")
+	if s == null:
+		return
+	ok(s.pack.storybook.get("schema", "") == "ero-studio.storybook/1", "sidecar schema")
+	ok(s.pack.storybook.get("pov", "") == "pc", "sidecar is protagonist POV")
+	var hal: Dictionary = s.pack.character("hal")
+	ok(not hal.get("storybook", []).is_empty(), "compiled characters[].storybook")
+	var stages: Array = hal.storybook.map(func(st): return st.stage)
+	ok("meet" in stages, "meet stage present")
+	ok("wrap" in stages, "wrap stage present")
+	ok(str(_person(s, "wren").pov).contains("同行") or str(_person(s, "wren").pov).begins_with("你"), "known companion has a POV")
+	s.flags["b01_done"] = true
+	var pov := str(_person(s, "wren").pov)
+	ok(pov.begins_with("你"), "authored intro is second-person 你")
+	ok(not pov.contains("三年前"), "bio is not the intro")
+	eq(_person(s, "wren").stage, "meet", "meet after first beat")
+	s.flags["recruited_wren"] = true
+	eq(_person(s, "wren").stage, "party", "party after recruit")
+	s.flags["b04_done"] = true
+	eq(_person(s, "wren").stage, "wrap", "wrap after chapter close")
+
+
+func test_storybook_missed_choice_on_open_hub() -> void:
+	var ctx := new_state(1)
+	var s: GameState = ctx[0]
+	var r: SceneRunner = ctx[2]
+	r.start("faelwen_hello")
+	var offered: Array = s.dialogue_log[0].offered.map(func(o): return o.id)
+	ok("charm" in offered and "read" in offered, "both lines offered")
+	r.choose(0)
+	var clues: Array = Journal.storybook(s).clues.map(func(c): return c.title)
+	var missed := clues.filter(func(t): return str(t).begins_with("当时没有选"))
+	ok(not missed.is_empty(), "untaken shown choice is an open clue: %s" % str(missed))
+	ok(not JSON.stringify(missed).contains("荆棘绣纹"), "missed clue is not unseen text")
+
+
+func _person(s: GameState, cid: String) -> Dictionary:
+	for p in Journal.people(s):
+		if p.id == cid:
+			return p
+	return {}
 
 
 func _ids(p: ContentPack) -> Dictionary:

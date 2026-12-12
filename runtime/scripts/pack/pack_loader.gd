@@ -169,8 +169,20 @@ static func from_documents(manifest: Dictionary, docs: Array, source_path: Strin
 	p.set_classes(merged.classes)
 	for s in merged.shops:
 		p.shops[s.id] = s
+	if source_path != "":
+		var pack_dir := source_path if DirAccess.dir_exists_absolute(source_path) else source_path.get_base_dir()
+		p.storybook = _load_studio_storybook(pack_dir)
 	Gear.merge_into(p)
 	return {"pack": p, "errors": [], "warnings": v.warnings}
+
+
+## Studio sidecar the runtime otherwise ignores. Missing or malformed files are skipped.
+static func _load_studio_storybook(pack_dir: String) -> Dictionary:
+	var fp := pack_dir.path_join("_studio").path_join("storybook.json")
+	if not FileAccess.file_exists(fp):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(fp))
+	return data if data is Dictionary else {}
 
 
 static func _parse(text: String, label: String, errors: Array[String]) -> Dictionary:

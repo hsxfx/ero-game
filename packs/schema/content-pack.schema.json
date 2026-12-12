@@ -2663,7 +2663,7 @@
     },
     "storybook": {
      "type": "array",
-     "description": "Protagonist-POV character intros that change by story stage (meet, party, climax, wrap).",
+     "description": "Protagonist-POV character intros for the in-game 故事书. Stages meet/party/climax/wrap; last (highest) matching stage is the PC's current belief. Also emitted as `_studio/storybook.json`.",
      "items": {
       "type": "object",
       "required": ["stage", "text"],
@@ -2848,6 +2848,13 @@
       "type": "string"
      },
      "description": "Level-up choices already answered: {\"class:level\": skill id}. Usually left out; choices made in play are saved."
+    },
+    "story_stages": {
+     "type": "array",
+     "description": "Protagonist-POV intros that replace each other as requires/flag pass. Merged after chapters[].journal.portraits for this character. Shared with studio CampaignThread stages.",
+     "items": {
+      "$ref": "#/$defs/story_stage"
+     }
     }
    },
    "allOf": [
@@ -3032,7 +3039,7 @@
     },
     "journal": {
      "type": "object",
-     "description": "Optional journal/codex content: quest log, companion bond lines, ending titles. All text player-visible (zh-CN).",
+     "description": "Optional journal/codex content: quest log, companion bond lines, protagonist-POV storybook portraits, ending titles. All text player-facing (zh-CN).",
      "additionalProperties": false,
      "properties": {
       "quests": {
@@ -3139,6 +3146,16 @@
         }
        }
       },
+      "portraits": {
+       "type": "object",
+       "description": "Character id -> protagonist-POV intro stages for the storybook. The last stage whose requires (and optional flag) pass is what the PC believes now; unmet stages stay hidden. Same fields as studio CampaignThread stages (id, flag, kind, pov).",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/story_stage"
+        }
+       }
+      },
       "endings": {
        "type": "array",
        "items": {
@@ -3168,6 +3185,43 @@
         }
        }
       }
+     }
+    }
+   }
+  },
+  "story_stage": {
+   "type": "object",
+   "required": [
+    "pov"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Stage id; studio thread stages often reuse CampaignThread stage flag here."
+    },
+    "flag": {
+     "type": "string",
+     "description": "If set, this stage is active only when the flag is set (AND any requires)."
+    },
+    "kind": {
+     "enum": [
+      "meet",
+      "bond",
+      "romance",
+      "rival",
+      "oath",
+      "rift"
+     ]
+    },
+    "pov": {
+     "type": "string",
+     "description": "What the PC believes now, in the PC's voice. Not a wiki bio."
+    },
+    "requires": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/requirement"
      }
     }
    }

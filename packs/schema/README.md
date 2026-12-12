@@ -17,7 +17,7 @@ packs/<pack_id>/
   art/art_slots.json     # art slot manifest + images
   audio/audio_slots.json # audio slots + scene hooks (docs/audio-slots.md), audio/CREDITS.md, bgm/ ambience/ sfx/
   ATTRIBUTION.md         # copy of the repo-root SRD 5.1 notice (the root file is canonical)
-  _studio/               # optional Studio working state; ignored by the runtime and the validator
+  _studio/               # Studio working state. The validator ignores it. Runtime journal reads `_studio/storybook.json`.
 ```
 
 `manifest.build` (optional) records provenance for generated packs: `{tool, tool_version, seed, generators, source_sha256}`.
@@ -35,6 +35,16 @@ Collections, merged in order (manifest inline first): `characters`, `chapters`, 
 ## Intimate beats keep full player choice
 
 Each intimate beat offers at least an `role: "accept"` choice (the proposal; its check and the NPC's reaction decide the outcome), an `role: "refuse"` choice with consequence `effects`, and an `role: "alternate"` non-sexual path. Never hide the proposal because a check might fail; show it locked instead. Refuse is always available (no `requires`, check or moral roll) and never routes into an intimate node. Aftermath nodes that only continue the scene are `dialogue`, not `intimate`. `content-pack.schema.json` enforces it: intimate nodes need at least 3 choices containing an accept, a refuse with non-empty `effects`, and an alternate.
+
+## Journal storybook
+
+The in-game 故事书 reads protagonist-POV intros, second person (`你`), changing by story stage. Highest matching stage wins (`meet` → `party` → `climax` → `wrap`). Unmet stages stay hidden.
+
+1. `characters[].storybook` — compiled `{stage, text, requires}` (`requires` is the runtime requirement array).
+2. `_studio/storybook.json` (`ero-studio.storybook/1`) when a character has no compiled `storybook`. Sidecar intros may still use IR `{flag, eq}` conditions; the runtime maps those to flag requirements.
+3. Optional `chapters[].journal.portraits` / `characters[].story_stages` (`{id?, flag?, kind?, pov, requires?}`) for hand-authored extras.
+
+Packs may omit all of the above: the runtime then derives a memory from party status, visible bond titles, and dialogue the player already heard — never from `bio` or unseen nodes.
 
 ## Nodes
 

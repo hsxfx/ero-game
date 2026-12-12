@@ -218,7 +218,10 @@ static func apply(state: GameState, e: Dictionary, dice: Dice) -> String:
 			state.exclusive[str(e.group)] = str(e.get("choice", "locked"))
 			return ""
 		"journal":
-			state.add_journal(str(e.text))
+			var note := str(e.text)
+			state.add_journal(note)
+			if note.strip_edges() != "":
+				state.add_dialogue({"kind": "note", "text": note})
 			return ""
 		"learn_skill":
 			var sk := state.pack.class_skill(str(e.get("skill", "")))
