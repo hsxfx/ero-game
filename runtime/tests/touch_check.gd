@@ -128,9 +128,15 @@ func _check_size(sz: Vector2i) -> void:
 
 	var enc_ids: Array = game.pack.encounters.keys()
 	if not enc_ids.is_empty():
+		# A 队伍 HUD button (party screen) must not let combat spill past 720.
+		var party_btn := UiKit.button("队伍", func(): pass, 64)
+		main.hud._buttons.add_child(party_btn)
+		main.hud.refresh()
 		game.runner.node = {"encounter": enc_ids[0]}
 		main._on_combat_requested(str(enc_ids[0]), {})
 		await _frames(3)
+		var cr: Rect2 = main.combat.get_global_rect()
+		print("  %-10s combat panel width=%.0f (cap 720)" % [tag, cr.size.x])
 		_check_screen(tag + " combat", main.combat, sz)
 	print("  %-10s compact=%s hud=%.0f map at %s x%.2f" % [tag, main.is_compact(), main.hud.size.y, wv.position.round(), wv.scale.x])
 	vp.queue_free()

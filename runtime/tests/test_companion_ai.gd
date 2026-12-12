@@ -581,3 +581,20 @@ func test_combat_panel_two_sided_stage() -> void:
 	panel.set_compact(true)
 	eq(panel._split.vertical, true, "compact stacks stage above the log")
 	panel.free()
+
+
+func test_combat_panel_caps_phone_width() -> void:
+	var panel := CombatPanel.new()
+	panel.set_compact(true)
+	var fat := Control.new()
+	fat.name = "fat"
+	fat.custom_minimum_size = Vector2(759, 24)
+	panel.add_child(fat)
+	panel.add_child(UiKit.button("队伍", func(): pass, 64))
+	var cap := panel.get_combined_minimum_size().x
+	ok(cap <= 720 - 16 + 0.5, "min width capped (got %.0f)" % cap)
+	eq(panel.offset_right, -8.0, "compact right margin")
+	var laid := 720.0 + panel.offset_right - panel.offset_left
+	ok(laid <= 720 - 16 + 0.5, "laid-out width (got %.0f)" % laid)
+	print("combat panel min width %.0f laid-out %.0f on 720 host" % [cap, laid])  # zh-ok: test log
+	panel.free()

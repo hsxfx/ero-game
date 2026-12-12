@@ -1,7 +1,10 @@
 class_name CombatPanel
-extends PanelContainer
+extends Panel
 ## Turn-based combat UI. The player picks only the PC's actions; companions act on their
 ## modes, which can be switched at any time from this panel.
+##
+## Panel, not PanelContainer: a child's min width (rank labels, a 759 px stage, a HUD 队伍
+## leftover) must not push offset_right past a 720-wide phone. Size follows anchors.
 
 signal combat_done(outcome: String)
 
@@ -27,9 +30,16 @@ func _init() -> void:
 	offset_top = 64
 	offset_right = -16
 	offset_bottom = -16
+	clip_contents = true
 	# See-through chrome so chapter scene art sits behind the two facing ranks.
-	add_theme_stylebox_override("panel", UiKit.style(Color("#1d1426b0"), 14, Color("#4a356088"), 10))
+	var chrome := UiKit.style(Color("#1d1426b0"), 14, Color("#4a356088"), 10)
+	add_theme_stylebox_override("panel", chrome)
 	var v := UiKit.vbox(8)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = chrome.get_margin(SIDE_LEFT)
+	v.offset_top = chrome.get_margin(SIDE_TOP)
+	v.offset_right = -chrome.get_margin(SIDE_RIGHT)
+	v.offset_bottom = -chrome.get_margin(SIDE_BOTTOM)
 	add_child(v)
 	_title = UiKit.label("战斗", 24, UiKit.ACCENT)
 	v.add_child(_title)
@@ -62,15 +72,53 @@ func _init() -> void:
 	_actions = HFlowContainer.new()
 	_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_actions)
+	minimum_size_changed.connect(func(): _pin_side_offsets.call_deferred())
 	set_compact(false)
 
 
 ## Narrow (portrait) screens stack the battlefield above the log instead of beside it.
 func set_compact(on: bool) -> void:
 	_split.vertical = on
-	_left.custom_minimum_size = Vector2(0, 280) if on else Vector2(580, 0)
+	if on:
+		_left.custom_minimum_size = Vector2(0, 280)
+	else:
+		var cap := int(_width_cap())
+		_left.custom_minimum_size = Vector2(mini(580, maxi(cap - 200, 0)), 0)
 	_left.size_flags_vertical = Control.SIZE_EXPAND_FILL if on else Control.SIZE_FILL
 	_log.custom_minimum_size.y = 140 if on else 200
+	_pin_side_offsets()
+
+
+## Width comes from anchors. Reporting a child-driven min lets a 759 px stage shove
+## offset_right past a 720-wide screen (and take 后撤 with it).
+func _get_minimum_size() -> Vector2:
+	return Vector2.ZERO
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED or what == NOTIFICATION_VISIBILITY_CHANGED:
+		_pin_side_offsets()
+
+
+func _width_cap() -> float:
+	var parent_w := 0.0
+	if is_inside_tree():
+		parent_w = get_viewport_rect().size.x
+		var p := get_parent()
+		if p is Control and (p as Control).size.x > 1:
+			parent_w = (p as Control).size.x
+	if parent_w <= 1:
+		return 0.0
+	var side := 8.0 if _split.vertical else 16.0
+	return maxf(parent_w - side * 2.0, 1.0)
+
+
+func _pin_side_offsets() -> void:
+	if _split == null:
+		return
+	var side := 8.0 if _split.vertical else 16.0
+	offset_left = side
+	offset_right = -side
 
 
 func start(p_cb: Combat, p_state: GameState) -> void:
