@@ -475,6 +475,7 @@ function crossCheck(pack) {
   const tagSet = new Set([...nsfwBeats.values()].flatMap((b) => b.tags));
   if (nsfwBeats.size >= 3 && tagSet.size < nsfwBeats.size) warnings.push(`nsfw variety low: ${tagSet.size} distinct tags for ${nsfwBeats.size} beats`);
   for (const f of flagsUsed) if (!flagsDeclared.has(f)) errors.push(`flag ${f} used but not declared in beats.flags`);
+  checkNyxFateRegroup(scenes, pack.manifest.continues?.flags ?? []);
 
   // Branching: both paths must exist, be committed somewhere, and reach an ending.
   const pathIds = new Set((beats.paths ?? []).map((p) => p.id));
@@ -548,6 +549,88 @@ const WATCHED_KINDS = new Set(['exhibition', 'discreet', 'observed']);
 const OBSERVER_CONSENT = /同意|自愿|看不见|看不清|consent/i;
 const truthy = (v) => v !== false && v !== 0 && v !== '' && v != null;
 const fullKey = (sceneId, target) => (target.includes(':') ? target : `${sceneId}:${target}`);
+
+const NYX_FATE_FLAGS = ['nyx_leashed', 'nyx_sold', 'nyx_freed'];
+
+function condMatches(c, ctx) {
+  if ('companion' in c) {
+    const present = ctx.party.has(c.companion);
+    return c.present === false ? !present : present;
+  }
+  if ('flag' in c) {
+    const v = Object.hasOwn(ctx.flags, c.flag) ? ctx.flags[c.flag] : false;
+    if (c.eq === undefined || c.eq === true) return !!v;
+    if (c.eq === false) return !v;
+    return v === c.eq;
+  }
+  if ('anyOf' in c) return c.anyOf.some((x) => condMatches(x, ctx));
+  if ('not' in c) return !condMatches(c.not, ctx);
+  return true;
+}
+
+/** regroup_nyx that reads Nyx fate flags must carry them and show exactly one choice per state. */
+function checkNyxFateRegroup(scenes, continuesFlags) {
+  const carried = new Set(continuesFlags);
+  for (const scene of scenes.values()) {
+    for (const node of scene.nodes) {
+      if (node.id !== 'regroup_nyx') continue;
+      const choices = node.choices ?? [];
+      const readsFate = choices.some((ch) => (ch.requires ?? []).some((c) => 'flag' in c && NYX_FATE_FLAGS.includes(c.flag)));
+      if (!readsFate) continue;
+      const where = `scene ${scene.id}:${node.id}`;
+      for (const f of NYX_FATE_FLAGS) {
+        if (!carried.has(f)) errors.push(`${where}: Nyx fate flag ${f} must be in continues.flags so it carries from the previous chapter`);
+      }
+      let importedFlag = null;
+      for (const ch of choices) {
+        for (const c of ch.requires ?? []) {
+          if ('flag' in c && /_imported$/.test(c.flag)) importedFlag = c.flag;
+        }
+      }
+      const axes = [
+        ['nyxPresent', [false, true]],
+        ['nyx_leashed', [false, true]],
+        ['nyx_freed', [false, true]],
+        ['nyx_sold', [false, true]],
+        ['nyx_coup', [false, true]],
+        ['path', ['hero', 'villain']],
+      ];
+      if (importedFlag) axes.push([importedFlag, [false, true]]);
+      const holes = [];
+      const overlaps = [];
+      const importedRecruit = [];
+      const freshMiss = [];
+      const recruits = (hits) => hits.some((h) => (h.effects ?? []).some((e) => e.op === 'recruit' && e.companion === 'nyx'));
+      const walk = (i, acc) => {
+        if (i === axes.length) {
+          const flags = {
+            nyx_leashed: acc.nyx_leashed,
+            nyx_freed: acc.nyx_freed,
+            nyx_sold: acc.nyx_sold,
+            nyx_coup: acc.nyx_coup,
+            path: acc.path,
+          };
+          if (importedFlag) flags[importedFlag] = acc[importedFlag];
+          const ctx = { party: acc.nyxPresent ? new Set(['nyx']) : new Set(), flags };
+          const hits = choices.filter((ch) => (ch.requires ?? []).every((c) => condMatches(c, ctx)));
+          const label = axes.map(([k]) => `${k}=${acc[k]}`).join(' ');
+          if (hits.length !== 1) (hits.length === 0 ? holes : overlaps).push(`${label} → ${hits.map((h) => h.id).join(',') || 'none'}`);
+          if (importedFlag && acc[importedFlag] && recruits(hits)) importedRecruit.push(`${label} → ${hits.map((h) => h.id).join(',')}`);
+          const freshVillain = !acc.nyxPresent && !acc.nyx_sold && !acc.nyx_freed && acc.nyx_coup && acc.path === 'villain' && (!importedFlag || !acc[importedFlag]);
+          if (freshVillain && !recruits(hits)) freshMiss.push(`${label} → ${hits.map((h) => h.id).join(',') || 'none'}`);
+          return;
+        }
+        const [k, vals] = axes[i];
+        for (const v of vals) walk(i + 1, { ...acc, [k]: v });
+      };
+      walk(0, {});
+      if (holes.length) errors.push(`${where}: Nyx regroup has no visible choice for ${holes.length} state(s); e.g. ${holes[0]}`);
+      if (overlaps.length) errors.push(`${where}: Nyx regroup has overlapping choices for ${overlaps.length} state(s); e.g. ${overlaps[0]}`);
+      if (importedRecruit.length) errors.push(`${where}: imported run recruited Nyx; e.g. ${importedRecruit[0]}`);
+      if (freshMiss.length) errors.push(`${where}: fresh-start villain Nyx run did not recruit; e.g. ${freshMiss[0]}`);
+    }
+  }
+}
 
 function flagsSetBy(effects = []) {
   return effects.filter((e) => e.op === 'flag' && truthy(e.value)).map((e) => e.id);

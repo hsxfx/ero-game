@@ -335,6 +335,76 @@
           "goto": "recap_heroine"
         },
         {
+          "id": "recap_nyx_leash",
+          "text": "妮克丝。她脚踝上拴着一道银链，链子的另一头，在你手里。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_pact",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_coup",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_leashed",
+              "value": true
+            }
+          ],
+          "goto": "recap_heroine"
+        },
+        {
+          "id": "recap_nyx_sold",
+          "text": "妮克丝——不，她不在船上。你在沉钟岛的码头上把她卖了，那袋金币还压在行囊底。",
+          "requires": [
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_sold",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "recap_heroine"
+        },
+        {
+          "id": "recap_nyx_freed",
+          "text": "妮克丝——不，她不在船上。钟碎的那天，她头也不回地飞走了。",
+          "effects": [
+            {
+              "op": "flag",
+              "id": "nyx_freed",
+              "value": true
+            },
+            {
+              "op": "flag",
+              "id": "nyx_arc_done",
+              "value": true
+            }
+          ],
+          "goto": "recap_heroine"
+        },
+        {
           "id": "recap_no_extra",
           "text": "不，没有了。",
           "goto": "recap_heroine"
@@ -937,9 +1007,165 @@
       ],
       "choices": [
         {
+          "id": "rg_nyx_leash",
+          "text": "妮克丝坐在横桁上，脚踝上那道银链垂下来，在风里叮叮地响。她没唱歌：「合伙人，链子我认了。可那座城，我想自己看一眼。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_free_stay",
+          "text": "妮克丝倒挂在横桁上，手腕上已经没有锁链的印子了。「别看我。钟碎了，我想去哪儿都行——我就是想看看你下一步要干什么。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_with",
+          "text": "妮克丝倒挂在横桁上，掌心托着一簇小小的紫火：「合伙人，前面那座城，白得像一张还没签字的纸。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 2
+            }
+          ],
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_with_hero",
+          "text": "妮克丝趴在横桁上晃着腿，指着前面那座白城：「那么白，一看就欠了不少债。」",
+          "requires": [
+            {
+              "companion": "nyx"
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
+              "flag": "path",
+              "eq": "hero"
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_sold",
+          "text": "是桅顶望风的水手。他喊了一声，你却想起沉钟岛码头上那袋金币的分量——还有妮克丝回头看你的那一眼。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_flown",
+          "text": "是一只海鸥。钟碎的那天，妮克丝飞走了，这一回没有链子拴着她。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "city_cut"
+        },
+        {
           "id": "rg_nyx",
           "text": "妮克丝倒挂在横桁上，掌心托着一簇小小的紫火：「合伙人，前面那座城，白得像一张还没签字的纸。」",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
             {
               "flag": "nyx_coup",
               "eq": true
@@ -947,6 +1173,14 @@
             {
               "flag": "path",
               "eq": "villain"
+            },
+            {
+              "flag": "ch04_imported",
+              "eq": false
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": false
             }
           ],
           "hidden": true,
@@ -964,9 +1198,100 @@
           "goto": "city_cut"
         },
         {
+          "id": "rg_nyx_leash_fresh",
+          "text": "妮克丝坐在横桁上，脚踝上那道银链垂下来，在风里叮叮地响。她没唱歌：「合伙人，链子我认了。可那座城，我想自己看一眼。」",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "ch04_imported",
+              "eq": false
+            },
+            {
+              "flag": "nyx_leashed",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "effects": [
+            {
+              "op": "recruit",
+              "companion": "nyx"
+            },
+            {
+              "op": "relationship",
+              "npc": "nyx",
+              "delta": 1
+            }
+          ],
+          "goto": "city_cut"
+        },
+        {
+          "id": "rg_nyx_gone",
+          "text": "是桅顶望风的水手。那支跑调的歌，你已经很久没听见了。妮克丝没跟你走到这里。",
+          "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
+            {
+              "flag": "nyx_coup",
+              "eq": true
+            },
+            {
+              "flag": "path",
+              "eq": "villain"
+            },
+            {
+              "flag": "ch04_imported",
+              "eq": true
+            }
+          ],
+          "hidden": true,
+          "goto": "city_cut"
+        },
+        {
           "id": "rg_no_nyx",
           "text": "是桅顶望风的水手。他指着前方，喊了一声。",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
             {
               "flag": "nyx_coup",
               "eq": false
@@ -979,6 +1304,18 @@
           "id": "rg_nyx_hero",
           "text": "是桅顶望风的水手。他指着前方，喊了一声。",
           "requires": [
+            {
+              "companion": "nyx",
+              "present": false
+            },
+            {
+              "flag": "nyx_sold",
+              "eq": false
+            },
+            {
+              "flag": "nyx_freed",
+              "eq": false
+            },
             {
               "flag": "nyx_coup",
               "eq": true
