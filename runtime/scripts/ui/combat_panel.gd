@@ -57,8 +57,10 @@ func _init() -> void:
 	_split.add_child(log_frame)
 	v.add_child(UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED))
 	_modes = HFlowContainer.new()
+	_modes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_modes)
 	_actions = HFlowContainer.new()
+	_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_actions)
 	set_compact(false)
 
@@ -276,7 +278,7 @@ static func rank_label(rank: int) -> String:
 
 
 func _rank_token_size(rank: int) -> int:
-	var sizes: Array = [64, 56, 50, 44] if _split.vertical else [80, 70, 60, 52]
+	var sizes: Array = [52, 46, 42, 38] if _split.vertical else [80, 70, 60, 52]
 	return int(sizes[clampi(rank, 1, 4) - 1])
 
 
@@ -297,7 +299,8 @@ func _render_stage(cur: Creature, _top_threat: float) -> Control:
 	var stage := PanelContainer.new()
 	stage.name = "combat_stage"
 	stage.custom_minimum_size.y = 168 if _split.vertical else 200
-	stage.add_theme_stylebox_override("panel", UiKit.style(Color("#120c18a8"), 12, Color("#3a2a4888"), 8))
+	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage.add_theme_stylebox_override("panel", UiKit.style(Color("#120c18a8"), 12, Color("#3a2a4888"), 4 if _split.vertical else 8))
 	var row := UiKit.hbox(8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	stage.add_child(row)
@@ -311,10 +314,12 @@ func _render_stage(cur: Creature, _top_threat: float) -> Control:
 			party.append(c)
 		else:
 			foes.append(c)
+	row.add_theme_constant_override("separation", 4 if _split.vertical else 8)
 	row.add_child(_side_lane(party, true, cur))
 	var clash := UiKit.vbox(4)
 	clash.name = "clash"
-	clash.custom_minimum_size.x = 56
+	clash.custom_minimum_size.x = 36 if _split.vertical else 56
+	clash.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	clash.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var blade := UiKit.label("⚔", 22, UiKit.ACCENT)
 	blade.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -328,7 +333,7 @@ func _render_stage(cur: Creature, _top_threat: float) -> Control:
 
 
 func _side_lane(members: Array, is_party: bool, cur: Creature) -> Control:
-	var lane := UiKit.hbox(6)
+	var lane := UiKit.hbox(4 if _split.vertical else 6)
 	lane.name = "party_lane" if is_party else "enemy_lane"
 	lane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lane.alignment = BoxContainer.ALIGNMENT_END if is_party else BoxContainer.ALIGNMENT_BEGIN
@@ -369,31 +374,37 @@ func _elevate(inner: Control, rank: int) -> Control:
 func _empty_rank(rank: int) -> Control:
 	var sz := _rank_token_size(rank)
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(sz + 8, sz + 28)
-	p.add_theme_stylebox_override("panel", UiKit.style(Color("#ffffff08"), 10, Color("#ffffff22"), 4))
+	p.custom_minimum_size = Vector2(sz, sz + 24)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	p.add_theme_stylebox_override("panel", UiKit.style(Color("#ffffff08"), 10, Color("#ffffff22"), 2))
 	var v := UiKit.vbox(2)
 	p.add_child(v)
 	var hole := ColorRect.new()
-	hole.custom_minimum_size = Vector2(sz, sz)
+	hole.custom_minimum_size = Vector2(sz - 4, sz - 4)
 	hole.color = Color("#ffffff08")
 	v.add_child(hole)
 	var lab := UiKit.label(rank_label(rank), 11, UiKit.MUTED)
 	lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lab.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	lab.custom_minimum_size.x = sz - 4
 	v.add_child(lab)
 	return p
 
 
 func _combatant_slot(c: Creature, rank: int, is_cur: bool, selected: bool, targetable: bool) -> Control:
+	var tok_size := _rank_token_size(rank)
+	var slot_w := tok_size + 8
 	var frame := PanelContainer.new()
 	frame.set_meta("side", "party" if c.is_party() else "enemy")
 	frame.set_meta("rank", rank)
 	frame.set_meta("cid", c.id)
+	frame.custom_minimum_size.x = slot_w
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	frame.add_theme_stylebox_override("panel", _row_style(selected, is_cur))
 	if not c.is_party():
 		frame.tooltip_text = FOE_TIP
-	var col := UiKit.vbox(3)
+	var col := UiKit.vbox(2)
 	frame.add_child(col)
-	var tok_size := _rank_token_size(rank)
 	var tok := UiKit.token(state.pack, c.id.split("#")[0], tok_size, UiKit.PARTY_RING if c.is_party() else UiKit.FOE_RING, is_cur, not c.is_conscious())
 	if not c.is_party():
 		_flip_token(tok)
@@ -402,21 +413,27 @@ func _combatant_slot(c: Creature, rank: int, is_cur: bool, selected: bool, targe
 	var role := "（%s）" % Zh.role(CompanionAI.role_of(c)) if c.is_party() and c.kind != "pc" else ""
 	var short := c.name.split("·")[0].split(" ")[0]
 	var name_col := UiKit.ACCENT_2 if c.is_party() else Color("#f0a0a0")
-	var nm := UiKit.label("%s%s%s" % [mark, short, role], 13, name_col)
+	var nm := UiKit.label("%s%s%s" % [mark, short, role], 12 if _split.vertical else 13, name_col)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nm.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	nm.custom_minimum_size.x = slot_w - 6
 	col.add_child(nm)
 	col.add_child(_bar(c, tok_size))
 	var rl := UiKit.label(rank_label(rank), 11, UiKit.MUTED)
 	rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rl.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	rl.custom_minimum_size.x = slot_w - 6
 	col.add_child(rl)
-	if c.is_party() and c.is_conscious():
+	if c.is_party() and c.is_conscious() and not _split.vertical:
 		var pd := _party_detail(c)
 		if pd != "":
 			var pdl := UiKit.label(pd, 11, UiKit.MUTED)
 			pdl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			pdl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			pdl.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+			pdl.custom_minimum_size.x = slot_w - 6
 			col.add_child(pdl)
 	if targetable:
 		frame.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -428,10 +445,11 @@ func _combatant_slot(c: Creature, rank: int, is_cur: bool, selected: bool, targe
 				_select(cid))
 		for ch in col.get_children():
 			ch.mouse_filter = Control.MOUSE_FILTER_PASS
-		var sel := "◉" if selected else "○"
-		var tb := UiKit.button(sel + " 目标", func(): _select(cid), 84)
-		tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		col.add_child(tb)
+		if not _split.vertical:
+			var sel := "◉" if selected else "○"
+			var tb := UiKit.button(sel + " 目标", func(): _select(cid), 84)
+			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			col.add_child(tb)
 	return frame
 
 
@@ -457,6 +475,10 @@ func _render_focus(cur: Creature, top_threat: float) -> Control:
 	if tgt != null and tgt.is_conscious() and not tgt.is_party():
 		v.add_child(UiKit.label("目标　%s  护甲 %d  生命 %d/%d" % [tgt.name, tgt.ac(), tgt.hp, tgt.max_hp], 14, UiKit.ACCENT, true))
 		v.add_child(UiKit.label(_foe_detail(tgt, top_threat), 13, UiKit.HEROIC, true))
+		if cb.is_player_turn():
+			var tid := tgt.id
+			var sel := "◉ 目标"
+			v.add_child(UiKit.button(sel, func(): _select(tid), 84))
 	return box
 
 
