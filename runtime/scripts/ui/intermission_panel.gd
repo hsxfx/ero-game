@@ -99,6 +99,7 @@ func open(p_state: GameState, p_dice: Dice) -> void:
 	_nested.ended.connect(_on_nested_ended)
 	_apply_background()
 	visible = true
+	UiKit.ui_sfx("intermission")
 	_rebuild_slots()
 	refresh()
 

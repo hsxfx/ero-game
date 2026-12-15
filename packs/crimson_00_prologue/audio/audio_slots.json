@@ -1,0 +1,201 @@
+{
+ "schema": "ero-game.audio_slots/1",
+ "pack_id": "crimson_00_prologue",
+ "notes": "暗红王座 BGM 按分幕场景气质占位。SFX 走 runtime/audio/sfx（Kenney + 剧本关键词）。后续分幕继承本包。",
+ "slots": [
+  {
+   "id": "ashbirch_rain.scene_bgm",
+   "subject": "ashbirch_rain",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "灰桦雨夜",
+   "volume_db": -6,
+   "brief": {
+    "mood": "北境暴雨城门、泥泞官道，压抑而冷",
+    "instruments": "低弦长音、雨声",
+    "tempo_bpm": 60,
+    "notes": "序章与第一幕灰桦镇外景；分幕写暴雨与马蹄"
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 73.4,
+    "tension": 0,
+    "seconds": 10,
+    "bed": "rain",
+    "bed_level": 0.45
+   }
+  },
+  {
+   "id": "warehouse.scene_bgm",
+   "subject": "warehouse",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "货栈暗仓",
+   "volume_db": -6,
+   "brief": {
+    "mood": "铁箍木箱、滴水、密谋",
+    "instruments": "低音、滴水"
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 98.0,
+    "tension": 1,
+    "seconds": 10,
+    "bed": "drip",
+    "bed_level": 0.4
+   }
+  },
+  {
+   "id": "inn.scene_bgm",
+   "subject": "inn",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "旅店炉火",
+   "volume_db": -6,
+   "brief": {
+    "mood": "灰桦酒馆与暗宅暖阁",
+    "instruments": "拨弦、柴火"
+   },
+   "placeholder": {
+    "preset": "lute",
+    "root_hz": 196.0,
+    "mode": "minor",
+    "bpm": 72,
+    "progression": [1, 6, 4, 5],
+    "seconds": 10,
+    "bed": "fire",
+    "bed_level": 0.25
+   }
+  },
+  {
+   "id": "pit.scene_bgm",
+   "subject": "pit",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "冷铁审讯",
+   "volume_db": -6,
+   "brief": {
+    "mood": "监察院地下审讯室，音效清单写镣铐与断电低鸣",
+    "instruments": "金属低鸣"
+   },
+   "placeholder": {
+    "preset": "drone",
+    "root_hz": 55.0,
+    "tension": 2,
+    "seconds": 10,
+    "bed": "drip",
+    "bed_level": 0.2
+   }
+  },
+  {
+   "id": "court.scene_bgm",
+   "subject": "court",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "银冠王庭",
+   "volume_db": -6,
+   "brief": {
+    "mood": "议会大厅与四方合围，庄严压迫",
+    "instruments": "钟、低弦"
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 130.81,
+    "mode": "minor",
+    "progression": [1, 6, 7, 1],
+    "seconds": 12
+   }
+  },
+  {
+   "id": "chapel.scene_bgm",
+   "subject": "chapel",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "月辉圣坛",
+   "volume_db": -6,
+   "brief": {
+    "mood": "圣坛公审、月夜钟声",
+    "instruments": "钟、五度长音"
+   },
+   "placeholder": {
+    "preset": "bells",
+    "root_hz": 220.0,
+    "mode": "minor",
+    "strikes": 3,
+    "seconds": 12
+   }
+  },
+  {
+   "id": "carriage.scene_bgm",
+   "subject": "carriage",
+   "type": "scene_bgm",
+   "status": "needed",
+   "label": "马车雨帘",
+   "volume_db": -6,
+   "brief": {
+    "mood": "白马车与黑骑车队，雨中行进",
+    "instruments": "雨、风、低垫"
+   },
+   "placeholder": {
+    "preset": "pad",
+    "root_hz": 110.0,
+    "mode": "minor",
+    "seconds": 10,
+    "bed": "wind",
+    "bed_level": 0.35
+   }
+  },
+  {
+   "id": "skirmish.combat_bgm",
+   "subject": "skirmish",
+   "type": "combat_bgm",
+   "status": "needed",
+   "label": "暗潮交锋",
+   "volume_db": -4,
+   "brief": {
+    "mood": "教廷伏击、黑骑、终局战场",
+    "tempo_bpm": 128
+   },
+   "placeholder": {
+    "preset": "pulse",
+    "root_hz": 98.0,
+    "mode": "minor",
+    "bpm": 128,
+    "style": "tense",
+    "seconds": 8
+   }
+  },
+  {
+   "id": "candle.intimate_ambience",
+   "subject": "candle",
+   "type": "intimate_ambience",
+   "status": "needed",
+   "label": "烛下低语",
+   "volume_db": -8,
+   "brief": {
+    "mood": "幕间暖阁，壁炉与残雨"
+   },
+   "placeholder": {
+    "preset": "warm_bed",
+    "root_hz": 130.81,
+    "seconds": 10,
+    "heartbeat_bpm": 56,
+    "bed": "fire",
+    "bed_level": 0.2
+   }
+  }
+ ],
+ "hooks": [
+  {"on": "title", "slot": "ashbirch_rain.scene_bgm"},
+  {"on": "map", "slot": "ashbirch_rain.scene_bgm"},
+  {"on": "background", "background": "road.scene_bg", "slot": "ashbirch_rain.scene_bgm"},
+  {"on": "background", "background": "warehouse.scene_bg", "slot": "warehouse.scene_bgm"},
+  {"on": "background", "background": "inn.scene_bg", "slot": "inn.scene_bgm"},
+  {"on": "background", "background": "pit.scene_bg", "slot": "pit.scene_bgm"},
+  {"on": "background", "background": "court.scene_bg", "slot": "court.scene_bgm"},
+  {"on": "background", "background": "chapel.scene_bg", "slot": "chapel.scene_bgm"},
+  {"on": "background", "background": "carriage.scene_bg", "slot": "carriage.scene_bgm"},
+  {"on": "combat", "slot": "skirmish.combat_bgm"},
+  {"on": "intimate", "slot": "candle.intimate_ambience"}
+ ]
+}

@@ -394,9 +394,16 @@
       "click",
       "dice",
       "victory",
-      "defeat"
+      "defeat",
+      "advance",
+      "intermission",
+      "shop",
+      "coin",
+      "hit",
+      "miss",
+      "transition"
      ],
-     "description": "ui: event name"
+     "description": "ui: event name. Runtime Kenney catalog plays these even when a pack has no file; a selected pack file overrides."
     }
    }
   }

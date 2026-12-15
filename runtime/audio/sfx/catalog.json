@@ -1,0 +1,33 @@
+{
+ "schema": "ero-game.sfx_catalog/1",
+ "notes": "Runtime SFX. Kenney CC0 foley (Interface Sounds + RPG Audio) plus original AudioSynth one-shots for script-noted weather/bells/whispers. 暗红王座 stage-direction keywords live in cues.json. Packs may override UI events via audio_slots.json when a file is selected.",
+ "events": {
+  "click": {"file": "click.ogg", "volume_db": -10, "pack": "interface-sounds", "original": "click_002.ogg"},
+  "advance": {"file": "advance.ogg", "volume_db": -10, "pack": "interface-sounds", "original": "select_001.ogg"},
+  "dice": {"file": "dice.ogg", "volume_db": -8, "pack": "interface-sounds", "original": "drop_004.ogg"},
+  "intermission": {"file": "intermission.ogg", "volume_db": -8, "pack": "interface-sounds", "original": "maximize_008.ogg"},
+  "shop": {"file": "shop.ogg", "volume_db": -10, "pack": "rpg-audio", "original": "handleCoins.ogg"},
+  "coin": {"file": "coin.ogg", "volume_db": -10, "pack": "rpg-audio", "original": "handleCoins2.ogg"},
+  "hit": {"file": "hit.ogg", "volume_db": -6, "pack": "rpg-audio", "original": "knifeSlice.ogg"},
+  "miss": {"file": "miss.ogg", "volume_db": -8, "pack": "rpg-audio", "original": "cloth2.ogg"},
+  "transition": {"file": "transition.ogg", "volume_db": -12, "pack": "rpg-audio", "original": "cloth1.ogg"},
+  "victory": {"file": "victory.ogg", "volume_db": -6, "pack": "interface-sounds", "original": "confirmation_002.ogg"},
+  "defeat": {"file": "defeat.ogg", "volume_db": -6, "pack": "interface-sounds", "original": "error_003.ogg"},
+  "scrape": {"file": "scrape.ogg", "volume_db": -8, "pack": "interface-sounds", "original": "scratch_001.ogg"},
+  "shatter": {"file": "shatter.ogg", "volume_db": -8, "pack": "interface-sounds", "original": "glass_001.ogg"},
+  "chain": {"file": "chain.ogg", "volume_db": -6, "pack": "rpg-audio", "original": "metalLatch.ogg"},
+  "draw": {"file": "draw.ogg", "volume_db": -8, "pack": "rpg-audio", "original": "drawKnife1.ogg"},
+  "door": {"file": "door.ogg", "volume_db": -10, "pack": "rpg-audio", "original": "doorOpen_1.ogg"},
+  "box": {"file": "box.ogg", "volume_db": -8, "pack": "rpg-audio", "original": "metalPot1.ogg"},
+  "hoof": {"file": "hoof.ogg", "volume_db": -8, "pack": "rpg-audio", "original": "footstep04.ogg"},
+  "lock": {"file": "lock.ogg", "volume_db": -8, "pack": "rpg-audio", "original": "metalClick.ogg"},
+  "paper": {"file": "paper.ogg", "volume_db": -10, "pack": "rpg-audio", "original": "bookFlip1.ogg"},
+  "rain": {"synth": {"preset": "noise_bed", "color": "dark", "seconds": 2.4, "gain": 0.4, "bed": "rain", "bed_level": 0.7}, "volume_db": -10},
+  "thunder": {"synth": {"preset": "noise_bed", "color": "dark", "seconds": 1.8, "gain": 0.55, "swells": 1}, "volume_db": -6},
+  "whisper": {"synth": {"preset": "drone", "root_hz": 55.0, "tension": 1, "seconds": 2.2, "gain": 0.35}, "volume_db": -8},
+  "bell": {"synth": {"preset": "chime", "root_hz": 196.0, "notes": [0, 7, 12], "gain": 0.45}, "volume_db": -6},
+  "horn": {"synth": {"preset": "chime", "root_hz": 392.0, "notes": [0, 4, 7], "gain": 0.5}, "volume_db": -6},
+  "burn": {"synth": {"preset": "noise_bed", "color": "bright", "seconds": 1.6, "gain": 0.4, "bed": "fire", "bed_level": 0.85}, "volume_db": -8},
+  "alarm": {"synth": {"preset": "chime", "root_hz": 523.25, "notes": [7, 3, 0], "gain": 0.5}, "volume_db": -6}
+ }
+}

@@ -58,7 +58,8 @@ static func _load_audio(pack_dir: String, manifest: Dictionary, depth: int = 0) 
 	var audio := AudioResolver.load_dir(pack_dir)
 	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
 	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
-	if from_pack != "" and depth < 8 and FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+	# 暗红王座 is 18 packs; keep walking until the prologue audio_slots.json.
+	if from_pack != "" and depth < 24 and FileAccess.file_exists(parent_dir.path_join("manifest.json")):
 		var parent_manifest = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join("manifest.json")))
 		var up := _load_audio(parent_dir, parent_manifest if parent_manifest is Dictionary else {}, depth + 1)
 		if up.has_manifest():

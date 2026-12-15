@@ -234,3 +234,59 @@ func test_ch05_scenes_encounters_and_sfx() -> void:
 	eq(a.ui_sfx("click"), "click.ui_sfx", "click inherited from ch01")
 	for id in a.slots:
 		ok(a.stream(id) != null, "%s renders" % id)
+
+
+func test_runtime_sfx_catalog_and_pack_override() -> void:
+	var bus = load("res://scripts/autoload/audio_bus.gd").new()
+	bus._ready()
+	ok(not bus.catalog_events().is_empty(), "catalog loaded")
+	for ev in AudioResolver.UI_EVENTS:
+		ok(ev in bus.catalog_events(), "catalog has %s" % ev)
+		ok(bus.catalog_stream(ev) != null, "catalog stream %s" % ev)
+	bus.sfx("click")
+	bus.sfx("hit")
+	ok("click" in bus.sfx_history and "hit" in bus.sfx_history, "events recorded without a pack")
+	eq(bus.history, [], "sfx does not pollute music history")
+	bus.bind(_load("ch01_elven_border_tavern").audio)
+	eq(bus.audio.resolve("click.ui_sfx").source, "placeholder", "ch01 click is still a placeholder")
+	var n: int = bus.sfx_history.size()
+	bus.sfx("click")
+	eq(bus.sfx_history.size(), n + 1, "placeholder pack still plays catalog click")
+	bus.sfx("")
+	eq(bus.sfx_history.size(), n + 1, "empty event is ignored")
+	for ev in ["rain", "whisper", "bell", "chain", "hoof"]:
+		ok(bus.catalog_stream(ev) != null, "script cue stream %s" % ev)
+	bus.sfx_history.clear()
+	bus.scan_script_cues("暴雨中响起清脆整齐的马蹄声。")
+	ok("rain" in bus.sfx_history and "hoof" in bus.sfx_history, "prologue rain and hoof")
+	var after_rain: int = bus.sfx_history.size()
+	bus.scan_script_cues("雨声哗啦啦敲打着瓦片")
+	eq(bus.sfx_history.size(), after_rain, "rain cooldown skips the next line")
+	bus.scan_script_cues("【本节新增关键美术 / 角色 / 场景 / 音效需求清单】冷铁镣铐碰撞拖拽声、马蹄声")
+	eq(bus.sfx_history.size(), after_rain, "appendix dump is not played")
+	bus.scan_script_cues("耳畔响起低沉诡谲的金属低语回音。")
+	ok("whisper" in bus.sfx_history, "interrogation metal whisper")
+	var after_whisper: int = bus.sfx_history.size()
+	bus.scan_script_cues("黑石银号的加密对账单不会。")
+	eq(bus.sfx_history.size(), after_whisper, "bank 银号 is not a horn")
+	bus.scan_script_cues("帐外忽然传来三声凄厉而悠长的银号声")
+	ok("horn" in bus.sfx_history, "act5 传令银号")
+	bus.scan_script_cues("音效：极低沉的古钟回响伴随锁链绷断般的脆鸣")
+	ok("bell" in bus.sfx_history, "act4 古钟")
+	bus.free()
+
+
+func test_crimson_prologue_audio_hooks() -> void:
+	var a := _load("crimson_00_prologue").audio
+	ok(a.has_manifest(), "crimson_00 has audio_slots.json")
+	eq(a.errors, [], "crimson_00 audio errors")
+	eq(a.title_music(), "ashbirch_rain.scene_bgm", "title rain")
+	eq(a.node_music("x", "road.scene_bg"), "ashbirch_rain.scene_bgm", "road")
+	eq(a.node_music("x", "pit.scene_bg"), "pit.scene_bgm", "interrogation")
+	eq(a.node_music("x", "court.scene_bg"), "court.scene_bgm", "court")
+	eq(a.combat_music("enc_any"), "skirmish.combat_bgm", "default combat")
+	eq(a.node_ambience("n", "intimate"), "candle.intimate_ambience", "幕间")
+	var later := _load("crimson_03c").audio
+	ok(later.parent != null, "03c inherits audio chain")
+	eq(later.node_music("x", "pit.scene_bg"), "pit.scene_bgm", "interrogation BGM inherited")
+	eq(later.ui_sfx("click"), "", "ui stays on runtime catalog")

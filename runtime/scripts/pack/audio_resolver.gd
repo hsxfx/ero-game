@@ -14,7 +14,7 @@ const SCHEMA := "ero-game.audio_slots/1"
 const TYPES := ["scene_bgm", "combat_bgm", "ui_sfx", "intimate_ambience"]
 const STATUSES := ["needed", "candidate", "selected"]
 const HOOKS := ["title", "map", "node", "background", "combat", "intimate", "ui"]
-const UI_EVENTS := ["click", "dice", "victory", "defeat"]
+const UI_EVENTS := ["click", "dice", "victory", "defeat", "advance", "intermission", "shop", "coin", "hit", "miss", "transition"]
 ## Licenses a shipped file may carry. Anything else (including "unknown") is rejected:
 ## the pack never ships tracks it has no right to redistribute.
 const LICENSES := ["CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "OGA-BY-3.0", "original"]

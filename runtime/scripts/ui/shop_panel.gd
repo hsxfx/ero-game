@@ -74,6 +74,7 @@ func open(p_state: GameState, p_shop_id: String) -> void:
 	shop_id = p_shop_id
 	_msg.text = ""
 	visible = true
+	UiKit.ui_sfx("shop")
 	refresh()
 
 
@@ -151,4 +152,6 @@ func _trade(item_id: String, buying: bool) -> void:
 	var res := Shop.buy(state, shop_id, item_id) if buying else Shop.sell(state, shop_id, item_id)
 	_msg.text = str(res.line) if res.ok else str(res.reason)
 	_msg.add_theme_color_override("font_color", UiKit.ACCENT_2 if res.ok else Color("#f09090"))
+	if res.ok:
+		UiKit.ui_sfx("coin")
 	refresh()

@@ -1,0 +1,24 @@
+{
+ "schema": "ero-game.script_cues/1",
+ "notes": "Keyword → catalog event, from 《暗红王座》分幕音效提示 and 需求清单. Appendix dumps (需求清单 / VFX) are ignored. Cooldown is seconds between the same event.",
+ "skip_if": ["需求清单", "VFX / SFX", "关键音效（SFX）", "关键特效 / 音效"],
+ "cues": [
+  {"event": "rain", "need": ["暴雨", "雨声", "雨夜", "残雨", "冷雨"], "cooldown_s": 14},
+  {"event": "thunder", "need": ["雷声", "雷鸣", "闪电"], "cooldown_s": 10},
+  {"event": "hoof", "need": ["马蹄"], "cooldown_s": 8},
+  {"event": "chain", "need": ["镣铐", "铁链", "锁链", "银链"], "cooldown_s": 8},
+  {"event": "lock", "need": ["咔哒", "机括", "开锁"], "cooldown_s": 6},
+  {"event": "scrape", "need": ["刮擦", "划破硬卡", "笔尖划"], "cooldown_s": 6},
+  {"event": "whisper", "need": ["金属低语", "低语回音", "非人低语", "颅骨深处", "断电低鸣"], "cooldown_s": 10},
+  {"event": "burn", "need": ["纸张燃烧", "燃烧声", "火光冲天"], "cooldown_s": 8},
+  {"event": "draw", "need": ["拔刀", "齐刷刷"], "cooldown_s": 6},
+  {"event": "bell", "need": ["警钟", "古钟", "钟鸣", "九声齐鸣"], "cooldown_s": 8},
+  {"event": "alarm", "need": ["急报", "红色警报", "全城戒严"], "cooldown_s": 10},
+  {"event": "shatter", "need": ["玻璃碎裂", "碎裂般", "开裂音"], "cooldown_s": 8},
+  {"event": "horn", "need": ["传令银号", "银号声", "号角", "集结号", "四方信号"], "cooldown_s": 8},
+  {"event": "door", "need": ["推开门", "推开厚重", "开门"], "cooldown_s": 8},
+  {"event": "box", "need": ["铁箍", "木箱", "箱体发出"], "cooldown_s": 10},
+  {"event": "paper", "need": ["翻开", "手札", "卷宗"], "cooldown_s": 8},
+  {"event": "hit", "need": ["利刃贯入", "一刀", "斩断"], "cooldown_s": 6}
+ ]
+}

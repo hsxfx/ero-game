@@ -184,7 +184,8 @@ static func rich_font_size(r: RichTextLabel, size: int) -> void:
 		r.add_theme_font_size_override(k, size)
 
 
-## Plays a pack UI sound through the AudioBus autoload (absent in headless unit tests).
+## Plays a UI/combat sound through the AudioBus autoload (absent in headless unit tests).
+## Pack file, then runtime Kenney catalog, then pack placeholder. Safe with no pack bound.
 static func ui_sfx(event: String) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	var bus := tree.root.get_node_or_null("AudioBus") if tree != null else null  # zh-ok: autoload name
