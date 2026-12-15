@@ -357,7 +357,12 @@ static func check(state: GameState, r: Dictionary) -> bool:
 				if not typeof(v) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
 					return false
 				return _cmp(str(r.op), int(v), int(r.get("value", 0)))
-			return state.flags.get(str(r.flag), false) == r.get("value", true)
+			# Godot 4 errors on bool == String (ending flags are strings; unset defaults to false).
+			var have = state.flags.get(str(r.flag), false)
+			var want = r.get("value", true)
+			if typeof(have) != typeof(want):
+				return str(have) == str(want)
+			return have == want
 		"not_flag":
 			return not state.flags.get(str(r.flag), false)
 		"stat":

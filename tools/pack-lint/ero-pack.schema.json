@@ -1726,6 +1726,20 @@
         "adultOnly": {
           "const": true
         },
+        "flow": {
+          "enum": ["adv", "hub"],
+          "description": "adv = linear ADV runner. hub = destination list (银枝 demo). Omitted defaults to hub at export."
+        },
+        "campaign": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "title"],
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "title": { "type": "string" },
+            "role": { "enum": ["main", "demo"] }
+          }
+        },
         "entry": {
           "type": "object",
           "required": [

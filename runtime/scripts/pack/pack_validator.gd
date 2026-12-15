@@ -35,6 +35,19 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 	var pack_combat := str(manifest.get("combat", Combat.PROFILE_FULL))
 	if manifest.has("combat") and not pack_combat in Combat.PROFILES:
 		errors.append("manifest: combat must be \"lite\" or \"full\"")
+	var flow := str(manifest.get("flow", "hub"))
+	if not flow in ["adv", "hub"]:
+		errors.append("manifest.flow: must be adv or hub (got %s)" % flow)
+	var campaign = manifest.get("campaign", {})
+	if typeof(campaign) == TYPE_DICTIONARY and not campaign.is_empty():
+		if str(campaign.get("id", "")) == "":
+			errors.append("manifest.campaign: id is required")
+		if str(campaign.get("title", "")).strip_edges() == "":
+			errors.append("manifest.campaign: title is required")
+		if campaign.has("role") and not str(campaign.role) in ["main", "demo"]:
+			errors.append("manifest.campaign.role: must be main or demo")
+	elif manifest.has("campaign"):
+		errors.append("manifest.campaign: must be an object")
 
 	var ids := {}
 	for k in PackLoader.COLLECTIONS:
@@ -183,6 +196,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		var t := str(n.get("type", "dialogue"))
 		if not t in NODE_TYPES:
 			errors.append("%s: unknown type %s" % [where, t])
+		if n.get("rest_gate", false) and t in ["check", "moral", "combat", "end", "switch"]:
+			errors.append("%s: rest_gate is for dialogue/rest/intimate pauses, not %s" % [where, t])
 		if n.has("speaker") and not chars.has(n.speaker):
 			warnings.append("%s: speaker %s is not a pack character" % [where, n.speaker])
 		_effects(n.get("effects", []), where, ids, errors)
@@ -236,10 +251,11 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					errors.append("%s: shop %s missing" % [where, n.get("shop", "")])
 			"end":
 				_wrap(n.get("wrap", {}), where, errors)
-		if n.get("rest_gate", false) and t in ["check", "moral", "combat", "end", "switch"]:
-			errors.append("%s: rest_gate is for dialogue/rest/intimate pauses, not %s" % [where, t])
 		if not t in ["end", "combat", "check", "moral", "switch"] and not n.has("next") and n.get("choices", []).is_empty():
-			warnings.append("%s: dead end (no next/choices) — returns to chapter hub" % where)
+			if flow == "adv":
+				errors.append("%s: ADV pack cannot return to a hub (set next until type=end)" % where)
+			else:
+				warnings.append("%s: dead end (no next/choices) — returns to chapter hub" % where)
 
 	for eid in ids.encounters:
 		var e: Dictionary = ids.encounters[eid]
@@ -270,9 +286,6 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					_battlefield(v.get("boss", e.get("boss", {})), v.get("terrain", e.get("terrain", [])), v.get("monsters", base_roster), v.get("surrender", st.get("surrender", {})), vw, chars, errors)
 
 	_shops(ids, errors)
-	var flow := str(manifest.get("flow", "hub"))
-	if flow != "" and not flow in ["hub", "adv"]:
-		errors.append("manifest.flow: must be hub or adv")
 	for chid in ids.chapters:
 		_intermission(ids.chapters[chid], "chapters.%s" % chid, ids, errors, warnings)
 	if not ids.nodes.is_empty() and not _has_major_reward(m):

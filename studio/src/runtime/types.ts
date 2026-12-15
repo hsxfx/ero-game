@@ -136,6 +136,8 @@ export interface RtNode {
   shop?: string;
   /** type=end: chapter wrap-up (recap, closed/continuing beats, handoff). wrap_node names this node. */
   wrap?: RtWrap;
+  /** ADV rest pause: runtime injects optional 进入幕间 beside 继续. */
+  rest_gate?: boolean;
 }
 
 export type RtWrapBeatStatus = "resolved" | "failed" | "abandoned";
@@ -306,6 +308,9 @@ export interface RtManifest {
   title: string;
   description?: string;
   adult_only: true;
+  /** adv = linear ADV runner; hub = destination hub. Omitted defaults to hub. */
+  flow?: "adv" | "hub";
+  campaign?: { id: string; title: string; role?: "main" | "demo" };
   language?: string;
   authors?: string[];
   license?: Record<string, string>;
