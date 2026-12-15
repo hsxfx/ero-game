@@ -124,7 +124,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
 
 ## 6. 章节继承
 
-接续上一章的内容包（`manifest.start.carry.from_pack`）会继承上一章的音频：本包没声明的槽位、没挂的钩子（例如界面音效、默认战斗曲）都沿链向上查找。第三章 → 第二章 → 第一章。所以界面音效只需在第一章声明一次；某章想换掉，只要在本章声明同名槽位或挂新的钩子。
+接续上一章的内容包（`manifest.start.carry.from_pack`）会继承上一章的音频：本包没声明的槽位、没挂的钩子（例如界面音效、默认战斗曲）都沿链向上查找。银枝是第三章 → 第二章 → 第一章；暗红王座十八个分幕最多向上走二十四层，所以序章的场景 BGM 能被终局继承。界面音效只需在第一章声明一次；某章想换掉，只要在本章声明同名槽位或挂新的钩子。
 
 上游章节里已有正式文件、而本章同名槽位还只是占位时，播放上游的正式文件。
 
@@ -167,7 +167,7 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
 
 ## 10. 当前覆盖（2026-12-11）
 
-场景/战斗/氛围槽位目前仍为 `needed`（程序占位音）。界面与战斗音效由运行时 Kenney CC0 目录提供（见 `runtime/audio/`）；第一章声明的 `click` / `dice` / `victory` / `defeat` 槽位仍可被后续章节继承，有正式文件时覆盖目录。
+场景/战斗/氛围槽位目前仍为 `needed`（程序占位音）。界面、战斗与《暗红王座》分幕音效由运行时目录提供（Kenney CC0 拟音 + `AudioSynth` 风雨钟鸣；关键词见 `runtime/audio/sfx/cues.json`）。`packs/crimson_00_prologue/audio/` 按七个场景背景挂了占位 BGM，后续分幕沿链继承。第一章声明的 `click` / `dice` / `victory` / `defeat` 槽位仍可被银枝章节继承，有正式文件时覆盖目录。
 
 | 内容包 | 场景音乐 | 战斗音乐 | 亲密氛围 | 界面音效 |
 | --- | --- | --- | --- | --- |

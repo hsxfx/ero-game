@@ -18,6 +18,7 @@ const DUCK_DB := -9.0
 const SFX_VOICES := 8
 const CATALOG_PATH := "res://audio/sfx/catalog.json"
 const CATALOG_DIR := "res://audio/sfx"
+const CUES_PATH := "res://audio/sfx/cues.json"
 
 var music_volume := 0.8
 var sfx_volume := 0.8
@@ -31,6 +32,9 @@ var history: Array = []
 var sfx_history: Array = []
 var _catalog := {}
 var _catalog_streams := {}
+var _cues: Array = []
+var _cue_skip: Array = []
+var _cue_last := {}
 
 var _music: Array[AudioStreamPlayer] = []
 var _active := 0
@@ -52,6 +56,7 @@ func _ready() -> void:
 	for i in SFX_VOICES:
 		_sfx.append(_player(BUS_SFX, "Sfx%d" % i))  # zh-ok: bus / node name
 	_load_catalog()
+	_load_cues()
 	load_settings()
 
 
@@ -167,12 +172,57 @@ func catalog_stream(event: String) -> AudioStream:
 	var rec: Variant = _catalog.get(event, {})
 	if typeof(rec) != TYPE_DICTIONARY:
 		return null
+	var st: AudioStream = null
 	var file := str(rec.get("file", ""))
-	if file == "":
-		return null
-	var st := AudioResolver._load_file(CATALOG_DIR.path_join(file))
+	if file != "":
+		st = AudioResolver._load_file(CATALOG_DIR.path_join(file))
+	if st == null and rec.has("synth"):
+		st = AudioSynth.render(rec.synth, "catalog|" + event)
+		if st is AudioStreamWAV:
+			(st as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_DISABLED
 	_catalog_streams[event] = st
 	return st
+
+
+func _load_cues() -> void:
+	_cues.clear()
+	_cue_skip.clear()
+	_cue_last.clear()
+	if not FileAccess.file_exists(CUES_PATH):
+		return
+	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(CUES_PATH))
+	if typeof(j) != TYPE_DICTIONARY:
+		return
+	_cue_skip = j.get("skip_if", [])
+	_cues = j.get("cues", [])
+
+
+## Play catalog SFX named in 《暗红王座》 stage directions / 音效提示. Appendix dumps skipped.
+func scan_script_cues(text: String) -> void:
+	if text == "" or _cues.is_empty():
+		return
+	for skip in _cue_skip:
+		if text.contains(str(skip)):
+			return
+	var now := Time.get_ticks_msec() * 0.001
+	for cue in _cues:
+		if typeof(cue) != TYPE_DICTIONARY:
+			continue
+		var event := str(cue.get("event", ""))
+		if event == "":
+			continue
+		var hit := false
+		for needle in cue.get("need", []):
+			if text.contains(str(needle)):
+				hit = true
+				break
+		if not hit:
+			continue
+		var cd := float(cue.get("cooldown_s", 6.0))
+		if now - float(_cue_last.get(event, -1.0e9)) < cd:
+			continue
+		_cue_last[event] = now
+		sfx(event)
 
 
 func _play_sfx_stream(st: AudioStream, volume_db: float) -> void:
@@ -320,6 +370,7 @@ func on_map(chapter_id: String) -> void:
 
 ## A story node was entered (SceneRunner.view()). Combat nodes are handled by on_combat.
 func on_node(view: Dictionary) -> void:
+	scan_script_cues(str(view.get("text", "")))
 	if audio == null or str(view.get("type", "")) == "combat":
 		return
 	var m := audio.node_music(str(view.get("id", "")), str(view.get("background", "")))
