@@ -36,6 +36,8 @@ var _fast := false
 var _last_speaker := ""
 var _bust: TextureRect
 var _mode := "spoken"
+var _settle := 0
+var _want := 0.0
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -97,9 +99,18 @@ func _init() -> void:
 		st.changed.connect(_on_settings_changed)
 
 
+func _headless_fast() -> bool:
+	if DisplayServer.get_name() == "headless":
+		return true
+	for a in OS.get_cmdline_user_args():
+		if a == "--smoke-test" or a == "--campaign-smoke":
+			return true
+	return false
+
+
 ## Grow the box upward to the text (capped) so a two-line beat is not trapped in a half-screen plate.
 ## Rich text only knows its wrapped height after a layout pass at its final width, so this
-## re-checks every frame instead of trusting the first measurement.
+## re-checks a few frames after each node instead of every idle frame (campaign smoke OOMs otherwise).
 func _process(delta: float) -> void:
 	if not visible:
 		if _bust != null:
@@ -107,6 +118,22 @@ func _process(delta: float) -> void:
 		return
 	if not paused:
 		_tick(delta)
+	if _settle <= 0:
+		return
+	_settle -= 1
+	_measure_text()
+	_reflow()
+
+
+func _is_narration(v: Dictionary) -> bool:
+	if str(v.get("presentation", "")) == "narration":
+		return true
+	if str(v.get("presentation", "")) == "spoken":
+		return false
+	return str(v.get("speaker", "")) == ""
+
+
+func _measure_text() -> void:
 	var cap := TEXT_MAX_H * UiKit.text_scale(self)
 	if _mode == "narration":
 		cap = minf(cap, 110.0 * UiKit.text_scale(self))
@@ -119,15 +146,6 @@ func _process(delta: float) -> void:
 		_text.fit_content = true
 		_text.scroll_active = false
 		_text.custom_minimum_size.y = th
-	_reflow()
-
-
-func _is_narration(v: Dictionary) -> bool:
-	if str(v.get("presentation", "")) == "narration":
-		return true
-	if str(v.get("presentation", "")) == "spoken":
-		return false
-	return str(v.get("speaker", "")) == ""
 
 
 ## Size the plate to avatar + text + choices. Narration has no avatar and a lighter panel.
@@ -147,13 +165,17 @@ func _reflow() -> void:
 	if _mode == "narration":
 		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
 	want = clampf(want, 92.0, cap_h)
+	if is_equal_approx(want, _want) and is_equal_approx(offset_top, -want):
+		return
+	_want = want
 	offset_left = 48 if _mode == "narration" else 24
 	offset_right = -48 if _mode == "narration" else -24
 	offset_bottom = -16
 	offset_top = -want
 	custom_minimum_size.y = 0
 	size.y = 0
-	_place_bust()
+	if not _headless_fast():
+		_place_bust()
 
 
 func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
@@ -204,7 +226,7 @@ func _render(v: Dictionary) -> void:
 	_portrait_box.visible = speaker != ""
 	if speaker != "":
 		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(AVATAR, AVATAR), str(v.get("portrait", ""))))
-		if speaker != _last_speaker:
+		if speaker != _last_speaker and not _headless_fast():
 			_portrait_box.modulate.a = 0.0
 			var tw := create_tween()
 			tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -225,8 +247,11 @@ func _render(v: Dictionary) -> void:
 		sb = UiKit.style(Color(0.10, 0.07, 0.14, 0.78), 12, Color("#3a3048"))
 	add_theme_stylebox_override("panel", sb)
 	_place_speaker(sb)
-	_bind_bust(v, speaker)
-	_reflow()
+	if _headless_fast():
+		_bust.visible = false
+		_bust.texture = null
+	else:
+		_bind_bust(v, speaker)
 	_results.clear()
 	var d20 := UiKit.icon_texture(pack, "d20")
 	var mdie := UiKit.icon_texture(pack, "moral_die")
@@ -273,6 +298,9 @@ func _render(v: Dictionary) -> void:
 		_choices.add_child(b)
 	if _choices.get_child_count() > 0:
 		UiKit.focus_later(_choices.get_child(0) as Button)
+	_measure_text()
+	_reflow()
+	_settle = 0 if _headless_fast() else 4
 
 
 ## With a framed kit the speaker row is pulled out of the content area onto the frame's name

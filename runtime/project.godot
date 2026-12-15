@@ -71,6 +71,10 @@ interact={
 
 theme/custom_font="res://fonts/ui_font.tres"
 
+[memory]
+
+limits/message_queue/max_size_mb=128
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
