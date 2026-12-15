@@ -1021,7 +1021,10 @@ def build_manifest(pk: Packer, all_flags: list[str]) -> dict:
                 {"min": 3, "branch": "heroic"},
             ]
         },
-        "factions": [{"id": "ashbirch", "name": "灰桦镇", "initial": 0, "description": "北境起点。"}],
+        "factions": [
+            {"id": "ashbirch", "name": "灰桦镇", "initial": 0, "description": "北境起点。"},
+            {"id": "ashgold", "name": "灰金同盟", "initial": 5, "description": "矮人黑市与放贷。博林管账。"},
+        ],
         "content": ["characters.json", "chapters.json", "nodes.json", "encounters.json", "items.json"]
         + (["shops.json"] if pk.overlay.get("shops") else []),
     }

@@ -32,10 +32,12 @@ func test_prologue_catalog_and_gate() -> void:
 	eq(Intermission.skits(s).size(), 3, "three skits")
 	var r: SceneRunner = ctx[2]
 	r.start("s_inn")
+	var resume := str(r.node.get("next", ""))
 	eq(r.view().choices.size(), 2, "继续 + 进入幕间")
 	eq(str(r.view().choices[1].kind), "intermission", "gate")
 	r.choose(0)
-	eq(str(r.node.get("id", "")), "s_ledger", "skip reaches ledger")
+	eq(str(r.node.get("id", "")), resume, "skip continues the Drive script")
+	ok(resume != "" and resume != "s_inn", "rest gate has a next line")
 	ok(not bool(s.flags.get("_im_vera_service", false)), "skip did not play 侍奉")
 	ok(not bool(s.flags.get("_im_vera_deflower", false)), "skip did not play 破处")
 
