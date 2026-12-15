@@ -23,6 +23,8 @@ enum Layout { WIDE, MEDIUM, NARROW }
 
 const SEP := 12
 const BUTTON_W := 64
+const PC_FACE := 28.0
+const COMP_FACE := 28.0
 
 var state: GameState
 var layout := Layout.WIDE
@@ -43,13 +45,13 @@ func _init() -> void:
 	offset_top = 8
 	add_theme_stylebox_override("panel", UiKit.style(Color("#2b1d38e0"), 10, Color("#4a3560"), 8))
 	_actions = [["角色", open_sheet], ["背包", open_inventory], ["队伍", open_party], ["日志", open_journal], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["设置", settings_pressed], ["菜单", menu_pressed]]
-	var v := UiKit.vbox(6)
+	var v := UiKit.vbox(4)
 	add_child(v)
 	_top = UiKit.hbox(SEP)
 	v.add_child(_top)
 	_status = HFlowContainer.new()
 	_status.add_theme_constant_override("h_separation", SEP)
-	_status.add_theme_constant_override("v_separation", 4)
+	_status.add_theme_constant_override("v_separation", 2)
 	_top.add_child(_status)
 	_party = HFlowContainer.new()
 	_party.add_theme_constant_override("h_separation", 4)
@@ -148,7 +150,7 @@ func refresh() -> void:
 	var pc := state.pc()
 	var pk := state.pack
 	UiKit.clear(_status)
-	_status.add_child(UiKit.portrait(pk, pc.id, Vector2(36, 36)))
+	_status.add_child(UiKit.portrait(pk, pc.id, Vector2(PC_FACE, PC_FACE)))
 	_status.add_child(UiKit.label(pc.name, 15, UiKit.ACCENT_2))
 	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "生命值"))
 	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "魅惑（魅力检定 +%d）" % pc.charm_bonus()))
@@ -184,11 +186,16 @@ func _fill_party(cycle: bool, target: Container = null) -> void:
 		if cycle:
 			var b := UiKit.button("%s·%s" % [short_name, Zh.mode(cur)], func(): state.set_mode(c.id, Combat.MODES[(Combat.MODES.find(cur) + 1) % Combat.MODES.size()]))
 			b.tooltip_text = "点按切换%s的行动方式" % short_name
-			b.custom_minimum_size = Vector2(96, UiKit.tap_h())
+			var face: Texture2D = UiKit.portrait_texture(state.pack, c.id, 24)
+			if face != null:
+				b.icon = face
+				b.expand_icon = true
+				b.add_theme_constant_override("icon_max_width", 22)
+			b.custom_minimum_size = Vector2(80, UiKit.tap_h(32))
 			into.add_child(b)
 			continue
 		var group := UiKit.hbox(4)
-		group.add_child(UiKit.portrait(state.pack, c.id, Vector2(28, 28)))
+		group.add_child(UiKit.portrait(state.pack, c.id, Vector2(COMP_FACE, COMP_FACE)))
 		group.add_child(UiKit.label(" %s:" % short_name, 14, UiKit.ACCENT_2))
 		for m in Combat.MODES:
 			var b := UiKit.button(Zh.mode(m).substr(0, 1), func(): state.set_mode(c.id, m))
