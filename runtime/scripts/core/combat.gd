@@ -2,19 +2,30 @@ class_name Combat
 extends RefCounted
 ## Turn-based SRD 5.1 combat (theatre of the mind; no grid).
 ##
-## Each turn a creature has one action, one bonus action and one reaction per round.
+## Pack/runtime `profile` is `"full"` (银枝 demo) or `"lite"` (暗红王座 ADV fights).
+## Full: each turn a creature has one action, one bonus action and one reaction per round.
 ## The player drives only the PC; companions act through CompanionAI according to
 ## their follow mode; monsters use a simple threat heuristic.
-##
 ## Positioning is abstracted as melee *engagement*: a melee attack engages attacker and
 ## target. Leaving engagement (attacking someone else in melee, or Withdraw) provokes
 ## opportunity attacks unless the mover took the Disengage action. Ranged attacks made
 ## while engaged have disadvantage.
+##
+## Lite keeps d20+mod vs AC, HP, damage, initiative, the round log, yield/injury, and
+## one action per turn (攻击 / 技能 / 物品 / 防御). Companions auto-act from `combat_role`.
+## Lite drops opportunity/engagement/disengage, bonus/reaction economy, legendary/lair/
+## boss phases, terrain tiles, and player-issued companion orders.
 
 signal changed
 signal finished(outcome: String)
 
 const MODES := ["follow", "attack", "defend"]
+const PROFILE_FULL := "full"
+const PROFILE_LITE := "lite"
+const PROFILES := [PROFILE_FULL, PROFILE_LITE]
+## Lite fights are authored as 3–5 round story beats (validator warns above 3 enemies).
+const LITE_ROUND_BUDGET := 5
+const LITE_ENEMY_CAP := 3
 
 var dice: Dice
 var combatants: Array = []
@@ -60,14 +71,34 @@ var legendary_max := 0
 var legendary_points := 0
 var phases_done := {}
 var _summoned := 0
+## `"full"` SRD (default, 银枝) or `"lite"` ADV (暗红王座).
+var profile := PROFILE_FULL
 
 
 func _init(p_dice: Dice) -> void:
 	dice = p_dice
 
 
+## Pack default, then an encounter-level `combat` override. Unknown values become full.
+static func normalize_profile(value: String) -> String:
+	var v := value.strip_edges().to_lower()
+	return v if v in PROFILES else PROFILE_FULL
+
+
+static func resolve_profile(pack_profile: String, encounter: Dictionary = {}) -> String:
+	if encounter.has("combat"):
+		return normalize_profile(str(encounter.combat))
+	return normalize_profile(pack_profile)
+
+
+func is_lite() -> bool:
+	return profile == PROFILE_LITE
+
+
 func setup(party: Array, enemies: Array, p_encounter: Dictionary = {}) -> void:
 	encounter = p_encounter
+	if p_encounter.has("combat"):
+		profile = normalize_profile(str(p_encounter.combat))
 	combatants = []
 	for c in party:
 		c.faction = "party"
@@ -78,6 +109,12 @@ func setup(party: Array, enemies: Array, p_encounter: Dictionary = {}) -> void:
 	for c in combatants:
 		c.remove_condition("dodging")
 		engaged[c.id] = []
+	if is_lite():
+		boss_rule = {}
+		terrain = []
+		legendary_max = 0
+		legendary_points = 0
+		return
 	boss_rule = encounter.get("boss", {})
 	terrain = []
 	for t in encounter.get("terrain", []):
@@ -289,9 +326,10 @@ func _next_turn() -> void:
 		_end_turn_effects(prev)
 		if _check_outcome():
 			return
-		_legendary_after(prev)
-		if _check_outcome():
-			return
+		if not is_lite():
+			_legendary_after(prev)
+			if _check_outcome():
+				return
 	for _i in order.size() + 1:
 		turn_index += 1
 		if turn_index >= order.size():
@@ -535,6 +573,8 @@ func is_engaged(c: Creature) -> bool:
 
 
 func _engage(a: Creature, t: Creature) -> void:
+	if is_lite():
+		return
 	if not engaged.has(a.id):
 		engaged[a.id] = []
 	if not engaged.has(t.id):
@@ -562,6 +602,8 @@ func melee_attack_of(c: Creature) -> Dictionary:
 ## Moves `c` out of melee with everyone except `keep`. Each enemy left behind may
 ## spend its reaction on an opportunity attack unless `c` took the Disengage action.
 func _leave_melee(c: Creature, keep: Creature = null) -> void:
+	if is_lite():
+		return
 	var foes := engaged_with(c).filter(func(o): return o != keep)
 	if foes.is_empty():
 		return
@@ -579,6 +621,8 @@ func _leave_melee(c: Creature, keep: Creature = null) -> void:
 
 
 func _opportunity_attack(o: Creature, c: Creature) -> void:
+	if is_lite():
+		return
 	if not reaction_ready.get(o.id, true) or not o.can_take_actions() or o.has_condition("in_water"):
 		return
 	var atk := melee_attack_of(o)
@@ -637,7 +681,7 @@ func _attack_adv(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 	for cond in ["poisoned", "prone", "blinded", "restrained", "frightened"]:
 		if a.has_condition(cond):
 			dis.append("自身%s" % Zh.condition(cond))
-	if not melee and is_engaged(a):
+	if not melee and not is_lite() and is_engaged(a):
 		dis.append("5 尺内有敌人")
 	if a.has_mode(["attack"], "adv"):
 		adv.append("效果")
@@ -648,7 +692,7 @@ func _attack_adv(a: Creature, t: Creature, atk: Dictionary) -> Dictionary:
 		if not buddies.is_empty():
 			adv.append("群体战术")
 	var guard: String = guardian_of.get(t.id, "")
-	if guard != "" and guard != a.id:
+	if not is_lite() and guard != "" and guard != a.id:
 		var g := by_id(guard)
 		if g != null and g.can_take_actions() and reaction_ready.get(guard, true):
 			dis.append("守护（%s）" % g.name)
@@ -860,6 +904,8 @@ func _cast(a: Creature, f: Dictionary, t: Creature, slot_level: int) -> void:
 # --- generic actions (used by player and AI) ---------------------------------
 
 func _spend(kind: String) -> bool:
+	if is_lite() and kind == "bonus":
+		kind = "action"
 	if kind == "bonus":
 		if bonus_used:
 			return false
@@ -874,6 +920,8 @@ func _spend(kind: String) -> bool:
 
 
 func can_act(kind: String) -> bool:
+	if is_lite() and kind in ["bonus", "reaction"]:
+		return not action_used
 	if kind == "bonus":
 		return not bonus_used
 	if kind == "free":
@@ -966,6 +1014,8 @@ func act_dodge(a: Creature) -> bool:
 
 
 func act_disengage(a: Creature) -> bool:
+	if is_lite():
+		return false
 	if not _spend("action"):
 		return false
 	_ref(["disengage", "opportunity_attacks"])
@@ -977,6 +1027,8 @@ func act_disengage(a: Creature) -> bool:
 
 ## Moves out of melee reach; provokes opportunity attacks unless Disengaged.
 func act_withdraw(a: Creature) -> bool:
+	if is_lite():
+		return false
 	if moved or not is_engaged(a) or a.has_condition("grappled") or a.has_condition("restrained"):
 		return false
 	moved = true
@@ -989,6 +1041,8 @@ func act_withdraw(a: Creature) -> bool:
 
 ## Help action: the ally's next attack roll has advantage.
 func act_help(a: Creature, ally_id: String) -> bool:
+	if is_lite():
+		return false
 	var ally := by_id(ally_id)
 	if ally == null or ally == a or not ally.is_conscious() or not _spend("action"):
 		return false
@@ -1001,6 +1055,8 @@ func act_help(a: Creature, ally_id: String) -> bool:
 
 ## Shove (SRD): Athletics vs the target's Athletics or Acrobatics; on a win the target is knocked prone.
 func act_shove(a: Creature, target_id: String) -> bool:
+	if is_lite():
+		return false
 	var t := by_id(target_id)
 	if t == null or not t.is_conscious() or not _spend("action"):
 		return false
@@ -1031,6 +1087,8 @@ func act_shove(a: Creature, target_id: String) -> bool:
 func act_feature(a: Creature, fid: String, target_id: String = "", slot_level: int = 0) -> bool:
 	var f := a.feature(fid)
 	if f.is_empty() or not a.can_use_feature(fid) or not a.can_take_actions():
+		return false
+	if is_lite() and str(f.get("type", "")) == "guard":
 		return false
 	var kind := str(f.get("action", "action"))
 	if not can_act(kind):
@@ -1217,6 +1275,8 @@ func boss() -> Creature:
 
 ## Logs the boss's intro bark once, when it is first on the field (at the start or on arrival).
 func _boss_intro() -> void:
+	if is_lite():
+		return
 	var b := boss()
 	if b == null or phases_done.has("intro"):
 		return
@@ -1227,7 +1287,7 @@ func _boss_intro() -> void:
 
 
 func _round_start() -> void:
-	if outcome != "":
+	if outcome != "" or is_lite():
 		return
 	_hazard_tick()
 	var b := boss()
@@ -1243,6 +1303,8 @@ func _round_start() -> void:
 
 
 func _check_phases() -> void:
+	if is_lite():
+		return
 	var b := boss()
 	if b == null or not b.is_conscious() or outcome != "":
 		return
@@ -1310,6 +1372,8 @@ func _summon(ref: String) -> void:
 
 ## Legendary actions: after each of the party's turns the boss may spend points on one action.
 func _legendary_after(prev: Creature) -> void:
+	if is_lite():
+		return
 	var b := boss()
 	if b == null or prev == b or not prev.is_party() or legendary_points <= 0 or not b.can_take_actions() or outcome != "":
 		return
@@ -1406,7 +1470,7 @@ func _ai_turn(c: Creature) -> void:
 	if not c.can_take_actions():
 		return
 	if c.is_party():
-		var mode: String = companion_modes.get(c.id, "follow")
+		var mode: String = CompanionAI.lite_mode_for(c) if is_lite() else companion_modes.get(c.id, "follow")
 		CompanionAI.take_turn(self, c, mode)
 	else:
 		_monster_turn(c)
@@ -1474,6 +1538,8 @@ func _monster_control(c: Creature, targets: Array) -> bool:
 ## Shoves an engaged foe into deep water or fire about a third of the time when the terrain
 ## allows it and the Athletics odds clearly favour `c`.
 func hazard_shove(c: Creature, t: Creature) -> bool:
+	if is_lite():
+		return false
 	if active_hazard("deep_water").is_empty() and active_hazard("fire").is_empty():
 		return false
 	if not t in engaged_with(c) or t.has_condition("in_water") or not can_act("action"):

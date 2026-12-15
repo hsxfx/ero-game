@@ -32,6 +32,9 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		errors.append("manifest: unsupported schema_version %s (runtime supports %s.x)" % [sv, SUPPORTED_SCHEMA_MAJOR_MINOR])
 	if not manifest.get("adult_only", false):
 		errors.append("manifest: adult_only must be true")
+	var pack_combat := str(manifest.get("combat", Combat.PROFILE_FULL))
+	if manifest.has("combat") and not pack_combat in Combat.PROFILES:
+		errors.append("manifest: combat must be \"lite\" or \"full\"")
 
 	var ids := {}
 	for k in PackLoader.COLLECTIONS:
@@ -243,6 +246,11 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 		for mon in e.get("monsters", []):
 			if not chars.has(mon.get("ref", "")):
 				errors.append("encounters.%s: monster %s missing" % [eid, mon.get("ref", "")])
+		if e.has("combat") and not str(e.combat) in Combat.PROFILES:
+			errors.append("encounters.%s: combat must be \"lite\" or \"full\"" % eid)
+		var enc_combat := Combat.resolve_profile(pack_combat, e)
+		if enc_combat == Combat.PROFILE_LITE:
+			_lite_encounter(e, eid, warnings)
 		_effects(e.get("rewards", []), "encounters.%s.rewards" % eid, ids, errors)
 		if e.has("loot"):
 			_loot(e.loot, "encounters.%s.loot" % eid, ids, errors)
@@ -893,6 +901,24 @@ static func _roster(monsters: Array, surrender: Dictionary, where: String, chars
 const TERRAIN_KINDS := ["fire", "deep_water", "cover"]
 const PHASE_EFFECTS := ["modifier", "heal", "summon", "hazard", "legendary", "cleanse"]
 const ABILITIES := ["str", "dex", "con", "int", "wis", "cha"]
+
+
+## Lite (暗红王座) fights are short story beats: 1–3 enemies, no legendary/lair/terrain
+## micro. Reinforcement waves are a warning unless the script already names them.
+static func _lite_encounter(e: Dictionary, eid: String, warnings: Array[String]) -> void:
+	var roster: Array = e.get("staged", {}).get("monsters", e.get("monsters", []))
+	var n := 0
+	var named_waves := false
+	for mon in roster:
+		n += int(mon.get("count", 1))
+		if int(mon.get("arrives_round", 1)) > 1:
+			named_waves = true
+	if n > Combat.LITE_ENEMY_CAP:
+		warnings.append("encounters.%s: lite fights should have 1–3 enemies (got %d)" % [eid, n])
+	if named_waves:
+		warnings.append("encounters.%s: lite combat keeps reinforcement waves only when the script names them" % eid)
+	if not e.get("boss", {}).is_empty() or not e.get("terrain", []).is_empty():
+		warnings.append("encounters.%s: lite combat ignores legendary, lair, boss phases and terrain tiles" % eid)
 
 
 ## Encounter `boss` and `terrain` blocks: refs resolve, every phase has a zh bark, phase HP

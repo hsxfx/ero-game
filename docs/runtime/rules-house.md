@@ -134,6 +134,16 @@ Chapter sources (`packs/chXX/studio`) use the same blocks in camelCase, checked 
 - `tools/balancer/simulate.mjs` models all of it: phases, legendary and lair actions, fire, shoves into water or fire, cover, monster spells and their conditions. Rebalance with `--report balance/REPORT.md` after adding a boss.
 - The Studio IR has the same blocks in snake_case: `encounters[].boss` with `creature_id`, `encounters[].terrain_features`, and `bestiary[].spells`. `studio/src/runtime/compile.ts` maps them.
 
+## Lite combat (暗红王座)
+
+Pack or encounter `combat: "lite"` (default `"full"`, which 银枝 keeps). Fights are short ADV beats (about 3–5 rounds, 1–3 enemies), not roaming encounters.
+
+**Kept:** d20 + ability/proficiency vs AC; HP and damage dice; one action per turn — 攻击 / 技能 / 物品 / 防御 (`act_dodge`); initiative and the round log; companions auto-act from `combat_role` (tank → defend AI, damage/control → attack AI, support/healer → follow AI); yield and injury; only PC death is game over.
+
+**Dropped:** opportunity attacks, engagement, Disengage / Withdraw; bonus-action and reaction economy (a bonus skill spends the one action; Protection is unused); legendary / lair / boss phases and terrain tiles; player companion follow/attack/defend orders in combat; invented roaming fights. Reinforcement waves stay only if the script already names them.
+
+Prep belongs in 幕间 战备, not in the fight: `GameState.set_fight_party`, `apply_prep_buff`, `clear_prep_buffs`. Those APIs do not own 幕间 UI.
+
 ## Defeat
 
 A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.

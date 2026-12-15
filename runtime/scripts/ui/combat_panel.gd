@@ -1,7 +1,8 @@
 class_name CombatPanel
 extends Panel
-## Turn-based combat UI. The player picks only the PC's actions; companions act on their
-## modes, which can be switched at any time from this panel.
+## Turn-based combat UI. Full SRD: the player picks only the PC's actions; companions act on
+## their modes, which can be switched at any time from this panel.
+## Lite: one action (攻击 / 技能 / 物品 / 防御), companions auto-act from combat_role.
 ##
 ## Panel, not PanelContainer: a child's min width (rank labels, a 759 px stage, a HUD 队伍
 ## leftover) must not push offset_right past a 720-wide phone. Size follows anchors.
@@ -14,6 +15,7 @@ var _roster: VBoxContainer
 var _log: RichTextLabel
 var _actions: HFlowContainer
 var _modes: HFlowContainer
+var _modes_hint: Label
 var _title: Label
 var _field: Label
 var _selected_target := ""
@@ -65,7 +67,8 @@ func _init() -> void:
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	log_frame.add_child(_log)
 	_split.add_child(log_frame)
-	v.add_child(UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED))
+	_modes_hint = UiKit.label("同伴模式（你只操控自己的角色）：", 14, UiKit.MUTED)
+	v.add_child(_modes_hint)
 	_modes = HFlowContainer.new()
 	_modes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_modes)
@@ -217,7 +220,7 @@ func _foe_detail(c: Creature, top_threat: float) -> String:
 ## Companion mode and whom each party member last went after.
 func _party_detail(c: Creature) -> String:
 	var parts: Array = []
-	if c.kind != "pc":
+	if c.kind != "pc" and not cb.is_lite():
 		parts.append(Zh.mode(str(cb.companion_modes.get(c.id, "follow"))))
 	var t := cb.by_id(cb.last_target_of.get(c.id, ""))
 	if t != null and t.is_conscious() and t.is_party() != c.is_party():
@@ -551,6 +554,14 @@ func _status_bits(c: Creature) -> String:
 
 func _render_modes() -> void:
 	UiKit.clear(_modes)
+	var lite := cb != null and cb.is_lite()
+	_modes_hint.visible = not lite
+	_modes.visible = not lite
+	if lite:
+		_modes_hint.text = "同伴按战斗职责自动行动。"
+		_modes_hint.visible = not state.companions().is_empty()
+		return
+	_modes_hint.text = "同伴模式（你只操控自己的角色）："
 	for c in state.companions():
 		var lbl := UiKit.label(c.name.split(" ")[0] + ":", 15, UiKit.ACCENT_2)
 		_modes.add_child(lbl)
@@ -571,6 +582,8 @@ func _render_modes() -> void:
 
 
 func _econ(kind: String) -> String:
+	if cb != null and cb.is_lite():
+		return "动作"
 	return str({"action": "动作", "bonus": "附赠动作", "reaction": "反应"}.get(kind, kind))
 
 
@@ -605,16 +618,20 @@ func _render_actions() -> void:
 		var b := UiKit.button("%s (%s, %s%s)" % [atk.get("name", atk.id), Srd.fmt_mod(to_hit), atk.damage, fc_txt], func(): cb.act_attack(pc, _target(), atk.id); _refresh())
 		b.disabled = not cb.can_act("action")
 		_actions.add_child(b)
-	_add(UiKit.button("闪避", func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))
-	_add(UiKit.button("撤离", func(): cb.act_disengage(pc); _refresh()), cb.can_act("action") and cb.is_engaged(pc))
-	_add(UiKit.button("后撤", func(): cb.act_withdraw(pc); _refresh()), not cb.moved and cb.is_engaged(pc) and not pc.has_condition("grappled"))
-	_add(UiKit.button("推撞", func(): cb.act_shove(pc, _target()); _refresh()), cb.can_act("action") and _target() != "")
-	for ally in cb.living(cb.allies_of(pc)):
-		if ally != pc:
-			_add(UiKit.button("协助 " + ally.name.split(" ")[0], func(): cb.act_help(pc, ally.id); _refresh()), cb.can_act("action"))
+	var defend := "防御" if cb.is_lite() else "闪避"
+	_add(UiKit.button(defend, func(): cb.act_dodge(pc); _refresh()), cb.can_act("action"))
+	if not cb.is_lite():
+		_add(UiKit.button("撤离", func(): cb.act_disengage(pc); _refresh()), cb.can_act("action") and cb.is_engaged(pc))
+		_add(UiKit.button("后撤", func(): cb.act_withdraw(pc); _refresh()), not cb.moved and cb.is_engaged(pc) and not pc.has_condition("grappled"))
+		_add(UiKit.button("推撞", func(): cb.act_shove(pc, _target()); _refresh()), cb.can_act("action") and _target() != "")
+		for ally in cb.living(cb.allies_of(pc)):
+			if ally != pc:
+				_add(UiKit.button("协助 " + ally.name.split(" ")[0], func(): cb.act_help(pc, ally.id); _refresh()), cb.can_act("action"))
 	for f in pc.features:
 		var ftype := str(f.get("type", ""))
 		if not ftype in ["heal", "save_attack", "guard", "spell_attack", "auto_damage", "buff", "save_condition"]:
+			continue
+		if cb.is_lite() and ftype == "guard":
 			continue
 		var kind := str(f.get("action", "action"))
 		var on_ally := ftype in ["heal", "guard", "buff"]
@@ -639,7 +656,10 @@ func _render_actions() -> void:
 	_add(UiKit.button("认输", func(): cb.act_yield(); _refresh()), true)
 	var end := UiKit.button("结束回合", func(): cb.end_turn(); cb.run_until_player(); _refresh(), 120)
 	_actions.add_child(end)
-	var econ := UiKit.label("动作：%s  附赠动作：%s" % ["已用" if cb.action_used else "可用", "已用" if cb.bonus_used else "可用"], 14, UiKit.MUTED)
+	var econ_txt := "动作：%s" % ("已用" if cb.action_used else "可用")
+	if not cb.is_lite():
+		econ_txt += "  附赠动作：%s" % ("已用" if cb.bonus_used else "可用")
+	var econ := UiKit.label(econ_txt, 14, UiKit.MUTED)
 	_actions.add_child(econ)
 
 
