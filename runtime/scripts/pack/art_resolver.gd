@@ -210,6 +210,80 @@ func texture(slot_id: String) -> Texture2D:
 	return tex
 
 
+## CPU-side RGBA8 copy of a slot. Prefers the source file so Android/Windows
+## 立绘 processing never reads a VRAM-compressed GPU texture (花屏). Crops on
+## the CPU instead of AtlasTexture.get_image(). Isolated buffer — never the
+## texture's own pixels.
+func cpu_image(slot_id: String) -> Image:
+	var r := resolve(slot_id)
+	if r.path == "":
+		return null
+	var img: Image = null
+	if FileAccess.file_exists(r.path):
+		img = Image.load_from_file(r.path)
+	if img == null and r.path.begins_with("res://") and ResourceLoader.exists(r.path):
+		var tex: Texture2D = load(r.path) as Texture2D
+		if tex != null:
+			img = tex.get_image()
+	if img == null:
+		return null
+	img = rgba8_copy(img)
+	if img == null:
+		return null
+	var crop: Rect2 = r.crop
+	if crop.size != Vector2.ZERO:
+		var sz := Vector2(img.get_width(), img.get_height())
+		var region := Rect2i((crop.position * sz).floor(), (crop.size * sz).floor())
+		region = region.intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+		if region.size.x < 1 or region.size.y < 1:
+			return img
+		img = rgba8_copy(img.get_region(region))
+	return img
+
+
+## Deep RGBA8 copy. Decompressed/imported buffers are never mutated in place —
+## GLES drivers 花屏 when an ImageTexture is built from the texture's own data.
+static func rgba8_copy(src: Image) -> Image:
+	if src == null:
+		return null
+	var img: Image = src.duplicate()
+	if img.is_compressed():
+		if img.decompress() != OK:
+			return null
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 1 or h < 1:
+		return null
+	var out := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	out.blit_rect(img, Rect2i(0, 0, w, h), Vector2i.ZERO)
+	return out
+
+
+## GLES-safe upload buffer: RGBA8, no mipmaps, width/height multiples of 4,
+## transparent pixels are 0,0,0,0 so linear filter does not fringe/花屏.
+static func gpu_safe(src: Image) -> Image:
+	var img := rgba8_copy(src)
+	if img == null:
+		return src
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	for y in h:
+		for x in w:
+			var c: Color = img.get_pixel(x, y)
+			if c.a < 0.004 and (c.r != 0.0 or c.g != 0.0 or c.b != 0.0):
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+	var aw: int = (w + 3) & ~3
+	var ah: int = (h + 3) & ~3
+	if aw == w and ah == h:
+		return img
+	var padded := Image.create(aw, ah, false, Image.FORMAT_RGBA8)
+	padded.fill(Color(0, 0, 0, 0))
+	padded.blit_rect(img, Rect2i(0, 0, w, h), Vector2i((aw - w) / 2, (ah - h) / 2))
+	return padded
+
+
 ## Crops are AtlasTexture regions of the full image: no CPU copy and no second GPU upload.
 func _load(r: Dictionary) -> Texture2D:
 	var path: String = r.path

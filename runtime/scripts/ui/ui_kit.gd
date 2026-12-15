@@ -461,11 +461,9 @@ static func _is_backdrop(c: Color, bg: Color) -> bool:
 static func sample_scene_fill(tex: Texture2D) -> Color:
 	if tex == null:
 		return OVAL_FILL
-	var img: Image = tex.get_image()
+	var img: Image = _texture_rgba8(tex)
 	if img == null:
 		return OVAL_FILL
-	if img.is_compressed():
-		img.decompress()
 	var w: int = img.get_width()
 	var h: int = img.get_height()
 	if w < 2 or h < 2:
@@ -488,10 +486,30 @@ static func _quant_fill(c: Color) -> Color:
 	return Color(snappedf(c.r, 0.08), snappedf(c.g, 0.08), snappedf(c.b, 0.08), 1.0)
 
 
+## Isolated RGBA8 pixels of a Texture2D. Atlas regions are cropped on the CPU.
+static func _texture_rgba8(tex: Texture2D) -> Image:
+	if tex == null:
+		return null
+	if tex is AtlasTexture:
+		var at := tex as AtlasTexture
+		var base := _texture_rgba8(at.atlas)
+		if base == null:
+			return null
+		var r: Rect2 = at.region
+		var region := Rect2i(int(r.position.x), int(r.position.y), int(r.size.x), int(r.size.y))
+		region = region.intersection(Rect2i(0, 0, base.get_width(), base.get_height()))
+		if region.size.x < 1 or region.size.y < 1:
+			return base
+		return ArtResolver.rgba8_copy(base.get_region(region))
+	return ArtResolver.rgba8_copy(tex.get_image())
+
+
 ## Standing 立绘: wrap the full portrait in an oval vignette. No 抠图 — paint
 ## stays as drawn; the ellipse is the outer frame and cuts the bottom.
 ## Paper inside the oval is recoloured to `fill` (scene BG), never left white.
 ## `id` is a slot (`tom.bust`) or a character id (`tom`) for 幕间 companions.
+## Upload is always a fresh RGBA8 ImageTexture (GLES-safe); same path on
+## Android and Windows.
 static func bust_texture(pack: ContentPack, id: String, fill: Color = Color(0, 0, 0, 0)) -> Texture2D:
 	if pack == null or id == "":
 		return null
@@ -499,20 +517,15 @@ static func bust_texture(pack: ContentPack, id: String, fill: Color = Color(0, 0
 	var key := "%s|%s|%s" % [pack.id, id, use_fill.to_html(false)]
 	if _bust_cache.has(key):
 		return _bust_cache[key]
-	var src: Texture2D = pack.art.texture(id)
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(id, "bust"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(id, "full"))
+	var img: Image = pack.art.cpu_image(id)
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(id, "bust"))
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(id, "full"))
 	var out: Texture2D = null
-	if src != null:
-		var img := src.get_image()
-		if img != null:
-			if img.is_compressed():
-				img.decompress()
-			img.convert(Image.FORMAT_RGBA8)
-			img = oval_frame(img, use_fill)
-			out = ImageTexture.create_from_image(img)
+	if img != null:
+		img = oval_frame(img, use_fill)
+		out = ImageTexture.create_from_image(img)
 	if _bust_cache.size() > 32:
 		_bust_cache.clear()
 	_bust_cache[key] = out
@@ -522,16 +535,22 @@ static func bust_texture(pack: ContentPack, id: String, fill: Color = Color(0, 0
 ## Ellipse outer frame for a 立绘. Paint RGB is untouched. Paper / sheet pixels
 ## take `fill` (sampled scene BG). Soft translucent vignette on the rim, wider
 ## on the lower edge so the oval cuts the bottom. No 抠图.
+## Writes a new RGBA8 image (never mutates the source / GPU buffer).
 static func oval_frame(src: Image, fill: Color = Color(0, 0, 0, 0)) -> Image:
-	var img: Image = src.duplicate()
+	var img: Image = ArtResolver.rgba8_copy(src)
+	if img == null:
+		return src
 	var w: int = img.get_width()
 	var h: int = img.get_height()
 	if w < 4 or h < 4:
-		return img
+		return ArtResolver.gpu_safe(img)
 	var long: int = maxi(w, h)
 	if long > 720:
 		var k := 720.0 / float(long)
 		img.resize(maxi(4, int(w * k)), maxi(4, int(h * k)), Image.INTERPOLATE_LANCZOS)
+		img = ArtResolver.rgba8_copy(img)
+		if img == null:
+			return src
 		w = img.get_width()
 		h = img.get_height()
 	var use_fill: Color = fill if fill.a > 0.01 else OVAL_FILL
@@ -540,16 +559,16 @@ static func oval_frame(src: Image, fill: Color = Color(0, 0, 0, 0)) -> Image:
 	var cy := float(h) * 0.5
 	var rx := maxf(float(w) * 0.5 - 0.5, 4.0)
 	var ry := maxf(float(h) * 0.5 - 0.5, 4.0)
+	var out := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	out.fill(Color(0, 0, 0, 0))
 	for y in h:
 		for x in w:
 			var nx := (float(x) + 0.5 - cx) / rx
 			var ny := (float(y) + 0.5 - cy) / ry
 			var d2 := nx * nx + ny * ny
-			var c: Color = img.get_pixel(x, y)
 			if d2 >= 1.0:
-				c.a = 0.0
-				img.set_pixel(x, y, c)
 				continue
+			var c: Color = img.get_pixel(x, y)
 			var d := sqrt(d2)
 			var lower := clampf(ny, 0.0, 1.0)
 			var rim0 := lerpf(0.84, 0.55, lower * lower)
@@ -563,8 +582,10 @@ static func oval_frame(src: Image, fill: Color = Color(0, 0, 0, 0)) -> Image:
 				c.g = lerpf(c.g, use_fill.g, paper)
 				c.b = lerpf(c.b, use_fill.b, paper)
 			c.a *= a
-			img.set_pixel(x, y, c)
-	return img
+			if c.a < 0.004:
+				continue
+			out.set_pixel(x, y, c)
+	return ArtResolver.gpu_safe(out)
 
 
 ## #133 幕间 used this name. Same oval + scene fill; not a 抠图.

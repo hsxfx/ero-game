@@ -139,11 +139,55 @@ func test_oval_fill_replaces_paper_not_paint() -> void:
 	ok(absf(dpaper.r - UiKit.OVAL_FILL.r) < 0.08, "default fill is the dark scene tone, not white")
 
 
-func test_dialogue_avatar_is_enlarged() -> void:
+func test_dialogue_drops_avatar_when_bust_shown() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
+	ok(r.pack != null, "crimson prologue loads")
+	if r.pack == null:
+		return
 	var d := DialoguePanel.new()
-	eq(d.AVATAR, 160.0, "bottom-left avatar is larger than the old 80/112px chip")
+	d.pack = r.pack
 	eq(d.BUST_H, 700.0, "standing 立绘 is larger")
+	var sid: String = r.pack.character_art_id("tom", "bust")
+	var v := {
+		"type": "dialogue", "presentation": "spoken", "speaker": "tom",
+		"speaker_name": "汤姆", "text": "你好。", "tags": [], "choices": [],
+		"portrait": "", "bust": sid, "stage_before": [], "stage_after": [],
+	}
+	d._render(v)
+	ok(d._bust.visible, "right-side 立绘 is on")
+	ok(d._bust.texture != null, "立绘 has a texture")
+	ok(not d._portrait_box.visible, "bottom-left dialogue avatar is gone")
+	eq(d._portrait_box.get_child_count(), 0, "no portrait widget in the box")
 	d.free()
+
+
+func test_oval_upload_is_rgba8_aligned() -> void:
+	var img := Image.create(63, 81, false, Image.FORMAT_RGB8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(30, 50):
+		for x in range(20, 40):
+			img.set_pixel(x, y, Color(0.4, 0.2, 0.25))
+	var out := UiKit.oval_frame(img, Color(0.12, 0.22, 0.18))
+	eq(out.get_format(), Image.FORMAT_RGBA8, "RGBA8 ImageTexture source")
+	ok(out.get_width() % 4 == 0, "GLES width multiple of 4")
+	ok(out.get_height() % 4 == 0, "GLES height multiple of 4")
+	var corner: Color = out.get_pixel(0, 0)
+	ok(corner.a < 0.01 and corner.r == 0.0 and corner.g == 0.0 and corner.b == 0.0, "outside oval is zero rgba, not leftover RGB")
+
+
+func test_bust_texture_is_rgba8_image_texture() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
+	ok(r.pack != null, "crimson prologue loads")
+	if r.pack == null:
+		return
+	var tex := UiKit.bust_texture(r.pack, r.pack.character_art_id("vera", "bust"))
+	ok(tex is ImageTexture, "立绘 is an ImageTexture")
+	var img := tex.get_image()
+	ok(img != null, "readable")
+	eq(img.get_format(), Image.FORMAT_RGBA8, "RGBA8")
+	ok(img.get_width() % 4 == 0 and img.get_height() % 4 == 0, "aligned for GLES")
+	var c: Color = img.get_pixel(0, 0)
+	ok(c.a < 0.01 and c.r == 0.0 and c.g == 0.0 and c.b == 0.0, "transparent corner has zero RGB")
 
 
 func _avatar_has_features(img: Image) -> bool:
