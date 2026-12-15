@@ -1,0 +1,24 @@
+{
+ "encounters": [
+  {
+   "id": "enc_03b_1",
+   "name": "突发交手",
+   "combat": "lite",
+   "monsters": [
+    {
+     "ref": "thug_1",
+     "count": 2
+    }
+   ],
+   "rewards": [
+    {
+     "kind": "reward",
+     "tier": "major",
+     "label": "击退伏击",
+     "gold": 60,
+     "xp": 100
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "schema_version": "0.1.0",
+ "id": "crimson_02b",
+ "version": "0.1.0",
+ "title": "第二幕中：圣辉静室与圣女初次破戒",
+ "description": "第二幕中：圣辉静室与圣女初次破戒。正剧通道，台词按分幕填入。",
+ "adult_only": true,
+ "combat": "lite",
+ "flow": "adv",
+ "language": "zh-CN",
+ "authors": [
+  "ero-game crimson import"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "crimson_02b"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "vera"
+  ],
+  "inventory": {},
+  "gold": 20,
+  "flags": {
+   "FLAG_COUNCIL_PURGE": false,
+   "FLAG_PACT_COVER": false,
+   "FLAG_PRINCESS_DEAL": false,
+   "FLAG_REP_FATE": false,
+   "FLAG_SAINTESS_VOW": false,
+   "FLAG_SMUGGLE_LEDGER": false,
+   "FLAG_SPY_COMPROMISE": false,
+   "FLAG_TRUE_EXPLOSION": false,
+   "c_104_a": false,
+   "c_31_a": false,
+   "c_50_a": false,
+   "c_55_a": false,
+   "c_58_a": false,
+   "c_61_a": false,
+   "c_64_a": false,
+   "c_84_a": false,
+   "crimson_00_ending": "",
+   "crimson_01a_ending": "",
+   "crimson_01b_ending": "",
+   "crimson_01c_ending": "",
+   "crimson_02a_ending": "",
+   "crimson_02b_ending": "",
+   "crimson_02c_ending": "",
+   "crimson_03a_ending": "",
+   "crimson_03b_ending": "",
+   "crimson_03c_ending": "",
+   "crimson_03d_ending": "",
+   "crimson_04a_ending": "",
+   "crimson_04b_ending": "",
+   "crimson_04c_ending": "",
+   "crimson_05a_ending": "",
+   "crimson_05b_ending": "",
+   "crimson_06a_ending": "",
+   "crimson_06b_ending": "",
+   "path": "undecided"
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  },
+  "carry": {
+   "from_pack": "crimson_02a",
+   "flags": [
+    "FLAG_COUNCIL_PURGE",
+    "FLAG_PACT_COVER",
+    "FLAG_PRINCESS_DEAL",
+    "FLAG_REP_FATE",
+    "FLAG_SAINTESS_VOW",
+    "FLAG_SMUGGLE_LEDGER",
+    "FLAG_SPY_COMPROMISE",
+    "FLAG_TRUE_EXPLOSION",
+    "c_104_a",
+    "c_31_a",
+    "c_50_a",
+    "c_55_a",
+    "c_58_a",
+    "c_61_a",
+    "c_64_a",
+    "c_84_a",
+    "crimson_00_ending",
+    "crimson_01a_ending",
+    "crimson_01b_ending",
+    "crimson_01c_ending",
+    "crimson_02a_ending",
+    "crimson_02b_ending",
+    "crimson_02c_ending",
+    "crimson_03a_ending",
+    "crimson_03b_ending",
+    "crimson_03c_ending",
+    "crimson_03d_ending",
+    "crimson_04a_ending",
+    "crimson_04b_ending",
+    "crimson_04c_ending",
+    "crimson_05a_ending",
+    "crimson_05b_ending",
+    "crimson_06a_ending",
+    "crimson_06b_ending"
+   ],
+   "characters": [
+    "pc_default",
+    "vera",
+    "selene",
+    "eliana",
+    "victoria"
+   ]
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "ashbirch",
+   "name": "灰桦镇",
+   "initial": 0,
+   "description": "北境起点。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json"
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "schema_version": "0.1.0",
+ "id": "crimson_02a",
+ "version": "0.1.0",
+ "title": "第二幕上：翡翠回廊暗潮与断枝借刀",
+ "description": "第二幕上：翡翠回廊暗潮与断枝借刀。正剧通道，台词按分幕填入。",
+ "adult_only": true,
+ "combat": "lite",
+ "flow": "adv",
+ "language": "zh-CN",
+ "authors": [
+  "ero-game crimson import"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "crimson_02a"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "vera"
+  ],
+  "inventory": {},
+  "gold": 20,
+  "flags": {
+   "FLAG_COUNCIL_PURGE": false,
+   "FLAG_PACT_COVER": false,
+   "FLAG_PRINCESS_DEAL": false,
+   "FLAG_REP_FATE": false,
+   "FLAG_SAINTESS_VOW": false,
+   "FLAG_SMUGGLE_LEDGER": false,
+   "FLAG_SPY_COMPROMISE": false,
+   "FLAG_TRUE_EXPLOSION": false,
+   "c_103_e": false,
+   "c_114_f": false,
+   "c_162_a": false,
+   "c_163_b": false,
+   "c_164_c": false,
+   "c_165_d": false,
+   "c_179_e": false,
+   "c_194_f": false,
+   "c_21_a": false,
+   "c_22_b": false,
+   "c_23_c": false,
+   "c_24_d": false,
+   "c_268_a": false,
+   "c_269_b": false,
+   "c_270_c": false,
+   "c_271_d": false,
+   "c_277_e": false,
+   "c_284_f": false,
+   "c_33_e": false,
+   "c_43_f": false,
+   "c_89_a": false,
+   "c_90_b": false,
+   "c_91_c": false,
+   "c_92_d": false,
+   "crimson_00_ending": "",
+   "crimson_01a_ending": "",
+   "crimson_01b_ending": "",
+   "crimson_01c_ending": "",
+   "crimson_02a_ending": "",
+   "crimson_02b_ending": "",
+   "crimson_02c_ending": "",
+   "crimson_03a_ending": "",
+   "crimson_03b_ending": "",
+   "crimson_03c_ending": "",
+   "crimson_03d_ending": "",
+   "crimson_04a_ending": "",
+   "crimson_04b_ending": "",
+   "crimson_04c_ending": "",
+   "crimson_05a_ending": "",
+   "crimson_05b_ending": "",
+   "crimson_06a_ending": "",
+   "crimson_06b_ending": "",
+   "path": "undecided"
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  },
+  "carry": {
+   "from_pack": "crimson_01c",
+   "flags": [
+    "FLAG_COUNCIL_PURGE",
+    "FLAG_PACT_COVER",
+    "FLAG_PRINCESS_DEAL",
+    "FLAG_REP_FATE",
+    "FLAG_SAINTESS_VOW",
+    "FLAG_SMUGGLE_LEDGER",
+    "FLAG_SPY_COMPROMISE",
+    "FLAG_TRUE_EXPLOSION",
+    "c_103_e",
+    "c_114_f",
+    "c_162_a",
+    "c_163_b",
+    "c_164_c",
+    "c_165_d",
+    "c_179_e",
+    "c_194_f",
+    "c_21_a",
+    "c_22_b",
+    "c_23_c",
+    "c_24_d",
+    "c_268_a",
+    "c_269_b",
+    "c_270_c",
+    "c_271_d",
+    "c_277_e",
+    "c_284_f",
+    "c_33_e",
+    "c_43_f",
+    "c_89_a",
+    "c_90_b",
+    "c_91_c",
+    "c_92_d",
+    "crimson_00_ending",
+    "crimson_01a_ending",
+    "crimson_01b_ending",
+    "crimson_01c_ending",
+    "crimson_02a_ending",
+    "crimson_02b_ending",
+    "crimson_02c_ending",
+    "crimson_03a_ending",
+    "crimson_03b_ending",
+    "crimson_03c_ending",
+    "crimson_03d_ending",
+    "crimson_04a_ending",
+    "crimson_04b_ending",
+    "crimson_04c_ending",
+    "crimson_05a_ending",
+    "crimson_05b_ending",
+    "crimson_06a_ending",
+    "crimson_06b_ending"
+   ],
+   "characters": [
+    "pc_default",
+    "vera",
+    "selene",
+    "eliana",
+    "victoria"
+   ]
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "ashbirch",
+   "name": "灰桦镇",
+   "initial": 0,
+   "description": "北境起点。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json"
+ ]
+}

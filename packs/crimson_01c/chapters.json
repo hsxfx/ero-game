@@ -1,102 +1,89 @@
 {
-  "chapters": [
-    {
-      "id": "c01c",
-      "title": "第一幕下B：教廷伏击与启程翡翠回廊",
-      "entry_node": "c01c_start",
-      "wrap_node": "c01c_end",
-      "intermission": {
-        "background": "road.scene_bg",
-        "home": "carriage",
-        "shop": "bolin_anvil",
-        "talks": [
-          {
-            "id": "talk_vera",
-            "companion": "vera",
-            "node": "im_talk_vera_c",
-            "label": "让她先看路",
-            "requires": [
-              {
-                "kind": "in_party",
-                "companion": "vera"
-              }
-            ]
-          },
-          {
-            "id": "talk_selene",
-            "companion": "selene",
-            "node": "im_talk_selene_c",
-            "label": "听她把誓言扛在自己身上"
-          }
-        ],
-        "erotic": [
-          {
-            "id": "svc_vera_car",
-            "partner": "vera",
-            "node": "im_vera_carriage",
-            "kinds": [
-              "service",
-              "clothes"
-            ],
-            "setting": "carriage",
-            "setting_label": "马车帘内"
-          },
-          {
-            "id": "oral_vera_trees",
-            "partner": "vera",
-            "node": "im_vera_trees",
-            "kinds": [
-              "oral",
-              "mark"
-            ],
-            "setting": "treeline",
-            "setting_label": "林缘车辙"
-          },
-          {
-            "id": "tease_vera_pack",
-            "partner": "vera",
-            "node": "im_vera_pack",
-            "kinds": [
-              "mid_task",
-              "quest_tease",
-              "fondle"
-            ],
-            "setting": "packing",
-            "setting_label": "点行李"
-          },
-          {
-            "id": "selene_chapel",
-            "partner": "selene",
-            "node": "im_selene_chapel",
-            "kinds": [
-              "service",
-              "oral"
-            ],
-            "setting": "chapel_side",
-            "setting_label": "后厢房厌恶侍奉"
-          }
-        ],
-        "skits": [
-          {
-            "id": "skit_first_up",
-            "node": "im_skit_first_up",
-            "title": "先上车",
-            "label": "她不肯先进车厢"
-          },
-          {
-            "id": "skit_look",
-            "node": "im_skit_look",
-            "title": "报数",
-            "label": "她问你看了圣女几眼"
-          },
-          {
-            "id": "skit_mud",
-            "node": "im_skit_mud",
-            "title": "靴泥",
-            "label": "她不让教堂的泥进车厢"
-          }
+ "chapters": [
+  {
+   "id": "crimson_01c",
+   "title": "第一幕下B：教廷伏击与启程翡翠回廊",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_01c_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：灰桦镇教堂外·绯红审判与泥潭共谋",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
         ]
+       },
+       {
+        "text": "第二场：灰桦镇外林缘暗道·断枝血盟伏击与借力破局",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场：翡翠回廊界碑前·月下暗篷与修罗场微澜",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：【幕间大陆同步暗流】与第一幕收束交接",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_01c_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
       }
-    }
-  ]
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
 }

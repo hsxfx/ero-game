@@ -58,7 +58,7 @@ func test_adv_walks_linear_script_not_hub() -> void:
 	r.ended.connect(func(reason): last.reason = reason)
 	r.start(str(p.chapter(s.chapter_id).get("entry_node", "")))
 	var steps := 0
-	while r.active and steps < 20:
+	while r.active and steps < 2000:
 		steps += 1
 		var v := r.view()
 		var pick := -1
@@ -85,6 +85,7 @@ func test_rest_gate_opens_intermission_hook() -> void:
 	var seen: Array = []
 	r.intermission_requested.connect(func(nid): seen.append(nid))
 	r.start("s_inn")
+	var resume := str(r.node.get("next", ""))
 	var v := r.view()
 	var texts: Array = v.choices.map(func(c): return str(c.text))
 	ok("继续" in texts, "continue remains")
@@ -97,11 +98,11 @@ func test_rest_gate_opens_intermission_hook() -> void:
 	eq(gate >= 0, true, "intermission kind")
 	var res := r.choose(gate)
 	ok(bool(res.get("intermission", false)), "choose returns intermission")
-	eq(seen, ["s_ledger"], "resume is the next ADV line")
+	eq(seen, [resume], "resume is the next ADV line")
 	eq(str(r.node.get("id", "")), "s_inn", "runner waits on the gate")
 	ok(Intermission.is_open(s), "P1 幕间 open flag")
 	r.leave_intermission()
-	eq(str(r.node.get("id", "")), "s_ledger", "leave 幕间 continues the script")
+	eq(str(r.node.get("id", "")), resume, "leave 幕间 continues the script")
 	ok(not Intermission.is_open(s), "closed")
 
 
@@ -111,19 +112,16 @@ func test_skipping_intermission_does_not_set_plot_flags() -> void:
 		return
 	var s := GameState.new(p)
 	s.new_game()
-	var before := JSON.stringify(s.flags)
 	var r := SceneRunner.new(s, Dice.new(1))
 	r.start("s_inn")
-	# inn_rested is a node effect, already applied on enter; skipping 幕间 must not add more flags.
-	var after_enter := JSON.stringify(s.flags)
-	ok(after_enter != before, "gate node may set its own flags")
+	var resume := str(r.node.get("next", ""))
 	var pick := 0
 	for i in r.view().choices.size():
 		if r.view().choices[i].kind != "intermission":
 			pick = i
 			break
 	r.choose(pick)
-	eq(str(r.node.get("id", "")), "s_ledger", "继续 skips 幕间")
+	eq(str(r.node.get("id", "")), resume, "继续 skips 幕间")
 	ok(not s.flags.has("_intermission"), "no 幕间 plot flag")
 
 
@@ -174,9 +172,9 @@ func test_string_ending_flag_check() -> void:
 		return
 	var s := GameState.new(p)
 	s.new_game()
-	ok(not Effects.check(s, {"kind": "flag", "flag": "crimson_00_ending", "value": "framework"}), "unset string flag")
-	s.flags["crimson_00_ending"] = "framework"
-	ok(Effects.check(s, {"kind": "flag", "flag": "crimson_00_ending", "value": "framework"}), "string ending matches")
+	ok(not Effects.check(s, {"kind": "flag", "flag": "crimson_00_ending", "value": "done"}), "unset string flag")
+	s.flags["crimson_00_ending"] = "done"
+	ok(Effects.check(s, {"kind": "flag", "flag": "crimson_00_ending", "value": "done"}), "string ending matches")
 
 
 func test_unknown_flow_rejected() -> void:
@@ -193,3 +191,75 @@ func test_unknown_flow_rejected() -> void:
 	var r := PackLoader.from_documents(m, docs)
 	ok(r.pack == null, "bad flow rejected")
 	ok(" ".join(r.errors).contains("flow"), "flow error")
+
+
+func test_crimson_keeps_drive_prose() -> void:
+	var p := _crimson()
+	if p == null:
+		return
+	var blob := JSON.stringify(p.nodes)
+	ok(blob.contains("肥男爵"), "序章台词 still has 肥男爵")
+	ok(blob.contains("薇拉"), "薇拉 is in the script")
+	ok(not blob.contains("完整分幕台词尚未填入"), "framework stub is gone")
+
+
+func test_crimson_chain_is_eighteen() -> void:
+	var dir := ProjectSettings.globalize_path(PACKS)
+	var id := "crimson_00_prologue"
+	var seen: Array = [id]
+	while true:
+		var nxt: Array = PackLoader.next_packs(id, dir.path_join(id))
+		if nxt.is_empty():
+			break
+		id = str(PackLoader.manifest_at(nxt[0]).get("id", ""))
+		seen.append(id)
+		if seen.size() > 20:
+			break
+	eq(seen.size(), 18, "18 Drive acts chained: %s" % str(seen))
+	eq(str(seen[-1]), "crimson_06b", "chain ends at 终局下")
+
+
+func test_crimson_01a_is_adv_not_main_root() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path(PACKS).path_join("crimson_01a"))
+	if r.pack == null:
+		fail("01a failed: %s" % str(r.errors))
+		return
+	eq(r.pack.flow(), "adv", "第一幕上 is ADV")
+	eq(str(r.pack.manifest.get("start", {}).get("carry", {}).get("from_pack", "")), "crimson_00_prologue", "carries 序章")
+	ok(str(r.pack.manifest.get("campaign", {}).get("role", "")) != "main", "only 序章 is the campaign root")
+
+
+func test_crimson_01c_has_lite_fight() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path(PACKS).path_join("crimson_01c"))
+	if r.pack == null:
+		fail("01c failed: %s" % str(r.errors))
+		return
+	eq(r.pack.combat_profile(), Combat.PROFILE_LITE, "lite")
+	ok(not r.pack.encounters.is_empty(), "伏击 encounter")
+	var fight := false
+	for nid in r.pack.nodes:
+		if str(r.pack.nodes[nid].get("type", "")) == "combat":
+			fight = true
+			break
+	ok(fight, "ADV combat node")
+
+
+func test_crimson_06b_ending_hub() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path(PACKS).path_join("crimson_06b"))
+	if r.pack == null:
+		fail("06b failed: %s" % str(r.errors))
+		return
+	eq(r.pack.flow(), "adv", "终局下 is ADV")
+	var hub := {}
+	for nid in r.pack.nodes:
+		var n: Dictionary = r.pack.nodes[nid]
+		if str(n.get("text", "")).begins_with("终局分叉"):
+			hub = n
+			break
+	ok(not hub.is_empty(), "ending hub")
+	eq(hub.get("choices", []).size(), 4, "B + three BEs")
+	var blob := JSON.stringify(hub.get("choices", []))
+	ok(blob.contains("无冕阴影"), "真结局 B")
+	ok(blob.contains("棋盘清算"), "BE 1")
+	ok(blob.contains("王座反噬"), "BE 2")
+	ok(blob.contains("灰桦镇之鬼"), "BE 3")
