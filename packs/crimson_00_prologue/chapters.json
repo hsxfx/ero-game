@@ -58,6 +58,99 @@
       "line": "正剧的路已经接上。完整台词稍后填入。"
      }
     ]
+   },
+   "intermission": {
+    "background": "ashbirch_inn.scene_bg",
+    "home": "inn",
+    "shop": "bolin_anvil",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera",
+      "label": "问问她肋骨还疼不疼",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera",
+      "partner": "vera",
+      "node": "im_vera_service",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "inn",
+      "setting_label": "客栈客房"
+     },
+     {
+      "id": "fondle_vera",
+      "partner": "vera",
+      "node": "im_vera_fondle",
+      "kinds": [
+       "fondle"
+      ],
+      "setting": "inn",
+      "setting_label": "客栈客房"
+     },
+     {
+      "id": "clothes_vera",
+      "partner": "vera",
+      "node": "im_vera_clothes",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "inn",
+      "setting_label": "客栈半褪"
+     },
+     {
+      "id": "mark_vera",
+      "partner": "vera",
+      "node": "im_vera_mark",
+      "kinds": [
+       "mark",
+       "oral"
+      ],
+      "setting": "inn_thigh",
+      "setting_label": "客栈床沿"
+     },
+     {
+      "id": "deflower_vera",
+      "partner": "vera",
+      "node": "im_vera_deflower",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "first_night",
+      "setting_label": "客栈破处"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_door",
+      "node": "im_skit_door",
+      "title": "门口的影子",
+      "label": "她不肯先进屋"
+     },
+     {
+      "id": "skit_cloak",
+      "node": "im_skit_cloak",
+      "title": "黑衣尺码",
+      "label": "她把袖口裁短"
+     },
+     {
+      "id": "skit_name",
+      "node": "im_skit_name",
+      "title": "名字",
+      "label": "她把薇拉两个字咬死"
+     }
+    ]
    }
   }
  ]

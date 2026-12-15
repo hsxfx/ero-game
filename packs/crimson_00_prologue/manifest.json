@@ -3,7 +3,7 @@
  "id": "crimson_00_prologue",
  "version": "0.1.0",
  "title": "暗红王座",
- "description": "暗红王座正剧通道的框架占位。完整分幕台词稍后填入，此处只验证线性 ADV、休憩门与收束。",
+ "description": "暗红王座正剧通道的框架占位。完整分幕台词稍后填入，此处只验证线性 ADV、休憩门与收束。幕间情事另写，不改正剧。",
  "adult_only": true,
  "combat": "lite",
  "flow": "adv",
@@ -63,6 +63,12 @@
    "name": "灰桦镇",
    "initial": 0,
    "description": "正剧尚未展开时的起点。"
+  },
+  {
+   "id": "ashgold",
+   "name": "灰金同盟",
+   "initial": 5,
+   "description": "矮人黑市与放贷。博林管账。"
   }
  ],
  "content": [
@@ -70,6 +76,7 @@
   "chapters.json",
   "nodes.json",
   "encounters.json",
-  "items.json"
+  "items.json",
+  "shops.json"
  ]
 }

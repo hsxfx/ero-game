@@ -1,0 +1,100 @@
+{
+  "chapters": [
+    {
+      "id": "c01b",
+      "title": "第一幕下A：黑骑压境与维多利亚初交锋",
+      "entry_node": "c01b_start",
+      "wrap_node": "c01b_end",
+      "intermission": {
+        "background": "inn_night.scene_bg",
+        "home": "inn",
+        "shop": "bolin_anvil",
+        "talks": [
+          {
+            "id": "talk_vera",
+            "companion": "vera",
+            "node": "im_talk_vera_b",
+            "label": "按住她的杀心",
+            "requires": [
+              {
+                "kind": "in_party",
+                "companion": "vera"
+              }
+            ]
+          },
+          {
+            "id": "talk_victoria",
+            "companion": "victoria",
+            "node": "im_talk_victoria_b",
+            "label": "听听监察官怎么说账"
+          }
+        ],
+        "erotic": [
+          {
+            "id": "oral_vera_cellar",
+            "partner": "vera",
+            "node": "im_vera_cellar",
+            "kinds": [
+              "oral",
+              "discreet"
+            ],
+            "setting": "tavern_cellar",
+            "setting_label": "酒馆地窖"
+          },
+          {
+            "id": "ex_vera_flag",
+            "partner": "vera",
+            "node": "im_vera_tavern_window",
+            "kinds": [
+              "exhibition"
+            ],
+            "setting": "tavern_window",
+            "setting_label": "对着北坡的窗"
+          },
+          {
+            "id": "svc_vera_bed",
+            "partner": "vera",
+            "node": "im_vera_inn_service",
+            "kinds": [
+              "service",
+              "clothes"
+            ],
+            "setting": "oak_bed",
+            "setting_label": "客栈窄床"
+          },
+          {
+            "id": "vic_desk",
+            "partner": "victoria",
+            "node": "im_victoria_desk",
+            "kinds": [
+              "service",
+              "oral"
+            ],
+            "setting": "audit_desk",
+            "setting_label": "书桌厌恶侍奉"
+          }
+        ],
+        "skits": [
+          {
+            "id": "skit_hold",
+            "node": "im_skit_hold",
+            "title": "按刀",
+            "label": "她听你的，今晚不流血"
+          },
+          {
+            "id": "skit_seal",
+            "node": "im_skit_seal",
+            "title": "铅封",
+            "label": "她认出旗和字"
+          },
+          {
+            "id": "skit_pie",
+            "node": "im_skit_pie",
+            "title": "黑麦饼",
+            "label": "她嫌你吃得太响"
+          }
+        ]
+      }
+    }
+  ]
+}
