@@ -2,7 +2,10 @@ class_name Intermission
 extends RefCounted
 ## 幕间 catalog: optional mid-chapter systems and all erotic content, never on the ADV line.
 ## Hub packs (银枝 demo, default `flow: hub`) skip this unless a chapter declares `intermission`.
-## ADV rest gates inject 进入幕间; leaving resumes the next script node. Skipping sets no plot flags.
+## ADV rest gates inject 歇一歇; leaving resumes the next script node. Skipping sets no plot flags.
+
+const ENTER_LABEL := "歇一歇"
+const LEAVE_LABEL := "该走了"
 
 const FLAG_OPEN := "_intermission"
 const FLAG_HOST := "_intermission_host"

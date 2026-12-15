@@ -64,6 +64,7 @@ func _ready() -> void:
 	intermission.open_shop.connect(_on_shop_requested)
 	hud = Hud.new()
 	root_ui.add_child(hud)
+	intermission.top_bar = hud
 	dialogue = DialoguePanel.new()
 	root_ui.add_child(dialogue)
 	combat = CombatPanel.new()
@@ -163,6 +164,8 @@ func _process(delta: float) -> void:
 		world.visible = hub
 		world.active = hub and Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and not intermission.visible and (title == null or not title.visible)
 		dialogue.suppressed = intermission.visible
+		if intermission.visible:
+			dialogue.visible = false
 		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or party_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or intermission.visible or (title != null and title.visible)
 
 
@@ -236,6 +239,7 @@ func _clear_hud() -> void:
 	var bottom := hud.position.y + hud.size.y + 6
 	for p in _panels() + [journal]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
+	intermission.clear_hud()
 	_fit_world()
 
 

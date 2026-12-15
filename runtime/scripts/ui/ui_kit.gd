@@ -21,6 +21,7 @@ const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina
 static var _token_cache := {}
 static var _portrait_cache := {}
 static var _avatar_cache := {}
+static var _bust_cache := {}
 
 ## Touch screens get finger-sized controls (Apple HIG 44 pt / Material 48 dp) and drag-to-scroll.
 const TAP := 48
@@ -372,6 +373,61 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(l)
 	return frame
+
+
+## Scene 立绘: bust (or full) with paper/letterbox matted out so it sits in the room, not a white card.
+static func bust_texture(pack: ContentPack, char_id: String) -> Texture2D:
+	if pack == null or char_id == "":
+		return null
+	var key := "%s|%s" % [pack.id, char_id]
+	if _bust_cache.has(key):
+		return _bust_cache[key]
+	var src: Texture2D = pack.art.texture(pack.character_art_id(char_id, "bust"))
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(char_id, "full"))
+	var out: Texture2D = src
+	if src != null:
+		var img := src.get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			img = _matte_sheet(img)
+			out = ImageTexture.create_from_image(img)
+	_bust_cache[key] = out
+	return out
+
+
+static func _matte_sheet(img: Image) -> Image:
+	var w := img.get_width()
+	var h := img.get_height()
+	if w < 4 or h < 4:
+		return img
+	var bg := img.get_pixel(0, 0)
+	if bg.a < 0.15:
+		bg = img.get_pixel(w - 1, 0)
+	var minx := w
+	var miny := h
+	var maxx := -1
+	var maxy := -1
+	for y in h:
+		for x in w:
+			var c := img.get_pixel(x, y)
+			if _is_backdrop(c, bg) or _is_backdrop(c, Color.WHITE):
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+				continue
+			minx = mini(minx, x)
+			miny = mini(miny, y)
+			maxx = maxi(maxx, x)
+			maxy = maxi(maxy, y)
+	if maxx < minx:
+		return img
+	var pad := 2
+	minx = maxi(minx - pad, 0)
+	miny = maxi(miny - pad, 0)
+	maxx = mini(maxx + pad, w - 1)
+	maxy = mini(maxy + pad, h - 1)
+	return img.get_region(Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1))
 
 
 ## Circular headshot: trim padded portrait sheets, then circle-mask.

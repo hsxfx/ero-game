@@ -41,7 +41,7 @@ func test_prologue_catalog_and_gate() -> void:
 	var r: SceneRunner = ctx[2]
 	r.start("s_inn")
 	var resume := str(r.node.get("next", ""))
-	eq(r.view().choices.size(), 2, "继续 + 进入幕间")
+	eq(r.view().choices.size(), 2, "继续 + 歇一歇")
 	eq(str(r.view().choices[1].kind), "intermission", "gate")
 	r.choose(0)
 	eq(str(r.node.get("id", "")), resume, "skip continues the Drive script")

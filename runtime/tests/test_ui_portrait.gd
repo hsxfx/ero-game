@@ -75,6 +75,25 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
 
 
+func test_scene_bust_mattes_paper() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
+	ok(r.pack != null, "crimson prologue loads")
+	if r.pack == null:
+		return
+	var tex := UiKit.bust_texture(r.pack, "vera")
+	ok(tex != null, "vera bust")
+	var img := tex.get_image()
+	ok(img != null, "image")
+	ok(img.get_pixel(0, 0).a < 0.08, "sheet corner is transparent")
+	ok(img.get_pixel(img.get_width() - 1, 0).a < 0.08, "top-right transparent")
+	var opaque := 0
+	for y in range(0, img.get_height(), 8):
+		for x in range(0, img.get_width(), 8):
+			if img.get_pixel(x, y).a > 0.5:
+				opaque += 1
+	ok(opaque > 8, "paint remains after matte")
+
+
 func _avatar_has_features(img: Image) -> bool:
 	var dark := 0
 	var opaque := 0

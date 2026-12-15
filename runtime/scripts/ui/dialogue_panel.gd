@@ -28,6 +28,8 @@ var _plate: MarginContainer
 var paused := false
 ## 幕间 owns the screen: node_changed must not unhide this ADV box.
 var suppressed := false
+## Nested 幕间 player: dock to the host box, never use ADV bottom-of-viewport offsets.
+var embedded := false
 var _view := {}
 var _shown := 0.0
 var _total := 0
@@ -164,13 +166,41 @@ func _reflow() -> void:
 	var cap_h: float = minf(210.0 * UiKit.text_scale(self), view_h * 0.28)
 	if _mode == "narration":
 		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
+	if embedded:
+		var host := get_parent() as Control
+		var room := host.size.y if host != null and host.size.y > 1.0 else view_h * 0.5
+		cap_h = maxf(cap_h, minf(maxf(room - 8.0, 92.0), view_h * 0.62))
 	want = clampf(want, 92.0, cap_h)
+	if embedded:
+		_reflow_embedded(want)
+		return
 	if is_equal_approx(want, _want) and is_equal_approx(offset_top, -want):
 		return
 	_want = want
 	offset_left = 48 if _mode == "narration" else 24
 	offset_right = -48 if _mode == "narration" else -24
 	offset_bottom = -16
+	offset_top = -want
+	custom_minimum_size.y = 0
+	size.y = 0
+	if not _headless_fast():
+		_place_bust()
+
+
+## 幕间 host is already padded below the HUD; stay inside it, anchored to its bottom.
+func _reflow_embedded(want: float) -> void:
+	var host := get_parent() as Control
+	var room := host.size.y if host != null and host.size.y > 1.0 else want
+	if room > 1.0:
+		want = minf(want, maxf(room - 4.0, 92.0))
+	if is_equal_approx(want, _want) and is_equal_approx(offset_top, -want) and is_equal_approx(anchor_top, 1.0):
+		return
+	_want = want
+	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	offset_left = 0
+	offset_right = 0
+	offset_bottom = 0
 	offset_top = -want
 	custom_minimum_size.y = 0
 	size.y = 0
@@ -325,12 +355,13 @@ func _bind_bust(v: Dictionary, speaker: String) -> void:
 		_bust.texture = null
 		return
 	var sid := str(v.get("bust", pack.character_art_id(speaker, "bust")))
-	var tex: Texture2D = pack.art.texture(sid)
+	var tex: Texture2D = UiKit.bust_texture(pack, speaker) if embedded else pack.art.texture(sid)
 	if tex == null:
 		_bust.visible = false
 		_bust.texture = null
 		return
 	_bust.texture = tex
+	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if embedded else TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bust.visible = visible
 	_place_bust()
 
@@ -341,8 +372,18 @@ func _place_bust() -> void:
 	var r := get_global_rect()
 	var w := 260.0
 	var h := BUST_H
+	if _bust.texture != null:
+		var ts := _bust.texture.get_size()
+		var aspect := ts.x / maxf(ts.y, 1.0)
+		h = minf(BUST_H, w / maxf(aspect, 0.35))
+		w = h * aspect
 	_bust.size = Vector2(w, h)
-	_bust.global_position = Vector2(r.position.x + r.size.x - w + 8.0, r.position.y - h + 64.0)
+	var y := r.position.y - h + 48.0
+	if embedded:
+		var host := get_parent() as Control
+		if host != null:
+			y = maxf(host.global_position.y, y)
+	_bust.global_position = Vector2(r.position.x + r.size.x - w - 8.0, y)
 	_bust.modulate = Color(1, 1, 1, 0.96)
 
 
