@@ -11,8 +11,8 @@ signal wiki_requested(entry_id: String)
 const TEXT_MIN_H := 40.0
 const TEXT_MAX_H := 140.0
 const STAGE_TEXT_MAX_H := 176.0
-const AVATAR := 80.0
-const BUST_H := 360.0
+const AVATAR := 112.0
+const BUST_H := 520.0
 const BOX_PAD := 16.0
 const STAGE_COLOR := Color("#c4b4ce")
 
@@ -42,7 +42,9 @@ var _bust: TextureRect
 var _mode := "spoken"
 var _settle := 0
 var _want := 0.0
-var _italic: FontVariation
+var _stage_before: Label
+var _stage_after: Label
+var _stage_mat: ShaderMaterial
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -50,6 +52,7 @@ const SKIP_DELAY := 0.25
 
 
 func _init() -> void:
+	clip_contents = false
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	custom_minimum_size = Vector2(0, 120)
 	offset_top = -160
@@ -60,7 +63,7 @@ func _init() -> void:
 	_bust = TextureRect.new()
 	_bust.name = "adv_bust"
 	_bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bust.stretch_mode = TextureRect.STRETCH_SCALE
 	_bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bust.visible = false
 	var outer := UiKit.vbox(6)
@@ -95,12 +98,12 @@ func _init() -> void:
 	_text.scroll_active = false
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	_italic = FontVariation.new()
-	_italic.base_font = UiKit.ui_font()
-	_italic.variation_transform = Transform2D(Vector2(1, 0), Vector2(0.22, 1), Vector2.ZERO)
-	_text.add_theme_font_override("italics_font", _italic)
-	_text.add_theme_font_override("bold_italics_font", _italic)
+	_stage_mat = _make_stage_mat()
+	_stage_before = _make_stage_label()
+	_stage_after = _make_stage_label()
+	v.add_child(_stage_before)
 	v.add_child(_text)
+	v.add_child(_stage_after)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
 	gui_input.connect(_on_gui_input)
@@ -167,10 +170,14 @@ func _reflow() -> void:
 		extra += _tags.get_combined_minimum_size().y + 4.0
 	if _results.visible:
 		extra += float(_results.get_content_height()) + 4.0
+	if _stage_before.visible:
+		extra += _stage_before.get_combined_minimum_size().y + 2.0
+	if _stage_after.visible:
+		extra += _stage_after.get_combined_minimum_size().y + 2.0
 	var text_h: float = _text.custom_minimum_size.y + extra
 	var choice_h: float = _choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0
 	var name_h: float = 26.0 if _plate.visible else 0.0
-	var body: float = text_h if _mode == "narration" else maxf(AVATAR, text_h)
+	var body: float = text_h if _mode == "narration" else maxf(_avatar_px(), text_h)
 	var want: float = BOX_PAD + name_h + body + choice_h + 10.0
 	var view_h: float = get_viewport_rect().size.y if is_inside_tree() else 720.0
 	var cap_h: float = minf(210.0 * UiKit.text_scale(self), view_h * 0.28)
@@ -178,6 +185,8 @@ func _reflow() -> void:
 		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
 	elif _has_stage(_view):
 		cap_h = minf(260.0 * UiKit.text_scale(self), view_h * 0.34)
+	if _mode != "narration":
+		cap_h = maxf(cap_h, _avatar_px() + name_h + BOX_PAD + 36.0)
 	if embedded:
 		var host := get_parent() as Control
 		var room := host.size.y if host != null and host.size.y > 1.0 else view_h * 0.5
@@ -267,7 +276,11 @@ func _render(v: Dictionary) -> void:
 	var speaker := str(v.get("speaker", "")) if _mode == "spoken" else ""
 	_portrait_box.visible = speaker != ""
 	if speaker != "":
-		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(AVATAR, AVATAR), str(v.get("portrait", ""))))
+		var av := _avatar_px()
+		_portrait_box.custom_minimum_size = Vector2(av, av)
+		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(av, av), str(v.get("portrait", ""))))
+	else:
+		_portrait_box.custom_minimum_size = Vector2.ZERO
 		if speaker != _last_speaker and not _headless_fast():
 			_portrait_box.modulate.a = 0.0
 			var tw := create_tween()
@@ -306,13 +319,15 @@ func _render(v: Dictionary) -> void:
 		_results.append_text(_fmt_line(l) + ("\n" if i < _pending_lines.size() - 1 else ""))
 	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
-	var body := _compose_body(v)
+	var speech := str(v.get("text", ""))
+	_bind_stage(v)
 	# Unframed ADV: keep the speaker name in the text column (label) and in-flow so it cannot clip away.
-	if _mode == "spoken" and _speaker.text != "" and not UiKit.dialogue_plate(pack).has_area():
-		_text.text = "[color=#8fd3c7]%s[/color]\n%s" % [_speaker.text, body]
+	# When 动作 sits in this box, the name stays on the plate so the slanted lines stay aligned.
+	if _mode == "spoken" and _speaker.text != "" and not UiKit.dialogue_plate(pack).has_area() and not _has_stage(v):
+		_text.text = "[color=#8fd3c7]%s[/color]\n%s" % [_speaker.text, speech]
 		_plate.visible = false
 	else:
-		_text.text = body
+		_text.text = speech
 	_text.modulate = Color("#cbb8d6") if _mode == "narration" else Color.WHITE
 	_view = v
 	_apply_font()
@@ -349,25 +364,35 @@ func _has_stage(v: Dictionary) -> bool:
 	return not v.get("stage_before", []).is_empty() or not v.get("stage_after", []).is_empty()
 
 
-## Spoken stays default size/weight. Directions are lighter, smaller, italic, no 括号.
-func _compose_body(v: Dictionary) -> String:
-	var speech := str(v.get("text", ""))
-	if _mode != "spoken" or not _has_stage(v):
-		return speech
-	var px := _px(14)
-	var col := STAGE_COLOR.to_html(false)
-	var parts: PackedStringArray = []
-	for s in v.get("stage_before", []):
-		parts.append(_fmt_stage(str(s), px, col))
-	parts.append(speech)
-	for s in v.get("stage_after", []):
-		parts.append(_fmt_stage(str(s), px, col))
-	return "\n".join(parts)
+func _make_stage_mat() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://scripts/ui/stage_slant.gdshader")
+	mat.set_shader_parameter("slant", 0.12)
+	return mat
 
 
-func _fmt_stage(s: String, px: int, col: String) -> String:
-	var t := s.replace("[", "［").replace("]", "］")
-	return "[font_size=" + str(px) + "][i][color=#" + col + "]" + t + "[/color][/i][/font_size]"
+func _make_stage_label() -> Label:
+	var l := UiKit.label("", 16, STAGE_COLOR, true)
+	l.visible = false
+	l.clip_text = false
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.material = _stage_mat
+	l.add_theme_constant_override("line_spacing", 2)
+	return l
+
+
+## Spoken stays default size/weight. Directions are lighter, smaller, a slight shear, no 括号.
+func _bind_stage(v: Dictionary) -> void:
+	var before: Array = v.get("stage_before", []) if _mode == "spoken" else []
+	var after: Array = v.get("stage_after", []) if _mode == "spoken" else []
+	_stage_before.text = "\n".join(PackedStringArray(before))
+	_stage_after.text = "\n".join(PackedStringArray(after))
+	_stage_before.visible = _stage_before.text != ""
+	_stage_after.visible = _stage_after.text != ""
+	var px := _px(16)
+	_stage_before.add_theme_font_size_override("font_size", px)
+	_stage_after.add_theme_font_size_override("font_size", px)
 
 
 ## With a framed kit the speaker row is pulled out of the content area onto the frame's name
@@ -392,7 +417,7 @@ func _bind_bust(v: Dictionary, speaker: String) -> void:
 		_bust.texture = null
 		return
 	var sid := str(v.get("bust", pack.character_art_id(speaker, "bust")))
-	var tex: Texture2D = UiKit.bust_texture(pack, speaker) if embedded else pack.art.texture(sid)
+	var tex: Texture2D = UiKit.bust_texture(pack, sid)
 	if tex == null:
 		_bust.visible = false
 		_bust.texture = null
@@ -403,25 +428,40 @@ func _bind_bust(v: Dictionary, speaker: String) -> void:
 	_place_bust()
 
 
+func _avatar_px() -> float:
+	return AVATAR * UiKit.text_scale(self)
+
+
+## Bottom of the painted figure sits on the dialogue box. No sheet, no mid-torso hover.
 func _place_bust() -> void:
-	if not _bust.visible or not is_inside_tree():
+	if not _bust.visible or not is_inside_tree() or _bust.texture == null:
 		return
 	var r := get_global_rect()
-	var w := 260.0
-	var h := BUST_H
-	if _bust.texture != null:
-		var ts := _bust.texture.get_size()
-		var aspect := ts.x / maxf(ts.y, 1.0)
-		h = minf(BUST_H, w / maxf(aspect, 0.35))
+	var view := get_viewport_rect().size
+	var tw := float(_bust.texture.get_width())
+	var th := float(_bust.texture.get_height())
+	var aspect := tw / maxf(th, 1.0)
+	var k := UiKit.text_scale(self)
+	var h := BUST_H * k
+	var w := h * aspect
+	var max_w := minf(view.x * 0.46, 560.0 * k)
+	if w > max_w:
+		w = max_w
+		h = w / maxf(aspect, 0.01)
+	var room := maxf(r.position.y - 8.0, 96.0)
+	if h > room:
+		h = room
 		w = h * aspect
 	_bust.size = Vector2(w, h)
-	var y := r.position.y - h + 48.0
+	var x := r.end.x - w + 12.0
+	x = clampf(x, 8.0, view.x - w - 4.0)
+	var y := r.position.y - h + 1.0
 	if embedded:
 		var host := get_parent() as Control
 		if host != null:
 			y = maxf(host.global_position.y, y)
-	_bust.global_position = Vector2(r.position.x + r.size.x - w - 8.0, y)
-	_bust.modulate = Color(1, 1, 1, 0.96)
+	_bust.global_position = Vector2(x, y)
+	_bust.modulate = Color(1, 1, 1, 1)
 
 
 func _choose(view_index: int) -> void:
@@ -448,6 +488,9 @@ func _apply_font() -> void:
 	UiKit.rich_font_size(_text, _px(18))
 	UiKit.rich_font_size(_results, _px(16))
 	_speaker.add_theme_font_size_override("font_size", _px(20))
+	var stage_px := _px(16)
+	_stage_before.add_theme_font_size_override("font_size", stage_px)
+	_stage_after.add_theme_font_size_override("font_size", stage_px)
 	for b in _choices.get_children():
 		if b is Button:
 			b.add_theme_font_size_override("font_size", _px(18))

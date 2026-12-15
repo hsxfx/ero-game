@@ -75,23 +75,34 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
 
 
-func test_scene_bust_mattes_paper() -> void:
+func test_bust_mattes_sheet_and_crops_to_paint() -> void:
 	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
 	ok(r.pack != null, "crimson prologue loads")
 	if r.pack == null:
 		return
-	var tex := UiKit.bust_texture(r.pack, "vera")
-	ok(tex != null, "vera bust")
-	var img := tex.get_image()
-	ok(img != null, "image")
-	ok(img.get_pixel(0, 0).a < 0.08, "sheet corner is transparent")
-	ok(img.get_pixel(img.get_width() - 1, 0).a < 0.08, "top-right transparent")
-	var opaque := 0
-	for y in range(0, img.get_height(), 8):
-		for x in range(0, img.get_width(), 8):
-			if img.get_pixel(x, y).a > 0.5:
-				opaque += 1
-	ok(opaque > 8, "paint remains after matte")
+	for cid in ["pc_default", "tom", "vera"]:
+		var tex := UiKit.bust_texture(r.pack, r.pack.character_art_id(cid, "bust"))
+		ok(tex != null, "%s 立绘" % cid)
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		ok(img != null, "%s image" % cid)
+		ok(img.get_pixel(0, 0).a < 0.08, "%s top-left is not a beige sheet" % cid)
+		ok(img.get_pixel(img.get_width() - 1, 0).a < 0.08, "%s top-right is not a beige sheet" % cid)
+		var bottom_paint := 0
+		for x in img.get_width():
+			if img.get_pixel(x, img.get_height() - 1).a > 0.25 or img.get_pixel(x, img.get_height() - 2).a > 0.25:
+				bottom_paint += 1
+		ok(bottom_paint > img.get_width() / 8, "%s figure sits on the bottom edge" % cid)
+		ok(img.get_pixel(img.get_width() / 2, img.get_height() / 2).a > 0.5, "%s paint remains" % cid)
+	var vera := UiKit.bust_texture(r.pack, "vera")
+	ok(vera != null, "bust_texture accepts a character id")
+
+
+func test_dialogue_avatar_is_enlarged() -> void:
+	var d := DialoguePanel.new()
+	eq(d.AVATAR, 112.0, "bottom-left avatar is larger than the old 80px chip")
+	d.free()
 
 
 func _avatar_has_features(img: Image) -> bool:

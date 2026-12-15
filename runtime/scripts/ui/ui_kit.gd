@@ -375,61 +375,6 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	return frame
 
 
-## Scene 立绘: bust (or full) with paper/letterbox matted out so it sits in the room, not a white card.
-static func bust_texture(pack: ContentPack, char_id: String) -> Texture2D:
-	if pack == null or char_id == "":
-		return null
-	var key := "%s|%s" % [pack.id, char_id]
-	if _bust_cache.has(key):
-		return _bust_cache[key]
-	var src: Texture2D = pack.art.texture(pack.character_art_id(char_id, "bust"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "full"))
-	var out: Texture2D = src
-	if src != null:
-		var img := src.get_image()
-		if img != null:
-			if img.is_compressed():
-				img.decompress()
-			img.convert(Image.FORMAT_RGBA8)
-			img = _matte_sheet(img)
-			out = ImageTexture.create_from_image(img)
-	_bust_cache[key] = out
-	return out
-
-
-static func _matte_sheet(img: Image) -> Image:
-	var w := img.get_width()
-	var h := img.get_height()
-	if w < 4 or h < 4:
-		return img
-	var bg := img.get_pixel(0, 0)
-	if bg.a < 0.15:
-		bg = img.get_pixel(w - 1, 0)
-	var minx := w
-	var miny := h
-	var maxx := -1
-	var maxy := -1
-	for y in h:
-		for x in w:
-			var c := img.get_pixel(x, y)
-			if _is_backdrop(c, bg) or _is_backdrop(c, Color.WHITE):
-				img.set_pixel(x, y, Color(0, 0, 0, 0))
-				continue
-			minx = mini(minx, x)
-			miny = mini(miny, y)
-			maxx = maxi(maxx, x)
-			maxy = maxi(maxy, y)
-	if maxx < minx:
-		return img
-	var pad := 2
-	minx = maxi(minx - pad, 0)
-	miny = maxi(miny - pad, 0)
-	maxx = mini(maxx + pad, w - 1)
-	maxy = mini(maxy + pad, h - 1)
-	return img.get_region(Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1))
-
-
 ## Circular headshot: trim padded portrait sheets, then circle-mask.
 static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
 	if pack == null or char_id == "":
@@ -508,6 +453,150 @@ static func _is_backdrop(c: Color, bg: Color) -> bool:
 		return false
 	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
 	return d < 0.35 or c.s < 0.08
+
+
+## Standing 立绘: matte the paper/beige sheet, crop to the painted figure.
+## JPG busts keep a white or cream border; that must not appear in-game.
+static func bust_texture(pack: ContentPack, id: String) -> Texture2D:
+	if pack == null or id == "":
+		return null
+	var key := "%s|%s" % [pack.id, id]
+	if _bust_cache.has(key):
+		return _bust_cache[key]
+	var src: Texture2D = pack.art.texture(id)
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(id, "bust"))
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(id, "full"))
+	var out: Texture2D = null
+	if src != null:
+		var img := src.get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			img = matte_sheet(img)
+			out = ImageTexture.create_from_image(img)
+	if _bust_cache.size() > 32:
+		_bust_cache.clear()
+	_bust_cache[key] = out
+	return out
+
+
+## Flood-fill paper from the edges, then crop to remaining paint.
+static func matte_sheet(src: Image) -> Image:
+	var img: Image = src.duplicate()
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 4 or h < 4:
+		return img
+	if img.get_pixel(0, 0).a < 0.15 and img.get_pixel(w - 1, 0).a < 0.15:
+		return _crop_opaque(img)
+	var long: int = maxi(w, h)
+	if long > 640:
+		var k := 640.0 / float(long)
+		img.resize(maxi(4, int(w * k)), maxi(4, int(h * k)), Image.INTERPOLATE_LANCZOS)
+		w = img.get_width()
+		h = img.get_height()
+	var bg: Color = _sheet_color(img)
+	var mark := PackedByteArray()
+	mark.resize(w * h)
+	var qx: Array = []
+	var qy: Array = []
+	for x in w:
+		_sheet_seed(img, mark, qx, qy, x, 0, w, bg)
+		_sheet_seed(img, mark, qx, qy, x, h - 1, w, bg)
+	for y in h:
+		_sheet_seed(img, mark, qx, qy, 0, y, w, bg)
+		_sheet_seed(img, mark, qx, qy, w - 1, y, w, bg)
+	var qi := 0
+	while qi < qx.size():
+		var x: int = int(qx[qi])
+		var y: int = int(qy[qi])
+		qi += 1
+		if x + 1 < w:
+			_sheet_seed(img, mark, qx, qy, x + 1, y, w, bg)
+		if x > 0:
+			_sheet_seed(img, mark, qx, qy, x - 1, y, w, bg)
+		if y + 1 < h:
+			_sheet_seed(img, mark, qx, qy, x, y + 1, w, bg)
+		if y > 0:
+			_sheet_seed(img, mark, qx, qy, x, y - 1, w, bg)
+	for y in h:
+		for x in w:
+			var i: int = y * w + x
+			var c: Color = img.get_pixel(x, y)
+			if mark[i] != 0:
+				c.a = 0.0
+			else:
+				var edge := 0
+				if x > 0 and mark[i - 1] != 0:
+					edge += 1
+				if x + 1 < w and mark[i + 1] != 0:
+					edge += 1
+				if y > 0 and mark[i - w] != 0:
+					edge += 1
+				if y + 1 < h and mark[i + w] != 0:
+					edge += 1
+				if edge > 0 and _near_sheet(c, bg):
+					c.a *= 1.0 - 0.35 * float(edge)
+			img.set_pixel(x, y, c)
+	return _crop_opaque(img)
+
+
+static func _sheet_color(img: Image) -> Color:
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	var samples: Array = [img.get_pixel(0, 0), img.get_pixel(w - 1, 0), img.get_pixel(0, h - 1), img.get_pixel(w - 1, h - 1)]
+	var bg: Color = samples[0]
+	for s in samples:
+		var c: Color = s
+		if c.v > bg.v:
+			bg = c
+	return bg
+
+
+static func _sheet_seed(img: Image, mark: PackedByteArray, qx: Array, qy: Array, x: int, y: int, w: int, bg: Color) -> void:
+	var i: int = y * w + x
+	if mark[i] != 0:
+		return
+	if not _is_backdrop(img.get_pixel(x, y), bg):
+		return
+	mark[i] = 1
+	qx.append(x)
+	qy.append(y)
+
+
+static func _near_sheet(c: Color, bg: Color) -> bool:
+	var chroma := absf(c.r - c.g) + absf(c.g - c.b)
+	if chroma >= 0.18 or c.v < 0.72:
+		return false
+	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
+	return d < 0.42 or c.s < 0.12
+
+
+static func _crop_opaque(img: Image) -> Image:
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	var minx: int = w
+	var miny: int = h
+	var maxx: int = -1
+	var maxy: int = -1
+	for y in h:
+		for x in w:
+			if img.get_pixel(x, y).a > 0.08:
+				minx = mini(minx, x)
+				miny = mini(miny, y)
+				maxx = maxi(maxx, x)
+				maxy = maxi(maxy, y)
+	if maxx < minx:
+		return img
+	var pad := 2
+	minx = maxi(minx - pad, 0)
+	miny = maxi(miny - pad, 0)
+	maxx = mini(maxx + pad, w - 1)
+	# No bottom pad: the painted cut sits flush on the dialogue box.
+	return img.get_region(Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1))
 
 
 static func _circle_mask(img: Image) -> void:
