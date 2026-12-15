@@ -162,6 +162,10 @@ func _resolve_own(slot_id: String) -> Dictionary:
 			var r := _hit(out, f, "crop_full")
 			r.crop = CROPS[id.type]
 			return r
+	if id.type == "bust":
+		var p := _default_slot(id.subject, "portrait")
+		if not p.is_empty():
+			return _hit(out, p, "portrait")
 	if out.placeholder_color == "":
 		for s in slots.values():
 			if str(s.get("subject", "")) == id.subject and s.has("placeholder_color"):

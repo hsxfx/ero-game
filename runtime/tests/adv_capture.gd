@@ -53,22 +53,37 @@ func _run() -> void:
 		shots += 1
 		var spoken := false
 		var narr := false
+		var staged := false
+		var busted := false
 		var steps := 0
 		while game.runner != null and game.runner.active and steps < 40:
 			steps += 1
 			var v: Dictionary = game.runner.view()
 			var pres := str(v.get("presentation", ""))
+			var has_stage: bool = not v.get("stage_before", []).is_empty() or not v.get("stage_after", []).is_empty()
 			if pres == "spoken" and not spoken:
 				await _settle(main)
 				_shot(vp, out_dir, "%dx%d_spoken" % [sz.x, sz.y])
 				spoken = true
 				shots += 1
+			if pres == "spoken" and has_stage and not staged:
+				await _settle(main)
+				_shot(vp, out_dir, "%dx%d_stage-direction" % [sz.x, sz.y])
+				staged = true
+				shots += 1
+			if pres == "spoken" and not busted:
+				await _settle(main)
+				var d: DialoguePanel = main.dialogue
+				if d != null and d._bust != null and d._bust.visible:
+					_shot(vp, out_dir, "%dx%d_stage-bust" % [sz.x, sz.y])
+					busted = true
+					shots += 1
 			if pres == "narration" and not narr and str(v.get("text", "")).length() > 40:
 				await _settle(main)
 				_shot(vp, out_dir, "%dx%d_narration" % [sz.x, sz.y])
 				narr = true
 				shots += 1
-			if spoken and narr:
+			if spoken and narr and staged and busted:
 				break
 			var pick := 0
 			for i in v.choices.size():
@@ -77,10 +92,18 @@ func _run() -> void:
 					break
 			game.runner.choose(pick)
 			await _frames(2)
-		if not spoken or not narr:
-			print("CAPTURE WARN %dx%d spoken=%s narr=%s" % [sz.x, sz.y, spoken, narr])
+		if not spoken or not narr or not staged or not busted:
+			print("CAPTURE WARN %dx%d spoken=%s narr=%s staged=%s bust=%s" % [sz.x, sz.y, spoken, narr, staged, busted])
+		game.runner.start("s_0456")
+		await _settle(main)
+		_shot(vp, out_dir, "%dx%d_stage-bust-vera" % [sz.x, sz.y])
+		shots += 1
 		vp.queue_free()
 		await _frames(1)
+	_save_matted(r.pack, "tom", out_dir)
+	_save_matted(r.pack, "vera", out_dir)
+	_save_sbs(r.pack, "tom", out_dir)
+	_save_sbs(r.pack, "vera", out_dir)
 	print("CAPTURE OK shots=%d out=%s" % [shots, out_dir])
 	quit(0)
 
@@ -92,6 +115,67 @@ func _shot(vp: SubViewport, out_dir: String, name: String) -> void:
 		return
 	img.save_png(out_dir.path_join(name + ".png"))
 	print("wrote %s %dx%d" % [name, img.get_width(), img.get_height()])
+
+
+func _save_matted(pack: ContentPack, cid: String, out_dir: String) -> void:
+	var tex: Texture2D = UiKit.bust_texture(pack, pack.character_art_id(cid, "bust"))
+	if tex == null:
+		print("CAPTURE WARN no bust %s" % cid)
+		return
+	var src: Image = tex.get_image()
+	if src == null:
+		return
+	var pad := 24
+	var canvas := Image.create(src.get_width() + pad * 2, src.get_height() + pad * 2, false, Image.FORMAT_RGBA8)
+	canvas.fill(Color("#1a1220"))
+	var bg := Color("#1a1220")
+	for y in src.get_height():
+		for x in src.get_width():
+			var c: Color = src.get_pixel(x, y)
+			var out := Color(c.r * c.a + bg.r * (1.0 - c.a), c.g * c.a + bg.g * (1.0 - c.a), c.b * c.a + bg.b * (1.0 - c.a), 1.0)
+			canvas.set_pixel(x + pad, y + pad, out)
+	var name := "matte-%s" % cid
+	canvas.save_png(out_dir.path_join(name + ".png"))
+	print("wrote %s %dx%d" % [name, canvas.get_width(), canvas.get_height()])
+
+
+func _save_sbs(pack: ContentPack, cid: String, out_dir: String) -> void:
+	var sid := pack.character_art_id(cid, "bust")
+	var raw_tex: Texture2D = pack.art.texture(sid)
+	var mat_tex: Texture2D = UiKit.bust_texture(pack, sid)
+	if raw_tex == null or mat_tex == null:
+		print("CAPTURE WARN sbs %s" % cid)
+		return
+	var raw: Image = raw_tex.get_image()
+	var mat: Image = mat_tex.get_image()
+	if raw == null or mat == null:
+		return
+	if raw.is_compressed():
+		raw.decompress()
+	raw.convert(Image.FORMAT_RGBA8)
+	var H := 520
+	var raw_w: int = maxi(1, int(float(raw.get_width()) / float(raw.get_height()) * float(H)))
+	var mat_w: int = maxi(1, int(float(mat.get_width()) / float(mat.get_height()) * float(H)))
+	raw.resize(raw_w, H, Image.INTERPOLATE_LANCZOS)
+	mat.resize(mat_w, H, Image.INTERPOLATE_LANCZOS)
+	var gap := 16
+	var pad := 20
+	var canvas := Image.create(raw_w + mat_w + gap + pad * 2, H + pad * 2, false, Image.FORMAT_RGBA8)
+	var dark := Color("#1a1220")
+	canvas.fill(dark)
+	_blit_on_dark(canvas, raw, pad, pad, dark)
+	_blit_on_dark(canvas, mat, pad + raw_w + gap, pad, dark)
+	var name := "sbs-%s" % cid
+	canvas.save_png(out_dir.path_join(name + ".png"))
+	print("wrote %s %dx%d" % [name, canvas.get_width(), canvas.get_height()])
+
+
+func _blit_on_dark(canvas: Image, src: Image, ox: int, oy: int, bg: Color) -> void:
+	for y in src.get_height():
+		for x in src.get_width():
+			var c: Color = src.get_pixel(x, y)
+			var out := Color(c.r * c.a + bg.r * (1.0 - c.a), c.g * c.a + bg.g * (1.0 - c.a), c.b * c.a + bg.b * (1.0 - c.a), 1.0)
+			canvas.set_pixel(ox + x, oy + y, out)
 
 
 func _shot_hud(vp: SubViewport, out_dir: String, name: String) -> void:

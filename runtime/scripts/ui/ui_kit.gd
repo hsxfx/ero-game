@@ -14,6 +14,8 @@ const GREY := Color("#9a9aa8")
 const PARTY_RING := Color("#5ac08a")
 const FOE_RING := Color("#e05a6a")
 const PORTRAIT_RING := Color("#d4b56a")
+## Oval paper fill when no scene BG is sampled — never white.
+const OVAL_FILL := Color("#1a1220")
 
 ## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
 const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚", "xp": "▲"}
@@ -375,61 +377,6 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	return frame
 
 
-## Scene 立绘: bust (or full) with paper/letterbox matted out so it sits in the room, not a white card.
-static func bust_texture(pack: ContentPack, char_id: String) -> Texture2D:
-	if pack == null or char_id == "":
-		return null
-	var key := "%s|%s" % [pack.id, char_id]
-	if _bust_cache.has(key):
-		return _bust_cache[key]
-	var src: Texture2D = pack.art.texture(pack.character_art_id(char_id, "bust"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "full"))
-	var out: Texture2D = src
-	if src != null:
-		var img := src.get_image()
-		if img != null:
-			if img.is_compressed():
-				img.decompress()
-			img.convert(Image.FORMAT_RGBA8)
-			img = _matte_sheet(img)
-			out = ImageTexture.create_from_image(img)
-	_bust_cache[key] = out
-	return out
-
-
-static func _matte_sheet(img: Image) -> Image:
-	var w := img.get_width()
-	var h := img.get_height()
-	if w < 4 or h < 4:
-		return img
-	var bg := img.get_pixel(0, 0)
-	if bg.a < 0.15:
-		bg = img.get_pixel(w - 1, 0)
-	var minx := w
-	var miny := h
-	var maxx := -1
-	var maxy := -1
-	for y in h:
-		for x in w:
-			var c := img.get_pixel(x, y)
-			if _is_backdrop(c, bg) or _is_backdrop(c, Color.WHITE):
-				img.set_pixel(x, y, Color(0, 0, 0, 0))
-				continue
-			minx = mini(minx, x)
-			miny = mini(miny, y)
-			maxx = maxi(maxx, x)
-			maxy = maxi(maxy, y)
-	if maxx < minx:
-		return img
-	var pad := 2
-	minx = maxi(minx - pad, 0)
-	miny = maxi(miny - pad, 0)
-	maxx = mini(maxx + pad, w - 1)
-	maxy = mini(maxy + pad, h - 1)
-	return img.get_region(Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1))
-
-
 ## Circular headshot: trim padded portrait sheets, then circle-mask.
 static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
 	if pack == null or char_id == "":
@@ -508,6 +455,159 @@ static func _is_backdrop(c: Color, bg: Color) -> bool:
 		return false
 	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
 	return d < 0.35 or c.s < 0.08
+
+
+## Average of the right-center of a scene BG (where 立绘 sit). Never returns white.
+static func sample_scene_fill(tex: Texture2D) -> Color:
+	if tex == null:
+		return OVAL_FILL
+	var img: Image = tex.get_image()
+	if img == null:
+		return OVAL_FILL
+	if img.is_compressed():
+		img.decompress()
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 2 or h < 2:
+		return OVAL_FILL
+	var pts: Array[Vector2] = [
+		Vector2(0.72, 0.38), Vector2(0.82, 0.42), Vector2(0.76, 0.52),
+		Vector2(0.68, 0.46), Vector2(0.85, 0.34), Vector2(0.78, 0.60),
+	]
+	var acc := Color(0, 0, 0, 0)
+	for p in pts:
+		acc += img.get_pixel(clampi(int(p.x * float(w - 1)), 0, w - 1), clampi(int(p.y * float(h - 1)), 0, h - 1))
+	acc /= float(pts.size())
+	acc.a = 1.0
+	if acc.v > 0.72:
+		acc = acc.darkened(0.45)
+	return acc
+
+
+static func _quant_fill(c: Color) -> Color:
+	return Color(snappedf(c.r, 0.08), snappedf(c.g, 0.08), snappedf(c.b, 0.08), 1.0)
+
+
+## Standing 立绘: wrap the full portrait in an oval vignette. No 抠图 — paint
+## stays as drawn; the ellipse is the outer frame and cuts the bottom.
+## Paper inside the oval is recoloured to `fill` (scene BG), never left white.
+## `id` is a slot (`tom.bust`) or a character id (`tom`) for 幕间 companions.
+static func bust_texture(pack: ContentPack, id: String, fill: Color = Color(0, 0, 0, 0)) -> Texture2D:
+	if pack == null or id == "":
+		return null
+	var use_fill: Color = _quant_fill(fill if fill.a > 0.01 else OVAL_FILL)
+	var key := "%s|%s|%s" % [pack.id, id, use_fill.to_html(false)]
+	if _bust_cache.has(key):
+		return _bust_cache[key]
+	var src: Texture2D = pack.art.texture(id)
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(id, "bust"))
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(id, "full"))
+	var out: Texture2D = null
+	if src != null:
+		var img := src.get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			img = oval_frame(img, use_fill)
+			out = ImageTexture.create_from_image(img)
+	if _bust_cache.size() > 32:
+		_bust_cache.clear()
+	_bust_cache[key] = out
+	return out
+
+
+## Ellipse outer frame for a 立绘. Paint RGB is untouched. Paper / sheet pixels
+## take `fill` (sampled scene BG). Soft translucent vignette on the rim, wider
+## on the lower edge so the oval cuts the bottom. No 抠图.
+static func oval_frame(src: Image, fill: Color = Color(0, 0, 0, 0)) -> Image:
+	var img: Image = src.duplicate()
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	if w < 4 or h < 4:
+		return img
+	var long: int = maxi(w, h)
+	if long > 720:
+		var k := 720.0 / float(long)
+		img.resize(maxi(4, int(w * k)), maxi(4, int(h * k)), Image.INTERPOLATE_LANCZOS)
+		w = img.get_width()
+		h = img.get_height()
+	var use_fill: Color = fill if fill.a > 0.01 else OVAL_FILL
+	var sheet: Color = _sheet_color(img)
+	var cx := float(w) * 0.5
+	var cy := float(h) * 0.5
+	var rx := maxf(float(w) * 0.5 - 0.5, 4.0)
+	var ry := maxf(float(h) * 0.5 - 0.5, 4.0)
+	for y in h:
+		for x in w:
+			var nx := (float(x) + 0.5 - cx) / rx
+			var ny := (float(y) + 0.5 - cy) / ry
+			var d2 := nx * nx + ny * ny
+			var c: Color = img.get_pixel(x, y)
+			if d2 >= 1.0:
+				c.a = 0.0
+				img.set_pixel(x, y, c)
+				continue
+			var d := sqrt(d2)
+			var lower := clampf(ny, 0.0, 1.0)
+			var rim0 := lerpf(0.84, 0.55, lower * lower)
+			var a := 1.0
+			if d > rim0:
+				var t := clampf((d - rim0) / maxf(1.0 - rim0, 0.001), 0.0, 1.0)
+				a = 1.0 - t * t * (3.0 - 2.0 * t)
+			var paper := _paper_mix(c, sheet)
+			if paper > 0.001:
+				c.r = lerpf(c.r, use_fill.r, paper)
+				c.g = lerpf(c.g, use_fill.g, paper)
+				c.b = lerpf(c.b, use_fill.b, paper)
+			c.a *= a
+			img.set_pixel(x, y, c)
+	return img
+
+
+## #133 幕间 used this name. Same oval + scene fill; not a 抠图.
+static func matte_sheet(src: Image, fill: Color = Color(0, 0, 0, 0)) -> Image:
+	return oval_frame(src, fill)
+
+
+static func _sheet_color(img: Image) -> Color:
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	var corners: Array[Color] = [
+		img.get_pixel(0, 0),
+		img.get_pixel(w - 1, 0),
+		img.get_pixel(0, h - 1),
+		img.get_pixel(w - 1, h - 1),
+	]
+	var acc := Color(0, 0, 0, 0)
+	var n := 0
+	for c in corners:
+		if c.a > 0.5 and c.v > 0.70:
+			acc += c
+			n += 1
+	if n == 0:
+		return Color(0.96, 0.93, 0.86)
+	return acc / float(n)
+
+
+## How much of this pixel is the portrait sheet (not paint). Conservative:
+## light + low chroma, close to the corner sheet or to white. Does not flood.
+static func _paper_mix(c: Color, sheet: Color) -> float:
+	if c.a < 0.08:
+		return 0.0
+	var chroma := absf(c.r - c.g) + absf(c.g - c.b)
+	if c.v < 0.84 or chroma > 0.14:
+		return 0.0
+	var d_sheet := absf(c.r - sheet.r) + absf(c.g - sheet.g) + absf(c.b - sheet.b)
+	var d_white := absf(c.r - 1.0) + absf(c.g - 1.0) + absf(c.b - 1.0)
+	var paper := 0.0
+	if d_sheet < 0.24:
+		paper = 1.0 - d_sheet / 0.24
+	if d_white < 0.20:
+		paper = maxf(paper, 1.0 - d_white / 0.20)
+	return paper * paper
 
 
 static func _circle_mask(img: Image) -> void:
