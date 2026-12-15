@@ -2,6 +2,11 @@
 
 Does not rewrite prose. Stage directions, scene cards, and 心理 stay
 narration (no speaker). Quoted lines keep their speaker.
+
+Runtime `StageDirections` then packages short 动作 / 短旁白 into the adjacent
+spoken box (Drive `Name（动作）：台词`: attach to next speech; trailing only
+when no upcoming spoken line). This splitter still emits them as their own
+nodes so the graph stays linear.
 """
 from __future__ import annotations
 

@@ -53,22 +53,29 @@ func _run() -> void:
 		shots += 1
 		var spoken := false
 		var narr := false
+		var staged := false
 		var steps := 0
 		while game.runner != null and game.runner.active and steps < 40:
 			steps += 1
 			var v: Dictionary = game.runner.view()
 			var pres := str(v.get("presentation", ""))
+			var has_stage: bool = not v.get("stage_before", []).is_empty() or not v.get("stage_after", []).is_empty()
 			if pres == "spoken" and not spoken:
 				await _settle(main)
 				_shot(vp, out_dir, "%dx%d_spoken" % [sz.x, sz.y])
 				spoken = true
+				shots += 1
+			if pres == "spoken" and has_stage and not staged:
+				await _settle(main)
+				_shot(vp, out_dir, "%dx%d_stage" % [sz.x, sz.y])
+				staged = true
 				shots += 1
 			if pres == "narration" and not narr and str(v.get("text", "")).length() > 40:
 				await _settle(main)
 				_shot(vp, out_dir, "%dx%d_narration" % [sz.x, sz.y])
 				narr = true
 				shots += 1
-			if spoken and narr:
+			if spoken and narr and staged:
 				break
 			var pick := 0
 			for i in v.choices.size():
@@ -77,8 +84,8 @@ func _run() -> void:
 					break
 			game.runner.choose(pick)
 			await _frames(2)
-		if not spoken or not narr:
-			print("CAPTURE WARN %dx%d spoken=%s narr=%s" % [sz.x, sz.y, spoken, narr])
+		if not spoken or not narr or not staged:
+			print("CAPTURE WARN %dx%d spoken=%s narr=%s staged=%s" % [sz.x, sz.y, spoken, narr, staged])
 		vp.queue_free()
 		await _frames(1)
 	print("CAPTURE OK shots=%d out=%s" % [shots, out_dir])

@@ -10,9 +10,11 @@ signal wiki_requested(entry_id: String)
 
 const TEXT_MIN_H := 40.0
 const TEXT_MAX_H := 140.0
+const STAGE_TEXT_MAX_H := 176.0
 const AVATAR := 80.0
 const BUST_H := 360.0
 const BOX_PAD := 16.0
+const STAGE_COLOR := Color("#c4b4ce")
 
 var runner: SceneRunner
 var pack: ContentPack
@@ -40,6 +42,7 @@ var _bust: TextureRect
 var _mode := "spoken"
 var _settle := 0
 var _want := 0.0
+var _italic: FontVariation
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -92,6 +95,11 @@ func _init() -> void:
 	_text.scroll_active = false
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	_italic = FontVariation.new()
+	_italic.base_font = UiKit.ui_font()
+	_italic.variation_transform = Transform2D(Vector2(1, 0), Vector2(0.22, 1), Vector2.ZERO)
+	_text.add_theme_font_override("italics_font", _italic)
+	_text.add_theme_font_override("bold_italics_font", _italic)
 	v.add_child(_text)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
@@ -139,6 +147,8 @@ func _measure_text() -> void:
 	var cap := TEXT_MAX_H * UiKit.text_scale(self)
 	if _mode == "narration":
 		cap = minf(cap, 110.0 * UiKit.text_scale(self))
+	elif _has_stage(_view):
+		cap = STAGE_TEXT_MAX_H * UiKit.text_scale(self)
 	var th := maxf(float(_text.get_content_height()), TEXT_MIN_H)
 	if th > cap:
 		_text.fit_content = false
@@ -166,6 +176,8 @@ func _reflow() -> void:
 	var cap_h: float = minf(210.0 * UiKit.text_scale(self), view_h * 0.28)
 	if _mode == "narration":
 		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
+	elif _has_stage(_view):
+		cap_h = minf(260.0 * UiKit.text_scale(self), view_h * 0.34)
 	if embedded:
 		var host := get_parent() as Control
 		var room := host.size.y if host != null and host.size.y > 1.0 else view_h * 0.5
@@ -294,7 +306,7 @@ func _render(v: Dictionary) -> void:
 		_results.append_text(_fmt_line(l) + ("\n" if i < _pending_lines.size() - 1 else ""))
 	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
-	var body := str(v.text)
+	var body := _compose_body(v)
 	# Unframed ADV: keep the speaker name in the text column (label) and in-flow so it cannot clip away.
 	if _mode == "spoken" and _speaker.text != "" and not UiKit.dialogue_plate(pack).has_area():
 		_text.text = "[color=#8fd3c7]%s[/color]\n%s" % [_speaker.text, body]
@@ -331,6 +343,31 @@ func _render(v: Dictionary) -> void:
 	_measure_text()
 	_reflow()
 	_settle = 0 if _headless_fast() else 4
+
+
+func _has_stage(v: Dictionary) -> bool:
+	return not v.get("stage_before", []).is_empty() or not v.get("stage_after", []).is_empty()
+
+
+## Spoken stays default size/weight. Directions are lighter, smaller, italic, no 括号.
+func _compose_body(v: Dictionary) -> String:
+	var speech := str(v.get("text", ""))
+	if _mode != "spoken" or not _has_stage(v):
+		return speech
+	var px := _px(14)
+	var col := STAGE_COLOR.to_html(false)
+	var parts: PackedStringArray = []
+	for s in v.get("stage_before", []):
+		parts.append(_fmt_stage(str(s), px, col))
+	parts.append(speech)
+	for s in v.get("stage_after", []):
+		parts.append(_fmt_stage(str(s), px, col))
+	return "\n".join(parts)
+
+
+func _fmt_stage(s: String, px: int, col: String) -> String:
+	var t := s.replace("[", "［").replace("]", "］")
+	return "[font_size=" + str(px) + "][i][color=#" + col + "]" + t + "[/color][/i][/font_size]"
 
 
 ## With a framed kit the speaker row is pulled out of the content area onto the frame's name
