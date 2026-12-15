@@ -2103,6 +2103,333 @@
     ],
     "handoff": "下一程：第三幕叁：审讯室反杀与策反维多利亚"
    }
+  },
+  {
+   "id": "im_vera_iron",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "废铁厂窄床。薇拉肩上还缠着血布，自己跨上来，裤子只褪到一边。「伤口在肩。下面能坐。要不要，现在说。不要就按住我。」她握住阴茎，慢慢坐下去，全部吃进阴道。抽送很浅，怕牵到肩。她按着阴蒂高潮，咬住你没受伤的那侧。你射在她体内。血布渗了一点。她喘着笑。「刀我挡了。精液你留着。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她轻轻坐下来，做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_iron",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她的腰，今晚只包扎",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握着她的手守夜，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_band",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_oral",
+    "consensual"
+   ],
+   "text": "暗宅灯下。塞勒涅在给薇拉换布，忽然转过来解开你的腰带。浅紫眼睛看着伤口，不看你。「她挡刀。我用嘴。不许进我身体。要不要，你先说。喊停就停。」她跪在床边含住阴茎，吞吐又慢又浅，像还在数纱布层数。你射在她嘴里。她咽下去，用手帕擦嘴，继续包扎。「完事。布还有两卷。」药味盖过腥。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_band",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她把布换完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只帮她剪布，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_watch",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_fondle",
+    "mid_task",
+    "consensual"
+   ],
+   "text": "她靠着床柱守窗，肩上的布已经换过。「手可以伸进来。刀我不放下。要不要，你先说。」你从腰封探进腿间，按到阴蒂。她已经湿了。窗外有雨。她继续报更点，夹紧手指高潮，短匕仍在右手。血布没有再渗。「报完了。别停夜。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "一边让她守窗，一边把手探进腿间",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_watch",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把更点报完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只按着她没受伤的肩，看雨",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_rain",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "雨打在暗宅木窗上。塞勒涅把圣袍褪到腰，自己躺下，膝盖分开。「祭坛上已经破过。今晚可以进。仍不是爱。要不要，现在说。不要就把袍子给我。」你进入她。阴道又热又紧，没有血了，只有湿。抽送十几下，她按着阴蒂高潮，手臂挡住脸。你射在她体内。她把袍子拉上。「完事。外面还有刀。正剧里的伤，不是我的。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "进入她，抽送到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_rain",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把圣袍给她拉上，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手听雨，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_03b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把血布按在肩上，琥珀眼睛仍亮。「刀口是账。你欠我一晚守夜，不欠我命。命是我自己挡的。你睡。我盯门。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_03b",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅把剪下来的纱布卷好。「我厌恶你。可她为你挡刀。包扎是正剧。嘴是幕间。两件事我分得清。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_blade_03b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把伤口说成账。\n「刃偏了半寸。偏在我肩，不在你喉。」\n她吹干布边。\n「下次你再往前挡，我先把你按回去。别抢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_cloth_03b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她不让你洗那块血布。\n「铁锈味能盖过雨。有人进门会先闻见我。」\n她把布塞进枕下。\n「老板若嫌脏，明儿我换新的。今晚不换。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_jeal_03b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她数圣女碰了你几下。\n「剪布两回。含一次。进一次。我都看见了。」\n她刀尖朝下。\n「下次百合，让她先舔我。谁挡过刀，谁排先。」",
+   "next": ""
   }
+ 
  ]
 }

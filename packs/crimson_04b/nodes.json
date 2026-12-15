@@ -1311,6 +1311,341 @@
     ],
     "handoff": "下一程：第四幕下：王座反噬与艾莉安娜折服"
    }
+  },
+  {
+   "id": "im_selene_crown",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "月下后殿。塞勒涅把祝祭冠摘下来放在你手里，圣袍褪到腰，自己跨上来。浅紫眼睛第一次看着你的脸。「臣服。进。要不要，现在说。不要就把冠还我。」她坐下去，阴道把阴茎吃到最深。抽送带着银铃似的喘息。她按着阴蒂高潮，额头抵着你。你射在她体内。她把冠留在你掌心。「正剧里的魂已经交了。精液也是。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 2
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_crown",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把冠还她，今晚不要进入",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手，把冠放回原处",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_yuri_04b",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene",
+    "vera"
+   ],
+   "tags": [
+    "mod_oral",
+    "observed",
+    "consensual"
+   ],
+   "text": "后殿帘后。塞勒涅躺下。薇拉俯在她腿间舔阴蒂，同时把塞勒涅的手按上你的阴茎。「她的舌头归我。你的射归她嘴里。要不要，现在说。」塞勒涅含住你。薇拉把手指送进她阴道，按到最里。塞勒涅高潮时喉头一紧。你射在她嘴里。她咽下去。薇拉抬起脸，唇上全是她的湿。「百合第二笔。臣服的人先被舔。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_yuri_04b",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她们把帘放下，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让薇拉守帘，不解开圣袍",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_trial",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "公审散了。薇拉把你按到侧廊柱上，裤子褪到膝弯，自己往后坐，把阴茎吃进去。「万众看她。你进我。要不要，现在说。」抽送又深又快。她按着阴蒂高潮，短匕敲在石柱上。你射在她体内。她把裤子拉上。「冠在她头上时我没醋完。精液在我体内时完了。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "从后面进入她，做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_trial",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，让她把刀收好",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着柱子守廊，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_altar",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_mark",
+    "consensual"
+   ],
+   "text": "圣坛残烛。塞勒涅把领口拉开，露出锁骨。「咬这里。袍能盖住。要不要，现在说。」你咬下去，留下齿印。她握住你的手按上阴蒂。手指送进阴道。她高潮时把脸埋进你肩。印子藏在领下。「万众看不见。你看得见。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "留下齿印，再用手送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_altar",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，把领口给她拉严",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻锁骨，不咬",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_selene_04b",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅把空着的冠座摸了一下。「正剧里我把魂交出去。幕间里我把身体也交。两件事我认。厌恶还在，可它不再指挥我的膝盖。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_vera_04b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把后殿的刀收回鞘。「她摘冠是正剧。她坐你是幕间。醋我咽了。刀仍听你。谁要在公审上碰你，我先断手。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_trial_04b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "万众噪。她不看台。\n「刀距十二步。暗卫三个。南柱后一个。」\n她报完才看你。\n「正剧你听圣女。杀场听我。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_crown_04b",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "她把冠放在你手里，又收回去。\n「正剧里冠要当众摘。幕间里我先让你掂分量。」\n银丝还留着她的体温。\n「重。可我已经不想戴了。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_urge_04b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她用刀尖点桌。\n「圣女臣服了。公主还在撑。膜还在。」\n她看你。\n「下一幕折服。百破跟那一次一起。我盯着。」",
+   "next": ""
   }
+ 
  ]
 }

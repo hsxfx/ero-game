@@ -1152,6 +1152,335 @@
     ],
     "handoff": "下一程：第二幕下：公主密约暗门与二阶权柄"
    }
+  },
+  {
+   "id": "im_selene_deflower",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "圣辉静室只剩一盏月华灯。塞勒涅把圣袍褪到腰，自己躺上白玉祭坛，膝盖分开。浅紫眼睛看着梁，不看你。「这不是恩典。膜还在。要不要，现在说。不要就把袍子给我。」龟头抵上阴唇。她自己握住阴茎往里送。处女膜被撑开，发出细响，血丝顺着大腿内侧往下。她咬住袖口，痛得哼出声，仍让你进到最深。抽送十几下，血和她的湿混在一起。她按着阴蒂高潮，阴道夹紧；你顶到最深射进去。她把圣袍拉上，血印在玉面上。蜡味盖过铁锈。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩进入，破处做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_deflower",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把圣袍给她拉上，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_door",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "mod_oral",
+    "discreet",
+    "consensual"
+   ],
+   "text": "白玉门外。薇拉蹲在暗梯口，解开你的腰带，声音压得很低。「她在里面签字。我在外面用嘴。要不要，现在说。不要就推开。」她含住阴茎，舌头绕着龟头，再吞到喉头。门缝里漏出墨味。抽送几下，你射在她嘴里。她咽下去，把唇擦在自己腕套上。「门里的血不是我的。门外的精液是。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_door",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她守门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她靠着门框守夜，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_ink",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "签字以后。塞勒涅跪在祭坛下，墨还沾在指侧。圣袍已经重新系上。「口。不许再进。要不要，你先说。喊停我就停。」她侧过脸含住阴茎，牙齿偶尔磕到，像在赶工。吞吐十几下，你射在她舌面上。她吐进手帕，把帕子扔进火盆。「完事。别碰我的脸。正剧里的谎，我自己圆。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_ink",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她去洗手上的墨",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对坐到钟响，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_jeal",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_fondle",
+    "consensual"
+   ],
+   "text": "南翼偏殿。薇拉把你的手按进自己腿间，琥珀眼睛发亮。「她的血留在玉上。我的湿留在你手上。要不要，现在说。」你按到阴蒂，手指送进去。她已经湿透。她咬你肩膀高潮，短匕还握在右手里。松节油味盖过祭坛的蜡。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着阴蒂送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_jeal",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把刀握住",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只抱着她的肩，不伸进腿间",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_02b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉靠在白玉门外，刀没有入鞘。「她签字是正剧。你进她是幕间。两件事我都看见了。刀我听你的。醋我自己咽。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_02b",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅把月辉挂坠握在掌心，指节发白。「破戒是为了活人。膜破了，不等于我爱你。我厌恶你。正剧里的谎，我照旧圆。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_ink_02b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她闻了闻祭坛边的墨。\n「伪证的味道。正剧用它救人。幕间用它换她跪。」\n她把墨瓶盖严。\n「下次百合，先让她把舌头伸进别人腿间。谁的膜后破，我数。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_door_02b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她不肯先进静室。\n「里面是她的神。门口是我的刀。」\n灯把她耳尖缺口照得很清楚。\n「你出来，我还在。别谢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_lick_02b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把短匕在指尖转了一圈。\n「圣女的血留在玉上。下次让她跪着，把舌头伸进另一个金发的腿间。」\n她没看你。\n「百破的顺序，我来排。你点头就行。」",
+   "next": ""
   }
+ 
  ]
 }

@@ -2599,6 +2599,335 @@
     ],
     "handoff": "下一程：第二幕中：圣辉静室与圣女初次破戒"
    }
+  },
+  {
+   "id": "im_vera_resin",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "枯藤窖里松脂味盖过泥。薇拉把你按到酒桶沿上，蹲下去解开腰带。「林子里有哨。用嘴。要不要，现在说。不要就按我的头。」她含住阴茎，舌头绕着龟头转，再往下吞到喉头。抽送几下，你射在她嘴里。她咽下去，把唇角的白浊擦在腕套上。松香盖过精液的腥。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到底",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_resin",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按她的头推开，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她守窖口，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_canopy",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_fondle",
+    "mid_task",
+    "consensual"
+   ],
+   "text": "浮叶集市的梁下，她假装看香料摊。手已经伸进你外套。「报货。手我自己停。要不要，你先说。」你从她皮甲领口探进去，握住乳房，拇指擦过乳尖。另一只手沿腰带探进腿间，按到阴蒂。她已经湿了。她仍报着「松香、星露、干蕨」，夹紧你的手指高潮。摊主只看见两个买货的人。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "一边让她报货，一边把手探进腿间",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_canopy",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把货报完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只按着她的肩，看摊，不伸进去",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_stone",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_mark",
+    "consensual"
+   ],
+   "text": "白石界碑背面长满发光苔。她把兜帽拉低，露出颈侧。「咬这里。披风能盖住。要不要，现在说。」你咬下去，留下一圈齿印。她喘着，把你的手按进腿间。阴蒂已经被她自己的湿润裹住。手指送进去又抽出，按着阴蒂转。她高潮时咬住腕套，不出声。印子藏在碎发下面。界碑那侧有巡林卫的脚步。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "在她颈侧留下齿印，再用手送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_stone",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，把兜帽给她拉严",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻她耳尖缺口，不咬",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_moss",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "溪谷旧猎道。塞勒涅没脱圣袍，只把月辉绶带往旁边拨。浅紫眼睛看着苔，不看你。「我厌恶你。带路换这一次。用嘴，不许进我身体。要不要，你先说。喊停我就停。」她跪在发光苔上，侧过脸含住阴茎，舌头只舔龟头，故意不碰到自己的脸。机械地吞吐，喉头发紧。你射在她嘴里。她皱眉咽下去，用手帕擦嘴。「完事。把你的靴从圣苔上挪开。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_moss",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她把绶带系回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对坐到雾散，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_02a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉靠在枯藤窖门框上，琥珀眼睛扫过树冠。「三双哨，两百步。金发圣女袖口还有银铃。你歇，我盯。她厌恶你。正好。林子里的事，正剧走，幕间另算。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_02a",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅站在被你踩过的圣苔边上，指节发白。「我厌恶你。账本、赈济、界碑，正剧里我自己扛。幕间里含过你，洗不掉靴底的泥。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_bell_02a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把塞勒涅袖口里那枚银铃按在掌心里，听了一下，没有响。「再缩半寸我就掰手指。你不让我动手，我就只按着。」\n她把铃塞回圣女袖里，像塞一块脏布。\n「下次多人，先让她跪在苔上把腿张开。百合的舌头从她开始数。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_resin_02a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "格鲁的窖里全是松脂。她把铁锈从指甲缝里抠出来。\n「矮人只认货。你认刀。今晚火一起，我走北崖。」\n她吹干手指，把匕插入鞘。\n「老板若嫌手臭，明儿我换无味的蜡。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_gold_02a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她报步距，像报刀距。\n「圣女离你三步。再近半步，我站到她和你中间。」\n她没看你，只看刀刃。\n「纯血金发都一个样。以后要她互相把腿张开，我盯着谁先破处。」",
+   "next": ""
   }
+ 
  ]
 }

@@ -8,10 +8,92 @@
    "ending_flag": "crimson_02c_ending",
    "intermission": {
     "background": "inn.scene_bg",
-    "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "home": "shadow",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_02c",
+      "label": "让她把麻袋绳松开一寸",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_02c",
+      "label": "听她把密约说成买卖"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_eliana_terrace",
+      "partner": "eliana",
+      "node": "im_eliana_terrace",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "terrace_pact",
+      "setting_label": "露台厌恶侍奉"
+     },
+     {
+      "id": "svc_vera_hemp",
+      "partner": "vera",
+      "node": "im_vera_hemp",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "hemp_wagon",
+      "setting_label": "麻袋车里"
+     },
+     {
+      "id": "fondle_eliana_door",
+      "partner": "eliana",
+      "node": "im_eliana_door",
+      "kinds": [
+       "fondle"
+      ],
+      "setting": "dark_door",
+      "setting_label": "暗门隔衣"
+     },
+     {
+      "id": "ex_vera_fern",
+      "partner": "vera",
+      "node": "im_vera_fern",
+      "kinds": [
+       "exhibition"
+      ],
+      "setting": "fern_edge",
+      "setting_label": "蕨叶林缘"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_seal",
+      "node": "im_skit_seal_02c",
+      "title": "伪印",
+      "label": "她认出火漆边的蕨屑"
+     },
+     {
+      "id": "skit_sack",
+      "node": "im_skit_sack_02c",
+      "title": "麻袋",
+      "label": "她不肯先钻进去"
+     },
+     {
+      "id": "skit_order",
+      "node": "im_skit_order_02c",
+      "title": "顺序",
+      "label": "她把公主排在圣女后面"
+     }
+    ],
+    "shop": "dark_door_shop"
    },
    "journal": {
     "quests": [

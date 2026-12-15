@@ -2089,6 +2089,341 @@
     ],
     "handoff": "下一程：第五幕上：白银面具与真相引爆"
    }
+  },
+  {
+   "id": "im_eliana_deflower",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "王座殿侧室。艾莉安娜把斗篷褪到腰，自己躺上铺着银绒的矮榻，膝盖分开。翡翠眼睛看着梁。「膜还在。折服不是爱。要不要，现在说。不要就把斗篷给我。」龟头抵上阴唇。她自己握住往里送。处女膜被撑开，细响，血丝顺着银绒。她咬住手套，痛得哼出声，仍让你进到最深。抽送十几下，血和湿混在一起。她按着阴蒂高潮，阴道夹紧；你射在她体内。她把斗篷拉上。「完事。正剧里的权，明天再磨。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩进入，破处做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_deflower",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把斗篷给她拉上，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_yuri_04c",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana",
+    "selene"
+   ],
+   "tags": [
+    "mod_oral",
+    "observed",
+    "consensual"
+   ],
+   "text": "侧室帘后。艾莉安娜刚破处，血还在腿根。塞勒涅俯下去，暖蜜金发铺在银绒上，舌头舔过阴蒂，绕开伤口。艾莉安娜喘着，仍不看人。「她舔。你进我嘴。要不要，现在说。」她含住阴茎。塞勒涅轻轻吸阴蒂。艾莉安娜高潮时牙齿磕到你。你射在她嘴里。她咽下去，翡翠眼睛湿了，口气仍硬。「百合记一笔。别对外说。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_yuri_04c",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她们把帘放下，去洗血",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让塞勒涅守帘，不碰任何人",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_step",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "殿阶下。薇拉把你按到影里，蹲下去解开腰带。「她们折服。我让开。用嘴。要不要，现在说。」她含住阴茎，吞到喉头，抽送又深又稳。你射在她嘴里。她咽下去。「血是她的。精液是我的。顺序我没让错。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_step",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她去守殿阶",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她守阶，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_after",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "后半夜。艾莉安娜自己跨上来，斗篷只解开腰带。破处的疼还在，她仍往下坐，把阴茎吃进去。「侍奉。浅一点。要不要，现在说。」抽送很慢。她按着阴蒂高潮，额头抵着你，淡金长发散了一半。你射在她体内。她喘着把头发重新束上。「权明天磨。今晚到此。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她慢慢坐下来，做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_after",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她的腰，今晚只休息",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你，不解开斗篷",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_eliana_04c",
+   "type": "dialogue",
+   "speaker": "eliana",
+   "text": "艾莉安娜把银绒上的血盖住。「折服是正剧。膜破是幕间。我把膝盖弯下去，不等于把国书交给你的床。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_vera_04c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把殿阶上的刀放下又拿起。「她破了。四个人的膜都不在了。正剧去磨权。幕间我仍先守你的背。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_bridge_04c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "殿里刃光一闪。她先听。\n「过河拆桥是正剧。刀在第三级台阶后。」\n她把匕收回半寸。\n「你走明线。我走刃。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_fold_04c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把公主的膝距报给你。\n「跪半寸。还没贴地。够折服，不够软。」\n她看你。\n「幕间已经进了。正剧让她自己把那半寸跪完。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_power_04c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把四份权柄排成刀序。\n「城、神、密、影。公主、圣女、监察官、我。」\n刀背朝上。\n「正剧这么磨。幕间谁先张开，仍听你。」",
+   "next": ""
   }
+ 
  ]
 }

@@ -2106,6 +2106,352 @@
     ],
     "handoff": "下一程：终局已至"
    }
+  },
+  {
+   "id": "im_vera_study",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "暗红书房。壁炉把胡桃木桌照暖。薇拉把皮甲解开，自己跨上来。「无冕也罢。冠也罢。今晚进我。要不要，现在说。」她坐下去，抽送跟着柴响。她按着阴蒂高潮，琥珀眼睛看着你。你射在她体内。她趴在你胸口。「正剧里的印碎了。精液还在。我还在。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_study",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，今晚只守炉火",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只抱着她听柴响，不解开甲",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_four_06b",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene",
+    "eliana",
+    "victoria",
+    "vera"
+   ],
+   "tags": [
+    "mod_clothes",
+    "observed",
+    "consensual"
+   ],
+   "text": "子夜书房。塞勒涅躺下把你吃进阴道。艾莉安娜吻她乳尖。维多利亚的手指在阴蒂上。薇拉守着门，仍回头看。「终幕。你进她。三人用手。我守门也可以过来。要不要，现在说。」抽送把地图的挂轴震了一下。塞勒涅高潮。你射在她体内。薇拉走过来，把溢出来的精液舔掉。「正剧无论哪条死活。幕间这一次先齐。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射在塞勒涅体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_four_06b",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让四人把衣拉上，去守各自的门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让薇拉守门，不解开任何人的衣",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_hall",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_oral",
+    "mark",
+    "consensual"
+   ],
+   "text": "盛夏议政殿散了。艾莉安娜跪在树柱影里含住阴茎，把你的手按上自己颈侧。「咬。含。要不要，现在说。」你咬下去。她吞到喉头。抽送几下，你射在她嘴里。她咽下去，齿印藏在女皇领下。「朝是正剧。精液是幕间。别在阳光下解开。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "咬下齿印，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_hall",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，让她去更衣",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握着她的手走回殿，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_oak",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_fondle",
+    "consensual"
+   ],
+   "text": "老桦树酒馆后室。维多利亚没脱官服，把你的手按进衣襟。「隔着衣也行。伸进去也行。要不要，现在说。喊停就停。」你握住乳房，拇指擦过乳尖，另一只手探进腿间按阴蒂。她已经湿了。夹紧手指高潮，深灰眼睛闭上。柴火在隔壁书房响。「宰相的公文写完了。酒馆的湿不算。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "把手探进腿间，送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_oak",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她去倒酒",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对坐到打烊，不解开扣子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_06b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉靠在书房门外，刀横在膝上。「无冕也罢。死局也罢。正剧哪一条我都跟。幕间你若不叫我，我也在。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_06b",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅把边陲圣殿的面饼屑从袖口弹掉。「赈济是正剧。我不再用厌恶当墙。可神的事和床的事，我仍分开写。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_uncrown_06b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把一顶没人戴的冠放回匣里。\n「无冕是正剧的字。匣是木头。」\n她扣上锁。\n「你不当神，我最高兴。你当了，我也在。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_end_06b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "碎印还会不会再响。她听了一夜。\n「没响。正剧的席散了。」\n她把刀插入鞘。\n「幕间的床还在。你点就开。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_dog_06b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把短匕在指尖转了一圈，停住。\n「死斗场里没人替我守夜。今晚反过来。以后也反过来。」\n琥珀眼睛看着你。\n「正剧哪条死活，我都在你身侧。别谢。」",
+   "next": ""
   }
+ 
  ]
 }

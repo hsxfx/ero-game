@@ -1,0 +1,21 @@
+{
+ "shops": [
+  {
+   "id": "dark_door_shop",
+   "name": "暗门货栈",
+   "keeper": "bolin",
+   "faction": "ashgold",
+   "stock": [
+    {
+     "item": "potion_healing",
+     "count": 3
+    },
+    {
+     "item": "black_cloak",
+     "count": 1,
+     "price": 18
+    }
+   ]
+  }
+ ]
+}

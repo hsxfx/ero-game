@@ -9,9 +9,90 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_03b",
+      "label": "按住她的刀口，不让她再起身",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_03b",
+      "label": "听她怎么说包扎"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_iron",
+      "partner": "vera",
+      "node": "im_vera_iron",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "iron_bed",
+      "setting_label": "废铁厂窄床"
+     },
+     {
+      "id": "oral_selene_band",
+      "partner": "selene",
+      "node": "im_selene_band",
+      "kinds": [
+       "oral"
+      ],
+      "setting": "bandage",
+      "setting_label": "包扎时口"
+     },
+     {
+      "id": "fondle_vera_watch",
+      "partner": "vera",
+      "node": "im_vera_watch",
+      "kinds": [
+       "fondle",
+       "mid_task"
+      ],
+      "setting": "watch_wound",
+      "setting_label": "守伤爱抚"
+     },
+     {
+      "id": "enter_selene_rain",
+      "partner": "selene",
+      "node": "im_selene_rain",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "rain_enter",
+      "setting_label": "雨夜进入"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_blade",
+      "node": "im_skit_blade_03b",
+      "title": "挡刀",
+      "label": "她把伤口说成账"
+     },
+     {
+      "id": "skit_cloth",
+      "node": "im_skit_cloth_03b",
+      "title": "血布",
+      "label": "她不让你洗"
+     },
+     {
+      "id": "skit_jeal",
+      "node": "im_skit_jeal_03b",
+      "title": "醋",
+      "label": "她数圣女碰了你几下"
+     }
+    ]
    },
    "journal": {
     "quests": [

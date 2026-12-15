@@ -2219,6 +2219,341 @@
     ],
     "handoff": "下一程：第四幕上：重返银冠王庭与四方合围"
    }
+  },
+  {
+   "id": "im_vera_house",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "暗宅里屋。薇拉把皮甲解开，自己跨上来。「三人在外争。我在里侍奉。要不要，现在说。」她坐下去，阴道把阴茎全部吃进。抽送把床板带响。她按着阴蒂高潮，你射在她体内。她趴在你胸口喘气。「让她们吵。精液留我这儿。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，抽送到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_house",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，今晚不要进入",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你守夜，不解开甲",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_yuri_03d",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene",
+    "vera"
+   ],
+   "tags": [
+    "mod_oral",
+    "observed",
+    "consensual"
+   ],
+   "text": "暗宅侧室。塞勒涅躺着，圣袍褪到腰。薇拉俯在她腿间，琥珀眼睛看着你。「她的阴蒂归我舌头。你的阴茎归她嘴。要不要，现在说。不要就停。」塞勒涅侧过脸含住你，仍不看人。薇拉舔阴蒂，手指送进阴道。塞勒涅高潮时喉头一紧，把你吸到射。精液顺着她唇角。薇拉把唇上的湿擦在腕套上。「百合从今晚数。她还厌恶你。舌头我不厌恶。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_yuri_03d",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她们把衣服拉上，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让薇拉守门，不解开任何人的衣",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_map",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "沙盘烛灭了一半。维多利亚把制服裙褪到膝，自己坐上桌沿，地图钉子还在手边。「进。别弄乱旗。要不要，现在说。」你进入她。破处后的阴道仍紧。抽送把一枚木旗震倒。她按着阴蒂高潮，牙齿咬住手帕。你射在她体内。她把旗重新插上。「完事。战火的线，正剧里画。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "进入她，抽送到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_map",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她把裙子拉上，去插旗",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只一起看沙盘，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_cold",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "暗宅楼梯口。艾莉安娜没脱手套。「三人已经在一张桌上了。我还是买卖。用嘴。不许进。要不要，你先说。」她蹲下去含住阴茎，淡金长发仍束着，翡翠眼睛看着地面。吞吐赶工。你射在她舌面上。她吐进手帕。「滚。沙盘不是床。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_cold",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她把手帕收好，送她回席",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只隔着楼梯对站，不解开扣子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_03d",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把三把刀在桌上排开。「圣女、公主、监察官。正剧里她们争权。幕间里谁先张开腿，我排。你点头。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_eliana_03d",
+   "type": "dialogue",
+   "speaker": "eliana",
+   "text": "艾莉安娜用钉子点着沙盘上的王庭。「我厌恶你。可线要过我的城。正剧里的权，不是你床上能换的。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_three_03d",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把三人的站位排开。\n「圣女靠灯。监察官靠门。公主靠沙盘。」\n她自己站你身后。\n「修罗是正剧。百合是幕间。别把刀递错人。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_bell_03d",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "城西丧钟响了。她先听。\n「老皇的钟。正剧要走。幕间先收。」\n她把匕插入鞘。\n「你睡半刻。我听第二响。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_break_03d",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她用刀尖在桌面上划了四道，空着一道。\n「圣女破了。监察官破了。我早破了。公主的膜还在。」\n她看你。\n「百破留到她折服。今晚不抢。」",
+   "next": ""
   }
+ 
  ]
 }

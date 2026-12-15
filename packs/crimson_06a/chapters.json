@@ -9,9 +9,92 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_06a",
+      "label": "问问她巡城时盯到了什么",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_06a",
+      "label": "听她把女皇的夜话说完"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "four_throne",
+      "partner": "vera",
+      "node": "im_four_06a",
+      "kinds": [
+       "service",
+       "oral",
+       "observed"
+      ],
+      "setting": "throne_four",
+      "setting_label": "登基四人侍奉"
+     },
+     {
+      "id": "enter_eliana_night",
+      "partner": "eliana",
+      "node": "im_eliana_night",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "empress_night",
+      "setting_label": "女皇夜话进入"
+     },
+     {
+      "id": "enter_selene_god",
+      "partner": "selene",
+      "node": "im_selene_god",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "priestess",
+      "setting_label": "暗红圣坛进入"
+     },
+     {
+      "id": "yuri_vic_vera",
+      "partner": "victoria",
+      "node": "im_yuri_06a",
+      "kinds": [
+       "oral",
+       "observed"
+      ],
+      "setting": "chancellor",
+      "setting_label": "宰相与影刃"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_city",
+      "node": "im_skit_city_06a",
+      "title": "巡城",
+      "label": "她把北门旧址的刀距报给你"
+     },
+     {
+      "id": "skit_frame",
+      "node": "im_skit_frame_06a",
+      "title": "同框",
+      "label": "她把四人的站位排成盾"
+     },
+     {
+      "id": "skit_god",
+      "node": "im_skit_god_06a",
+      "title": "新神",
+      "label": "她不拜，只守"
+     }
+    ],
+    "shop": "new_ledger"
    },
    "journal": {
     "quests": [

@@ -1759,6 +1759,346 @@
     ],
     "handoff": "下一程：第五幕下：四女反杀执棋者与夺权"
    }
+  },
+  {
+   "id": "im_three_05a",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera",
+    "selene",
+    "eliana"
+   ],
+   "tags": [
+    "mod_clothes",
+    "observed",
+    "consensual"
+   ],
+   "text": "战前暗红营帐。薇拉跨坐把你吃进去。塞勒涅在一侧含着她的乳尖。艾莉安娜握住薇拉的手按上阴蒂。「三人。你进我。她们用手和嘴。要不要，现在说。」抽送把营帐灯摇晃。薇拉高潮时阴道夹紧。塞勒涅的舌头没停。艾莉安娜的手指还在阴蒂上。你射在薇拉体内。三人的呼吸叠在一起。帐外有甲叶响。「正剧去斩。精液先留在帐里。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射在薇拉体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_three_05a",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她们把衣拉上，去誓师",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让三人守帐，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_eve",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "帐角。维多利亚把制服解开到腰，自己坐上来。「明天揭面具。今晚进。要不要，现在说。」她坐下去，抽送又稳又深，像在把一份公文做完。她按着阴蒂高潮，终于没咬手帕，低喘出声。你射在她体内。她把扣子扣上。「密网明天崩。精液今晚算我的。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_eve",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，今晚只对密网",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你看公文，不解开扣",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_oath",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "mod_oral",
+    "consensual"
+   ],
+   "text": "誓师刚散。薇拉把你拉到旗影里，蹲下去含住阴茎。「话说过了。嘴还要。要不要，现在说。」她吞到喉头。旗布猎猎。抽送几下，你射在她嘴里。她咽下去。「斩的人是我。含的人也是我。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_oath",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她去擦刀",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她守旗，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_map",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_fondle",
+    "mid_task",
+    "consensual"
+   ],
+   "text": "她指着古关的图，圣袍下摆已经被你的手掀起。「报点。手不拿开。要不要，现在说。」你按到阴蒂，手指送进阴道。她报「北崖、断桥、祭坛」，声音乱了，仍报完。夹紧手指高潮，图钉掉了一枚。她把它捡回来。「图是正剧。湿是幕间。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "一边让她报点，一边送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_map",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把图钉按回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只一起看图，不掀袍摆",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_05a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把四人的刀都擦过一遍。「誓师是正剧。帐是幕间。白银面具不是我的刀能划开的。你走明线。我走血。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_victoria_05a",
+   "type": "dialogue",
+   "speaker": "victoria",
+   "text": "维多利亚把一枚白银边的拓片扣在公文下。「面具是线。揭开是正剧。今晚的进入不算情报。别写进密报。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_oath_05a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把四人的刀都擦过。\n「我的最快。监察官的最直。圣女的最亮。公主的最重。」\n她把自己的插入鞘。\n「正剧各斩各的。幕间先在帐里齐。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_mask_05a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "白银面具的边反光。她不碰。\n「碰了会留指纹。正剧里那是监察官的活。」\n她把手收回袖。\n「我只认血。不认银。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_sig_05a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她报四方烟的颜色。\n「青是断枝。白是圣殿。黑是铁鸦。红是咱们。」\n她看天。\n「红一起，幕间收。正剧开斩。」",
+   "next": ""
   }
+ 
  ]
 }

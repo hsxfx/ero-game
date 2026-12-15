@@ -9,9 +9,94 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_03a",
+      "label": "让她把宴廊的刀收半寸",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_victoria",
+      "companion": "victoria",
+      "node": "im_talk_victoria_03a",
+      "label": "听听监察官怎么说酒"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "oral_vera_alcove",
+      "partner": "vera",
+      "node": "im_vera_alcove",
+      "kinds": [
+       "service",
+       "oral",
+       "discreet"
+      ],
+      "setting": "banquet_alcove",
+      "setting_label": "宴廊隐蔽口"
+     },
+     {
+      "id": "svc_vic_rain",
+      "partner": "victoria",
+      "node": "im_victoria_rain",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "rain_corridor",
+      "setting_label": "回廊厌恶侍奉"
+     },
+     {
+      "id": "mark_vera_bank",
+      "partner": "vera",
+      "node": "im_vera_bank",
+      "kinds": [
+       "mark",
+       "clothes"
+      ],
+      "setting": "moneyhouse",
+      "setting_label": "钱庄半褪"
+     },
+     {
+      "id": "tease_eliana_seat",
+      "partner": "eliana",
+      "node": "im_eliana_seat",
+      "kinds": [
+       "quest_tease",
+       "fondle"
+      ],
+      "setting": "guest_seat",
+      "setting_label": "宴席下手"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_cup",
+      "node": "im_skit_cup_03a",
+      "title": "黑曜杯",
+      "label": "她先闻酒"
+     },
+     {
+      "id": "skit_rain",
+      "node": "im_skit_rain_03a",
+      "title": "暴雨",
+      "label": "她报铸铁区的步距"
+     },
+     {
+      "id": "skit_eye",
+      "node": "im_skit_eye_03a",
+      "title": "眼线",
+      "label": "她把公爵的人记上"
+     }
+    ],
+    "shop": "iron_bank"
    },
    "journal": {
     "quests": [

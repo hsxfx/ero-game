@@ -1448,6 +1448,334 @@
     ],
     "handoff": "下一程：第三幕壹：铁鸦首府与公爵鸿门宴"
    }
+  },
+  {
+   "id": "im_eliana_terrace",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "翡翠露台别院。艾莉安娜把旅行斗篷只解开腰带，淡金长发仍束着。翡翠眼睛冷着。「别亲。别碰脸。密约换这一次嘴。不许进入。要不要，你先说。」她蹲下去，手指握住阴茎，低头含住龟头，牙齿偶尔磕到。栏杆木纹抵着她膝。吞吐十几下，你射在她舌面上。她吐进手帕，把斗篷扣上。「滚。印的事正剧里再说。」夜风把茶香吹散。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_terrace",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她把斗篷扣上，送她回屋",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只隔着斗篷对坐，不解开扣子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_hemp",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "粗麻伪装的货车里。薇拉把裤子褪到膝弯，自己跨上来。麻袋绳还勒在腕上。「车轮一响就停。要不要，现在说。」她握住阴茎，阴唇分开，往下坐，全部吃进去。抽送跟着车辙颠。她按着阴蒂高潮，阴道夹紧；你射在她体内。她把麻袋重新套上，精液顺着大腿内侧往下。「绳子我自己勒。你歇。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，抽送到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_hemp",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她的腰，今晚不要进入",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着麻袋守夜，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_door",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_fondle",
+    "consensual"
+   ],
+   "text": "暗门石室。艾莉安娜没脱手套，只把你的手按在斗篷外的乳房上。「隔着衣。不准伸进去。要不要，你先说。喊停就停。」你隔着料子握住乳房，拇指擦过乳尖。她呼吸乱了，仍看着门闩。你另一只手隔着裙按到阴蒂的位置。她夹紧双腿高潮，牙齿咬住手帕，不出声。「够了。手拿开。」石室里有旧苔味。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "隔着衣服按到她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_door",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把手拿开，让她去闩门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对站到更鼓，不碰她",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_fern",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_exhibition",
+    "consensual"
+   ],
+   "text": "林缘蕨叶齐腰。薇拉把皮甲解开到乳下，背对密道口，自己握住你的阴茎，从后面抵上阴唇。「让风看见。人看不见。要不要，现在说。」她往后坐，把你吃进去。抽送带起蕨叶响。远处有车轮。她按着阴蒂高潮，你射在她体内。她把甲系上，精液留在腿根。「披风盖住。走。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "在蕨叶里进入她，做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_fern",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她把皮甲系严，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着树守路，不解开甲",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_02c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把麻袋绳在腕上绕了一圈又松开。「公主的密约是正剧。车里的事是幕间。绳我听你的。她若碰你的脸，我切她手套。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_eliana_02c",
+   "type": "dialogue",
+   "speaker": "eliana",
+   "text": "艾莉安娜把伪印匣盖上，翡翠眼睛冷着。「我厌恶你。权柄可以换，脸不许碰。正剧里的密约，字还是我的。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_seal_02c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她用指甲刮火漆边的干蕨。\n「这是茶棚的叶子。正剧用来挑拨。幕间我只认刀。」\n她把碎屑弹掉。\n「公主若再拿印压你，下次让她跪着把腿张开。百合从圣女舔到她。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_sack_02c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她不肯先钻进麻袋。\n「你先进。我从后面封口。」\n车板有泥。\n「死斗场里没人替我封袋。今晚反过来。别谢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_order_02c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她用指尖在车板上划了三道。\n「圣女已经破处。公主还没有。监察官更后。」\n她看你一眼。\n「多人的顺序我排。谁先把舌头伸进谁的腿间，也由我数。」",
+   "next": ""
   }
+ 
  ]
 }

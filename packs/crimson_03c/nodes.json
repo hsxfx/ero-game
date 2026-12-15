@@ -1925,6 +1925,335 @@
     ],
     "handoff": "下一程：第三幕肆：暗宅修罗场与老皇驾崩"
    }
+  },
+  {
+   "id": "im_victoria_deflower",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "冷铁审讯室。维多利亚把制服裙褪到膝，自己坐上铁椅，膝盖分开。深灰眼睛看着记录板，不看你。「膜还在。这是交换，不是降。要不要，现在说。不要就把裙子给我。」龟头抵上阴唇。她自己往下坐。处女膜被撑开，发出细响，血丝顺着铁椅腿往下。她咬住手帕，痛得哼出声，仍把你吃到最深。抽送十几下，血和湿混在一起。她按着阴蒂高潮，阴道夹紧；你射在她体内。她把裙子拉上。「完事。钥匙在我这边。正剧里的字，我自己写。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩进入，破处做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_deflower",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把裙子给她拉上，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_out",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "mod_oral",
+    "consensual"
+   ],
+   "text": "铁门外。薇拉蹲着解开腰带。「里面是她的破处。外面是我的嘴。要不要，现在说。」她含住阴茎，舌头绕着龟头，再吞到喉头。门里有铁响。抽送几下，你射在她嘴里。她咽下去。「她的血留在椅上。我的喉还是你的。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_out",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她守门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她靠着铁门守夜，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_pact",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "暗夜之约以后。维多利亚跪在窗下，制服已经穿回去。「口。今晚不再进。要不要，你先说。喊停就停。」她含住阴茎，吞吐比回廊那次慢，仍不看你的脸。你射在她嘴里。她咽下去，用新手帕擦嘴。「完事。密报从我这条走。别碰我的脸。」雨还在下。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_pact",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她去写密报",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对坐到雨小，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_exit",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_discreet",
+    "fondle",
+    "consensual"
+   ],
+   "text": "走出审讯室。走廊空。薇拉把你的手按进自己腰封。「走着。手不拿开。要不要，你先说。」你按到阴蒂。她已经湿了。脚步声在转角。她夹紧手指高潮，仍往前走，像什么都没有。松节油味盖过铁腥。「门从里锁。人从外走。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "一边走，一边按到她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_exit",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她先走",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只按着她的肩走到门口",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_03c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把耳朵从门上贴回来。「窥心是正剧。破处是幕间。钥匙她转了。刀我还握着。她若反悔，我先断她的笔。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_victoria_03c",
+   "type": "dialogue",
+   "speaker": "victoria",
+   "text": "维多利亚把记录板翻到空白页。「我没有爱你。我把家族的死穴换成活路。正剧里的字是我的。幕间里的血也是我的。别弄混。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_heart_03c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她不进审讯室。\n「你进她的心里。我进门缝。」\n刀尖朝下。\n「正剧你自己扛。门外的人归我。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_claw_03c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她记下你提到克劳家时维多利亚嗓子发紧的那一下。\n「死穴不是刀。是名。」\n她把字刻在刀背最浅的一层。\n「明天磨掉。今晚留着。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_turn_03c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "钥匙从内侧转上。她听了一下。\n「反客了。门现在听她的。」\n她把短匕收回鞘。\n「下次多人，让她跪在圣女旁边。百合的舌头，监察官也要数。」",
+   "next": ""
   }
+ 
  ]
 }

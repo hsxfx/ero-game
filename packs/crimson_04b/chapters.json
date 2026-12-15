@@ -9,9 +9,91 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_04b",
+      "label": "听她把冠摘下来"
+     },
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_04b",
+      "label": "让她把后殿的刀收起来",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_selene_crown",
+      "partner": "selene",
+      "node": "im_selene_crown",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "crown_off",
+      "setting_label": "摘冠骑乘"
+     },
+     {
+      "id": "yuri_rear",
+      "partner": "selene",
+      "node": "im_yuri_04b",
+      "kinds": [
+       "oral",
+       "observed"
+      ],
+      "setting": "rear_hall",
+      "setting_label": "后殿百合"
+     },
+     {
+      "id": "enter_vera_trial",
+      "partner": "vera",
+      "node": "im_vera_trial",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "after_trial",
+      "setting_label": "公审后进入"
+     },
+     {
+      "id": "mark_selene_altar",
+      "partner": "selene",
+      "node": "im_selene_altar",
+      "kinds": [
+       "mark"
+      ],
+      "setting": "altar_mark",
+      "setting_label": "圣坛印记"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_trial",
+      "node": "im_skit_trial_04b",
+      "title": "公审",
+      "label": "她不看万众，只看刀距"
+     },
+     {
+      "id": "skit_crown",
+      "node": "im_skit_crown_04b",
+      "title": "摘冠",
+      "label": "她把冠放在你手里"
+     },
+     {
+      "id": "skit_urge",
+      "node": "im_skit_urge_04b",
+      "title": "催",
+      "label": "她说公主该破了"
+     }
+    ]
    },
    "journal": {
     "quests": [

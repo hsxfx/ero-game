@@ -9,9 +9,91 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_03d",
+      "label": "让她把三把刀都放下",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_03d",
+      "label": "听她把沙盘说成权"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_house",
+      "partner": "vera",
+      "node": "im_vera_house",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "dark_house_bed",
+      "setting_label": "暗宅窄床"
+     },
+     {
+      "id": "yuri_selene_vera",
+      "partner": "selene",
+      "node": "im_yuri_03d",
+      "kinds": [
+       "oral",
+       "observed"
+      ],
+      "setting": "three_room",
+      "setting_label": "三人百合"
+     },
+     {
+      "id": "enter_vic_map",
+      "partner": "victoria",
+      "node": "im_victoria_map",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "map_desk",
+      "setting_label": "沙盘后进入"
+     },
+     {
+      "id": "svc_eliana_cold",
+      "partner": "eliana",
+      "node": "im_eliana_cold",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "still_cold",
+      "setting_label": "修罗场厌恶口"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_three",
+      "node": "im_skit_three_03d",
+      "title": "修罗",
+      "label": "她把三人的站位排开"
+     },
+     {
+      "id": "skit_bell2",
+      "node": "im_skit_bell_03d",
+      "title": "丧钟",
+      "label": "她先听城西的钟"
+     },
+     {
+      "id": "skit_break",
+      "node": "im_skit_break_03d",
+      "title": "百破",
+      "label": "她说公主的膜还在"
+     }
+    ]
    },
    "journal": {
     "quests": [

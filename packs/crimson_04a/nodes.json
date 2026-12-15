@@ -2113,6 +2113,343 @@
     ],
     "handoff": "下一程：第四幕中：月辉圣坛公审与圣女臣服"
    }
+  },
+  {
+   "id": "im_vera_aq",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "mod_oral",
+    "mark",
+    "consensual"
+   ],
+   "text": "旧月辉引水道。水声盖过湿响。薇拉含住阴茎，同时把你的手按上自己颈侧。「咬。含。要不要，现在说。」你咬下去。她吞到喉头。抽送几下，你射在她嘴里。她咽下去，齿印留在碎发下。「四个人的脚步我都听见了。精液先归我。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "咬下齿印，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_aq",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，让她把水听完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻她耳尖，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_wet",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_clothes",
+    "consensual"
+   ],
+   "text": "水道湿石。塞勒涅把圣袍下摆撩起，自己坐上石沿，膝盖分开。「可以进。仍不是爱。要不要，现在说。」你进入她。水滴在你们交合处。抽送把石苔磨亮。她按着阴蒂高潮，手臂不再挡脸，仍不看你。你射在她体内。她把袍摆放下。「合流是正剧。精液是幕间。别在长老面前提起。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "进入她，抽送到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_wet",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把袍摆放下，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手听水，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_gate",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_fondle",
+    "quest_tease",
+    "consensual"
+   ],
+   "text": "入城前的暗门。艾莉安娜把你的手按在斗篷外。「隔着衣。门一开就停。要不要，你先说。」你隔着料子握住乳房，拇指擦过乳尖，再往下按到阴蒂的位置。她夹紧高潮，牙齿咬住手套。门轴响了。「手拿开。破城是我的正剧。」翡翠眼睛仍冷，呼吸不是。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "隔着衣服按到她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_gate",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把手拿开，让她去开门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只并肩站到门开，不碰她",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_camp",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "破城前营帐。维多利亚把裙子褪到膝，自己跨上来。「侍奉。进。要不要，现在说。」她坐下去，阴道把阴茎吃到底。抽送比审讯室那次深。她按着阴蒂高潮，仍咬着手帕不出声。你射在她体内。她把裙子整理平。「密报已发。精液不算公文。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_camp",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，今晚只谈密报",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你看地图，不解开裙子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_04a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉蹲在引水道的阴影里。「四个人的影子齐了。正剧要破城。幕间谁先张开，我仍排。公主的膜还在。别抢。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_04a",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅把湿袍角拧干。「合流不是皈依。我走这一边，是因为长老会先把人往死里推。我仍可以厌恶你。幕间另算。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_eliana_04a",
+   "type": "dialogue",
+   "speaker": "eliana",
+   "text": "艾莉安娜把暗门钥匙握在掌心。「破城是账。你是工具。工具可以上床，不可以在议会上开口。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_four_04a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把四个人的影子数齐。\n「我、圣女、监察官、公主。缺一个都不算合流。」\n她看你。\n「正剧缺不得。幕间我可以少分给公主一次。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_siege_04a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她报四方的火。\n「东门教廷。西门铁鸦。南门断枝。北门是咱们。」\n她擦干匕。\n「火一起，你走正剧。我走幕间收口。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_share_04a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把今晚的顺序刻在刀背最浅一层。\n「我口。圣女进。监察官骑。公主隔衣。」\n她吹掉铁屑。\n「百破仍留着。谁先求，谁后破。」",
+   "next": ""
   }
+ 
  ]
 }

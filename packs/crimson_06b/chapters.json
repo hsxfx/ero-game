@@ -9,9 +9,91 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_06b",
+      "label": "问问她书房外还守不守",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_06b",
+      "label": "听她把边陲圣殿说完"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_study",
+      "partner": "vera",
+      "node": "im_vera_study",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "red_study",
+      "setting_label": "暗红书房"
+     },
+     {
+      "id": "four_last",
+      "partner": "selene",
+      "node": "im_four_06b",
+      "kinds": [
+       "clothes",
+       "observed"
+      ],
+      "setting": "four_last",
+      "setting_label": "终幕四人"
+     },
+     {
+      "id": "oral_eliana_hall",
+      "partner": "eliana",
+      "node": "im_eliana_hall",
+      "kinds": [
+       "oral",
+       "mark"
+      ],
+      "setting": "summer_hall",
+      "setting_label": "议政殿齿印"
+     },
+     {
+      "id": "fondle_vic_oak",
+      "partner": "victoria",
+      "node": "im_victoria_oak",
+      "kinds": [
+       "fondle"
+      ],
+      "setting": "old_oak",
+      "setting_label": "老桦树酒馆"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_uncrown",
+      "node": "im_skit_uncrown_06b",
+      "title": "无冕",
+      "label": "她把冠放回匣里"
+     },
+     {
+      "id": "skit_end",
+      "node": "im_skit_end_06b",
+      "title": "散席",
+      "label": "她听碎印有没有再响"
+     },
+     {
+      "id": "skit_dog",
+      "node": "im_skit_dog_06b",
+      "title": "忠犬",
+      "label": "她说死也在你身侧"
+     }
+    ]
    },
    "journal": {
     "quests": [
