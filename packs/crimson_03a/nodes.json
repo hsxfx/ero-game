@@ -2310,6 +2310,335 @@
     ],
     "handoff": "下一程：第三幕贰：雨夜剥离禁术与忠犬挡刀"
    }
+  },
+  {
+   "id": "im_vera_alcove",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_oral",
+    "discreet",
+    "consensual"
+   ],
+   "text": "黑曜宴会厅侧廊。乐声盖过湿响。薇拉跪在壁龛里解开腰带。「杯一碰就停。要不要，现在说。」她含住阴茎，舌头绕着龟头，再吞到喉头。门外有银靴。抽送几下，你射在她嘴里。她咽下去，把唇擦净，站起来像什么都没有。「酒我尝过了。没毒。精液有。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_alcove",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她去尝酒",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她靠着壁龛守夜，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_rain",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "宴后回廊。雨还没下。维多利亚没脱制服，只把手套摘下一只。深灰眼睛看着更鼓，不看你。「十分钟。用嘴。不许进。别碰脸。要不要，你先说。喊停就停。」她跪下去含住阴茎，吞吐又快又冷，像在赶一份公文。你射在她嘴里。她走到窗边吐进雨里，用手套擦嘴。「完事。滚回你的席。」铜扣碰了一下石柱。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_rain",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她把手套戴回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只隔着柱子对站，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_bank",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_mark",
+    "clothes",
+    "consensual"
+   ],
+   "text": "矮人钱庄内室。薇拉把皮甲解开到腰，裤子褪到膝弯，自己坐上账桌边，握住你的阴茎往里送。「留印。账本盖不住。要不要，现在说。」她全部吃进去。你咬她颈侧。抽送把算盘珠震响。她按着阴蒂高潮，阴道夹紧；你射在她体内。齿印留在碎发下。她把甲系上。「金牙老头只认货。我认你。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "进入她，咬下齿印，做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_bank",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，让她把甲系严",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻她耳尖，不解开皮甲",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_seat",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_quest_tease",
+    "fondle",
+    "consensual"
+   ],
+   "text": "宴席下。桌布盖到膝。艾莉安娜没看你，只把你的手按在自己裙下。「隔着衣。席没散。要不要，你先说。喊停就停。」你隔着料子按到阴蒂的位置。她已经湿了，仍举杯说话。你拇指画圈。她夹紧双腿高潮，杯子没洒。「手拿开。正剧还没散。」翡翠眼睛仍冷。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "隔着裙子按到她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_seat",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把手拿开，让她把酒喝完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只碰杯，不伸到桌下",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_03a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉靠在黑曜柱后，刀柄朝下。「公爵的酒我尝了。监察官厌恶你。正好。宴是正剧。廊是幕间。你歇，我数银靴。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_victoria_03a",
+   "type": "dialogue",
+   "speaker": "victoria",
+   "text": "维多利亚把手套戴回去，扣子扣到最上一颗。「我厌恶你。酒里没有我的人。正剧里的账，十分钟换不来。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_cup_03a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她先闻黑曜杯沿。\n「没毒。有铁。公爵喜欢用铁吓场。」\n她把杯放回原处。\n「真要下药，我会先喝。你别抢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_rain_03a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她报铸铁区的步距，像报刀距。\n「暴雨前有三刻。暗报走旧轨。」\n她擦干匕。\n「你去回廊。我去雨里。别谢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_eye_03a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把公爵眼线的领扣颜色记在刀背上。\n「两枚铜，一枚银。银的会写密报。」\n她看了你一眼。\n「多人以后，先让监察官跪。她的嘴现在只认十分钟。」",
+   "next": ""
   }
+ 
  ]
 }

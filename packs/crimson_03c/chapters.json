@@ -8,10 +8,91 @@
    "ending_flag": "crimson_03c_ending",
    "intermission": {
     "background": "inn.scene_bg",
-    "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "home": "shadow",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_03c",
+      "label": "让她把门外的耳贴回来",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_victoria",
+      "companion": "victoria",
+      "node": "im_talk_victoria_03c",
+      "label": "听她把策反说成交换"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "deflower_vic",
+      "partner": "victoria",
+      "node": "im_victoria_deflower",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "iron_chair",
+      "setting_label": "审讯室破处"
+     },
+     {
+      "id": "oral_vera_out",
+      "partner": "vera",
+      "node": "im_vera_out",
+      "kinds": [
+       "oral"
+      ],
+      "setting": "outside_door",
+      "setting_label": "铁门外口"
+     },
+     {
+      "id": "svc_vic_pact",
+      "partner": "victoria",
+      "node": "im_victoria_pact",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "night_pact",
+      "setting_label": "暗夜之约口"
+     },
+     {
+      "id": "fondle_vera_exit",
+      "partner": "vera",
+      "node": "im_vera_exit",
+      "kinds": [
+       "discreet",
+       "fondle"
+      ],
+      "setting": "walk_out",
+      "setting_label": "走出铁门"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_heart",
+      "node": "im_skit_heart_03c",
+      "title": "窥心",
+      "label": "她不进审讯室"
+     },
+     {
+      "id": "skit_claw",
+      "node": "im_skit_claw_03c",
+      "title": "克劳",
+      "label": "她记下家族死穴的口气"
+     },
+     {
+      "id": "skit_turn",
+      "node": "im_skit_turn_03c",
+      "title": "反客",
+      "label": "她把钥匙从内侧转上"
+     }
+    ]
    },
    "journal": {
     "quests": [

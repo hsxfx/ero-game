@@ -9,9 +9,98 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_04a",
+      "label": "问问引水道里她盯到了什么",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_04a",
+      "label": "听她怎么说合流"
+     },
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_04a",
+      "label": "听她把破城说成账"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "oral_vera_aq",
+      "partner": "vera",
+      "node": "im_vera_aq",
+      "kinds": [
+       "oral",
+       "mark"
+      ],
+      "setting": "aqueduct",
+      "setting_label": "引水道齿印"
+     },
+     {
+      "id": "enter_selene_wet",
+      "partner": "selene",
+      "node": "im_selene_wet",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "wet_stone",
+      "setting_label": "湿石进入"
+     },
+     {
+      "id": "tease_eliana_gate",
+      "partner": "eliana",
+      "node": "im_eliana_gate",
+      "kinds": [
+       "fondle",
+       "quest_tease"
+      ],
+      "setting": "before_court",
+      "setting_label": "入城前隔衣"
+     },
+     {
+      "id": "svc_vic_camp",
+      "partner": "victoria",
+      "node": "im_victoria_camp",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "camp_turn",
+      "setting_label": "营帐侍奉"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_four",
+      "node": "im_skit_four_04a",
+      "title": "合流",
+      "label": "她把四个人的影子数齐"
+     },
+     {
+      "id": "skit_siege",
+      "node": "im_skit_siege_04a",
+      "title": "合围",
+      "label": "她报四方的火"
+     },
+     {
+      "id": "skit_share",
+      "node": "im_skit_share_04a",
+      "title": "分配",
+      "label": "她把今晚的顺序写在刀背"
+     }
+    ],
+    "shop": "court_cabinet"
    },
    "journal": {
     "quests": [

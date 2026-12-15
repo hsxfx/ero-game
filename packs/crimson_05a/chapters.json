@@ -8,10 +8,91 @@
    "ending_flag": "crimson_05a_ending",
    "intermission": {
     "background": "inn.scene_bg",
-    "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "home": "camp",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_05a",
+      "label": "问问誓师前她盯到了什么",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_victoria",
+      "companion": "victoria",
+      "node": "im_talk_victoria_05a",
+      "label": "听她把面具说成线"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "three_tent",
+      "partner": "vera",
+      "node": "im_three_05a",
+      "kinds": [
+       "clothes",
+       "observed"
+      ],
+      "setting": "tent_three",
+      "setting_label": "营帐三人"
+     },
+     {
+      "id": "enter_vic_eve",
+      "partner": "victoria",
+      "node": "im_victoria_eve",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "mask_eve",
+      "setting_label": "面具前夜"
+     },
+     {
+      "id": "oral_vera_oath",
+      "partner": "vera",
+      "node": "im_vera_oath",
+      "kinds": [
+       "oral"
+      ],
+      "setting": "oath_oral",
+      "setting_label": "誓师后口"
+     },
+     {
+      "id": "tease_selene_map",
+      "partner": "selene",
+      "node": "im_selene_map",
+      "kinds": [
+       "fondle",
+       "mid_task"
+      ],
+      "setting": "map_tease",
+      "setting_label": "地图不停手"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_oath",
+      "node": "im_skit_oath_05a",
+      "title": "誓师",
+      "label": "她把四人的刀都擦过"
+     },
+     {
+      "id": "skit_mask",
+      "node": "im_skit_mask_05a",
+      "title": "面具",
+      "label": "她不碰白银的边"
+     },
+     {
+      "id": "skit_sig",
+      "node": "im_skit_sig_05a",
+      "title": "信号",
+      "label": "她报四方烟的颜色"
+     }
+    ]
    },
    "journal": {
     "quests": [

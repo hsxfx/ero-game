@@ -9,9 +9,98 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_05b",
+      "label": "让她先把血擦掉",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_05b",
+      "label": "听她把秘宝说完"
+     },
+     {
+      "id": "talk_victoria",
+      "companion": "victoria",
+      "node": "im_talk_victoria_05b",
+      "label": "听她把面具踩碎以后怎么说"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "four_after",
+      "partner": "vera",
+      "node": "im_four_05b",
+      "kinds": [
+       "clothes",
+       "observed"
+      ],
+      "setting": "four_after",
+      "setting_label": "夺权后四人"
+     },
+     {
+      "id": "yuri_break",
+      "partner": "selene",
+      "node": "im_yuri_05b",
+      "kinds": [
+       "oral",
+       "observed"
+      ],
+      "setting": "bai_po",
+      "setting_label": "百合百破"
+     },
+     {
+      "id": "svc_vic_mask",
+      "partner": "victoria",
+      "node": "im_victoria_mask",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "mask_off",
+      "setting_label": "碎面具后口"
+     },
+     {
+      "id": "svc_selene_rev",
+      "partner": "selene",
+      "node": "im_selene_rev",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "altar_reverse",
+      "setting_label": "逆转圣坛骑乘"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_kill",
+      "node": "im_skit_kill_05b",
+      "title": "血刃",
+      "label": "她把马拉科的血擦在布上"
+     },
+     {
+      "id": "skit_step",
+      "node": "im_skit_step_05b",
+      "title": "投影",
+      "label": "她不踩幻象，只守你的背"
+     },
+     {
+      "id": "skit_road",
+      "node": "im_skit_road_05b",
+      "title": "王座路",
+      "label": "她问你走哪一条"
+     }
+    ]
    },
    "journal": {
     "quests": [

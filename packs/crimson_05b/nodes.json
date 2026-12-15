@@ -1616,6 +1616,373 @@
     ],
     "handoff": "下一程：终局上：暗红王座新神登基"
    }
+  },
+  {
+   "id": "im_four_05b",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera",
+    "selene",
+    "eliana",
+    "victoria"
+   ],
+   "tags": [
+    "mod_clothes",
+    "observed",
+    "consensual"
+   ],
+   "text": "夺权后的石室。薇拉坐下去把你吃进阴道。塞勒涅舔她乳尖。艾莉安娜的手指在她阴蒂上。维多利亚握住你的手按上薇拉的腰。「四人。你进她。我们用手和嘴。要不要，现在说。」抽送把石室的灰震落。薇拉高潮，阴道夹紧。另外三人没有停。你射在薇拉体内。精液从交合处溢出来，被塞勒涅的舌头卷走。「正剧已经斩完。幕间把精液分干净。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按这个规矩做到射在薇拉体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_four_05b",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让四人把衣拉上，去清场",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让四人守门，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_yuri_05b",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene",
+    "eliana",
+    "vera"
+   ],
+   "tags": [
+    "mod_oral",
+    "observed",
+    "consensual"
+   ],
+   "text": "薇拉按着塞勒涅和艾莉安娜面对面躺下，让她们的阴唇贴在一起。「百破不是膜。膜早破了。今晚用舌头把彼此再打开一次。你看着。要不要，现在说。」两人的舌头伸进对方腿间，舔阴蒂，吸已经肿起来的缝。薇拉把你的阴茎按进塞勒涅嘴里。艾莉安娜高潮时咬住塞勒涅的大腿。塞勒涅跟着高潮，喉头一紧，你射进去。她咽下去。薇拉数着。「两。百合满了。正剧里的神和城，今晚都在舌头上。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "看着她们互相舔到高潮，射在塞勒涅嘴里",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_yuri_05b",
+       "value": true
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她们把腿分开，去洗手",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让薇拉守门，不碰任何人",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_victoria_mask",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "victoria",
+   "participants": [
+    "pc",
+    "victoria"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "碎掉的白银面具还在脚边。维多利亚跪下去解开腰带。「面具碎了。用嘴。要不要，现在说。」她含住阴茎，吞吐又深又稳，深灰眼睛第一次看着你的脸。你射在她嘴里。她咽下去，用碎银的反光看了看唇。「公文写完了。精液不算附件。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_victoria_mask",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，让她去收碎片",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你清场，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "victoria",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_rev",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "逆转过的圣坛还热着。塞勒涅把圣袍褪到腰，自己跨上来。「神已经反过。今晚我骑。要不要，现在说。」她坐下去，抽送把坛上的灰震开。她按着阴蒂高潮，浅紫眼睛看着你。你射在她体内。她把袍摆放下。「正剧里我反噬高天。幕间里我把精液留在坛上。」",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她骑乘做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_rev",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按住她，让她去熄灯",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握住她的手，不解开圣袍",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_05b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把马拉科的血从刃上擦掉。「斩是正剧。四人同床是幕间。血我擦。精液她们分。你歇。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_eliana_05b",
+   "type": "dialogue",
+   "speaker": "eliana",
+   "text": "艾莉安娜把秘宝匣盖上。「城已经锁住。正剧里的碾骨结束了。幕间里我仍可以张开腿。别把两件事写进同一份国书。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_victoria_05b",
+   "type": "dialogue",
+   "speaker": "victoria",
+   "text": "维多利亚把碎银用布包起来。「面具碎了。网也崩了。正剧写完。幕间的口，是我自己跪的。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_kill_05b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把马拉科的血擦在布上，布不洗。\n「铁锈能盖过神殿的香。」\n她把布塞进靴筒。\n「明天扔。今晚留着。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_step_05b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "执棋者的投影在石上晃。她不踩。\n「幻象归正剧。背归我。」\n她站到你侧后。\n「谁踩投影谁出风头。我不出。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_road_05b",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她问你走哪一条。\n「登基、无冕、或者把刀放下。」\n她把匕横在掌心。\n「你点哪条，我跟哪条。幕间的床不改路。」",
+   "next": ""
   }
+ 
  ]
 }

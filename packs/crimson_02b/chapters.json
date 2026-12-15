@@ -9,9 +9,90 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_02b",
+      "label": "让她把门外的刀放下",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_02b",
+      "label": "听她把破戒和爱分开"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "deflower_selene",
+      "partner": "selene",
+      "node": "im_selene_deflower",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "altar_first",
+      "setting_label": "祭坛破处"
+     },
+     {
+      "id": "oral_vera_door",
+      "partner": "vera",
+      "node": "im_vera_door",
+      "kinds": [
+       "oral",
+       "discreet"
+      ],
+      "setting": "shadow_door",
+      "setting_label": "白玉门外"
+     },
+     {
+      "id": "svc_selene_ink",
+      "partner": "selene",
+      "node": "im_selene_ink",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "after_sign",
+      "setting_label": "蘸墨后厌恶口"
+     },
+     {
+      "id": "fondle_vera_jeal",
+      "partner": "vera",
+      "node": "im_vera_jeal",
+      "kinds": [
+       "fondle"
+      ],
+      "setting": "jealous_after",
+      "setting_label": "偏殿醋意"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_ink",
+      "node": "im_skit_ink_02b",
+      "title": "伪证墨",
+      "label": "她闻见祭坛上的墨"
+     },
+     {
+      "id": "skit_door",
+      "node": "im_skit_door_02b",
+      "title": "门外",
+      "label": "她不肯先进静室"
+     },
+     {
+      "id": "skit_lick",
+      "node": "im_skit_lick_02b",
+      "title": "下次",
+      "label": "她说下次让圣女互相舔"
+     }
+    ]
    },
    "journal": {
     "quests": [

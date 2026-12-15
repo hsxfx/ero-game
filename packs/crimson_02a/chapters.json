@@ -8,10 +8,93 @@
    "ending_flag": "crimson_02a_ending",
    "intermission": {
     "background": "inn.scene_bg",
-    "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "home": "shadow",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_02a",
+      "label": "问问她高枝上有几双眼睛",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_02a",
+      "label": "听她怎么骂你踩圣苔"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_resin",
+      "partner": "vera",
+      "node": "im_vera_resin",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "resin_cellar",
+      "setting_label": "松脂窖口侍奉"
+     },
+     {
+      "id": "fondle_vera_canopy",
+      "partner": "vera",
+      "node": "im_vera_canopy",
+      "kinds": [
+       "fondle",
+       "mid_task"
+      ],
+      "setting": "canopy_market",
+      "setting_label": "树冠集市梁下"
+     },
+     {
+      "id": "mark_vera_stone",
+      "partner": "vera",
+      "node": "im_vera_stone",
+      "kinds": [
+       "mark"
+      ],
+      "setting": "white_stone",
+      "setting_label": "白石界碑后"
+     },
+     {
+      "id": "selene_moss",
+      "partner": "selene",
+      "node": "im_selene_moss",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "moss_path",
+      "setting_label": "圣苔厌恶侍奉"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_bell",
+      "node": "im_skit_bell_02a",
+      "title": "银铃",
+      "label": "她把袖口里的铃按死"
+     },
+     {
+      "id": "skit_resin",
+      "node": "im_skit_resin_02a",
+      "title": "松脂",
+      "label": "手沾着铁锈和松香"
+     },
+     {
+      "id": "skit_gold",
+      "node": "im_skit_gold_02a",
+      "title": "金发",
+      "label": "她先把圣女的步距报给你"
+     }
+    ],
+    "shop": "resin_cellar"
    },
    "journal": {
     "quests": [

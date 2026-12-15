@@ -1,3 +1,32 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "black_cloak",
+   "name": "暗灰斗篷",
+   "description": "黑市剪裁的厚斗篷，能挡雨夜和林雾。",
+   "value": 12
+  },
+  {
+   "id": "silver_veil",
+   "name": "银纱披巾",
+   "description": "王庭暗柜里裁短的银纱，能挡圣坛的冷光。",
+   "value": 30
+  },
+  {
+   "id": "red_ink_stick",
+   "name": "暗红墨锭",
+   "description": "新朝账房用的墨。盖印不糊，雨天也不化。",
+   "value": 16
+  }
+ ]
 }

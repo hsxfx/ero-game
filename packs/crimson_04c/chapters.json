@@ -9,9 +9,91 @@
    "intermission": {
     "background": "inn.scene_bg",
     "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "talks": [
+     {
+      "id": "talk_eliana",
+      "companion": "eliana",
+      "node": "im_talk_eliana_04c",
+      "label": "听她把折服说完"
+     },
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_04c",
+      "label": "让她把殿阶上的刀放下",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     }
+    ],
+    "erotic": [
+     {
+      "id": "deflower_eliana",
+      "partner": "eliana",
+      "node": "im_eliana_deflower",
+      "kinds": [
+       "clothes"
+      ],
+      "setting": "throne_first",
+      "setting_label": "王座破处"
+     },
+     {
+      "id": "yuri_fold",
+      "partner": "eliana",
+      "node": "im_yuri_04c",
+      "kinds": [
+       "oral",
+       "observed"
+      ],
+      "setting": "yuri_submit",
+      "setting_label": "折服百合"
+     },
+     {
+      "id": "svc_vera_step",
+      "partner": "vera",
+      "node": "im_vera_step",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "step_aside",
+      "setting_label": "她让开以后"
+     },
+     {
+      "id": "svc_eliana_after",
+      "partner": "eliana",
+      "node": "im_eliana_after",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "after_fold",
+      "setting_label": "折服后骑乘"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_bridge",
+      "node": "im_skit_bridge_04c",
+      "title": "拆桥",
+      "label": "她先听殿里的刃"
+     },
+     {
+      "id": "skit_fold",
+      "node": "im_skit_fold_04c",
+      "title": "折服",
+      "label": "她把公主的膝距报给你"
+     },
+     {
+      "id": "skit_power",
+      "node": "im_skit_power_04c",
+      "title": "磨合",
+      "label": "她把四份权柄排成刀序"
+     }
+    ]
    },
    "journal": {
     "quests": [
