@@ -46,7 +46,8 @@ Intros prefer `characters[].storybook` (`stage` `meet` | `party` | `climax` | `w
 | `scripts/core/` | Rules engine, UI-free: `srd.gd`, `dice.gd`, `creature.gd`, `checks.gd`, `combat.gd`, `companion_ai.gd`, `effects.gd`, `morality.gd`, `moral_die.gd`, `class_system.gd`, `character_builder.gd`, `game_state.gd`, `journal.gd`, `rules_wiki.gd` |
 | `scripts/pack/` | `pack_loader.gd`, `pack_validator.gd`, `content_pack.gd`, `art_resolver.gd`, `audio_resolver.gd` |
 | `scripts/audio/audio_synth.gd`, `scripts/autoload/audio_bus.gd` | Procedural placeholder audio; the `AudioBus` autoload mixer (Music / Ambience / SFX buses, cross-fades, settings) |
-| `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests |
+| `scripts/scene/scene_runner.gd` | Walks the node graph: dialogue, checks, moral die, intimate scenes, combat hand-off, rests, 幕间 rest gates |
+| `scripts/scene/intermission.gd`, `scripts/ui/intermission_panel.gd` | 幕间 catalog + CG screen (rest/prep/shop/talk/erotic/skits). Feature-flagged; 银枝 hub unused |
 | `scripts/save/` | `save_manager.gd` (local, checksummed, revisioned), `sync_client.gd` (HTTP sync with [`server/`](../../server), settings in `user://sync.cfg`) |
 | `scripts/ui/`, `scripts/world/`, `scripts/main.gd` | Code-built UI and the exploration map |
 | `data/classes.json` | Default class catalog (classes, good/evil skill tracks, creation starting kits); see [`class-system.md`](class-system.md) |

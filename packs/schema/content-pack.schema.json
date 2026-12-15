@@ -202,6 +202,13 @@
    "items": {
     "$ref": "#/$defs/shop"
    }
+  },
+  "flow": {
+   "enum": [
+    "hub",
+    "adv"
+   ],
+   "description": "hub = destination list (银枝 demo, default). adv = linear ADV runner. 幕间 rest gates only fire when flow is adv or the chapter declares intermission."
   }
  },
  "additionalProperties": false,
@@ -1994,6 +2001,10 @@
      "type": "string",
      "description": "shop nodes: id of a pack shop. The node offers 交易 (opens the shop) plus its own choices, or 离开 → next when it has none"
     },
+    "rest_gate": {
+     "type": "boolean",
+     "description": "Optional 进入幕间 beside 继续. Ignored on hub packs with no intermission catalog. Leaving 幕间 resumes next. Skipping never sets plot flags."
+    },
     "wrap": {
      "$ref": "#/$defs/chapter_wrap",
      "description": "Required on type=end. Recap this ending, close open beats or mark them continuing, then hand off. chapters[].wrap_node names this node. Scene/hub flow; not a walkable overworld."
@@ -2987,6 +2998,95 @@
     "handoff": { "type": "string", "minLength": 1 }
    }
   },
+  "intermission": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Optional mid-chapter 幕间. CG/scene_bg, seven slots. Erotic and 侍奉 live only here. Skipping must not lock Drive plot flags.",
+   "properties": {
+    "background": {
+     "type": "string",
+     "description": "scene_bg slot used until event CGs land"
+    },
+    "cg": {
+     "type": "string",
+     "description": "Preferred event CG slot; falls back to background"
+    },
+    "home": {
+     "enum": ["inn", "carriage", "shadow", "camp"]
+    },
+    "shop": {
+     "type": "string"
+    },
+    "talks": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/intermission_talk" }
+    },
+    "erotic": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/intermission_erotic" }
+    },
+    "skits": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/intermission_skit" }
+    }
+   }
+  },
+  "intermission_talk": {
+   "type": "object",
+   "required": ["id", "companion", "node"],
+   "additionalProperties": false,
+   "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_\\-#]+$" },
+    "companion": { "type": "string" },
+    "partner": { "type": "string" },
+    "node": { "type": "string" },
+    "label": { "type": "string" },
+    "requires": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/requirement" }
+    }
+   }
+  },
+  "intermission_erotic": {
+   "type": "object",
+   "required": ["id", "partner", "node", "kinds"],
+   "additionalProperties": false,
+   "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_\\-#]+$" },
+    "partner": { "type": "string" },
+    "companion": { "type": "string" },
+    "node": { "type": "string" },
+    "kinds": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": ["exhibition", "discreet", "quest_tease", "mid_task", "observed", "fondle", "oral", "mark", "clothes", "service"]
+     }
+    },
+    "setting": { "type": "string" },
+    "setting_label": { "type": "string" },
+    "label": { "type": "string" },
+    "requires": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/requirement" }
+    }
+   }
+  },
+  "intermission_skit": {
+   "type": "object",
+   "required": ["id", "node"],
+   "additionalProperties": false,
+   "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_\\-#]+$" },
+    "node": { "type": "string" },
+    "title": { "type": "string" },
+    "label": { "type": "string" },
+    "requires": {
+     "type": "array",
+     "items": { "$ref": "#/$defs/requirement" }
+    }
+   }
+  },
   "chapter": {
    "type": "object",
    "required": [
@@ -3043,6 +3143,10 @@
     "ending_flag": {
      "type": "string",
      "description": "Flag that holds this chapter's ending id once an ending is reached (journal endings gallery)."
+    },
+    "intermission": {
+     "$ref": "#/$defs/intermission",
+     "description": "幕间 catalog for this chapter: rest, prep, train, shop, companion talk, erotic+侍奉, 小剧场. Unused on 银枝 hub packs."
     },
     "journal": {
      "type": "object",

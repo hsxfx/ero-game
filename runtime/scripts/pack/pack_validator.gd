@@ -233,6 +233,8 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					errors.append("%s: shop %s missing" % [where, n.get("shop", "")])
 			"end":
 				_wrap(n.get("wrap", {}), where, errors)
+		if n.get("rest_gate", false) and t in ["check", "moral", "combat", "end", "switch"]:
+			errors.append("%s: rest_gate is for dialogue/rest/intimate pauses, not %s" % [where, t])
 		if not t in ["end", "combat", "check", "moral", "switch"] and not n.has("next") and n.get("choices", []).is_empty():
 			warnings.append("%s: dead end (no next/choices) — returns to chapter hub" % where)
 
@@ -260,6 +262,11 @@ static func validate(manifest: Dictionary, m: Dictionary) -> Dictionary:
 					_battlefield(v.get("boss", e.get("boss", {})), v.get("terrain", e.get("terrain", [])), v.get("monsters", base_roster), v.get("surrender", st.get("surrender", {})), vw, chars, errors)
 
 	_shops(ids, errors)
+	var flow := str(manifest.get("flow", "hub"))
+	if flow != "" and not flow in ["hub", "adv"]:
+		errors.append("manifest.flow: must be hub or adv")
+	for chid in ids.chapters:
+		_intermission(ids.chapters[chid], "chapters.%s" % chid, ids, errors, warnings)
 	if not ids.nodes.is_empty() and not _has_major_reward(m):
 		warnings.append("pack: no major reward (effect kind reward, tier major); each chapter needs at least one hard, high-payout node")
 	return {"errors": errors, "warnings": warnings}
@@ -1014,3 +1021,133 @@ static func _build_info(b, errors: Array[String]) -> void:
 		var re := RegEx.create_from_string("^[0-9a-f]{64}$")
 		if typeof(b.source_sha256) != TYPE_STRING or re.search(h) == null:
 			errors.append("manifest.build: source_sha256 must be 64 lowercase hex chars")
+
+
+const IM_FORBIDDEN_EFFECTS := ["recruit", "dismiss", "reward", "loot", "gold", "xp", "alignment", "reputation", "exclusive", "injury", "learn_skill"]
+const IM_FORBIDDEN_TYPES := ["combat", "end", "shop"]
+
+
+static func _intermission(ch: Dictionary, where: String, ids: Dictionary, errors: Array[String], warnings: Array[String]) -> void:
+	var im = ch.get("intermission", null)
+	if im == null:
+		return
+	if typeof(im) != TYPE_DICTIONARY:
+		errors.append("%s.intermission: must be an object" % where)
+		return
+	var home := str(im.get("home", "inn"))
+	if home != "" and not home in Intermission.HOMES:
+		errors.append("%s.intermission.home: must be inn/carriage/shadow/camp" % where)
+	if str(im.get("shop", "")) != "" and not ids.shops.has(im.shop):
+		errors.append("%s.intermission.shop: %s missing" % [where, im.shop])
+	var combos := {}
+	_im_entries(im.get("talks", []), where + ".talks", "companion", ids, errors)
+	_im_entries(im.get("erotic", []), where + ".erotic", "partner", ids, errors)
+	_im_entries(im.get("skits", []), where + ".skits", "", ids, errors)
+	for row in im.get("erotic", []):
+		if typeof(row) != TYPE_DICTIONARY:
+			continue
+		var key := Intermission.combo_key(row)
+		if combos.has(key):
+			errors.append("%s.erotic.%s: repeats partner/kinds/setting of %s (幕间情事 must not repeat inside a chapter)" % [where, row.get("id", "?"), combos[key]])
+		else:
+			combos[key] = str(row.get("id", "?"))
+		for k in row.get("kinds", []):
+			if not str(k) in Intermission.KINDS:
+				errors.append("%s.erotic.%s: unknown kind %s" % [where, row.get("id", "?"), k])
+	var roots: Array = Intermission.catalog_node_ids(ch)
+	var sub := _im_subgraph(roots, ids.nodes)
+	for nid in sub:
+		var n: Dictionary = ids.nodes[nid]
+		var nw := "nodes.%s" % nid
+		var t := str(n.get("type", "dialogue"))
+		if t in IM_FORBIDDEN_TYPES:
+			errors.append("%s: 幕间 subgraph cannot be type %s" % [nw, t])
+		_im_effects(n.get("effects", []), nw, errors)
+		for chs in n.get("choices", []):
+			_im_effects(chs.get("effects", []), nw, errors)
+			for ok in ["on_success", "on_failure", "on_crit_success", "on_crit_failure"]:
+				if chs.has(ok):
+					_im_effects(chs[ok].get("effects", []), nw + "." + ok, errors)
+		if t == "intimate":
+			for p in n.get("participants", []):
+				if p == "pc":
+					continue
+				var c: Dictionary = ids.characters.get(p, {})
+				if not c.is_empty() and str(c.get("sex", "female")) == "male":
+					errors.append("%s: 幕间 erotic participant %s must be female" % [nw, p])
+	if roots.is_empty() and str(im.get("shop", "")) == "":
+		warnings.append("%s.intermission: empty catalog (shell only)" % where)
+
+
+static func _im_entries(rows, where: String, who_key: String, ids: Dictionary, errors: Array[String]) -> void:
+	if typeof(rows) != TYPE_ARRAY:
+		errors.append("%s: must be an array" % where)
+		return
+	var seen := {}
+	for i in rows.size():
+		var row = rows[i]
+		var rw := "%s[%d]" % [where, i]
+		if typeof(row) != TYPE_DICTIONARY:
+			errors.append("%s: must be an object" % rw)
+			continue
+		var eid := str(row.get("id", ""))
+		if eid == "":
+			errors.append("%s: needs an id" % rw)
+		elif seen.has(eid):
+			errors.append("%s: duplicate id %s" % [rw, eid])
+		else:
+			seen[eid] = true
+		var nid := str(row.get("node", ""))
+		if nid == "" or not ids.nodes.has(nid):
+			errors.append("%s: node %s missing" % [rw, nid if nid != "" else "(empty)"])
+		if who_key != "":
+			var who := str(row.get(who_key, row.get("companion", row.get("partner", ""))))
+			if who == "" or not ids.characters.has(who):
+				errors.append("%s: %s %s missing" % [rw, who_key, who if who != "" else "(empty)"])
+			elif str(ids.characters[who].get("sex", "female")) == "male":
+				errors.append("%s: %s %s must be female" % [rw, who_key, who])
+		_reqs(row.get("requires", []), rw, ids, errors)
+
+
+static func _im_subgraph(roots: Array, nodes: Dictionary) -> Dictionary:
+	var seen := {}
+	var todo: Array = roots.duplicate()
+	while not todo.is_empty():
+		var id := str(todo.pop_back())
+		if id == "" or seen.has(id) or not nodes.has(id):
+			continue
+		seen[id] = true
+		todo.append_array(_im_nexts(nodes[id]))
+	return seen
+
+
+static func _im_nexts(n: Dictionary) -> Array:
+	var out: Array = []
+	if str(n.get("next", "")) != "":
+		out.append(str(n.next))
+	for ch in n.get("choices", []):
+		if str(ch.get("next", "")) != "":
+			out.append(str(ch.next))
+		for k in ["on_success", "on_failure", "on_crit_success", "on_crit_failure"]:
+			if str(ch.get(k, {}).get("next", "")) != "":
+				out.append(str(ch[k].next))
+	for cs in n.get("cases", []):
+		if str(cs.get("next", "")) != "":
+			out.append(str(cs.next))
+	return out
+
+
+static func _im_effects(list: Array, where: String, errors: Array[String]) -> void:
+	for e in list:
+		if typeof(e) != TYPE_DICTIONARY:
+			continue
+		var k := str(e.get("kind", ""))
+		if k in IM_FORBIDDEN_EFFECTS:
+			errors.append("%s: 幕间 cannot apply %s (skipping 幕间 must not lock plot)" % [where, k])
+		if k == "flag":
+			var f := str(e.get("flag", ""))
+			if f != "" and not f.begins_with("_im"):
+				errors.append("%s: 幕间 flags must be _im* (got %s)" % [where, f])
+		if k == "if":
+			_im_effects(e.get("then", []), where, errors)
+			_im_effects(e.get("else", []), where, errors)
