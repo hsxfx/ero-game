@@ -7,11 +7,96 @@
    "wrap_node": "s_end",
    "ending_flag": "crimson_01c_ending",
    "intermission": {
-    "background": "inn.scene_bg",
-    "home": "inn",
-    "talks": [],
-    "erotic": [],
-    "skits": []
+    "background": "road.scene_bg",
+    "home": "carriage",
+    "shop": "bolin_anvil",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_c",
+      "label": "让她先看路",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_c",
+      "label": "听她把誓言扛在自己身上"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_car",
+      "partner": "vera",
+      "node": "im_vera_carriage",
+      "kinds": [
+       "service",
+       "clothes"
+      ],
+      "setting": "carriage",
+      "setting_label": "马车帘内"
+     },
+     {
+      "id": "oral_vera_trees",
+      "partner": "vera",
+      "node": "im_vera_trees",
+      "kinds": [
+       "oral",
+       "mark"
+      ],
+      "setting": "treeline",
+      "setting_label": "林缘车辙"
+     },
+     {
+      "id": "tease_vera_pack",
+      "partner": "vera",
+      "node": "im_vera_pack",
+      "kinds": [
+       "mid_task",
+       "quest_tease",
+       "fondle"
+      ],
+      "setting": "packing",
+      "setting_label": "点行李"
+     },
+     {
+      "id": "selene_chapel",
+      "partner": "selene",
+      "node": "im_selene_chapel",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "chapel_side",
+      "setting_label": "后厢房厌恶侍奉"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_first_up",
+      "node": "im_skit_first_up",
+      "title": "先上车",
+      "label": "她不肯先进车厢"
+     },
+     {
+      "id": "skit_look",
+      "node": "im_skit_look",
+      "title": "报数",
+      "label": "她问你看了圣女几眼"
+     },
+     {
+      "id": "skit_mud",
+      "node": "im_skit_mud",
+      "title": "靴泥",
+      "label": "她不让教堂的泥进车厢"
+     }
+    ]
    },
    "journal": {
     "quests": [

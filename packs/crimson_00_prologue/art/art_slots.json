@@ -3,6 +3,13 @@
  "pack_id": "crimson_00_prologue",
  "slots": [
   {
+   "id": "ashbirch_inn.scene_bg",
+   "subject": "ashbirch_inn",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#3a2418"
+  },
+  {
    "id": "carriage.scene_bg",
    "subject": "carriage",
    "type": "scene_bg",
@@ -64,6 +71,13 @@
    "type": "portrait",
    "status": "needed",
    "placeholder_color": "#6090c0"
+  },
+  {
+   "id": "ashbirch_road.scene_bg",
+   "subject": "ashbirch_road",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#2a1018"
   }
  ]
 }

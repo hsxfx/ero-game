@@ -247,6 +247,7 @@ class Packer:
         self.fight_n = 0
         self.fallback_bg = "road.scene_bg"
         self._i = 0
+        self.overlay: dict = {}
 
     def nid(self, prefix: str = "s") -> str:
         self._i += 1
@@ -981,6 +982,10 @@ def build_characters(pk: Packer) -> list[dict]:
         out.append(npc_char(sid, name))
         seen.add(sid)
     out.extend(pk.monsters)
+    for extra in pk.overlay.get("characters", []):
+        if extra.get("id") not in seen:
+            out.append(extra)
+            seen.add(extra["id"])
     return out
 
 
@@ -1017,7 +1022,8 @@ def build_manifest(pk: Packer, all_flags: list[str]) -> dict:
             ]
         },
         "factions": [{"id": "ashbirch", "name": "灰桦镇", "initial": 0, "description": "北境起点。"}],
-        "content": ["characters.json", "chapters.json", "nodes.json", "encounters.json", "items.json"],
+        "content": ["characters.json", "chapters.json", "nodes.json", "encounters.json", "items.json"]
+        + (["shops.json"] if pk.overlay.get("shops") else []),
     }
     if pk.is_main:
         m["campaign"] = {"id": "crimson_throne", "title": "暗红王座", "role": "main"}
@@ -1042,7 +1048,8 @@ def build_chapters(pk: Packer) -> dict:
                 "entry_node": "s_start",
                 "wrap_node": "s_end" if any(n["id"] == "s_end" for n in pk.nodes) else pk.nodes[-1]["id"],
                 "ending_flag": f"{pk.chapter_id}_ending",
-                "intermission": {
+                "intermission": pk.overlay.get("intermission")
+                or {
                     "background": "inn.scene_bg",
                     "home": "inn",
                     "talks": [],
@@ -1072,8 +1079,14 @@ def build_chapters(pk: Packer) -> dict:
 
 
 def build_art(pk: Packer) -> dict:
-    bgs = sorted({n.get("background") for n in pk.nodes if n.get("background")} | {"inn.scene_bg"})
+    bgs = {n.get("background") for n in pk.nodes if n.get("background")} | {"inn.scene_bg"}
+    im = pk.overlay.get("intermission") or {}
+    if im.get("background"):
+        bgs.add(im["background"])
+    if im.get("cg"):
+        bgs.add(im["cg"])
     slots = []
+    seen = set()
     colors = {
         "road.scene_bg": "#2a1018",
         "inn.scene_bg": "#3a2418",
@@ -1082,12 +1095,21 @@ def build_art(pk: Packer) -> dict:
         "chapel.scene_bg": "#202028",
         "carriage.scene_bg": "#241818",
         "court.scene_bg": "#181828",
+        "ashbirch_inn.scene_bg": "#3a2418",
+        "ashbirch_road.scene_bg": "#2a1018",
     }
-    for bg in bgs:
+    for bg in sorted(bgs):
         sub = bg.split(".")[0]
         slots.append({"id": bg, "subject": sub, "type": "scene_bg", "status": "needed", "placeholder_color": colors.get(bg, "#201018")})
+        seen.add(bg)
     for cid, col in [("pc_default", "#d8a070"), ("vera", "#c07090"), ("selene", "#e8d080"), ("eliana", "#c0e0c0"), ("victoria", "#6090c0")]:
-        slots.append({"id": f"{cid}.portrait", "subject": cid, "type": "portrait", "status": "needed", "placeholder_color": col})
+        sid = f"{cid}.portrait"
+        slots.append({"id": sid, "subject": cid, "type": "portrait", "status": "needed", "placeholder_color": col})
+        seen.add(sid)
+    for s in pk.overlay.get("art_slots", []):
+        if s.get("id") not in seen:
+            slots.append(s)
+            seen.add(s["id"])
     return {"schema": "ero-game.art_slots/1", "pack_id": pk.pack_id, "slots": slots}
 
 
@@ -1103,7 +1125,9 @@ def write_pack(pk: Packer, out_dir: Path, attr_src: Path, flag_pool: list[str]) 
     (out_dir / "nodes.json").write_text(dump({"nodes": pk.nodes}), encoding="utf-8")
     (out_dir / "characters.json").write_text(dump({"characters": build_characters(pk)}), encoding="utf-8")
     (out_dir / "encounters.json").write_text(dump({"encounters": pk.encounters}), encoding="utf-8")
-    (out_dir / "items.json").write_text(dump({"items": []}), encoding="utf-8")
+    (out_dir / "items.json").write_text(dump({"items": pk.overlay.get("items") or []}), encoding="utf-8")
+    if pk.overlay.get("shops"):
+        (out_dir / "shops.json").write_text(dump({"shops": pk.overlay["shops"]}), encoding="utf-8")
     (out_dir / "art" / "art_slots.json").write_text(dump(build_art(pk)), encoding="utf-8")
     (out_dir / "module-notes.md").write_text(
         f"# {pk.pack_id}\n\nADV `flow: adv`，分幕正剧填入。系统（商店、侍奉、小剧场）只在幕间。\n",
@@ -1118,12 +1142,28 @@ def collect_flags(text: str) -> list[str]:
     return sorted(set(FLAG_RE.findall(text)))
 
 
+def apply_overlay(pk: Packer) -> None:
+    """Graft #126 幕间 catalogs (talks/erotic/skits/shop) onto Drive-filled packs."""
+    path = Path(__file__).resolve().parent / "catalogs" / f"{pk.pack_id}.json"
+    if not path.exists():
+        return
+    ov = json.loads(path.read_text(encoding="utf-8"))
+    pk.overlay = ov
+    have = {n["id"] for n in pk.nodes}
+    for n in ov.get("nodes", []):
+        nid = n.get("id")
+        if nid and nid not in have:
+            pk.nodes.append(n)
+            have.add(nid)
+
+
 def pack_one(spec, scripts: Path, packs: Path, attr: Path, flag_pool: list[str]) -> Packer:
     pid, fname, chid, title, parent, is_main = spec
     src = scripts / fname
     text = src.read_text(encoding="utf-8")
     pk = Packer(pid, chid, title, fname, is_main, parent)
     parse_script(pk, text)
+    apply_overlay(pk)
     write_pack(pk, packs / pid, attr, flag_pool + collect_flags(text))
     return pk
 

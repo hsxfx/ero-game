@@ -1,0 +1,590 @@
+{
+ "intermission": {
+  "background": "warehouse.scene_bg",
+  "home": "shadow",
+  "shop": "bolin_anvil",
+  "talks": [
+   {
+    "id": "talk_vera",
+    "companion": "vera",
+    "node": "im_talk_vera_a",
+    "label": "问问她盯到了什么",
+    "requires": [
+     {
+      "kind": "in_party",
+      "companion": "vera"
+     }
+    ]
+   },
+   {
+    "id": "talk_selene",
+    "companion": "selene",
+    "node": "im_talk_selene_a",
+    "label": "听听她怎么说赈济"
+   }
+  ],
+  "erotic": [
+   {
+    "id": "svc_vera_salt",
+    "partner": "vera",
+    "node": "im_vera_salt_oral",
+    "kinds": [
+     "service",
+     "oral"
+    ],
+    "setting": "salt_barrel",
+    "setting_label": "盐桶沿"
+   },
+   {
+    "id": "fondle_vera_beam",
+    "partner": "vera",
+    "node": "im_vera_beam_fondle",
+    "kinds": [
+     "fondle",
+     "mid_task"
+    ],
+    "setting": "salt_beam",
+    "setting_label": "盐仓梁下"
+   },
+   {
+    "id": "mark_vera_hood",
+    "partner": "vera",
+    "node": "im_vera_hood_mark",
+    "kinds": [
+     "mark"
+    ],
+    "setting": "salt_hood",
+    "setting_label": "兜帽下"
+   },
+   {
+    "id": "selene_relay",
+    "partner": "selene",
+    "node": "im_selene_relay",
+    "kinds": [
+     "service",
+     "oral"
+    ],
+    "setting": "relay_inn",
+    "setting_label": "驿馆厌恶侍奉"
+   },
+   {
+    "id": "eliana_vault",
+    "partner": "eliana",
+    "node": "im_eliana_vault",
+    "kinds": [
+     "service",
+     "oral"
+    ],
+    "setting": "moon_vault",
+    "setting_label": "密室厌恶侍奉"
+   }
+  ],
+  "skits": [
+   {
+    "id": "skit_jealous",
+    "node": "im_skit_jealous",
+    "title": "醋坛",
+    "label": "她先把金发的人记上"
+   },
+   {
+    "id": "skit_beam",
+    "node": "im_skit_beam",
+    "title": "梁上",
+    "label": "她替你守夜"
+   },
+   {
+    "id": "skit_oil",
+    "node": "im_skit_oil",
+    "title": "刀油",
+    "label": "松节油盖过盐味"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "im_vera_salt_oral",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "盐仓里只有一盏防风灯。薇拉把你按到盐桶沿上，蹲下去解开腰带。盐粒粘在她膝上，灯把碎发照成灰金。「昨晚膜已经破了。今晚我用嘴侍奉。要不要，现在说。不要就按我的头推开。」她含住阴茎，舌头绕着龟头舔，再往下吞，鼻尖抵着小腹。喉头一紧。抽送几下，你射在她嘴里。她咽下去，把唇角的白浊擦在腕套上。盐味盖过精液的腥。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到底",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_salt_oral",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "按她的头推开，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她靠着盐桶守夜，不解开腰带",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_beam_fondle",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_fondle",
+    "mid_task",
+    "consensual"
+   ],
+   "text": "她蹲在梁下擦刀，头也不抬。防风灯把刃面照得发白。「手可以伸进来。刀我不放下。要不要，你先说。不要就收回去。」你从黑皮甲领口探进去，握住乳房，拇指擦过乳尖。她继续擦刃，呼吸乱了。另一只手沿腰带探进腿间，按到阴蒂。她已经湿了。刀布掉在盐地上。她夹紧你的手指高潮，短匕还握在右手里。松节油味盖过盐味。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "一边让她守夜，一边把手探进腿间",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_beam_fondle",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把刀擦完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只按着她的肩，看她把刀擦亮",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_hood_mark",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_mark",
+    "consensual"
+   ],
+   "text": "她把兜帽拉低，露出颈侧。灯下能看见耳尖缺口。「咬这里。披风能盖住。要不要，现在说。」你咬下去，留下一圈齿印。她喘着，把你的手按进腿间。阴蒂已经被她自己的湿润裹住。手指送进去又抽出，按着阴蒂转。她高潮时咬住自己的腕套，不出声。兜帽重新拉严，印子藏在碎发下面。盐仓梁上落灰，一动就响。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "在她颈侧留下齿印，再用手送她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_hood_mark",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，把兜帽给她拉严",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻她耳尖缺口，不咬",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_relay",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "驿馆客房。塞勒涅没脱圣袍，只把月辉绶带往旁边拨。浅紫眼睛看着门，不看你。「我厌恶你。赈济要过这一关。用嘴，不许进我身体。要不要，你先说。喊停我就停。」她跪下去解开裤子，侧过脸含住阴茎，舌头只舔龟头，故意不碰到自己的脸。木廊有脚步。她机械地吞吐，喉头发紧，发出湿响。你射在她嘴里。她皱眉咽下去，用手帕擦嘴，帕子扔进火盆。「完事。别碰我的脸。」灯芯爆了一下，蜡味盖过腥。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_relay",
+       "value": true
+      }
+     ],
+     "next": "",
+     "check": {
+      "skill": "stealth",
+      "dc": 12
+     },
+     "on_success": {
+      "text": "木廊上的脚步过去了。她仍侧着脸，把精液咽完，手帕已经准备好。",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       }
+      ]
+     },
+     "on_failure": {
+      "text": "驿卒在帘外停了一息。她立刻吐出来，把袍摆放下。门外的人只看见两个坐着说话的人，随即走开。她把绶带系紧，没有再跪下。",
+      "effects": [
+       {
+        "kind": "stat",
+        "stat": "charm",
+        "delta": 1
+       }
+      ]
+     }
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，让她把绶带系回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只对坐到鸡鸣，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_eliana_vault",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "eliana",
+   "participants": [
+    "pc",
+    "eliana"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "月影密室只留一盏灯。艾莉安娜把旅行斗篷只解开腰带，淡金长发仍束着。翡翠眼睛冷着。「别亲。别碰脸。这不是恩典。用嘴换你少问一句。要不要，你先说。」她蹲下去，手指握住阴茎，低头含住龟头，牙齿偶尔磕到，像在赶工。账桌木纹抵着她膝。吞吐十几下，你射在她舌面上。她吐进手帕，擦干净唇，把斗篷扣上。「滚。账本的事明天再说。」密室里有旧墨味。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按她的规矩让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_eliana_vault",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "让她把斗篷扣上，送她出门",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只隔着斗篷对坐，不解开扣子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "eliana",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_a",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉蹲在梁下，刀布还沾着松节油。「卡斯帕封了七家商行。你歇，我盯门。金发的那两个厌恶你。正好。以后多人、百合，都从厌恶开始。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_a",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅站在驿馆灯下，手指仍攥着月辉挂坠。「我厌恶你。赈济的裂痕不会因为今晚一张嘴就消失。正剧里的事，我照旧办。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_jealous",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把短匕在指尖转了一圈，忽然开口。\n「镇东头那个白袍金发，还有铁砧窖后门那个。纯血精灵都一个样，开口就脏。」\n她没看你，只看刀刃。\n「以后要是多人，先让她们跪着互相把腿张开。谁先破处，我盯着。百合的舌头，也由我数。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_beam",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "盐仓的梁上落满灰。她像猫一样蹲着，一动不动。\n「你睡。马库斯的靴子声我认得。」\n防风灯把她的耳尖缺口照得很清楚。\n「死斗场里没人替我守夜。今晚反过来。别谢。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_oil",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她把松节油倒在麻布上，一寸寸擦过刃面。\n「油味盖过盐味。有人进门会先闻见刀，再看见我。」\n她吹干布边，把匕插入鞘。\n「老板若嫌味道冲，明儿我换无味的蜡。」",
+   "next": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": "bolin",
+   "kind": "npc",
+   "name": "博林·铁账",
+   "age": 86,
+   "ancestry": "dwarf",
+   "appearance": "dwarf",
+   "sex": "male",
+   "abilities": {
+    "str": 14,
+    "dex": 8,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 12
+   },
+   "hp": 14,
+   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
+  }
+ ],
+ "shops": [
+  {
+   "id": "bolin_anvil",
+   "name": "铁砧窖账桌",
+   "keeper": "bolin",
+   "faction": "ashgold",
+   "stock": [
+    {
+     "item": "potion_healing",
+     "count": 4
+    },
+    {
+     "item": "black_cloak",
+     "count": 1,
+     "price": 18
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "black_cloak",
+   "name": "暗灰斗篷",
+   "description": "黑市剪裁的厚斗篷，能挡灰桦镇的冷雨。",
+   "value": 12
+  }
+ ],
+ "art_slots": []
+}
