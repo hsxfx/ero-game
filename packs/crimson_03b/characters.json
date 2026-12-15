@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -356,9 +356,9 @@
    ]
   },
   {
-   "id": "npc_3be42fad",
+   "id": "caspar",
    "kind": "npc",
-   "name": "卡斯帕·文森",
+   "name": "卡斯帕线",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -377,7 +377,7 @@
   {
    "id": "npc_ef9d8fa0",
    "kind": "npc",
-   "name": "流亡秘术师·莫德雷",
+   "name": "莫德雷",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -434,7 +434,7 @@
   {
    "id": "npc_ea0b4cb3",
    "kind": "npc",
-   "name": "矮人重弩队长·格鲁姆",
+   "name": "格鲁姆",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -448,7 +448,7 @@
    },
    "hp": 8,
    "ac": 11,
-   "sex": "male"
+   "sex": "female"
   },
   {
    "id": "npc_7f3a281d",
@@ -472,7 +472,7 @@
   {
    "id": "npc_6cf8b95c",
    "kind": "npc",
-   "name": "矮人随行军医·老铁锤",
+   "name": "老铁锤",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -486,10 +486,10 @@
    },
    "hp": 8,
    "ac": 11,
-   "sex": "male"
+   "sex": "female"
   },
   {
-   "id": "npc_15a4d5c3",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林·铁账",
    "age": 28,
@@ -508,28 +508,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_8357821a",
+   "id": "horn",
    "kind": "npc",
-   "name": "黑骑队正·霍恩",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_c7a5d581",
-   "kind": "npc",
-   "name": "卡斯帕线",
+   "name": "霍恩",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

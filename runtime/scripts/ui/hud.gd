@@ -23,6 +23,8 @@ enum Layout { WIDE, MEDIUM, NARROW }
 
 const SEP := 12
 const BUTTON_W := 64
+const PC_FACE := 32
+const COMP_FACE := 32
 
 var state: GameState
 var layout := Layout.WIDE
@@ -43,16 +45,16 @@ func _init() -> void:
 	offset_top = 8
 	add_theme_stylebox_override("panel", UiKit.style(Color("#2b1d38e0"), 10, Color("#4a3560"), 8))
 	_actions = [["角色", open_sheet], ["背包", open_inventory], ["队伍", open_party], ["日志", open_journal], ["百科", open_wiki], ["存档", save_pressed], ["读档", load_pressed], ["同步", sync_pressed], ["设置", settings_pressed], ["菜单", menu_pressed]]
-	var v := UiKit.vbox(6)
+	var v := UiKit.vbox(4)
 	add_child(v)
 	_top = UiKit.hbox(SEP)
 	v.add_child(_top)
 	_status = HFlowContainer.new()
 	_status.add_theme_constant_override("h_separation", SEP)
-	_status.add_theme_constant_override("v_separation", 4)
+	_status.add_theme_constant_override("v_separation", 2)
 	_top.add_child(_status)
 	_party = HFlowContainer.new()
-	_party.add_theme_constant_override("h_separation", 4)
+	_party.add_theme_constant_override("h_separation", 8)
 	_party.add_theme_constant_override("v_separation", 4)
 	_party.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_top.add_child(_party)
@@ -73,7 +75,7 @@ func _init() -> void:
 	pm.id_pressed.connect(func(id: int): (_actions[id][1] as Signal).emit())
 	_top.add_child(_more)
 	_party_row = HFlowContainer.new()
-	_party_row.add_theme_constant_override("h_separation", 4)
+	_party_row.add_theme_constant_override("h_separation", 8)
 	_party_row.add_theme_constant_override("v_separation", 4)
 	v.add_child(_party_row)
 	# Flow rows report a smaller minimum height once they get wider; follow it down.
@@ -120,7 +122,7 @@ func _apply_layout() -> void:
 	var inner := (size.x if size.x > 0 else get_viewport_rect().size.x - 16) - pad
 	_fill_party(false)
 	var status_w := _row_width(_status, SEP)
-	var want := pick_layout(inner, status_w, _row_width(_party, 4), _row_width(_buttons, 6))
+	var want := pick_layout(inner, status_w, _row_width(_party, 8), _row_width(_buttons, 6))
 	layout = want
 	_buttons.visible = want != Layout.NARROW
 	_more.visible = want == Layout.NARROW
@@ -131,7 +133,7 @@ func _apply_layout() -> void:
 	_status.custom_minimum_size.x = status_w if want != Layout.NARROW else 0.0
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_party.visible = want == Layout.WIDE
-	_party.custom_minimum_size.x = _row_width(_party, 4) if want == Layout.WIDE else 0.0
+	_party.custom_minimum_size.x = _row_width(_party, 8) if want == Layout.WIDE else 0.0
 	_shrink.call_deferred()
 
 
@@ -148,7 +150,12 @@ func refresh() -> void:
 	var pc := state.pc()
 	var pk := state.pack
 	UiKit.clear(_status)
-	_status.add_child(UiKit.label(pc.name, 15, UiKit.ACCENT_2))
+	var id_row := UiKit.hbox(8)
+	id_row.add_child(UiKit.avatar(pk, pc.id, PC_FACE))
+	var nm := UiKit.label(pc.name, 15, UiKit.ACCENT_2)
+	nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	id_row.add_child(nm)
+	_status.add_child(id_row)
 	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "生命值"))
 	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "魅惑（魅力检定 +%d）" % pc.charm_bonus()))
 	_status.add_child(UiKit.stat_chip(pk, "stamina", "%d/%d" % [pc.stamina, pc.stamina_max], UiKit.TEXT, "体力"))
@@ -181,13 +188,19 @@ func _fill_party(cycle: bool, target: Container = null) -> void:
 		var short_name: String = c.name.split(" ")[0]
 		var cur: String = state.companion_modes.get(c.id, "follow")
 		if cycle:
-			var b := UiKit.button("%s·%s" % [short_name, Zh.mode(cur)], func(): state.set_mode(c.id, Combat.MODES[(Combat.MODES.find(cur) + 1) % Combat.MODES.size()]))
+			var row := UiKit.hbox(4)
+			row.add_child(UiKit.avatar(state.pack, c.id, 24))
+			var b := UiKit.button("%s·%s" % [short_name, Zh.mode(cur).substr(0, 1)], func(): state.set_mode(c.id, Combat.MODES[(Combat.MODES.find(cur) + 1) % Combat.MODES.size()]))
 			b.tooltip_text = "点按切换%s的行动方式" % short_name
-			b.custom_minimum_size = Vector2(96, UiKit.tap_h())
-			into.add_child(b)
+			b.custom_minimum_size = Vector2(68, UiKit.tap_h(32))
+			row.add_child(b)
+			into.add_child(row)
 			continue
-		var group := UiKit.hbox(4)
-		group.add_child(UiKit.label(" %s:" % short_name, 14, UiKit.ACCENT_2))
+		var group := UiKit.hbox(8)
+		group.add_child(UiKit.avatar(state.pack, c.id, COMP_FACE))
+		var tag := UiKit.label("%s:" % short_name, 14, UiKit.ACCENT_2)
+		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		group.add_child(tag)
 		for m in Combat.MODES:
 			var b := UiKit.button(Zh.mode(m).substr(0, 1), func(): state.set_mode(c.id, m))
 			b.tooltip_text = Zh.mode(m)

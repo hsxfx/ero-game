@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -358,7 +358,26 @@
   {
    "id": "npc_e29f4f38",
    "kind": "npc",
-   "name": "北坡税官·罗德",
+   "name": "罗德",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "horn",
+   "kind": "npc",
+   "name": "霍恩",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -375,28 +394,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_8357821a",
+   "id": "marcus",
    "kind": "npc",
-   "name": "黑骑队正·霍恩",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_8ad1f480",
-   "kind": "npc",
-   "name": "老脚夫·马库斯",
+   "name": "马库斯",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -451,9 +451,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_3be42fad",
+   "id": "caspar",
    "kind": "npc",
-   "name": "卡斯帕·文森",
+   "name": "卡斯帕线",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -508,9 +508,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_bab0c7fd",
+   "id": "malaco",
    "kind": "npc",
-   "name": "审判官·马拉科",
+   "name": "马拉科",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -565,7 +565,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_374e98b1",
+   "id": "karen",
    "kind": "npc",
    "name": "凯伦·断枝",
    "age": 28,
@@ -584,7 +584,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_15a4d5c3",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林·铁账",
    "age": 28,
@@ -639,44 +639,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "female"
-  },
-  {
-   "id": "npc_c7a5d581",
-   "kind": "npc",
-   "name": "卡斯帕线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "bolin",
-   "kind": "npc",
-   "name": "博林·铁账",
-   "age": 86,
-   "ancestry": "dwarf",
-   "appearance": "dwarf",
-   "sex": "male",
-   "abilities": {
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 12
-   },
-   "hp": 14,
-   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
  ]
 }

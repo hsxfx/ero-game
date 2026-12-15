@@ -4,6 +4,7 @@
    "type": "dialogue",
    "text": "第二幕中：圣辉静室与圣女初次破戒",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_start",
    "next": "s_0002",
    "effects": [
@@ -18,218 +19,587 @@
   },
   {
    "type": "dialogue",
-   "text": "（中）\n圣辉静室与圣女初次破戒",
+   "text": "（中）",
    "background": "road.scene_bg",
-   "speaker": "npc_88ae4362",
+   "presentation": "narration",
    "id": "s_0002",
    "next": "s_0003"
   },
   {
    "type": "dialogue",
-   "text": "第一场：月辉静室的孤灯与不速之客",
+   "text": "圣辉静室与圣女初次破戒",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0003",
    "next": "s_0004"
   },
   {
    "type": "dialogue",
-   "text": "（深夜。月辉圣殿高塔深处，圣辉静室。窗外远处翡翠回廊的林缘泛着暗红火光，浓烟顺着夜风掠过银藤缠绕的雕花窗棂。室内只有祭坛上三盏月华长明灯亮着冷白的光。塞勒涅·月语独自跪在白玉祭坛前，暖蜜金色的波浪长发垂落肩头，身上那袭如雾如烟的非人月华蝉翼纱精灵圣袍纤尘不染。她合十的指尖微微发凉，浅紫色的眼眸却频频望向紧闭的白玉门。）",
+   "text": "第一场：月辉静室的孤灯与不速之客",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0004",
    "next": "s_0005"
   },
   {
    "type": "dialogue",
-   "text": "（声音轻得像月光落进冷水，带着强压的焦灼）\n\"……月辉在上的圣母，请庇佑翡翠回廊的林缘，平息断枝血盟的怒火，护佑每一个流离失所的生灵。也请……护佑莉莉安平安回到静室。\"",
+   "text": "（深夜。月辉圣殿高塔深处，圣辉静室。窗外远处翡翠回廊的林缘泛着暗红火光，浓烟顺着夜风掠过银藤缠绕的雕花窗棂。室内只有祭坛上三盏月华长明灯亮着冷白的光。",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0005",
    "next": "s_0006"
   },
   {
    "type": "dialogue",
-   "text": "（门外传来沉闷的钟声——亥时三刻，距离子时只剩不到半个时辰。塞勒涅的睫毛轻轻一颤，正要起身。）",
+   "text": "塞勒涅·月语独自跪在白玉祭坛前，暖蜜金色的波浪长发垂落肩头，身上那袭如雾如烟的非人月华蝉翼纱精灵圣袍纤尘不染。她合十的指尖微微发凉，浅紫色的眼眸却频频望向紧闭的白玉门。）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0006",
    "next": "s_0007"
   },
   {
    "type": "dialogue",
-   "text": "（自语般低声呢喃）\n\"这么晚了，南翼药房离这里不过两段回廊……莉莉安从来不会误了晚祷的时辰。难道法尔肯长老的戒严令连圣殿侍女都拦下来了？\"",
+   "text": "（声音轻得像月光落进冷水，带着强压的焦灼）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0007",
    "next": "s_0008"
   },
   {
    "type": "dialogue",
-   "text": "（就在她指尖刚触到祭坛边缘的瞬间，窗外银藤深处极轻地响了一声——像夜枭收拢翅膀，又像匕首归鞘的微不可闻的轻擦。紧接着，静室那扇本该由两道月辉银锁封死的白玉门，竟毫无征兆地\"咔哒\"一声，向内缓缓推开。）",
+   "text": "\"……月辉在上的圣母，请庇佑翡翠回廊的林缘，平息断枝血盟的怒火，护佑每一个流离失所的生灵。也请……护佑莉莉安平安回到静室。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0008",
    "next": "s_0009"
   },
   {
    "type": "dialogue",
-   "text": "（门缝里先涌进来的不是圣林的草木清香，而是一股混杂着焦烟、冷汗、廉价麦酒与铁锈味的市井浊气。一个一百多公斤、暗红短发、裹着发灰磨边粗布厚外套的魁梧胖子，微微喘着粗气，一步跨过了连圣殿男祭司都不得擅入的白玉门槛。）",
+   "text": "（门外传来沉闷的钟声——亥时三刻，距离子时只剩不到半个时辰。塞勒涅的睫毛轻轻一颤，正要起身。）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0009",
    "next": "s_0010"
   },
   {
    "type": "dialogue",
-   "text": "（猛地起身，浅紫双眸瞬间睁大，月华圣袍的袖摆在冷风里轻轻一荡）\n\"……巴伦·霍格？！你怎么进来的？这里是月辉圣殿的圣辉静室，外围有长老会的巡林卫重重封锁，你一个人类——\"",
+   "text": "（自语般低声呢喃）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0010",
    "next": "s_0011"
   },
   {
    "type": "dialogue",
-   "text": "（反手合上白玉门，顺手把门闩轻轻推死，呼出一口白气，圆润油滑的脸上挂着一点漫不经心的疲惫，唯独那双眼睛冷得像结了冰的死水）\n\"巡林卫？哦，圣女大人说的是楼下那几个提着银灯、光顾着往星露秘库那边看火光的金发老爷兵吧？不好意思，他们看热闹看得太入神，没注意墙根底下多了个喘气声比风箱还响的胖子。\"",
+   "text": "\"这么晚了，南翼药房离这里不过两段回廊……莉莉安从来不会误了晚祷的时辰。难道法尔肯长老的戒严令连圣殿侍女都拦下来了？\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0011",
    "next": "s_0012"
   },
   {
    "type": "dialogue",
-   "text": "（退后半步，脊背抵住冰凉的白玉祭坛，声音骤然冷了下来，带着纯血精灵骨子里的戒备与清贵）\n\"你私闯圣殿禁地，还敢在戒严之夜潜入圣林。巴伦，灰桦镇粮仓的事我尚未向圣殿禀报，是念在边民性命攸关，不愿在此时招惹绯红教廷的审判官。你现在立刻从哪来回哪去，我可以当作没见过你。\"",
+   "text": "（就在她指尖刚触到祭坛边缘的瞬间，窗外银藤深处极轻地响了一声——像夜枭收拢翅膀，又像匕首归鞘的微不可闻的轻擦。",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0012",
    "next": "s_0013"
   },
   {
    "type": "dialogue",
-   "text": "（慢悠悠地往祭坛走了两步，沉重的靴底踩在洁白无瑕的月纹地砖上，留下一串沾着泥灰与焦炭的暗色鞋印）\n\"当作没见过我？圣女大人，您这张嘴还真是一如既往地仁慈。可惜啊，今晚外面烧的是苍白长老会的星露秘库，您以为三长老法尔肯下令封锁圣殿，真是为了保护您不被断枝血盟伤着？\"",
+   "text": "紧接着，静室那扇本该由两道月辉银锁封死的白玉门，竟毫无征兆地\"咔哒\"一声，向内缓缓推开。）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0013",
    "next": "s_0014"
   },
   {
    "type": "dialogue",
-   "text": "（眉心微蹙，指尖无意识攥紧了圣袍袖口）\n\"秘库遇袭，长老会封锁圣殿以防奸细潜入，本就是战时旧例。倒是你——你身上的烟灰味还没散尽。断枝血盟突袭秘库，是不是你在背后动了手脚？\"",
+   "text": "（门缝里先涌进来的不是圣林的草木清香，而是一股混杂着焦烟、冷汗、廉价麦酒与铁锈味的市井浊气。",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0014",
    "next": "s_0015"
   },
   {
    "type": "dialogue",
-   "text": "（低笑一声，笑声闷在肥厚的胸腔里，听着既市井又让人脊背发寒）\n\"我？我一个在灰桦镇扛货箱的底层胖子，哪有本事使唤那群恨不得把人类剥皮抽筋的金发疯子？我顶多是顺手把秘库换防的时辰，漏给了一个爱喝酒的灰金商队伙计罢了。\"",
+   "text": "一个一百多公斤、暗红短发、裹着发灰磨边粗布厚外套的魁梧胖子，微微喘着粗气，一步跨过了连圣殿男祭司都不得擅入的白玉门槛。）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0015",
    "next": "s_0016"
   },
   {
    "type": "dialogue",
-   "text": "（脸色微白，温婉的眸光第一次燃起清晰的怒意）\n\"你疯了！星露秘库失火，断枝血盟与长老会一旦彻底撕破脸，翡翠回廊的边民和年轻巡林卫会死多少人，你算过吗？！\"",
+   "text": "（猛地起身，浅紫双眸瞬间睁大，月华圣袍的袖摆在冷风里轻轻一荡）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0016",
    "next": "s_0017"
   },
   {
    "type": "dialogue",
-   "text": "（停在祭坛三步之外，微微歪头，眼神扫过她洁白得近乎刺眼的衣摆，又落回她因动怒而微微泛红的眼尾）\n\"我算账从来只算自己人的命，不算高台上那帮老爷的体面。不过，圣女大人，您既然这么关心死多少人——您不妨先算算，您那位叫莉莉安的小侍女，还有从灰桦镇逃进林缘避难棚的那三十七个知情边民，今晚还能活过几个时辰。\"",
+   "text": "\"……巴伦·霍格？！你怎么进来的？这里是月辉圣殿的圣辉静室，外围有长老会的巡林卫重重封锁，你一个人类——\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0017",
    "next": "s_0018"
   },
   {
    "type": "dialogue",
-   "text": "（静室里的空气仿佛骤然抽干。长明灯的火苗猛地晃了一下。）",
+   "text": "（反手合上白玉门，顺手把门闩轻轻推死，呼出一口白气，圆润油滑的脸上挂着一点漫不经心的疲惫，唯独那双眼睛冷得像结了冰的死水）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0018",
    "next": "s_0019"
   },
   {
    "type": "dialogue",
-   "text": "（呼吸一滞，声音绷得极紧）\n\"……你说什么？莉莉安怎么了？她只是去南翼药房给避难棚的伤民取安神草药！\"",
+   "text": "\"巡林卫？哦，圣女大人说的是楼下那几个提着银灯、光顾着往星露秘库那边看火光的金发老爷兵吧？",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "spoken",
+   "speaker": "pc_default",
    "id": "s_0019",
    "next": "s_0020"
   },
   {
    "type": "dialogue",
-   "text": "（没有急着回答，而是慢条斯理地从粗布外套内袋里掏出三样东西，一一拍在洁白圣洁的月辉祭坛上——\"啪！\"第一声，是一卷边缘沾着血迹的漆黑羊皮纸；\"啪！\"第二声，是一枚已被撕开、却还完整保留着苍白长老会三枝银叶徽记的暗红火漆密令；\"啪！\"第三声，是一份墨迹簇新、用精灵王庭正式羊皮纸誊写得工工整整的文书）\n\"您的好侍女没去成南翼药房。半个时辰前，她撞见了三长老法尔肯的心腹管事正在往避难棚的水井边搬运火油桶。小姑娘腿脚倒挺快，逃出来的时候还想往圣殿高塔报信，结果被苍白暗卫堵在了西侧枯井旁的废磨坊里。\"",
+   "text": "不好意思，他们看热闹看得太入神，没注意墙根底下多了个喘气声比风箱还响的胖子。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
    "id": "s_0020",
    "next": "s_0021"
   },
   {
    "type": "dialogue",
-   "text": "（猛地俯身去抓那枚火漆密令，修长纤细、常年只触碰经卷与药草的手指竟微微发抖）\n\"不可能……法尔肯长老虽然偏执守旧，但他也是在月辉圣母座前立过誓的纯血长老！避难棚里全是从灰桦镇逃过来的老弱妇孺，他们连毒粮账本的影子都没见过，长老会怎么可能——\"",
+   "text": "（退后半步，脊背抵住冰凉的白玉祭坛，声音骤然冷了下来，带着纯血精灵骨子里的戒备与清贵）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0021",
    "next": "s_0022"
   },
   {
    "type": "dialogue",
-   "text": "（伸出一根粗短、指节带着旧茧的手指，轻轻按住那张漆黑的羊皮地图，声音平淡得像在报菜价）\n\"因为他们见过灰桦镇私仓里那批印着月辉圣殿徽记的霉粮袋。圣女大人，秘库被断枝血盟烧了，长老会原本还能瞒天过海的亏空账本彻底遮不住了。大长老奥瑞利安远在王庭，法尔肯作为边境主事，要在明天天亮前把所有可能把脏水泼到他头上的活口清理干净。您自己看密令第三行——白纸黑字，三枝银叶火漆，写得清清楚楚。\"",
+   "text": "\"你私闯圣殿禁地，还敢在戒严之夜潜入圣林。巴伦，灰桦镇粮仓的事我尚未向圣殿禀报，是念在边民性命攸关，不愿在此时招惹绯红教廷的审判官。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0022",
    "next": "s_0023"
   },
   {
    "type": "dialogue",
-   "text": "（塞勒涅颤抖着展开那份火漆密令。月华灯光照在她苍白如玉的侧脸上，那双浅紫色的眸子一行行扫过上面优雅却冰冷的精灵花体字——\"子时正，焚毁西林避难棚，凡知晓灰桦粮仓事者，无论人族半精灵或圣殿杂役，一律以‘勾结断枝叛匪纵火’之名格杀勿论，侍女莉莉安同罪处决，毋留遗患。\"）",
+   "text": "你现在立刻从哪来回哪去，我可以当作没见过你。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0023",
    "next": "s_0024"
   },
   {
    "type": "dialogue",
-   "text": "（指尖失力，密令边缘擦过祭坛发出沙沙轻响，她的声音里透出一丝难以置信的震颤）\n\"……‘勾结断枝叛匪纵火’……‘侍女莉莉安同罪处决’……他竟然连莉莉安都不放过！莉莉安才十七岁，她只是替我抄过两页赈济名册，她什么都不知道！\"",
+   "text": "（慢悠悠地往祭坛走了两步，沉重的靴底踩在洁白无瑕的月纹地砖上，留下一串沾着泥灰与焦炭的暗色鞋印）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0024",
    "next": "s_0025"
   },
   {
    "type": "dialogue",
-   "text": "（窗外银藤阴影里，极轻地传来两下短促的叩击声——那是薇拉·灰烬在窗外传来的暗语信号。巴伦眼皮都没抬一下，只微微侧耳听了一瞬。）",
+   "text": "\"当作没见过我？圣女大人，您这张嘴还真是一如既往地仁慈。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
    "id": "s_0025",
    "next": "s_0026"
   },
   {
    "type": "dialogue",
-   "text": "（嘴角扯出一抹毫无温度的弧度）\n\"窗外替我盯梢的小姑娘刚递了信。苍白暗卫一共两队，十二个人，已经过了西林第二道岗哨。废磨坊那边留了四个人看守您的宝贝侍女，另外八个人正在往避难棚合围。他们接到的死命令是子时动刀——离现在，大概还有两盏茶的工夫。\"",
+   "text": "可惜啊，今晚外面烧的是苍白长老会的星露秘库，您以为三长老法尔肯下令封锁圣殿，真是为了保护您不被断枝血盟伤着？\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
    "id": "s_0026",
    "next": "s_0027"
   },
   {
    "type": "dialogue",
-   "text": "（猛地抬头，眼底的震惊在极短时间内化作一种决绝的凛然，她一把抓起祭坛旁的月辉银铃与圣女权杖，转身便朝白玉门快步冲去）\n\"让开！巴伦·霍格，你既然知道他们在哪里，就别挡着门！我身为月辉圣殿女祝祭，只要我亲自出面亮明圣女身份、敲响月辉警钟，巡林卫和圣殿护卫绝不敢听从法尔肯的私令！我现在就去废磨坊和避难棚，绝不会让他们动莉莉安一根手指！\"",
+   "text": "（眉心微蹙，指尖无意识攥紧了圣袍袖口）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0027",
    "next": "s_0028"
   },
   {
    "type": "dialogue",
-   "text": "（她迈步极快，蝉翼纱圣袍带起一阵微冷的月华香风，眼看指尖就要够到白玉门的门闩。然而，一只宽厚、粗糙、沉重得像铁钳般的手掌，却先一步稳稳按在了白玉门板上，将她所有的去路堵得严严实实。）",
+   "text": "\"秘库遇袭，长老会封锁圣殿以防奸细潜入，本就是战时旧例。倒是你——你身上的烟灰味还没散尽。断枝血盟突袭秘库，是不是你在背后动了手脚？\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
    "id": "s_0028",
    "next": "s_0029"
   },
   {
    "type": "dialogue",
-   "text": "（纹丝不动地堵在门前，一百多公斤的身躯像一堵毫无缝隙的暗色肉墙，低头俯视着因急怒而胸口微微起伏的金发圣女）\n\"圣女大人，您这一脚踏出去，救不了莉莉安，也救不了那三十七个边民。您只会帮法尔肯省下一笔大麻烦。\"",
+   "text": "（低笑一声，笑声闷在肥厚的胸腔里，听着既市井又让人脊背发寒）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0029",
+   "next": "s_0030"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我？我一个在灰桦镇扛货箱的底层胖子，哪有本事使唤那群恨不得把人类剥皮抽筋的金发疯子？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0030",
    "next": "s_0031"
+  },
+  {
+   "type": "dialogue",
+   "text": "我顶多是顺手把秘库换防的时辰，漏给了一个爱喝酒的灰金商队伙计罢了。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0031",
+   "next": "s_0032"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色微白，温婉的眸光第一次燃起清晰的怒意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0032",
+   "next": "s_0033"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"你疯了！星露秘库失火，断枝血盟与长老会一旦彻底撕破脸，翡翠回廊的边民和年轻巡林卫会死多少人，你算过吗？！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0033",
+   "next": "s_0034"
+  },
+  {
+   "type": "dialogue",
+   "text": "（停在祭坛三步之外，微微歪头，眼神扫过她洁白得近乎刺眼的衣摆，又落回她因动怒而微微泛红的眼尾）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0034",
+   "next": "s_0035"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我算账从来只算自己人的命，不算高台上那帮老爷的体面。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0035",
+   "next": "s_0036"
+  },
+  {
+   "type": "dialogue",
+   "text": "不过，圣女大人，您既然这么关心死多少人——您不妨先算算，您那位叫莉莉安的小侍女，还有从灰桦镇逃进林缘避难棚的那三十七个知情边民，今晚还能活过几个",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0036",
+   "next": "s_0037"
+  },
+  {
+   "type": "dialogue",
+   "text": "时辰。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0037",
+   "next": "s_0038"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0038",
+   "next": "s_0039"
+  },
+  {
+   "type": "dialogue",
+   "text": "（静室里的空气仿佛骤然抽干。长明灯的火苗猛地晃了一下。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0039",
+   "next": "s_0040"
+  },
+  {
+   "type": "dialogue",
+   "text": "（呼吸一滞，声音绷得极紧）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0040",
+   "next": "s_0041"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……你说什么？莉莉安怎么了？她只是去南翼药房给避难棚的伤民取安神草药！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0041",
+   "next": "s_0042"
+  },
+  {
+   "type": "dialogue",
+   "text": "（没有急着回答，而是慢条斯理地从粗布外套内袋里掏出三样东西，一一拍在洁白圣洁的月辉祭坛上——\"啪！\"第一声，是一卷边缘沾着血迹的漆黑羊皮纸；\"啪！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0042",
+   "next": "s_0043"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"第二声，是一枚已被撕开、却还完整保留着苍白长老会三枝银叶徽记的暗红火漆密令；\"啪！\"第三声，是一份墨迹簇新、用精灵王庭正式羊皮纸誊写得工工整整的文书）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0043",
+   "next": "s_0044"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"您的好侍女没去成南翼药房。半个时辰前，她撞见了三长老法尔肯的心腹管事正在往避难棚的水井边搬运火油桶。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0044",
+   "next": "s_0045"
+  },
+  {
+   "type": "dialogue",
+   "text": "小姑娘腿脚倒挺快，逃出来的时候还想往圣殿高塔报信，结果被苍白暗卫堵在了西侧枯井旁的废磨坊里。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0045",
+   "next": "s_0046"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地俯身去抓那枚火漆密令，修长纤细、常年只触碰经卷与药草的手指竟微微发抖）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0046",
+   "next": "s_0047"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"不可能……法尔肯长老虽然偏执守旧，但他也是在月辉圣母座前立过誓的纯血长老！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0047",
+   "next": "s_0048"
+  },
+  {
+   "type": "dialogue",
+   "text": "避难棚里全是从灰桦镇逃过来的老弱妇孺，他们连毒粮账本的影子都没见过，长老会怎么可能——\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0048",
+   "next": "s_0049"
+  },
+  {
+   "type": "dialogue",
+   "text": "（伸出一根粗短、指节带着旧茧的手指，轻轻按住那张漆黑的羊皮地图，声音平淡得像在报菜价）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0049",
+   "next": "s_0050"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"因为他们见过灰桦镇私仓里那批印着月辉圣殿徽记的霉粮袋。圣女大人，秘库被断枝血盟烧了，长老会原本还能瞒天过海的亏空账本彻底遮不住了。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0050",
+   "next": "s_0051"
+  },
+  {
+   "type": "dialogue",
+   "text": "大长老奥瑞利安远在王庭，法尔肯作为边境主事，要在明天天亮前把所有可能把脏水泼到他头上的活口清理干净。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0051",
+   "next": "s_0052"
+  },
+  {
+   "type": "dialogue",
+   "text": "您自己看密令第三行——白纸黑字，三枝银叶火漆，写得清清楚楚。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0052",
+   "next": "s_0053"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅颤抖着展开那份火漆密令。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0053",
+   "next": "s_0054"
+  },
+  {
+   "type": "dialogue",
+   "text": "月华灯光照在她苍白如玉的侧脸上，那双浅紫色的眸子一行行扫过上面优雅却冰冷的精灵花体字——\"子时正，焚毁西林避难棚，凡知晓灰桦粮仓事者，无论人族半精灵或圣殿杂役，一律以‘勾结断枝叛匪",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0054",
+   "next": "s_0055"
+  },
+  {
+   "type": "dialogue",
+   "text": "纵火’之名格杀勿论，侍女莉莉安同罪处决，毋留遗患。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0055",
+   "next": "s_0056"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0056",
+   "next": "s_0057"
+  },
+  {
+   "type": "dialogue",
+   "text": "（指尖失力，密令边缘擦过祭坛发出沙沙轻响，她的声音里透出一丝难以置信的震颤）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0057",
+   "next": "s_0058"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……‘勾结断枝叛匪纵火’……‘侍女莉莉安同罪处决’……他竟然连莉莉安都不放过！莉莉安才十七岁，她只是替我抄过两页赈济名册，她什么都不知道！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0058",
+   "next": "s_0059"
+  },
+  {
+   "type": "dialogue",
+   "text": "（窗外银藤阴影里，极轻地传来两下短促的叩击声——那是薇拉·灰烬在窗外传来的暗语信号。巴伦眼皮都没抬一下，只微微侧耳听了一瞬。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0059",
+   "next": "s_0060"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角扯出一抹毫无温度的弧度）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0060",
+   "next": "s_0061"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"窗外替我盯梢的小姑娘刚递了信。苍白暗卫一共两队，十二个人，已经过了西林第二道岗哨。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0061",
+   "next": "s_0062"
+  },
+  {
+   "type": "dialogue",
+   "text": "废磨坊那边留了四个人看守您的宝贝侍女，另外八个人正在往避难棚合围。他们接到的死命令是子时动刀——离现在，大概还有两盏茶的工夫。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0062",
+   "next": "s_0063"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地抬头，眼底的震惊在极短时间内化作一种决绝的凛然，她一把抓起祭坛旁的月辉银铃与圣女权杖，转身便朝白玉门快步冲去）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0063",
+   "next": "s_0064"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"让开！巴伦·霍格，你既然知道他们在哪里，就别挡着门！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0064",
+   "next": "s_0065"
+  },
+  {
+   "type": "dialogue",
+   "text": "我身为月辉圣殿女祝祭，只要我亲自出面亮明圣女身份、敲响月辉警钟，巡林卫和圣殿护卫绝不敢听从法尔肯的私令！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0065",
+   "next": "s_0066"
+  },
+  {
+   "type": "dialogue",
+   "text": "我现在就去废磨坊和避难棚，绝不会让他们动莉莉安一根手指！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0066",
+   "next": "s_0067"
+  },
+  {
+   "type": "dialogue",
+   "text": "（她迈步极快，蝉翼纱圣袍带起一阵微冷的月华香风，眼看指尖就要够到白玉门的门闩。然而，一只宽厚、粗糙、沉重得像铁钳般的手掌，却先一步稳稳按在了白玉门板上，将她所有的去路堵得严严实实。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0067",
+   "next": "s_0068"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0068",
+   "next": "s_0069"
+  },
+  {
+   "type": "dialogue",
+   "text": "（纹丝不动地堵在门前，一百多公斤的身躯像一堵毫无缝隙的暗色肉墙，低头俯视着因急怒而胸口微微起伏的金发圣女）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0069",
+   "next": "s_0070"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人，您这一脚踏出去，救不了莉莉安，也救不了那三十七个边民。您只会帮法尔肯省下一笔大麻烦。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0070",
+   "next": "s_0072"
   },
   {
    "type": "dialogue",
@@ -237,158 +607,414 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_32_a",
+     "id": "opt_73_a",
      "text": "继续",
-     "next": "s_0032"
+     "next": "s_0073"
     }
    ],
-   "id": "s_0031"
+   "id": "s_0072"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0030",
-   "id": "s_0032",
+   "next": "s_0071",
+   "id": "s_0073",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_31_a",
+     "flag": "c_72_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0030",
+   "id": "s_0071",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0033"
+   "presentation": "narration",
+   "next": "s_0074"
   },
   {
    "type": "dialogue",
    "text": "第二场：祭坛上的伪证与【低语窥心】剥皮",
    "background": "road.scene_bg",
-   "id": "s_0033",
-   "next": "s_0034"
+   "presentation": "narration",
+   "id": "s_0074",
+   "next": "s_0075"
   },
   {
    "type": "dialogue",
    "text": "（塞勒涅缓缓松开紧贴门板的手，向后退了半步。白玉门在她面前像一块冰冷的墓碑。她猛地转过身，目光如利箭般重新刺向祭坛——直到此刻，她才看清巴伦刚才拍在月辉白玉上的第三份羊皮纸。）",
    "background": "road.scene_bg",
-   "id": "s_0034",
-   "next": "s_0035"
+   "presentation": "narration",
+   "id": "s_0075",
+   "next": "s_0076"
   },
   {
    "type": "dialogue",
-   "text": "（快步回到祭坛前，抓起那份墨迹尚带微凉松烟味的精灵王庭羊皮纸，越往下读，指尖抖得越剧烈，浅紫双眸里瞬间烧起近乎绝望的震怒）\n\"……《月辉圣女塞勒涅·月语亲笔证词》？！‘今夜亥时，余亲眼目睹三长老法尔肯密会断枝血盟游侠使者，私授秘库防卫图，纵火焚毁星露秘库以掩盖历年克扣救济粮与走私魔药之罪’——巴伦·霍格！你这是什么意思？！\"",
+   "text": "（快步回到祭坛前，抓起那份墨迹尚带微凉松烟味的精灵王庭羊皮纸，越往下读，指尖抖得越剧烈，浅紫双眸里瞬间烧起近乎绝望的震怒）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0076",
+   "next": "s_0077"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……《月辉圣女塞勒涅·月语亲笔证词》？！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0035",
-   "next": "s_0036"
+   "id": "s_0077",
+   "next": "s_0078"
   },
   {
    "type": "dialogue",
-   "text": "（慢悠悠转过身，背靠着白玉门板，双手插进粗布外套的口袋里，肥硕的身躯透出一种令人发指的从容）\n\"意思很明白，圣女大人。这份证词，字句我都替您请灰金同盟最懂精灵王庭公文格式的老书吏润色过了，连您平时习惯用的月辉祈福落款都留好了空位。只要您在右下角签上‘塞勒涅·月语’，再把您腰间那枚月辉圣女玉印盖上去——\"",
+   "text": "‘今夜亥时，余亲眼目睹三长老法尔肯密会断枝血盟游侠使者，私授秘库防卫图，纵火焚毁星露秘库以掩盖历年克扣救济粮与走私魔药之罪’——巴伦·霍格！",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0078",
+   "next": "s_0079"
+  },
+  {
+   "type": "dialogue",
+   "text": "你这是什么意思？！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0079",
+   "next": "s_0080"
+  },
+  {
+   "type": "dialogue",
+   "text": "（慢悠悠转过身，背靠着白玉门板，双手插进粗布外套的口袋里，肥硕的身躯透出一种令人发指的从容）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0080",
+   "next": "s_0081"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"意思很明白，圣女大人。这份证词，字句我都替您请灰金同盟最懂精灵王庭公文格式的老书吏润色过了，连您平时习惯用的月辉祈福落款都留好了空位。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0036",
-   "next": "s_0037"
+   "id": "s_0081",
+   "next": "s_0082"
   },
   {
    "type": "dialogue",
-   "text": "（将羊皮纸狠狠拍回祭坛，清冷的嗓音因极度愤怒而微微发颤，却依旧维持着圣女的威严）\n\"荒谬！无耻！法尔肯长老固然贪婪冷血、欲害无辜，可勾结断枝血盟焚毁星露秘库的人分明是你泄露的换防时辰！你现在要我以月辉圣母之名、以我立誓侍奉终生的圣女清白，去签一份彻头彻尾的弥天大谎？！\"",
+   "text": "只要您在右下角签上‘塞勒涅·月语’，再把您腰间那枚月辉圣女玉印盖上去——\"",
    "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0037",
-   "next": "s_0038"
-  },
-  {
-   "type": "dialogue",
-   "text": "（挑了挑眉，嘴角牵起一点讥诮）\n\"哦？您觉得法尔肯没干过纵火，所以构陷他就不算公道？圣女大人，您真要跟我掰扯这个？他今晚烧不烧秘库，他都准备在子时把您的小侍女和三十七个手无寸铁的灰桦镇边民一起烧成灰！您手里那份毒粮名册，真拿去银冠王庭告御状，大长老奥瑞利安有一百种法子把案子拖到明年冬天，拖到所有证人都死于‘风寒’和‘意外’。唯有‘私通断枝血盟、纵火焚毁王国秘库’这条叛国死罪，才能在明天清晨太阳升起之前，把法尔肯死死钉在耻辱柱上，逼得圣殿长老会和巡林卫连夜反水，让他连动一根手指头去灭口的时间都没有！\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0038",
-   "next": "s_0039"
+   "id": "s_0082",
+   "next": "s_0083"
   },
   {
    "type": "dialogue",
-   "text": "（胸口剧烈起伏，暖蜜金色的长发随她激动的呼吸微微散落鬓边，声音里带着刺骨的寒意）\n\"你少在这里混淆是非！你根本不在乎莉莉安的死活，也不在乎灰桦镇那三十七个边民的命！你是在趁火打劫！你从头到尾都只是想借我的手、借月辉圣殿的声望，去扳倒法尔肯、搅乱整个苍白长老会，好让你这个藏在阴沟里的商人渔翁得利！\"",
+   "text": "（将羊皮纸狠狠拍回祭坛，清冷的嗓音因极度愤怒而微微发颤，却依旧维持着圣女的威严）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0083",
+   "next": "s_0084"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"荒谬！无耻！法尔肯长老固然贪婪冷血、欲害无辜，可勾结断枝血盟焚毁星露秘库的人分明是你泄露的换防时辰！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0039",
-   "next": "s_0040"
+   "id": "s_0084",
+   "next": "s_0085"
   },
   {
    "type": "dialogue",
-   "text": "（不闪不避，甚至大大方方地拍了拍自己圆滚滚的肚皮，笑得坦荡又恶劣）\n\"圣女大人终于肯睁开眼看清我是什么货色了？没错，我就是趁火打劫，我就是想把法尔肯按进泥里，顺便替自己在翡翠回廊撕开一条生路。我从没标榜过自己是什么救苦救难的圣人——那是您的活儿，不是我的。\"",
+   "text": "你现在要我以月辉圣母之名、以我立誓侍奉终生的圣女清白，去签一份彻头彻尾的弥天大谎？！\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0085",
+   "next": "s_0086"
+  },
+  {
+   "type": "dialogue",
+   "text": "（挑了挑眉，嘴角牵起一点讥诮）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0086",
+   "next": "s_0087"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"哦？您觉得法尔肯没干过纵火，所以构陷他就不算公道？圣女大人，您真要跟我掰扯这个？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0040",
-   "next": "s_0041"
+   "id": "s_0087",
+   "next": "s_0088"
   },
   {
    "type": "dialogue",
-   "text": "（死死盯着他，眼眶微红却倔强得不肯落泪）\n\"既然如此，你我无话可说！哪怕法尔肯真的要灭口，我也绝不会用谎言去对抗罪恶！月辉圣殿的第一条戒律就是‘口不出妄语，印不落虚词’！一旦我亲手签下伪证，我就和法尔肯、和你一样，成了玷污圣林的罪人！\"",
+   "text": "他今晚烧不烧秘库，他都准备在子时把您的小侍女和三十七个手无寸铁的灰桦镇边民一起烧成灰！",
    "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0041",
-   "next": "s_0042"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眼神骤然一沉，原本挂在脸上的市井油滑一点点褪去，只剩下审视猎物般的冷酷与精准。他一步步走回祭坛前，停在她身侧半步，居高临下地看着她发白的唇）\n\"很好，很有骨气。不愧是整个精灵王国连尘埃都不配落上衣角的金发圣女。那您现在告诉我——不签这份伪证，您打算怎么救莉莉安？\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0042",
-   "next": "s_0043"
+   "id": "s_0088",
+   "next": "s_0089"
   },
   {
    "type": "dialogue",
-   "text": "（咬紧下唇，指尖攥得几乎要嵌进掌心）\n\"我可以……我可以动用圣辉静室的紧急传讯水晶，直接联系王庭的大祭司和艾莉安娜殿下！只要把法尔肯的密令传回王庭——\"",
+   "text": "您手里那份毒粮名册，真拿去银冠王庭告御状，大长老奥瑞利安有一百种法子把案子拖到明年冬天，拖到所有证人都死于‘风寒’和‘意外’。",
    "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0043",
-   "next": "s_0044"
-  },
-  {
-   "type": "dialogue",
-   "text": "（伸手一把按住祭坛角落那枚淡银色的传讯水晶，掌心粗糙的温度瞬间盖住了冰凉的玉石）\n\"传讯水晶？圣女大人，您自己看看水晶底座的灵光。从秘库起火的那一刻起，法尔肯就已经用长老会的禁魔银网罩住了整座月辉圣殿。这玩意儿现在连半句祈祷都传不出三百步。您还有第二招吗？\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0044",
-   "next": "s_0045"
+   "id": "s_0089",
+   "next": "s_0090"
   },
   {
    "type": "dialogue",
-   "text": "（猛地僵住，低头看去——传讯水晶原本流转的柔和月光果然已黯淡如死灰。她的呼吸骤然乱了一拍）\n\"……他连圣殿的传讯法阵都切断了……那我……我可以拿出我的圣女护身符，用我自己的性命作保，亲自去见法尔肯，求他放过莉莉安和那些无辜的边民——\"",
+   "text": "唯有‘私通断枝血盟、纵火焚毁王国秘库’这条叛国死罪，才能在明天清晨太阳升起之前，把法尔肯死死钉在耻辱柱上，逼得圣殿长老会和巡林卫连夜反水，让他连",
    "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0045",
-   "next": "s_0046"
-  },
-  {
-   "type": "dialogue",
-   "text": "（发出一声极轻、却像巴掌一样抽在人心口上的冷笑）\n\"求他？您觉得一个已经把火油桶搬到避难棚井边、把刀架在十七岁小侍女脖子上的老狐狸，会因为您跪下来求饶就收手？他只会笑着接过您的护身符，把您软禁在暗无天日的忏悔塔里，然后照样在子时把废磨坊和避难棚烧个精光。明天早上，他还会亲自端着安神茶来告诉您，说莉莉安不幸死于断枝叛匪的流矢，请圣女节哀。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0046",
-   "next": "s_0047"
+   "id": "s_0090",
+   "next": "s_0091"
   },
   {
    "type": "dialogue",
-   "text": "（身躯微微一晃，手撑住祭坛边缘才稳住重心，声音里第一次透出掩饰不住的破碎感）\n\"……别说了……你闭嘴……\"",
+   "text": "动一根手指头去灭口的时间都没有！",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0091",
+   "next": "s_0092"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0092",
+   "next": "s_0093"
+  },
+  {
+   "type": "dialogue",
+   "text": "（胸口剧烈起伏，暖蜜金色的长发随她激动的呼吸微微散落鬓边，声音里带着刺骨的寒意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0093",
+   "next": "s_0094"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"你少在这里混淆是非！你根本不在乎莉莉安的死活，也不在乎灰桦镇那三十七个边民的命！你是在趁火打劫！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0047",
-   "next": "s_0048"
+   "id": "s_0094",
+   "next": "s_0095"
+  },
+  {
+   "type": "dialogue",
+   "text": "你从头到尾都只是想借我的手、借月辉圣殿的声望，去扳倒法尔肯、搅乱整个苍白长老会，好让你这个藏在阴沟里的商人渔翁得利！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0095",
+   "next": "s_0096"
+  },
+  {
+   "type": "dialogue",
+   "text": "（不闪不避，甚至大大方方地拍了拍自己圆滚滚的肚皮，笑得坦荡又恶劣）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0096",
+   "next": "s_0097"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人终于肯睁开眼看清我是什么货色了？没错，我就是趁火打劫，我就是想把法尔肯按进泥里，顺便替自己在翡翠回廊撕开一条生路。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0097",
+   "next": "s_0098"
+  },
+  {
+   "type": "dialogue",
+   "text": "我从没标榜过自己是什么救苦救难的圣人——那是您的活儿，不是我的。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0098",
+   "next": "s_0099"
+  },
+  {
+   "type": "dialogue",
+   "text": "（死死盯着他，眼眶微红却倔强得不肯落泪）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0099",
+   "next": "s_0100"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"既然如此，你我无话可说！哪怕法尔肯真的要灭口，我也绝不会用谎言去对抗罪恶！月辉圣殿的第一条戒律就是‘口不出妄语，印不落虚词’！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0100",
+   "next": "s_0101"
+  },
+  {
+   "type": "dialogue",
+   "text": "一旦我亲手签下伪证，我就和法尔肯、和你一样，成了玷污圣林的罪人！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0101",
+   "next": "s_0102"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼神骤然一沉，原本挂在脸上的市井油滑一点点褪去，只剩下审视猎物般的冷酷与精准。他一步步走回祭坛前，停在她身侧半步，居高临下地看着她发白的唇）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0102",
+   "next": "s_0103"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"很好，很有骨气。不愧是整个精灵王国连尘埃都不配落上衣角的金发圣女。那您现在告诉我——不签这份伪证，您打算怎么救莉莉安？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0103",
+   "next": "s_0104"
+  },
+  {
+   "type": "dialogue",
+   "text": "（咬紧下唇，指尖攥得几乎要嵌进掌心）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0104",
+   "next": "s_0105"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我可以……我可以动用圣辉静室的紧急传讯水晶，直接联系王庭的大祭司和艾莉安娜殿下！只要把法尔肯的密令传回王庭——\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0105",
+   "next": "s_0106"
+  },
+  {
+   "type": "dialogue",
+   "text": "（伸手一把按住祭坛角落那枚淡银色的传讯水晶，掌心粗糙的温度瞬间盖住了冰凉的玉石）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0106",
+   "next": "s_0107"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"传讯水晶？圣女大人，您自己看看水晶底座的灵光。从秘库起火的那一刻起，法尔肯就已经用长老会的禁魔银网罩住了整座月辉圣殿。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0107",
+   "next": "s_0108"
+  },
+  {
+   "type": "dialogue",
+   "text": "这玩意儿现在连半句祈祷都传不出三百步。您还有第二招吗？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0108",
+   "next": "s_0109"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地僵住，低头看去——传讯水晶原本流转的柔和月光果然已黯淡如死灰。她的呼吸骤然乱了一拍）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0109",
+   "next": "s_0110"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……他连圣殿的传讯法阵都切断了……那我……我可以拿出我的圣女护身符，用我自己的性命作保，亲自去见法尔肯，求他放过莉莉安和那些无辜的边民——\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0110",
+   "next": "s_0111"
+  },
+  {
+   "type": "dialogue",
+   "text": "（发出一声极轻、却像巴掌一样抽在人心口上的冷笑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0111",
+   "next": "s_0112"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"求他？您觉得一个已经把火油桶搬到避难棚井边、把刀架在十七岁小侍女脖子上的老狐狸，会因为您跪下来求饶就收手？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0112",
+   "next": "s_0113"
+  },
+  {
+   "type": "dialogue",
+   "text": "他只会笑着接过您的护身符，把您软禁在暗无天日的忏悔塔里，然后照样在子时把废磨坊和避难棚烧个精光。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0113",
+   "next": "s_0114"
+  },
+  {
+   "type": "dialogue",
+   "text": "明天早上，他还会亲自端着安神茶来告诉您，说莉莉安不幸死于断枝叛匪的流矢，请圣女节哀。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0114",
+   "next": "s_0115"
+  },
+  {
+   "type": "dialogue",
+   "text": "（身躯微微一晃，手撑住祭坛边缘才稳住重心，声音里第一次透出掩饰不住的破碎感）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0115",
+   "next": "s_0116"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……别说了……你闭嘴……\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0116",
+   "next": "s_0117"
   },
   {
    "type": "dialogue",
    "text": "（就在她心神剧震、防线出现第一道裂隙的刹那，巴伦眼底深处极暗的灰红幽光悄然一闪。无声无息间，窃自执棋者的权谋邪术顺着静室冰冷的空气悄然蔓延——）",
    "background": "road.scene_bg",
-   "id": "s_0048",
-   "next": "s_0050"
+   "presentation": "narration",
+   "id": "s_0117",
+   "next": "s_0119"
   },
   {
    "type": "dialogue",
@@ -396,47 +1022,50 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_51_a",
+     "id": "opt_120_a",
      "text": "继续",
-     "next": "s_0051"
+     "next": "s_0120"
     }
    ],
-   "id": "s_0050"
+   "id": "s_0119"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0049",
-   "id": "s_0051",
+   "next": "s_0118",
+   "id": "s_0120",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_50_a",
+     "flag": "c_119_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0049",
+   "id": "s_0118",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0052"
+   "presentation": "narration",
+   "next": "s_0121"
   },
   {
    "type": "dialogue",
    "text": "第三场：子时钟声下的三线破戒与初次玷污（核心分支完整展开）",
    "background": "road.scene_bg",
-   "id": "s_0052",
-   "next": "s_0053"
+   "presentation": "narration",
+   "id": "s_0121",
+   "next": "s_0122"
   },
   {
    "type": "dialogue",
    "text": "（静室内死一般寂静。月华长明灯的冷白光芒落在塞勒涅剧烈颤抖的睫毛上，她望着羊皮纸上那团不断扩大的黑墨污渍，仿佛看见自己二十余年洁白无瑕的信仰正在一点点被黑墨吞噬。）",
    "background": "road.scene_bg",
-   "id": "s_0053",
-   "next": "s_0055"
+   "presentation": "narration",
+   "id": "s_0122",
+   "next": "s_0124"
   },
   {
    "type": "dialogue",
@@ -444,33 +1073,34 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_56_a",
+     "id": "opt_125_a",
      "text": "分支 A：【冷酷逼签·以钟声倒数压垮防线】",
-     "next": "s_0056"
+     "next": "s_0125"
     }
    ],
-   "id": "s_0055"
+   "id": "s_0124"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0054",
-   "id": "s_0056",
+   "next": "s_0123",
+   "id": "s_0125",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_55_a",
+     "flag": "c_124_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0054",
+   "id": "s_0123",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0058"
+   "presentation": "narration",
+   "next": "s_0127"
   },
   {
    "type": "dialogue",
@@ -478,33 +1108,34 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_59_a",
+     "id": "opt_128_a",
      "text": "分支 B：【低语攻心·温柔承接她的罪孽诱其沦陷】",
-     "next": "s_0059"
+     "next": "s_0128"
     }
    ],
-   "id": "s_0058"
+   "id": "s_0127"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0057",
-   "id": "s_0059",
+   "next": "s_0126",
+   "id": "s_0128",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_58_a",
+     "flag": "c_127_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0057",
+   "id": "s_0126",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0061"
+   "presentation": "narration",
+   "next": "s_0130"
   },
   {
    "type": "dialogue",
@@ -512,33 +1143,34 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_62_a",
+     "id": "opt_131_a",
      "text": "分支 C：【以退为进·假意转身离去逼她主动拉住衣角求交易】",
-     "next": "s_0062"
+     "next": "s_0131"
     }
    ],
-   "id": "s_0061"
+   "id": "s_0130"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0060",
-   "id": "s_0062",
+   "next": "s_0129",
+   "id": "s_0131",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_61_a",
+     "flag": "c_130_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0060",
+   "id": "s_0129",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0064"
+   "presentation": "narration",
+   "next": "s_0133"
   },
   {
    "type": "dialogue",
@@ -546,163 +1178,363 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_65_a",
+     "id": "opt_134_a",
      "text": "继续",
-     "next": "s_0065"
+     "next": "s_0134"
     }
    ],
-   "id": "s_0064"
+   "id": "s_0133"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0063",
-   "id": "s_0065",
+   "next": "s_0132",
+   "id": "s_0134",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_64_a",
+     "flag": "c_133_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0063",
+   "id": "s_0132",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0066"
+   "presentation": "narration",
+   "next": "s_0135"
   },
   {
    "type": "dialogue",
    "text": "第四场：暗影兑现、共犯泥潭与忠犬醋意",
    "background": "road.scene_bg",
-   "id": "s_0066",
-   "next": "s_0067"
+   "presentation": "narration",
+   "id": "s_0135",
+   "next": "s_0136"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦收好伪证文书，大步走到银藤缠绕的雕花窗棂前，轻轻推开半扇窗扉。冷冽的夜风灌入静室，吹散了些许压抑的墨腥气。他对着漆黑的银藤暗影里，用指甲在石窗台上极有节奏地轻弹了三下——“嗒、嗒、嗒”。）",
+   "text": "（巴伦收好伪证文书，大步走到银藤缠绕的雕花窗棂前，轻轻推开半扇窗扉。冷冽的夜风灌入静室，吹散了些许压抑的墨腥气。",
    "background": "road.scene_bg",
-   "id": "s_0067",
-   "next": "s_0068"
+   "presentation": "narration",
+   "id": "s_0136",
+   "next": "s_0137"
   },
   {
    "type": "dialogue",
-   "text": "（几乎在第三声落下的瞬间，窗外垂落的银藤深处无声无息地浮出一双冷如寒铁的琥珀色眼眸。漆黑兜帽下露出一缕暗哑的灰金色短碎发，以及微尖耳廓上一道凌厉的旧伤缺口——正是早已潜伏多时的半精灵影刃，薇拉·灰烬。）",
+   "text": "他对着漆黑的银藤暗影里，用指甲在石窗台上极有节奏地轻弹了三下——“嗒、嗒、嗒”。）",
    "background": "road.scene_bg",
-   "id": "s_0068",
-   "next": "s_0069"
+   "presentation": "narration",
+   "id": "s_0137",
+   "next": "s_0138"
   },
   {
    "type": "dialogue",
-   "text": "（声音压得像擦过刀锋的夜风，只有巴伦能听清，目光甚至没往祭坛方向偏一寸）\n“老板，成了？”",
+   "text": "（几乎在第三声落下的瞬间，窗外垂落的银藤深处无声无息地浮出一双冷如寒铁的琥珀色眼眸。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0138",
+   "next": "s_0139"
+  },
+  {
+   "type": "dialogue",
+   "text": "漆黑兜帽下露出一缕暗哑的灰金色短碎发，以及微尖耳廓上一道凌厉的旧伤缺口——正是早已潜伏多时的半精灵影刃，薇拉·灰烬。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0139",
+   "next": "s_0140"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音压得像擦过刀锋的夜风，只有巴伦能听清，目光甚至没往祭坛方向偏一寸）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0140",
+   "next": "s_0141"
+  },
+  {
+   "type": "dialogue",
+   "text": "“老板，成了？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0069",
-   "next": "s_0070"
+   "id": "s_0141",
+   "next": "s_0142"
   },
   {
    "type": "dialogue",
-   "text": "（低声开口，干脆利落，没有半句废话）\n“成了。发绿光弹给西林外围的矮人车队，让他们立刻接走避难棚那三十七个人。你亲自带两把好手去西侧枯井边的废磨坊——把那个叫莉莉安的小侍女完整抢出来，别留苍白暗卫的活口，把现场伪装成断枝血盟游侠冲散了巡逻队。去吧，小心淬毒短刃。”",
+   "text": "（低声开口，干脆利落，没有半句废话）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0142",
+   "next": "s_0143"
+  },
+  {
+   "type": "dialogue",
+   "text": "“成了。发绿光弹给西林外围的矮人车队，让他们立刻接走避难棚那三十七个人。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0070",
-   "next": "s_0071"
+   "id": "s_0143",
+   "next": "s_0144"
   },
   {
    "type": "dialogue",
-   "text": "（琥珀色的眸光微微一亮，唇角极轻地勾起一点近乎嗜血的乖顺笑意）\n“明白。两炷香内，把人安全送进南翼偏殿的后门，顺便把那四个暗卫的喉咙割干净。”",
+   "text": "你亲自带两把好手去西侧枯井边的废磨坊——把那个叫莉莉安的小侍女完整抢出来，别留苍白暗卫的活口，把现场伪装成断枝血盟游侠冲散了巡逻队。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0144",
+   "next": "s_0145"
+  },
+  {
+   "type": "dialogue",
+   "text": "去吧，小心淬毒短刃。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0145",
+   "next": "s_0146"
+  },
+  {
+   "type": "dialogue",
+   "text": "（琥珀色的眸光微微一亮，唇角极轻地勾起一点近乎嗜血的乖顺笑意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0146",
+   "next": "s_0147"
+  },
+  {
+   "type": "dialogue",
+   "text": "“明白。两炷香内，把人安全送进南翼偏殿的后门，顺便把那四个暗卫的喉咙割干净。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0071",
-   "next": "s_0072"
+   "id": "s_0147",
+   "next": "s_0148"
   },
   {
    "type": "dialogue",
    "text": "（话音未落，黑影如夜枭般顺着银藤向下坠去，眨眼间便彻底融进了翡翠回廊沉沉的夜色里，连一片银叶都没有惊动。）",
    "background": "road.scene_bg",
-   "id": "s_0072",
-   "next": "s_0073"
+   "presentation": "narration",
+   "id": "s_0148",
+   "next": "s_0149"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦合上窗棂，转过身来。静室里重归死寂。塞勒涅依然扶着白玉祭坛，低着头，暖蜜金色的波浪长发垂落下来，遮住了她大半张苍白失神的脸。她死死盯着自己月华蝉翼纱裙摆上那几滴漆黑刺眼的墨点，仿佛那不是墨水，而是永远洗不掉的烙印。）",
+   "text": "（巴伦合上窗棂，转过身来。静室里重归死寂。塞勒涅依然扶着白玉祭坛，低着头，暖蜜金色的波浪长发垂落下来，遮住了她大半张苍白失神的脸。",
    "background": "road.scene_bg",
-   "id": "s_0073",
-   "next": "s_0074"
+   "presentation": "narration",
+   "id": "s_0149",
+   "next": "s_0150"
   },
   {
    "type": "dialogue",
-   "text": "（声音空洞而沙哑，像是在问巴伦，又像是在质问自己）\n“……她真的会没事吗？你的影刃……只有一个人，废磨坊里有四个受过长老会秘训的苍白暗卫……”",
+   "text": "她死死盯着自己月华蝉翼纱裙摆上那几滴漆黑刺眼的墨点，仿佛那不是墨水，而是永远洗不掉的烙印。）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0150",
+   "next": "s_0151"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音空洞而沙哑，像是在问巴伦，又像是在质问自己）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0151",
+   "next": "s_0152"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……她真的会没事吗？你的影刃……只有一个人，废磨坊里有四个受过长老会秘训的苍白暗卫……”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0074",
-   "next": "s_0075"
+   "id": "s_0152",
+   "next": "s_0153"
   },
   {
    "type": "dialogue",
-   "text": "（慢悠悠拖过静室角落唯一一张白玉圆凳，毫不客气地一屁股坐上去，发出一声不堪重负的轻响，随后从怀里摸出一块皱巴巴的粗布手帕擦了擦手心的汗）\n“放心吧，圣女大人。我那小姑娘是从灰桦镇地下死斗场里爬出来的疯狗，别说四个光顾着欺负小侍女的苍白暗卫，就是八个，只要不正面硬拼，在夜里也逃不过她的双刃。倒是您——”",
+   "text": "（慢悠悠拖过静室角落唯一一张白玉圆凳，毫不客气地一屁股坐上去，发出一声不堪重负的轻响，随后从怀里摸出一块皱巴巴的粗布手帕擦了擦手心的汗）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0153",
+   "next": "s_0154"
+  },
+  {
+   "type": "dialogue",
+   "text": "“放心吧，圣女大人。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0075",
-   "next": "s_0076"
+   "id": "s_0154",
+   "next": "s_0155"
+  },
+  {
+   "type": "dialogue",
+   "text": "我那小姑娘是从灰桦镇地下死斗场里爬出来的疯狗，别说四个光顾着欺负小侍女的苍白暗卫，就是八个，只要不正面硬拼，在夜里也逃不过她的双刃。倒是您——”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0155",
+   "next": "s_0156"
   },
   {
    "type": "dialogue",
    "text": "（巴伦抬眼打量着她微微发颤的纤细双肩，声音放缓，带着一种洞悉人心的锐利。）",
    "background": "road.scene_bg",
-   "id": "s_0076",
-   "next": "s_0077"
+   "presentation": "narration",
+   "id": "s_0156",
+   "next": "s_0157"
   },
   {
    "type": "dialogue",
    "text": "“手都抖成这样了，要不先找个地方坐下？天亮之前，您还有一场硬仗要打。”",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0077",
-   "next": "s_0078"
+   "id": "s_0157",
+   "next": "s_0158"
   },
   {
    "type": "dialogue",
-   "text": "（猛地抬起头，眼眶红得像要滴出血来，浅紫双眸里翻涌着排山倒海的自我厌恶与痛苦）\n“硬仗……你说的是让我明天早上站在月辉圣坛前，当着全圣殿祭司与巡林卫的面，继续撒谎说我亲眼看见法尔肯勾结断枝血盟吗？！巴伦，我刚才签下那个字的时候，觉得自己整个人都脏透了！莉莉安回来之后，如果她问我为什么法尔肯会被抓、为什么长老会突然放过了避难棚……我连看她的眼睛都不敢看！”",
+   "text": "（猛地抬起头，眼眶红得像要滴出血来，浅紫双眸里翻涌着排山倒海的自我厌恶与痛苦）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0158",
+   "next": "s_0159"
+  },
+  {
+   "type": "dialogue",
+   "text": "“硬仗……你说的是让我明天早上站在月辉圣坛前，当着全圣殿祭司与巡林卫的面，继续撒谎说我亲眼看见法尔肯勾结断枝血盟吗？！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0078",
-   "next": "s_0079"
+   "id": "s_0159",
+   "next": "s_0160"
   },
   {
    "type": "dialogue",
-   "text": "（静静看着她几乎要被愧疚吞噬的崩溃模样，语气却平淡得近乎残忍）\n“所以您绝对不能告诉她。”",
+   "text": "巴伦，我刚才签下那个字的时候，觉得自己整个人都脏透了！莉莉安回来之后，如果她问我为什么法尔肯会被抓、为什么长老会突然放过了避难棚……",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0160",
+   "next": "s_0161"
+  },
+  {
+   "type": "dialogue",
+   "text": "我连看她的眼睛都不敢看！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0161",
+   "next": "s_0162"
+  },
+  {
+   "type": "dialogue",
+   "text": "（静静看着她几乎要被愧疚吞噬的崩溃模样，语气却平淡得近乎残忍）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0162",
+   "next": "s_0163"
+  },
+  {
+   "type": "dialogue",
+   "text": "“所以您绝对不能告诉她。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0079",
-   "next": "s_0080"
+   "id": "s_0163",
+   "next": "s_0164"
   },
   {
    "type": "dialogue",
-   "text": "（一僵，呼吸发紧）\n“……什么？”",
+   "text": "（一僵，呼吸发紧）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0164",
+   "next": "s_0165"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……什么？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0080",
-   "next": "s_0081"
+   "id": "s_0165",
+   "next": "s_0166"
   },
   {
    "type": "dialogue",
-   "text": "（微微前倾身体，死水般冰冷的眼神牢牢锁住她）\n“这件事，天知地知，您知我知——绝不能让第三个人知道真相。莉莉安不能知道，月辉圣殿的祭司不能知道，大长老奥瑞利安更不能知道。一旦您一时心软吐出半个字，不仅法尔肯会立刻反扑把您撕成碎片，连您拼了命救下来的莉莉安和那三十七个边民，也会作为共犯被长老会秘密处决。”",
+   "text": "（微微前倾身体，死水般冰冷的眼神牢牢锁住她）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0166",
+   "next": "s_0167"
+  },
+  {
+   "type": "dialogue",
+   "text": "“这件事，天知地知，您知我知——绝不能让第三个人知道真相。莉莉安不能知道，月辉圣殿的祭司不能知道，大长老奥瑞利安更不能知道。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0081",
-   "next": "s_0082"
+   "id": "s_0167",
+   "next": "s_0168"
   },
   {
    "type": "dialogue",
-   "text": "（身躯剧烈一震，脸色白得近乎透明。一股前所未有的、冰冷彻骨的孤立感瞬间将她淹没——从今夜起，她白日里依然是万人膜拜的圣女，可她灵魂里最肮脏、最沉重的秘密，这世上竟然连一个可以倾诉的同族都没有，唯一知道全部真相的人，只有眼前这个暗红短发的胖子！）\n“……我不能对莉莉安说……不能对圣殿说……甚至不能再跪在祭坛前向圣母忏悔……因为我的祈祷已经变成谎言了……”",
+   "text": "一旦您一时心软吐出半个字，不仅法尔肯会立刻反扑把您撕成碎片，连您拼了命救下来的莉莉安和那三十七个边民，也会作为共犯被长老会秘密处决。”",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0168",
+   "next": "s_0169"
+  },
+  {
+   "type": "dialogue",
+   "text": "（身躯剧烈一震，脸色白得近乎透明。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0169",
+   "next": "s_0170"
+  },
+  {
+   "type": "dialogue",
+   "text": "一股前所未有的、冰冷彻骨的孤立感瞬间将她淹没——从今夜起，她白日里依然是万人膜拜的圣女，可她灵魂里最肮脏、最沉重的秘密，这世上竟然连一个可以倾诉的同族都没有，唯一知道全部真相的人，",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0170",
+   "next": "s_0171"
+  },
+  {
+   "type": "dialogue",
+   "text": "只有眼前这个暗红短发的胖子！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0171",
+   "next": "s_0172"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0172",
+   "next": "s_0173"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……我不能对莉莉安说……不能对圣殿说……甚至不能再跪在祭坛前向圣母忏悔……因为我的祈祷已经变成谎言了……”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0082",
-   "next": "s_0084"
+   "id": "s_0173",
+   "next": "s_0175"
   },
   {
    "type": "dialogue",
@@ -710,162 +1542,347 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_85_a",
+     "id": "opt_176_a",
      "text": "继续",
-     "next": "s_0085"
+     "next": "s_0176"
     }
    ],
-   "id": "s_0084"
+   "id": "s_0175"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0083",
-   "id": "s_0085",
+   "next": "s_0174",
+   "id": "s_0176",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_84_a",
+     "flag": "c_175_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0083",
+   "id": "s_0174",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0086"
+   "presentation": "narration",
+   "next": "s_0177"
   },
   {
    "type": "dialogue",
    "text": "第四场·续：南翼偏殿重逢与破晓第一谎",
    "background": "road.scene_bg",
-   "id": "s_0086",
-   "next": "s_0087"
+   "presentation": "narration",
+   "id": "s_0177",
+   "next": "s_0178"
   },
   {
    "type": "dialogue",
-   "text": "（丑时末，天边刚泛起一线蟹壳青的冷光。月辉圣殿南翼偏殿的暖炉里燃着安神的银叶香。塞勒涅已经换下那袭沾了黑墨的蝉翼纱圣袍，重新披上一件一尘不染的月白长裙，连指尖都用清水反复搓洗得微微发红，可她总觉得指甲缝里还残留着松烟墨与朱砂印泥挥之不去的腥气。）",
+   "text": "（丑时末，天边刚泛起一线蟹壳青的冷光。月辉圣殿南翼偏殿的暖炉里燃着安神的银叶香。",
    "background": "road.scene_bg",
-   "id": "s_0087",
-   "next": "s_0088"
+   "presentation": "narration",
+   "id": "s_0178",
+   "next": "s_0179"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞勒涅已经换下那袭沾了黑墨的蝉翼纱圣袍，重新披上一件一尘不染的月白长裙，连指尖都用清水反复搓洗得微微发红，可她总觉得指甲缝里还残留着松烟墨与朱砂印泥挥之不去的腥气。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0179",
+   "next": "s_0180"
   },
   {
    "type": "dialogue",
    "text": "（偏殿软榻上，十七岁的贴身侍女莉莉安发出一声轻哼，长睫颤动着缓缓睁开了眼。她脸色苍白，手腕上还留着粗麻绳勒出的红痕，一看见床边守着的塞勒涅，眼泪瞬间滚落下来，猛地扑进圣女怀里。）",
    "background": "road.scene_bg",
-   "id": "s_0088",
-   "next": "s_0089"
+   "presentation": "narration",
+   "id": "s_0180",
+   "next": "s_0181"
   },
   {
    "type": "dialogue",
-   "text": "（声音发抖，死死抓着塞勒涅冰凉的衣袖，带着劫后余生的哭腔）\n“塞勒涅大人！！真的是您！我以为……我以为我再也见不到您了！”",
+   "text": "（声音发抖，死死抓着塞勒涅冰凉的衣袖，带着劫后余生的哭腔）",
    "background": "road.scene_bg",
-   "speaker": "npc_a9fdc169",
-   "id": "s_0089",
-   "next": "s_0090"
+   "presentation": "narration",
+   "id": "s_0181",
+   "next": "s_0182"
   },
   {
    "type": "dialogue",
-   "text": "（身体极轻地僵了一瞬，随即伸出微凉的手，轻柔地拍着少女颤抖的后背，努力让自己的嗓音听起来像往常一样温婉平和）\n“没事了，莉莉安。你已经回到圣殿了，很安全。别怕。”",
+   "text": "“塞勒涅大人！！真的是您！我以为……我以为我再也见不到您了！”",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0182",
+   "next": "s_0183"
+  },
+  {
+   "type": "dialogue",
+   "text": "（身体极轻地僵了一瞬，随即伸出微凉的手，轻柔地拍着少女颤抖的后背，努力让自己的嗓音听起来像往常一样温婉平和）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0183",
+   "next": "s_0184"
+  },
+  {
+   "type": "dialogue",
+   "text": "“没事了，莉莉安。你已经回到圣殿了，很安全。别怕。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0090",
-   "next": "s_0091"
+   "id": "s_0184",
+   "next": "s_0185"
   },
   {
    "type": "dialogue",
-   "text": "（抬起泪流满面的小脸，惊魂未定地压低声音，急切地抓着她的手）\n“大人，您不知道我刚才在西林看见了什么！法尔肯长老的心腹管事带着苍白暗卫，往避难棚的水井边搬了整整六桶火油！我想跑回来给您报信，结果被四个暗卫堵在废磨坊里，他们还往我嘴里塞了麻布，说子时一到就要把我和避难棚里那三十七个灰桦镇人一起烧死！”",
+   "text": "（抬起泪流满面的小脸，惊魂未定地压低声音，急切地抓着她的手）",
    "background": "road.scene_bg",
-   "speaker": "npc_a9fdc169",
-   "id": "s_0091",
-   "next": "s_0092"
+   "presentation": "narration",
+   "id": "s_0185",
+   "next": "s_0186"
   },
   {
    "type": "dialogue",
-   "text": "（垂下浅紫色的眼眸，避开少女清澈而充满信赖的视线，指尖在袖中无意识蜷紧）\n“……我知道了。避难棚里的人也都已经转移到安全的地方了，一个都没出事。”",
+   "text": "“大人，您不知道我刚才在西林看见了什么！法尔肯长老的心腹管事带着苍白暗卫，往避难棚的水井边搬了整整六桶火油！",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0186",
+   "next": "s_0187"
+  },
+  {
+   "type": "dialogue",
+   "text": "我想跑回来给您报信，结果被四个暗卫堵在废磨坊里，他们还往我嘴里塞了麻布，说子时一到就要把我和避难棚里那三十七个灰桦镇人一起烧死！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0187",
+   "next": "s_0188"
+  },
+  {
+   "type": "dialogue",
+   "text": "（垂下浅紫色的眼眸，避开少女清澈而充满信赖的视线，指尖在袖中无意识蜷紧）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0188",
+   "next": "s_0189"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……我知道了。避难棚里的人也都已经转移到安全的地方了，一个都没出事。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0092",
-   "next": "s_0093"
+   "id": "s_0189",
+   "next": "s_0190"
   },
   {
    "type": "dialogue",
-   "text": "（破涕为笑，用力擦了擦眼泪，眼底涌起发自内心的虔诚与崇敬，双手合十握住塞勒涅冰冷的指尖）\n“我就知道！我就知道一定是月辉圣母听见了您的祈祷！刚才在废磨坊里，我昏迷前听见外面有断枝游侠的呼哨声，然后那几个暗卫就突然倒下了，接着就有好心人把我背回了偏殿后门……大人，大家都说您的祈祷最灵验，因为您是全精灵王国最干净、最正直、连半句谎话都从未说过的月辉圣女！圣母一定会一直庇佑您的，对不对？”",
+   "text": "（破涕为笑，用力擦了擦眼泪，眼底涌起发自内心的虔诚与崇敬，双手合十握住塞勒涅冰冷的指尖）",
    "background": "road.scene_bg",
-   "speaker": "npc_a9fdc169",
-   "id": "s_0093",
-   "next": "s_0094"
+   "presentation": "narration",
+   "id": "s_0190",
+   "next": "s_0191"
+  },
+  {
+   "type": "dialogue",
+   "text": "“我就知道！我就知道一定是月辉圣母听见了您的祈祷！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0191",
+   "next": "s_0192"
+  },
+  {
+   "type": "dialogue",
+   "text": "刚才在废磨坊里，我昏迷前听见外面有断枝游侠的呼哨声，然后那几个暗卫就突然倒下了，接着就有好心人把我背回了偏殿后门……",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0192",
+   "next": "s_0193"
+  },
+  {
+   "type": "dialogue",
+   "text": "大人，大家都说您的祈祷最灵验，因为您是全精灵王国最干净、最正直、连半句谎话都从未说过的月辉圣女！圣母一定会一直庇佑您的，对不对？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0193",
+   "next": "s_0194"
   },
   {
    "type": "dialogue",
    "text": "（“全精灵王国最干净、最正直、连半句谎话都从未说过的月辉圣女”——这句天真滚烫的赞美，却像一把烧红的钝刀，狠狠捅进塞勒涅刚刚愈合的伤口里，搅得她几乎喘不过气来。）",
    "background": "road.scene_bg",
-   "id": "s_0094",
-   "next": "s_0095"
+   "presentation": "narration",
+   "id": "s_0194",
+   "next": "s_0195"
   },
   {
    "type": "dialogue",
-   "text": "（喉间发苦，嘴角勉强牵起一抹比月光还要冰冷的弧度，声音轻得几乎要碎裂）\n“……莉莉安，不要再提今晚的事了。你先喝口温水，好好歇着。记住，如果待会儿有圣殿执事来问你，你就只说你被断枝血盟的骚乱冲散、受了惊吓，别的什么都不要多说。”",
+   "text": "（喉间发苦，嘴角勉强牵起一抹比月光还要冰冷的弧度，声音轻得几乎要碎裂）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0195",
+   "next": "s_0196"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……莉莉安，不要再提今晚的事了。你先喝口温水，好好歇着。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0095",
-   "next": "s_0096"
+   "id": "s_0196",
+   "next": "s_0197"
   },
   {
    "type": "dialogue",
-   "text": "（微微一愣，眨了眨湿漉漉的大眼睛）\n“诶？可是大人，法尔肯长老的管事明明往避难棚搬了火油呀，您不是一向最痛恨长老会欺瞒真相、最主张把一切都公之于众的吗？”",
+   "text": "记住，如果待会儿有圣殿执事来问你，你就只说你被断枝血盟的骚乱冲散、受了惊吓，别的什么都不要多说。”",
    "background": "road.scene_bg",
-   "speaker": "npc_a9fdc169",
-   "id": "s_0096",
-   "next": "s_0097"
-  },
-  {
-   "type": "dialogue",
-   "text": "（指尖猛地一颤，险些打翻案几上的白玉水杯。巴伦临走前那句冰冷的警告再次在她耳畔响起——“一旦您一时心软吐出半个字，连您拼了命救下来的莉莉安也会作为共犯被秘密处决”。她闭了闭眼，再睁开时，那双温婉的紫眸里已多了一层连自己都感到陌生的沉冷）\n“……长老会的事，比你想的要脏得多。听我的话，莉莉安。不要问，也不要说，这是为了护住你。”",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0097",
-   "next": "s_0098"
+   "id": "s_0197",
+   "next": "s_0198"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微一愣，眨了眨湿漉漉的大眼睛）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0198",
+   "next": "s_0199"
+  },
+  {
+   "type": "dialogue",
+   "text": "“诶？可是大人，法尔肯长老的管事明明往避难棚搬了火油呀，您不是一向最痛恨长老会欺瞒真相、最主张把一切都公之于众的吗？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0199",
+   "next": "s_0200"
+  },
+  {
+   "type": "dialogue",
+   "text": "（指尖猛地一颤，险些打翻案几上的白玉水杯。巴伦临走前那句冰冷的警告再次在她耳畔响起——“一旦您一时心软吐出半个字，连您拼了命救下来的莉莉安也会作为共犯被秘密处决”。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0200",
+   "next": "s_0201"
+  },
+  {
+   "type": "dialogue",
+   "text": "她闭了闭眼，再睁开时，那双温婉的紫眸里已多了一层连自己都感到陌生的沉冷）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0201",
+   "next": "s_0202"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……长老会的事，比你想的要脏得多。听我的话，莉莉安。不要问，也不要说，这是为了护住你。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0202",
+   "next": "s_0203"
   },
   {
    "type": "dialogue",
    "text": "（就在这时，偏殿外忽然传来一阵急促而沉重的脚步声。一名身披银灰祭袍的月辉圣殿资深执事带着两名手持银矛的年轻巡林卫，神色凝重地停在了门廊外，隔着雕花木门恭敬却急迫地躬身行礼。）",
    "background": "road.scene_bg",
-   "id": "s_0098",
-   "next": "s_0099"
+   "presentation": "narration",
+   "id": "s_0203",
+   "next": "s_0204"
   },
   {
    "type": "dialogue",
-   "text": "（声音隔着门扉传来，透着山雨欲来的紧绷）\n“塞勒涅大人！冒昧打扰您休息！长老会临时议事厅那边已经乱作一团了——罗兰统领刚把您亲笔签字盖印的揭发证词呈上了议事桌，三长老法尔肯矢口否认，死咬着说证词是人类奸细伪造的，非要当众与您核对灵墨印信！首席执事命我立刻前来请示：那份指控法尔肯长老‘私通断枝血盟、纵火焚毁星露秘库’的证词，究竟是不是您亲眼所见、亲笔所书？”",
+   "text": "圣殿资深执事（声音隔着门扉传来，透着山雨欲来的紧绷）：",
    "background": "road.scene_bg",
-   "speaker": "npc_61099536",
-   "id": "s_0099",
-   "next": "s_0100"
+   "presentation": "narration",
+   "id": "s_0204",
+   "next": "s_0205"
+  },
+  {
+   "type": "dialogue",
+   "text": "“塞勒涅大人！冒昧打扰您休息！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0205",
+   "next": "s_0206"
+  },
+  {
+   "type": "dialogue",
+   "text": "长老会临时议事厅那边已经乱作一团了——罗兰统领刚把您亲笔签字盖印的揭发证词呈上了议事桌，三长老法尔肯矢口否认，死咬着说证词是人类奸细伪造的，非要",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0206",
+   "next": "s_0207"
+  },
+  {
+   "type": "dialogue",
+   "text": "当众与您核对灵墨印信！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0207",
+   "next": "s_0208"
+  },
+  {
+   "type": "dialogue",
+   "text": "首席执事命我立刻前来请示：那份指控法尔肯长老‘私通断枝血盟、纵火焚毁星露秘库’的证词，究竟是不是您亲眼所见、亲笔所书？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0208",
+   "next": "s_0209"
   },
   {
    "type": "dialogue",
    "text": "（偏殿内的空气瞬间冻结。软榻上的莉莉安猛地睁大眼睛，错愕地转头看向塞勒涅——她清楚地记得，昨晚秘库起火时，塞勒涅大人明明一直在圣辉静室里晚祷，根本没有去过星露秘库！）",
    "background": "road.scene_bg",
-   "id": "s_0100",
-   "next": "s_0101"
+   "presentation": "narration",
+   "id": "s_0209",
+   "next": "s_0210"
   },
   {
    "type": "dialogue",
-   "text": "（拉住塞勒涅的衣角，声音里满是难以置信的茫然与担忧）\n“大人……执事大人在说什么呀？昨晚您一直都在静室里呀，您怎么会亲眼看见法尔肯长老纵火呢？是不是真的有人偷了您的玉印……”",
+   "text": "（拉住塞勒涅的衣角，声音里满是难以置信的茫然与担忧）",
    "background": "road.scene_bg",
-   "speaker": "npc_a9fdc169",
-   "id": "s_0101",
-   "next": "s_0102"
+   "presentation": "narration",
+   "id": "s_0210",
+   "next": "s_0211"
   },
   {
    "type": "dialogue",
-   "text": "（塞勒涅没有立刻回答。她低头看了一眼莉莉安手腕上那道刺目的勒痕，又缓缓转过头，望向门外冷白的晨光。这一步踏出去，就不再是深夜静室里被迫签下的一张纸，而是要在光天化日、众目睽睽之下，用她作为月辉圣女最神圣的声音，亲口坐实那场弥天大谎。）",
+   "text": "“大人……执事大人在说什么呀？昨晚您一直都在静室里呀，您怎么会亲眼看见法尔肯长老纵火呢？是不是真的有人偷了您的玉印……”",
    "background": "road.scene_bg",
-   "id": "s_0102",
-   "next": "s_0104"
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0211",
+   "next": "s_0212"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅没有立刻回答。她低头看了一眼莉莉安手腕上那道刺目的勒痕，又缓缓转过头，望向门外冷白的晨光。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0212",
+   "next": "s_0213"
+  },
+  {
+   "type": "dialogue",
+   "text": "这一步踏出去，就不再是深夜静室里被迫签下的一张纸，而是要在光天化日、众目睽睽之下，用她作为月辉圣女最神圣的声音，亲口坐实那场弥天大谎。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0213",
+   "next": "s_0215"
   },
   {
    "type": "dialogue",
@@ -873,224 +1890,551 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_105_a",
+     "id": "opt_216_a",
      "text": "继续",
-     "next": "s_0105"
+     "next": "s_0216"
     }
    ],
-   "id": "s_0104"
+   "id": "s_0215"
   },
   {
    "type": "dialogue",
    "text": "……",
    "background": "road.scene_bg",
-   "next": "s_0103",
-   "id": "s_0105",
+   "next": "s_0214",
+   "id": "s_0216",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_104_a",
+     "flag": "c_215_a",
      "value": true
     }
    ]
   },
   {
-   "id": "s_0103",
+   "id": "s_0214",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "next": "s_inn"
   },
   {
    "type": "dialogue",
    "text": "第五场：【幕间大陆同步暗流】（无缝衔接 Loop 5-C）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_inn",
    "rest_gate": true,
-   "next": "s_0107"
+   "next": "s_0218"
   },
   {
    "type": "dialogue",
    "text": "翡翠回廊·苍白长老会临时议事厅（拂晓前）",
    "background": "road.scene_bg",
-   "speaker": "npc_c4284d61",
-   "id": "s_0107",
-   "next": "s_0108"
+   "presentation": "narration",
+   "id": "s_0218",
+   "next": "s_0219"
   },
   {
    "type": "dialogue",
-   "text": "（天色未明，星露秘库的余烟尚未散尽。长老会白玉议事厅内却已炸开了锅。十余名手持银矛的年轻巡林卫将议事厅围得水泄不通，月辉圣殿的三名资深执事脸色铁青，正死死盯着高台上的三长老法尔肯。）",
+   "text": "（天色未明，星露秘库的余烟尚未散尽。长老会白玉议事厅内却已炸开了锅。十余名手持银矛的年轻巡林卫将议事厅围得水泄不通，月辉圣殿的三名资深执事脸色铁青，正死死盯着高台上的三长老法尔肯。",
    "background": "road.scene_bg",
-   "id": "s_0108",
-   "next": "s_0109"
+   "presentation": "narration",
+   "id": "s_0219",
+   "next": "s_0220"
   },
   {
    "type": "dialogue",
-   "text": "（手按剑柄，将一份盖着鲜红月辉圣女玉印的羊皮纸重重拍在白玉长桌上，声音震得穹顶嗡鸣）\n“法尔肯长老！昨晚您借口秘库遇袭将我调离圣殿，还密令苍白暗卫血洗西林避难棚！若非月辉圣女塞勒涅大人亲笔作证、盖印揭发，我们至今还被您蒙在鼓里——您竟然为了掩盖灰桦镇毒粮与魔药走私的黑账，私通断枝血盟纵火焚毁星露秘库？！”",
+   "text": "）",
    "background": "road.scene_bg",
-   "speaker": "npc_4412430c",
-   "id": "s_0109",
-   "next": "s_0110"
+   "presentation": "narration",
+   "id": "s_0220",
+   "next": "s_0221"
   },
   {
    "type": "dialogue",
-   "text": "（一身银白长袍竟罕见地凌乱不堪，保养得宜的金发微散，那张平日里慈祥优雅的脸庞此刻铁青扭曲，指着那份羊皮纸的手抖得不成样子）\n“一派胡言！！放肆！！我怎么可能私通断枝血盟那群疯子？！这份证词是伪造的！一定是断枝血盟或者人类奸细伪造的——把塞勒涅叫来！我要当面和她对质！！”",
+   "text": "（手按剑柄，将一份盖着鲜红月辉圣女玉印的羊皮纸重重拍在白玉长桌上，声音震得穹顶嗡鸣）",
    "background": "road.scene_bg",
-   "speaker": "npc_44cc1eb3",
-   "id": "s_0110",
-   "next": "s_0111"
+   "presentation": "narration",
+   "id": "s_0221",
+   "next": "s_0222"
   },
   {
    "type": "dialogue",
-   "text": "（面色森冷，举起手中验印水晶照向羊皮纸，一道纯正无瑕的月华灵光瞬间亮起）\n“法尔肯长老，验印水晶不会说谎。这上面是货真价实的月辉圣女玉印与塞勒涅大人的亲笔灵墨！圣女大人一生奉行月辉戒律，从未说过半句妄语，全圣林无人不信！更何况，西林废磨坊里刚搜出您家兵的尸体，避难棚边还留着您私库编号的火油桶！在银冠王庭大长老奥瑞利安的裁决到来之前，请您立刻交出翡翠回廊的巡防虎符，接受软禁审查！”",
+   "text": "“法尔肯长老！昨晚您借口秘库遇袭将我调离圣殿，还密令苍白暗卫血洗西林避难棚！",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "roland",
+   "id": "s_0222",
+   "next": "s_0223"
+  },
+  {
+   "type": "dialogue",
+   "text": "若非月辉圣女塞勒涅大人亲笔作证、盖印揭发，我们至今还被您蒙在鼓里——您竟然为了掩盖灰桦镇毒粮与魔药走私的黑账，私通断枝血盟纵火焚毁星露秘库？！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "roland",
+   "id": "s_0223",
+   "next": "s_0224"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一身银白长袍竟罕见地凌乱不堪，保养得宜的金发微散，那张平日里慈祥优雅的脸庞此刻铁青扭曲，指着那份羊皮纸的手抖得不成样子）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0224",
+   "next": "s_0225"
+  },
+  {
+   "type": "dialogue",
+   "text": "“一派胡言！！放肆！！我怎么可能私通断枝血盟那群疯子？！这份证词是伪造的！一定是断枝血盟或者人类奸细伪造的——把塞勒涅叫来！我要当面和她对质！！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "falken",
+   "id": "s_0225",
+   "next": "s_0226"
+  },
+  {
+   "type": "dialogue",
+   "text": "”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "falken",
+   "id": "s_0226",
+   "next": "s_0227"
+  },
+  {
+   "type": "dialogue",
+   "text": "（面色森冷，举起手中验印水晶照向羊皮纸，一道纯正无瑕的月华灵光瞬间亮起）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0227",
+   "next": "s_0228"
+  },
+  {
+   "type": "dialogue",
+   "text": "“法尔肯长老，验印水晶不会说谎。这上面是货真价实的月辉圣女玉印与塞勒涅大人的亲笔灵墨！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_ea2b9fdd",
-   "id": "s_0111",
-   "next": "s_0112"
+   "id": "s_0228",
+   "next": "s_0229"
   },
   {
    "type": "dialogue",
-   "text": "（猛地僵在原地，死死盯着那枚刺目的鲜红圣女玉印，眼底第一次浮现出彻骨的惊骇与寒意，咬牙切齿地低吼）\n“……塞勒涅……那个连撒个小谎都会脸红的蠢丫头，怎么可能亲手签下这种毒辣的伪证？！到底是谁在背后教她的？！”\n暗流二：银冠王室边境别院·翡翠露台（清晨）",
+   "text": "圣女大人一生奉行月辉戒律，从未说过半句妄语，全圣林无人不信！更何况，西林废磨坊里刚搜出您家兵的尸体，避难棚边还留着您私库编号的火油桶！",
    "background": "road.scene_bg",
-   "speaker": "npc_44cc1eb3",
-   "id": "s_0112",
-   "next": "s_0113"
+   "presentation": "spoken",
+   "speaker": "npc_ea2b9fdd",
+   "id": "s_0229",
+   "next": "s_0230"
   },
   {
    "type": "dialogue",
-   "text": "（晨雾笼罩着高悬于林冠之上的王室别院。露台栏杆旁，瀑布般的耀目淡金长发在微风中轻扬，一袭深翠金纹长袍衬得那道身影高贵绝伦。金发精灵公主艾莉安娜·银冠正端着一盏温热的星露清茶，琉璃般的翡翠绿瞳悠然扫过侍卫长刚刚呈上的晨间密报。）",
+   "text": "在银冠王庭大长老奥瑞利安的裁决到来之前，请您立刻交出翡翠回廊的巡防虎符，接受软禁审查！”",
    "background": "road.scene_bg",
-   "id": "s_0113",
-   "next": "s_0114"
+   "presentation": "spoken",
+   "speaker": "npc_ea2b9fdd",
+   "id": "s_0230",
+   "next": "s_0231"
   },
   {
    "type": "dialogue",
-   "text": "（单膝微躬，声音压得极低，带着掩饰不住的震惊）\n“殿下，消息已经彻底核实了。三长老法尔肯已被圣殿执事团与罗兰联手剥夺兵权、软禁在西塔。最令人意想不到的是，压垮法尔肯的最后一根稻草，竟是月辉圣女塞勒涅亲笔签字盖印的揭发证词——指控法尔肯私通断枝血盟纵火焚毁秘库。”",
+   "text": "（猛地僵在原地，死死盯着那枚刺目的鲜红圣女玉印，眼底第一次浮现出彻骨的惊骇与寒意，咬牙切齿地低吼）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0231",
+   "next": "s_0232"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……塞勒涅……那个连撒个小谎都会脸红的蠢丫头，怎么可能亲手签下这种毒辣的伪证？！到底是谁在背后教她的？！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "falken",
+   "id": "s_0232",
+   "next": "s_0233"
+  },
+  {
+   "type": "dialogue",
+   "text": "银冠王室边境别院·翡翠露台（清晨）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0233",
+   "next": "s_0234"
+  },
+  {
+   "type": "dialogue",
+   "text": "（晨雾笼罩着高悬于林冠之上的王室别院。露台栏杆旁，瀑布般的耀目淡金长发在微风中轻扬，一袭深翠金纹长袍衬得那道身影高贵绝伦。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0234",
+   "next": "s_0235"
+  },
+  {
+   "type": "dialogue",
+   "text": "金发精灵公主艾莉安娜·银冠正端着一盏温热的星露清茶，琉璃般的翡翠绿瞳悠然扫过侍卫长刚刚呈上的晨间密报。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0235",
+   "next": "s_0236"
+  },
+  {
+   "type": "dialogue",
+   "text": "（单膝微躬，声音压得极低，带着掩饰不住的震惊）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0236",
+   "next": "s_0237"
+  },
+  {
+   "type": "dialogue",
+   "text": "“殿下，消息已经彻底核实了。三长老法尔肯已被圣殿执事团与罗兰联手剥夺兵权、软禁在西塔。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_6080b94c",
-   "id": "s_0114",
-   "next": "s_0115"
+   "id": "s_0237",
+   "next": "s_0238"
   },
   {
    "type": "dialogue",
-   "text": "（指尖轻轻摩挲着白玉茶盏边缘，忽然发出一声清越、冷艳却充满玩味的低笑）\n“哦？我那位冰清玉洁、连踩死一只林间飞蛾都要念三遍祷词的圣女表姐……居然亲笔写了一份‘亲眼看见法尔肯私通断枝血盟’的证词？有意思。昨晚秘库起火的时候，她明明一直待在圣辉静室里连门都没出吧？”",
+   "text": "最令人意想不到的是，压垮法尔肯的最后一根稻草，竟是月辉圣女塞勒涅亲笔签字盖印的揭发证词——指控法尔肯私通断枝血盟纵火焚毁秘库。”",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0115",
-   "next": "s_0116"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微一怔，随即压低声音）\n“正是如此！属下查到，昨晚子时前后，西林避难棚的灰桦镇边民被人借矮人商队的密道连夜救走了，而圣女最疼爱的侍女莉莉安也恰好从苍白暗卫手里逃出生天。据灰金同盟那边的眼线回报……昨晚在圣殿外围出没的，是那个灰桦镇来的暗红短发胖子，巴伦·霍格。”",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_6080b94c",
-   "id": "s_0116",
-   "next": "s_0117"
+   "id": "s_0238",
+   "next": "s_0239"
   },
   {
    "type": "dialogue",
-   "text": "（翡翠绿瞳骤然亮起一抹极锐利、极危险的兴味，缓缓放下茶盏，望向远处雾气弥漫的月辉圣殿高塔）\n“巴伦·霍格……果然是他。先是在灰桦镇拆穿了我私购军火的暗线，转头进了翡翠回廊，竟然连半夜功夫都没用，就逼得全精灵王国最纯洁无瑕的圣女亲手破戒作伪证，顺手把法尔肯这个长老会边境主事连根拔起……”",
+   "text": "（指尖轻轻摩挲着白玉茶盏边缘，忽然发出一声清越、冷艳却充满玩味的低笑）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0239",
+   "next": "s_0240"
+  },
+  {
+   "type": "dialogue",
+   "text": "“哦？我那位冰清玉洁、连踩死一只林间飞蛾都要念三遍祷词的圣女表姐……居然亲笔写了一份‘亲眼看见法尔肯私通断枝血盟’的证词？有意思。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0117",
-   "next": "s_0118"
+   "id": "s_0240",
+   "next": "s_0241"
   },
   {
    "type": "dialogue",
-   "text": "（神色微肃）\n“殿下，此人心机太过毒辣，绝非寻常人类商贩，是否需要属下趁他立足未稳，暗中除掉他？”",
+   "text": "昨晚秘库起火的时候，她明明一直待在圣辉静室里连门都没出吧？”",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0241",
+   "next": "s_0242"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微一怔，随即压低声音）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0242",
+   "next": "s_0243"
+  },
+  {
+   "type": "dialogue",
+   "text": "“正是如此！属下查到，昨晚子时前后，西林避难棚的灰桦镇边民被人借矮人商队的密道连夜救走了，而圣女最疼爱的侍女莉莉安也恰好从苍白暗卫手里逃出生天。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_6080b94c",
-   "id": "s_0118",
-   "next": "s_0119"
+   "id": "s_0243",
+   "next": "s_0244"
   },
   {
    "type": "dialogue",
-   "text": "（轻轻摇头，倾国倾城的脸上浮现出一抹既骄傲又带着算计的冷笑）\n“除掉一把刚刚替我砍断法尔肯臂膀的绝世好刀？太可惜了。法尔肯一倒，苍白长老会在翡翠回廊的防线已经裂开了一道大口子——这正是我黄金王室夺回边境军权的天赐良机。去，取我的银冠王室火漆请帖，亲自送到灰金商队落脚的木屋里交给巴伦·霍格。”",
+   "text": "据灰金同盟那边的眼线回报……昨晚在圣殿外围出没的，是那个灰桦镇来的暗红短发胖子，巴伦·霍格。”",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0119",
-   "next": "s_0120"
-  },
-  {
-   "type": "dialogue",
-   "text": "（躬身领命）\n“殿下，请帖上要写些什么？”",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_6080b94c",
-   "id": "s_0120",
-   "next": "s_0121"
+   "id": "s_0244",
+   "next": "s_0245"
   },
   {
    "type": "dialogue",
-   "text": "（红唇微勾，语气温雅却暗藏锋芒）\n“就写——‘翡翠回廊风波初定，银冠王室诚邀霍格先生今夜赴别院密谈复辟之约’。我倒要亲自看看，这个连圣女都能拉下神坛的红发胖子，胃口究竟有多大。”\n暗流三：帷幕之后·执棋者议会（深空投影共鸣）",
+   "text": "（翡翠绿瞳骤然亮起一抹极锐利、极危险的兴味，缓缓放下茶盏，望向远处雾气弥漫的月辉圣殿高塔）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0245",
+   "next": "s_0246"
+  },
+  {
+   "type": "dialogue",
+   "text": "“巴伦·霍格……果然是他。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0121",
-   "next": "s_0122"
+   "id": "s_0246",
+   "next": "s_0247"
   },
   {
    "type": "dialogue",
-   "text": "（无垠的灰白迷雾深处，没有日月，只有无数道纵横交错的漆黑棋线延伸向大陆各个角落。代表北境灰桦镇与翡翠回廊的那枚灰暗印记，骤然亮起了一道炽烈而锐利的暗红微光，震动了整张银冠精灵王国的命运丝线。）",
+   "text": "先是在灰桦镇拆穿了我私购军火的暗线，转头进了翡翠回廊，竟然连半夜功夫都没用，就逼得全精灵王国最纯洁无瑕的圣女亲手破戒作伪证，顺手把法尔肯这个长老",
    "background": "road.scene_bg",
-   "id": "s_0122",
-   "next": "s_0123"
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0247",
+   "next": "s_0248"
   },
   {
    "type": "dialogue",
-   "text": "（声音空灵、冰冷、毫无人类情感，在迷雾中回荡）\n“……观测到北境灰印棋子引发剧烈局势扰动。银冠精灵王国苍白长老会边境节点崩裂，月辉圣殿核心神权代行者出现‘誓言破损’异象。”",
+   "text": "会边境主事连根拔起…",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0248",
+   "next": "s_0249"
+  },
+  {
+   "type": "dialogue",
+   "text": "…”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0249",
+   "next": "s_0250"
+  },
+  {
+   "type": "dialogue",
+   "text": "（神色微肃）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0250",
+   "next": "s_0251"
+  },
+  {
+   "type": "dialogue",
+   "text": "“殿下，此人心机太过毒辣，绝非寻常人类商贩，是否需要属下趁他立足未稳，暗中除掉他？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_6080b94c",
+   "id": "s_0251",
+   "next": "s_0252"
+  },
+  {
+   "type": "dialogue",
+   "text": "（轻轻摇头，倾国倾城的脸上浮现出一抹既骄傲又带着算计的冷笑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0252",
+   "next": "s_0253"
+  },
+  {
+   "type": "dialogue",
+   "text": "“除掉一把刚刚替我砍断法尔肯臂膀的绝世好刀？太可惜了。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0253",
+   "next": "s_0254"
+  },
+  {
+   "type": "dialogue",
+   "text": "法尔肯一倒，苍白长老会在翡翠回廊的防线已经裂开了一道大口子——这正是我黄金王室夺回边境军权的天赐良机。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0254",
+   "next": "s_0255"
+  },
+  {
+   "type": "dialogue",
+   "text": "去，取我的银冠王室火漆请帖，亲自送到灰金商队落脚的木屋里交给巴伦·霍格。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0255",
+   "next": "s_0256"
+  },
+  {
+   "type": "dialogue",
+   "text": "（躬身领命）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0256",
+   "next": "s_0257"
+  },
+  {
+   "type": "dialogue",
+   "text": "“殿下，请帖上要写些什么？”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_6080b94c",
+   "id": "s_0257",
+   "next": "s_0258"
+  },
+  {
+   "type": "dialogue",
+   "text": "（红唇微勾，语气温雅却暗藏锋芒）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0258",
+   "next": "s_0259"
+  },
+  {
+   "type": "dialogue",
+   "text": "“就写——‘翡翠回廊风波初定，银冠王室诚邀霍格先生今夜赴别院密谈复辟之约’。我倒要亲自看看，这个连圣女都能拉下神坛的红发胖子，胃口究竟有多大。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0259",
+   "next": "s_0260"
+  },
+  {
+   "type": "dialogue",
+   "text": "帷幕之后·执棋者议会（深空投影共鸣）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0260",
+   "next": "s_0261"
+  },
+  {
+   "type": "dialogue",
+   "text": "（无垠的灰白迷雾深处，没有日月，只有无数道纵横交错的漆黑棋线延伸向大陆各个角落。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0261",
+   "next": "s_0262"
+  },
+  {
+   "type": "dialogue",
+   "text": "代表北境灰桦镇与翡翠回廊的那枚灰暗印记，骤然亮起了一道炽烈而锐利的暗红微光，震动了整张银冠精灵王国的命运丝线。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0262",
+   "next": "s_0263"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音空灵、冰冷、毫无人类情感，在迷雾中回荡）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0263",
+   "next": "s_0264"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……观测到北境灰印棋子引发剧烈局势扰动。银冠精灵王国苍白长老会边境节点崩裂，月辉圣殿核心神权代行者出现‘誓言破损’异象。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_7e9a4074",
-   "id": "s_0123",
-   "next": "s_0124"
+   "id": "s_0264",
+   "next": "s_0265"
   },
   {
    "type": "dialogue",
-   "text": "（带着一丝极淡的满意与审视）\n“那个名叫卡斯帕·文森的人类代理人，比预估中更具行动力与狠辣决断。竟能在短短数周内，从灰桦镇边陲一路撬动精灵圣林的权力中枢，甚至令黄金王室遗脉主动入局。”\n执棋者低语·甲：\n“既已证明执行效率远超预期，依议会旧律，准予解锁灰印契约第二阶权柄——【伪印借势】。令其借上位者威压，加速瓦解银冠王庭与人类北境的既有秩序。”",
+   "text": "（带着一丝极淡的满意与审视）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0265",
+   "next": "s_0266"
+  },
+  {
+   "type": "dialogue",
+   "text": "“那个名叫卡斯帕·文森的人类代理人，比预估中更具行动力与狠辣决断。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_99ced1b1",
-   "id": "s_0124",
-   "next": "s_0125"
+   "id": "s_0266",
+   "next": "s_0267"
   },
   {
    "type": "dialogue",
-   "text": "（一道更为幽深、略带迟疑的低沉回响在迷雾边缘一闪而过）\n“……顺便知会帝都的‘白银面具’，让他留意北境回传的节点波动。这枚灰印的行事轨迹……似乎比以往任何一名人类代理人都更狂野、更不守规矩。”",
+   "text": "竟能在短短数周内，从灰桦镇边陲一路撬动精灵圣林的权力中枢，甚至令黄金王室遗脉主动入局。”",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_99ced1b1",
+   "id": "s_0267",
+   "next": "s_0268"
+  },
+  {
+   "type": "dialogue",
+   "text": "“既已证明执行效率远超预期，依议会旧律，准予解锁灰印契约第二阶权柄——【伪印借势】。令其借上位者威压，加速瓦解银冠王庭与人类北境的既有秩序。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_7e9a4074",
+   "id": "s_0268",
+   "next": "s_0269"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一道更为幽深、略带迟疑的低沉回响在迷雾边缘一闪而过）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0269",
+   "next": "s_0270"
+  },
+  {
+   "type": "dialogue",
+   "text": "“……顺便知会帝都的‘白银面具’，让他留意北境回传的节点波动。这枚灰印的行事轨迹……似乎比以往任何一名人类代理人都更狂野、更不守规矩。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_5fef5425",
-   "id": "s_0125",
-   "next": "s_0126"
+   "id": "s_0270",
+   "next": "s_0271"
   },
   {
    "type": "dialogue",
-   "text": "（话音消散。万里之外，正在灰金商队木屋中擦拭怀表的巴伦·霍格忽然心口微热——胸前那道隐秘的灰印契约悄然泛起一层暗红流光，一股仿佛能短暂压垮凡人意志的上位者冷酷威压，正顺着血脉缓缓苏醒。）",
+   "text": "（话音消散。",
    "background": "road.scene_bg",
-   "id": "s_0126",
-   "next": "s_0127"
+   "presentation": "narration",
+   "id": "s_0271",
+   "next": "s_0272"
   },
   {
    "type": "dialogue",
-   "text": "1. 塞勒涅状态：已完成首次精神破戒（FLAG_SAINTESS_VOW 正式锁死），成功救下莉莉安与 37 名灰桦镇边民，但在极度自我厌恶与不可告人的秘密重压下，彻底沦为只能依赖巴伦的共犯。",
+   "text": "万里之外，正在灰金商队木屋中擦拭怀表的巴伦·霍格忽然心口微热——胸前那道隐秘的灰印契约悄然泛起一层暗红流光，一股仿佛能短暂压垮凡人意志的上位者冷酷威压，正顺着血脉缓缓苏醒。）",
    "background": "road.scene_bg",
-   "id": "s_0127",
-   "next": "s_0128"
+   "presentation": "narration",
+   "id": "s_0272",
+   "next": "s_0273"
+  },
+  {
+   "type": "dialogue",
+   "text": "1. 塞勒涅状态：已完成首次精神破戒（FLAG_SAINTESS_VOW 正式锁死），成功救下莉莉安与 37 名灰桦镇边民，但在极度自我厌恶与不可告人的秘密重压下，彻底沦为只能依赖",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0273",
+   "next": "s_0274"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦的共犯。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0274",
+   "next": "s_0275"
   },
   {
    "type": "dialogue",
    "text": "2. 翡翠回廊局势：三长老法尔肯因伪证案被圣殿执事团与年轻巡林卫统领罗兰剥夺兵权并软禁，苍白长老会边境防线撕开重大缺口。",
    "background": "road.scene_bg",
-   "id": "s_0128",
-   "next": "s_0129"
+   "presentation": "narration",
+   "id": "s_0275",
+   "next": "s_0276"
   },
   {
    "type": "dialogue",
    "text": "4. 权柄与暗战升级：执棋者议会误以为原定代理人卡斯帕战绩斐然，正式赐下二阶权柄【伪印借势】；同时帝都真执印者“白银面具”林赛已被埋下起疑伏笔。",
    "background": "road.scene_bg",
-   "id": "s_0129",
-   "next": "s_0130"
+   "presentation": "narration",
+   "id": "s_0276",
+   "next": "s_0277"
   },
   {
    "type": "dialogue",
    "text": "5. 薇拉状态：忠犬影刃完美完成救人清尾，对圣女的醋意与护主警惕进一步具象化，为后续多女主修罗场埋下引信。",
    "background": "road.scene_bg",
-   "id": "s_0130",
+   "presentation": "narration",
+   "id": "s_0277",
    "next": "s_end"
   },
   {

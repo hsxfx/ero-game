@@ -8,11 +8,21 @@ lite fights are framework around the script.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import shutil
 from pathlib import Path
+
+from beats import (
+    beats_from_plain,
+    beats_from_speaker,
+    display_name,
+    is_title_card,
+    parse_speaker_line,
+    speaker_id,
+    split_len,
+    NARRATION_MAX,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DEFAULT = Path(
@@ -42,19 +52,6 @@ PACKS = [
 
 NEXT_TITLE = {PACKS[i][0]: PACKS[i + 1][3] for i in range(len(PACKS) - 1)}
 NEXT_TITLE[PACKS[-1][0]] = "终局已至"
-
-KNOWN = {
-    "巴伦·霍格": "pc_default",
-    "巴伦": "pc_default",
-    "薇拉·灰烬": "vera",
-    "薇拉": "vera",
-    "塞勒涅·月语": "selene",
-    "塞勒涅": "selene",
-    "艾莉安娜·银冠": "eliana",
-    "艾莉安娜": "eliana",
-    "维多利亚·克劳": "victoria",
-    "维多利亚": "victoria",
-}
 
 HEROINES = ("vera", "selene", "eliana", "victoria")
 HEROINE_NAMES = {
@@ -120,25 +117,12 @@ PACK_OUTCOME_FLAGS = {
     "crimson_05b": ["FLAG_TRUE_EXPLOSION"],
 }
 
-MAX_CHARS = 460
 ABS = {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10}
 MERGE_TEXT = "棋局继续往前走。"
 
 
 def dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
-
-
-def speaker_id(name: str) -> str:
-    n = name.strip().lstrip("【").rstrip("】")
-    n = re.sub(r"·.*$", lambda m: m.group(0), n)
-    if n in KNOWN:
-        return KNOWN[n]
-    for k, v in KNOWN.items():
-        if n.startswith(k) or k.startswith(n):
-            return v
-    h = hashlib.sha1(n.encode("utf-8")).hexdigest()[:8]
-    return "npc_" + h
 
 
 def is_meta(line: str) -> bool:
@@ -203,29 +187,7 @@ def pick_skill(text: str) -> str:
 
 
 def split_text(text: str) -> list[str]:
-    text = text.strip()
-    if len(text) <= MAX_CHARS:
-        return [text] if text else []
-    parts, buf = [], ""
-    chunks = re.split(r"(?<=[。！？…])", text)
-    for c in chunks:
-        if not c:
-            continue
-        if buf and len(buf) + len(c) > MAX_CHARS:
-            parts.append(buf)
-            buf = c
-        else:
-            buf += c
-    if buf:
-        parts.append(buf)
-    out = []
-    for p in parts:
-        if len(p) <= MAX_CHARS:
-            out.append(p)
-        else:
-            for i in range(0, len(p), MAX_CHARS):
-                out.append(p[i : i + MAX_CHARS])
-    return out
+    return split_len(text, NARRATION_MAX)
 
 
 class Packer:
@@ -268,11 +230,26 @@ class Packer:
         return node["id"]
 
     def emit_text(self, text: str, speaker: str | None, bg: str, extra: dict | None = None) -> list[str]:
+        beats = beats_from_plain(text, speaker) if not speaker else beats_from_speaker(self.speakers.get(speaker, speaker), "", text, [])
+        if speaker:
+            for b in beats:
+                if b.get("presentation") == "spoken":
+                    b["speaker"] = speaker
+        return self.emit_beats(beats, bg, extra)
+
+    def emit_beats(self, beats: list[dict], bg: str, extra: dict | None = None) -> list[str]:
         ids = []
-        for chunk in split_text(text):
-            n = {"type": "dialogue", "text": chunk, "background": bg}
-            if speaker:
-                n["speaker"] = speaker
+        for b in beats:
+            n = {
+                "type": "dialogue",
+                "text": b["text"],
+                "background": bg,
+                "presentation": b.get("presentation") or ("spoken" if b.get("speaker") else "narration"),
+            }
+            if b.get("speaker"):
+                n["speaker"] = b["speaker"]
+                raw = b.get("speaker_raw") or self.speakers.get(b["speaker"], b["speaker"])
+                self.speakers[b["speaker"]] = display_name(str(raw))
             if extra:
                 n.update(extra)
                 extra = None
@@ -291,44 +268,24 @@ class Packer:
 
     def note_speaker(self, raw: str) -> str:
         sid = speaker_id(raw)
-        self.speakers[sid] = raw.strip()
+        self.speakers[sid] = display_name(raw)
         return sid
 
 
 def parse_linear(pk: Packer, lines: list[str], bg: str) -> list[str]:
     ids: list[str] = []
-    buf_sp = None
-    buf = ""
-
-    def flush():
-        nonlocal buf, buf_sp
-        if not buf.strip():
-            buf, buf_sp = "", None
-            return
-        ids.extend(pk.emit_text(buf.strip(), buf_sp, bg))
-        buf, buf_sp = "", None
-
+    last_sid: str | None = None
     i = 0
     while i < len(lines):
-        raw = lines[i]
-        s = raw.strip()
-        if not s or is_meta(s):
+        s = lines[i].strip()
+        if not s or is_meta(s) or s in ("---", "——") or is_title_card(s) or s == pk.title:
             i += 1
             continue
-        if s in ("---", "——"):
-            flush()
-            i += 1
-            continue
-        m = SPEAKER.match(s)
-        if m and not NOT_SPEAKER.match(s):
-            flush()
-            name, stage, rest = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+        parsed = parse_speaker_line(s)
+        if parsed:
+            name, stage, rest = parsed
             sid = pk.note_speaker(name)
-            bits = []
-            if stage:
-                bits.append(f"（{stage}）")
-            if rest:
-                bits.append(rest)
+            follow: list[str] = []
             j = i + 1
             while j < len(lines):
                 nxt = lines[j].strip()
@@ -337,39 +294,25 @@ def parse_linear(pk: Packer, lines: list[str], bg: str) -> list[str]:
                     continue
                 if is_meta(nxt) or is_scene_head(nxt) or is_option(nxt) or CHOICE_HEAD.match(nxt) or CHECK_OK.search(nxt) or CHECK_FAIL.search(nxt):
                     break
-                if SPEAKER.match(nxt) and not NOT_SPEAKER.match(nxt):
+                if parse_speaker_line(nxt):
                     break
-                if nxt.startswith("（") and nxt.endswith("）") and len(nxt) > 8:
+                if nxt.startswith("（") and nxt.endswith("）") and len(nxt) > 12:
                     break
-                bits.append(nxt)
+                follow.append(nxt)
                 j += 1
-            pk.emit_text("\n".join(bits), sid, bg)
-            ids.extend([n["id"] for n in pk.nodes[-len(split_text("\n".join(bits)) or ["x"]):]])
-            # simpler: just track from emit
+            ids.extend(pk.emit_beats(beats_from_speaker(name, stage, rest, follow), bg))
+            last_sid = sid
             i = j
             continue
-        m2 = SPEAKER2.match(s)
-        if m2 and not NOT_SPEAKER.match(s) and "（" not in s[:8] and len(m2.group(1)) <= 12:
-            name, rest = m2.group(1).strip(), m2.group(2).strip()
-            if name not in ("选项", "分支", "场次") and not name.startswith("第"):
-                flush()
-                sid = pk.note_speaker(name)
-                body = rest
-                j = i + 1
-                if not body:
-                    while j < len(lines) and not lines[j].strip():
-                        j += 1
-                    if j < len(lines):
-                        body = lines[j].strip()
-                        j += 1
-                pk.emit_text(body or s, sid, bg)
-                i = j
-                continue
-        flush()
-        pk.emit_text(s, None, bg)
+        ids.extend(pk.emit_beats(beats_from_plain(s, last_sid), bg))
+        inferred = None
+        for alias, sid in (("巴伦", "pc_default"), ("薇拉", "vera"), ("塞勒涅", "selene"), ("艾莉安娜", "eliana"), ("维多利亚", "victoria")):
+            if alias in s and re.search(r"(道|说|问|喝|骂|笑)", s):
+                inferred = sid
+                break
+        if inferred:
+            last_sid = inferred
         i += 1
-    flush()
-    # collect ids of nodes added in this call: unreliable. Return by slicing.
     return ids
 
 
@@ -487,7 +430,7 @@ def parse_choice_block(pk: Packer, header: str, lines: list[str], bg: str) -> tu
     if not choices:
         choices.append({"id": f"opt_{pk._i}_a", "text": "继续", "next": merge_id})
     next(x for x in pk.nodes if x["id"] == cid)["choices"] = choices
-    pk.add_node({"id": merge_id, "type": "dialogue", "text": MERGE_TEXT, "background": bg})
+    pk.add_node({"id": merge_id, "type": "dialogue", "text": MERGE_TEXT, "background": bg, "presentation": "narration"})
     return cid, consumed
 
 
@@ -526,7 +469,7 @@ def parse_script(pk: Packer, text: str) -> None:
         bg = bg_for(title, pk.fallback_bg)
         scene_ids: list[str] = []
         # title card — Drive heading, not a rewrite
-        tid = pk.add_node({"type": "dialogue", "text": title, "background": bg})
+        tid = pk.add_node({"type": "dialogue", "text": title, "background": bg, "presentation": "narration"})
         scene_ids.append(tid)
         rest_here = (bool(REST_SCENE.search(title)) or ("幕间" in title)) and title != pk.title
         fight_here = bool(FIGHT_SCENE.search(title)) and title != pk.title
@@ -775,7 +718,7 @@ def add_fight(pk: Packer, title: str, bg: str) -> str:
             },
         }
     )
-    pk.add_node({"id": after, "type": "dialogue", "text": "兵器入鞘。正剧还在往下走。", "background": bg})
+    pk.add_node({"id": after, "type": "dialogue", "text": "兵器入鞘。正剧还在往下走。", "background": bg, "presentation": "narration"})
     return fid
 
 
@@ -890,7 +833,7 @@ def pc_char() -> dict:
     return {
         "id": "pc_default",
         "kind": "pc",
-        "name": "巴伦",
+        "name": "巴伦·霍格",
         "age": 24,
         "ancestry": "human",
         "appearance": "human",
@@ -1109,11 +1052,47 @@ def build_art(pk: Packer) -> dict:
         sid = f"{cid}.portrait"
         slots.append({"id": sid, "subject": cid, "type": "portrait", "status": "needed", "placeholder_color": col})
         seen.add(sid)
+    for cid in pk.speakers:
+        sid = f"{cid}.portrait"
+        if sid not in seen:
+            slots.append({"id": sid, "subject": cid, "type": "portrait", "status": "needed", "placeholder_color": "#6a5a7a"})
+            seen.add(sid)
     for s in pk.overlay.get("art_slots", []):
         if s.get("id") not in seen:
             slots.append(s)
             seen.add(s["id"])
     return {"schema": "ero-game.art_slots/1", "pack_id": pk.pack_id, "slots": slots}
+
+
+def _keep_selected_art(art_dir: Path, built: dict) -> dict:
+    prev_path = art_dir / "art_slots.json"
+    if not prev_path.exists():
+        return built
+    try:
+        prev = json.loads(prev_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return built
+    keep = {
+        s["id"]: s
+        for s in prev.get("slots", [])
+        if s.get("status") == "selected" and s.get("file") and (art_dir / s["file"]).exists()
+    }
+    out = []
+    seen = set()
+    for s in built.get("slots", []):
+        sid = s.get("id")
+        if sid in keep:
+            merged = dict(s)
+            merged.update({k: keep[sid][k] for k in keep[sid] if k in ("status", "file", "size", "adult_verified", "label", "variant")})
+            out.append(merged)
+        else:
+            out.append(s)
+        seen.add(sid)
+    for sid, s in keep.items():
+        if sid not in seen:
+            out.append(s)
+    built["slots"] = out
+    return built
 
 
 def write_pack(pk: Packer, out_dir: Path, attr_src: Path, flag_pool: list[str]) -> None:
@@ -1131,7 +1110,7 @@ def write_pack(pk: Packer, out_dir: Path, attr_src: Path, flag_pool: list[str]) 
     (out_dir / "items.json").write_text(dump({"items": pk.overlay.get("items") or []}), encoding="utf-8")
     if pk.overlay.get("shops"):
         (out_dir / "shops.json").write_text(dump({"shops": pk.overlay["shops"]}), encoding="utf-8")
-    (out_dir / "art" / "art_slots.json").write_text(dump(build_art(pk)), encoding="utf-8")
+    (out_dir / "art" / "art_slots.json").write_text(dump(_keep_selected_art(out_dir / "art", build_art(pk))), encoding="utf-8")
     (out_dir / "module-notes.md").write_text(
         f"# {pk.pack_id}\n\nADV `flow: adv`，分幕正剧填入。系统（商店、侍奉、小剧场）只在幕间。\n",
         encoding="utf-8",

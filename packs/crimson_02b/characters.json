@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -375,7 +375,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_a9fdc169",
+   "id": "lilian",
    "kind": "npc",
    "name": "莉莉安",
    "age": 28,
@@ -392,25 +392,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "female"
-  },
-  {
-   "id": "npc_61099536",
-   "kind": "npc",
-   "name": "圣殿资深执事",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
   },
   {
    "id": "npc_c4284d61",
@@ -432,7 +413,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_4412430c",
+   "id": "roland",
    "kind": "npc",
    "name": "年轻巡林卫长官罗兰",
    "age": 28,
@@ -451,7 +432,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_44cc1eb3",
+   "id": "falken",
    "kind": "npc",
    "name": "三长老法尔肯",
    "age": 28,
@@ -489,9 +470,47 @@
    "sex": "male"
   },
   {
+   "id": "npc_6ec1a071",
+   "kind": "npc",
+   "name": "暗流二",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
    "id": "npc_6080b94c",
    "kind": "npc",
    "name": "王室侍卫长",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_882e5e3a",
+   "kind": "npc",
+   "name": "暗流三",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

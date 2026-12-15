@@ -135,6 +135,11 @@ func is_adv() -> bool:
 	return flow() == "adv"
 
 
+## Title 新游戏 for campaign.role:main locks the pack PC (巴伦·霍格). Demo packs keep create-character.
+func locks_pc() -> bool:
+	return str(manifest.get("campaign", {}).get("role", "")) == "main"
+
+
 ## Resolves a pack-relative asset path to something load()/FileAccess can open, or "" if missing.
 func resolve_asset(rel: String) -> String:
 	if rel == "" or source_path == "":

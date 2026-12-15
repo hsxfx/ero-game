@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -394,7 +394,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_a0e3f43e",
+   "id": "malaco",
    "kind": "npc",
    "name": "审判官马拉科",
    "age": 28,
@@ -432,7 +432,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_15a4d5c3",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林·铁账",
    "age": 28,
@@ -451,7 +451,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_374e98b1",
+   "id": "karen",
    "kind": "npc",
    "name": "凯伦·断枝",
    "age": 28,
@@ -489,7 +489,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_3be42fad",
+   "id": "caspar",
    "kind": "npc",
    "name": "卡斯帕·文森",
    "age": 28,
@@ -609,25 +609,6 @@
      "range": 5
     }
    ]
-  },
-  {
-   "id": "bolin",
-   "kind": "npc",
-   "name": "博林·铁账",
-   "age": 86,
-   "ancestry": "dwarf",
-   "appearance": "dwarf",
-   "sex": "male",
-   "abilities": {
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 12
-   },
-   "hp": 14,
-   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
  ]
 }

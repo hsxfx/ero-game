@@ -57,7 +57,12 @@ func run() -> void:
 		if not recap.is_empty() and not Effects.check_all(Game.state, recap[0].get("requires", [])):
 			problems.append("%s: imported start is locked, the recap would ask again" % Game.pack.id)
 	main._new_game()
-	if Game.pack.id != chain[0] or main.creation.pack != Game.pack:
+	if Game.pack.id != chain[0]:
+		problems.append("new game after %s starts in %s, not %s" % [chain[-1], Game.pack.id, chain[0]])
+	elif Game.pack.locks_pc():
+		if main.creation.visible:
+			problems.append("main campaign opened create-character")
+	elif main.creation.pack != Game.pack:
 		problems.append("new game after %s starts in %s, not %s" % [chain[-1], Game.pack.id, chain[0]])
 	main.creation.visible = false
 	main._clear_saves()

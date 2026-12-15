@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -356,216 +356,7 @@
    ]
   },
   {
-   "id": "npc_8f46889c",
-   "kind": "npc",
-   "name": "瘦脚夫·瘸子托姆",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_fd8d5cdb",
-   "kind": "npc",
-   "name": "粗壮脚夫·大胡子格雷",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_80cc8899",
-   "kind": "npc",
-   "name": "过路盐商·老霍尔",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_0e89fe16",
-   "kind": "npc",
-   "name": "老霍尔",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_adfbd311",
-   "kind": "npc",
-   "name": "商队管事·老罗宾",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_9c05698b",
-   "kind": "npc",
-   "name": "镇卫兵队长·马库斯",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_f8815f1c",
-   "kind": "npc",
-   "name": "老罗宾",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_311f054e",
-   "kind": "npc",
-   "name": "大胡子格雷",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_c1a6ec92",
-   "kind": "npc",
-   "name": "马库斯",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_ccddefdb",
-   "kind": "npc",
-   "name": "精灵随从",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_b598dd7b",
-   "kind": "npc",
-   "name": "精灵车夫",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_54ff1b31",
+   "id": "tom",
    "kind": "npc",
    "name": "瘸子托姆",
    "age": 28,
@@ -584,9 +375,123 @@
    "sex": "male"
   },
   {
-   "id": "npc_4a9e8cac",
+   "id": "grey",
    "kind": "npc",
-   "name": "巡夜人·老霍克",
+   "name": "大胡子格雷",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "hall",
+   "kind": "npc",
+   "name": "老霍尔",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "robin",
+   "kind": "npc",
+   "name": "老罗宾",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "marcus",
+   "kind": "npc",
+   "name": "马库斯",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "elf_attendant",
+   "kind": "npc",
+   "name": "精灵随从",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "elf_driver",
+   "kind": "npc",
+   "name": "精灵车夫",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "hawk",
+   "kind": "npc",
+   "name": "老霍克",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -605,7 +510,7 @@
   {
    "id": "npc_e4f0c0aa",
    "kind": "npc",
-   "name": "？？？【帷幕之外的执棋者遥感】",
+   "name": "？？？【帷幕之外的执棋者遥感",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -622,9 +527,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_10223ec7",
+   "id": "caspar",
    "kind": "npc",
-   "name": "卡斯帕亲信头目·雷恩",
+   "name": "卡斯帕·文森",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -641,7 +546,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_32802490",
+   "id": "raine",
    "kind": "npc",
    "name": "雷恩",
    "age": 28,
@@ -660,9 +565,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_2bd9495f",
+   "id": "bart",
    "kind": "npc",
-   "name": "旅店老板·老巴特",
+   "name": "老巴特",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -677,25 +582,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "female"
-  },
-  {
-   "id": "npc_3be42fad",
-   "kind": "npc",
-   "name": "卡斯帕·文森",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
   },
   {
    "id": "npc_4514953a",
@@ -717,9 +603,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_035bedb7",
+   "id": "jim",
    "kind": "npc",
-   "name": "黑市打手·断牙吉姆",
+   "name": "断牙吉姆",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -755,28 +641,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_15a4d5c3",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林·铁账",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_22be00d7",
-   "kind": "npc",
-   "name": "断牙吉姆",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -812,26 +679,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_359f5ebe",
-   "kind": "npc",
-   "name": "年轻精灵侍女·莉莉安",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_a9fdc169",
+   "id": "lilian",
    "kind": "npc",
    "name": "莉莉安",
    "age": 28,
@@ -867,25 +715,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "male"
-  },
-  {
-   "id": "bolin",
-   "kind": "npc",
-   "name": "博林·铁账",
-   "age": 86,
-   "ancestry": "dwarf",
-   "appearance": "dwarf",
-   "sex": "male",
-   "abilities": {
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 12
-   },
-   "hp": 14,
-   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
  ]
 }

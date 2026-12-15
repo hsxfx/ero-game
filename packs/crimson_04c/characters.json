@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -356,9 +356,9 @@
    ]
   },
   {
-   "id": "npc_afafbdbc",
+   "id": "lorin",
    "kind": "npc",
-   "name": "洛林",
+   "name": "5. 洛林",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -451,64 +451,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_79a9ca5d",
-   "kind": "npc",
-   "name": "林赛",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_ee0e3fea",
-   "kind": "npc",
-   "name": "1. 艾莉安娜·银冠",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_c416f45f",
-   "kind": "npc",
-   "name": "2. 塞勒涅",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_a94a2678",
+   "id": "lindsay",
    "kind": "npc",
    "name": "3. “白银面具”林赛",
    "age": 28,
@@ -527,47 +470,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_4a44bff4",
-   "kind": "npc",
-   "name": "4. 巴伦·霍格",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_b8e55f51",
-   "kind": "npc",
-   "name": "5. 洛林",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
    "id": "npc_c595e1dd",
    "kind": "npc",
-   "name": "4. CG-04《暗红群芳·迎战苍穹》",
+   "name": "迎战苍穹》",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -586,7 +491,7 @@
   {
    "id": "npc_2ff10766",
    "kind": "npc",
-   "name": "1. 银冠王庭·白玉穹顶王座殿堂",
+   "name": "白玉穹顶王座殿堂",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -605,7 +510,7 @@
   {
    "id": "npc_482d1a1c",
    "kind": "npc",
-   "name": "3. 银冠王庭·翡翠露台",
+   "name": "翡翠露台",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

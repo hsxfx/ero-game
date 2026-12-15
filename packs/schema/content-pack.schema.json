@@ -1911,6 +1911,10 @@
     "speaker": {
      "type": "string"
     },
+    "presentation": {
+     "enum": ["spoken", "narration"],
+     "description": "spoken = speaker + portrait/avatar. narration = 旁白/场景/心理, no fake speaker. Default: spoken if speaker is set, else narration."
+    },
     "text": {
      "type": "string"
     },

@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -356,9 +356,9 @@
    ]
   },
   {
-   "id": "npc_f0ba168d",
+   "id": "bolin",
    "kind": "npc",
-   "name": "[场景",
+   "name": "铁账",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -375,28 +375,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_bd0a1e54",
+   "id": "lindsay",
    "kind": "npc",
-   "name": "[人物站位",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_15a4d5c3",
-   "kind": "npc",
-   "name": "博林·铁账",
+   "name": "1. “白银面具”林赛",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -413,9 +394,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_79a9ca5d",
+   "id": "valentine",
    "kind": "npc",
-   "name": "林赛",
+   "name": "铁鸦公爵瓦伦丁",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -432,28 +413,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_318191b8",
+   "id": "malaco",
    "kind": "npc",
-   "name": "瓦伦丁公爵",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_4c352c82",
-   "kind": "npc",
-   "name": "马拉科审判官",
+   "name": "绯红审判官马拉科",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -472,7 +434,7 @@
   {
    "id": "npc_590b25c7",
    "kind": "npc",
-   "name": "执棋者投影·第一席",
+   "name": "第一席",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -491,7 +453,7 @@
   {
    "id": "npc_08a45500",
    "kind": "npc",
-   "name": "执棋者投影·第二席",
+   "name": "第二席",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -510,7 +472,7 @@
   {
    "id": "npc_1b116474",
    "kind": "npc",
-   "name": "执棋者投影·第三席",
+   "name": "第三席",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -563,25 +525,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "male"
-  },
-  {
-   "id": "npc_18cda138",
-   "kind": "npc",
-   "name": "[三线汇流",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
   },
   {
    "id": "npc_02d01fde",
@@ -641,123 +584,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_950249c6",
-   "kind": "npc",
-   "name": "北线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_f22b431c",
-   "kind": "npc",
-   "name": "东线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_ddc05e0d",
-   "kind": "npc",
-   "name": "西线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_83782244",
-   "kind": "npc",
-   "name": "南线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
    "id": "npc_00321ff7",
    "kind": "npc",
    "name": "外围资本暗线",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
-   "id": "npc_39b137c5",
-   "kind": "npc",
-   "name": "1. “白银面具”林赛",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_4d9ed34f",
-   "kind": "npc",
-   "name": "2. 巴伦·霍格",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -793,28 +622,9 @@
    "sex": "female"
   },
   {
-   "id": "npc_fabcb33e",
-   "kind": "npc",
-   "name": "5. 博林·铁账",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
    "id": "npc_5a4b9e5a",
    "kind": "npc",
-   "name": "1. 断鸦古关南坡·暗红帅帐",
+   "name": "暗红帅帐",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -833,7 +643,7 @@
   {
    "id": "npc_6ea78798",
    "kind": "npc",
-   "name": "2. 断鸦古关中线·阵前孤亭",
+   "name": "阵前孤亭",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

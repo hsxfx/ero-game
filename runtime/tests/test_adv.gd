@@ -35,6 +35,8 @@ func test_crimson_is_adv_main_campaign() -> void:
 	ok(p.is_adv(), "is_adv")
 	eq(str(p.manifest.get("campaign", {}).get("id", "")), "crimson_throne", "campaign id")
 	eq(str(p.manifest.get("campaign", {}).get("role", "")), "main", "new game default")
+	ok(p.locks_pc(), "暗红王座 locks the pack PC")
+	ok(not _ch01().locks_pc(), "银枝 demo still creates a character")
 
 
 func test_campaigns_list_main_then_demo() -> void:
@@ -191,6 +193,54 @@ func test_unknown_flow_rejected() -> void:
 	var r := PackLoader.from_documents(m, docs)
 	ok(r.pack == null, "bad flow rejected")
 	ok(" ".join(r.errors).contains("flow"), "flow error")
+
+
+func test_adv_splits_spoken_and_narration() -> void:
+	var p := _crimson()
+	if p == null:
+		return
+	var s := GameState.new(p)
+	s.new_game()
+	eq(str(s.pc().name), "巴伦·霍格", "locked PC is Baron")
+	ok("vera" in s.party_ids, "薇拉 starts in the party")
+	var spoken := 0
+	var narr := 0
+	var spoken_with_stage := 0
+	for nid in p.nodes:
+		var n: Dictionary = p.nodes[nid]
+		if str(n.get("type", "dialogue")) != "dialogue":
+			continue
+		var pres := str(n.get("presentation", "spoken" if str(n.get("speaker", "")) != "" else "narration"))
+		var text := str(n.get("text", ""))
+		if pres == "spoken":
+			spoken += 1
+			ok(str(n.get("speaker", "")) != "", "spoken line has a speaker at %s" % nid)
+			if text.begins_with("（") and text.contains("）") and not text.strip_edges().begins_with("“") and not text.strip_edges().begins_with("「"):
+				spoken_with_stage += 1
+		else:
+			narr += 1
+			ok(str(n.get("speaker", "")) == "", "narration has no fake speaker at %s" % nid)
+	ok(spoken >= 8, "prologue has spoken lines")
+	ok(narr >= 8, "prologue has narration lines")
+	ok(spoken_with_stage <= 2, "stage directions are not dumped as spoken: %d" % spoken_with_stage)
+	var r := SceneRunner.new(s, Dice.new(1))
+	r.start(str(p.chapter(s.chapter_id).get("entry_node", "")))
+	var v := r.view()
+	eq(str(v.get("presentation", "")), "narration", "title card is narration")
+	eq(str(v.get("speaker", "")), "", "title card has no speaker")
+	var found_spoken := false
+	var steps := 0
+	while r.active and steps < 40:
+		steps += 1
+		v = r.view()
+		if str(v.get("presentation", "")) == "spoken":
+			found_spoken = true
+			ok(str(v.get("speaker", "")) != "", "spoken has speaker id")
+			ok(str(v.get("speaker_name", "")) != "", "spoken has display name")
+			ok(str(v.get("text", "")).length() <= 80, "spoken beat is a readable chunk")
+			break
+		r.choose(0)
+	ok(found_spoken, "reached a spoken line")
 
 
 func test_crimson_keeps_drive_prose() -> void:
