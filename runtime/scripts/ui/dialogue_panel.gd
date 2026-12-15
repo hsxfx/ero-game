@@ -26,6 +26,8 @@ var _scroll: ScrollContainer
 var _inner: VBoxContainer
 ## Set by the owner while another panel covers the dialogue: freezes reveal and auto-advance.
 var paused := false
+## 幕间 owns the screen: node_changed must not unhide this ADV box.
+var suppressed := false
 var _view := {}
 var _shown := 0.0
 var _total := 0
@@ -107,6 +109,9 @@ func _reflow() -> void:
 
 
 func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
+	if runner != null:
+		if runner.node_changed.is_connected(_on_node):
+			runner.node_changed.disconnect(_on_node)
 	runner = p_runner
 	pack = p_pack
 	runner.node_changed.connect(_on_node)
@@ -114,6 +119,8 @@ func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
 
 
 func _on_node(v: Dictionary) -> void:
+	if suppressed:
+		return
 	visible = true
 	_render(v)
 

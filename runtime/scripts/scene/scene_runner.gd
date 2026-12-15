@@ -14,6 +14,8 @@ signal lines_emitted(lines: Array)
 signal started(node_id: String)
 ## A shop node's 交易 choice: the UI opens the shop and the runner stays on the node.
 signal shop_requested(shop_id: String)
+## Rest-gate 进入幕间: the UI opens 幕间; the runner stays on this node until leave_intermission().
+signal intermission_requested(resume_node: String)
 
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
 const INTIMACY_AFFINITY_ADV := 10
@@ -165,10 +167,42 @@ func _choices_raw() -> Array:
 	if t == "moral":
 		return [{"id": "_moral", "text": str(node.get("roll_text", "听从良心")) + "  [道德骰]",
 			"moral": node.get("moral", {}), "moral_branches": node.get("moral_branches", {})}]
-	var list: Array = node.get("choices", [])
+	var list: Array = node.get("choices", []).duplicate()
 	if list.is_empty() and t != "combat":
-		return [{"id": "_continue", "text": "结束" if t == "end" else "继续", "next": node.get("next", "")}]
+		list = [{"id": "_continue", "text": "结束" if t == "end" else "继续", "next": node.get("next", "")}]
+	if t != "combat" and _should_offer_intermission(list):
+		list.append({"id": "_intermission", "text": "进入幕间", "kind": "intermission"})
 	return list
+
+
+## ADV rest gates (node.rest_gate) and rest nodes on flow=adv packs. Hub 银枝 is unchanged
+## unless a chapter actually declares an intermission catalog.
+func _should_offer_intermission(list: Array) -> bool:
+	if not Intermission.available(state):
+		return false
+	var gated := bool(node.get("rest_gate", false)) or str(node.get("type", "")) == "rest"
+	if not gated:
+		return false
+	for ch in list:
+		if str(ch.get("id", "")) in ["_intermission", "enter_intermission"] or str(ch.get("kind", "")) == "intermission":
+			return false
+	return true
+
+
+func _intermission_resume_target() -> String:
+	for ch in node.get("choices", []):
+		if str(ch.get("id", "")) in ["_intermission", "enter_intermission"] or str(ch.get("kind", "")) == "intermission":
+			continue
+		if Effects.check_all(state, ch.get("requires", [])):
+			return str(ch.get("next", node.get("next", "")))
+	return str(node.get("next", ""))
+
+
+## Close 幕间 and continue the ADV line at the node saved when the gate opened.
+func leave_intermission() -> void:
+	var nxt := Intermission.resume_of(state)
+	Intermission.mark_closed(state)
+	_enter(nxt)
 
 
 ## Purchase price of a choice: `price` minus every `discounts: [{requires, delta}]` entry whose
@@ -514,6 +548,11 @@ func choose(view_index: int) -> Dictionary:
 	if str(ch.get("id", "")) == "_shop":
 		shop_requested.emit(str(node.get("shop", "")))
 		return {"lines": [], "shop": str(node.get("shop", ""))}
+	if str(ch.get("id", "")) in ["_intermission", "enter_intermission"] or str(ch.get("kind", "")) == "intermission":
+		var resume := _intermission_resume_target()
+		Intermission.mark_open(state, str(node.get("id", "")), resume)
+		intermission_requested.emit(resume)
+		return {"lines": [], "intermission": true, "resume": resume}
 	if not _is_filler_choice(ch):
 		state.add_dialogue({
 			"kind": "choice",
@@ -612,7 +651,7 @@ func _apply_outcome(o: Dictionary, moral: Dictionary, lines: Array[String], nxt:
 
 func _is_filler_choice(ch: Dictionary) -> bool:
 	var cid := str(ch.get("id", ""))
-	if cid in ["_continue", "_roll", "_moral", "_shop"]:
+	if cid in ["_continue", "_roll", "_moral", "_shop", "_intermission", "enter_intermission"]:
 		return true
 	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束"]
 

@@ -50,6 +50,12 @@ Packs may omit all of the above: the runtime then derives a memory from party st
 
 `type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch` | `shop`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter hub of destinations (scene/hub flow; there is no walkable overworld); a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
 
+`manifest.flow`: `hub` (default, 银枝 demo destination list) or `adv` (linear ADV). `rest_gate: true` on a dialogue/rest pause injects an extra `进入幕间` choice when the chapter has `intermission` or the pack is `flow: adv`. Leaving 幕间 resumes `next`. Skipping 幕间 never writes plot flags.
+
+## 幕间 (`chapters[].intermission`)
+
+Separate screen from the ADV dialogue box. Background is `cg` if present, else `scene_bg`. Slots: 休憩, 战备, 养成, 商店, 密谈 (female companions), 情事 (all erotic + 侍奉), 小剧场. Catalog rows point at pack nodes (`talks` / `erotic` / `skits`). Erotic rows take `kinds` from the intimate-module set plus `service` (侍奉). Each (partner, kinds, setting) combo may appear once per chapter. Catalog nodes may only set `_im*` flags plus charm/stamina/relationship; they must not recruit, fight, end the chapter, or write Drive plot flags. 银枝 packs omit this block and stay hub-only.
+
 `type: end` must include `wrap`: `{ recap, closed[{id,status,summary}], continuing[{id,summary}], handoff }`. Recap what this ending settled, close open beats (`resolved` | `failed` | `abandoned`) or list them as `continuing`, then `handoff` to the next chapter's opening. `chapters[].wrap_node` names that end node (Studio emits it from the wrap beat). Pack-lint and `pack_validator.gd` reject a chapter_complete / type=end node without wrap.
 
 Combat nodes take `on_victory`, `on_defeat` (add `injury: false` to skip the default Injured penalty) and optional `on_yield`. Only PC death is game over; see `docs/runtime/rules-house.md`.

@@ -139,6 +139,7 @@ static func reachable(pack: ContentPack) -> Dictionary:
 	for cid in pack.chapters:
 		var ch: Dictionary = pack.chapters[cid]
 		todo.append(str(ch.get("entry_node", "")))
+		todo.append_array(Intermission.catalog_node_ids(ch))
 		for h in ch.get("map", {}).get("hotspots", []):
 			todo.append(str(h.get("node", "")))
 	var seen := {}
@@ -202,7 +203,8 @@ func walk(pack: ContentPack, seed_value: int, visited: Dictionary, fights: Dicti
 		var raw: Array = runner._choices_raw()
 		for i in v.choices.size():
 			# Trading never moves the story; a shop node always offers a way on.
-			if not v.choices[i].enabled or v.choices[i].kind == "shop":
+			# 幕间 is optional and must not trap a walk on the rest gate.
+			if not v.choices[i].enabled or v.choices[i].kind in ["shop", "intermission"]:
 				continue
 			enabled.append(i)
 			var ch: Dictionary = raw[v.choices[i].index]

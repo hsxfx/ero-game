@@ -57,7 +57,10 @@ const TAG := {
 	"rivalry": "宿敌", "sparring": "切磋", "outdoors": "野外", "submission": "臣服", "praise": "赞美",
 	"strength_contest": "角力", "strip_game": "脱衣赌局", "dominance": "支配",
 	"mod_side": "附加", "mod_exhibition": "露出", "mod_discreet": "隐蔽", "mod_quest_tease": "办事撩拨",
-	"mod_mid_task": "不停手", "mod_observed": "旁观",
+	"mod_mid_task": "不停手", "mod_observed": "旁观", "mod_fondle": "爱抚", "mod_oral": "口",
+	"mod_mark": "印记", "mod_clothes": "半褪", "mod_service": "侍奉",
+	"fondle": "爱抚", "oral": "口", "mark": "印记", "clothes": "半褪", "service": "侍奉",
+	"discreet": "隐蔽", "quest_tease": "办事撩拨", "mid_task": "不停手", "observed": "旁观",
 }
 
 const MODE := {"follow": "跟随", "attack": "进攻", "defend": "守护"}

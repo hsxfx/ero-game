@@ -102,6 +102,12 @@ func character_art_id(char_id: String, type: String = "portrait", variant: Strin
 	return ArtResolver.slot_id(p.subject, p.type, variant) if not p.is_empty() else base
 
 
+## `hub` = destination list (银枝 demo). `adv` = linear script runner. Default hub.
+func flow() -> String:
+	var f := str(manifest.get("flow", "hub"))
+	return f if f in ["hub", "adv"] else "hub"
+
+
 func entry_chapter_id() -> String:
 	return str(manifest.get("entry", {}).get("chapter", chapters.keys()[0] if not chapters.is_empty() else ""))
 

@@ -20,6 +20,7 @@ var journal: JournalPanel
 var shop_panel: ShopPanel
 var inventory_panel: InventoryPanel
 var party_panel: PartyPanel
+var intermission: IntermissionPanel
 var sync_panel: SyncPanel
 var settings_panel: SettingsPanel
 var save_panel: SavePanel
@@ -57,6 +58,13 @@ func _ready() -> void:
 	scene_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scene_bg.visible = false
 	root_ui.add_child(scene_bg)
+	intermission = IntermissionPanel.new()
+	root_ui.add_child(intermission)
+	intermission.leave_requested.connect(_leave_intermission)
+	intermission.open_gear.connect(func(): inventory_panel.open(Game.state))
+	intermission.open_party.connect(func(): party_panel.open(Game.state))
+	intermission.open_sheet.connect(func(): sheet.open(Game.state))
+	intermission.open_shop.connect(_on_shop_requested)
 	hud = Hud.new()
 	root_ui.add_child(hud)
 	dialogue = DialoguePanel.new()
@@ -70,13 +78,13 @@ func _ready() -> void:
 	root_ui.add_child(journal)
 	shop_panel = ShopPanel.new()
 	root_ui.add_child(shop_panel)
-	shop_panel.closed.connect(func(): dialogue.visible = Game.runner != null and Game.runner.active; hud.refresh())
+	shop_panel.closed.connect(_after_overlay)
 	inventory_panel = InventoryPanel.new()
 	root_ui.add_child(inventory_panel)
-	inventory_panel.closed.connect(func(): hud.refresh())
+	inventory_panel.closed.connect(_after_overlay)
 	party_panel = PartyPanel.new()
 	root_ui.add_child(party_panel)
-	party_panel.closed.connect(func(): hud.refresh())
+	party_panel.closed.connect(_after_overlay)
 	wiki_panel = WikiPanel.new()
 	root_ui.add_child(wiki_panel)
 	sync_panel = SyncPanel.new()
@@ -96,7 +104,7 @@ func _ready() -> void:
 	toast.offset_top = -40
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_ui.add_child(toast)
-	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel, inventory_panel, party_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, wiki_panel, sync_panel, save_panel, settings_panel, creation, shop_panel, inventory_panel, party_panel, intermission]:
 		p.visible = false
 	for p in _panels() + [journal]:
 		p.set_meta("min_top", p.offset_top)
@@ -151,9 +159,10 @@ func _process(delta: float) -> void:
 	if Game.pack != null:
 		Game.pack.art.pump()
 	if scene_bg != null:
-		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and (title == null or not title.visible)
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and (title == null or not title.visible)
-		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or party_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or (title != null and title.visible)
+		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and not intermission.visible and (title == null or not title.visible)
+		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and not intermission.visible and (title == null or not title.visible)
+		dialogue.suppressed = intermission.visible
+		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or party_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or intermission.visible or (title != null and title.visible)
 
 
 ## Phones and tablets held upright get a portrait base resolution instead of a squeezed
@@ -246,7 +255,7 @@ func _show_error() -> void:
 func _show_title() -> void:
 	if title != null:
 		title.queue_free()
-	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel, party_panel]:
+	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel, party_panel, intermission]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -313,7 +322,7 @@ func _resume_game() -> void:
 
 ## PC death is the only game over. The autosave from before the fatal scene is kept.
 func _show_game_over() -> void:
-	for p in [hud, dialogue, combat, sheet, journal]:
+	for p in [hud, dialogue, combat, sheet, journal, intermission]:
 		p.visible = false
 	var bg := PanelContainer.new()
 	bg.name = "GameOver"
@@ -374,6 +383,8 @@ func _enter_chapter() -> void:
 	combat.abandon()
 	shop_panel.visible = false
 	party_panel.visible = false
+	intermission.visible = false
+	dialogue.suppressed = false
 	var cc := root_ui.get_node_or_null("ChapterComplete")  # zh-ok: node name
 	if cc != null:
 		cc.queue_free()
@@ -382,6 +393,7 @@ func _enter_chapter() -> void:
 	Game.runner.node_changed.connect(func(_v): _prefetch_nodes(next_node_ids(Game.runner.node)))
 	_prefetch_chapter()
 	Game.runner.shop_requested.connect(_on_shop_requested)
+	Game.runner.intermission_requested.connect(_on_intermission_requested)
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
 	scene_bg.texture = null
@@ -400,8 +412,18 @@ func _show_node_background(v: Dictionary) -> void:
 ## After a load: a save taken mid-scene continues on the node it was taken on.
 func _enter_loaded() -> void:
 	_enter_chapter()
-	if Game.state.node_id != "":
-		Game.runner.resume(Game.state.node_id)
+	if Game.state.node_id == "":
+		return
+	if Intermission.is_open(Game.state):
+		var play := Intermission.playing_of(Game.state)
+		var host := Intermission.host_of(Game.state)
+		var resume_host := host if host != "" else Game.state.node_id
+		Game.runner.resume(resume_host)
+		_on_intermission_requested(Intermission.resume_of(Game.state))
+		if play != "" and Intermission.is_catalog_node(Game.state, play):
+			intermission._play({"node": play, "id": ""})
+		return
+	Game.runner.resume(Game.state.node_id)
 
 
 ## Every node id a node can lead to (choices, check outcomes, branches), at any depth.
@@ -456,6 +478,30 @@ func _on_combat_requested(eid: String, _node: Dictionary) -> void:
 func _on_shop_requested(shop_id: String) -> void:
 	dialogue.visible = false
 	shop_panel.open(Game.state, shop_id)
+
+
+func _on_intermission_requested(_resume: String) -> void:
+	dialogue.suppressed = true
+	dialogue.visible = false
+	intermission.open(Game.state, Game.dice)
+	hud.refresh()
+
+
+func _leave_intermission() -> void:
+	intermission.close()
+	dialogue.suppressed = false
+	if Game.runner != null and Game.runner.active:
+		Game.runner.leave_intermission()
+	hud.refresh()
+
+
+func _after_overlay() -> void:
+	if intermission.visible:
+		dialogue.visible = false
+		hud.refresh()
+		return
+	dialogue.visible = Game.runner != null and Game.runner.active
+	hud.refresh()
 
 
 func _on_combat_done(outcome: String) -> void:
@@ -803,7 +849,7 @@ func _smoke_play_chapter() -> Dictionary:
 		var traded: bool = traded_at.has(str(Game.runner.node.get("id", "")))
 		var pick := -1
 		for i in choices.size():
-			if choices[i].enabled and not (traded and choices[i].kind == "shop"):
+			if choices[i].enabled and choices[i].kind != "intermission" and not (traded and choices[i].kind == "shop"):
 				pick = i
 				break
 		if pick >= 0 and choices[pick].kind == "shop":
