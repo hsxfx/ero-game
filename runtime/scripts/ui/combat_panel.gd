@@ -155,6 +155,10 @@ func _refresh() -> void:
 			col = "#9a90a8"
 		elif l.contains("投降") or l.contains("认输") or l.contains("收住力道") or l.contains("死战令"):
 			col = "#f0d070"
+		if l.contains("未命中"):
+			UiKit.ui_sfx("miss")
+		elif l.contains("命中") or l.contains("重击"):
+			UiKit.ui_sfx("hit")
 		_log.append_text("[color=%s]%s[/color]\n" % [col, l])
 	_log_shown = cb.combat_log.size()
 	_title.text = "战斗 —— %s —— 第 %d 轮" % [cb.encounter.get("name", ""), cb.round_num]

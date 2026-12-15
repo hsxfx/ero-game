@@ -74,7 +74,7 @@ packs/<pack_id>/audio/
 | `background` | `background`（背景美术槽位 id 前缀） | 进入背景匹配的节点 | `scene_bgm` |
 | `combat` | `encounter`（可省略） | 战斗开始；省略 `encounter` 的是本包默认战斗曲 | `combat_bgm` |
 | `intimate` | `nodes`（可省略） | 进入亲密节点；省略 `nodes` 的对本包所有 `intimate` 节点生效 | `intimate_ambience` |
-| `ui` | `event`：`click` / `dice` / `victory` / `defeat` | 按任意按钮 / 选择带检定或道德骰的选项 / 战斗胜利 / 战斗失败或认输 | `ui_sfx` |
+| `ui` | `event`：`click` / `dice` / `victory` / `defeat` / `advance` / `intermission` / `shop` / `coin` / `hit` / `miss` / `transition` | 按任意按钮 / 检定或道德骰 / 战斗胜利 / 战斗失败或认输 / 对话推进 / 打开幕间 / 打开商店 / 买卖成交 / 命中 / 未命中 / 场景切换 | `ui_sfx` |
 
 节点音乐的优先级：精确 `nodes` → 最长的 `prefix` → 最长的 `background` 前缀。都不匹配时**继续播放当前曲目**（不会突然静音）。所以最省事的写法是按背景挂：`"background": "tavern_interior.scene_bg"` 同时覆盖白天和 `…scene_bg.night`，再单独给 `tavern_interior.scene_bg.night` 挂夜曲即可（最长前缀优先）。
 
@@ -160,13 +160,14 @@ godot --headless --path runtime -s res://tools/render_audio.gd -- --pack=../pack
 
 ## 9. 运行时混音
 
-- 总线：`Music`（场景/战斗音乐）、`Ambience`（亲密氛围，送到 `Music`，所以跟随音乐音量）、`SFX`（界面音效）。
+- 总线：`Music`（场景/战斗音乐）、`Ambience`（亲密氛围，送到 `Music`，所以跟随音乐音量）、`SFX`（界面与战斗音效）。
+- **运行时音效目录** `runtime/audio/sfx/`：Kenney CC0 精选（Interface Sounds + RPG Audio），许可见 `runtime/audio/LICENSE.md`。暗红王座等没有 `audio_slots.json` 的包也走这套。内容包 `ui` 钩子只有在槽位 `status` 为 `selected` 且文件可用时才会盖过目录。
 - 设置界面（顶栏或标题画面的「设置」）的「音频」一节：**音乐**、**音效** 两个滑条（0–100%）和 **静音** 开关，保存在本机 `user://audio_settings.cfg`，与存档无关。
 - 静音作用于主总线；滑条为 0 时对应总线完全静音。
 
 ## 10. 当前覆盖（2026-12-11）
 
-全部槽位目前为 `needed`，播放占位音，没有任何第三方音频。
+场景/战斗/氛围槽位目前仍为 `needed`（程序占位音）。界面与战斗音效由运行时 Kenney CC0 目录提供（见 `runtime/audio/`）；第一章声明的 `click` / `dice` / `victory` / `defeat` 槽位仍可被后续章节继承，有正式文件时覆盖目录。
 
 | 内容包 | 场景音乐 | 战斗音乐 | 亲密氛围 | 界面音效 |
 | --- | --- | --- | --- | --- |

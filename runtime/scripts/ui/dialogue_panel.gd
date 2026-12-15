@@ -433,12 +433,14 @@ func _tick(delta: float) -> void:
 	elif _auto_t > 0.0:
 		_auto_t -= delta
 		if _auto_t <= 0.0 and runner != null and runner.active:
+			UiKit.ui_sfx("advance")
 			_choose(0)
 
 
 func _on_gui_input(e: InputEvent) -> void:
 	var tap: bool = (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
 	if tap and revealing():
+		UiKit.ui_sfx("advance")
 		_finish_reveal()
 		accept_event()
 

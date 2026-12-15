@@ -2,8 +2,8 @@ extends Node
 ## Audio mixer (autoload `AudioBus`): Music / Ambience / SFX buses, a cross-fading music pair,
 ## an ambience bed, a small SFX pool and the player's volume settings (user://audio_settings.cfg).
 ## Scene code reports moments (title, map, node, combat); the pack's AudioResolver hooks pick
-## the slots. Missing files play procedural placeholders, so every hook is audible before
-## final music exists. Settings UI: SettingsPanel (音频 section).
+## the slots. UI/combat SFX use `runtime/audio/sfx/` (Kenney CC0) unless a pack selected a file.
+## Missing music files play procedural placeholders. Settings UI: SettingsPanel (音频 section).
 
 signal settings_changed
 signal track_changed(channel: String, slot_id: String)
@@ -15,7 +15,9 @@ const BUS_SFX := "SFX"  # zh-ok: bus / node name
 const FADE := 1.2
 ## Music drops by this much while an intimate ambience bed plays over it.
 const DUCK_DB := -9.0
-const SFX_VOICES := 4
+const SFX_VOICES := 8
+const CATALOG_PATH := "res://audio/sfx/catalog.json"
+const CATALOG_DIR := "res://audio/sfx"
 
 var music_volume := 0.8
 var sfx_volume := 0.8
@@ -25,6 +27,10 @@ var audio: AudioResolver = null
 var current := {"music": "", "ambience": ""}
 ## Every slot started this session, in order (tests and the smoke run read it).
 var history: Array = []
+## UI/combat SFX events this session (catalog or pack). Smoke audio ignores these.
+var sfx_history: Array = []
+var _catalog := {}
+var _catalog_streams := {}
 
 var _music: Array[AudioStreamPlayer] = []
 var _active := 0
@@ -45,6 +51,7 @@ func _ready() -> void:
 	_ambience = _player(BUS_AMBIENCE, "Ambience")  # zh-ok: bus / node name
 	for i in SFX_VOICES:
 		_sfx.append(_player(BUS_SFX, "Sfx%d" % i))  # zh-ok: bus / node name
+	_load_catalog()
 	load_settings()
 
 
@@ -131,9 +138,51 @@ func stop_all() -> void:
 
 
 ## Players only run inside the scene tree; out of it (unit tests) cues are still tracked.
+## Headless CI has no audible device; skip the mixer so smoke tests stay quiet.
 func _play(p: AudioStreamPlayer) -> void:
-	if p.is_inside_tree():
+	if p.is_inside_tree() and DisplayServer.get_name() != "headless":
 		p.play()
+
+
+func _load_catalog() -> void:
+	_catalog.clear()
+	_catalog_streams.clear()
+	if not FileAccess.file_exists(CATALOG_PATH):
+		return
+	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_PATH))
+	if typeof(j) != TYPE_DICTIONARY:
+		return
+	var events: Variant = j.get("events", {})
+	if typeof(events) == TYPE_DICTIONARY:
+		_catalog = events
+
+
+func catalog_events() -> Array:
+	return _catalog.keys()
+
+
+func catalog_stream(event: String) -> AudioStream:
+	if _catalog_streams.has(event):
+		return _catalog_streams[event]
+	var rec: Variant = _catalog.get(event, {})
+	if typeof(rec) != TYPE_DICTIONARY:
+		return null
+	var file := str(rec.get("file", ""))
+	if file == "":
+		return null
+	var st := AudioResolver._load_file(CATALOG_DIR.path_join(file))
+	_catalog_streams[event] = st
+	return st
+
+
+func _play_sfx_stream(st: AudioStream, volume_db: float) -> void:
+	if st == null or _sfx.is_empty():
+		return
+	var p := _sfx[_sfx_next]
+	_sfx_next = (_sfx_next + 1) % _sfx.size()
+	p.stream = st
+	p.volume_db = volume_db
+	_play(p)
 
 
 func _slot_db(slot_id: String) -> float:
@@ -218,17 +267,34 @@ func play_sfx_slot(slot_id: String) -> void:
 	var st := audio.stream(slot_id)
 	if st == null:
 		return
-	var p := _sfx[_sfx_next]
-	_sfx_next = (_sfx_next + 1) % _sfx.size()
-	p.stream = st
-	p.volume_db = _slot_db(slot_id)
-	_play(p)
+	_play_sfx_stream(st, _slot_db(slot_id))
 
 
-## UI sound for an event (AudioResolver.UI_EVENTS) through the pack's `ui` hooks.
+func play_catalog(event: String) -> bool:
+	var rec: Variant = _catalog.get(event, {})
+	if typeof(rec) != TYPE_DICTIONARY:
+		return false
+	var st := catalog_stream(event)
+	if st == null:
+		return false
+	_play_sfx_stream(st, float(rec.get("volume_db", 0.0)))
+	return true
+
+
+## UI/combat sound: pack file (if selected) beats the runtime Kenney catalog, which beats a
+## pack placeholder synth. Works with no pack bound (title, crimson ADV). Headless: recorded only.
 func sfx(event: String) -> void:
-	if audio != null:
-		play_sfx_slot(audio.ui_sfx(event))
+	if event == "":
+		return
+	sfx_history.append(event)
+	var slot_id := audio.ui_sfx(event) if audio != null else ""
+	if slot_id != "" and audio.resolve(slot_id).source == "file":
+		play_sfx_slot(slot_id)
+		return
+	if play_catalog(event):
+		return
+	if slot_id != "":
+		play_sfx_slot(slot_id)
 
 
 # --- scene moments -----------------------------------------------------------------------------

@@ -234,3 +234,24 @@ func test_ch05_scenes_encounters_and_sfx() -> void:
 	eq(a.ui_sfx("click"), "click.ui_sfx", "click inherited from ch01")
 	for id in a.slots:
 		ok(a.stream(id) != null, "%s renders" % id)
+
+
+func test_runtime_sfx_catalog_and_pack_override() -> void:
+	var bus = load("res://scripts/autoload/audio_bus.gd").new()
+	bus._ready()
+	ok(not bus.catalog_events().is_empty(), "catalog loaded")
+	for ev in AudioResolver.UI_EVENTS:
+		ok(ev in bus.catalog_events(), "catalog has %s" % ev)
+		ok(bus.catalog_stream(ev) != null, "catalog stream %s" % ev)
+	bus.sfx("click")
+	bus.sfx("hit")
+	ok("click" in bus.sfx_history and "hit" in bus.sfx_history, "events recorded without a pack")
+	eq(bus.history, [], "sfx does not pollute music history")
+	bus.bind(_load("ch01_elven_border_tavern").audio)
+	eq(bus.audio.resolve("click.ui_sfx").source, "placeholder", "ch01 click is still a placeholder")
+	var n: int = bus.sfx_history.size()
+	bus.sfx("click")
+	eq(bus.sfx_history.size(), n + 1, "placeholder pack still plays catalog click")
+	bus.sfx("")
+	eq(bus.sfx_history.size(), n + 1, "empty event is ignored")
+	bus.free()

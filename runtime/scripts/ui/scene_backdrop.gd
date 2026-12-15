@@ -46,6 +46,7 @@ func has_backdrop() -> bool:
 func show_slot(pack: ContentPack, slot_id: String) -> void:
 	if slot_id == _slot:
 		return
+	UiKit.ui_sfx("transition")
 	if slot_id == "":
 		clear()
 		return

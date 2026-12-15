@@ -1,0 +1,72 @@
+{
+ "schema": "ero-game.sfx_catalog/1",
+ "notes": "Runtime UI and combat SFX. Kenney CC0 (Interface Sounds + RPG Audio). Packs may override click/dice/victory/defeat (and the extra events below) via audio_slots.json ui hooks when a file is selected; otherwise this catalog plays. See runtime/audio/LICENSE.md.",
+ "events": {
+  "click": {
+   "file": "click.ogg",
+   "volume_db": -10,
+   "pack": "interface-sounds",
+   "original": "click_002.ogg"
+  },
+  "advance": {
+   "file": "advance.ogg",
+   "volume_db": -10,
+   "pack": "interface-sounds",
+   "original": "select_001.ogg"
+  },
+  "dice": {
+   "file": "dice.ogg",
+   "volume_db": -8,
+   "pack": "interface-sounds",
+   "original": "drop_004.ogg"
+  },
+  "intermission": {
+   "file": "intermission.ogg",
+   "volume_db": -8,
+   "pack": "interface-sounds",
+   "original": "maximize_008.ogg"
+  },
+  "shop": {
+   "file": "shop.ogg",
+   "volume_db": -10,
+   "pack": "rpg-audio",
+   "original": "handleCoins.ogg"
+  },
+  "coin": {
+   "file": "coin.ogg",
+   "volume_db": -10,
+   "pack": "rpg-audio",
+   "original": "handleCoins2.ogg"
+  },
+  "hit": {
+   "file": "hit.ogg",
+   "volume_db": -6,
+   "pack": "rpg-audio",
+   "original": "knifeSlice.ogg"
+  },
+  "miss": {
+   "file": "miss.ogg",
+   "volume_db": -8,
+   "pack": "rpg-audio",
+   "original": "cloth2.ogg"
+  },
+  "transition": {
+   "file": "transition.ogg",
+   "volume_db": -12,
+   "pack": "rpg-audio",
+   "original": "cloth1.ogg"
+  },
+  "victory": {
+   "file": "victory.ogg",
+   "volume_db": -6,
+   "pack": "interface-sounds",
+   "original": "confirmation_002.ogg"
+  },
+  "defeat": {
+   "file": "defeat.ogg",
+   "volume_db": -6,
+   "pack": "interface-sounds",
+   "original": "error_003.ogg"
+  }
+ }
+}
