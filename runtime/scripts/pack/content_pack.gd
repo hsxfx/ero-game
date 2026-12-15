@@ -112,6 +112,11 @@ func entry_chapter_id() -> String:
 	return str(manifest.get("entry", {}).get("chapter", chapters.keys()[0] if not chapters.is_empty() else ""))
 
 
+## Pack combat profile: `"lite"` (暗红王座 ADV) or `"full"` (银枝 SRD). Default full.
+func combat_profile() -> String:
+	return Combat.normalize_profile(str(manifest.get("combat", Combat.PROFILE_FULL)))
+
+
 func default_pc_id() -> String:
 	var want := str(start.get("pc", ""))
 	if want != "" and characters.has(want):

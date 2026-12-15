@@ -67,6 +67,14 @@
   "adult_only": {
    "const": true
   },
+  "combat": {
+   "type": "string",
+   "enum": [
+    "lite",
+    "full"
+   ],
+   "description": "Combat profile. full (default) is SRD theatre-of-the-mind used by 银枝. lite is ADV story fights: d20+mod vs AC, HP, one action per turn (攻击/技能/物品/防御), initiative, round log, companions auto from combat_role, yield/injury, PC death = game over. Lite drops engagement/opportunity/disengage, bonus/reaction economy, legendary/lair/boss phases, terrain tiles, and player companion-order micro-modes."
+  },
   "language": {
    "type": "string"
   },
@@ -3350,6 +3358,14 @@
     },
     "name": {
      "type": "string"
+    },
+    "combat": {
+     "type": "string",
+     "enum": [
+      "lite",
+      "full"
+     ],
+     "description": "Overrides pack manifest.combat for this encounter."
     },
     "difficulty": {
      "type": "string"

@@ -5,6 +5,7 @@ extends RefCounted
 signal changed
 
 const SAVE_FORMAT := 1
+const PREP_BUFF_SOURCE := "prep"
 
 var pack: ContentPack
 var creatures := {}
@@ -12,6 +13,8 @@ var creatures := {}
 var pc_build := {}
 var party_ids: Array = []
 var companion_modes := {}
+## Companions who enter the next fight (幕间 战备). Empty = whole living party. PC is always included.
+var fight_party_ids: Array = []
 var flags := {}
 var relationships := {}
 ## Character id -> the last affinity change (signed), i.e. their current mood toward the PC.
@@ -53,6 +56,7 @@ func new_game(pc_id: String = "") -> void:
 	pc_build = {}
 	pack.clear_character_overrides()
 	party_ids.clear()
+	fight_party_ids.clear()
 	flags = pack.start.get("flags", {}).duplicate(true)
 	relationships.clear()
 	moods.clear()
@@ -121,6 +125,10 @@ func carry_from(prev: GameState) -> Dictionary:
 	for cid in party_ids.slice(1):
 		creature(cid).faction = "party"
 	companion_modes = prev.companion_modes.duplicate()
+	fight_party_ids = []
+	for cid in prev.fight_party_ids:
+		if str(cid) in party_ids:
+			fight_party_ids.append(str(cid))
 	relationships = prev.relationships.duplicate()
 	moods = prev.moods.duplicate()
 	alignment = prev.alignment.duplicate()
@@ -206,6 +214,83 @@ func party() -> Array:
 
 func companions() -> Array:
 	return party_ids.slice(1).map(func(i): return creature(i))
+
+
+## Living members who will stand in the next combat. Empty `fight_party_ids` means the whole party.
+func fight_party() -> Array:
+	var ids: Array = fight_party_ids.duplicate() if not fight_party_ids.is_empty() else party_ids.duplicate()
+	var pid := pc_id()
+	if pid != "" and not pid in ids:
+		ids.push_front(pid)
+	var out: Array = []
+	var seen := {}
+	for cid in ids:
+		var id := str(cid)
+		if seen.has(id) or not id in party_ids:
+			continue
+		seen[id] = true
+		var c := creature(id)
+		if c != null and not c.dead:
+			out.append(c)
+	return out
+
+
+## 幕间 战备: who stands in the next fight. The PC is always included. Pass [] to use the whole party.
+func set_fight_party(ids: Array) -> Array:
+	if ids.is_empty():
+		fight_party_ids.clear()
+		changed.emit()
+		return []
+	var out: Array = []
+	var pid := pc_id()
+	if pid != "":
+		out.append(pid)
+	for cid in ids:
+		var id := "pc" if str(cid) == "pc" else str(cid)
+		if id == "pc":
+			id = pid
+		if id == pid or not id in party_ids or id in out:
+			continue
+		out.append(id)
+	fight_party_ids = out
+	changed.emit()
+	return fight_party_ids
+
+
+## 幕间 战备: apply a modifier that lasts the next fight (`duration: encounter` by default).
+func apply_prep_buff(cid: String, mod: Dictionary) -> bool:
+	if cid == "pc":
+		cid = pc_id()
+	if not cid in party_ids:
+		return false
+	var c := creature(cid)
+	if c == null:
+		return false
+	var m: Dictionary = mod.duplicate(true)
+	m.source = PREP_BUFF_SOURCE
+	if not m.has("duration"):
+		m.duration = "encounter"
+	if not m.has("id"):
+		m.id = "prep_%s_%s" % [cid, str(m.get("key", "buff"))]
+	if not m.has("label"):
+		m.label = "战备"
+	c.add_modifier(m)
+	changed.emit()
+	return true
+
+
+## Drops 战备 modifiers. Empty cid clears the whole party.
+func clear_prep_buffs(cid: String = "") -> void:
+	if cid == "pc":
+		cid = pc_id()
+	if cid != "":
+		var c := creature(cid)
+		if c != null:
+			c.remove_modifiers_from(PREP_BUFF_SOURCE)
+	else:
+		for c in party():
+			c.remove_modifiers_from(PREP_BUFF_SOURCE)
+	changed.emit()
 
 
 func recruit(cid: String) -> void:
@@ -379,6 +464,7 @@ func to_save() -> Dictionary:
 		"format": SAVE_FORMAT,
 		"pack": {"id": pack.id, "version": pack.version, "schema_version": pack.schema_version},
 		"party_ids": party_ids.duplicate(), "companion_modes": companion_modes.duplicate(),
+		"fight_party_ids": fight_party_ids.duplicate(),
 		"creatures": cs, "flags": flags.duplicate(true), "relationships": relationships.duplicate(), "moods": moods.duplicate(),
 		"alignment": alignment.duplicate(), "reputation": reputation.duplicate(), "exclusive": exclusive.duplicate(),
 		"inventory": inventory.duplicate(), "equipment": equipment.duplicate(true), "gold": gold, "xp": xp,
@@ -403,6 +489,7 @@ func load_save(s: Dictionary) -> void:
 	alignment = {"good_evil": int(al0.get("good_evil", 0)), "law_chaos": int(al0.get("law_chaos", 0))}
 	party_ids = s.get("party_ids", []).duplicate()
 	companion_modes = s.get("companion_modes", {}).duplicate()
+	fight_party_ids = s.get("fight_party_ids", []).duplicate()
 	var cs: Dictionary = s.get("creatures", {})
 	for cid in cs:
 		var c := creature(cid)

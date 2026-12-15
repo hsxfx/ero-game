@@ -46,8 +46,22 @@ const RETREAT_FRACTION := 0.25
 const HELP_MIN_EV := 2.0
 
 
+## Lite combat: player never issues follow/attack/defend. Map `combat_role` onto the
+## existing AI modes (tank guards, damage/control press, support/healer follow).
+static func lite_mode_for(c: Creature) -> String:
+	match role_of(c):
+		"tank":
+			return "defend"
+		"damage", "control":
+			return "attack"
+		_:
+			return "follow"
+
+
 static func take_turn(cb: Combat, c: Creature, mode: String) -> void:
-	if not mode in Combat.MODES:
+	if cb.is_lite():
+		mode = lite_mode_for(c)
+	elif not mode in Combat.MODES:
 		mode = "follow"
 	var pc := cb.pc()
 	var role := role_of(c)
@@ -62,7 +76,7 @@ static func take_turn(cb: Combat, c: Creature, mode: String) -> void:
 	if cb.outcome != "":
 		return
 
-	if mode == "defend" and pc != null and pc.is_conscious() and pc != c:
+	if not cb.is_lite() and mode == "defend" and pc != null and pc.is_conscious() and pc != c:
 		var gf := _usable_feature(c, "guard", cb)
 		if not gf.is_empty():
 			cb.act_feature(c, gf.id, pc.id)
@@ -88,7 +102,7 @@ static func take_turn(cb: Combat, c: Creature, mode: String) -> void:
 		var ranged := _best_ranged_attack(cb, c, target)
 		if not ranged.is_empty() and choice.kind == "attack":
 			choice = {"kind": "attack", "id": ranged.id, "ev": 0.0}
-	if role == "support" and float(choice.ev) < HELP_MIN_EV and pc != null and pc != c and pc.is_conscious():
+	if not cb.is_lite() and role == "support" and float(choice.ev) < HELP_MIN_EV and pc != null and pc != c and pc.is_conscious():
 		cb.act_help(c, pc.id)
 		return
 	if choice.kind == "feature":

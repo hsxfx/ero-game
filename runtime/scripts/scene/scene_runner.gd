@@ -769,7 +769,8 @@ func make_combat() -> Combat:
 	fight.boss = last_plan.boss
 	fight.terrain = last_plan.terrain
 	cb.bestiary = bestiary_for(state.pack, last_plan.boss)
-	cb.setup(state.party().filter(func(c): return not c.dead), roster.filter(func(c): return int(c.data._arrives_round) <= 1), fight)
+	cb.profile = Combat.resolve_profile(state.pack.combat_profile(), fight)
+	cb.setup(state.fight_party(), roster.filter(func(c): return int(c.data._arrives_round) <= 1), fight)
 	for c in roster:
 		if int(c.data._arrives_round) > 1:
 			cb.add_reinforcement(c, int(c.data._arrives_round))
