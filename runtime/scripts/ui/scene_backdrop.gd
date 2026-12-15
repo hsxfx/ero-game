@@ -9,6 +9,7 @@ const FADE := 0.48
 var _slot := ""
 var _tex: Texture2D
 var _color := Color(0, 0, 0, 0)
+var _fill_cache := Color(0, 0, 0, 0)
 var _front_tex: TextureRect
 var _back_tex: TextureRect
 var _front_fill: ColorRect
@@ -43,6 +44,22 @@ func has_backdrop() -> bool:
 	return _tex != null or _color.a > 0.01
 
 
+## Colour of the stage plate where 立绘 sit, for oval paper fill. Never white.
+func sample_fill() -> Color:
+	if _fill_cache.a > 0.01:
+		return _fill_cache
+	var c := UiKit.OVAL_FILL
+	if _tex != null:
+		c = UiKit.sample_scene_fill(_tex)
+	elif _color.a > 0.01:
+		c = Color(_color)
+		c.a = 1.0
+		if c.v > 0.72:
+			c = c.darkened(0.45)
+	_fill_cache = c
+	return c
+
+
 func show_slot(pack: ContentPack, slot_id: String) -> void:
 	if slot_id == _slot:
 		return
@@ -72,6 +89,7 @@ func clear(animate := true) -> void:
 		_front_fill.color.a = 0.0
 		_back_fill.color.a = 0.0
 		_dim.color.a = 0.0
+		_fill_cache = Color(0, 0, 0, 0)
 		return
 	_crossfade(null, Color(0, 0, 0, 0))
 
@@ -103,6 +121,7 @@ func _crossfade(tex: Texture2D, col: Color) -> void:
 	_front_fill.color = Color(col, 0.0)
 	_tex = tex
 	_color = col
+	_fill_cache = Color(0, 0, 0, 0)
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()

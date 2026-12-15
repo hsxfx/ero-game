@@ -282,7 +282,7 @@ func _refresh_busts() -> void:
 	var x := size.x - 16.0
 	for i in range(people.size() - 1, -1, -1):
 		var c = people[i]
-		var tex: Texture2D = UiKit.bust_texture(state.pack, c.id)
+		var tex: Texture2D = UiKit.bust_texture(state.pack, c.id, UiKit.sample_scene_fill(_bg.texture))
 		if tex == null:
 			continue
 		var ts := tex.get_size()

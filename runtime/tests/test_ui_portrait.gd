@@ -75,7 +75,7 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
 
 
-func test_bust_mattes_sheet_and_crops_to_paint() -> void:
+func test_bust_is_oval_vignette() -> void:
 	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
 	ok(r.pack != null, "crimson prologue loads")
 	if r.pack == null:
@@ -87,21 +87,62 @@ func test_bust_mattes_sheet_and_crops_to_paint() -> void:
 			continue
 		var img := tex.get_image()
 		ok(img != null, "%s image" % cid)
-		ok(img.get_pixel(0, 0).a < 0.08, "%s top-left is not a beige sheet" % cid)
-		ok(img.get_pixel(img.get_width() - 1, 0).a < 0.08, "%s top-right is not a beige sheet" % cid)
-		var bottom_paint := 0
-		for x in img.get_width():
-			if img.get_pixel(x, img.get_height() - 1).a > 0.25 or img.get_pixel(x, img.get_height() - 2).a > 0.25:
-				bottom_paint += 1
-		ok(bottom_paint > img.get_width() / 8, "%s figure sits on the bottom edge" % cid)
-		ok(img.get_pixel(img.get_width() / 2, img.get_height() / 2).a > 0.5, "%s paint remains" % cid)
-	var vera := UiKit.bust_texture(r.pack, "vera")
-	ok(vera != null, "bust_texture accepts a character id")
+		var w: int = img.get_width()
+		var h: int = img.get_height()
+		ok(img.get_pixel(0, 0).a < 0.08, "%s top-left outside the oval" % cid)
+		ok(img.get_pixel(w - 1, 0).a < 0.08, "%s top-right outside the oval" % cid)
+		ok(img.get_pixel(0, h - 1).a < 0.08, "%s bottom-left outside the oval" % cid)
+		ok(img.get_pixel(w - 1, h - 1).a < 0.08, "%s bottom-right outside the oval" % cid)
+		var hx: int = w / 2
+		ok(img.get_pixel(hx, h / 2).a > 0.92, "%s oval interior stays opaque" % cid)
+		ok(img.get_pixel(hx, int(h * 0.28)).a > 0.92, "%s face stays opaque" % cid)
+		var rim := img.get_pixel(hx, int(h * 0.88)).a
+		ok(rim > 0.04 and rim < 0.92, "%s lower rim is a soft vignette" % cid)
+		ok(rim < img.get_pixel(hx, h / 2).a, "%s lower rim is more translucent than the interior" % cid)
+		var face: Color = img.get_pixel(hx, int(h * 0.28))
+		ok(absf(face.r - UiKit.OVAL_FILL.r) > 0.08 or absf(face.g - UiKit.OVAL_FILL.g) > 0.08, "%s face is not the fill color" % cid)
+		var paperish := 0
+		var inside := 0
+		for y in range(0, h, 5):
+			for x in range(0, w, 5):
+				var c: Color = img.get_pixel(x, y)
+				if c.a < 0.45:
+					continue
+				inside += 1
+				var chroma := absf(c.r - c.g) + absf(c.g - c.b)
+				if c.v > 0.90 and chroma < 0.10:
+					paperish += 1
+		ok(inside > 20, "%s oval has interior pixels" % cid)
+		ok(paperish * 12 < inside, "%s oval is not a paper-white plate" % cid)
+	var by_char := UiKit.bust_texture(r.pack, "vera")
+	ok(by_char != null, "bust_texture accepts a 幕间 character id")
+
+
+func test_oval_fill_replaces_paper_not_paint() -> void:
+	var img := Image.create(64, 80, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(24, 48):
+		for x in range(20, 44):
+			img.set_pixel(x, y, Color(0.35, 0.18, 0.22))
+	var fill := Color(0.12, 0.22, 0.18)
+	var out := UiKit.oval_frame(img, fill)
+	ok(out.get_pixel(0, 0).a < 0.08, "outside oval is transparent")
+	var paper: Color = out.get_pixel(32, 10)
+	ok(paper.a > 0.5, "paper stays inside the oval")
+	ok(absf(paper.r - fill.r) < 0.08 and absf(paper.g - fill.g) < 0.08, "paper rgb becomes the scene fill")
+	ok(paper.v < 0.40, "oval fill is not paper white")
+	var paint: Color = out.get_pixel(32, 36)
+	ok(paint.a > 0.9, "paint stays opaque")
+	ok(absf(paint.r - 0.35) < 0.05, "paint rgb is unchanged")
+	var def := UiKit.oval_frame(img)
+	var dpaper: Color = def.get_pixel(32, 10)
+	ok(absf(dpaper.r - UiKit.OVAL_FILL.r) < 0.08, "default fill is the dark scene tone, not white")
 
 
 func test_dialogue_avatar_is_enlarged() -> void:
 	var d := DialoguePanel.new()
-	eq(d.AVATAR, 112.0, "bottom-left avatar is larger than the old 80px chip")
+	eq(d.AVATAR, 160.0, "bottom-left avatar is larger than the old 80/112px chip")
+	eq(d.BUST_H, 700.0, "standing 立绘 is larger")
 	d.free()
 
 

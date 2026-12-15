@@ -11,8 +11,10 @@ signal wiki_requested(entry_id: String)
 const TEXT_MIN_H := 40.0
 const TEXT_MAX_H := 140.0
 const STAGE_TEXT_MAX_H := 176.0
-const AVATAR := 112.0
-const BUST_H := 520.0
+const AVATAR := 160.0
+const BUST_H := 700.0
+## Fraction of 立绘 height that tucks behind the box, so the oval's soft lower rim meets the panel.
+const BUST_TUCK := 0.08
 const BOX_PAD := 16.0
 const STAGE_COLOR := Color("#c4b4ce")
 
@@ -39,6 +41,8 @@ var _auto_t := -1.0
 var _fast := false
 var _last_speaker := ""
 var _bust: TextureRect
+var _bust_sid := ""
+var _bust_fill_key := ""
 var _mode := "spoken"
 var _settle := 0
 var _want := 0.0
@@ -415,28 +419,51 @@ func _bind_bust(v: Dictionary, speaker: String) -> void:
 	if pack == null or speaker == "" or _mode != "spoken":
 		_bust.visible = false
 		_bust.texture = null
+		_bust_sid = ""
+		_bust_fill_key = ""
 		return
-	var sid := str(v.get("bust", pack.character_art_id(speaker, "bust")))
-	var tex: Texture2D = UiKit.bust_texture(pack, sid)
+	_bust_sid = str(v.get("bust", pack.character_art_id(speaker, "bust")))
+	var fill: Color = _stage_fill()
+	_bust_fill_key = fill.to_html(false)
+	var tex: Texture2D = UiKit.bust_texture(pack, _bust_sid, fill)
 	if tex == null:
 		_bust.visible = false
 		_bust.texture = null
 		return
 	_bust.texture = tex
-	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if embedded else TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if embedded else TextureRect.STRETCH_SCALE
 	_bust.visible = visible
 	_place_bust()
+
+
+func _stage_fill() -> Color:
+	var p := get_parent()
+	if p != null:
+		for c in p.get_children():
+			if c is SceneBackdrop:
+				return (c as SceneBackdrop).sample_fill()
+	return UiKit.OVAL_FILL
 
 
 func _avatar_px() -> float:
 	return AVATAR * UiKit.text_scale(self)
 
 
-## Bottom of the painted figure sits on the dialogue box. No sheet, no mid-torso hover.
+## 立绘 sits into the box through the oval's soft lower rim.
 func _place_bust() -> void:
 	if not _bust.visible or not is_inside_tree() or _bust.texture == null:
 		return
+	if _bust_sid != "" and pack != null:
+		var fill: Color = _stage_fill()
+		var key := fill.to_html(false)
+		if key != _bust_fill_key:
+			_bust_fill_key = key
+			var tex: Texture2D = UiKit.bust_texture(pack, _bust_sid, fill)
+			if tex != null:
+				_bust.texture = tex
 	var r := get_global_rect()
+	if r.size.y < 48.0:
+		return
 	var view := get_viewport_rect().size
 	var tw := float(_bust.texture.get_width())
 	var th := float(_bust.texture.get_height())
@@ -444,18 +471,20 @@ func _place_bust() -> void:
 	var k := UiKit.text_scale(self)
 	var h := BUST_H * k
 	var w := h * aspect
-	var max_w := minf(view.x * 0.46, 560.0 * k)
+	var max_w := view.x * 0.52
 	if w > max_w:
 		w = max_w
 		h = w / maxf(aspect, 0.01)
-	var room := maxf(r.position.y - 8.0, 96.0)
+	var tuck := h * BUST_TUCK
+	var room := maxf(r.position.y + tuck - 48.0, 120.0)
 	if h > room:
 		h = room
 		w = h * aspect
+		tuck = h * BUST_TUCK
 	_bust.size = Vector2(w, h)
-	var x := r.end.x - w + 12.0
+	var x := r.end.x - w + 16.0
 	x = clampf(x, 8.0, view.x - w - 4.0)
-	var y := r.position.y - h + 1.0
+	var y := r.position.y - h + tuck
 	if embedded:
 		var host := get_parent() as Control
 		if host != null:
