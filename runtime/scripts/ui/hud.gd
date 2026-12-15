@@ -148,6 +148,7 @@ func refresh() -> void:
 	var pc := state.pc()
 	var pk := state.pack
 	UiKit.clear(_status)
+	_status.add_child(UiKit.portrait(pk, pc.id, Vector2(36, 36)))
 	_status.add_child(UiKit.label(pc.name, 15, UiKit.ACCENT_2))
 	_status.add_child(UiKit.stat_chip(pk, "hp", "%d/%d" % [pc.hp, pc.max_hp], UiKit.TEXT, "生命值"))
 	_status.add_child(UiKit.stat_chip(pk, "charm", str(pc.charm), UiKit.TEXT, "魅惑（魅力检定 +%d）" % pc.charm_bonus()))
@@ -187,6 +188,7 @@ func _fill_party(cycle: bool, target: Container = null) -> void:
 			into.add_child(b)
 			continue
 		var group := UiKit.hbox(4)
+		group.add_child(UiKit.portrait(state.pack, c.id, Vector2(28, 28)))
 		group.add_child(UiKit.label(" %s:" % short_name, 14, UiKit.ACCENT_2))
 		for m in Combat.MODES:
 			var b := UiKit.button(Zh.mode(m).substr(0, 1), func(): state.set_mode(c.id, m))

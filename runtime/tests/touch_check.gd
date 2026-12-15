@@ -48,13 +48,14 @@ func _check_size(sz: Vector2i) -> void:
 	main._new_game()
 	await _frames(3)
 	var creation: CreationPanel = main.creation
-	creation.select_origin("tiefling_bloodline")
-	for i in CreationPanel.STEPS.size():
-		await _frames(2)
-		_check_screen("%s creation %s" % [tag, creation.step_key()], creation, sz)
-		await _check_drag("%s creation %s" % [tag, creation.step_key()], vp, creation._scroll)
-		creation._go_next()
-	await _frames(4)
+	if creation.visible:
+		creation.select_origin("tiefling_bloodline")
+		for i in CreationPanel.STEPS.size():
+			await _frames(2)
+			_check_screen("%s creation %s" % [tag, creation.step_key()], creation, sz)
+			await _check_drag("%s creation %s" % [tag, creation.step_key()], vp, creation._scroll)
+			creation._go_next()
+		await _frames(4)
 	if main.dialogue.visible:
 		_check_screen(tag + " dialogue", main.dialogue, sz, true)
 	main.dialogue.visible = false

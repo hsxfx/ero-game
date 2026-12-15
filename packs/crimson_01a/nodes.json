@@ -4,6 +4,7 @@
    "type": "dialogue",
    "text": "第一幕上：灰桦镇暗网与圣女初遇",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_start",
    "next": "s_0002",
    "effects": [
@@ -20,109 +21,288 @@
    "type": "dialogue",
    "text": "第一幕（上）：灰桦镇暗网与圣女初遇（扩写精修版）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0002",
    "next": "s_0003"
   },
   {
    "type": "dialogue",
-   "text": "承接序章结局。巴伦·霍格已截胡绑定【灰印契约】，掌握权谋邪术【低语窥心】，手握百枚金币与效忠于自己的贴身影刃【薇拉·灰烬】。铁鸦商会副执事卡斯帕因忌惮契约法则回弹不敢直接灭口，转而动用官场与黑市关系全面封杀巴伦生计；与此同时，银冠精灵公主艾莉安娜、月辉圣女塞勒涅与帝国监察院副监察长维多利亚均已踏入灰桦镇棋盘，各方暗流同步涌动。",
+   "text": "承接序章结局。巴伦·霍格已截胡绑定【灰印契约】，掌握权谋邪术【低语窥心】，手握百枚金币与效忠于自己的贴身影刃【薇拉·灰烬】。",
    "background": "road.scene_bg",
-   "speaker": "npc_43495791",
+   "presentation": "narration",
    "id": "s_0003",
    "next": "s_0004"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "铁鸦商会副执事卡斯帕因忌惮契约法则回弹不敢直接灭口，转而动用官场与黑市关系全面封杀巴伦生计；与此同时，银冠精灵公主艾莉安娜、月辉圣女塞勒涅与帝国监察院副监察长维多利亚均已踏入灰桦镇",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0004",
    "next": "s_0005"
   },
   {
    "type": "dialogue",
-   "text": "场次 1-1：封杀下的反击与走私暗道",
+   "text": "棋盘，各方暗流同步涌动。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0005",
    "next": "s_0006"
   },
   {
    "type": "dialogue",
-   "text": "（场景：灰桦镇西巷，废弃多年的铁鸦公爵三号私盐仓。次日清晨，浓雾像湿冷的棉絮灌满砖缝。巴伦·霍格裹着一件刚从黑市买来的厚实暗灰斗篷，稳稳坐在一只空盐桶上，慢条斯理地撕扯着冷掉的熏鹿肉；不远处潮湿的阴影里，换上一身利落黑皮甲的薇拉·灰烬半蹲在木梁下，兜帽遮不住她那头暗哑灰金色的短碎发，微尖耳廓上留着一道旧伤缺口。这名成年半精灵女影刃正低着头，用浸过松节油的麻布一寸寸擦拭精钢短匕。）",
+   "text": "\n________________",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0006",
    "next": "s_0007"
   },
   {
    "type": "dialogue",
-   "text": "（头也不抬，声音冷得像浸过井水的铁片，唯有刀刃划过麻布时发出一声极轻的刺响）\n\"老板，外面彻底封死了。我天没亮绕了灰桦镇半圈，卡斯帕昨晚连夜派人跑遍了七家商行、三家客栈，连码头的脚夫行头都收了他的封口银。原话放得很难听——谁敢雇你扛一袋货、谁敢租给你半张床板，铁鸦商会的过境路引立刻吊销。\"",
+   "text": "场次 1-1：封杀下的反击与走私暗道",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0007",
    "next": "s_0008"
   },
   {
    "type": "dialogue",
-   "text": "（扯下一块带筋的肉塞进嘴里，肥硕的腮帮慢悠悠嚼着，暗红短发下那双眼睛却冷得像死水）\n\"七家商行？他倒舍得下血本。铁鸦公爵的关税本就抽得狠，那帮商行掌柜哪敢为了一个扛包苦力得罪副执事。客栈老板呢？老汤姆不是最爱数铜板吗？\"",
+   "text": "（场景：灰桦镇西巷，废弃多年的铁鸦公爵三号私盐仓。次日清晨，浓雾像湿冷的棉絮灌满砖缝。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0008",
    "next": "s_0009"
   },
   {
    "type": "dialogue",
-   "text": "（停下擦刀的动作，琥珀色眼眸从兜帽阴影里抬起，冷冰冰地盯着仓门外翻涌的白雾）\n\"老汤姆昨晚半夜把你的旧包袱直接扔进了臭水沟，还让两个打手蹲在巷口守着。我摸过去听了两句，卡斯帕的人给了他五枚银币，让他只要看见一个一百多公斤、暗红短发的胖子露头，就立刻去商会报信。\"",
+   "text": "巴伦·霍格裹着一件刚从黑市买来的厚实暗灰斗篷，稳稳坐在一只空盐桶上，慢条斯理地撕扯着冷掉的熏鹿肉；不远处潮湿的阴影里，换上一身利落黑皮甲的薇拉·灰烬半蹲在木梁下，兜帽遮不住她那头暗",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0009",
    "next": "s_0010"
   },
   {
    "type": "dialogue",
-   "text": "（嗤笑一声，随手把啃干净的骨头丢进墙角的鼠洞，拍了拍手上的油星）\n\"五枚银币就想把我饿死在冬天的灰桦镇？卡斯帕急了。他越急，越说明他不敢动真格的——我要是真死在哪个臭水沟里，他脖子上那颗脑袋比我先落地。所以他只能像条被拴住链子的疯狗，断我的水，断我的粮，指望我走投无路自己爬回去跪在他靴子底下，乖乖替他当提线木偶。\"",
+   "text": "哑灰金色的短碎发，微尖耳廓上留着一道旧伤缺口。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0010",
    "next": "s_0011"
   },
   {
    "type": "dialogue",
-   "text": "（指节缓缓收紧，匕首在指尖转出一道森冷的银弧，嗓音压得极低，透出毫不掩饰的凶意）\n\"不止卡斯帕。北门那个叫马库斯的黑甲卫兵队长，刚才在‘断锚酒馆’喝早酒，拍着桌子跟一帮脚夫笑话你。他说你是‘被赶出猪圈的红毛肥男爵’，还说昨晚卡斯帕悬赏十枚银币，谁把你浑身扒光丢出西镇门，钱归谁。\"",
+   "text": "这名成年半精灵女影刃正低着头，用浸过松节油的麻布一寸寸擦拭精钢短匕。）",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0011",
    "next": "s_0012"
   },
   {
    "type": "dialogue",
-   "text": "（眼皮都没抬一下，只从怀里摸出一枚铜币在指腹间翻滚）\n\"哦？马库斯？那个见着铁鸦税官连腰都直不起来的狗腿子，也有胆子在酒馆里嚼舌根了？\"",
+   "text": "（头也不抬，声音冷得像浸过井水的铁片，唯有刀刃划过麻布时发出一声极轻的刺响）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0012",
    "next": "s_0013"
   },
   {
    "type": "dialogue",
-   "text": "（无声起身，黑皮甲勾勒出成年半精灵影刃修长紧绷的轮廓。她一步步走近巴伦，直到停在他膝前两步远，琥珀色瞳孔死死锁住他的眼睛，像一头随时准备扑出去咬断猎物喉管的狼犬）\n\"他嘴太臭了，老板。昨晚我顺着酒馆后巷盯了他一路，这蠢货每天换防都要抄西巷的暗沟近道去私盐仓查货。给我半刻钟，不用惊动黑甲军，我能把他的舌头割下来，用油纸包干净带回来给你下酒。\"",
+   "text": "\"老板，外面彻底封死了。我天没亮绕了灰桦镇半圈，卡斯帕昨晚连夜派人跑遍了七家商行、三家客栈，连码头的脚夫行头都收了他的封口银。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
    "id": "s_0013",
    "next": "s_0014"
   },
   {
    "type": "dialogue",
-   "text": "（停下翻滚铜币的手指，抬头打量着眼前浑身杀气的半精灵女人，嘴角勾起一丝玩味的弧度）\n\"薇拉，我把你从黑市死斗场赎出来才两天，你这一身血腥气倒是半点没散。怎么，嫌在这破盐仓里蹲着太闷，手痒了？\"",
+   "text": "原话放得很难听——谁敢雇你扛一袋货、谁敢租给你半张床板，铁鸦商会的过境路引立刻吊销。\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0014",
    "next": "s_0015"
   },
   {
    "type": "dialogue",
-   "text": "（眼神微微一暗，握刀的右手纹丝不动，语气里竟带着几分近乎偏执的固执）\n\"我不闷。只要待在老板能看见的地方，蹲在哪儿都行。但谁骂你，谁就该死。以前在死斗场，没人护着我，谁踢我一脚我就咬断谁的喉咙；现在我归你管，谁敢拿那种下作话羞辱你，我也一样要他的命。\"",
+   "text": "（扯下一块带筋的肉塞进嘴里，肥硕的腮帮慢悠悠嚼着，暗红短发下那双眼睛却冷得像死水）",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0015",
+   "next": "s_0016"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"七家商行？他倒舍得下血本。铁鸦公爵的关税本就抽得狠，那帮商行掌柜哪敢为了一个扛包苦力得罪副执事。客栈老板呢？老汤姆不是最爱数铜板吗？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0016",
    "next": "s_0017"
+  },
+  {
+   "type": "dialogue",
+   "text": "（停下擦刀的动作，琥珀色眼眸从兜帽阴影里抬起，冷冰冰地盯着仓门外翻涌的白雾）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0017",
+   "next": "s_0018"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老汤姆昨晚半夜把你的旧包袱直接扔进了臭水沟，还让两个打手蹲在巷口守着。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0018",
+   "next": "s_0019"
+  },
+  {
+   "type": "dialogue",
+   "text": "我摸过去听了两句，卡斯帕的人给了他五枚银币，让他只要看见一个一百多公斤、暗红短发的胖子露头，就立刻去商会报信。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0019",
+   "next": "s_0020"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嗤笑一声，随手把啃干净的骨头丢进墙角的鼠洞，拍了拍手上的油星）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0020",
+   "next": "s_0021"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"五枚银币就想把我饿死在冬天的灰桦镇？卡斯帕急了。他越急，越说明他不敢动真格的——我要是真死在哪个臭水沟里，他脖子上那颗脑袋比我先落地。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0021",
+   "next": "s_0022"
+  },
+  {
+   "type": "dialogue",
+   "text": "所以他只能像条被拴住链子的疯狗，断我的水，断我的粮，指望我走投无路自己爬回去跪在他靴子底下，乖乖替他当提线木偶。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0022",
+   "next": "s_0023"
+  },
+  {
+   "type": "dialogue",
+   "text": "（指节缓缓收紧，匕首在指尖转出一道森冷的银弧，嗓音压得极低，透出毫不掩饰的凶意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0023",
+   "next": "s_0024"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"不止卡斯帕。北门那个叫马库斯的黑甲卫兵队长，刚才在‘断锚酒馆’喝早酒，拍着桌子跟一帮脚夫笑话你。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0024",
+   "next": "s_0025"
+  },
+  {
+   "type": "dialogue",
+   "text": "他说你是‘被赶出猪圈的红毛肥男爵’，还说昨晚卡斯帕悬赏十枚银币，谁把你浑身扒光丢出西镇门，钱归谁。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0025",
+   "next": "s_0026"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼皮都没抬一下，只从怀里摸出一枚铜币在指腹间翻滚）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0026",
+   "next": "s_0027"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"哦？马库斯？那个见着铁鸦税官连腰都直不起来的狗腿子，也有胆子在酒馆里嚼舌根了？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0027",
+   "next": "s_0028"
+  },
+  {
+   "type": "dialogue",
+   "text": "（无声起身，黑皮甲勾勒出成年半精灵影刃修长紧绷的轮廓。她一步步走近巴伦，直到停在他膝前两步远，琥珀色瞳孔死死锁住他的眼睛，像一头随时准备扑出去咬断猎物喉管的狼犬）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0028",
+   "next": "s_0029"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"他嘴太臭了，老板。昨晚我顺着酒馆后巷盯了他一路，这蠢货每天换防都要抄西巷的暗沟近道去私盐仓查货。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0029",
+   "next": "s_0030"
+  },
+  {
+   "type": "dialogue",
+   "text": "给我半刻钟，不用惊动黑甲军，我能把他的舌头割下来，用油纸包干净带回来给你下酒。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0030",
+   "next": "s_0031"
+  },
+  {
+   "type": "dialogue",
+   "text": "（停下翻滚铜币的手指，抬头打量着眼前浑身杀气的半精灵女人，嘴角勾起一丝玩味的弧度）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0031",
+   "next": "s_0032"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"薇拉，我把你从黑市死斗场赎出来才两天，你这一身血腥气倒是半点没散。怎么，嫌在这破盐仓里蹲着太闷，手痒了？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0032",
+   "next": "s_0033"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼神微微一暗，握刀的右手纹丝不动，语气里竟带着几分近乎偏执的固执）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0033",
+   "next": "s_0034"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我不闷。只要待在老板能看见的地方，蹲在哪儿都行。但谁骂你，谁就该死。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0034",
+   "next": "s_0035"
+  },
+  {
+   "type": "dialogue",
+   "text": "以前在死斗场，没人护着我，谁踢我一脚我就咬断谁的喉咙；现在我归你管，谁敢拿那种下作话羞辱你，我也一样要他的命。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0035",
+   "next": "s_0037"
   },
   {
    "type": "dialogue",
@@ -130,28 +310,29 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_28_a",
+     "id": "opt_58_a",
      "text": "选项 A（安抚并立规矩）",
-     "next": "s_0018"
+     "next": "s_0038"
     },
     {
-     "id": "opt_57_b",
+     "id": "opt_134_b",
      "text": "选项 B（冷酷纵容）",
-     "next": "s_0029"
+     "next": "s_0059"
     }
    ],
-   "id": "s_0017"
+   "id": "s_0037"
   },
   {
    "type": "dialogue",
    "text": "（巴伦伸出宽厚温热的手掌，不轻不重地按在薇拉兜帽下的灰金短碎发上，轻轻揉了一下，笑得像只老谋深算的狐狸。）",
    "background": "road.scene_bg",
-   "id": "s_0018",
-   "next": "s_0019",
+   "presentation": "narration",
+   "id": "s_0038",
+   "next": "s_0039",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_17_a",
+     "flag": "c_37_a",
      "value": true
     }
    ]
@@ -160,319 +341,835 @@
    "type": "dialogue",
    "text": "\"割舌头太脏了，溅一身血，我还得花钱给你买件新斗篷。再说，你在酒馆里听了一耳朵，就没顺便看看马库斯靴子底下的泥？\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0019",
-   "next": "s_0020"
-  },
-  {
-   "type": "dialogue",
-   "text": "（身子猛地一僵，似乎极不习惯这种带着体温的触碰。灰金碎发下的微尖耳廓瞬间泛起一层极浅的绯红，她下意识想偏头躲开，却又硬生生忍住，僵在巴伦掌下，声音不自觉地低了半度）\n\"……靴子底下的泥？发青带银点，像北边林子里的湿土。老板，那跟割他舌头有什么关系？\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0020",
-   "next": "s_0021"
-  },
-  {
-   "type": "dialogue",
-   "text": "（收回手，慢悠悠擦了擦指尖，眼神陡然转冷）\n\"那是精灵圣林边缘才有的星露泥。马库斯一个守北门的人类卫兵，半夜三更跑去沾一脚精灵泥巴，你猜他在替谁看门？记住我的规矩，薇拉：死人值不了几个铜板，最多换一声惊呼；只有捏着活人的死穴，让他抖着腿替咱们开门、递刀、当内应，那才叫生意。\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0021",
-   "next": "s_0022"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微垂下眼帘，收起精钢短匕插回腰鞘，原本紧绷的杀气像潮水般退去，取而代之的是一种近乎驯顺的专注。她抬眼看他，轻声道）\n\"……我懂了。老板比死斗场的驯兽师狠多了——他们只会让人流血，老板是要把人的骨头抽出来当梯子踩。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0022",
-   "next": "s_0023"
-  },
-  {
-   "type": "dialogue",
-   "text": "（低笑一声）\n\"少拍马屁。刚才你在酒馆外面，除了马库斯，还盯到了什么？\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0023",
-   "next": "s_0024"
-  },
-  {
-   "type": "dialogue",
-   "text": "（神色立刻恢复冷冽，语气却在提到某类人时莫名沉了一分）\n\"镇东头赈济粮仓那边，昨晚进了一队精灵马车。带队的是个金发精灵女人，穿得白花花的，听街上流民喊她什么‘月辉圣女’。还有……我在‘铁砧窖’矮人黑市后门，看见另一个金发精灵女人带着护卫进去了，派头比圣女还大。全镇男人的眼珠子都快粘她们身上了。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0024",
-   "next": "s_0025"
-  },
-  {
-   "type": "dialogue",
-   "text": "（顿了顿，琥珀色眼眸斜斜瞥向巴伦，语气平淡却藏着一丝不易察觉的酸意与警惕）\n\"老板，纯血精灵都长那样，金发细腰，看着像画里走出来的，可心肝比黑市的老鼠还毒。你待会儿别看走了眼。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0025",
-   "next": "s_0026"
-  },
-  {
-   "type": "dialogue",
-   "text": "（哈哈一笑，斜睨了她一眼）\n\"怎么，还没见着面，你就替我把醋坛子先打翻了？放心，再好看的金发皮囊，在我眼里也只是筹码。走吧，上房梁躲好，咱们的肥羊快进门了。\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0026",
-   "next": "s_0027"
-  },
-  {
-   "type": "dialogue",
-   "text": "（耳尖又是一热，冷哼一声不再反驳，脚尖一点木箱，如一道无声的黑烟掠上阴暗的房梁）\n\"……只要老板说留他活口，我就不动他。但我盯着他的脖子。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0027",
-   "next": "s_0028"
-  },
-  {
-   "type": "dialogue",
-   "text": "________________",
-   "background": "road.scene_bg",
-   "id": "s_0028",
-   "next": "s_0016"
-  },
-  {
-   "type": "dialogue",
-   "text": "（巴伦连眼皮都没眨，将手里那枚铜币弹进空酒碗，发出一声清脆的闷响，嘴角浮起一抹森然冷笑。）",
-   "background": "road.scene_bg",
-   "id": "s_0029",
-   "next": "s_0030",
-   "effects": [
-    {
-     "kind": "flag",
-     "flag": "c_28_b",
-     "value": true
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "text": "\"舌头留着，待会儿他得用那张嘴替我吐真话。不过，既然他在酒馆里嚼了我的舌根，规矩不能坏——等会儿审完了，你不用杀他，挑断他持剑那条手筋，再把他昨晚收的精灵回扣一个铜板不剩全掏出来。\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0030",
-   "next": "s_0031"
-  },
-  {
-   "type": "dialogue",
-   "text": "（琥珀色眼眸骤然亮起一抹近乎嗜血的光彩，像是得到了主人纵容的猎犬，嘴角缓缓勾起一个冰冷而愉悦的弧度）\n\"挑断手筋，抢光黑钱，留着一条狗命给老板办事。我就知道，老板骨子里根本不是什么善茬。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0031",
-   "next": "s_0032"
-  },
-  {
-   "type": "dialogue",
-   "text": "（冷哼一声，从斗篷里摸出一把生锈的撬棍，漫不经心地敲着盐桶边缘）\n\"在灰桦镇讲仁慈，尸体连冬天都熬不过去。卡斯帕想看我缩在阴沟里讨饭，我就偏要在他的眼皮子底下，把他手下的看门狗一条条打残、驯服。顺便——刚才你在外面转了一圈，除了马库斯，镇上还有什么风声？\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0032",
-   "next": "s_0033"
-  },
-  {
-   "type": "dialogue",
-   "text": "（利落地将短匕在掌心抹了一层暗绿色的麻痹药膏，语速极快）\n\"昨晚有精灵车队进了东头粮仓，听说是月辉圣殿的什么圣女来赈济；矮人博林的‘铁砧窖’也住了大人物，几个高傲得要命的金发精灵护卫守着后门。另外，天亮前北坡响了一阵马蹄声，黑甲红徽，不是铁鸦公爵的兵。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0033",
-   "next": "s_0034"
-  },
-  {
-   "type": "dialogue",
-   "text": "（动作猛地一顿，眼底精光一闪）\n\"黑甲红徽？帝国监察院的黑骑竟然在这个节骨眼上压进灰桦镇了……好极了。火药桶已经摆满了一屋子，咱们就差一根火柴。躲到梁上去，马库斯快到了。\"",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0034",
-   "next": "s_0035"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眼中闪过一丝炽热的兴奋，身影一闪便隐没在盐仓顶部的漆黑阴影中，只余一句轻不可闻的低语落下）\n\"明白，老板。等你的手势，我保证他连喊救命的气都喘不上来。\"",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0035",
-   "next": "s_0036"
-  },
-  {
-   "type": "dialogue",
-   "text": "________________",
-   "background": "road.scene_bg",
-   "id": "s_0036",
-   "next": "s_0037"
-  },
-  {
-   "type": "dialogue",
-   "text": "（约莫半个时辰后。仓外浓雾中传来一阵沉重而鬼祟的脚步声，夹杂着铁甲轻微的摩擦声。盐仓虚掩的朽木门被一只戴着皮手套的手推开一条缝，一盏昏黄的防风灯先探了进来。）",
-   "background": "road.scene_bg",
-   "id": "s_0037",
-   "next": "s_0038"
-  },
-  {
-   "type": "dialogue",
-   "text": "（压低声音，对着门外一名心腹小兵不耐烦地挥挥手）\n\"滚远点在巷口望风！这批货是公爵大人和精灵长老会亲自点过数的，少了一包盐、漏了一句风声，老子扒了你的皮！没有我的哨声，谁也不许靠过来！\"",
-   "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
-   "id": "s_0038",
-   "next": "s_0039"
-  },
-  {
-   "type": "dialogue",
-   "text": "（木门\"吱呀\"一声合上。身材敦实、满脸横肉的镇卫兵队长马库斯提着防风灯转过身，正要往最里面的暗格走，灯火一晃，猛地照见盐桶上那坨裹着暗灰斗篷、正笑眯眯盯着自己的庞大身影！）",
-   "background": "road.scene_bg",
    "id": "s_0039",
    "next": "s_0040"
   },
   {
    "type": "dialogue",
-   "text": "（吓得倒退半步，防风灯差点脱手，待看清巴伦那头扎眼的暗红短发后，惊惧瞬间化作暴怒与轻蔑，\"锵\"的一声抽出黑甲军制式短剑）\n\"我当是哪路野贼！原来是你个臭要饭的死胖子！巴伦·霍格，你胆子肥得连命都不要了？卡斯帕大人刚发话封杀你，你倒敢撬锁钻进铁鸦公爵的私盐仓里偷东西！\"",
+   "text": "（身子猛地一僵，似乎极不习惯这种带着体温的触碰。灰金碎发下的微尖耳廓瞬间泛起一层极浅的绯红，她下意识想偏头躲开，却又硬生生忍住，僵在巴伦掌下，声音不自觉地低了半度）",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "narration",
    "id": "s_0040",
    "next": "s_0041"
   },
   {
    "type": "dialogue",
-   "text": "（稳稳坐在盐桶上纹丝不动，肥厚的脸庞藏在灯影交界处，竟透着一股令人发毛的平静）\n\"马库斯队长，火气别这么大，大清早的伤肝。第一，你这盐仓的锁我没撬，门闩原本就没插死；第二，我不是来偷盐的——这破仓里堆着半墙发潮的粗盐，白送我都嫌压秤。我是专门在这儿等你的。\"",
+   "text": "\"……靴子底下的泥？发青带银点，像北边林子里的湿土。老板，那跟割他舌头有什么关系？\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0041",
    "next": "s_0042"
   },
   {
    "type": "dialogue",
-   "text": "（冷笑一声，提着短剑步步逼近，剑尖直指巴伦圆滚滚的肚皮，眼底满是猫戏老鼠的嚣张）\n\"等我？哈哈，怎么，在酒馆里听说卡斯帕大人悬赏十枚银币扒你的皮，想抢先一步跪下来求老子高抬贵手？晚了！你偷闯公爵私仓，按北境军律，老子现在把你两条腿打断拖去见卡斯帕，不仅能领赏银，还能顺手记一功！\"",
+   "text": "（收回手，慢悠悠擦了擦指尖，眼神陡然转冷）",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "narration",
    "id": "s_0042",
    "next": "s_0043"
   },
   {
    "type": "dialogue",
-   "text": "（不躲不闪，反而微微前倾身子，目光像刀子一样刮过马库斯的皮靴）\n\"打断我的腿之前，队长不妨先低头看看你的靴子。青灰色的泥，混着细碎的银光粉——这玩意儿叫星露泥，灰桦镇方圆三十里，只有精灵圣林边缘的走私小道才踩得出来。昨晚三更天，你明明该在北门城楼当值，跑去林子边上干什么了？\"",
+   "text": "\"那是精灵圣林边缘才有的星露泥。马库斯一个守北门的人类卫兵，半夜三更跑去沾一脚精灵泥巴，你猜他在替谁看门？",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
    "id": "s_0043",
    "next": "s_0044"
   },
   {
    "type": "dialogue",
-   "text": "（脚步微不可察地一顿，脸色僵了一瞬，随即恼羞成怒地大喝）\n\"放你娘的狗屁！老子巡夜抓偷渡的半精灵踩了一脚烂泥，轮得到你个扛包苦力盘问？！再敢胡说八道，老子先削掉你两只耳朵！\"",
+   "text": "记住我的规矩，薇拉：死人值不了几个铜板，最多换一声惊呼；只有捏着活人的死穴，让他抖着腿替咱们开门、递刀、当内应，那才叫生意。\"",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "spoken",
+   "speaker": "pc_default",
    "id": "s_0044",
    "next": "s_0045"
   },
   {
    "type": "dialogue",
-   "text": "（嘴角弧度越扩越大，暗红短发下的眸子骤然沉暗，悄然催动窃取而来的邪术——【低语窥心】）\n\"抓半精灵？那你抓出来的战利品可真够金贵的。一辆挂着苍白长老会暗纹的月银马车，车轴暗格里藏着三十瓶高纯度星露魔药，外加八箱贴着假封条的走私货。你不仅没抓人，还亲自替人家拉开了北门西侧的铁栅栏——我猜猜，精灵随从赏了你多少闭嘴费？十枚金币？不，看你今早去断锚酒馆喝的可是帝都麦酒……十五枚金币，对吧？\"",
+   "text": "（微微垂下眼帘，收起精钢短匕插回腰鞘，原本紧绷的杀气像潮水般退去，取而代之的是一种近乎驯顺的专注。她抬眼看他，轻声道）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0045",
    "next": "s_0046"
   },
   {
    "type": "dialogue",
-   "text": "（话音落下的瞬间，空气仿佛结了一层冰！马库斯脸上的横肉剧烈抽搐，握剑的手猛地一抖。【低语窥心】如无形的细针刺穿他骤然崩塌的心防——巴伦清晰地捕捉到他脑海深处最尖锐、最绝望的杂音：*\"见鬼！这个死胖子怎么连瓶数和十五枚金币都知道得一清二楚？！难道昨晚那批精灵里出了内鬼？不行！这事绝不能捅出去！赌坊的债我刚还清，要是被天亮前刚驻扎在北坡的帝国监察院黑骑查到我替铁鸦公爵和精灵长老会走私打掩护，维多利亚那个冷血疯女人会把我活活扒皮抽筋、连我老婆孩子一起挂上绞刑架！杀了他！趁现在只有他一个人，一剑捅死这个死胖子灭口！\"*）",
+   "text": "\"……我懂了。老板比死斗场的驯兽师狠多了——他们只会让人流血，老板是要把人的骨头抽出来当梯子踩。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0046",
    "next": "s_0047"
   },
   {
    "type": "dialogue",
-   "text": "（眼中凶光暴涨，呼吸粗重得像拉风箱，竟然不再废话，双手握剑狠狠朝着巴伦咽喉刺来）\n\"死胖子，你知道得太多了！下地狱去跟阎王爷算账吧！\"",
+   "text": "（低笑一声）",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "narration",
    "id": "s_0047",
    "next": "s_0048"
   },
   {
    "type": "dialogue",
-   "text": "（连眼睫毛都没颤一下，慢悠悠吐出一句）\n\"赌坊的烂账刚用那十五枚精灵金币填平，现在又想背上一条命案？马库斯，你就不怕维多利亚副监察长的黑骑，半个时辰后把你一家老小全吊在北门城楼上？\"",
+   "text": "\"少拍马屁。刚才你在酒馆外面，除了马库斯，还盯到了什么？\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
    "id": "s_0048",
    "next": "s_0049"
   },
   {
    "type": "dialogue",
-   "text": "（\"叮\"的一声脆响！马库斯的短剑离巴伦咽喉只剩三寸，却像撞上了一堵无形的铁墙——不是他自己停的，而是一抹冰冷刺骨的寒芒从他颈侧斜斜探出！不知何时，阴影里的薇拉·灰烬已如鬼魅般贴在他身后，左手一把淬毒精钢短匕稳稳架住他的剑脊，右手另一把短匕的冰凉锋刃，正紧紧贴着他狂跳的颈动脉！）",
+   "text": "（神色立刻恢复冷冽，语气却在提到某类人时莫名沉了一分）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0049",
    "next": "s_0050"
   },
   {
    "type": "dialogue",
-   "text": "（嘴唇几乎贴着马库斯的耳廓，声音轻柔得像情人的低语，却冷得让人魂飞魄散）\n\"再往前递半寸，我就把你的喉管挑出来，看看你还能不能喊出救命。\"",
+   "text": "\"镇东头赈济粮仓那边，昨晚进了一队精灵马车。带队的是个金发精灵女人，穿得白花花的，听街上流民喊她什么‘月辉圣女’。还有……",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
    "id": "s_0050",
    "next": "s_0051"
   },
   {
    "type": "dialogue",
-   "text": "（浑身血液瞬间冻僵，仿佛一盆冰水从天灵盖浇到脚底板。短剑\"当啷\"一声砸在石板上，他双腿剧烈打颤，冷汗顺着肥腻的下巴噼里啪啦往下滴）\n\"别……别动手！女侠饶命！霍格爷！大爷！您……您怎么连监察院的黑骑和赌债都知道？！我只是拿钱办事的小卒子，走私是铁鸦公爵和长老会上面定的规矩，卡斯帕大人也分了大头，真不关我的事啊！\"",
+   "text": "我在‘铁砧窖’矮人黑市后门，看见另一个金发精灵女人带着护卫进去了，派头比圣女还大。全镇男人的眼珠子都快粘她们身上了。\"",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0051",
    "next": "s_0052"
   },
   {
    "type": "dialogue",
-   "text": "（慢条斯理地从盐桶上站起身，一百多公斤的庞大身躯在昏暗灯光下投出一片沉甸甸的阴影，一步步逼到马库斯面前，居高临下地俯视着这条彻底瘫软的看门狗）\n\"跟我喊冤没用，马库斯。帝国监察院的副监察长维多利亚，天亮前已经带着黑骑团在北坡扎了营。她这趟来灰桦镇，明面上查商税，暗地里查的就是铁鸦公爵跟精灵长老会勾结走私的死罪。你说，我是把你收十五枚精灵金币、放行星露魔药的脏底子打包递给那位冷面女监察官呢，还是咱们坐下来，谈一笔能保住你一家老小项上人头的买卖？\"",
+   "text": "（顿了顿，琥珀色眼眸斜斜瞥向巴伦，语气平淡却藏着一丝不易察觉的酸意与警惕）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0052",
    "next": "s_0053"
   },
   {
    "type": "dialogue",
-   "text": "（彻底崩溃，\"扑通\"一声重重跪倒在冰冷的盐灰地上，死死抱住自己的脑袋抖如筛糠）\n\"别告发我！求您千万别让维多利亚知道！进了监察院的审讯室，连骨头渣子都剩不下！霍格爷，您要什么我都给！我口袋里还剩六枚金币，全孝敬您！不，我今晚就把三号暗仓的钥匙偷出来给您！\"",
+   "text": "\"老板，纯血精灵都长那样，金发细腰，看着像画里走出来的，可心肝比黑市的老鼠还毒。你待会儿别看走了眼。\"",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0053",
    "next": "s_0054"
   },
   {
    "type": "dialogue",
-   "text": "（一脚踩在马库斯落地的短剑上，微微俯身，声音压得像恶魔低语）\n\"六枚金币？打发叫花子呢？我要三号暗仓的备用铜钥匙，还要你昨晚替卡斯帕核对过的那本走私底账——别装糊涂，每一批精灵货进镇，北门税官和你手里都留着一份核对底单，用来防着上面过河拆桥。交出来，我保你在维多利亚面前干干净净；少了一页纸，明早北坡黑骑营帐门口，就会多一封写着你老婆孩子住址的匿名信。\"",
+   "text": "（哈哈一笑，斜睨了她一眼）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0054",
    "next": "s_0055"
   },
   {
    "type": "dialogue",
-   "text": "（脸色惨白如死人，手忙脚乱地从贴身内甲里掏出一串铜钥匙和一本用油布层层包裹的暗褐色羊皮账本，双手颤抖着高高举过头顶）\n\"都在这儿！一页没少！里头记着近半年苍白长老会、铁鸦税官、还有卡斯帕分赃的每一笔死账……霍格爷，求您说话算话！这本账要是爆出去，我全家都得死无葬身之地！\"",
+   "text": "\"怎么，还没见着面，你就替我把醋坛子先打翻了？放心，再好看的金发皮囊，在我眼里也只是筹码。走吧，上房梁躲好，咱们的肥羊快进门了。\"",
    "background": "road.scene_bg",
-   "speaker": "npc_c1a6ec92",
+   "presentation": "spoken",
+   "speaker": "pc_default",
    "id": "s_0055",
    "next": "s_0056"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦接过羊皮账本，随手翻开几页。昏黄灯光下，密密麻麻的数字与火漆印记刺入眼帘——除了星露魔药与军用盐铁的巨额分赃记录，倒数第三页赫然用红墨水勾着一行触目惊心的账目：\"截留月辉圣殿北境救济粮三百石，经灰桦镇三号暗仓转运铁鸦军营折现，另调陈年黑霉麦掺石灰粉三百石，加盖大长老印信充作救济粮发往边境流民。\"）",
+   "text": "（耳尖又是一热，冷哼一声不再反驳，脚尖一点木箱，如一道无声的黑烟掠上阴暗的房梁）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0056",
    "next": "s_0057"
   },
   {
    "type": "dialogue",
-   "text": "（合上账本，指腹轻轻摩挲着粗糙的羊皮封面，眼底闪过一丝冰冷而炽热的幽光）\n\"好家伙……月辉圣殿的救济粮都敢拿黑霉麦顶包。卡斯帕这群人，还真是把刀把子亲手递到我手里了。薇拉，处理一下，别让他坏了咱们接下来的局。\"",
+   "text": "\"……只要老板说留他活口，我就不动他。但我盯着他的脖子。\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "spoken",
+   "speaker": "vera",
    "id": "s_0057",
-   "next": "s_0016"
+   "next": "s_0058"
   },
   {
-   "id": "s_0016",
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0058",
+   "next": "s_0036"
+  },
+  {
+   "type": "dialogue",
+   "text": "（巴伦连眼皮都没眨，将手里那枚铜币弹进空酒碗，发出一声清脆的闷响，嘴角浮起一抹森然冷笑。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0059",
+   "next": "s_0060",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "c_58_b",
+     "value": true
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "text": "\"舌头留着，待会儿他得用那张嘴替我吐真话。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0060",
+   "next": "s_0061"
+  },
+  {
+   "type": "dialogue",
+   "text": "不过，既然他在酒馆里嚼了我的舌根，规矩不能坏——等会儿审完了，你不用杀他，挑断他持剑那条手筋，再把他昨晚收的精灵回扣一个铜板不剩全掏出来。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0061",
+   "next": "s_0062"
+  },
+  {
+   "type": "dialogue",
+   "text": "（琥珀色眼眸骤然亮起一抹近乎嗜血的光彩，像是得到了主人纵容的猎犬，嘴角缓缓勾起一个冰冷而愉悦的弧度）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0062",
+   "next": "s_0063"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"挑断手筋，抢光黑钱，留着一条狗命给老板办事。我就知道，老板骨子里根本不是什么善茬。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0063",
+   "next": "s_0064"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷哼一声，从斗篷里摸出一把生锈的撬棍，漫不经心地敲着盐桶边缘）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0064",
+   "next": "s_0065"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"在灰桦镇讲仁慈，尸体连冬天都熬不过去。卡斯帕想看我缩在阴沟里讨饭，我就偏要在他的眼皮子底下，把他手下的看门狗一条条打残、驯服。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0065",
+   "next": "s_0066"
+  },
+  {
+   "type": "dialogue",
+   "text": "顺便——刚才你在外面转了一圈，除了马库斯，镇上还有什么风声？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0066",
+   "next": "s_0067"
+  },
+  {
+   "type": "dialogue",
+   "text": "（利落地将短匕在掌心抹了一层暗绿色的麻痹药膏，语速极快）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0067",
+   "next": "s_0068"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"昨晚有精灵车队进了东头粮仓，听说是月辉圣殿的什么圣女来赈济；矮人博林的‘铁砧窖’也住了大人物，几个高傲得要命的金发精灵护卫守着后门。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0068",
+   "next": "s_0069"
+  },
+  {
+   "type": "dialogue",
+   "text": "另外，天亮前北坡响了一阵马蹄声，黑甲红徽，不是铁鸦公爵的兵。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0069",
+   "next": "s_0070"
+  },
+  {
+   "type": "dialogue",
+   "text": "（动作猛地一顿，眼底精光一闪）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0070",
+   "next": "s_0071"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"黑甲红徽？帝国监察院的黑骑竟然在这个节骨眼上压进灰桦镇了……好极了。火药桶已经摆满了一屋子，咱们就差一根火柴。躲到梁上去，马库斯快到了。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0071",
+   "next": "s_0072"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼中闪过一丝炽热的兴奋，身影一闪便隐没在盐仓顶部的漆黑阴影中，只余一句轻不可闻的低语落下）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0072",
+   "next": "s_0073"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"明白，老板。等你的手势，我保证他连喊救命的气都喘不上来。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0073",
+   "next": "s_0074"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0074",
+   "next": "s_0075"
+  },
+  {
+   "type": "dialogue",
+   "text": "（约莫半个时辰后。仓外浓雾中传来一阵沉重而鬼祟的脚步声，夹杂着铁甲轻微的摩擦声。盐仓虚掩的朽木门被一只戴着皮手套的手推开一条缝，一盏昏黄的防风灯先探了进来。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0075",
+   "next": "s_0076"
+  },
+  {
+   "type": "dialogue",
+   "text": "（压低声音，对着门外一名心腹小兵不耐烦地挥挥手）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0076",
+   "next": "s_0077"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"滚远点在巷口望风！这批货是公爵大人和精灵长老会亲自点过数的，少了一包盐、漏了一句风声，老子扒了你的皮！没有我的哨声，谁也不许靠过来！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0077",
+   "next": "s_0078"
+  },
+  {
+   "type": "dialogue",
+   "text": "（木门\"吱呀\"一声合上。身材敦实、满脸横肉的镇卫兵队长马库斯提着防风灯转过身，正要往最里面的暗格走，灯火一晃，猛地照见盐桶上那坨裹着暗灰斗篷、正笑眯眯盯着自己的庞大身影！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0078",
+   "next": "s_0079"
+  },
+  {
+   "type": "dialogue",
+   "text": "（吓得倒退半步，防风灯差点脱手，待看清巴伦那头扎眼的暗红短发后，惊惧瞬间化作暴怒与轻蔑，\"锵\"的一声抽出黑甲军制式短剑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0079",
+   "next": "s_0080"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我当是哪路野贼！原来是你个臭要饭的死胖子！巴伦·霍格，你胆子肥得连命都不要了？卡斯帕大人刚发话封杀你，你倒敢撬锁钻进铁鸦公爵的私盐仓里偷东西！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0080",
+   "next": "s_0081"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0081",
+   "next": "s_0082"
+  },
+  {
+   "type": "dialogue",
+   "text": "（稳稳坐在盐桶上纹丝不动，肥厚的脸庞藏在灯影交界处，竟透着一股令人发毛的平静）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0082",
+   "next": "s_0083"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"马库斯队长，火气别这么大，大清早的伤肝。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0083",
+   "next": "s_0084"
+  },
+  {
+   "type": "dialogue",
+   "text": "第一，你这盐仓的锁我没撬，门闩原本就没插死；第二，我不是来偷盐的——这破仓里堆着半墙发潮的粗盐，白送我都嫌压秤。我是专门在这儿等你的。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0084",
+   "next": "s_0085"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷笑一声，提着短剑步步逼近，剑尖直指巴伦圆滚滚的肚皮，眼底满是猫戏老鼠的嚣张）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0085",
+   "next": "s_0086"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"等我？哈哈，怎么，在酒馆里听说卡斯帕大人悬赏十枚银币扒你的皮，想抢先一步跪下来求老子高抬贵手？晚了！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0086",
+   "next": "s_0087"
+  },
+  {
+   "type": "dialogue",
+   "text": "你偷闯公爵私仓，按北境军律，老子现在把你两条腿打断拖去见卡斯帕，不仅能领赏银，还能顺手记一功！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0087",
+   "next": "s_0088"
+  },
+  {
+   "type": "dialogue",
+   "text": "（不躲不闪，反而微微前倾身子，目光像刀子一样刮过马库斯的皮靴）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0088",
+   "next": "s_0089"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"打断我的腿之前，队长不妨先低头看看你的靴子。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0089",
+   "next": "s_0090"
+  },
+  {
+   "type": "dialogue",
+   "text": "青灰色的泥，混着细碎的银光粉——这玩意儿叫星露泥，灰桦镇方圆三十里，只有精灵圣林边缘的走私小道才踩得出来。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0090",
+   "next": "s_0091"
+  },
+  {
+   "type": "dialogue",
+   "text": "昨晚三更天，你明明该在北门城楼当值，跑去林子边上干什么了？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0091",
+   "next": "s_0092"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脚步微不可察地一顿，脸色僵了一瞬，随即恼羞成怒地大喝）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0092",
+   "next": "s_0093"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"放你娘的狗屁！老子巡夜抓偷渡的半精灵踩了一脚烂泥，轮得到你个扛包苦力盘问？！再敢胡说八道，老子先削掉你两只耳朵！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0093",
+   "next": "s_0094"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角弧度越扩越大，暗红短发下的眸子骤然沉暗，悄然催动窃取而来的邪术——【低语窥心】）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0094",
+   "next": "s_0095"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"抓半精灵？那你抓出来的战利品可真够金贵的。一辆挂着苍白长老会暗纹的月银马车，车轴暗格里藏着三十瓶高纯度星露魔药，外加八箱贴着假封条的走私货。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0095",
+   "next": "s_0096"
+  },
+  {
+   "type": "dialogue",
+   "text": "你不仅没抓人，还亲自替人家拉开了北门西侧的铁栅栏——我猜猜，精灵随从赏了你多少闭嘴费？十枚金币？不，看你今早去断锚酒馆喝的可是帝都麦酒……",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0096",
+   "next": "s_0097"
+  },
+  {
+   "type": "dialogue",
+   "text": "十五枚金币，对吧？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0097",
+   "next": "s_0098"
+  },
+  {
+   "type": "dialogue",
+   "text": "（话音落下的瞬间，空气仿佛结了一层冰！马库斯脸上的横肉剧烈抽搐，握剑的手猛地一抖。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0098",
+   "next": "s_0099"
+  },
+  {
+   "type": "dialogue",
+   "text": "【低语窥心】如无形的细针刺穿他骤然崩塌的心防——巴伦清晰地捕捉到他脑海深处最尖锐、最绝望的杂音：*\"见鬼！这个死胖子怎么连瓶数和十五枚金币都知道得一清二楚？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0099",
+   "next": "s_0100"
+  },
+  {
+   "type": "dialogue",
+   "text": "难道昨晚那批精灵里出了内鬼？不行！这事绝不能捅出去！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0100",
+   "next": "s_0101"
+  },
+  {
+   "type": "dialogue",
+   "text": "赌坊的债我刚还清，要是被天亮前刚驻扎在北坡的帝国监察院黑骑查到我替铁鸦公爵和精灵长老会走私打掩护，维多利亚那个冷血疯女人会把我活活扒皮抽筋、连我老婆孩子一起挂上绞刑架！杀了他！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0101",
+   "next": "s_0102"
+  },
+  {
+   "type": "dialogue",
+   "text": "趁现在只有他一个人，一剑捅死这个死胖子灭口！\"*）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0102",
+   "next": "s_0103"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼中凶光暴涨，呼吸粗重得像拉风箱，竟然不再废话，双手握剑狠狠朝着巴伦咽喉刺来）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0103",
+   "next": "s_0104"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"死胖子，你知道得太多了！下地狱去跟阎王爷算账吧！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0104",
+   "next": "s_0105"
+  },
+  {
+   "type": "dialogue",
+   "text": "（连眼睫毛都没颤一下，慢悠悠吐出一句）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0105",
+   "next": "s_0106"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"赌坊的烂账刚用那十五枚精灵金币填平，现在又想背上一条命案？马库斯，你就不怕维多利亚副监察长的黑骑，半个时辰后把你一家老小全吊在北门城楼上？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0106",
+   "next": "s_0107"
+  },
+  {
+   "type": "dialogue",
+   "text": "（\"叮\"的一声脆响！马库斯的短剑离巴伦咽喉只剩三寸，却像撞上了一堵无形的铁墙——不是他自己停的，而是一抹冰冷刺骨的寒芒从他颈侧斜斜探出！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0107",
+   "next": "s_0108"
+  },
+  {
+   "type": "dialogue",
+   "text": "不知何时，阴影里的薇拉·灰烬已如鬼魅般贴在他身后，左手一把淬毒精钢短匕稳稳架住他的剑脊，右手另一把短匕的冰凉锋刃，正紧紧贴着他狂跳的颈动脉！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0108",
+   "next": "s_0109"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴唇几乎贴着马库斯的耳廓，声音轻柔得像情人的低语，却冷得让人魂飞魄散）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0109",
+   "next": "s_0110"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"再往前递半寸，我就把你的喉管挑出来，看看你还能不能喊出救命。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0110",
+   "next": "s_0111"
+  },
+  {
+   "type": "dialogue",
+   "text": "（浑身血液瞬间冻僵，仿佛一盆冰水从天灵盖浇到脚底板。短剑\"当啷\"一声砸在石板上，他双腿剧烈打颤，冷汗顺着肥腻的下巴噼里啪啦往下滴）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0111",
+   "next": "s_0112"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"别……别动手！女侠饶命！霍格爷！大爷！您……您怎么连监察院的黑骑和赌债都知道？！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0112",
+   "next": "s_0113"
+  },
+  {
+   "type": "dialogue",
+   "text": "我只是拿钱办事的小卒子，走私是铁鸦公爵和长老会上面定的规矩，卡斯帕大人也分了大头，真不关我的事啊！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0113",
+   "next": "s_0114"
+  },
+  {
+   "type": "dialogue",
+   "text": "（慢条斯理地从盐桶上站起身，一百多公斤的庞大身躯在昏暗灯光下投出一片沉甸甸的阴影，一步步逼到马库斯面前，居高临下地俯视着这条彻底瘫软的看门狗）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0114",
+   "next": "s_0115"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"跟我喊冤没用，马库斯。帝国监察院的副监察长维多利亚，天亮前已经带着黑骑团在北坡扎了营。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0115",
+   "next": "s_0116"
+  },
+  {
+   "type": "dialogue",
+   "text": "她这趟来灰桦镇，明面上查商税，暗地里查的就是铁鸦公爵跟精灵长老会勾结走私的死罪。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0116",
+   "next": "s_0117"
+  },
+  {
+   "type": "dialogue",
+   "text": "你说，我是把你收十五枚精灵金币、放行星露魔药的脏底子打包递给那位冷面女监察官呢，还是咱们坐下来，谈一笔能保住你一家老小项上人头的买卖？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0117",
+   "next": "s_0118"
+  },
+  {
+   "type": "dialogue",
+   "text": "（彻底崩溃，\"扑通\"一声重重跪倒在冰冷的盐灰地上，死死抱住自己的脑袋抖如筛糠）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0118",
+   "next": "s_0119"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"别告发我！求您千万别让维多利亚知道！进了监察院的审讯室，连骨头渣子都剩不下！霍格爷，您要什么我都给！我口袋里还剩六枚金币，全孝敬您！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0119",
+   "next": "s_0120"
+  },
+  {
+   "type": "dialogue",
+   "text": "不，我今晚就把三号暗仓的钥匙偷出来给您！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0120",
+   "next": "s_0121"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一脚踩在马库斯落地的短剑上，微微俯身，声音压得像恶魔低语）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0121",
+   "next": "s_0122"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"六枚金币？打发叫花子呢？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0122",
+   "next": "s_0123"
+  },
+  {
+   "type": "dialogue",
+   "text": "我要三号暗仓的备用铜钥匙，还要你昨晚替卡斯帕核对过的那本走私底账——别装糊涂，每一批精灵货进镇，北门税官和你手里都留着一份核对底单，用来防着上面",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0123",
+   "next": "s_0124"
+  },
+  {
+   "type": "dialogue",
+   "text": "过河拆桥。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0124",
+   "next": "s_0125"
+  },
+  {
+   "type": "dialogue",
+   "text": "交出来，我保你在维多利亚面前干干净净；少了一页纸，明早北坡黑骑营帐门口，就会多一封写着你老婆孩子住址的匿名信。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0125",
+   "next": "s_0126"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色惨白如死人，手忙脚乱地从贴身内甲里掏出一串铜钥匙和一本用油布层层包裹的暗褐色羊皮账本，双手颤抖着高高举过头顶）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0126",
+   "next": "s_0127"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"都在这儿！一页没少！里头记着近半年苍白长老会、铁鸦税官、还有卡斯帕分赃的每一笔死账……霍格爷，求您说话算话！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0127",
+   "next": "s_0128"
+  },
+  {
+   "type": "dialogue",
+   "text": "这本账要是爆出去，我全家都得死无葬身之地！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "marcus",
+   "id": "s_0128",
+   "next": "s_0129"
+  },
+  {
+   "type": "dialogue",
+   "text": "（巴伦接过羊皮账本，随手翻开几页。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0129",
+   "next": "s_0130"
+  },
+  {
+   "type": "dialogue",
+   "text": "昏黄灯光下，密密麻麻的数字与火漆印记刺入眼帘——除了星露魔药与军用盐铁的巨额分赃记录，倒数第三页赫然用红墨水勾着一行触目惊心的账目：\"截留月辉圣殿北境救济粮三百石，经灰桦镇三号暗仓",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0130",
+   "next": "s_0131"
+  },
+  {
+   "type": "dialogue",
+   "text": "转运铁鸦军营折现，另调陈年黑霉麦掺石灰粉三百石，加盖大长老印信充作救济粮发往边境流民。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0131",
+   "next": "s_0132"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0132",
+   "next": "s_0133"
+  },
+  {
+   "type": "dialogue",
+   "text": "（合上账本，指腹轻轻摩挲着粗糙的羊皮封面，眼底闪过一丝冰冷而炽热的幽光）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0133",
+   "next": "s_0134"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"好家伙……月辉圣殿的救济粮都敢拿黑霉麦顶包。卡斯帕这群人，还真是把刀把子亲手递到我手里了。薇拉，处理一下，别让他坏了咱们接下来的局。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0134",
+   "next": "s_0036"
+  },
+  {
+   "id": "s_0036",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0059"
+   "presentation": "narration",
+   "next": "s_0136"
   },
   {
    "type": "dialogue",
@@ -480,28 +1177,29 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_68_a",
+     "id": "opt_156_a",
      "text": "选项 A（私藏原件、抄录副本多头勒索）",
-     "next": "s_0060"
+     "next": "s_0137"
     },
     {
-     "id": "opt_77_b",
+     "id": "opt_179_b",
      "text": "选项 B（留存原件，匿名塞一页边角给监察院）",
-     "next": "s_0069"
+     "next": "s_0157"
     }
    ],
-   "id": "s_0059"
+   "id": "s_0136"
   },
   {
    "type": "dialogue",
    "text": "（巴伦从盐仓角落的旧账房桌上翻出几张粗糙的羊皮纸、鹅毛笔和半块融了一半的暗红火漆，慢条斯理地摊开原件，自己提笔飞快抄录关键账目。）",
    "background": "road.scene_bg",
-   "id": "s_0060",
-   "next": "s_0061",
+   "presentation": "narration",
+   "id": "s_0137",
+   "next": "s_0138",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_59_a",
+     "flag": "c_136_a",
      "value": true
     }
    ]
@@ -510,444 +1208,1282 @@
    "type": "dialogue",
    "text": "\"把这本原件交给任何一方，都是暴殄天物。薇拉，去把门闩插死，顺便帮我盯着油灯，别让火苗晃得字迹歪了。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0061",
-   "next": "s_0062"
+   "id": "s_0138",
+   "next": "s_0139"
   },
   {
    "type": "dialogue",
-   "text": "（走近桌边，替他拨亮灯芯，琥珀色眼眸扫过账本上密密麻麻的数字，微微皱眉）\n\"老板，你抄两份干什么？一份拿去卖给矮人博林换钱，另一份拿去吓唬卡斯帕？\"",
+   "text": "（走近桌边，替他拨亮灯芯，琥珀色眼眸扫过账本上密密麻麻的数字，微微皱眉）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0139",
+   "next": "s_0140"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老板，你抄两份干什么？一份拿去卖给矮人博林换钱，另一份拿去吓唬卡斯帕？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0062",
-   "next": "s_0063"
+   "id": "s_0140",
+   "next": "s_0141"
   },
   {
    "type": "dialogue",
-   "text": "（笔尖不停，冷笑一声）\n\"卡斯帕现在就是只拔了毛的鸡，不值得我浪费墨水。原件我要死死攥在自己手里当保命符——只要原件在我手里，铁鸦公爵和苍白长老会就不敢轻易撕破脸。至于这两份抄录的副本……一份，待会儿送去东头赈济粮仓，给那位不食人间烟火的月辉圣女开开眼；另一份，今晚带去‘铁砧窖’，卖给那位被长老会流放的银冠精灵公主。\"",
+   "text": "（笔尖不停，冷笑一声）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0141",
+   "next": "s_0142"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"卡斯帕现在就是只拔了毛的鸡，不值得我浪费墨水。原件我要死死攥在自己手里当保命符——只要原件在我手里，铁鸦公爵和苍白长老会就不敢轻易撕破脸。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0063",
-   "next": "s_0064"
+   "id": "s_0142",
+   "next": "s_0143"
   },
   {
    "type": "dialogue",
-   "text": "（手里的铜灯签猛地一顿，灯火跳动了一下。她盯着巴伦的侧脸，语气骤然冷了三分）\n\"两个都是金发精灵女人。老板，你刚拿到账本，就要一头扎进那两个精灵女人的窝里？精灵最擅长用那副好看的皮囊骗人，等她们拿到账本，转头就会派暗卫抹了你的脖子。\"",
+   "text": "至于这两份抄录的副本……",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0143",
+   "next": "s_0144"
+  },
+  {
+   "type": "dialogue",
+   "text": "一份，待会儿送去东头赈济粮仓，给那位不食人间烟火的月辉圣女开开眼；另一份，今晚带去‘铁砧窖’，卖给那位被长老会流放的银冠精灵公主。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0144",
+   "next": "s_0145"
+  },
+  {
+   "type": "dialogue",
+   "text": "（手里的铜灯签猛地一顿，灯火跳动了一下。她盯着巴伦的侧脸，语气骤然冷了三分）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0145",
+   "next": "s_0146"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"两个都是金发精灵女人。老板，你刚拿到账本，就要一头扎进那两个精灵女人的窝里？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0064",
-   "next": "s_0065"
+   "id": "s_0146",
+   "next": "s_0147"
   },
   {
    "type": "dialogue",
-   "text": "（写完最后一笔，吹干墨迹，抬头看着半精灵影刃紧绷的下颌，伸手捏了捏她冰凉的手腕，笑道）\n\"所以才只给副本，不给原件。而且你搞错了一件事，薇拉——我不是去求她们办事，我是去把绳索套在她们脖子上。圣女越纯洁，这本毒粮账对她就越致命；公主越想复辟，这本账对她就越像救命稻草。等她们俩都被我攥在掌心里，灰桦镇这盘棋才算真正归我姓霍格。怎么，你跟着我进龙潭虎穴，还怕她们两个精灵娘们吃了我？\"",
+   "text": "精灵最擅长用那副好看的皮囊骗人，等她们拿到账本，转头就会派暗卫抹了你的脖子。\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0065",
-   "next": "s_0066"
-  },
-  {
-   "type": "dialogue",
-   "text": "（反手轻轻回握了一下巴伦的指节，随即像触电般松开，声音低沉而决绝）\n\"只要我在你身后，谁敢动你一根头发，我就把她那张倾国倾城的脸划烂。原件给我贴身藏着吧，老板，我比你跑得快，就算天塌下来，我也绝不让人抢走它。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0066",
-   "next": "s_0067"
+   "id": "s_0147",
+   "next": "s_0148"
   },
   {
    "type": "dialogue",
-   "text": "（将油布包好的原件稳稳递进她怀里，站起身抖了抖暗灰斗篷）\n\"好。原件交给你护着，咱们现在去东头粮仓——看看那位圣洁的月辉圣女，闻不闻得惯黑霉麦的味儿。\"",
+   "text": "（写完最后一笔，吹干墨迹，抬头看着半精灵影刃紧绷的下颌，伸手捏了捏她冰凉的手腕，笑道）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0148",
+   "next": "s_0149"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"所以才只给副本，不给原件。而且你搞错了一件事，薇拉——我不是去求她们办事，我是去把绳索套在她们脖子上。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0067",
-   "next": "s_0068"
+   "id": "s_0149",
+   "next": "s_0150"
+  },
+  {
+   "type": "dialogue",
+   "text": "圣女越纯洁，这本毒粮账对她就越致命；公主越想复辟，这本账对她就越像救命稻草。等她们俩都被我攥在掌心里，灰桦镇这盘棋才算真正归我姓霍格。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0150",
+   "next": "s_0151"
+  },
+  {
+   "type": "dialogue",
+   "text": "怎么，你跟着我进龙潭虎穴，还怕她们两个精灵娘们吃了我？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0151",
+   "next": "s_0152"
+  },
+  {
+   "type": "dialogue",
+   "text": "（反手轻轻回握了一下巴伦的指节，随即像触电般松开，声音低沉而决绝）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0152",
+   "next": "s_0153"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"只要我在你身后，谁敢动你一根头发，我就把她那张倾国倾城的脸划烂。原件给我贴身藏着吧，老板，我比你跑得快，就算天塌下来，我也绝不让人抢走它。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0153",
+   "next": "s_0154"
+  },
+  {
+   "type": "dialogue",
+   "text": "（将油布包好的原件稳稳递进她怀里，站起身抖了抖暗灰斗篷）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0154",
+   "next": "s_0155"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"好。原件交给你护着，咱们现在去东头粮仓——看看那位圣洁的月辉圣女，闻不闻得惯黑霉麦的味儿。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0155",
+   "next": "s_0156"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0068",
-   "next": "s_0058"
+   "presentation": "narration",
+   "id": "s_0156",
+   "next": "s_0135"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦没有急着抄录，而是眯着眼睛翻到账本中间——那一页专门记录着铁鸦税官与北门卫兵抽成、却巧妙避开了月辉圣殿毒粮细节的私盐账。他用短匕小心翼翼地沿着装订线，将那页边角最刺眼的半张账单裁了下来。）",
+   "text": "（巴伦没有急着抄录，而是眯着眼睛翻到账本中间——那一页专门记录着铁鸦税官与北门卫兵抽成、却巧妙避开了月辉圣殿毒粮细节的私盐账。",
    "background": "road.scene_bg",
-   "id": "s_0069",
-   "next": "s_0070",
+   "presentation": "narration",
+   "id": "s_0157",
+   "next": "s_0158",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_68_b",
+     "flag": "c_156_b",
      "value": true
     }
    ]
   },
   {
    "type": "dialogue",
-   "text": "（看着巴伦的动作，眼神透出几分疑惑）\n\"老板，你把账本裁坏了？这东西少了一页，拿去威胁长老会会不会不值钱了？\"",
+   "text": "他用短匕小心翼翼地沿着装订线，将那页边角最刺眼的半张账单裁了下来。）",
    "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0070",
-   "next": "s_0071"
+   "presentation": "narration",
+   "id": "s_0158",
+   "next": "s_0159"
   },
   {
    "type": "dialogue",
-   "text": "（将裁下的半张脏账叠成一个不起眼的纸卷，塞进一只空火柴盒里，眼神阴冷而笃定）\n\"最要命的毒粮账和长老会印信全留在我手里，少这一页边角算什么？薇拉，你刚才说帝国监察院的黑骑天亮前扎在了北坡。维多利亚那个女人，千里迢迢从帝都跑到灰桦镇这种鸟不拉屎的边陲，手里肯定缺一把能立刻劈开铁鸦商会大门的斧头。\"",
+   "text": "（看着巴伦的动作，眼神透出几分疑惑）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0159",
+   "next": "s_0160"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老板，你把账本裁坏了？这东西少了一页，拿去威胁长老会会不会不值钱了？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0160",
+   "next": "s_0161"
+  },
+  {
+   "type": "dialogue",
+   "text": "（将裁下的半张脏账叠成一个不起眼的纸卷，塞进一只空火柴盒里，眼神阴冷而笃定）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0161",
+   "next": "s_0162"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"最要命的毒粮账和长老会印信全留在我手里，少这一页边角算什么？薇拉，你刚才说帝国监察院的黑骑天亮前扎在了北坡。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0071",
-   "next": "s_0072"
+   "id": "s_0162",
+   "next": "s_0163"
   },
   {
    "type": "dialogue",
-   "text": "（瞬间领悟，琥珀色眼眸微微一亮）\n\"你要把这半页账单塞给维多利亚？借帝国监察院的刀，先去砍卡斯帕和铁鸦公爵的爪牙？\"",
+   "text": "维多利亚那个女人，千里迢迢从帝都跑到灰桦镇这种鸟不拉屎的边陲，手里肯定缺一把能立刻劈开铁鸦商会大门的斧头。\"",
    "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0072",
-   "next": "s_0073"
-  },
-  {
-   "type": "dialogue",
-   "text": "（满意地点点头）\n\"没错。卡斯帕不是封杀我吗？不是派全镇商行和酒馆盯着我吗？只要维多利亚拿到这半页铁鸦税官私吞军费、勾结走私的线索，明天正午之前，黑骑就会直接踹开铁鸦商会的大门。卡斯帕连自保都来不及，哪还有工夫管我这个小胖子？至于咱们——趁着帝国监察院、铁鸦军阀和精灵长老会狗咬狗，咱们正好浑水摸鱼，去东头粮仓和铁砧窖收网。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0073",
-   "next": "s_0074"
+   "id": "s_0163",
+   "next": "s_0164"
   },
   {
    "type": "dialogue",
-   "text": "（接过那只小火柴盒，指尖轻轻一转，神色却略显凝重）\n\"北坡黑骑的岗哨不是马库斯那种废物，我摸过去没问题，但那个女监察官既然能做到副监察长，嗅觉一定比猎狗还灵。咱们主动递刀子，万一她顺着这半页纸闻到了咱们的味儿……\"",
+   "text": "（瞬间领悟，琥珀色眼眸微微一亮）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0164",
+   "next": "s_0165"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"你要把这半页账单塞给维多利亚？借帝国监察院的刀，先去砍卡斯帕和铁鸦公爵的爪牙？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0074",
-   "next": "s_0075"
+   "id": "s_0165",
+   "next": "s_0166"
   },
   {
    "type": "dialogue",
-   "text": "（冷笑一声，将剩下的完整账本贴身藏进斗篷暗袋）\n\"闻到了又怎么样？她手里有刀，我手里有剩下的整本死账。把火柴盒塞进黑骑补给马车的草料袋里，别留脚印，别碰马匹。半个时辰后，到东头赈济粮仓外面的枯树下跟我汇合。\"",
+   "text": "（满意地点点头）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0166",
+   "next": "s_0167"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"没错。卡斯帕不是封杀我吗？不是派全镇商行和酒馆盯着我吗？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0075",
-   "next": "s_0076"
+   "id": "s_0167",
+   "next": "s_0168"
   },
   {
    "type": "dialogue",
-   "text": "（利落拉紧兜帽，遮住灰金短碎发，低声应道）\n\"明白，老板。半个时辰，我一定赶到你身边——你自己去见那个金发圣女，别离她太近。\"",
+   "text": "只要维多利亚拿到这半页铁鸦税官私吞军费、勾结走私的线索，明天正午之前，黑骑就会直接踹开铁鸦商会的大门。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0168",
+   "next": "s_0169"
+  },
+  {
+   "type": "dialogue",
+   "text": "卡斯帕连自保都来不及，哪还有工夫管我这个小胖子？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0169",
+   "next": "s_0170"
+  },
+  {
+   "type": "dialogue",
+   "text": "至于咱们——趁着帝国监察院、铁鸦军阀和精灵长老会狗咬狗，咱们正好浑水摸鱼，去东头粮仓和铁砧窖收网。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0170",
+   "next": "s_0171"
+  },
+  {
+   "type": "dialogue",
+   "text": "（接过那只小火柴盒，指尖轻轻一转，神色却略显凝重）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0171",
+   "next": "s_0172"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"北坡黑骑的岗哨不是马库斯那种废物，我摸过去没问题，但那个女监察官既然能做到副监察长，嗅觉一定比猎狗还灵。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0076",
-   "next": "s_0077"
+   "id": "s_0172",
+   "next": "s_0173"
+  },
+  {
+   "type": "dialogue",
+   "text": "咱们主动递刀子，万一她顺着这半页纸闻到了咱们的味儿……\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0173",
+   "next": "s_0174"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷笑一声，将剩下的完整账本贴身藏进斗篷暗袋）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0174",
+   "next": "s_0175"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"闻到了又怎么样？她手里有刀，我手里有剩下的整本死账。把火柴盒塞进黑骑补给马车的草料袋里，别留脚印，别碰马匹。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0175",
+   "next": "s_0176"
+  },
+  {
+   "type": "dialogue",
+   "text": "半个时辰后，到东头赈济粮仓外面的枯树下跟我汇合。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0176",
+   "next": "s_0177"
+  },
+  {
+   "type": "dialogue",
+   "text": "（利落拉紧兜帽，遮住灰金短碎发，低声应道）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0177",
+   "next": "s_0178"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"明白，老板。半个时辰，我一定赶到你身边——你自己去见那个金发圣女，别离她太近。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0178",
+   "next": "s_0179"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0077",
-   "next": "s_0058"
+   "presentation": "narration",
+   "id": "s_0179",
+   "next": "s_0135"
   },
   {
-   "id": "s_0058",
+   "id": "s_0135",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
-   "next": "s_0078"
+   "presentation": "narration",
+   "next": "s_0180"
   },
   {
    "type": "dialogue",
    "text": "场次 1-2：圣辉粮仓·倾国金发圣女初遇与“信仰裂痕”胁迫",
    "background": "warehouse.scene_bg",
-   "id": "s_0078",
-   "next": "s_0079"
+   "presentation": "narration",
+   "id": "s_0180",
+   "next": "s_0181"
   },
   {
    "type": "dialogue",
-   "text": "（场景：灰桦镇东侧赈济粮仓外。北风卷着细碎的雪粒子呼啸而过，粮仓前排起了蜿蜒百步的长队。衣衫褴褛的边民、面黄肌瘦的半精灵流民、拄着木拐的退役人类老兵挤作一团，寒风里弥漫着冻疮、酸汗与绝望的气息。长队前方的木栅栏外，几名身披银亮轻甲的精灵护卫手按剑柄，眉宇间满是毫不掩饰的厌恶与戒备。）",
+   "text": "（场景：灰桦镇东侧赈济粮仓外。北风卷着细碎的雪粒子呼啸而过，粮仓前排起了蜿蜒百步的长队。",
    "background": "warehouse.scene_bg",
-   "id": "s_0079",
-   "next": "s_0080"
+   "presentation": "narration",
+   "id": "s_0181",
+   "next": "s_0182"
   },
   {
    "type": "dialogue",
-   "text": "（缩着脖子狠狠啐了一口冻痰，压低声音冲身旁的流民骂道）\n\"呸！瞧瞧那帮长耳朵看咱们的眼神，跟看阴沟里的臭虫没两样！铁鸦公爵加了两成军粮税，林子里的断枝血盟上个月刚烧了北边三个村子，现在月辉圣殿运来几车麦子，就想让咱们磕头感恩？\"",
+   "text": "衣衫褴褛的边民、面黄肌瘦的半精灵流民、拄着木拐的退役人类老兵挤作一团，寒风里弥漫着冻疮、酸汗与绝望的气息。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0182",
+   "next": "s_0183"
+  },
+  {
+   "type": "dialogue",
+   "text": "长队前方的木栅栏外，几名身披银亮轻甲的精灵护卫手按剑柄，眉宇间满是毫不掩饰的厌恶与戒备。）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0183",
+   "next": "s_0184"
+  },
+  {
+   "type": "dialogue",
+   "text": "（缩着脖子狠狠啐了一口冻痰，压低声音冲身旁的流民骂道）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0184",
+   "next": "s_0185"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"呸！瞧瞧那帮长耳朵看咱们的眼神，跟看阴沟里的臭虫没两样！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_5a06b5ed",
-   "id": "s_0080",
-   "next": "s_0081"
+   "id": "s_0185",
+   "next": "s_0186"
   },
   {
    "type": "dialogue",
-   "text": "（死死把怀里冻得发青的孩子往破棉袄里按，声音发抖）\n\"老哥，你小声点吧……被那些护卫听见，连这一勺救命麦都领不着。好歹圣女大人是真善人，前天夜里镇西头死了两个冻僵的孤儿，还是圣女大人亲手替他们念的祷词……\"",
+   "text": "铁鸦公爵加了两成军粮税，林子里的断枝血盟上个月刚烧了北边三个村子，现在月辉圣殿运来几车麦子，就想让咱们磕头感恩？\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_5a06b5ed",
+   "id": "s_0186",
+   "next": "s_0187"
+  },
+  {
+   "type": "dialogue",
+   "text": "（死死把怀里冻得发青的孩子往破棉袄里按，声音发抖）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0187",
+   "next": "s_0188"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老哥，你小声点吧……被那些护卫听见，连这一勺救命麦都领不着。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_22537cef",
-   "id": "s_0081",
-   "next": "s_0082"
+   "id": "s_0188",
+   "next": "s_0189"
   },
   {
    "type": "dialogue",
-   "text": "（皱着眉头用枪杆重重一敲木栅栏，尖锐的嗓音压过寒风）\n\"吵什么！都往后退三步！你们这些人类和杂种身上的脏泥，别溅到圣女大人的圣袍上！谁再往前挤，今天就取消领粮资格！\"",
+   "text": "好歹圣女大人是真善人，前天夜里镇西头死了两个冻僵的孤儿，还是圣女大人亲手替他们念的祷词……\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "npc_22537cef",
+   "id": "s_0189",
+   "next": "s_0190"
+  },
+  {
+   "type": "dialogue",
+   "text": "（皱着眉头用枪杆重重一敲木栅栏，尖锐的嗓音压过寒风）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0190",
+   "next": "s_0191"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"吵什么！都往后退三步！你们这些人类和杂种身上的脏泥，别溅到圣女大人的圣袍上！谁再往前挤，今天就取消领粮资格！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_11948594",
-   "id": "s_0082",
-   "next": "s_0083"
+   "id": "s_0191",
+   "next": "s_0192"
   },
   {
    "type": "dialogue",
    "text": "（队伍瞬间哗然，一名被推搡得踉跄倒地的老妇人险些摔在冰碴子上。就在骚动即将爆发的刹那，一抹温润如晨曦的亮色从粮仓正门缓步走出——整条嘈杂的长街竟在这一瞬间诡异地安静了下来。）",
    "background": "warehouse.scene_bg",
-   "id": "s_0083",
-   "next": "s_0084"
+   "presentation": "narration",
+   "id": "s_0192",
+   "next": "s_0193"
   },
   {
    "type": "dialogue",
-   "text": "（来人正是塞勒涅·月语。她身着一袭剪裁空灵、绝非人间织艺可及的素白镶银非人精灵圣袍，银线勾勒出流转的月桂暗纹；一头暖蜜金色的波浪长发如融化的阳光般垂落腰际，在灰暗凄冷的边陲小镇里耀眼得近乎神迹。她没有丝毫高高在上的傲慢，那双温婉清澈的浅紫色眼眸里盛满真切的不忍，快步上前蹲下身，不顾泥水弄脏圣袍下摆，亲手将那名颤抖的老妇扶起，又解下自己肩头厚实的白绒披风，温柔地裹在半精灵妇人怀中冻僵的孩童身上。）",
+   "text": "（来人正是塞勒涅·月语。",
    "background": "warehouse.scene_bg",
-   "id": "s_0084",
-   "next": "s_0085"
+   "presentation": "narration",
+   "id": "s_0193",
+   "next": "s_0194"
   },
   {
    "type": "dialogue",
-   "text": "（声音清越温润，如林间流泉，转头看向那名护卫队长时却带着不容置疑的庄严）\n\"索伦队长，收回你的长枪。月辉圣殿来灰桦镇，不是来向苦难者炫耀威严的。他们失去家园与亲人，已经承受了足够多的苦楚——如果圣袍连边民的泥土都沾不得，那它就不配称作圣辉的象征。\"",
+   "text": "她身着一袭剪裁空灵、绝非人间织艺可及的素白镶银非人精灵圣袍，银线勾勒出流转的月桂暗纹；一头暖蜜金色的波浪长发如融化的阳光般垂落腰际，在灰暗凄冷的边陲小镇里耀眼得近乎神迹。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0194",
+   "next": "s_0195"
+  },
+  {
+   "type": "dialogue",
+   "text": "她没有丝毫高高在上的傲慢，那双温婉清澈的浅紫色眼眸里盛满真切的不忍，快步上前蹲下身，不顾泥水弄脏圣袍下摆，亲手将那名颤抖的老妇扶起，又解下自己肩头厚实的白绒披风，温柔地裹在半精灵妇",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0195",
+   "next": "s_0196"
+  },
+  {
+   "type": "dialogue",
+   "text": "人怀中冻僵的孩童身上。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0196",
+   "next": "s_0197"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0197",
+   "next": "s_0198"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音清越温润，如林间流泉，转头看向那名护卫队长时却带着不容置疑的庄严）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0198",
+   "next": "s_0199"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"索伦队长，收回你的长枪。月辉圣殿来灰桦镇，不是来向苦难者炫耀威严的。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0085",
-   "next": "s_0086"
+   "id": "s_0199",
+   "next": "s_0200"
   },
   {
    "type": "dialogue",
-   "text": "（脸色微变，却不敢违逆圣女，只得悻悻收枪低头）\n\"是……圣女大人，属下失礼了。\"",
+   "text": "他们失去家园与亲人，已经承受了足够多的苦楚——如果圣袍连边民的泥土都沾不得，那它就不配称作圣辉的象征。\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0200",
+   "next": "s_0201"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色微变，却不敢违逆圣女，只得悻悻收枪低头）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0201",
+   "next": "s_0202"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"是……圣女大人，属下失礼了。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_11948594",
-   "id": "s_0086",
-   "next": "s_0087"
+   "id": "s_0202",
+   "next": "s_0203"
   },
   {
    "type": "dialogue",
-   "text": "（眼泪瞬间涌出，颤抖着想跪下亲吻圣袍下摆，却被塞勒涅纤白温热的双手轻轻托住）\n\"圣女大人……您真是活着的女神啊……\"",
+   "text": "（眼泪瞬间涌出，颤抖着想跪下亲吻圣袍下摆，却被塞勒涅纤白温热的双手轻轻托住）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0203",
+   "next": "s_0204"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人……您真是活着的女神啊……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_22537cef",
-   "id": "s_0087",
-   "next": "s_0088"
+   "id": "s_0204",
+   "next": "s_0205"
   },
   {
    "type": "dialogue",
-   "text": "（轻柔地替孩童掖好披风领口，温婉紫瞳里透着深沉的疲惫与虔诚）\n\"我不是神，只是一名替月辉传递微光的祝祭。别怕，这一批三百石新麦已经入仓，足够镇上与周边村落的大家熬过这个霜月。请大家排好队，我保证，每一个孩子今天都能喝上热粥。\"",
+   "text": "（轻柔地替孩童掖好披风领口，温婉紫瞳里透着深沉的疲惫与虔诚）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0205",
+   "next": "s_0206"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我不是神，只是一名替月辉传递微光的祝祭。别怕，这一批三百石新麦已经入仓，足够镇上与周边村落的大家熬过这个霜月。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0088",
-   "next": "s_0089"
+   "id": "s_0206",
+   "next": "s_0207"
   },
   {
    "type": "dialogue",
-   "text": "（人群中爆发出一阵发自肺腑的哽咽与欢呼，连刚才满嘴牢骚的退役老兵都不好意思地摘下了破帽。就在此时，一名年轻娇小的精灵侍女莉莉安脸色惨白地从粮仓侧门小跑出来，连礼节都顾不得，慌张地扯住塞勒涅的衣袖压低声音。）",
+   "text": "请大家排好队，我保证，每一个孩子今天都能喝上热粥。\"",
    "background": "warehouse.scene_bg",
-   "id": "s_0089",
-   "next": "s_0090"
-  },
-  {
-   "type": "dialogue",
-   "text": "（嘴唇发抖，眼神惊慌地频频回头望向侧门与街口）\n\"圣女大人，出事了……不对劲！刚才您让我去核对三号暗仓的存粮，可长老会派来的粮官硬是拦着门不让我进，只搬出最外面那十几袋好麦子应付您！而且……而且我刚才在钟楼拐角看见绯红正统教廷的异端审判官马拉科了！他带着十几个黑袍武装修会的人正往这边走，脸色阴沉得吓人，摆明了是冲着咱们圣殿来的！\"",
-   "background": "warehouse.scene_bg",
-   "speaker": "npc_4a52ba9e",
-   "id": "s_0090",
-   "next": "s_0091"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眉宇间掠过一丝极轻的蹙纹，温婉的紫瞳微微一凝，轻拍莉莉安冰凉的手背安抚道）\n\"别慌，莉莉安。绯红教廷一直对《边境和平约》心怀不满，马拉科审判官想找茬不是一天两天了。只要咱们账目清白、粮食足斤足两，他抓不到任何把柄。至于三号暗仓的粮官，大概是怕流民混进去哄抢，待会儿分发完前两车，我亲自进去查验——\"",
-   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0091",
-   "next": "s_0092"
+   "id": "s_0207",
+   "next": "s_0208"
   },
   {
    "type": "dialogue",
-   "text": "（一个粗哑、油滑、带着满身市井铜臭味的怪笑，突然像一把生锈的锯子，硬生生锯断了场中圣洁宁静的氛围）\n\"哟！快瞧瞧，这就是精灵圣林里那位连尘埃都不配落衣角的月辉圣女？啧啧，真是一副倾国倾城的好皮囊啊——暖蜜金发，浅紫眼珠，站在咱们这灰扑扑的穷镇子里，简直跟金砖掉进猪圈里似的！\"",
+   "text": "（人群中爆发出一阵发自肺腑的哽咽与欢呼，连刚才满嘴牢骚的退役老兵都不好意思地摘下了破帽。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0208",
+   "next": "s_0209"
+  },
+  {
+   "type": "dialogue",
+   "text": "就在此时，一名年轻娇小的精灵侍女莉莉安脸色惨白地从粮仓侧门小跑出来，连礼节都顾不得，慌张地扯住塞勒涅的衣袖压低声音。）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0209",
+   "next": "s_0210"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴唇发抖，眼神惊慌地频频回头望向侧门与街口）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0210",
+   "next": "s_0211"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人，出事了……不对劲！刚才您让我去核对三号暗仓的存粮，可长老会派来的粮官硬是拦着门不让我进，只搬出最外面那十几袋好麦子应付您！而且……",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0211",
+   "next": "s_0212"
+  },
+  {
+   "type": "dialogue",
+   "text": "而且我刚才在钟楼拐角看见绯红正统教廷的异端审判官马拉科了！他带着十几个黑袍武装修会的人正往这边走，脸色阴沉得吓人，摆明了是冲着咱们圣殿来的！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0212",
+   "next": "s_0213"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眉宇间掠过一丝极轻的蹙纹，温婉的紫瞳微微一凝，轻拍莉莉安冰凉的手背安抚道）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0213",
+   "next": "s_0214"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"别慌，莉莉安。绯红教廷一直对《边境和平约》心怀不满，马拉科审判官想找茬不是一天两天了。只要咱们账目清白、粮食足斤足两，他抓不到任何把柄。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0214",
+   "next": "s_0215"
+  },
+  {
+   "type": "dialogue",
+   "text": "至于三号暗仓的粮官，大概是怕流民混进去哄抢，待会儿分发完前两车，我亲自进去查验——\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0215",
+   "next": "s_0216"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一个粗哑、油滑、带着满身市井铜臭味的怪笑，突然像一把生锈的锯子，硬生生锯断了场中圣洁宁静的氛围）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0216",
+   "next": "s_0217"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"哟！快瞧瞧，这就是精灵圣林里那位连尘埃都不配落衣角的月辉圣女？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0092",
-   "next": "s_0093"
+   "id": "s_0217",
+   "next": "s_0218"
   },
   {
    "type": "dialogue",
-   "text": "（人群猛地向两侧分开。只见一百多公斤的巴伦·霍格裹着那件发灰的粗布斗篷，摇摇晃晃挤到粮仓侧门前，暗红短发在寒风里刺眼至极。他一手揣在兜里，一手漫不经心地啃着半个冷苹果，斜着眼打量塞勒涅，故意把嗓门提得整条街都听得清清楚楚。）",
+   "text": "啧啧，真是一副倾国倾城的好皮囊啊——暖蜜金发，浅紫眼珠，站在咱们这灰扑扑的穷镇子里，简直跟金砖掉进猪圈里似的！\"",
    "background": "warehouse.scene_bg",
-   "id": "s_0093",
-   "next": "s_0094"
-  },
-  {
-   "type": "dialogue",
-   "text": "（咧嘴露出一个招人恨的无赖笑）\n\"可惜啊可惜！圣女大人嘴上念着慈悲祷词，手底下发出去的救济粮，里头掺的可是能吃死人的黑霉麦和石灰粉吧？怎么，长老会的大老爷们嫌边民死得不够快，特意请您这位大美人来亲手喂毒药？\"",
-   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0094",
-   "next": "s_0095"
+   "id": "s_0218",
+   "next": "s_0219"
+  },
+  {
+   "type": "dialogue",
+   "text": "（人群猛地向两侧分开。只见一百多公斤的巴伦·霍格裹着那件发灰的粗布斗篷，摇摇晃晃挤到粮仓侧门前，暗红短发在寒风里刺眼至极。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0219",
+   "next": "s_0220"
+  },
+  {
+   "type": "dialogue",
+   "text": "他一手揣在兜里，一手漫不经心地啃着半个冷苹果，斜着眼打量塞勒涅，故意把嗓门提得整条街都听得清清楚楚。）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0220",
+   "next": "s_0221"
+  },
+  {
+   "type": "dialogue",
+   "text": "（咧嘴露出一个招人恨的无赖笑）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0221",
+   "next": "s_0222"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"可惜啊可惜！圣女大人嘴上念着慈悲祷词，手底下发出去的救济粮，里头掺的可是能吃死人的黑霉麦和石灰粉吧？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0222",
+   "next": "s_0223"
+  },
+  {
+   "type": "dialogue",
+   "text": "怎么，长老会的大老爷们嫌边民死得不够快，特意请您这位大美人来亲手喂毒药？\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0223",
+   "next": "s_0224"
   },
   {
    "type": "dialogue",
    "text": "（\"轰\"的一声，长队瞬间炸开了锅！流民们惊疑不定地交头接耳，几名护卫立刻怒喝着拔剑半寸，莉莉安更是气得满脸通红。）",
    "background": "warehouse.scene_bg",
-   "id": "s_0095",
-   "next": "s_0096"
+   "presentation": "narration",
+   "id": "s_0224",
+   "next": "s_0225"
   },
   {
    "type": "dialogue",
-   "text": "（挡在塞勒涅身前，声音发颤地怒斥）\n\"你这个粗鄙无礼的人类胖子！胡说八道什么！这批粮食是月辉圣殿千里迢迢运来救命的，你安的什么心，竟敢当众污蔑圣女大人！\"",
+   "text": "（挡在塞勒涅身前，声音发颤地怒斥）",
    "background": "warehouse.scene_bg",
-   "speaker": "npc_4a52ba9e",
-   "id": "s_0096",
-   "next": "s_0097"
+   "presentation": "narration",
+   "id": "s_0225",
+   "next": "s_0226"
   },
   {
    "type": "dialogue",
-   "text": "（脸色骤变，狐疑地看向粮仓紧闭的侧门）\n\"等等……刚才前头开袋的时候，我确实闻着后仓飘出来一股酸腐霉味儿……莫非真有鬼？！\"",
+   "text": "\"你这个粗鄙无礼的人类胖子！胡说八道什么！这批粮食是月辉圣殿千里迢迢运来救命的，你安的什么心，竟敢当众污蔑圣女大人！\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0226",
+   "next": "s_0227"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色骤变，狐疑地看向粮仓紧闭的侧门）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0227",
+   "next": "s_0228"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"等等……刚才前头开袋的时候，我确实闻着后仓飘出来一股酸腐霉味儿……莫非真有鬼？！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_5a06b5ed",
-   "id": "s_0097",
-   "next": "s_0098"
+   "id": "s_0228",
+   "next": "s_0229"
   },
   {
    "type": "dialogue",
-   "text": "（轻轻将莉莉安拉到身后，缓缓直起纤细却挺拔的身姿。寒风吹起她暖蜜金色的波浪长发，那双温婉的浅紫眼眸此刻褪去柔色，冷冷定格在巴伦身上，透出真正正直者面对市井谣言与恶意挑拨时的克制厌恶与凛然威严）\n\"先生，请慎言。这三百石救济粮是月辉圣殿亲手拨付、经苍白长老会逐批核验才运抵北境的。灰桦镇本就人族与精灵矛盾重重，若你因一己私利在此妖言惑众、煽动饥民暴乱，不仅是对圣殿的亵渎，更是拿这数百条人命做赌注——我绝不姑息。\"\n巴伦·霍格（不怒反笑，随手把苹果核扔进雪泥里，肥厚的身躯不顾护卫的长枪阻拦，竟硬生生又往前蹭了两步。他没有再大喊大叫，而是突然将右手从兜里抽出来——肥厚粗糙的指缝间，赫然捏着一枚沾满黑绿色发霉麦粒与白色石灰粉的银白火漆残印，上面清晰地烙着苍白长老会的月桂双蛇徽记！）",
+   "text": "（轻轻将莉莉安拉到身后，缓缓直起纤细却挺拔的身姿。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0229",
+   "next": "s_0230"
+  },
+  {
+   "type": "dialogue",
+   "text": "寒风吹起她暖蜜金色的波浪长发，那双温婉的浅紫眼眸此刻褪去柔色，冷冷定格在巴伦身上，透出真正正直者面对市井谣言与恶意挑拨时的克制厌恶与凛然威严）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0230",
+   "next": "s_0231"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"先生，请慎言。这三百石救济粮是月辉圣殿亲手拨付、经苍白长老会逐批核验才运抵北境的。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0098",
-   "next": "s_0099"
+   "id": "s_0231",
+   "next": "s_0232"
   },
   {
    "type": "dialogue",
-   "text": "（声音骤然压低，像一条滑腻冰冷的毒蛇，精准钻进只有塞勒涅一人能听见的距离）\n\"圣女大人，您这么高贵纯洁，肯定没闻过发霉毒麦配星露禁药的味道吧？别装镇定了——往街口左转五十步看一眼，绯红教廷的马拉科审判官已经带着黑袍打手拐过钟楼了。您现在有两个选择：要么，让您的护卫把我轰走，我当场把这本苍白长老会倒卖三百石救济粮的血账甩在马拉科脚底下，让全镇流民和教廷一起替您拆了这间粮仓；要么……\"",
+   "text": "灰桦镇本就人族与精灵矛盾重重，若你因一己私利在此妖言惑众、煽动饥民暴乱，不仅是对圣殿的亵渎，更是拿这数百条人命做赌注——我绝不姑息。\"",
    "background": "warehouse.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0099",
-   "next": "s_0100"
-  },
-  {
-   "type": "dialogue",
-   "text": "（肥厚的下巴朝紧闭的三号暗仓侧门扬了扬，嘴角勾起残忍的弧度）\n\"跟我进后面三号暗仓看一眼。就十步路，就您和我两个人。圣女大人，您不是说自己问心无愧、账目清白吗？敢不敢进去亲眼瞧瞧，您头顶上那帮长老老爷们，到底有多干净？\"",
-   "background": "warehouse.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0100",
-   "next": "s_0101"
-  },
-  {
-   "type": "dialogue",
-   "text": "（塞勒涅清澈的浅紫瞳孔猛地一缩！她认得那枚火漆残印——那是大长老奥瑞利安私库专用的封泥，绝非街头骗子能伪造。她下意识顺着巴伦的目光瞥向街口，果然看见几抹刺眼的绯红镶金长袍正穿过薄雾缓步逼近，审判官马拉科那张阴鸷如秃鹫的脸已经隐约可见。）",
-   "background": "warehouse.scene_bg",
-   "id": "s_0101",
-   "next": "s_0102"
-  },
-  {
-   "type": "dialogue",
-   "text": "（塞勒涅纤白的手指在宽大的精灵圣袍下微微收紧，胸口剧烈起伏了一下。她看了一眼身旁满眼焦灼的莉莉安，又看了一眼长队里那些正满怀希望望着自己的冻饿孩童，最终咬紧了淡粉色的下唇，声音虽冷却带着一丝难以察觉的紧绷）：",
-   "background": "warehouse.scene_bg",
-   "id": "s_0102",
-   "next": "s_0103"
-  },
-  {
-   "type": "dialogue",
-   "text": "\"索伦队长，继续按序分发外仓的新麦，安抚好民众。莉莉安，你守在三号暗仓门口，无论谁来——包括马拉科审判官和长老会的粮官——没有我的命令，谁也不准放进来。\"",
-   "background": "warehouse.scene_bg",
-   "id": "s_0103",
-   "next": "s_0104"
-  },
-  {
-   "type": "dialogue",
-   "text": "（大惊失色，死死拉住塞勒涅的袖角）\n\"圣女大人！您怎么能跟这个来路不明、满身邪气的人类胖子单独进暗仓？！万一他是断枝血盟或者卡斯帕派来的刺客怎么办！\"",
-   "background": "warehouse.scene_bg",
-   "speaker": "npc_4a52ba9e",
-   "id": "s_0104",
-   "next": "s_0105"
-  },
-  {
-   "type": "dialogue",
-   "text": "（深吸一口冰冷的空气，温婉紫瞳里闪过一抹近乎决绝的清亮）\n\"他手里有我必须亲眼证实的东西。放心，在光天化日之下，他若真想行刺，不会先递给我这枚火漆。听话，守好门。\"",
-   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0105",
-   "next": "s_0106"
+   "id": "s_0232",
+   "next": "s_0233"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦·霍格（不怒反笑，随手把苹果核扔进雪泥里，肥厚的身躯不顾护卫的长枪阻拦，竟硬生生又往前蹭了两步。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0233",
+   "next": "s_0234"
+  },
+  {
+   "type": "dialogue",
+   "text": "他没有再大喊大叫，而是突然将右手从兜里抽出来——肥厚粗糙的指缝间，赫然捏着一枚沾满黑绿色发霉麦粒与白色石灰粉的银白火漆残印，上面清晰地烙着苍白长老会的月桂双蛇徽记！）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0234",
+   "next": "s_0235"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音骤然压低，像一条滑腻冰冷的毒蛇，精准钻进只有塞勒涅一人能听见的距离）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0235",
+   "next": "s_0236"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人，您这么高贵纯洁，肯定没闻过发霉毒麦配星露禁药的味道吧？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0236",
+   "next": "s_0237"
+  },
+  {
+   "type": "dialogue",
+   "text": "别装镇定了——往街口左转五十步看一眼，绯红教廷的马拉科审判官已经带着黑袍打手拐过钟楼了。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0237",
+   "next": "s_0238"
+  },
+  {
+   "type": "dialogue",
+   "text": "您现在有两个选择：要么，让您的护卫把我轰走，我当场把这本苍白长老会倒卖三百石救济粮的血账甩在马拉科脚底下，让全镇流民和教廷一起替您拆了这间粮仓；",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0238",
+   "next": "s_0239"
+  },
+  {
+   "type": "dialogue",
+   "text": "要么…",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0239",
+   "next": "s_0240"
+  },
+  {
+   "type": "dialogue",
+   "text": "…\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0240",
+   "next": "s_0241"
+  },
+  {
+   "type": "dialogue",
+   "text": "（肥厚的下巴朝紧闭的三号暗仓侧门扬了扬，嘴角勾起残忍的弧度）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0241",
+   "next": "s_0242"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"跟我进后面三号暗仓看一眼。就十步路，就您和我两个人。圣女大人，您不是说自己问心无愧、账目清白吗？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0242",
+   "next": "s_0243"
+  },
+  {
+   "type": "dialogue",
+   "text": "敢不敢进去亲眼瞧瞧，您头顶上那帮长老老爷们，到底有多干净？\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0243",
+   "next": "s_0244"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅清澈的浅紫瞳孔猛地一缩！她认得那枚火漆残印——那是大长老奥瑞利安私库专用的封泥，绝非街头骗子能伪造。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0244",
+   "next": "s_0245"
+  },
+  {
+   "type": "dialogue",
+   "text": "她下意识顺着巴伦的目光瞥向街口，果然看见几抹刺眼的绯红镶金长袍正穿过薄雾缓步逼近，审判官马拉科那张阴鸷如秃鹫的脸已经隐约可见。）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0245",
+   "next": "s_0246"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅纤白的手指在宽大的精灵圣袍下微微收紧，胸口剧烈起伏了一下。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0246",
+   "next": "s_0247"
+  },
+  {
+   "type": "dialogue",
+   "text": "她看了一眼身旁满眼焦灼的莉莉安，又看了一眼长队里那些正满怀希望望着自己的冻饿孩童，最终咬紧了淡粉色的下唇，声音虽冷却带着一丝难以察觉的紧绷）：",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0247",
+   "next": "s_0248"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"索伦队长，继续按序分发外仓的新麦，安抚好民众。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0248",
+   "next": "s_0249"
+  },
+  {
+   "type": "dialogue",
+   "text": "莉莉安，你守在三号暗仓门口，无论谁来——包括马拉科审判官和长老会的粮官——没有我的命令，谁也不准放进来。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0249",
+   "next": "s_0250"
+  },
+  {
+   "type": "dialogue",
+   "text": "（大惊失色，死死拉住塞勒涅的袖角）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0250",
+   "next": "s_0251"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人！您怎么能跟这个来路不明、满身邪气的人类胖子单独进暗仓？！万一他是断枝血盟或者卡斯帕派来的刺客怎么办！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0251",
+   "next": "s_0252"
+  },
+  {
+   "type": "dialogue",
+   "text": "（深吸一口冰冷的空气，温婉紫瞳里闪过一抹近乎决绝的清亮）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0252",
+   "next": "s_0253"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"他手里有我必须亲眼证实的东西。放心，在光天化日之下，他若真想行刺，不会先递给我这枚火漆。听话，守好门。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0253",
+   "next": "s_0254"
   },
   {
    "type": "dialogue",
    "text": "（说罢，这位不染尘埃的金发圣女提着圣袍下摆，毅然决然地随巴伦迈入了昏暗、阴冷、弥漫着诡异酸腐气味的三号暗仓。）",
    "background": "warehouse.scene_bg",
-   "id": "s_0106",
-   "next": "s_0107"
+   "presentation": "narration",
+   "id": "s_0254",
+   "next": "s_0255"
   },
   {
    "type": "dialogue",
-   "text": "（\"咔哒！\"沉重的铁门在身后合拢，巴伦顺手将锈迹斑斑的铁闩重重落死。仓内没有窗户，仅靠头顶一道狭窄的气窗透进几缕惨白的冬日微光。刺鼻的酸腐霉味与某种甜腻到令人作呕的药草气息扑面而来。）",
+   "text": "（\"咔哒！\"沉重的铁门在身后合拢，巴伦顺手将锈迹斑斑的铁闩重重落死。仓内没有窗户，仅靠头顶一道狭窄的气窗透进几缕惨白的冬日微光。",
    "background": "warehouse.scene_bg",
-   "id": "s_0107",
-   "next": "s_0108"
+   "presentation": "narration",
+   "id": "s_0255",
+   "next": "s_0256"
   },
   {
    "type": "dialogue",
-   "text": "（塞勒涅强忍着胃里的翻涌，快步走向堆得像小山一样的麻袋，伸出纤白如玉的右手，不顾粗糙的麻绳磨红指尖，一把扯开最上面一只贴着月辉圣殿封条的粮袋——\"哗啦啦！\"倾泻而出的根本不是饱满金黄的新麦，而是乌黑发绿、结成硬块、散发着剧毒霉斑的陈年烂麦，里面还掺杂着刺眼的惨白石灰粉！）",
+   "text": "刺鼻的酸腐霉味与某种甜腻到令人作呕的药草气息扑面而来。）",
    "background": "warehouse.scene_bg",
-   "id": "s_0108",
-   "next": "s_0109"
+   "presentation": "narration",
+   "id": "s_0256",
+   "next": "s_0257"
   },
   {
    "type": "dialogue",
-   "text": "（她踉跄着倒退半步，不敢置信地又扑向旁边一只同样贴着圣殿封条的木箱，用随身佩戴的银质礼仪小刀撬开木板——箱子里根本没有粮食，而是整整齐齐码着几十瓶泛着妖异蓝光的星露禁药，以及两排沉甸甸、印着奥斯托利亚帝国与铁鸦公爵徽记的人类金币！）",
+   "text": "（塞勒涅强忍着胃里的翻涌，快步走向堆得像小山一样的麻袋，伸出纤白如玉的右手，不顾粗糙的麻绳磨红指尖，一把扯开最上面一只贴着月辉圣殿封条的粮袋——\"哗啦啦！",
    "background": "warehouse.scene_bg",
-   "id": "s_0109",
-   "next": "s_0110"
+   "presentation": "narration",
+   "id": "s_0257",
+   "next": "s_0258"
   },
   {
    "type": "dialogue",
-   "text": "（双手剧烈颤抖，黑绿色的发霉麦粒顺着她纤细的指缝簌簌滚落，弄脏了她洁白无瑕的非人精灵圣袍。那双一向温润悲悯的浅紫眼眸里，第一次浮现出天崩地裂般的震颤与窒息感）\n\"不……这不可能……这绝不可能！外面的封条明明盖着大长老奥瑞利安的亲笔印信！大长老亲自在月辉祭坛前向女神起誓，说这三百石新麦是长老会省下冬储挤出来救济北境难民的……怎么会……怎么会全是毒麦和星露禁药？！一定是中途……一定是人类粮官和铁鸦商会的贼人半路调包、伪造了印信！\"",
+   "text": "\"倾泻而出的根本不是饱满金黄的新麦，而是乌黑发绿、结成硬块、散发着剧毒霉斑的陈年烂麦，里面还掺杂着刺眼的惨白石灰粉！）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0258",
+   "next": "s_0259"
+  },
+  {
+   "type": "dialogue",
+   "text": "（她踉跄着倒退半步，不敢置信地又扑向旁边一只同样贴着圣殿封条的木箱，用随身佩戴的银质礼仪小刀撬开木板——箱子里根本没有粮食，而是整整齐齐码着几十瓶泛着妖异蓝光的星露禁药，以及两排沉",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0259",
+   "next": "s_0260"
+  },
+  {
+   "type": "dialogue",
+   "text": "甸甸、印着奥斯托利亚帝国与铁鸦公爵徽记的人类金币！",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0260",
+   "next": "s_0261"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0261",
+   "next": "s_0262"
+  },
+  {
+   "type": "dialogue",
+   "text": "（双手剧烈颤抖，黑绿色的发霉麦粒顺着她纤细的指缝簌簌滚落，弄脏了她洁白无瑕的非人精灵圣袍。那双一向温润悲悯的浅紫眼眸里，第一次浮现出天崩地裂般的震颤与窒息感）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0262",
+   "next": "s_0263"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"不……这不可能……这绝不可能！外面的封条明明盖着大长老奥瑞利安的亲笔印信！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0110",
-   "next": "s_0111"
+   "id": "s_0263",
+   "next": "s_0264"
   },
   {
    "type": "dialogue",
-   "text": "（没有急着反驳，而是慢悠悠从阴影里踱步而出。一百多公斤的庞大身躯在狭小昏暗的暗仓里投下一片极具压迫感的黑影，像一堵缓缓合拢的石墙，将这位高不可攀的绝美金发圣女一步步逼退到发霉的粮堆前。他顺手抖开那本油布包裹的抄录账本，直接怼到她泛白的鼻尖前）\n\"伪造印信？圣女大人，您连自欺欺人都找不出个像样的借口。睁大您那双漂亮的紫眼睛好好看看——九月十二日，翡翠回廊三号驿站交接，签押人：大长老首席书吏法尔伦；九月二十八日，三百石上等圣殿新麦转入铁鸦军营粮库，折价四千二百枚帝国金币，其中两千八百枚经灰金同盟钱庄洗白，直接打进了苍白长老会的私库。至于发给外面那群蠢货的毒麦？成本只要四十枚银币，还附赠大长老亲笔封条一张。\"",
+   "text": "大长老亲自在月辉祭坛前向女神起誓，说这三百石新麦是长老会省下冬储挤出来救济北境难民的……怎么会……怎么会全是毒麦和星露禁药？！一定是中途……",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0264",
+   "next": "s_0265"
+  },
+  {
+   "type": "dialogue",
+   "text": "一定是人类粮官和铁鸦商会的贼人半路调包、伪造了印信！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0265",
+   "next": "s_0266"
+  },
+  {
+   "type": "dialogue",
+   "text": "（没有急着反驳，而是慢悠悠从阴影里踱步而出。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0266",
+   "next": "s_0267"
+  },
+  {
+   "type": "dialogue",
+   "text": "一百多公斤的庞大身躯在狭小昏暗的暗仓里投下一片极具压迫感的黑影，像一堵缓缓合拢的石墙，将这位高不可攀的绝美金发圣女一步步逼退到发霉的粮堆前。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0267",
+   "next": "s_0268"
+  },
+  {
+   "type": "dialogue",
+   "text": "他顺手抖开那本油布包裹的抄录账本，直接怼到她泛白的鼻尖前）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0268",
+   "next": "s_0269"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"伪造印信？圣女大人，您连自欺欺人都找不出个像样的借口。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0111",
-   "next": "s_0112"
+   "id": "s_0269",
+   "next": "s_0270"
   },
   {
    "type": "dialogue",
-   "text": "（目光死死钉在账页上那些熟悉到令她发冷的精灵花体签押与精确的驿站编号上，脸色一寸寸褪尽血色，纤细的肩膀剧烈发抖，声音破碎得几乎听不清）\n\"法尔伦……那是大长老最信任的门生……还有这个驿站编号，只有长老会内庭才知道……他们……他们竟然真的把救命粮卖给了人类军阀，拿发霉掺石灰的毒麦来糊弄北境饿死的老人和孩子……\"",
+   "text": "睁大您那双漂亮的紫眼睛好好看看——九月十二日，翡翠回廊三号驿站交接，签押人：大长老首席书吏法尔伦；九月二十八日，三百石上等圣殿新麦转入铁鸦军营粮",
    "background": "warehouse.scene_bg",
-   "speaker": "selene",
-   "id": "s_0112",
-   "next": "s_0113"
-  },
-  {
-   "type": "dialogue",
-   "text": "（看着她摇摇欲坠的圣洁模样，嘴角浮起一抹既冷酷又透着残忍欣赏的笑意，声音低沉而毒辣）\n\"这有什么好惊讶的，圣女大人？大长老们需要铁鸦公爵的金币和军火来压住王室遗脉，铁鸦公爵需要精灵的粮食和星露魔药来养他那三万黑甲军。至于您呢？您长得这么倾国倾城、心肠又这么干净愚蠢，正好用来站在阳光底下替他们念经、替他们流泪、替他们擦屁股。边民吃了毒麦拉肚子死了，那是冬天太冷、是人族和精灵命薄；长老会赚得盆满钵满，您还能顺便替他们攒一身‘活菩萨’的香火名声——多划算的买卖啊。\"",
-   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0113",
-   "next": "s_0114"
+   "id": "s_0270",
+   "next": "s_0271"
   },
   {
    "type": "dialogue",
-   "text": "（猛地抬起头！暖蜜金色的长发在昏暗中剧烈晃动，她的眼眶通红，泪水在温婉的紫瞳里打转却倔强地不肯落下。一股属于真正理想主义者的凛然怒火瞬间压过了恐惧，她一把推开巴伦伸到面前的账本，死死攥紧胸前的月辉圣徽，转身便朝紧闭的铁门冲去）\n\"闭嘴！别用你那套肮脏的市井算计来玷污月辉圣殿！长老会腐败，不代表信仰本身腐败！如果连我都替他们隐瞒这种草菅人命的罪行，我就再也没资格穿这身圣袍！让开——我要立刻推开这扇门，把这些毒麦和禁药摊在阳光底下！哪怕大长老要治我的罪、哪怕长老会把我逐出圣林，我也绝不能眼睁睁看着外面的孩子吃下这种毒药！\"",
+   "text": "库，折价四千二百枚帝国金币，其中两千八百枚经灰金同盟钱庄洗白，直接打进了苍白长老会的私库。",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0271",
+   "next": "s_0272"
+  },
+  {
+   "type": "dialogue",
+   "text": "至于发给外面那群蠢货的毒麦？成本只要四十枚银币，还附赠大长老亲笔封条一张。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0272",
+   "next": "s_0273"
+  },
+  {
+   "type": "dialogue",
+   "text": "（目光死死钉在账页上那些熟悉到令她发冷的精灵花体签押与精确的驿站编号上，脸色一寸寸褪尽血色，纤细的肩膀剧烈发抖，声音破碎得几乎听不清）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0273",
+   "next": "s_0274"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"法尔伦……那是大长老最信任的门生……还有这个驿站编号，只有长老会内庭才知道……他们……",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0114",
-   "next": "s_0115"
+   "id": "s_0274",
+   "next": "s_0275"
+  },
+  {
+   "type": "dialogue",
+   "text": "他们竟然真的把救命粮卖给了人类军阀，拿发霉掺石灰的毒麦来糊弄北境饿死的老人和孩子……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0275",
+   "next": "s_0276"
+  },
+  {
+   "type": "dialogue",
+   "text": "（看着她摇摇欲坠的圣洁模样，嘴角浮起一抹既冷酷又透着残忍欣赏的笑意，声音低沉而毒辣）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0276",
+   "next": "s_0277"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"这有什么好惊讶的，圣女大人？大长老们需要铁鸦公爵的金币和军火来压住王室遗脉，铁鸦公爵需要精灵的粮食和星露魔药来养他那三万黑甲军。至于您呢？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0277",
+   "next": "s_0278"
+  },
+  {
+   "type": "dialogue",
+   "text": "您长得这么倾国倾城、心肠又这么干净愚蠢，正好用来站在阳光底下替他们念经、替他们流泪、替他们擦屁股。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0278",
+   "next": "s_0279"
+  },
+  {
+   "type": "dialogue",
+   "text": "边民吃了毒麦拉肚子死了，那是冬天太冷、是人族和精灵命薄；长老会赚得盆满钵满，您还能顺便替他们攒一身‘活菩萨’的香火名声——多划算的买卖啊。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0279",
+   "next": "s_0280"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地抬起头！暖蜜金色的长发在昏暗中剧烈晃动，她的眼眶通红，泪水在温婉的紫瞳里打转却倔强地不肯落下。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0280",
+   "next": "s_0281"
+  },
+  {
+   "type": "dialogue",
+   "text": "一股属于真正理想主义者的凛然怒火瞬间压过了恐惧，她一把推开巴伦伸到面前的账本，死死攥紧胸前的月辉圣徽，转身便朝紧闭的铁门冲去）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0281",
+   "next": "s_0282"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"闭嘴！别用你那套肮脏的市井算计来玷污月辉圣殿！长老会腐败，不代表信仰本身腐败！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0282",
+   "next": "s_0283"
+  },
+  {
+   "type": "dialogue",
+   "text": "如果连我都替他们隐瞒这种草菅人命的罪行，我就再也没资格穿这身圣袍！让开——我要立刻推开这扇门，把这些毒麦和禁药摊在阳光底下！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0283",
+   "next": "s_0284"
+  },
+  {
+   "type": "dialogue",
+   "text": "哪怕大长老要治我的罪、哪怕长老会把我逐出圣林，我也绝不能眼睁睁看着外面的孩子吃下这种毒药！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0284",
+   "next": "s_0285"
   },
   {
    "type": "dialogue",
    "text": "（她的纤手已经重重搭在了冰冷的铁门闩上，只要再用力一拉，整个灰桦镇都将瞬间陷入万劫不复的烈火！）",
    "background": "warehouse.scene_bg",
-   "id": "s_0115",
-   "next": "s_0116"
+   "presentation": "narration",
+   "id": "s_0285",
+   "next": "s_0286"
   },
   {
    "type": "dialogue",
    "text": "【核心权术胁迫分支 1-2：击碎圣女的理想主义】",
    "background": "warehouse.scene_bg",
-   "id": "s_0116",
-   "next": "s_0118"
+   "presentation": "narration",
+   "id": "s_0286",
+   "next": "s_0288"
   },
   {
    "type": "dialogue",
@@ -955,249 +2491,705 @@
    "background": "warehouse.scene_bg",
    "choices": [
     {
-     "id": "opt_146_a",
+     "id": "opt_367_a",
      "text": "选项 A（冷酷权术胁迫·私下埋下堕落种子）",
-     "next": "s_0119"
+     "next": "s_0289"
     },
     {
-     "id": "opt_158_b",
+     "id": "opt_395_b",
      "text": "选项 B（当众引爆丑闻·彻底决裂）",
-     "next": "s_0147"
+     "next": "s_0368"
     }
    ],
-   "id": "s_0118"
+   "id": "s_0288"
   },
   {
    "type": "dialogue",
-   "text": "（一只粗糙肥厚、力道大得惊人的手掌\"啪\"地一声死死按住了铁门闩，也连带着将塞勒涅冰凉颤抖的手背压在了锈铁上。巴伦高大肥硕的身躯骤然贴近，几乎将她整个人笼罩在昏暗的阴影里。他悄然催动【低语窥心】——瞬间穿透这位金发圣女看似坚硬的圣洁外壳，精准捕捉到她灵魂最深处那一丝绝望的软肋：*\"女神啊，我真的做得到吗？如果我现在捅破了天，外面的难民今天吃什么？莉莉安怎么办？长老会绝不会放过她的……\"*）",
+   "text": "（一只粗糙肥厚、力道大得惊人的手掌\"啪\"地一声死死按住了铁门闩，也连带着将塞勒涅冰凉颤抖的手背压在了锈铁上。巴伦高大肥硕的身躯骤然贴近，几乎将她整个人笼罩在昏暗的阴影里。",
    "background": "warehouse.scene_bg",
-   "id": "s_0119",
-   "next": "s_0120",
+   "presentation": "narration",
+   "id": "s_0289",
+   "next": "s_0290",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_118_a",
+     "flag": "c_288_a",
      "value": true
     }
    ]
   },
   {
    "type": "dialogue",
-   "text": "（眼神冷得像解剖尸体的屠夫，一字一句像冰锥般狠狠扎进她的耳膜）\n\"拉啊！怎么不拉了，圣女大人？您现在把这扇门拉开了，知道下一秒钟外面会发生什么吗？我替您算算账。\"",
+   "text": "他悄然催动【低语窥心】——瞬间穿透这位金发圣女看似坚硬的圣洁外壳，精准捕捉到她灵魂最深处那一丝绝望的软肋：*\"女神啊，我真的做得到吗？如果我现在捅破了天，外面的难民今天吃什么？",
    "background": "warehouse.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0120",
-   "next": "s_0121"
+   "presentation": "narration",
+   "id": "s_0290",
+   "next": "s_0291"
   },
   {
    "type": "dialogue",
-   "text": "（被他身上极具侵略性的市井气息与冰冷压迫感逼得呼吸一窒，拼命想抽回手，却被那只粗糙的手掌压得纹丝不动，声音带着压抑不住的颤抖）\n\"放开我！无论发生什么，真相都必须公之于众——\"",
+   "text": "莉莉安怎么办？长老会绝不会放过她的……\"*）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0291",
+   "next": "s_0292"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼神冷得像解剖尸体的屠夫，一字一句像冰锥般狠狠扎进她的耳膜）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0292",
+   "next": "s_0293"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"拉啊！怎么不拉了，圣女大人？您现在把这扇门拉开了，知道下一秒钟外面会发生什么吗？我替您算算账。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0293",
+   "next": "s_0294"
+  },
+  {
+   "type": "dialogue",
+   "text": "（被他身上极具侵略性的市井气息与冰冷压迫感逼得呼吸一窒，拼命想抽回手，却被那只粗糙的手掌压得纹丝不动，声音带着压抑不住的颤抖）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0294",
+   "next": "s_0295"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"放开我！无论发生什么，真相都必须公之于众——\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0121",
-   "next": "s_0122"
+   "id": "s_0295",
+   "next": "s_0296"
   },
   {
    "type": "dialogue",
-   "text": "（冷笑一声，俯下身凑近她沾着泪光与灰尘的绝美脸庞，声音压得又低又狠）\n\"真相？您的真相值几条人命？门外五十步，绯红教廷的异端审判官马拉科正带着黑袍修会等着呢！您一开门，他立刻就能指着这些毒麦和星露禁药高喊‘月辉圣殿勾结异端毒杀人类边民’，当场撕毁《边境和平约》，趁机带兵查封圣殿、清洗您的所有信徒！林子里的断枝血盟正愁找不到开战借口，今晚就会血洗周边三个半精灵聚落！\"",
+   "text": "（冷笑一声，俯下身凑近她沾着泪光与灰尘的绝美脸庞，声音压得又低又狠）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0296",
+   "next": "s_0297"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"真相？您的真相值几条人命？门外五十步，绯红教廷的异端审判官马拉科正带着黑袍修会等着呢！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0122",
-   "next": "s_0123"
+   "id": "s_0297",
+   "next": "s_0298"
   },
   {
    "type": "dialogue",
-   "text": "（瞳孔剧烈震颤，挣扎的力道陡然一弱，嘴唇惨白）\n\"不……我可以向人类民众解释……我可以求大祭司出面调停……\"",
+   "text": "您一开门，他立刻就能指着这些毒麦和星露禁药高喊‘月辉圣殿勾结异端毒杀人类边民’，当场撕毁《边境和平约》，趁机带兵查封圣殿、清洗您的所有信徒！",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0298",
+   "next": "s_0299"
+  },
+  {
+   "type": "dialogue",
+   "text": "林子里的断枝血盟正愁找不到开战借口，今晚就会血洗周边三个半精灵聚落！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0299",
+   "next": "s_0300"
+  },
+  {
+   "type": "dialogue",
+   "text": "（瞳孔剧烈震颤，挣扎的力道陡然一弱，嘴唇惨白）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0300",
+   "next": "s_0301"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"不……我可以向人类民众解释……我可以求大祭司出面调停……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0123",
-   "next": "s_0124"
+   "id": "s_0301",
+   "next": "s_0302"
   },
   {
    "type": "dialogue",
-   "text": "（毫不留情地截断她最后一点幻想，肥厚的指腹重重敲在铁门上，发出沉闷如丧钟的回响）\n\"大祭司远在圣林深处，救得了今晚的火吗？您最疼爱的那位小侍女莉莉安，就在门外替您守着门呢——她刚才已经怀疑三号暗仓有鬼了。只要您今天把大长老的脏事捅出来，明天天亮之前，大长老的亲信就会让莉莉安‘不小心’失足淹死在镇东头的枯井里，尸骨都捞不着！还有外面排队的三百名难民，粮仓一封，大雪封路，他们连一口发霉的麦糊都喝不上，三天之内全得冻饿而死！圣女大人，您倒是干净了、崇高了、守住您的神圣誓言了——代价是拿莉莉安的命、拿三百个冻饿孩童的命，来给您的清白铺路！这笔血债，您背得起吗？！\"",
+   "text": "（毫不留情地截断她最后一点幻想，肥厚的指腹重重敲在铁门上，发出沉闷如丧钟的回响）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0302",
+   "next": "s_0303"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"大祭司远在圣林深处，救得了今晚的火吗？您最疼爱的那位小侍女莉莉安，就在门外替您守着门呢——她刚才已经怀疑三号暗仓有鬼了。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0124",
-   "next": "s_0125"
+   "id": "s_0303",
+   "next": "s_0304"
   },
   {
    "type": "dialogue",
-   "text": "（如遭雷击！塞勒涅浑身力气仿佛在瞬间被彻底抽干，靠着冰冷的铁门缓缓滑退半寸。她死死盯着眼前这个矮胖、粗俗、暗红短发、满身铜臭与恶意的底层男人，第一次感到一种从骨髓深处渗出的彻骨寒意与窒息般的无力——她恨不得撕烂他那张毒辣的嘴，可她比任何人都清楚，他说的每一个字，全都是血淋淋的真相！）",
+   "text": "只要您今天把大长老的脏事捅出来，明天天亮之前，大长老的亲信就会让莉莉安‘不小心’失足淹死在镇东头的枯井里，尸骨都捞不着！",
    "background": "warehouse.scene_bg",
-   "id": "s_0125",
-   "next": "s_0126"
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0304",
+   "next": "s_0305"
+  },
+  {
+   "type": "dialogue",
+   "text": "还有外面排队的三百名难民，粮仓一封，大雪封路，他们连一口发霉的麦糊都喝不上，三天之内全得冻饿而死！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0305",
+   "next": "s_0306"
+  },
+  {
+   "type": "dialogue",
+   "text": "圣女大人，您倒是干净了、崇高了、守住您的神圣誓言了——代价是拿莉莉安的命、拿三百个冻饿孩童的命，来给您的清白铺路！这笔血债，您背得起吗？！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0306",
+   "next": "s_0307"
+  },
+  {
+   "type": "dialogue",
+   "text": "（如遭雷击！塞勒涅浑身力气仿佛在瞬间被彻底抽干，靠着冰冷的铁门缓缓滑退半寸。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0307",
+   "next": "s_0308"
+  },
+  {
+   "type": "dialogue",
+   "text": "她死死盯着眼前这个矮胖、粗俗、暗红短发、满身铜臭与恶意的底层男人，第一次感到一种从骨髓深处渗出的彻骨寒意与窒息般的无力——她恨不得撕烂他那张毒辣的嘴，可她比任何人都清楚，他说的每一",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0308",
+   "next": "s_0309"
+  },
+  {
+   "type": "dialogue",
+   "text": "个字，全都是血淋淋的真相！",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0309",
+   "next": "s_0310"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0310",
+   "next": "s_0311"
   },
   {
    "type": "dialogue",
    "text": "【分支演进 A-1：攻心压制成功（信念崩裂·私下妥协）】",
    "background": "warehouse.scene_bg",
-   "id": "s_0126",
-   "next": "s_0127"
+   "presentation": "narration",
+   "id": "s_0311",
+   "next": "s_0312"
   },
   {
    "type": "dialogue",
-   "text": "（一滴晶莹滚烫的泪珠终于冲破了强忍的倔强，顺着她绝美苍白的脸颊滑落，砸在沾满黑霉尘埃的圣袍上。她闭上温婉的紫瞳，纤细的身体颤抖得像寒风中即将折断的白桦，声音破碎得几乎发不出声）\n\"……你这个魔鬼……你怎么能……怎么能把人的心剖得这么血淋淋……可我不能让莉莉安死……我也不能让外面那个刚裹上披风的孩子冻死在雪地里……\"",
+   "text": "（一滴晶莹滚烫的泪珠终于冲破了强忍的倔强，顺着她绝美苍白的脸颊滑落，砸在沾满黑霉尘埃的圣袍上。她闭上温婉的紫瞳，纤细的身体颤抖得像寒风中即将折断的白桦，声音破碎得几乎发不出声）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0312",
+   "next": "s_0313"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……你这个魔鬼……你怎么能……怎么能把人的心剖得这么血淋淋……可我不能让莉莉安死……我也不能让外面那个刚裹上披风的孩子冻死在雪地里……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0127",
-   "next": "s_0128"
+   "id": "s_0313",
+   "next": "s_0314"
   },
   {
    "type": "dialogue",
-   "text": "（终于缓缓松开按住门闩的手，却没有退开，反而慢条斯理地从怀里掏出一块不算干净的粗布手帕，替她轻轻擦去脸颊上蹭到的一点黑霉灰，声音忽然放得奇异地平静，像在哄一个迷路的孩子，却字字皆是套索）\n\"承认吧，圣女大人。想救那些人，靠您那套干干净净的祈祷和悲悯没用。神明不替您擦屁股，大长老更不会发善心——在这座吃人的灰桦镇里，能救他们的，只有比魔鬼更脏的手段。\"",
+   "text": "（终于缓缓松开按住门闩的手，却没有退开，反而慢条斯理地从怀里掏出一块不算干净的粗布手帕，替她轻轻擦去脸颊上蹭到的一点黑霉灰，声音忽然放得奇异地平静，像在哄一个迷路的孩子，却字字皆是",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0314",
+   "next": "s_0315"
+  },
+  {
+   "type": "dialogue",
+   "text": "套索）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0315",
+   "next": "s_0316"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"承认吧，圣女大人。想救那些人，靠您那套干干净净的祈祷和悲悯没用。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0128",
-   "next": "s_0129"
+   "id": "s_0316",
+   "next": "s_0317"
   },
   {
    "type": "dialogue",
-   "text": "（猛地偏头避开他的手帕，眼底交织着屈辱、惊恐、自我厌恶与走投无路的茫然，咬着渗血的下唇死死瞪着他）\n\"你到底想干什么？你费尽心机把我骗进这间暗仓，绝不是为了发善心救那些难民……巴伦·霍格，你到底想从我这里拿走什么？！\"",
+   "text": "神明不替您擦屁股，大长老更不会发善心——在这座吃人的灰桦镇里，能救他们的，只有比魔鬼更脏的手段。\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0317",
+   "next": "s_0318"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地偏头避开他的手帕，眼底交织着屈辱、惊恐、自我厌恶与走投无路的茫然，咬着渗血的下唇死死瞪着他）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0318",
+   "next": "s_0319"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"你到底想干什么？你费尽心机把我骗进这间暗仓，绝不是为了发善心救那些难民……巴伦·霍格，你到底想从我这里拿走什么？！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0129",
-   "next": "s_0130"
+   "id": "s_0319",
+   "next": "s_0320"
   },
   {
    "type": "dialogue",
-   "text": "（收回手帕，咧嘴露出一个胜券在握的冷笑）\n\"聪明。听好了，现在只有一条活路——待会儿推开门，您得当着马拉科、粮官和莉莉安的面，微笑着宣布三号暗仓一切正常，只是部分外运麦袋受潮需要挑拣，所以您亲自下令把外仓的私备新麦先全数发完。至于这批毒麦和账本，我替您压下来；今晚，我自会想法子从黑市调一批真粮悄悄顶替掉外面的缺口，顺便把这盆脏水精准泼到长老会私商头上，保住莉莉安和那三百号难民的命。\"",
+   "text": "（收回手帕，咧嘴露出一个胜券在握的冷笑）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0320",
+   "next": "s_0321"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"聪明。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0130",
-   "next": "s_0131"
+   "id": "s_0321",
+   "next": "s_0322"
   },
   {
    "type": "dialogue",
-   "text": "（胸口剧烈起伏，脸色惨白得像纸）\n\"让我……让我当着全镇信徒、当着莉莉安的面，替长老会撒谎遮掩毒粮？！我一生从未违背过月辉誓言……你这是要我亲手玷污自己的信仰！\"",
+   "text": "听好了，现在只有一条活路——待会儿推开门，您得当着马拉科、粮官和莉莉安的面，微笑着宣布三号暗仓一切正常，只是部分外运麦袋受潮需要挑拣，所以您亲自",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0322",
+   "next": "s_0323"
+  },
+  {
+   "type": "dialogue",
+   "text": "下令把外仓的私备新麦先全数发完。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0323",
+   "next": "s_0324"
+  },
+  {
+   "type": "dialogue",
+   "text": "至于这批毒麦和账本，我替您压下来；今晚，我自会想法子从黑市调一批真粮悄悄顶替掉外面的缺口，顺便把这盆脏水精准泼到长老会私商头上，保住莉莉安和那三",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0324",
+   "next": "s_0325"
+  },
+  {
+   "type": "dialogue",
+   "text": "百号难民的命。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0325",
+   "next": "s_0326"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0326",
+   "next": "s_0327"
+  },
+  {
+   "type": "dialogue",
+   "text": "（胸口剧烈起伏，脸色惨白得像纸）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0327",
+   "next": "s_0328"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"让我……让我当着全镇信徒、当着莉莉安的面，替长老会撒谎遮掩毒粮？！我一生从未违背过月辉誓言……你这是要我亲手玷污自己的信仰！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0131",
-   "next": "s_0132"
+   "id": "s_0328",
+   "next": "s_0329"
   },
   {
    "type": "dialogue",
-   "text": "（冷冷看着她，语气不带一丝商量余地）\n\"要么今天跟我一起撒这个谎，保住三百条活命；要么现在开门，去给他们收尸。哦，对了——我帮您擦屁股可不是白干的。从今天起，这本原件账本攥在我手里；什么时候该对长老会装傻、什么时候该帮我递一道圣殿的通行令、什么时候该独自来见我听我的安排，圣女大人您都得乖乖听话。您白天继续当万人敬仰的纯洁女神，晚上……就得记住自己是个跟我这个肮脏胖子狼狈为奸的共犯。\"",
+   "text": "（冷冷看着她，语气不带一丝商量余地）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0329",
+   "next": "s_0330"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"要么今天跟我一起撒这个谎，保住三百条活命；要么现在开门，去给他们收尸。哦，对了——我帮您擦屁股可不是白干的。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0132",
-   "next": "s_0133"
+   "id": "s_0330",
+   "next": "s_0331"
   },
   {
    "type": "dialogue",
-   "text": "（整个人如坠冰窟，死死攥着胸前的月辉圣徽，指节泛白发青。漫长而令人窒息的沉默在昏暗的毒麦仓里蔓延，门外隐约传来马拉科审判官尖锐的盘问声与莉莉安焦急的拦阻声。终于，这位倾国倾城的金发圣女仿佛被抽走了半条灵魂，深深吸了一口气，颤抖着拭去眼角的泪痕，声音低微却彻底屈服）\n\"……我绝不会变成你这种人，巴伦·霍格……绝不会。但今晚……我不能让莉莉安和难民死。我答应你……把真粮换进来，别让马拉科和长老会伤到他们。我……我替你遮掩这一次。\"",
+   "text": "从今天起，这本原件账本攥在我手里；什么时候该对长老会装傻、什么时候该帮我递一道圣殿的通行令、什么时候该独自来见我听我的安排，圣女大人您都得乖乖听",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0331",
+   "next": "s_0332"
+  },
+  {
+   "type": "dialogue",
+   "text": "话。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0332",
+   "next": "s_0333"
+  },
+  {
+   "type": "dialogue",
+   "text": "您白天继续当万人敬仰的纯洁女神，晚上……就得记住自己是个跟我这个肮脏胖子狼狈为奸的共犯。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0333",
+   "next": "s_0334"
+  },
+  {
+   "type": "dialogue",
+   "text": "（整个人如坠冰窟，死死攥着胸前的月辉圣徽，指节泛白发青。漫长而令人窒息的沉默在昏暗的毒麦仓里蔓延，门外隐约传来马拉科审判官尖锐的盘问声与莉莉安焦急的拦阻声。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0334",
+   "next": "s_0335"
+  },
+  {
+   "type": "dialogue",
+   "text": "终于，这位倾国倾城的金发圣女仿佛被抽走了半条灵魂，深深吸了一口气，颤抖着拭去眼角的泪痕，声音低微却彻底屈服）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0335",
+   "next": "s_0336"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……我绝不会变成你这种人，巴伦·霍格……绝不会。但今晚……我不能让莉莉安和难民死。我答应你……把真粮换进来，别让马拉科和长老会伤到他们。我……",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0133",
-   "next": "s_0134"
+   "id": "s_0336",
+   "next": "s_0337"
   },
   {
    "type": "dialogue",
-   "text": "（满意地拉开铁门闩，侧身让出半步，低声笑道）\n\"记住您刚才的话，圣女大人。擦干眼泪，把您那副悲天悯人的圣洁模样重新戴回脸上——门外的大戏，该您上场撒第一个谎了。\"",
+   "text": "我替你遮掩这一次。\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0337",
+   "next": "s_0338"
+  },
+  {
+   "type": "dialogue",
+   "text": "（满意地拉开铁门闩，侧身让出半步，低声笑道）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0338",
+   "next": "s_0339"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"记住您刚才的话，圣女大人。擦干眼泪，把您那副悲天悯人的圣洁模样重新戴回脸上——门外的大戏，该您上场撒第一个谎了。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0134",
-   "next": "s_0135"
+   "id": "s_0339",
+   "next": "s_0340"
   },
   {
    "type": "dialogue",
-   "text": "（铁门\"吱呀\"打开。刺眼的冬日天光涌入暗仓，门外站着一脸焦急的莉莉安，以及不远处正带着黑袍护卫冷笑走来的绯红教廷审判官马拉科。塞勒涅强压下喉头的腥甜与满心羞耻，在巴伦意味深长的注视下，第一次对着最信任自己的侍女，温柔而平静地说出了谎言：\"莉莉安，无事……三号暗仓只是顶棚漏雪潮了几袋陈粮，这位先生好心提醒了我。立刻清点外仓所有干粮先行发放，绝不让任何一位边民挨饿。\"）",
+   "text": "（铁门\"吱呀\"打开。刺眼的冬日天光涌入暗仓，门外站着一脸焦急的莉莉安，以及不远处正带着黑袍护卫冷笑走来的绯红教廷审判官马拉科。",
    "background": "warehouse.scene_bg",
-   "id": "s_0135",
-   "next": "s_0136"
+   "presentation": "narration",
+   "id": "s_0340",
+   "next": "s_0341"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞勒涅强压下喉头的腥甜与满心羞耻，在巴伦意味深长的注视下，第一次对着最信任自己的侍女，温柔而平静地说出了谎言：\"莉莉安，无事……",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0341",
+   "next": "s_0342"
+  },
+  {
+   "type": "dialogue",
+   "text": "三号暗仓只是顶棚漏雪潮了几袋陈粮，这位先生好心提醒了我。立刻清点外仓所有干粮先行发放，绝不让任何一位边民挨饿。\"）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0342",
+   "next": "s_0343"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "warehouse.scene_bg",
-   "id": "s_0136",
-   "next": "s_0137"
+   "presentation": "narration",
+   "id": "s_0343",
+   "next": "s_0344"
   },
   {
    "type": "dialogue",
    "text": "【分支演进 A-2：攻心压制受阻（强硬碰壁·暗中结怨）】",
    "background": "warehouse.scene_bg",
-   "id": "s_0137",
-   "next": "s_0138"
+   "presentation": "narration",
+   "id": "s_0344",
+   "next": "s_0345"
   },
   {
    "type": "dialogue",
-   "text": "（尽管脸色苍白、泪水在眼眶打转，却在最后一刻猛地咬破了舌尖，借着刺痛强行稳住了濒临崩溃的心神。她一把狠狠推开巴伦按在门闩上的手，温婉的紫瞳里燃起一抹近乎灼人的决绝与厌恶）\n\"够了！别再往我耳朵里灌你那些卑劣的毒汁！我知道长老会心狠手辣，也知道马拉科居心叵测——但我不会因此就向一个敲诈勒索的无赖低头！我不会当众引爆暴乱害死难民，但我会立刻动用圣殿密印，亲笔密信禀报月辉大祭司，同时亲自守在粮仓，一粒毒麦也不准发出去！滚开！\"",
+   "text": "（尽管脸色苍白、泪水在眼眶打转，却在最后一刻猛地咬破了舌尖，借着刺痛强行稳住了濒临崩溃的心神。她一把狠狠推开巴伦按在门闩上的手，温婉的紫瞳里燃起一抹近乎灼人的决绝与厌恶）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0345",
+   "next": "s_0346"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"够了！别再往我耳朵里灌你那些卑劣的毒汁！我知道长老会心狠手辣，也知道马拉科居心叵测——但我不会因此就向一个敲诈勒索的无赖低头！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0138",
-   "next": "s_0139"
+   "id": "s_0346",
+   "next": "s_0347"
   },
   {
    "type": "dialogue",
-   "text": "（被她推得晃了半步，却丝毫不恼，反而双手抱胸，冷眼旁观地让开了门）\n\"哟，还挺烈。行啊，圣女大人既然信得过圣林里那位高高在上的大祭司，那就请便吧。不过我提醒您一句，推开这扇门之前，最好先看看谁在外面等着给您递刀子。\"",
+   "text": "我不会当众引爆暴乱害死难民，但我会立刻动用圣殿密印，亲笔密信禀报月辉大祭司，同时亲自守在粮仓，一粒毒麦也不准发出去！滚开！\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "selene",
+   "id": "s_0347",
+   "next": "s_0348"
+  },
+  {
+   "type": "dialogue",
+   "text": "（被她推得晃了半步，却丝毫不恼，反而双手抱胸，冷眼旁观地让开了门）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0348",
+   "next": "s_0349"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"哟，还挺烈。行啊，圣女大人既然信得过圣林里那位高高在上的大祭司，那就请便吧。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0139",
-   "next": "s_0140"
+   "id": "s_0349",
+   "next": "s_0350"
   },
   {
    "type": "dialogue",
-   "text": "（塞勒涅咬紧牙关，一把拉开铁门闩推门而出。然而刚迈出一步，她的脚步便骤然钉死在原地——门外，侍女莉莉安正被两名神色阴鸷的长老会随行粮官一左一右\"恭敬\"地夹在中间，而粮官腰间露出的暗纹匕首正若隐若现；五十步外，绯红教廷的审判官马拉科正双手抱臂，朝这边投来一记阴冷如蛇的微笑。）",
+   "text": "不过我提醒您一句，推开这扇门之前，最好先看看谁在外面等着给您递刀子。\"",
    "background": "warehouse.scene_bg",
-   "id": "s_0140",
-   "next": "s_0141"
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0350",
+   "next": "s_0351"
   },
   {
    "type": "dialogue",
-   "text": "（笑眯眯地微微躬身，目光却毒蛇般刮过塞勒涅沾着黑霉灰的圣袍下摆，语气柔和却字字带刀）\n\"圣女大人，三号暗仓湿气重，您怎么跟一个灰桦镇的混混在里面待了这么久？大长老出发前特意吩咐过，说莉莉安姑娘年纪小不懂事，若是在边境染了什么‘不干净的风寒’，圣女大人可就少了个贴心人。您说，这批救济粮……账目是不是一切都清清白白、完好无损啊？\"",
+   "text": "（塞勒涅咬紧牙关，一把拉开铁门闩推门而出。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0351",
+   "next": "s_0352"
+  },
+  {
+   "type": "dialogue",
+   "text": "然而刚迈出一步，她的脚步便骤然钉死在原地——门外，侍女莉莉安正被两名神色阴鸷的长老会随行粮官一左一右\"恭敬\"地夹在中间，而粮官腰间露出的暗纹匕首正若隐若现；五十步外，绯红教廷的审判",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0352",
+   "next": "s_0353"
+  },
+  {
+   "type": "dialogue",
+   "text": "官马拉科正双手抱臂，朝这边投来一记阴冷如蛇的微笑。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0353",
+   "next": "s_0354"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0354",
+   "next": "s_0355"
+  },
+  {
+   "type": "dialogue",
+   "text": "（笑眯眯地微微躬身，目光却毒蛇般刮过塞勒涅沾着黑霉灰的圣袍下摆，语气柔和却字字带刀）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0355",
+   "next": "s_0356"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人，三号暗仓湿气重，您怎么跟一个灰桦镇的混混在里面待了这么久？",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_d25633de",
-   "id": "s_0141",
-   "next": "s_0142"
+   "id": "s_0356",
+   "next": "s_0357"
   },
   {
    "type": "dialogue",
-   "text": "（吓得小脸惨白，死死咬着嘴唇不敢出声，只拿惊恐的眼神望着塞勒涅）\n\"圣女大人……\"",
+   "text": "大长老出发前特意吩咐过，说莉莉安姑娘年纪小不懂事，若是在边境染了什么‘不干净的风寒’，圣女大人可就少了个贴心人。您说，这批救济粮……",
    "background": "warehouse.scene_bg",
-   "speaker": "npc_4a52ba9e",
-   "id": "s_0142",
-   "next": "s_0143"
+   "presentation": "spoken",
+   "speaker": "npc_d25633de",
+   "id": "s_0357",
+   "next": "s_0358"
   },
   {
    "type": "dialogue",
-   "text": "（塞勒涅浑身僵硬，指甲深深掐进掌心。她猛地回头看了一眼暗仓阴影里正慢悠悠整理斗篷的巴伦·霍格——那个胖子甚至连一句嘲讽都没说，只是冲她轻轻挑了挑眉，仿佛在无声地问：\"现在，您还觉得大祭司救得了远水吗？\"）",
+   "text": "账目是不是一切都清清白白、完好无损啊？\"",
    "background": "warehouse.scene_bg",
-   "id": "s_0143",
-   "next": "s_0144"
+   "presentation": "spoken",
+   "speaker": "npc_d25633de",
+   "id": "s_0358",
+   "next": "s_0359"
   },
   {
    "type": "dialogue",
-   "text": "（胸口一阵窒息般的剧痛，声音僵硬得像生锈的琴弦，被迫一字一顿地吞下了生平第一口血泪苦果）\n\"……一切……完好无损。放开莉莉安。外仓的麦子今日务必足数发完，至于三号暗仓……待我回驻地再议。\"",
+   "text": "（吓得小脸惨白，死死咬着嘴唇不敢出声，只拿惊恐的眼神望着塞勒涅）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0359",
+   "next": "s_0360"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"圣女大人……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0360",
+   "next": "s_0361"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅浑身僵硬，指甲深深掐进掌心。",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0361",
+   "next": "s_0362"
+  },
+  {
+   "type": "dialogue",
+   "text": "她猛地回头看了一眼暗仓阴影里正慢悠悠整理斗篷的巴伦·霍格——那个胖子甚至连一句嘲讽都没说，只是冲她轻轻挑了挑眉，仿佛在无声地问：\"现在，您还觉得大祭司救得了远水吗？\"）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0362",
+   "next": "s_0363"
+  },
+  {
+   "type": "dialogue",
+   "text": "（胸口一阵窒息般的剧痛，声音僵硬得像生锈的琴弦，被迫一字一顿地吞下了生平第一口血泪苦果）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0363",
+   "next": "s_0364"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……一切……完好无损。放开莉莉安。外仓的麦子今日务必足数发完，至于三号暗仓……待我回驻地再议。\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0144",
-   "next": "s_0145"
+   "id": "s_0364",
+   "next": "s_0365"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦大摇大摆地从长老会粮官身边擦肩而过，临走前用只有塞勒涅听得见的声音轻笑了一句：\"圣女大人，这口哑巴亏吃得还香吗？等您哪天发现密信根本送不出灰桦镇的时候，去铁砧窖打听我的名字。\"）",
+   "text": "（巴伦大摇大摆地从长老会粮官身边擦肩而过，临走前用只有塞勒涅听得见的声音轻笑了一句：\"圣女大人，这口哑巴亏吃得还香吗？等您哪天发现密信根本送不出灰桦镇的时候，去铁砧窖打听我的名字。",
    "background": "warehouse.scene_bg",
-   "id": "s_0145",
-   "next": "s_0146"
+   "presentation": "narration",
+   "id": "s_0365",
+   "next": "s_0366"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0366",
+   "next": "s_0367"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "warehouse.scene_bg",
-   "id": "s_0146",
-   "next": "s_0117"
+   "presentation": "narration",
+   "id": "s_0367",
+   "next": "s_0287"
   },
   {
    "type": "dialogue",
    "text": "（巴伦根本没打算跟这位金发圣女讲什么循序渐进的道理。看着她握紧圣徽准备去开门的倔强模样，他眼底凶光一闪，忽然狞笑一声。）",
    "background": "warehouse.scene_bg",
-   "id": "s_0147",
-   "next": "s_0148",
+   "presentation": "narration",
+   "id": "s_0368",
+   "next": "s_0369",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_146_b",
+     "flag": "c_367_b",
      "value": true
     }
    ]
@@ -1206,253 +3198,836 @@
    "type": "dialogue",
    "text": "\"圣女大人，您既然这么想让全镇人看清真相，那我这个粗人，今天干脆替您把这把火点得更旺一点！\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0148",
-   "next": "s_0149"
+   "id": "s_0369",
+   "next": "s_0370"
   },
   {
    "type": "dialogue",
-   "text": "（不等塞勒涅反应，巴伦猛地拉开门闩，一百多公斤的体重借势一脚踹开铁门，同时顺手抄起脚边那只已经撕开的黑霉毒麦袋，像扔破布一样狠狠甩出了仓门！沉重的麻袋在冬日广场的雪地上翻滚炸裂，乌黑发绿的毒麦混合着惨白刺眼的石灰粉，劈头盖脸地撒了门外众人一身，顺带还将几瓶滚出来的星露禁药摔碎在石板上，妖异的甜腻药香瞬间炸满整条长街！）",
+   "text": "（不等塞勒涅反应，巴伦猛地拉开门闩，一百多公斤的体重借势一脚踹开铁门，同时顺手抄起脚边那只已经撕开的黑霉毒麦袋，像扔破布一样狠狠甩出了仓门！",
    "background": "warehouse.scene_bg",
-   "id": "s_0149",
-   "next": "s_0150"
+   "presentation": "narration",
+   "id": "s_0370",
+   "next": "s_0371"
   },
   {
    "type": "dialogue",
-   "text": "（站在门框阴影里放声大喊，嗓门震得屋檐积雪簌簌直落）\n\"都来看呐！月辉圣殿给咱们边民发的救命粮，全他娘的是掺了石灰的黑霉毒麦！里头还藏着苍白长老会走私的星露禁药！长老会拿咱们的命换金币，还拿这位金发大美人出来晃点咱们！\"",
+   "text": "沉重的麻袋在冬日广场的雪地上翻滚炸裂，乌黑发绿的毒麦混合着惨白刺眼的石灰粉，劈头盖脸地撒了门外众人一身，顺带还将几瓶滚出来的星露禁药摔碎在石板上，妖异的甜腻药香瞬间炸满整条长街！）",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0371",
+   "next": "s_0372"
+  },
+  {
+   "type": "dialogue",
+   "text": "（站在门框阴影里放声大喊，嗓门震得屋檐积雪簌簌直落）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0372",
+   "next": "s_0373"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"都来看呐！月辉圣殿给咱们边民发的救命粮，全他娘的是掺了石灰的黑霉毒麦！里头还藏着苍白长老会走私的星露禁药！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0150",
-   "next": "s_0151"
+   "id": "s_0373",
+   "next": "s_0374"
   },
   {
    "type": "dialogue",
-   "text": "（抓起一把黑绿发臭的麦粒凑到鼻尖一闻，瞬间目眦欲裂，抄起木拐砸翻了领粮桌）\n\"操他娘的！这玩意儿喂猪都得毒死！精灵杂碎骗了咱们！抢了他们的粮仓！砸死这帮黑心长耳朵！\"\n（广场瞬间彻底失控！饥寒交迫的数百名流民与边民怒吼着冲破了木栅栏，精灵护卫惊慌失措地拔剑抵挡，推搡与惨叫声响成一片！混乱中，一身绯红镶金长袍的异端审判官马拉科带着十余名黑袍武装修会精锐大步踏入广场，脸上挂着掩饰不住的狂喜与阴冷，高举纯银十字权杖厉声喝道）：\n审判官·马拉科：\n\"异端渎神！人赃并获！月辉圣殿公然以毒麦谋害奥斯托利亚子民，并私运违禁星露魔药，已彻底撕毁《边境和平约》！黑袍修会听令——立刻封锁粮仓，拿下妖言惑众的精灵圣女塞勒涅及其余党，若有反抗，就地正法！\"",
+   "text": "长老会拿咱们的命换金币，还拿这位金发大美人出来晃点咱们！\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0374",
+   "next": "s_0375"
+  },
+  {
+   "type": "dialogue",
+   "text": "（抓起一把黑绿发臭的麦粒凑到鼻尖一闻，瞬间目眦欲裂，抄起木拐砸翻了领粮桌）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0375",
+   "next": "s_0376"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"操他娘的！这玩意儿喂猪都得毒死！精灵杂碎骗了咱们！抢了他们的粮仓！砸死这帮黑心长耳朵！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_5a06b5ed",
-   "id": "s_0151",
-   "next": "s_0152"
+   "id": "s_0376",
+   "next": "s_0377"
   },
   {
    "type": "dialogue",
-   "text": "（脸色大变，竟在第一时间毫不犹豫地倒打一耙，指着呆立在仓门口的塞勒涅嘶声大喊）\n\"审判官大人明察！这批毒麦是圣女塞勒涅私自克扣调包的，与苍白长老会毫无干系！快抓住她，别让她跑了！\"",
+   "text": "（广场瞬间彻底失控！饥寒交迫的数百名流民与边民怒吼着冲破了木栅栏，精灵护卫惊慌失措地拔剑抵挡，推搡与惨叫声响成一片！",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0377",
+   "next": "s_0378"
+  },
+  {
+   "type": "dialogue",
+   "text": "混乱中，一身绯红镶金长袍的异端审判官马拉科带着十余名黑袍武装修会精锐大步踏入广场，脸上挂着掩饰不住的狂喜与阴冷，高举纯银十字权杖厉声喝道）：",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0378",
+   "next": "s_0379"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"异端渎神！人赃并获！月辉圣殿公然以毒麦谋害奥斯托利亚子民，并私运违禁星露魔药，已彻底撕毁《边境和平约》！",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0379",
+   "next": "s_0380"
+  },
+  {
+   "type": "dialogue",
+   "text": "黑袍修会听令——立刻封锁粮仓，拿下妖言惑众的精灵圣女塞勒涅及其余党，若有反抗，就地正法！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0380",
+   "next": "s_0381"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色大变，竟在第一时间毫不犹豫地倒打一耙，指着呆立在仓门口的塞勒涅嘶声大喊）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0381",
+   "next": "s_0382"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"审判官大人明察！这批毒麦是圣女塞勒涅私自克扣调包的，与苍白长老会毫无干系！快抓住她，别让她跑了！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_d25633de",
-   "id": "s_0152",
-   "next": "s_0153"
+   "id": "s_0382",
+   "next": "s_0383"
   },
   {
    "type": "dialogue",
-   "text": "（站在漫天飞舞的雪粒与黑霉粉尘中，暖蜜金色的长发凌乱地贴在苍白如雪的脸颊上。她看着昔日恭敬的粮官瞬间翻脸嫁祸，看着刚才还感激流涕的流民举起木棒红着眼冲向自己，看着马拉科的黑袍利刃步步逼近，整个人如坠噩梦，温婉的紫瞳彻底失去了焦距）\n\"怎么会……他们怎么会这样……我明明是来救他们的……莉莉安！\"",
+   "text": "（站在漫天飞舞的雪粒与黑霉粉尘中，暖蜜金色的长发凌乱地贴在苍白如雪的脸颊上。",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0383",
+   "next": "s_0384"
+  },
+  {
+   "type": "dialogue",
+   "text": "她看着昔日恭敬的粮官瞬间翻脸嫁祸，看着刚才还感激流涕的流民举起木棒红着眼冲向自己，看着马拉科的黑袍利刃步步逼近，整个人如坠噩梦，温婉的紫瞳彻底失去了焦距）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0384",
+   "next": "s_0385"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"怎么会……他们怎么会这样……我明明是来救他们的……莉莉安！\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0153",
-   "next": "s_0154"
+   "id": "s_0385",
+   "next": "s_0386"
   },
   {
    "type": "dialogue",
-   "text": "（拼命挡在塞勒涅身前，却被一名黑袍护卫一脚踹翻在地，哭喊道）\n\"圣女大人快跑！长老会要杀人灭口，教廷也要抓您去火刑架！\"",
+   "text": "（拼命挡在塞勒涅身前，却被一名黑袍护卫一脚踹翻在地，哭喊道）",
    "background": "warehouse.scene_bg",
-   "speaker": "npc_4a52ba9e",
-   "id": "s_0154",
-   "next": "s_0155"
+   "presentation": "narration",
+   "id": "s_0386",
+   "next": "s_0387"
   },
   {
    "type": "dialogue",
-   "text": "（千钧一发之际，一道漆黑的幽影从屋檐疾掠而下——薇拉·灰烬双手甩出两枚烟雾弹，\"砰\"地在黑袍护卫脚下炸开滚滚灰烟！紧接着，巴伦肥厚却极稳的手掌一把攥住彻底失神的塞勒涅的皓腕，另一只手像拎小鸡一样提起倒地的莉莉安，冷笑着拽着两人冲进了粮仓后方早已探好的窄巷暗道！）",
+   "text": "\"圣女大人快跑！长老会要杀人灭口，教廷也要抓您去火刑架！\"",
    "background": "warehouse.scene_bg",
-   "id": "s_0155",
-   "next": "s_0156"
+   "presentation": "spoken",
+   "speaker": "lilian",
+   "id": "s_0387",
+   "next": "s_0388"
   },
   {
    "type": "dialogue",
-   "text": "（一边在错综复杂的窄巷里飞快穿行，一边回头看着气喘吁吁、浑身发抖、美得令人窒息却狼狈不堪的金发圣女，嘴角浮起残忍而得意的笑）\n\"看见了吗，圣女大人？这就是您的长老会，这就是您的善良边民，这就是您的神明。现在全灰桦镇都是您的敌人——教廷要烧死您，长老会要灭您的口。想带着您的侍女活过今晚，您现在除了死死抱紧我这个肮脏胖子的大腿，还有第二条路可走吗？\"",
+   "text": "（千钧一发之际，一道漆黑的幽影从屋檐疾掠而下——薇拉·灰烬双手甩出两枚烟雾弹，\"砰\"地在黑袍护卫脚下炸开滚滚灰烟！",
    "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0388",
+   "next": "s_0389"
+  },
+  {
+   "type": "dialogue",
+   "text": "紧接着，巴伦肥厚却极稳的手掌一把攥住彻底失神的塞勒涅的皓腕，另一只手像拎小鸡一样提起倒地的莉莉安，冷笑着拽着两人冲进了粮仓后方早已探好的窄巷暗道！）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0389",
+   "next": "s_0390"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一边在错综复杂的窄巷里飞快穿行，一边回头看着气喘吁吁、浑身发抖、美得令人窒息却狼狈不堪的金发圣女，嘴角浮起残忍而得意的笑）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0390",
+   "next": "s_0391"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"看见了吗，圣女大人？这就是您的长老会，这就是您的善良边民，这就是您的神明。现在全灰桦镇都是您的敌人——教廷要烧死您，长老会要灭您的口。",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0156",
-   "next": "s_0157"
+   "id": "s_0391",
+   "next": "s_0392"
   },
   {
    "type": "dialogue",
-   "text": "（被他拽得跌跌撞撞，泪水混着冷风划过眼角，绝望地回头望了一眼火光与怒吼四起的粮仓，最终在窒息般的孤立无援中，颤抖着反手抓紧了巴伦粗糙的斗篷袖口）\n\"……带我们走……求你……救救莉莉安……\"",
+   "text": "想带着您的侍女活过今晚，您现在除了死死抱紧我这个肮脏胖子的大腿，还有第二条路可走吗？\"",
    "background": "warehouse.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0392",
+   "next": "s_0393"
+  },
+  {
+   "type": "dialogue",
+   "text": "（被他拽得跌跌撞撞，泪水混着冷风划过眼角，绝望地回头望了一眼火光与怒吼四起的粮仓，最终在窒息般的孤立无援中，颤抖着反手抓紧了巴伦粗糙的斗篷袖口）",
+   "background": "warehouse.scene_bg",
+   "presentation": "narration",
+   "id": "s_0393",
+   "next": "s_0394"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……带我们走……求你……救救莉莉安……\"",
+   "background": "warehouse.scene_bg",
+   "presentation": "spoken",
    "speaker": "selene",
-   "id": "s_0157",
-   "next": "s_0158"
+   "id": "s_0394",
+   "next": "s_0395"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "warehouse.scene_bg",
-   "id": "s_0158",
-   "next": "s_0117"
+   "presentation": "narration",
+   "id": "s_0395",
+   "next": "s_0287"
   },
   {
-   "id": "s_0117",
+   "id": "s_0287",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "warehouse.scene_bg",
-   "next": "s_0159"
+   "presentation": "narration",
+   "next": "s_0396"
   },
   {
    "type": "dialogue",
    "text": "场次 1-3：月影密室·倾国金发精灵公主的冷艳试探",
    "background": "road.scene_bg",
-   "id": "s_0159",
-   "next": "s_0160"
+   "presentation": "narration",
+   "id": "s_0396",
+   "next": "s_0397"
   },
   {
    "type": "dialogue",
-   "text": "（场景：当晚，灰桦镇地下黑市\"铁砧窖\"二层矮人密室。厚重的橡木包铁门隔绝了楼下赌场与酒馆的喧嚣，壁炉里烧着无烟银炭，烛火通明。矮人总管博林显然收足了封口费，连端酒的伙计都提前清了场。紫檀木长桌中央摆着一壶冰透的精灵琥珀果酒、两只水晶高脚杯，以及一只鼓囊囊、系着银线抽绳的鹿皮金币袋。）",
+   "text": "（场景：当晚，灰桦镇地下黑市\"铁砧窖\"二层矮人密室。厚重的橡木包铁门隔绝了楼下赌场与酒馆的喧嚣，壁炉里烧着无烟银炭，烛火通明。",
    "background": "road.scene_bg",
-   "id": "s_0160",
-   "next": "s_0161"
+   "presentation": "narration",
+   "id": "s_0397",
+   "next": "s_0398"
   },
   {
    "type": "dialogue",
-   "text": "（高背扶手椅上，艾莉安娜·银冠正端坐其中。她将一头耀目如冬雪映日般的冷白金直发一丝不苟地高高盘起，几缕垂落耳畔的发丝衬得雪白颈项宛如神明精雕的象牙；一袭贴合身段的叶脉镂空精灵服饰在烛光下流转着暗银与翠绿微光，既透着王室的冷冽尊贵，又带着几分边境行旅的利落锋芒。当厚重的密室门被推开，她缓缓抬起那双锐利如刀锋的翡翠绿瞳，冷冷打量着迈步进来的巴伦·霍格——那股与生俱来的王室傲慢与令人屏息的倾国美貌，让简陋的矮人地下密室仿佛瞬间变成了银冠王庭的议事殿。）",
+   "text": "矮人总管博林显然收足了封口费，连端酒的伙计都提前清了场。紫檀木长桌中央摆着一壶冰透的精灵琥珀果酒、两只水晶高脚杯，以及一只鼓囊囊、系着银线抽绳的鹿皮金币袋。）",
    "background": "road.scene_bg",
-   "id": "s_0161",
-   "next": "s_0162"
+   "presentation": "narration",
+   "id": "s_0398",
+   "next": "s_0399"
   },
   {
    "type": "dialogue",
-   "text": "（没有请他落座，修长白皙的指尖在沉重的金币袋上轻轻叩击了两下，红唇微勾，语气带着毫不掩饰的轻蔑与审视）\n\"我还以为能让铁鸦商会的卡斯帕急得像条疯狗、半夜连砸七家商行大门的人，至少是个长着三头六臂的亡命徒。没想到……进来的却是个走两步楼梯都要喘粗气的暗红毛胖子。博林收了我五十枚金币才肯引见你，希望你别让我觉得这笔钱花得太冤枉。\"",
+   "text": "（高背扶手椅上，艾莉安娜·银冠正端坐其中。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0399",
+   "next": "s_0400"
+  },
+  {
+   "type": "dialogue",
+   "text": "她将一头耀目如冬雪映日般的冷白金直发一丝不苟地高高盘起，几缕垂落耳畔的发丝衬得雪白颈项宛如神明精雕的象牙；一袭贴合身段的叶脉镂空精灵服饰在烛光下流转着暗银与翠绿微光，既透着王室的冷",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0400",
+   "next": "s_0401"
+  },
+  {
+   "type": "dialogue",
+   "text": "冽尊贵，又带着几分边境行旅的利落锋芒。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0401",
+   "next": "s_0402"
+  },
+  {
+   "type": "dialogue",
+   "text": "当厚重的密室门被推开，她缓缓抬起那双锐利如刀锋的翡翠绿瞳，冷冷打量着迈步进来的巴伦·霍格——那股与生俱来的王室傲慢与令人屏息的倾国美貌，让简陋的矮人地下密室仿佛瞬间变成了银冠王庭的",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0402",
+   "next": "s_0403"
+  },
+  {
+   "type": "dialogue",
+   "text": "议事殿。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0403",
+   "next": "s_0404"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0404",
+   "next": "s_0405"
+  },
+  {
+   "type": "dialogue",
+   "text": "（没有请他落座，修长白皙的指尖在沉重的金币袋上轻轻叩击了两下，红唇微勾，语气带着毫不掩饰的轻蔑与审视）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0405",
+   "next": "s_0406"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我还以为能让铁鸦商会的卡斯帕急得像条疯狗、半夜连砸七家商行大门的人，至少是个长着三头六臂的亡命徒。没想到……",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0162",
-   "next": "s_0163"
+   "id": "s_0406",
+   "next": "s_0407"
   },
   {
    "type": "dialogue",
-   "text": "（浑不在意她刺骨的轻蔑，圆润市井的脸上反而挂起一抹从容得近乎无礼的笑。他根本没等公主开口赐座，大马金刀地径直走到长桌对面，一屁股坐进那张雕刻精美的软椅里——木椅发出不堪重负的\"咯吱\"惨叫。巴伦顺手拎起桌上的水晶酒壶，给自己满满倒了一大杯价值连城的精灵琥珀果酒，仰头一口闷干，抹了抹嘴笑道）\n\"好酒。可惜在矮人这烟熏火燎的地下室里喝，多少糟蹋了翡翠回廊的霜果味儿。公主殿下这趟大老远跑来灰桦镇，连张结实点的椅子都不舍得换，看来苍白长老会把您流放到边境之后，连您的王室俸禄也克扣得挺狠啊？\"",
+   "text": "进来的却是个走两步楼梯都要喘粗气的暗红毛胖子。博林收了我五十枚金币才肯引见你，希望你别让我觉得这笔钱花得太冤枉。\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0163",
-   "next": "s_0164"
-  },
-  {
-   "type": "dialogue",
-   "text": "（翡翠绿瞳骤然一寒，指尖停在金币袋上，周身空气仿佛瞬间降了十度，嗓音冷得像冰碴子）\n\"放肆。一个靠扛货箱讨饭的人类底层，谁给你的胆子在我面前提‘流放’二字？巴伦·霍格，我没工夫听你卖弄市井油滑。这袋里有三百枚奥斯托利亚金币，足够你在南边买座庄园当一辈子土财主。把你今早从北门卫兵队长马库斯手里抢走的那本苍白长老会走私底账交出来，然后今晚立刻滚出灰桦镇——我可以顺手替你递句话给博林，保你安安稳稳躲过卡斯帕的追杀。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0164",
-   "next": "s_0165"
+   "id": "s_0407",
+   "next": "s_0408"
   },
   {
    "type": "dialogue",
-   "text": "（肥厚的手掌慢条斯理地搭在桌沿，盯着那只鹿皮金币袋看了两秒，忽然发出一声极其刺耳的低笑）\n\"三百金币？银冠王庭正统血脉的公主殿下，出手未免太寒酸了。昨天半夜三更，您在楼下跟矮人博林签军火私单的时候，可不是这副抠门样儿——两百副矮人精锻破甲箭簇、五十套轻型秘银锁子甲，整整花了您四千二百枚金币，还搭上了您母后留下的两枚翡翠指环作抵押。怎么，买杀人的铁器眼睛都不眨一下，买能把苍白长老会钉死在耻辱柱上的命脉底账，您就想拿三百枚金币打发叫花子？\"",
+   "text": "（浑不在意她刺骨的轻蔑，圆润市井的脸上反而挂起一抹从容得近乎无礼的笑。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0408",
+   "next": "s_0409"
+  },
+  {
+   "type": "dialogue",
+   "text": "他根本没等公主开口赐座，大马金刀地径直走到长桌对面，一屁股坐进那张雕刻精美的软椅里——木椅发出不堪重负的\"咯吱\"惨叫。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0409",
+   "next": "s_0410"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦顺手拎起桌上的水晶酒壶，给自己满满倒了一大杯价值连城的精灵琥珀果酒，仰头一口闷干，抹了抹嘴笑道）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0410",
+   "next": "s_0411"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"好酒。可惜在矮人这烟熏火燎的地下室里喝，多少糟蹋了翡翠回廊的霜果味儿。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0165",
-   "next": "s_0166"
+   "id": "s_0411",
+   "next": "s_0412"
+  },
+  {
+   "type": "dialogue",
+   "text": "公主殿下这趟大老远跑来灰桦镇，连张结实点的椅子都不舍得换，看来苍白长老会把您流放到边境之后，连您的王室俸禄也克扣得挺狠啊？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0412",
+   "next": "s_0413"
+  },
+  {
+   "type": "dialogue",
+   "text": "（翡翠绿瞳骤然一寒，指尖停在金币袋上，周身空气仿佛瞬间降了十度，嗓音冷得像冰碴子）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0413",
+   "next": "s_0414"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"放肆。一个靠扛货箱讨饭的人类底层，谁给你的胆子在我面前提‘流放’二字？巴伦·霍格，我没工夫听你卖弄市井油滑。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0414",
+   "next": "s_0415"
+  },
+  {
+   "type": "dialogue",
+   "text": "这袋里有三百枚奥斯托利亚金币，足够你在南边买座庄园当一辈子土财主。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0415",
+   "next": "s_0416"
+  },
+  {
+   "type": "dialogue",
+   "text": "把你今早从北门卫兵队长马库斯手里抢走的那本苍白长老会走私底账交出来，然后今晚立刻滚出灰桦镇——我可以顺手替你递句话给博林，保你安安稳稳躲过卡斯帕",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0416",
+   "next": "s_0417"
+  },
+  {
+   "type": "dialogue",
+   "text": "的追杀。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0417",
+   "next": "s_0418"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0418",
+   "next": "s_0419"
+  },
+  {
+   "type": "dialogue",
+   "text": "（肥厚的手掌慢条斯理地搭在桌沿，盯着那只鹿皮金币袋看了两秒，忽然发出一声极其刺耳的低笑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0419",
+   "next": "s_0420"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"三百金币？银冠王庭正统血脉的公主殿下，出手未免太寒酸了。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0420",
+   "next": "s_0421"
+  },
+  {
+   "type": "dialogue",
+   "text": "昨天半夜三更，您在楼下跟矮人博林签军火私单的时候，可不是这副抠门样儿——两百副矮人精锻破甲箭簇、五十套轻型秘银锁子甲，整整花了您四千二百枚金币，",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0421",
+   "next": "s_0422"
+  },
+  {
+   "type": "dialogue",
+   "text": "还搭上了您母后留下的两枚翡翠指环作抵押。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0422",
+   "next": "s_0423"
+  },
+  {
+   "type": "dialogue",
+   "text": "怎么，买杀人的铁器眼睛都不眨一下，买能把苍白长老会钉死在耻辱柱上的命脉底账，您就想拿三百枚金币打发叫花子？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0423",
+   "next": "s_0424"
   },
   {
    "type": "dialogue",
    "text": "（\"咔！\"艾莉安娜放在桌面上的左手猛地攥紧，水晶酒杯被她指节压出一声刺耳的轻鸣！她那张倾国倾城的冷艳面容上，第一次裂开了一丝难以掩饰的震骇与森然杀意！）",
    "background": "road.scene_bg",
-   "id": "s_0166",
-   "next": "s_0167"
+   "presentation": "narration",
+   "id": "s_0424",
+   "next": "s_0425"
   },
   {
    "type": "dialogue",
-   "text": "（声音骤然压低，翡翠绿瞳死死钉在巴伦脸上，一字一顿）\n\"……你是什么人？楼下的军火密约只有我和博林、以及我最亲信的两名王室暗卫知情。连大长老奥瑞利安的眼线都没查到翡翠指环的去向，你一个刚被商会封杀的红毛胖子，怎么会知道得一清二楚？！博林出卖了我？不对……矮人最看重黑市信誉，除非……\"",
+   "text": "（声音骤然压低，翡翠绿瞳死死钉在巴伦脸上，一字一顿）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0425",
+   "next": "s_0426"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……你是什么人？楼下的军火密约只有我和博林、以及我最亲信的两名王室暗卫知情。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0167",
-   "next": "s_0168"
+   "id": "s_0426",
+   "next": "s_0427"
   },
   {
    "type": "dialogue",
-   "text": "（嘴角噙着一抹深不可测的笑，不紧不慢地往椅背上一靠）\n\"博林当然没出卖您。可您那两位高贵无比的王室随从，搬运精钢箭簇箱子的时候，把鞋底沾的翡翠回廊红泥和箭簇防锈油全蹭在了铁砧窖后巷的青石板上；至于翡翠指环——灰桦镇当铺里哪个老狐狸不知道，博林今早天一亮就差人去估了两枚雕着银冠王室徽记的古董翡翠？公主殿下，您想在翡翠回廊拉起年轻精灵军官的复辟兵马，心思够狠，可惜……手脚还不够干净啊。\"",
+   "text": "连大长老奥瑞利安的眼线都没查到翡翠指环的去向，你一个刚被商会封杀的红毛胖子，怎么会知道得一清二楚？！博林出卖了我？不对……",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0427",
+   "next": "s_0428"
+  },
+  {
+   "type": "dialogue",
+   "text": "矮人最看重黑市信誉，除非……\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0428",
+   "next": "s_0429"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角噙着一抹深不可测的笑，不紧不慢地往椅背上一靠）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0429",
+   "next": "s_0430"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"博林当然没出卖您。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0168",
-   "next": "s_0169"
+   "id": "s_0430",
+   "next": "s_0431"
+  },
+  {
+   "type": "dialogue",
+   "text": "可您那两位高贵无比的王室随从，搬运精钢箭簇箱子的时候，把鞋底沾的翡翠回廊红泥和箭簇防锈油全蹭在了铁砧窖后巷的青石板上；至于翡翠指环——灰桦镇当铺",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0431",
+   "next": "s_0432"
+  },
+  {
+   "type": "dialogue",
+   "text": "里哪个老狐狸不知道，博林今早天一亮就差人去估了两枚雕着银冠王室徽记的古董翡翠？",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0432",
+   "next": "s_0433"
+  },
+  {
+   "type": "dialogue",
+   "text": "公主殿下，您想在翡翠回廊拉起年轻精灵军官的复辟兵马，心思够狠，可惜……手脚还不够干净啊。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0433",
+   "next": "s_0434"
   },
   {
    "type": "dialogue",
    "text": "（空气彻底凝固！壁炉里的炭火发出\"噼啪\"一声爆响，艾莉安娜翡翠般的双眸瞬间寒光暴涨，红唇冷冷吐出一个字：\"杀。\"）",
    "background": "road.scene_bg",
-   "id": "s_0169",
-   "next": "s_0170"
+   "presentation": "narration",
+   "id": "s_0434",
+   "next": "s_0435"
   },
   {
    "type": "dialogue",
-   "text": "（\"锵！锵！\"两道清越刺耳的金属出鞘声同时撕裂寂静！一直如雕塑般隐匿在密室暗门帷幕后的两名金发王室精灵护卫如闪电般暴起，两柄修长凌厉的精灵细剑带着凛冽的破风声，直取巴伦的咽喉与后心！）",
+   "text": "（\"锵！锵！\"两道清越刺耳的金属出鞘声同时撕裂寂静！",
    "background": "road.scene_bg",
-   "id": "s_0170",
-   "next": "s_0171"
+   "presentation": "narration",
+   "id": "s_0435",
+   "next": "s_0436"
   },
   {
    "type": "dialogue",
-   "text": "（然而就在剑锋距离巴伦胖硕身躯还有三尺的刹那——头顶阴暗的木质房梁上，一道比鬼魅更快的漆黑残影骤然倒悬垂落！\"叮！叮！\"两声脆得让人牙酸的金铁交鸣几乎在同一瞬炸响，灰金短碎发的成年半精灵影刃薇拉·灰烬竟在半空中强行借力一拧腰身，双腿勾住梁木，双手两把淬着暗绿剧毒的精钢短匕精准格开细剑，寒光一闪，锋利的匕尖已经分毫不差地死死锁住了两名王室精灵护卫狂跳的咽喉！）",
+   "text": "一直如雕塑般隐匿在密室暗门帷幕后的两名金发王室精灵护卫如闪电般暴起，两柄修长凌厉的精灵细剑带着凛冽的破风声，直取巴伦的咽喉与后心！）",
    "background": "road.scene_bg",
-   "id": "s_0171",
-   "next": "s_0172"
+   "presentation": "narration",
+   "id": "s_0436",
+   "next": "s_0437"
+  },
+  {
+   "type": "dialogue",
+   "text": "（然而就在剑锋距离巴伦胖硕身躯还有三尺的刹那——头顶阴暗的木质房梁上，一道比鬼魅更快的漆黑残影骤然倒悬垂落！\"叮！叮！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0437",
+   "next": "s_0438"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"两声脆得让人牙酸的金铁交鸣几乎在同一瞬炸响，灰金短碎发的成年半精灵影刃薇拉·灰烬竟在半空中强行借力一拧腰身，双腿勾住梁木，双手两把淬着暗绿剧毒的精钢短匕精准格开细剑，寒光一闪，锋",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0438",
+   "next": "s_0439"
+  },
+  {
+   "type": "dialogue",
+   "text": "利的匕尖已经分毫不差地死死锁住了两名王室精灵护卫狂跳的咽喉！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0439",
+   "next": "s_0440"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0440",
+   "next": "s_0441"
   },
   {
    "type": "dialogue",
    "text": "（整个动作快得连烛火都来不及摇曳！两名训练有素的纯血精灵王室暗卫浑身僵硬，额头瞬间渗出细密冷汗——他们竟然从头到尾都没察觉到房梁上藏着一个人！）",
    "background": "road.scene_bg",
-   "id": "s_0172",
-   "next": "s_0173"
+   "presentation": "narration",
+   "id": "s_0441",
+   "next": "s_0442"
   },
   {
    "type": "dialogue",
-   "text": "（倒悬在半空中，黑皮甲勾勒出紧绷而致命的线条，微尖耳廓上的旧伤在烛光下透出一股野兽般的凶悍。她琥珀色的冰冷眼眸根本没看那两名护卫，而是越过剑锋，死死锁住高背椅上那位美得令人窒息的冷白金发精灵公主，声音冷得不带一丝人气，却透着浓烈的护主敌意与暗藏的醋意）\n\"老板，这个满身冷气的金发女人刚才不仅骂你胖，现在还敢当着我的面动刀子。要不要我先割断这两个长耳朵废物的喉管，再顺手把她那头盘得高高的白金头发削下来给你当鞋垫？\"\n艾莉安娜·银冠（呼吸猛地一滞！她出身银冠王庭，自小见惯了权谋与刺杀，此刻却被眼前这一幕彻底震撼——一个一百多公斤、看似蠢笨粗俗的人类底层苦力，不仅一眼看穿了她最隐秘的复辟军火线，身边竟然还养着一条连王室暗卫都毫无察觉、身手恐怖到极点的半精灵影刃！她锐利的翡翠绿瞳与薇拉充满敌意的琥珀双眸在空中狠狠相撞，王室的威压与死斗场杀手的嗜血杀意瞬间将整间密室绷成了随时会炸裂的修罗场！）",
+   "text": "（倒悬在半空中，黑皮甲勾勒出紧绷而致命的线条，微尖耳廓上的旧伤在烛光下透出一股野兽般的凶悍。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0442",
+   "next": "s_0443"
+  },
+  {
+   "type": "dialogue",
+   "text": "她琥珀色的冰冷眼眸根本没看那两名护卫，而是越过剑锋，死死锁住高背椅上那位美得令人窒息的冷白金发精灵公主，声音冷得不带一丝人气，却透着浓烈的护主敌意与暗藏的醋意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0443",
+   "next": "s_0444"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老板，这个满身冷气的金发女人刚才不仅骂你胖，现在还敢当着我的面动刀子。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0173",
-   "next": "s_0174"
+   "id": "s_0444",
+   "next": "s_0445"
   },
   {
    "type": "dialogue",
-   "text": "（声音紧绷，握剑的手青筋暴起）\n\"肮脏的半精灵杂种……竟敢对银冠王室拔刀……\"",
+   "text": "要不要我先割断这两个长耳朵废物的喉管，再顺手把她那头盘得高高的白金头发削下来给你当鞋垫？\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "vera",
+   "id": "s_0445",
+   "next": "s_0446"
+  },
+  {
+   "type": "dialogue",
+   "text": "艾莉安娜·银冠（呼吸猛地一滞！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0446",
+   "next": "s_0447"
+  },
+  {
+   "type": "dialogue",
+   "text": "她出身银冠王庭，自小见惯了权谋与刺杀，此刻却被眼前这一幕彻底震撼——一个一百多公斤、看似蠢笨粗俗的人类底层苦力，不仅一眼看穿了她最隐秘的复辟军火线，身边竟然还养着一条连王室暗卫都毫",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0447",
+   "next": "s_0448"
+  },
+  {
+   "type": "dialogue",
+   "text": "无察觉、身手恐怖到极点的半精灵影刃！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0448",
+   "next": "s_0449"
+  },
+  {
+   "type": "dialogue",
+   "text": "她锐利的翡翠绿瞳与薇拉充满敌意的琥珀双眸在空中狠狠相撞，王室的威压与死斗场杀手的嗜血杀意瞬间将整间密室绷成了随时会炸裂的修罗场！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0449",
+   "next": "s_0450"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音紧绷，握剑的手青筋暴起）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0450",
+   "next": "s_0451"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"肮脏的半精灵杂种……竟敢对银冠王室拔刀……\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_d801738e",
-   "id": "s_0174",
-   "next": "s_0175"
+   "id": "s_0451",
+   "next": "s_0452"
   },
   {
    "type": "dialogue",
-   "text": "（手腕微微一压，匕尖瞬间在护卫雪白的脖颈上压出一道细细的血线，冷笑）\n\"再多吐一个‘杂种’，我就让你尝尝黑市死斗场千日腐骨毒的滋味。\"",
+   "text": "（手腕微微一压，匕尖瞬间在护卫雪白的脖颈上压出一道细细的血线，冷笑）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0452",
+   "next": "s_0453"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"再多吐一个‘杂种’，我就让你尝尝黑市死斗场千日腐骨毒的滋味。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0175",
-   "next": "s_0176"
+   "id": "s_0453",
+   "next": "s_0454"
   },
   {
    "type": "dialogue",
-   "text": "（仿佛完全没看见近在咫尺的刀光剑影，反而慢条斯理地又给自己斟了半杯果酒，头也不抬地轻敲了一下桌面）\n\"薇拉，收刀。把人家公主殿下的护卫割破了相，待会儿谈价钱可就不好算账了。坐回来吧，这里没外人。\"",
+   "text": "（仿佛完全没看见近在咫尺的刀光剑影，反而慢条斯理地又给自己斟了半杯果酒，头也不抬地轻敲了一下桌面）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0454",
+   "next": "s_0455"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"薇拉，收刀。把人家公主殿下的护卫割破了相，待会儿谈价钱可就不好算账了。坐回来吧，这里没外人。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0176",
-   "next": "s_0177"
+   "id": "s_0455",
+   "next": "s_0456"
   },
   {
    "type": "dialogue",
-   "text": "（琥珀色眼眸极不情愿地又剐了艾莉安娜一眼，这才冷哼一声，手腕一翻收回双匕，如黑猫般轻盈无声地落回巴伦椅背后的阴影里。她双臂抱胸，手却依然按在刀柄上，寸步不离地护在巴伦身侧，像一头宣示领地的凶犬，冷冷盯着对面的绝美公主）\n\"……听老板的。但我盯着她的手。\"",
+   "text": "（琥珀色眼眸极不情愿地又剐了艾莉安娜一眼，这才冷哼一声，手腕一翻收回双匕，如黑猫般轻盈无声地落回巴伦椅背后的阴影里。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0456",
+   "next": "s_0457"
+  },
+  {
+   "type": "dialogue",
+   "text": "她双臂抱胸，手却依然按在刀柄上，寸步不离地护在巴伦身侧，像一头宣示领地的凶犬，冷冷盯着对面的绝美公主）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0457",
+   "next": "s_0458"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……听老板的。但我盯着她的手。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "vera",
-   "id": "s_0177",
-   "next": "s_0178"
+   "id": "s_0458",
+   "next": "s_0459"
   },
   {
    "type": "dialogue",
-   "text": "（缓缓收回微微抬起的右手，示意惊魂未定的两名护卫退回暗门后。她第一次彻底收起了脸上那副居高临下的王室轻蔑，身子微微前倾，双肘支在长桌上，十指交叠抵住尖巧的下巴，翡翠绿瞳里燃烧着前所未有的锐利精光与重新审视）\n\"……有意思。真是太有意思了。灰桦镇这种泥潭里，竟然藏着你这么一条吃人不吐骨头的鳄鱼。一个送货苦力，查得出我私购军火的暗线，拿得下北门卫兵的走私底账，身边还驯服了这样一条半精灵死士——巴伦·霍格，我收回刚才的话。你不是什么蠢胖子，你是条披着肥肉伪装的毒蛇。\"",
+   "text": "（缓缓收回微微抬起的右手，示意惊魂未定的两名护卫退回暗门后。",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0178",
-   "next": "s_0179"
+   "presentation": "narration",
+   "id": "s_0459",
+   "next": "s_0460"
   },
   {
    "type": "dialogue",
-   "text": "（红唇微微扬起一抹危险而冷艳的弧度，直视着巴伦那双深不见底的眼睛）\n\"既然三百金币入不了你的眼，那就明人不说暗话吧。那本账本，长老会想要销毁它，帝国监察院的维多利亚正满镇子找它，而本宫……需要它来撕开大长老奥瑞利安那张虚伪的圣洁面皮。说吧，巴伦·霍格，你到底想跟我谈什么买卖？\"",
+   "text": "她第一次彻底收起了脸上那副居高临下的王室轻蔑，身子微微前倾，双肘支在长桌上，十指交叠抵住尖巧的下巴，翡翠绿瞳里燃烧着前所未有的锐利精光与重新审视）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0460",
+   "next": "s_0461"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"……有意思。真是太有意思了。灰桦镇这种泥潭里，竟然藏着你这么一条吃人不吐骨头的鳄鱼。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0179",
-   "next": "s_0181"
+   "id": "s_0461",
+   "next": "s_0462"
+  },
+  {
+   "type": "dialogue",
+   "text": "一个送货苦力，查得出我私购军火的暗线，拿得下北门卫兵的走私底账，身边还驯服了这样一条半精灵死士——巴伦·霍格，我收回刚才的话。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0462",
+   "next": "s_0463"
+  },
+  {
+   "type": "dialogue",
+   "text": "你不是什么蠢胖子，你是条披着肥肉伪装的毒蛇。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0463",
+   "next": "s_0464"
+  },
+  {
+   "type": "dialogue",
+   "text": "（红唇微微扬起一抹危险而冷艳的弧度，直视着巴伦那双深不见底的眼睛）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0464",
+   "next": "s_0465"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"既然三百金币入不了你的眼，那就明人不说暗话吧。那本账本，长老会想要销毁它，帝国监察院的维多利亚正满镇子找它，而本宫……",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0465",
+   "next": "s_0466"
+  },
+  {
+   "type": "dialogue",
+   "text": "需要它来撕开大长老奥瑞利安那张虚伪的圣洁面皮。说吧，巴伦·霍格，你到底想跟我谈什么买卖？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0466",
+   "next": "s_0468"
   },
   {
    "type": "dialogue",
@@ -1460,480 +4035,1463 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_201_a",
+     "id": "opt_525_a",
      "text": "选项 A（反客为主·步步紧逼）",
-     "next": "s_0182"
+     "next": "s_0469"
     },
     {
-     "id": "opt_210_b",
+     "id": "opt_549_b",
      "text": "选项 B（利益捆绑·借刀杀卡斯帕）",
-     "next": "s_0202"
+     "next": "s_0526"
     }
    ],
-   "id": "s_0181"
+   "id": "s_0468"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦缓缓放下水晶酒杯，一百多公斤的身躯猛地前倾，肥厚粗糙的手掌重重按在紫檀木桌沿上，发出\"砰\"的一声闷响。他随手从怀里抽出一份墨迹犹新的抄录账本副本，\"啪\"地推到艾莉安娜修长的指尖前，目光不仅没有避讳她惊心动魄的绝世美貌，反而带着一种赤裸而极具侵略性的审视，直直迎上她锐利的翡翠绿瞳。）",
+   "text": "（巴伦缓缓放下水晶酒杯，一百多公斤的身躯猛地前倾，肥厚粗糙的手掌重重按在紫檀木桌沿上，发出\"砰\"的一声闷响。",
    "background": "road.scene_bg",
-   "id": "s_0182",
-   "next": "s_0183",
+   "presentation": "narration",
+   "id": "s_0469",
+   "next": "s_0470",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_181_a",
+     "flag": "c_468_a",
      "value": true
     }
    ]
   },
   {
    "type": "dialogue",
-   "text": "（声音低沉、缓慢，每一个字都像沉重的铁锤砸在公主的王室尊严上）\n\"公主殿下，先把您那副高高在上的臭架子收起来。我不要您的三百金币，也不要您施舍的所谓‘庇护’。咱们把台面上的牌一张张摊开来看清楚——苍白长老会倒卖月辉圣殿救济粮、勾结铁鸦公爵走私星露魔药的账本原件，死死攥在我手里；您私购矮人军火、典当王室遗物、联络年轻军官图谋复辟的死罪把柄，也在我手里。\"",
+   "text": "他随手从怀里抽出一份墨迹犹新的抄录账本副本，\"啪\"地推到艾莉安娜修长的指尖前，目光不仅没有避讳她惊心动魄的绝世美貌，反而带着一种赤裸而极具侵略性的审视，直直迎上她锐利的翡翠绿瞳。）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0470",
+   "next": "s_0471"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音低沉、缓慢，每一个字都像沉重的铁锤砸在公主的王室尊严上）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0471",
+   "next": "s_0472"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"公主殿下，先把您那副高高在上的臭架子收起来。我不要您的三百金币，也不要您施舍的所谓‘庇护’。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0183",
-   "next": "s_0184"
+   "id": "s_0472",
+   "next": "s_0473"
   },
   {
    "type": "dialogue",
-   "text": "（咧嘴一笑，眼神冷得让烛火仿佛都暗了几分）\n\"我要是现在走出这扇门，把您私购军火的账单往大长老奥瑞利安或者北坡那位帝国女监察官桌上一拍，别说复辟了，您连明天太阳升起来都见不着，翡翠回廊的军官们会被长老会一夜杀光。所以，艾莉安娜殿下，您搞错了一件事——今晚不是您花钱收买我，是您求我替您在翡翠回廊点燃第一把火。想合作？先学会怎么平视您的盟友。\"\n【分支演进 A-1：权谋威慑成功（打破傲慢·确立密约）】",
+   "text": "咱们把台面上的牌一张张摊开来看清楚——苍白长老会倒卖月辉圣殿救济粮、勾结铁鸦公爵走私星露魔药的账本原件，死死攥在我手里；您私购矮人军火、典当王室",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0184",
-   "next": "s_0185"
+   "id": "s_0473",
+   "next": "s_0474"
   },
   {
    "type": "dialogue",
-   "text": "（密室里陷入了死一般的寂静！艾莉安娜精致绝伦的雪白脸颊瞬间绷紧，胸口剧烈起伏了一下，呼吸微不可察地一滞。活了近百年，她是银冠王庭最尊贵的金发公主，哪怕落魄流放至边境，也从未有任何一个人类——更何况是一个身材肥硕、满身市井气的底层胖子——敢用这种俯视猎物般的语气跟她说话，把她的生死与野心赤裸裸地踩在桌面上谈判！）",
+   "text": "遗物、联络年轻军官图谋复辟的死罪把柄，也在我手里。",
    "background": "road.scene_bg",
-   "id": "s_0185",
-   "next": "s_0186"
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0474",
+   "next": "s_0475"
   },
   {
    "type": "dialogue",
-   "text": "（一股焚烧般的王室怒火直冲她的头顶，可奇异的是，在愤怒的最深处，一种久违的、令人战栗的兴奋与棋逢对手的战意竟同时在她心底疯狂翻涌——她身边那些只会吟诗作画、畏首畏尾的精灵贵族，哪一个有眼前这个胖子半分的毒辣与胆魄？！）",
+   "text": "\"",
    "background": "road.scene_bg",
-   "id": "s_0186",
-   "next": "s_0187"
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0475",
+   "next": "s_0476"
   },
   {
    "type": "dialogue",
-   "text": "（沉默了足足十息，忽然低低地冷笑了一声。她不仅没有拍案而起，反而优雅地伸出纤白玉手，亲自拎起那只冰凉的精灵水晶酒壶，倾身向前，当着震惊的暗卫与满眼寒霜的薇拉的面，亲手替巴伦面前的空杯斟满了琥珀色的果酒）\n\"好一张狂妄得该被割下来的嘴。巴伦·霍格，你是我这辈子见过最粗鲁、最贪婪、也最不要命的人类。你把我的软肋捏在手里，就不怕我为了灭口，今晚把整座铁砧窖都掀了？\"",
+   "text": "（咧嘴一笑，眼神冷得让烛火仿佛都暗了几分）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0476",
+   "next": "s_0477"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"我要是现在走出这扇门，把您私购军火的账单往大长老奥瑞利安或者北坡那位帝国女监察官桌上一拍，别说复辟了，您连明天太阳升起来都见不着，翡翠回廊的军",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0477",
+   "next": "s_0478"
+  },
+  {
+   "type": "dialogue",
+   "text": "官们会被长老会一夜杀光。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0478",
+   "next": "s_0479"
+  },
+  {
+   "type": "dialogue",
+   "text": "所以，艾莉安娜殿下，您搞错了一件事——今晚不是您花钱收买我，是您求我替您在翡翠回廊点燃第一把火。想合作？先学会怎么平视您的盟友。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0479",
+   "next": "s_0480"
+  },
+  {
+   "type": "dialogue",
+   "text": "【分支演进 A-1：权谋威慑成功（打破傲慢·确立密约）】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0480",
+   "next": "s_0481"
+  },
+  {
+   "type": "dialogue",
+   "text": "（密室里陷入了死一般的寂静！艾莉安娜精致绝伦的雪白脸颊瞬间绷紧，胸口剧烈起伏了一下，呼吸微不可察地一滞。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0481",
+   "next": "s_0482"
+  },
+  {
+   "type": "dialogue",
+   "text": "活了近百年，她是银冠王庭最尊贵的金发公主，哪怕落魄流放至边境，也从未有任何一个人类——更何况是一个身材肥硕、满身市井气的底层胖子——敢用这种俯视猎物般的语气跟她说话，把她的生死与野",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0482",
+   "next": "s_0483"
+  },
+  {
+   "type": "dialogue",
+   "text": "心赤裸裸地踩在桌面上谈判！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0483",
+   "next": "s_0484"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0484",
+   "next": "s_0485"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一股焚烧般的王室怒火直冲她的头顶，可奇异的是，在愤怒的最深处，一种久违的、令人战栗的兴奋与棋逢对手的战意竟同时在她心底疯狂翻涌——她身边那些只会吟诗作画、畏首畏尾的精灵贵族，哪一",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0485",
+   "next": "s_0486"
+  },
+  {
+   "type": "dialogue",
+   "text": "个有眼前这个胖子半分的毒辣与胆魄？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0486",
+   "next": "s_0487"
+  },
+  {
+   "type": "dialogue",
+   "text": "！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0487",
+   "next": "s_0488"
+  },
+  {
+   "type": "dialogue",
+   "text": "（沉默了足足十息，忽然低低地冷笑了一声。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0488",
+   "next": "s_0489"
+  },
+  {
+   "type": "dialogue",
+   "text": "她不仅没有拍案而起，反而优雅地伸出纤白玉手，亲自拎起那只冰凉的精灵水晶酒壶，倾身向前，当着震惊的暗卫与满眼寒霜的薇拉的面，亲手替巴伦面前的空杯斟满了琥珀色的果酒）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0489",
+   "next": "s_0490"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"好一张狂妄得该被割下来的嘴。巴伦·霍格，你是我这辈子见过最粗鲁、最贪婪、也最不要命的人类。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0187",
-   "next": "s_0188"
+   "id": "s_0490",
+   "next": "s_0491"
   },
   {
    "type": "dialogue",
-   "text": "（端起公主亲手斟满的酒杯，轻轻晃了晃，笑得像只吃饱了的恶狼）\n\"您舍不得。掀了铁砧窖，您不仅得罪死灰金同盟的矮人，更找不到第二个既懂人类官场脏套路、手里又攥着长老会毒粮原件、还能替您在灰桦镇咬死铁鸦公爵白手套的合作伙伴。殿下，您缺的不是会拔剑的精灵侍卫，您缺的是一把能替您干脏活、把长老会拖进泥坑里淹死的屠刀。\"",
+   "text": "你把我的软肋捏在手里，就不怕我为了灭口，今晚把整座铁砧窖都掀了？\"",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0188",
-   "next": "s_0189"
-  },
-  {
-   "type": "dialogue",
-   "text": "（翡翠绿瞳亮得惊人，她拿起账本副本快速扫过几页，嘴角勾起一抹冷艳而危险的笑意，终于放下所有试探，端起自己的酒杯轻轻碰向巴伦的杯沿）\n\"说得对。一把够狠、够脏、还足够聪明的屠刀。那本宫就陪你赌这一局——原件你留着保命，但我需要你在三天之内，把长老会毒粮案的火烧到翡翠回廊去，同时在灰桦镇给我盯死铁鸦公爵的军粮通道。作为回报，我给你银冠王室的暗纹信物，翡翠回廊的商道与年轻军官团的暗线向你敞开；等我重夺银冠王座那一天，长老会吞下去的利益，我分你三成。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0189",
-   "next": "s_0190"
+   "id": "s_0491",
+   "next": "s_0492"
   },
   {
    "type": "dialogue",
-   "text": "（倾身凑近半分，冷白金长发间散出一缕清冽如雪松的暗香，翡翠眸子含着几分挑衅与莫名的审视，低声补了一句）\n\"前提是……你得先在维多利亚的黑骑眼皮底下，活着走到翡翠回廊。别让我刚看上的盟友，明天就被帝国监察院拖去砍了头。\"",
+   "text": "（端起公主亲手斟满的酒杯，轻轻晃了晃，笑得像只吃饱了的恶狼）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0190",
-   "next": "s_0191"
+   "presentation": "narration",
+   "id": "s_0492",
+   "next": "s_0493"
   },
   {
    "type": "dialogue",
-   "text": "（一饮而尽，将空杯重重扣在桌上）\n\"放心，殿下。到时候记得备好您的王室庆功酒——别再拿三百金币寒碜我了。\"",
+   "text": "\"您舍不得。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0191",
-   "next": "s_0192"
+   "id": "s_0493",
+   "next": "s_0494"
+  },
+  {
+   "type": "dialogue",
+   "text": "掀了铁砧窖，您不仅得罪死灰金同盟的矮人，更找不到第二个既懂人类官场脏套路、手里又攥着长老会毒粮原件、还能替您在灰桦镇咬死铁鸦公爵白手套的合作伙伴",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0494",
+   "next": "s_0495"
+  },
+  {
+   "type": "dialogue",
+   "text": "。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0495",
+   "next": "s_0496"
+  },
+  {
+   "type": "dialogue",
+   "text": "殿下，您缺的不是会拔剑的精灵侍卫，您缺的是一把能替您干脏活、把长老会拖进泥坑里淹死的屠刀。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0496",
+   "next": "s_0497"
+  },
+  {
+   "type": "dialogue",
+   "text": "（翡翠绿瞳亮得惊人，她拿起账本副本快速扫过几页，嘴角勾起一抹冷艳而危险的笑意，终于放下所有试探，端起自己的酒杯轻轻碰向巴伦的杯沿）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0497",
+   "next": "s_0498"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"说得对。一把够狠、够脏、还足够聪明的屠刀。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0498",
+   "next": "s_0499"
+  },
+  {
+   "type": "dialogue",
+   "text": "那本宫就陪你赌这一局——原件你留着保命，但我需要你在三天之内，把长老会毒粮案的火烧到翡翠回廊去，同时在灰桦镇给我盯死铁鸦公爵的军粮通道。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0499",
+   "next": "s_0500"
+  },
+  {
+   "type": "dialogue",
+   "text": "作为回报，我给你银冠王室的暗纹信物，翡翠回廊的商道与年轻军官团的暗线向你敞开；等我重夺银冠王座那一天，长老会吞下去的利益，我分你三成。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0500",
+   "next": "s_0501"
+  },
+  {
+   "type": "dialogue",
+   "text": "（倾身凑近半分，冷白金长发间散出一缕清冽如雪松的暗香，翡翠眸子含着几分挑衅与莫名的审视，低声补了一句）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0501",
+   "next": "s_0502"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"前提是……你得先在维多利亚的黑骑眼皮底下，活着走到翡翠回廊。别让我刚看上的盟友，明天就被帝国监察院拖去砍了头。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0502",
+   "next": "s_0503"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一饮而尽，将空杯重重扣在桌上）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0503",
+   "next": "s_0504"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"放心，殿下。到时候记得备好您的王室庆功酒——别再拿三百金币寒碜我了。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0504",
+   "next": "s_0505"
   },
   {
    "type": "dialogue",
    "text": "（身后阴影里，一直死死盯着公主倾身动作的薇拉·灰烬，手指在精钢短匕的刀柄上捏得咯吱作响，琥珀色眼眸里醋意与杀意翻涌，低不可闻地哼了一声：\"……笑得真假，迟早割了你的头发。\"）",
    "background": "road.scene_bg",
-   "id": "s_0192",
-   "next": "s_0193"
+   "presentation": "narration",
+   "id": "s_0505",
+   "next": "s_0506"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0193",
-   "next": "s_0194"
+   "presentation": "narration",
+   "id": "s_0506",
+   "next": "s_0507"
   },
   {
    "type": "dialogue",
    "text": "【分支演进 A-2：权谋威慑受阻（冷艳反制·暂成僵局）】",
    "background": "road.scene_bg",
-   "id": "s_0194",
-   "next": "s_0195"
+   "presentation": "narration",
+   "id": "s_0507",
+   "next": "s_0508"
   },
   {
    "type": "dialogue",
-   "text": "（听完巴伦的步步紧逼，非但没有动摇，反而在短暂的寒意过后，红唇勾起一抹极尽冷酷与嘲弄的弧度。她连看都没看桌上那份抄录副本，修长的手指直接把鹿皮金币袋往自己怀里一收，优雅地靠回高背椅，居高临下地审视着他）\n\"说完了？好一番虚张声势的市井恫吓。巴伦·霍格，你以为你查到了我买两百副箭簇，就真捏住了银冠王室的命脉？\"",
+   "text": "（听完巴伦的步步紧逼，非但没有动摇，反而在短暂的寒意过后，红唇勾起一抹极尽冷酷与嘲弄的弧度。",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0508",
+   "next": "s_0509"
+  },
+  {
+   "type": "dialogue",
+   "text": "她连看都没看桌上那份抄录副本，修长的手指直接把鹿皮金币袋往自己怀里一收，优雅地靠回高背椅，居高临下地审视着他）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0509",
+   "next": "s_0510"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"说完了？好一番虚张声势的市井恫吓。巴伦·霍格，你以为你查到了我买两百副箭簇，就真捏住了银冠王室的命脉？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0195",
-   "next": "s_0196"
+   "id": "s_0510",
+   "next": "s_0511"
   },
   {
    "type": "dialogue",
-   "text": "（眼神微微一眯）\n\"哦？殿下觉得长老会知道了这件事，会替您鼓掌叫好？\"",
+   "text": "（眼神微微一眯）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0511",
+   "next": "s_0512"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"哦？殿下觉得长老会知道了这件事，会替您鼓掌叫好？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0196",
-   "next": "s_0197"
+   "id": "s_0512",
+   "next": "s_0513"
   },
   {
    "type": "dialogue",
-   "text": "（冷笑一声，翡翠绿瞳锐利如剑，字字诛心）\n\"长老会早就知道我在边境招兵买马，他们缺的从来不是借口，而是敢跟翡翠回廊三千年轻游侠兵戎相见的胆子。倒是你，巴伦·霍格——你自己算算你现在的处境吧。铁鸦商会的卡斯帕全镇封杀你，随时想找禁术弄死你；帝国监察院的维多利亚黑骑就扎在北坡，只要查出你抢了北门卫兵的走私账，第一个掉脑袋的就是你这个毫无靠山的人类苦力。你手里攥着一本原件，却连怎么活着走出灰桦镇都成问题，还敢在我面前谈平起平坐？\"",
+   "text": "（冷笑一声，翡翠绿瞳锐利如剑，字字诛心）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0513",
+   "next": "s_0514"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"长老会早就知道我在边境招兵买马，他们缺的从来不是借口，而是敢跟翡翠回廊三千年轻游侠兵戎相见的胆子。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0197",
-   "next": "s_0198"
+   "id": "s_0514",
+   "next": "s_0515"
+  },
+  {
+   "type": "dialogue",
+   "text": "倒是你，巴伦·霍格——你自己算算你现在的处境吧。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0515",
+   "next": "s_0516"
+  },
+  {
+   "type": "dialogue",
+   "text": "铁鸦商会的卡斯帕全镇封杀你，随时想找禁术弄死你；帝国监察院的维多利亚黑骑就扎在北坡，只要查出你抢了北门卫兵的走私账，第一个掉脑袋的就是你这个毫无",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0516",
+   "next": "s_0517"
+  },
+  {
+   "type": "dialogue",
+   "text": "靠山的人类苦力。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0517",
+   "next": "s_0518"
+  },
+  {
+   "type": "dialogue",
+   "text": "你手里攥着一本原件，却连怎么活着走出灰桦镇都成问题，还敢在我面前谈平起平坐？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0518",
+   "next": "s_0519"
   },
   {
    "type": "dialogue",
    "text": "（密室气氛骤然降至冰点。阴影里的薇拉立刻向前半步，手按刀柄，随时准备暴起，却被巴伦微微抬手制止。）",
    "background": "road.scene_bg",
-   "id": "s_0198",
-   "next": "s_0199"
+   "presentation": "narration",
+   "id": "s_0519",
+   "next": "s_0520"
   },
   {
    "type": "dialogue",
-   "text": "（非但没恼，反而哈哈一笑，慢悠悠起身拍了拍暗灰斗篷上的褶皱，顺手把桌上的副本重新揣回怀里）\n\"不愧是银冠王室的公主，嘴皮子比长老会那帮老狐狸利索多了。既然殿下觉得我还没资格上桌，那这本毒粮账，咱们就留着看戏吧。等哪天维多利亚的黑骑踹开长老会在灰桦镇的暗桩、或者断枝血盟把边境搅成一锅粥的时候，殿下可别嫌我到时候开价太贵。\"",
+   "text": "（非但没恼，反而哈哈一笑，慢悠悠起身拍了拍暗灰斗篷上的褶皱，顺手把桌上的副本重新揣回怀里）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0520",
+   "next": "s_0521"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"不愧是银冠王室的公主，嘴皮子比长老会那帮老狐狸利索多了。既然殿下觉得我还没资格上桌，那这本毒粮账，咱们就留着看戏吧。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0199",
-   "next": "s_0200"
+   "id": "s_0521",
+   "next": "s_0522"
   },
   {
    "type": "dialogue",
-   "text": "（翡翠绿瞳冷冷目送着巴伦与薇拉转身推门，声音在背后淡淡响起）\n\"等你真能拿长老会或者铁鸦商会的血来见我，再来跟我谈合作的资格。送客。\"",
+   "text": "等哪天维多利亚的黑骑踹开长老会在灰桦镇的暗桩、或者断枝血盟把边境搅成一锅粥的时候，殿下可别嫌我到时候开价太贵。\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0522",
+   "next": "s_0523"
+  },
+  {
+   "type": "dialogue",
+   "text": "（翡翠绿瞳冷冷目送着巴伦与薇拉转身推门，声音在背后淡淡响起）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0523",
+   "next": "s_0524"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"等你真能拿长老会或者铁鸦商会的血来见我，再来跟我谈合作的资格。送客。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "eliana",
-   "id": "s_0200",
-   "next": "s_0201"
+   "id": "s_0524",
+   "next": "s_0525"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0201",
-   "next": "s_0180"
+   "presentation": "narration",
+   "id": "s_0525",
+   "next": "s_0467"
   },
   {
    "type": "dialogue",
    "text": "（巴伦没有硬碰硬去激怒这位高傲的精灵公主，反而笑眯眯地往后一靠，肥厚的手指轻轻一推，将一份抄录完整的毒粮账本副本滑到了艾莉安娜面前，语气变得像个最精明的黑市掮客。）",
    "background": "road.scene_bg",
-   "id": "s_0202",
-   "next": "s_0203",
+   "presentation": "narration",
+   "id": "s_0526",
+   "next": "s_0527",
    "effects": [
     {
      "kind": "flag",
-     "flag": "c_201_b",
+     "flag": "c_525_b",
      "value": true
     }
    ]
   },
   {
    "type": "dialogue",
-   "text": "\"公主殿下，咱们都是聪明人，扯那些虚头巴脑的威风没意思。您想要扳倒苍白长老会，我想要在灰桦镇站稳脚跟、顺便把卡斯帕那个处处断我生路的王八蛋踩进泥里。这份长老会倒卖救济粮、拿黑霉麦害死边民的账本副本，我免费送给殿下当见面礼——不要您那三百金币，我只要您帮我做一件事。\"",
+   "text": "\"公主殿下，咱们都是聪明人，扯那些虚头巴脑的威风没意思。",
    "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0203",
-   "next": "s_0204"
+   "id": "s_0527",
+   "next": "s_0528"
   },
   {
    "type": "dialogue",
-   "text": "（眉梢微微一挑，修长手指按住副本扫了几眼，翡翠绿瞳里闪过一丝真正的惊艳与精明）\n\"免费送我？这上面连大长老亲信书吏的签押和铁鸦军营的折现银两都记得清清楚楚……巴伦，你舍得把这么大一块肥肉当见面礼，胃口一定不小。说吧，你想让我帮你做什么？\"",
+   "text": "您想要扳倒苍白长老会，我想要在灰桦镇站稳脚跟、顺便把卡斯帕那个处处断我生路的王八蛋踩进泥里。",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0204",
-   "next": "s_0205"
-  },
-  {
-   "type": "dialogue",
-   "text": "（身体微微前倾，压低声音，眼里闪烁着毒蛇般的阴冷算计）\n\"借刀杀人。卡斯帕这老狗现在仗着铁鸦商会的势封杀我，可他最怕的，是天亮前刚进镇的帝国监察院副监察长维多利亚。我想请殿下借着银冠王室私商的名义，明天一早派人给卡斯帕递一封加急密信，假装长老会急着出脱一批滞留在北境的‘高纯度星露魔药’，约他午时在中心广场旁边的铁鸦栈房验货交割——剩下的引线，我自己去往维多利亚手里塞。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0205",
-   "next": "s_0206"
+   "id": "s_0528",
+   "next": "s_0529"
   },
   {
    "type": "dialogue",
-   "text": "（指尖在账本上轻轻敲击，翡翠绿瞳迅速转动，仅仅三息便算清了整盘棋的利弊。她嘴角缓缓绽开一抹冷艳而赞赏的笑意）\n\"妙啊……一石三鸟。卡斯帕是苍白长老会在灰桦镇最大的白手套，他一落进帝国监察院手里，长老会在北境的走私通道立刻断掉半条腿；维多利亚拿到实证，势必和铁鸦公爵撕破脸；而你这个被全镇封杀的小胖子，不费一兵一卒就借帝国监察院的刀宰了你的死敌，还能顺势接管他在灰桦镇的黑市人脉。\"",
+   "text": "这份长老会倒卖救济粮、拿黑霉麦害死边民的账本副本，我免费送给殿下当见面礼——不要您那三百金币，我只要您帮我做一件事。\"",
    "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0206",
-   "next": "s_0207"
-  },
-  {
-   "type": "dialogue",
-   "text": "（优雅地站起身，叶脉镂空精灵服饰在烛光下泛起流光，她居高临下地看着巴伦，眼神里的轻蔑已彻底化作对同类阴谋家的欣赏）\n\"巴伦·霍格，我开始有点欣赏你这颗肮脏又好用的脑子了。这笔买卖，本宫接了。今晚我就让暗卫伪造长老会的密印递信给卡斯帕——记住，欠我的这份人情，到了翡翠回廊，你得连本带利替我从长老会身上咬下来。\"",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0207",
-   "next": "s_0208"
-  },
-  {
-   "type": "dialogue",
-   "text": "（笑眯眯地举起酒杯遥敬了一下）\n\"一言为定，殿下。明天正午，咱们就在灰桦镇中心广场，看卡斯帕怎么给维多利亚跪下吧。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "pc_default",
-   "id": "s_0208",
-   "next": "s_0209"
+   "id": "s_0529",
+   "next": "s_0530"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眉梢微微一挑，修长手指按住副本扫了几眼，翡翠绿瞳里闪过一丝真正的惊艳与精明）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0530",
+   "next": "s_0531"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"免费送我？这上面连大长老亲信书吏的签押和铁鸦军营的折现银两都记得清清楚楚……巴伦，你舍得把这么大一块肥肉当见面礼，胃口一定不小。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0531",
+   "next": "s_0532"
+  },
+  {
+   "type": "dialogue",
+   "text": "说吧，你想让我帮你做什么？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0532",
+   "next": "s_0533"
+  },
+  {
+   "type": "dialogue",
+   "text": "（身体微微前倾，压低声音，眼里闪烁着毒蛇般的阴冷算计）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0533",
+   "next": "s_0534"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"借刀杀人。卡斯帕这老狗现在仗着铁鸦商会的势封杀我，可他最怕的，是天亮前刚进镇的帝国监察院副监察长维多利亚。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0534",
+   "next": "s_0535"
+  },
+  {
+   "type": "dialogue",
+   "text": "我想请殿下借着银冠王室私商的名义，明天一早派人给卡斯帕递一封加急密信，假装长老会急着出脱一批滞留在北境的‘高纯度星露魔药’，约他午时在中心广场旁",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0535",
+   "next": "s_0536"
+  },
+  {
+   "type": "dialogue",
+   "text": "边的铁鸦栈房验货交割——剩下的引线，我自己去往维多利亚手里塞。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0536",
+   "next": "s_0537"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0537",
+   "next": "s_0538"
+  },
+  {
+   "type": "dialogue",
+   "text": "（指尖在账本上轻轻敲击，翡翠绿瞳迅速转动，仅仅三息便算清了整盘棋的利弊。她嘴角缓缓绽开一抹冷艳而赞赏的笑意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0538",
+   "next": "s_0539"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"妙啊……一石三鸟。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0539",
+   "next": "s_0540"
+  },
+  {
+   "type": "dialogue",
+   "text": "卡斯帕是苍白长老会在灰桦镇最大的白手套，他一落进帝国监察院手里，长老会在北境的走私通道立刻断掉半条腿；维多利亚拿到实证，势必和铁鸦公爵撕破脸；而",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0540",
+   "next": "s_0541"
+  },
+  {
+   "type": "dialogue",
+   "text": "你这个被全镇封杀的小胖子，不费一兵一卒就借帝国监察院的刀宰了你的死敌，还能顺势接管他在灰桦镇的黑市人脉。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0541",
+   "next": "s_0542"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0542",
+   "next": "s_0543"
+  },
+  {
+   "type": "dialogue",
+   "text": "（优雅地站起身，叶脉镂空精灵服饰在烛光下泛起流光，她居高临下地看着巴伦，眼神里的轻蔑已彻底化作对同类阴谋家的欣赏）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0543",
+   "next": "s_0544"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"巴伦·霍格，我开始有点欣赏你这颗肮脏又好用的脑子了。这笔买卖，本宫接了。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0544",
+   "next": "s_0545"
+  },
+  {
+   "type": "dialogue",
+   "text": "今晚我就让暗卫伪造长老会的密印递信给卡斯帕——记住，欠我的这份人情，到了翡翠回廊，你得连本带利替我从长老会身上咬下来。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "eliana",
+   "id": "s_0545",
+   "next": "s_0546"
+  },
+  {
+   "type": "dialogue",
+   "text": "（笑眯眯地举起酒杯遥敬了一下）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0546",
+   "next": "s_0547"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"一言为定，殿下。明天正午，咱们就在灰桦镇中心广场，看卡斯帕怎么给维多利亚跪下吧。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0547",
+   "next": "s_0548"
   },
   {
    "type": "dialogue",
    "text": "（一旁阴影里的薇拉默默松开了按在刀柄上的手，却仍警惕地盯着这位精明冷酷的金发公主，低声嘟囔：\"……这女人算起账来比老板还毒。\"）",
    "background": "road.scene_bg",
-   "id": "s_0209",
-   "next": "s_0210"
+   "presentation": "narration",
+   "id": "s_0548",
+   "next": "s_0549"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0210",
-   "next": "s_0180"
+   "presentation": "narration",
+   "id": "s_0549",
+   "next": "s_0467"
   },
   {
-   "id": "s_0180",
+   "id": "s_0467",
    "type": "dialogue",
    "text": "棋局继续往前走。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "next": "s_inn"
   },
   {
    "type": "dialogue",
    "text": "场次 1-4：黑骑压境与幕间大陆同步暗流",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_inn",
    "rest_gate": true,
-   "next": "s_0212"
+   "next": "s_0551"
   },
   {
    "type": "dialogue",
-   "text": "（场景：次日正午，灰桦镇中心广场。铅灰色的云层压得很低，细雪飘零。原本喧闹杂乱的集市此刻死寂无声，数百名镇民、商贩与佣兵被逼退到街角屋檐下，惊恐地望着广场中央——五十名身披漆黑重甲、肩头绣着暗红皇室双头鹰徽记的帝国监察院黑骑团如钢铁洪流般冲破北门，铁蹄踏碎冻雪，瞬间将整个广场与铁鸦商会驻地围得水泄不通！）",
+   "text": "（场景：次日正午，灰桦镇中心广场。铅灰色的云层压得很低，细雪飘零。",
    "background": "road.scene_bg",
-   "id": "s_0212",
-   "next": "s_0213"
+   "presentation": "narration",
+   "id": "s_0551",
+   "next": "s_0552"
   },
   {
    "type": "dialogue",
-   "text": "（缩在摊位后面抖着声音小声议论）\n\"老天爷……那是帝都来的监察院黑骑！铁鸦公爵的北门守军连拦都不敢拦一下，直接放进来了！铁鸦商会这回怕是摊上天大的事了！\"",
+   "text": "原本喧闹杂乱的集市此刻死寂无声，数百名镇民、商贩与佣兵被逼退到街角屋檐下，惊恐地望着广场中央——五十名身披漆黑重甲、肩头绣着暗红皇室双头鹰徽记的帝国监察院黑骑团如钢铁洪流般冲破北门",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0552",
+   "next": "s_0553"
+  },
+  {
+   "type": "dialogue",
+   "text": "，铁蹄踏碎冻雪，瞬间将整个广场与铁鸦商会驻地围得水泄不通！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0553",
+   "next": "s_0554"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0554",
+   "next": "s_0555"
+  },
+  {
+   "type": "dialogue",
+   "text": "（缩在摊位后面抖着声音小声议论）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0555",
+   "next": "s_0556"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"老天爷……那是帝都来的监察院黑骑！铁鸦公爵的北门守军连拦都不敢拦一下，直接放进来了！铁鸦商会这回怕是摊上天大的事了！\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_3310cb10",
-   "id": "s_0213",
-   "next": "s_0214"
+   "id": "s_0556",
+   "next": "s_0557"
   },
   {
    "type": "dialogue",
-   "text": "（身穿华贵的貂皮大氅，此刻却脸色惨白，强装镇定地快步从商会大门走出来，额头上冷汗顺着鬓角直往下淌，勉强挤出一副谄媚的笑脸躬身行礼）\n\"不知监察院大驾光临灰桦镇，下官铁鸦商会副执事卡斯帕·文森有失远迎！敢问这位大人，是不是下面哪个不开眼的商贩漏了帝都的关税？下官立刻替您把人绑过来——\"",
+   "text": "（身穿华贵的貂皮大氅，此刻却脸色惨白，强装镇定地快步从商会大门走出来，额头上冷汗顺着鬓角直往下淌，勉强挤出一副谄媚的笑脸躬身行礼）",
    "background": "road.scene_bg",
-   "speaker": "npc_146d5e96",
-   "id": "s_0214",
-   "next": "s_0215"
+   "presentation": "narration",
+   "id": "s_0557",
+   "next": "s_0558"
   },
   {
    "type": "dialogue",
-   "text": "（马蹄声戛然而止。黑骑阵列中央，一匹通体漆黑的高头战马缓缓踏出两步。马背上端坐着一名高挑冷艳的帝国女高官——维多利亚·克劳。她将一头乌黑长发梳成一丝不苟的严厉盘发，身着剪裁凌厉的暗金纹修身帝国监察官制服，黑色斗篷在寒风中猎猎作响。她连正眼都没施舍给满头大汗的卡斯帕，只居高临下地垂下那双如鹰隼般冰冷锐利的深灰色双眸。）",
+   "text": "\"不知监察院大驾光临灰桦镇，下官铁鸦商会副执事卡斯帕·文森有失远迎！敢问这位大人，是不是下面哪个不开眼的商贩漏了帝都的关税？",
    "background": "road.scene_bg",
-   "id": "s_0215",
-   "next": "s_0216"
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0558",
+   "next": "s_0559"
   },
   {
    "type": "dialogue",
-   "text": "（声音清冷平直，不带半分情绪，却像重锤般砸在广场每个人的心口）\n\"漏税？卡斯帕执事，帝都监察院跑两千里雪路来灰桦镇，不是为了查你那几个铜板。有人举报铁鸦商会与北境军方勾结精灵苍白长老会，私吞军费、倒卖违禁星露魔药，甚至染指圣殿救济粮。传令——即刻查封铁鸦商会账房，副执事卡斯帕暂押行辕接受问询，若有反抗，以叛国论处！\"",
+   "text": "下官立刻替您把人绑过来——\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0559",
+   "next": "s_0560"
+  },
+  {
+   "type": "dialogue",
+   "text": "（马蹄声戛然而止。黑骑阵列中央，一匹通体漆黑的高头战马缓缓踏出两步。马背上端坐着一名高挑冷艳的帝国女高官——维多利亚·克劳。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0560",
+   "next": "s_0561"
+  },
+  {
+   "type": "dialogue",
+   "text": "她将一头乌黑长发梳成一丝不苟的严厉盘发，身着剪裁凌厉的暗金纹修身帝国监察官制服，黑色斗篷在寒风中猎猎作响。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0561",
+   "next": "s_0562"
+  },
+  {
+   "type": "dialogue",
+   "text": "她连正眼都没施舍给满头大汗的卡斯帕，只居高临下地垂下那双如鹰隼般冰冷锐利的深灰色双眸。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0562",
+   "next": "s_0563"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音清冷平直，不带半分情绪，却像重锤般砸在广场每个人的心口）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0563",
+   "next": "s_0564"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"漏税？卡斯帕执事，帝都监察院跑两千里雪路来灰桦镇，不是为了查你那几个铜板。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "victoria",
-   "id": "s_0216",
-   "next": "s_0217"
+   "id": "s_0564",
+   "next": "s_0565"
   },
   {
    "type": "dialogue",
-   "text": "（如遭五雷轰顶，双腿猛地一软，失声惊叫）\n\"副监察长大人冤枉啊！这是有人栽赃陷害！下官对帝国、对铁鸦公爵忠心耿耿——\"\n维多利亚·克劳（冷哼一声，随手一挥马鞭，两名黑骑立刻策马上前将面如死灰的卡斯帕死死架住。然而就在转身之际，她那双鹰隼般的深灰眼眸仿佛感应到了什么，突然猛地一顿，越过密密麻麻低头颤抖的镇民，极其精准地定格在广场西北角的一根石柱阴影下！）",
+   "text": "有人举报铁鸦商会与北境军方勾结精灵苍白长老会，私吞军费、倒卖违禁星露魔药，甚至染指圣殿救济粮。",
    "background": "road.scene_bg",
-   "speaker": "npc_3be42fad",
-   "id": "s_0217",
-   "next": "s_0218"
-  },
-  {
-   "type": "dialogue",
-   "text": "（阴影里，一百多公斤、裹着暗灰厚斗篷的巴伦·霍格正不紧不慢地剥着一颗烤栗子，暗红短发在冷风里格外扎眼。面对五十名杀气腾腾的帝国黑骑，全广场所有人都在发抖，唯有这个胖子连眼皮都没眨一下，甚至隔着几十步远，冲马背上的冷艳女监察官露出了一抹似笑非笑的弧度。他身后的暗巷角落里，一道裹着黑兜帽的纤细影子悄然按住了腰间短匕。）",
-   "background": "road.scene_bg",
-   "id": "s_0218",
-   "next": "s_0219"
-  },
-  {
-   "type": "dialogue",
-   "text": "（勒住缰绳，深灰色的眼眸微微眯起，嘴角浮起一抹既冰冷又带着极强狩猎兴致的审视，低声对身旁的黑骑副官下令）\n\"停一下。看见西北角那个穿暗灰斗篷、吃烤栗子的红发胖子了吗？去查清他的底细，立刻记进我的重点名单里。\"",
-   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "victoria",
-   "id": "s_0219",
-   "next": "s_0220"
+   "id": "s_0565",
+   "next": "s_0566"
   },
   {
    "type": "dialogue",
-   "text": "（顺着目光看去，略感诧异）\n\"大人，那不是刚才情报里提过的……被铁鸦商会封杀的一个底层扛包苦力巴伦·霍格吗？一个市井胖子，值得大人亲自过问？\"",
+   "text": "传令——即刻查封铁鸦商会账房，副执事卡斯帕暂押行辕接受问询，若有反抗，以叛国论处！\"",
    "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "victoria",
+   "id": "s_0566",
+   "next": "s_0567"
+  },
+  {
+   "type": "dialogue",
+   "text": "（如遭五雷轰顶，双腿猛地一软，失声惊叫）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0567",
+   "next": "s_0568"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"副监察长大人冤枉啊！这是有人栽赃陷害！下官对帝国、对铁鸦公爵忠心耿耿——\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0568",
+   "next": "s_0569"
+  },
+  {
+   "type": "dialogue",
+   "text": "维多利亚·克劳（冷哼一声，随手一挥马鞭，两名黑骑立刻策马上前将面如死灰的卡斯帕死死架住。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0569",
+   "next": "s_0570"
+  },
+  {
+   "type": "dialogue",
+   "text": "然而就在转身之际，她那双鹰隼般的深灰眼眸仿佛感应到了什么，突然猛地一顿，越过密密麻麻低头颤抖的镇民，极其精准地定格在广场西北角的一根石柱阴影下！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0570",
+   "next": "s_0571"
+  },
+  {
+   "type": "dialogue",
+   "text": "（阴影里，一百多公斤、裹着暗灰厚斗篷的巴伦·霍格正不紧不慢地剥着一颗烤栗子，暗红短发在冷风里格外扎眼。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0571",
+   "next": "s_0572"
+  },
+  {
+   "type": "dialogue",
+   "text": "面对五十名杀气腾腾的帝国黑骑，全广场所有人都在发抖，唯有这个胖子连眼皮都没眨一下，甚至隔着几十步远，冲马背上的冷艳女监察官露出了一抹似笑非笑的弧度。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0572",
+   "next": "s_0573"
+  },
+  {
+   "type": "dialogue",
+   "text": "他身后的暗巷角落里，一道裹着黑兜帽的纤细影子悄然按住了腰间短匕。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0573",
+   "next": "s_0574"
+  },
+  {
+   "type": "dialogue",
+   "text": "（勒住缰绳，深灰色的眼眸微微眯起，嘴角浮起一抹既冰冷又带着极强狩猎兴致的审视，低声对身旁的黑骑副官下令）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0574",
+   "next": "s_0575"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"停一下。看见西北角那个穿暗灰斗篷、吃烤栗子的红发胖子了吗？去查清他的底细，立刻记进我的重点名单里。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "victoria",
+   "id": "s_0575",
+   "next": "s_0576"
+  },
+  {
+   "type": "dialogue",
+   "text": "（顺着目光看去，略感诧异）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0576",
+   "next": "s_0577"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"大人，那不是刚才情报里提过的……被铁鸦商会封杀的一个底层扛包苦力巴伦·霍格吗？一个市井胖子，值得大人亲自过问？\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "npc_676adaa8",
-   "id": "s_0220",
-   "next": "s_0221"
+   "id": "s_0577",
+   "next": "s_0578"
   },
   {
    "type": "dialogue",
-   "text": "（目光像冷冰冰的手术刀，死死刮过巴伦沾着青灰银粉的旧皮靴，声音轻得只有副官听得见）\n\"一个刚被商会断了生路的苦力，买得起上好的新斗篷，皮靴鞋底沾着精灵圣林边缘才有的星露泥，直面帝国黑骑的刀锋眼里连一丝怕意都没有——甚至还在看我的笑话。卡斯帕只是条摆在明面上的蠢狗，那个红发胖子……才像是真正躲在灰桦镇暗网里拨弄丝线的人。盯紧他，我倒要看看，他在灰桦镇藏了什么好戏。\"",
+   "text": "（目光像冷冰冰的手术刀，死死刮过巴伦沾着青灰银粉的旧皮靴，声音轻得只有副官听得见）",
    "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0578",
+   "next": "s_0579"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"一个刚被商会断了生路的苦力，买得起上好的新斗篷，皮靴鞋底沾着精灵圣林边缘才有的星露泥，直面帝国黑骑的刀锋眼里连一丝怕意都没有——甚至还在看我的",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
    "speaker": "victoria",
-   "id": "s_0221",
-   "next": "s_0222"
+   "id": "s_0579",
+   "next": "s_0580"
+  },
+  {
+   "type": "dialogue",
+   "text": "笑话。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "victoria",
+   "id": "s_0580",
+   "next": "s_0581"
+  },
+  {
+   "type": "dialogue",
+   "text": "卡斯帕只是条摆在明面上的蠢狗，那个红发胖子……才像是真正躲在灰桦镇暗网里拨弄丝线的人。盯紧他，我倒要看看，他在灰桦镇藏了什么好戏。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "victoria",
+   "id": "s_0581",
+   "next": "s_0582"
   },
   {
    "type": "dialogue",
    "text": "（战马长嘶，黑骑呼啸而去。广场角落里，巴伦将最后一颗烤栗子扔进嘴里，迎着漫天风雪，缓缓勾起冷笑。）",
    "background": "road.scene_bg",
-   "id": "s_0222",
-   "next": "s_0223"
+   "presentation": "narration",
+   "id": "s_0582",
+   "next": "s_0583"
   },
   {
    "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0223",
-   "next": "s_0224"
+   "presentation": "narration",
+   "id": "s_0583",
+   "next": "s_0584"
   },
   {
    "type": "dialogue",
    "text": "【幕间大陆同步暗流（纯对话剪影）】",
    "background": "road.scene_bg",
-   "id": "s_0224",
-   "next": "s_0225"
+   "presentation": "narration",
+   "id": "s_0584",
+   "next": "s_0585"
   },
   {
    "type": "dialogue",
    "text": "【剪影一：灰桦镇地下黑市·铁砧窖密室（当晚深夜）】",
    "background": "pit.scene_bg",
-   "id": "s_0225",
-   "next": "s_0226"
+   "presentation": "narration",
+   "id": "s_0585",
+   "next": "s_0586"
   },
   {
    "type": "dialogue",
-   "text": "（被铁鸦公爵派来的北境驻军将领强行\"保释\"出来的卡斯帕·文森，此刻已彻底没了往日的体面。他披头散发、双眼布满血丝，像一头被逼入绝境的困兽，颤抖着将一只沉甸甸的丝绒袋狠狠拍在矮人总管博林·铁账面前的算盘上。袋口散开，滚出十几颗鸽蛋大小、在烛光下泛着妖异血光的红宝石。）",
+   "text": "（被铁鸦公爵派来的北境驻军将领强行\"保释\"出来的卡斯帕·文森，此刻已彻底没了往日的体面。",
    "background": "pit.scene_bg",
-   "id": "s_0226",
-   "next": "s_0227"
+   "presentation": "narration",
+   "id": "s_0586",
+   "next": "s_0587"
   },
   {
    "type": "dialogue",
-   "text": "（声音嘶哑疯狂，一把死死抓住博林肥厚的手腕）\n\"博林！这是我攒了十年的全部家当！别跟我讨价还价——维多利亚那个疯女人今天差点把我剥了皮，肯定都是巴伦·霍格那头肥猪在背后捅的刀子！我现在要你立刻动用灰金同盟的秘密渠道，从南边秘术师议会手里，替我买一张‘活体剥离契约’的禁术卷轴！\"",
+   "text": "他披头散发、双眼布满血丝，像一头被逼入绝境的困兽，颤抖着将一只沉甸甸的丝绒袋狠狠拍在矮人总管博林·铁账面前的算盘上。袋口散开，滚出十几颗鸽蛋大小、在烛光下泛着妖异血光的红宝石。）",
    "background": "pit.scene_bg",
-   "speaker": "npc_3be42fad",
-   "id": "s_0227",
-   "next": "s_0228"
+   "presentation": "narration",
+   "id": "s_0587",
+   "next": "s_0588"
   },
   {
    "type": "dialogue",
-   "text": "（慢条斯理地拂开卡斯帕发抖的手，不紧不慢地戴上单边黄铜放大镜，拈起一颗血红宝石对着烛火照了照，圆胖的脸上笑得像只老狐狸）\n\"啧啧，成色倒是不错，帝都宫廷流出来的老货。不过卡斯帕大人，您这笔生意可透着邪门啊——您堂堂铁鸦商会副执事，在灰桦镇养着那么多亡命徒，想弄死一个一百多公斤的红毛胖子，花十枚银币找个杀手抹脖子不就完了？干嘛倾家荡产去买灰金同盟最贵、最折寿的‘活体剥离’禁术？那玩意儿可是专门用来从活人灵魂里硬生生抠出高阶契约的……\"",
+   "text": "（声音嘶哑疯狂，一把死死抓住博林肥厚的手腕）",
    "background": "pit.scene_bg",
-   "speaker": "npc_15a4d5c3",
-   "id": "s_0228",
-   "next": "s_0229"
+   "presentation": "narration",
+   "id": "s_0588",
+   "next": "s_0589"
   },
   {
    "type": "dialogue",
-   "text": "（瞳孔猛地一缩，像被踩中尾巴的毒蛇般歇斯底里地低吼）\n\"闭嘴！不该问的别问！我不能杀他……绝不能让他死在契约解开之前！要是他死了，契约法则回弹，上面那群……上面那位大人会把我全族连根拔起、挫骨扬灰的！博林，只要你能帮我弄来这张卷轴，把那头肥猪身上的东西活生生剥下来还给原主，铁鸦公爵明年过境灰金商路的关税，我替你压低整整一半！\"",
+   "text": "\"博林！这是我攒了十年的全部家当！别跟我讨价还价——维多利亚那个疯女人今天差点把我剥了皮，肯定都是巴伦·霍格那头肥猪在背后捅的刀子！",
    "background": "pit.scene_bg",
-   "speaker": "npc_3be42fad",
-   "id": "s_0229",
-   "next": "s_0230"
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0589",
+   "next": "s_0590"
   },
   {
    "type": "dialogue",
-   "text": "（摘下放大镜，笑眯眯地把丝绒袋整个扫进自己怀里，眼底闪过一丝精明到极点的嘲讽）\n\"一半的关税？行，这笔买卖灰金同盟接了。不过我丑话说在前头，卡斯帕大人——‘活体剥离’的禁术卷轴从自由城邦秘密运到灰桦镇，快马加鞭也得半个月。而且，公爵大人今早刚派人传话，说维多利亚的黑骑已经盯死您了，让您这半个月夹紧尾巴做人。您确定……您能撑到半个月后，而且那位红发胖子，会乖乖站在原地等着您去剥他的皮吗？\"",
+   "text": "我现在要你立刻动用灰金同盟的秘密渠道，从南边秘术师议会手里，替我买一张‘活体剥离契约’的禁术卷轴！\"",
    "background": "pit.scene_bg",
-   "speaker": "npc_15a4d5c3",
-   "id": "s_0230",
-   "next": "s_0231"
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0590",
+   "next": "s_0591"
   },
   {
    "type": "dialogue",
-   "text": "（咬得满嘴血腥味，面容扭曲如恶鬼）\n\"半个月……只要半个月！哪怕我把命卖给魔鬼，也要亲手把巴伦·霍格绑上祭坛，一寸寸剥光他的皮！\"\n________________",
+   "text": "（慢条斯理地拂开卡斯帕发抖的手，不紧不慢地戴上单边黄铜放大镜，拈起一颗血红宝石对着烛火照了照，圆胖的脸上笑得像只老狐狸）",
    "background": "pit.scene_bg",
-   "speaker": "npc_3be42fad",
-   "id": "s_0231",
-   "next": "s_0232"
+   "presentation": "narration",
+   "id": "s_0591",
+   "next": "s_0592"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"啧啧，成色倒是不错，帝都宫廷流出来的老货。",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0592",
+   "next": "s_0593"
+  },
+  {
+   "type": "dialogue",
+   "text": "不过卡斯帕大人，您这笔生意可透着邪门啊——您堂堂铁鸦商会副执事，在灰桦镇养着那么多亡命徒，想弄死一个一百多公斤的红毛胖子，花十枚银币找个杀手抹脖",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0593",
+   "next": "s_0594"
+  },
+  {
+   "type": "dialogue",
+   "text": "子不就完了？",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0594",
+   "next": "s_0595"
+  },
+  {
+   "type": "dialogue",
+   "text": "干嘛倾家荡产去买灰金同盟最贵、最折寿的‘活体剥离’禁术？那玩意儿可是专门用来从活人灵魂里硬生生抠出高阶契约的……\"",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0595",
+   "next": "s_0596"
+  },
+  {
+   "type": "dialogue",
+   "text": "（瞳孔猛地一缩，像被踩中尾巴的毒蛇般歇斯底里地低吼）",
+   "background": "pit.scene_bg",
+   "presentation": "narration",
+   "id": "s_0596",
+   "next": "s_0597"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"闭嘴！不该问的别问！我不能杀他……绝不能让他死在契约解开之前！要是他死了，契约法则回弹，上面那群……",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0597",
+   "next": "s_0598"
+  },
+  {
+   "type": "dialogue",
+   "text": "上面那位大人会把我全族连根拔起、挫骨扬灰的！",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0598",
+   "next": "s_0599"
+  },
+  {
+   "type": "dialogue",
+   "text": "博林，只要你能帮我弄来这张卷轴，把那头肥猪身上的东西活生生剥下来还给原主，铁鸦公爵明年过境灰金商路的关税，我替你压低整整一半！\"",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0599",
+   "next": "s_0600"
+  },
+  {
+   "type": "dialogue",
+   "text": "（摘下放大镜，笑眯眯地把丝绒袋整个扫进自己怀里，眼底闪过一丝精明到极点的嘲讽）",
+   "background": "pit.scene_bg",
+   "presentation": "narration",
+   "id": "s_0600",
+   "next": "s_0601"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"一半的关税？行，这笔买卖灰金同盟接了。不过我丑话说在前头，卡斯帕大人——‘活体剥离’的禁术卷轴从自由城邦秘密运到灰桦镇，快马加鞭也得半个月。",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0601",
+   "next": "s_0602"
+  },
+  {
+   "type": "dialogue",
+   "text": "而且，公爵大人今早刚派人传话，说维多利亚的黑骑已经盯死您了，让您这半个月夹紧尾巴做人。您确定……",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0602",
+   "next": "s_0603"
+  },
+  {
+   "type": "dialogue",
+   "text": "您能撑到半个月后，而且那位红发胖子，会乖乖站在原地等着您去剥他的皮吗？\"",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "bolin",
+   "id": "s_0603",
+   "next": "s_0604"
+  },
+  {
+   "type": "dialogue",
+   "text": "（咬得满嘴血腥味，面容扭曲如恶鬼）",
+   "background": "pit.scene_bg",
+   "presentation": "narration",
+   "id": "s_0604",
+   "next": "s_0605"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"半个月……只要半个月！哪怕我把命卖给魔鬼，也要亲手把巴伦·霍格绑上祭坛，一寸寸剥光他的皮！\"",
+   "background": "pit.scene_bg",
+   "presentation": "spoken",
+   "speaker": "caspar",
+   "id": "s_0605",
+   "next": "s_0606"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "pit.scene_bg",
+   "presentation": "narration",
+   "id": "s_0606",
+   "next": "s_0607"
   },
   {
    "type": "dialogue",
    "text": "【剪影二：灰桦镇东郊废弃礼拜堂·深夜】",
    "background": "road.scene_bg",
-   "id": "s_0232",
-   "next": "s_0233"
+   "presentation": "narration",
+   "id": "s_0607",
+   "next": "s_0608"
   },
   {
    "type": "dialogue",
-   "text": "（残破的彩绘玻璃窗漏进几缕惨白的月光，照在早已蒙尘的石质祭坛上。身穿绯红镶金长袍的帝国国教异端审判官马拉科正背手而立，在他对面，一名身披暗绿斗篷、背负白桦长弓的金发精灵游侠正冷冷站着——正是令边境人族闻风丧胆的断枝血盟游侠首领·凯伦·断枝。他同样拥有着纯血精灵倾国倾城的金发与俊美轮廓，可那双碧绿眼眸里燃烧的却全是偏执、狂热与刻骨仇恨。）",
+   "text": "（残破的彩绘玻璃窗漏进几缕惨白的月光，照在早已蒙尘的石质祭坛上。",
    "background": "road.scene_bg",
-   "id": "s_0233",
-   "next": "s_0234"
+   "presentation": "narration",
+   "id": "s_0608",
+   "next": "s_0609"
   },
   {
    "type": "dialogue",
-   "text": "（转过身，枯瘦的脸上浮起一抹阴鸷冷笑）\n\"凯伦统领，大长老奥瑞利安那群老东西真是越来越没用了。连三百石毒麦都捂不住，月辉圣殿那个叫塞勒涅的金发圣女今天已经摸进三号暗仓，查到长老会勾结人类军阀的铁证了。\"",
+   "text": "身穿绯红镶金长袍的帝国国教异端审判官马拉科正背手而立，在他对面，一名身披暗绿斗篷、背负白桦长弓的金发精灵游侠正冷冷站着——正是令边境人族闻风丧胆的断枝血盟游侠首领·凯伦·断枝。",
    "background": "road.scene_bg",
-   "speaker": "npc_bab0c7fd",
-   "id": "s_0234",
-   "next": "s_0235"
+   "presentation": "narration",
+   "id": "s_0609",
+   "next": "s_0610"
   },
   {
    "type": "dialogue",
-   "text": "（发出一声充满厌恶的冷哼，修长手指缓缓抚过冰冷的精钢箭簇，目光像看一坨腐肉般看着马拉科）\n\"收起你那副令人作呕的假慈悲，人类神棍。苍白长老会向人类军阀摇尾乞怜、拿同族的尊严换金币，早就该被挂在圣林古树上吊死！至于塞勒涅……她那套向人类低头乞和的软弱悲悯，同样是在玷污精灵的高贵血脉。要不是为了借你的眼线摸清她的护卫路线，我绝不会踏进你们人类肮脏的礼拜堂一步。\"",
+   "text": "他同样拥有着纯血精灵倾国倾城的金发与俊美轮廓，可那双碧绿眼眸里燃烧的却全是偏执、狂热与刻骨仇恨。）",
    "background": "road.scene_bg",
-   "speaker": "npc_374e98b1",
-   "id": "s_0235",
-   "next": "s_0236"
+   "presentation": "narration",
+   "id": "s_0610",
+   "next": "s_0611"
   },
   {
    "type": "dialogue",
-   "text": "（丝毫不以为忤，反而阴恻恻地低笑起来）\n\"恨吧，统领，仇恨才是最好的盟约。三天后，圣女塞勒涅必然要启程返回翡翠回廊，向月辉大祭司禀报边境异动。我教廷的眼线已经买通了她沿途的一处驿站——三天后子夜，你们断枝血盟在翡翠回廊入口的‘哭泣峡谷’设伏，全歼她的护卫队，顺手截杀这位圣女，再把我们提前备好的铁鸦黑甲军制式箭矢和旗帜丢在现场。\"",
+   "text": "（转过身，枯瘦的脸上浮起一抹阴鸷冷笑）",
    "background": "road.scene_bg",
-   "speaker": "npc_bab0c7fd",
-   "id": "s_0236",
-   "next": "s_0237"
+   "presentation": "narration",
+   "id": "s_0611",
+   "next": "s_0612"
   },
   {
    "type": "dialogue",
-   "text": "（碧绿眼眸瞬间燃起疯狂的嗜血战意，猛地拉紧白桦弓弦，发出令人牙酸的\"咯吱\"声）\n\"嫁祸给人类军阀瓦伦丁·铁鸦公爵！一旦圣女惨死在人类黑甲军手里，整个银冠精灵王国都会瞬间沸腾！长老会再也没借口跟人类维持什么狗屁《边境和平约》，三万精灵游侠必然全面开战——而你们绯红正统教廷，则可以趁机以‘平叛护教’为名，顺理成章地接管边境所有月辉圣坛，抢夺圣林古遗物。人类神棍，你的心肠比苍白长老会还黑。\"",
+   "text": "\"凯伦统领，大长老奥瑞利安那群老东西真是越来越没用了。",
    "background": "road.scene_bg",
-   "speaker": "npc_374e98b1",
-   "id": "s_0237",
-   "next": "s_0238"
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0612",
+   "next": "s_0613"
   },
   {
    "type": "dialogue",
-   "text": "（双手合十，在胸前划了一个冰冷的绯红圣徽）\n\"各取所需罢了。你们拿回精灵的荣耀与鲜血，我教廷拿回边境的神权。哦，对了——我今天在粮仓外，还看见一只碍眼的老鼠。一个暗红短发、一百多公斤的灰桦镇人类胖子，叫巴伦·霍格。他不仅坏了我今天在粮仓发难的好事，听说今晚还溜进了矮人密室，跟银冠王室那个流放公主艾莉安娜眉来眼去。\"",
+   "text": "连三百石毒麦都捂不住，月辉圣殿那个叫塞勒涅的金发圣女今天已经摸进三号暗仓，查到长老会勾结人类军阀的铁证了。\"",
    "background": "road.scene_bg",
-   "speaker": "npc_bab0c7fd",
-   "id": "s_0238",
-   "next": "s_0239"
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0613",
+   "next": "s_0614"
   },
   {
    "type": "dialogue",
-   "text": "（眼中杀意骤盛，冷冷松开弓弦）\n\"一个卑贱的人类肥猪，也敢掺和银冠王庭和精灵圣女的肮脏事？成交。三天后的哭泣峡谷，我会亲手把那位圣女的护卫队屠个干净——顺便，如果那个红毛人类胖子敢跟着踏出灰桦镇一步，我会用三支穿心白羽箭，把他像死猪一样钉死在翡翠回廊的界树上。\"",
+   "text": "（发出一声充满厌恶的冷哼，修长手指缓缓抚过冰冷的精钢箭簇，目光像看一坨腐肉般看着马拉科）",
    "background": "road.scene_bg",
-   "speaker": "npc_374e98b1",
-   "id": "s_0239",
+   "presentation": "narration",
+   "id": "s_0614",
+   "next": "s_0615"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"收起你那副令人作呕的假慈悲，人类神棍。苍白长老会向人类军阀摇尾乞怜、拿同族的尊严换金币，早就该被挂在圣林古树上吊死！至于塞勒涅……",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0615",
+   "next": "s_0616"
+  },
+  {
+   "type": "dialogue",
+   "text": "她那套向人类低头乞和的软弱悲悯，同样是在玷污精灵的高贵血脉。要不是为了借你的眼线摸清她的护卫路线，我绝不会踏进你们人类肮脏的礼拜堂一步。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0616",
+   "next": "s_0617"
+  },
+  {
+   "type": "dialogue",
+   "text": "（丝毫不以为忤，反而阴恻恻地低笑起来）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0617",
+   "next": "s_0618"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"恨吧，统领，仇恨才是最好的盟约。三天后，圣女塞勒涅必然要启程返回翡翠回廊，向月辉大祭司禀报边境异动。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0618",
+   "next": "s_0619"
+  },
+  {
+   "type": "dialogue",
+   "text": "我教廷的眼线已经买通了她沿途的一处驿站——三天后子夜，你们断枝血盟在翡翠回廊入口的‘哭泣峡谷’设伏，全歼她的护卫队，顺手截杀这位圣女，再把我们提",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0619",
+   "next": "s_0620"
+  },
+  {
+   "type": "dialogue",
+   "text": "前备好的铁鸦黑甲军制式箭矢和旗帜丢在现场。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0620",
+   "next": "s_0621"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0621",
+   "next": "s_0622"
+  },
+  {
+   "type": "dialogue",
+   "text": "（碧绿眼眸瞬间燃起疯狂的嗜血战意，猛地拉紧白桦弓弦，发出令人牙酸的\"咯吱\"声）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0622",
+   "next": "s_0623"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"嫁祸给人类军阀瓦伦丁·铁鸦公爵！一旦圣女惨死在人类黑甲军手里，整个银冠精灵王国都会瞬间沸腾！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0623",
+   "next": "s_0624"
+  },
+  {
+   "type": "dialogue",
+   "text": "长老会再也没借口跟人类维持什么狗屁《边境和平约》，三万精灵游侠必然全面开战——而你们绯红正统教廷，则可以趁机以‘平叛护教’为名，顺理成章地接管边",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0624",
+   "next": "s_0625"
+  },
+  {
+   "type": "dialogue",
+   "text": "境所有月辉圣坛，抢夺圣林古遗物。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0625",
+   "next": "s_0626"
+  },
+  {
+   "type": "dialogue",
+   "text": "人类神棍，你的心肠比苍白长老会还黑。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0626",
+   "next": "s_0627"
+  },
+  {
+   "type": "dialogue",
+   "text": "（双手合十，在胸前划了一个冰冷的绯红圣徽）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0627",
+   "next": "s_0628"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"各取所需罢了。你们拿回精灵的荣耀与鲜血，我教廷拿回边境的神权。哦，对了——我今天在粮仓外，还看见一只碍眼的老鼠。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0628",
+   "next": "s_0629"
+  },
+  {
+   "type": "dialogue",
+   "text": "一个暗红短发、一百多公斤的灰桦镇人类胖子，叫巴伦·霍格。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0629",
+   "next": "s_0630"
+  },
+  {
+   "type": "dialogue",
+   "text": "他不仅坏了我今天在粮仓发难的好事，听说今晚还溜进了矮人密室，跟银冠王室那个流放公主艾莉安娜眉来眼去。\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "malaco",
+   "id": "s_0630",
+   "next": "s_0631"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼中杀意骤盛，冷冷松开弓弦）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0631",
+   "next": "s_0632"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"一个卑贱的人类肥猪，也敢掺和银冠王庭和精灵圣女的肮脏事？成交。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0632",
+   "next": "s_0633"
+  },
+  {
+   "type": "dialogue",
+   "text": "三天后的哭泣峡谷，我会亲手把那位圣女的护卫队屠个干净——顺便，如果那个红毛人类胖子敢跟着踏出灰桦镇一步，我会用三支穿心白羽箭，把他像死猪一样钉死",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0633",
+   "next": "s_0634"
+  },
+  {
+   "type": "dialogue",
+   "text": "在翡翠回廊的界树上。",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0634",
+   "next": "s_0635"
+  },
+  {
+   "type": "dialogue",
+   "text": "\"",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "karen",
+   "id": "s_0635",
    "next": "s_end"
   },
   {

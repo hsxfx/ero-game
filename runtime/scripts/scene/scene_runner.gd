@@ -287,10 +287,17 @@ func view() -> Dictionary:
 			"check": ch.get("check", {}), "check_info": check_info, "role": str(ch.get("role", ""))})
 		i += 1
 	var speaker := str(node.get("speaker", ""))
+	var presentation := str(node.get("presentation", "spoken" if speaker != "" else "narration"))
+	if presentation not in ["spoken", "narration"]:
+		presentation = "spoken" if speaker != "" else "narration"
+	if presentation == "narration":
+		speaker = ""
 	return {
 		"id": node.get("id", ""), "type": node.get("type", "dialogue"),
 		"speaker": speaker, "speaker_name": state.pack.character(speaker).get("name", "") if speaker != "" else "",
+		"presentation": presentation,
 		"portrait": node.get("portrait", (state.pack.character_art_id(speaker, "portrait", "blush" if str(node.get("type", "")) == "intimate" else "")) if speaker != "" else ""),
+		"bust": state.pack.character_art_id(speaker, "bust") if speaker != "" else "",
 		"background": node.get("background", ""),
 		"text": fmt(str(node.get("text", ""))) + wrap_suffix(node.get("wrap", {})), "choices": choices,
 		"tags": node.get("tags", []), "participants": node.get("participants", []),

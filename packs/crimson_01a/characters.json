@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -375,7 +375,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_c1a6ec92",
+   "id": "marcus",
    "kind": "npc",
    "name": "马库斯",
    "age": 28,
@@ -451,9 +451,9 @@
    "sex": "male"
   },
   {
-   "id": "npc_4a52ba9e",
+   "id": "lilian",
    "kind": "npc",
-   "name": "精灵侍女·莉莉安",
+   "name": "莉莉安",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",
@@ -487,6 +487,25 @@
    "hp": 8,
    "ac": 11,
    "sex": "female"
+  },
+  {
+   "id": "malaco",
+   "kind": "npc",
+   "name": "马拉科",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
   },
   {
    "id": "npc_d801738e",
@@ -527,26 +546,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_146d5e96",
-   "kind": "npc",
-   "name": "铁鸦商会副执事·卡斯帕",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_3be42fad",
+   "id": "caspar",
    "kind": "npc",
    "name": "卡斯帕·文森",
    "age": 28,
@@ -584,7 +584,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_15a4d5c3",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林·铁账",
    "age": 28,
@@ -603,26 +603,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_bab0c7fd",
-   "kind": "npc",
-   "name": "审判官·马拉科",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
-  },
-  {
-   "id": "npc_374e98b1",
+   "id": "karen",
    "kind": "npc",
    "name": "凯伦·断枝",
    "age": 28,
@@ -639,25 +620,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "male"
-  },
-  {
-   "id": "bolin",
-   "kind": "npc",
-   "name": "博林·铁账",
-   "age": 86,
-   "ancestry": "dwarf",
-   "appearance": "dwarf",
-   "sex": "male",
-   "abilities": {
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 12
-   },
-   "hp": 14,
-   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
  ]
 }

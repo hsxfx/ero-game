@@ -8,9 +8,11 @@ extends PanelContainer
 
 signal wiki_requested(entry_id: String)
 
-const TEXT_MIN_H := 96.0
-const TEXT_MAX_H := 240.0
-const BASE_TOP := -356.0
+const TEXT_MIN_H := 40.0
+const TEXT_MAX_H := 140.0
+const AVATAR := 80.0
+const BUST_H := 360.0
+const BOX_PAD := 16.0
 
 var runner: SceneRunner
 var pack: ContentPack
@@ -22,8 +24,6 @@ var _results: RichTextLabel
 var _choices: VBoxContainer
 var _pending_lines: Array = []
 var _plate: MarginContainer
-var _scroll: ScrollContainer
-var _inner: VBoxContainer
 ## Set by the owner while another panel covers the dialogue: freezes reveal and auto-advance.
 var paused := false
 ## 幕间 owns the screen: node_changed must not unhide this ADV box.
@@ -34,6 +34,8 @@ var _total := 0
 var _auto_t := -1.0
 var _fast := false
 var _last_speaker := ""
+var _bust: TextureRect
+var _mode := "spoken"
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -42,12 +44,18 @@ const SKIP_DELAY := 0.25
 
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	custom_minimum_size = Vector2(0, 340)
-	offset_top = BASE_TOP
-	offset_left = 16
-	offset_right = -16
+	custom_minimum_size = Vector2(0, 120)
+	offset_top = -160
+	offset_left = 24
+	offset_right = -24
 	offset_bottom = -16
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_bust = TextureRect.new()
+	_bust.name = "adv_bust"
+	_bust.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bust.visible = false
 	var outer := UiKit.vbox(6)
 	add_child(outer)
 	_plate = MarginContainer.new()
@@ -55,33 +63,32 @@ func _init() -> void:
 	_speaker = UiKit.label("", 20, UiKit.ACCENT_2)
 	_speaker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_speaker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_speaker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_speaker.custom_minimum_size.y = 22
+	_plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_plate.add_child(_speaker)
-	outer.add_child(_plate)
-	var h := UiKit.hbox(16)
-	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var h := UiKit.hbox(12)
+	h.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	outer.add_child(h)
 	_portrait_box = UiKit.vbox()
 	h.add_child(_portrait_box)
-	var v := UiKit.vbox(6)
+	var v := UiKit.vbox(4)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = TEXT_MIN_H
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
-	var inner := UiKit.vbox(6)
-	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(inner)
-	_scroll = scroll
-	_inner = inner
+	# Speaker sits in the text column so the name is always next to the avatar.
+	v.add_child(_plate)
 	_tags = UiKit.label("", 14, UiKit.ACCENT, true)
-	inner.add_child(_tags)
+	v.add_child(_tags)
 	_results = UiKit.rich()
-	inner.add_child(_results)
+	_results.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	v.add_child(_results)
 	_text = UiKit.rich()
+	_text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	_text.fit_content = true
+	_text.scroll_active = false
+	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	inner.add_child(_text)
+	v.add_child(_text)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
 	gui_input.connect(_on_gui_input)
@@ -90,23 +97,63 @@ func _init() -> void:
 		st.changed.connect(_on_settings_changed)
 
 
-## Grow the box upward to fit the text (up to a cap) so lines are not cut at the scroll edge.
+## Grow the box upward to the text (capped) so a two-line beat is not trapped in a half-screen plate.
 ## Rich text only knows its wrapped height after a layout pass at its final width, so this
 ## re-checks every frame instead of trusting the first measurement.
 func _process(delta: float) -> void:
 	if not visible:
+		if _bust != null:
+			_bust.visible = false
 		return
 	if not paused:
 		_tick(delta)
-	var h := clampf(_inner.get_combined_minimum_size().y, TEXT_MIN_H, TEXT_MAX_H * UiKit.text_scale(self))
-	if not is_equal_approx(h, _scroll.custom_minimum_size.y):
-		_scroll.custom_minimum_size.y = h
-		_reflow()
+	var cap := TEXT_MAX_H * UiKit.text_scale(self)
+	if _mode == "narration":
+		cap = minf(cap, 110.0 * UiKit.text_scale(self))
+	var th := maxf(float(_text.get_content_height()), TEXT_MIN_H)
+	if th > cap:
+		_text.fit_content = false
+		_text.scroll_active = true
+		_text.custom_minimum_size.y = cap
+	else:
+		_text.fit_content = true
+		_text.scroll_active = false
+		_text.custom_minimum_size.y = th
+	_reflow()
 
 
-## A control that grew past its offsets keeps that size; reset so the box can shrink again.
+func _is_narration(v: Dictionary) -> bool:
+	if str(v.get("presentation", "")) == "narration":
+		return true
+	if str(v.get("presentation", "")) == "spoken":
+		return false
+	return str(v.get("speaker", "")) == ""
+
+
+## Size the plate to avatar + text + choices. Narration has no avatar and a lighter panel.
 func _reflow() -> void:
-	offset_top = BASE_TOP
+	var extra: float = 0.0
+	if _tags.visible:
+		extra += _tags.get_combined_minimum_size().y + 4.0
+	if _results.visible:
+		extra += float(_results.get_content_height()) + 4.0
+	var text_h: float = _text.custom_minimum_size.y + extra
+	var choice_h: float = _choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0
+	var name_h: float = 26.0 if _plate.visible else 0.0
+	var body: float = text_h if _mode == "narration" else maxf(AVATAR, text_h)
+	var want: float = BOX_PAD + name_h + body + choice_h + 10.0
+	var view_h: float = get_viewport_rect().size.y if is_inside_tree() else 720.0
+	var cap_h: float = minf(210.0 * UiKit.text_scale(self), view_h * 0.28)
+	if _mode == "narration":
+		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
+	want = clampf(want, 92.0, cap_h)
+	offset_left = 48 if _mode == "narration" else 24
+	offset_right = -48 if _mode == "narration" else -24
+	offset_bottom = -16
+	offset_top = -want
+	custom_minimum_size.y = 0
+	size.y = 0
+	_place_bust()
 
 
 func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
@@ -117,6 +164,11 @@ func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
 	pack = p_pack
 	runner.node_changed.connect(_on_node)
 	runner.lines_emitted.connect(func(lines): _pending_lines.append_array(lines))
+	if get_parent() != null and _bust.get_parent() != get_parent():
+		if _bust.get_parent() != null:
+			_bust.get_parent().remove_child(_bust)
+		get_parent().add_child(_bust)
+		get_parent().move_child(_bust, maxi(get_index(), 0))
 
 
 func _on_node(v: Dictionary) -> void:
@@ -147,9 +199,11 @@ func _fmt_line(l: String) -> String:
 
 func _render(v: Dictionary) -> void:
 	UiKit.clear(_portrait_box)
-	var speaker := str(v.get("speaker", ""))
+	_mode = "narration" if _is_narration(v) else "spoken"
+	var speaker := str(v.get("speaker", "")) if _mode == "spoken" else ""
+	_portrait_box.visible = speaker != ""
 	if speaker != "":
-		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(164, 164), str(v.get("portrait", ""))))
+		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(AVATAR, AVATAR), str(v.get("portrait", ""))))
 		if speaker != _last_speaker:
 			_portrait_box.modulate.a = 0.0
 			var tw := create_tween()
@@ -158,14 +212,20 @@ func _render(v: Dictionary) -> void:
 		else:
 			_portrait_box.modulate.a = 1.0
 	_last_speaker = speaker
-	_speaker.text = str(v.get("speaker_name", ""))
+	var sname := str(v.get("speaker_name", ""))
+	if sname == "" and speaker != "" and pack != null:
+		sname = str(pack.character(speaker).get("name", speaker))
+	_speaker.text = sname if _mode == "spoken" else ""
 	var intimate: bool = v.type == "intimate"
 	var shown := Zh.tags(v.tags)
 	_tags.text = ("♥ " + " · ".join(shown)) if intimate and not shown.is_empty() else ""
 	_tags.visible = _tags.text != ""
 	var sb := UiKit.dialogue_style(pack, intimate)
+	if _mode == "narration" and not intimate:
+		sb = UiKit.style(Color(0.10, 0.07, 0.14, 0.78), 12, Color("#3a3048"))
 	add_theme_stylebox_override("panel", sb)
 	_place_speaker(sb)
+	_bind_bust(v, speaker)
 	_reflow()
 	_results.clear()
 	var d20 := UiKit.icon_texture(pack, "d20")
@@ -179,7 +239,14 @@ func _render(v: Dictionary) -> void:
 		_results.append_text(_fmt_line(l) + ("\n" if i < _pending_lines.size() - 1 else ""))
 	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
-	_text.text = str(v.text)
+	var body := str(v.text)
+	# Unframed ADV: keep the speaker name in the text column (label) and in-flow so it cannot clip away.
+	if _mode == "spoken" and _speaker.text != "" and not UiKit.dialogue_plate(pack).has_area():
+		_text.text = "[color=#8fd3c7]%s[/color]\n%s" % [_speaker.text, body]
+		_plate.visible = false
+	else:
+		_text.text = body
+	_text.modulate = Color("#cbb8d6") if _mode == "narration" else Color.WHITE
 	_view = v
 	_apply_font()
 	_start_reveal(v)
@@ -222,6 +289,33 @@ func _place_speaker(sb: StyleBox) -> void:
 	_speaker.custom_minimum_size = plate.size if on_plate else Vector2.ZERO
 	_speaker.clip_text = on_plate
 	_speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if on_plate else HORIZONTAL_ALIGNMENT_LEFT
+
+
+func _bind_bust(v: Dictionary, speaker: String) -> void:
+	if pack == null or speaker == "" or _mode != "spoken":
+		_bust.visible = false
+		_bust.texture = null
+		return
+	var sid := str(v.get("bust", pack.character_art_id(speaker, "bust")))
+	var tex: Texture2D = pack.art.texture(sid)
+	if tex == null:
+		_bust.visible = false
+		_bust.texture = null
+		return
+	_bust.texture = tex
+	_bust.visible = visible
+	_place_bust()
+
+
+func _place_bust() -> void:
+	if not _bust.visible or not is_inside_tree():
+		return
+	var r := get_global_rect()
+	var w := 260.0
+	var h := BUST_H
+	_bust.size = Vector2(w, h)
+	_bust.global_position = Vector2(r.position.x + r.size.x - w + 8.0, r.position.y - h + 64.0)
+	_bust.modulate = Color(1, 1, 1, 0.96)
 
 
 func _choose(view_index: int) -> void:

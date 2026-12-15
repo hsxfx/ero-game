@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -375,25 +375,6 @@
    "sex": "female"
   },
   {
-   "id": "npc_a77c7980",
-   "kind": "npc",
-   "name": "远处传令兵嘶吼",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
-   "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
-   },
-   "hp": 8,
-   "ac": 11,
-   "sex": "female"
-  },
-  {
    "id": "npc_aa1242c0",
    "kind": "npc",
    "name": "镜头一",
@@ -413,7 +394,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_887a1ba2",
+   "id": "valentine",
    "kind": "npc",
    "name": "铁鸦公爵瓦伦丁",
    "age": 28,
@@ -451,7 +432,26 @@
    "sex": "male"
   },
   {
-   "id": "npc_6d7c2da2",
+   "id": "npc_964c088d",
+   "kind": "npc",
+   "name": "镜头二",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "malaco",
    "kind": "npc",
    "name": "绯红审判官马拉科",
    "age": 28,
@@ -492,6 +492,25 @@
    "id": "npc_4b0cc8cb",
    "kind": "npc",
    "name": "教廷密探",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_1d08b749",
+   "kind": "npc",
+   "name": "镜头三",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

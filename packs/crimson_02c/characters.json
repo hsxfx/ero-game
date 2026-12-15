@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -375,7 +375,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_1d653f5c",
+   "id": "bolin",
    "kind": "npc",
    "name": "博林",
    "age": 28,
@@ -413,7 +413,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_cdc5c5dd",
+   "id": "karen",
    "kind": "npc",
    "name": "王室侍卫长凯伦",
    "age": 28,
@@ -451,7 +451,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_6135db25",
+   "id": "aurelian",
    "kind": "npc",
    "name": "大长老奥瑞利安",
    "age": 28,
@@ -489,7 +489,26 @@
    "sex": "male"
   },
   {
-   "id": "npc_887a1ba2",
+   "id": "npc_6ec1a071",
+   "kind": "npc",
+   "name": "暗流二",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "valentine",
    "kind": "npc",
    "name": "铁鸦公爵瓦伦丁",
    "age": 28,
@@ -508,7 +527,7 @@
    "sex": "male"
   },
   {
-   "id": "npc_a0e3f43e",
+   "id": "malaco",
    "kind": "npc",
    "name": "审判官马拉科",
    "age": 28,
@@ -527,9 +546,28 @@
    "sex": "male"
   },
   {
-   "id": "npc_75623bbc",
+   "id": "npc_882e5e3a",
    "kind": "npc",
-   "name": "白银面具·林赛",
+   "name": "暗流三",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "lindsay",
+   "kind": "npc",
+   "name": "林赛",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

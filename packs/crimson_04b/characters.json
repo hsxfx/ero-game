@@ -3,7 +3,7 @@
   {
    "id": "pc_default",
    "kind": "pc",
-   "name": "巴伦",
+   "name": "巴伦·霍格",
    "age": 24,
    "ancestry": "human",
    "appearance": "human",
@@ -375,7 +375,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_a995ae92",
+   "id": "roland",
    "kind": "npc",
    "name": "罗兰",
    "age": 28,
@@ -394,7 +394,7 @@
    "sex": "female"
   },
   {
-   "id": "npc_79a66d8e",
+   "id": "aurelian",
    "kind": "npc",
    "name": "奥瑞利安",
    "age": 28,
@@ -530,6 +530,25 @@
    "id": "npc_6ec1a071",
    "kind": "npc",
    "name": "暗流二",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_882e5e3a",
+   "kind": "npc",
+   "name": "暗流三",
    "age": 28,
    "ancestry": "human",
    "appearance": "human",

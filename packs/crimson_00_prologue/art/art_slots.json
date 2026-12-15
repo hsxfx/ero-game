@@ -6,78 +6,2983 @@
    "id": "ashbirch_inn.scene_bg",
    "subject": "ashbirch_inn",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#3a2418"
+   "status": "selected",
+   "placeholder_color": "#3a2418",
+   "file": "scene/ashbirch_inn__scene_bg__v1.jpg",
+   "label": "黑市窖灯",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   },
   {
    "id": "carriage.scene_bg",
    "subject": "carriage",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#241818"
+   "status": "selected",
+   "placeholder_color": "#241818",
+   "file": "scene/carriage__scene_bg__v1.jpg",
+   "label": "华贵马车",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   },
   {
    "id": "inn.scene_bg",
    "subject": "inn",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#3a2418"
+   "status": "selected",
+   "placeholder_color": "#3a2418",
+   "file": "scene/inn__scene_bg__v1.jpg",
+   "label": "黑市窖灯",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   },
   {
    "id": "pit.scene_bg",
    "subject": "pit",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#1a1010"
+   "status": "selected",
+   "placeholder_color": "#1a1010",
+   "file": "scene/pit__scene_bg__v1.jpg",
+   "label": "铁砧窖",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   },
   {
    "id": "road.scene_bg",
    "subject": "road",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#2a1018"
+   "status": "selected",
+   "placeholder_color": "#2a1018",
+   "file": "scene/road__scene_bg__v1.jpg",
+   "label": "灰桦镇北门",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   },
   {
    "id": "pc_default.portrait",
    "subject": "pc_default",
    "type": "portrait",
-   "status": "needed",
-   "placeholder_color": "#d8a070"
+   "status": "selected",
+   "placeholder_color": "#d8a070",
+   "file": "char/pc_default/pc_default__portrait__v1.jpg",
+   "label": "巴伦·霍格",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    1024,
+    1024
+   ]
   },
   {
    "id": "vera.portrait",
    "subject": "vera",
    "type": "portrait",
-   "status": "needed",
-   "placeholder_color": "#c07090"
+   "status": "selected",
+   "placeholder_color": "#c07090",
+   "file": "char/vera/vera__portrait__v1.jpg",
+   "label": "薇拉",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    1024,
+    1024
+   ]
   },
   {
    "id": "selene.portrait",
    "subject": "selene",
    "type": "portrait",
-   "status": "needed",
-   "placeholder_color": "#e8d080"
+   "status": "selected",
+   "placeholder_color": "#e8d080",
+   "file": "char/selene/selene__portrait__v1.jpg",
+   "label": "塞勒涅",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    1024,
+    1024
+   ]
   },
   {
    "id": "eliana.portrait",
    "subject": "eliana",
    "type": "portrait",
-   "status": "needed",
-   "placeholder_color": "#c0e0c0"
+   "status": "selected",
+   "placeholder_color": "#c0e0c0",
+   "file": "char/eliana/eliana__portrait__v1.jpg",
+   "label": "艾莉安娜",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    1024,
+    1024
+   ]
   },
   {
    "id": "victoria.portrait",
    "subject": "victoria",
    "type": "portrait",
-   "status": "needed",
-   "placeholder_color": "#6090c0"
+   "status": "selected",
+   "placeholder_color": "#6090c0",
+   "file": "char/victoria/victoria__portrait__v1.jpg",
+   "label": "维多利亚",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "tom.portrait",
+   "subject": "tom",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/tom/tom__portrait__v1.jpg",
+   "label": "tom",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "grey.portrait",
+   "subject": "grey",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/grey/grey__portrait__v1.jpg",
+   "label": "grey",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "hall.portrait",
+   "subject": "hall",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/hall/hall__portrait__v1.jpg",
+   "label": "hall",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "robin.portrait",
+   "subject": "robin",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/robin/robin__portrait__v1.jpg",
+   "label": "robin",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "marcus.portrait",
+   "subject": "marcus",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/marcus/marcus__portrait__v1.jpg",
+   "label": "marcus",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "elf_attendant.portrait",
+   "subject": "elf_attendant",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/elf_attendant/elf_attendant__portrait__v1.jpg",
+   "label": "elf_attendant",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "elf_driver.portrait",
+   "subject": "elf_driver",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/elf_driver/elf_driver__portrait__v1.jpg",
+   "label": "elf_driver",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "hawk.portrait",
+   "subject": "hawk",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/hawk/hawk__portrait__v1.jpg",
+   "label": "老霍克",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_e4f0c0aa.portrait",
+   "subject": "npc_e4f0c0aa",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/npc_e4f0c0aa/npc_e4f0c0aa__portrait__v1.jpg",
+   "label": "？？？【帷幕之外的执棋者",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "caspar.portrait",
+   "subject": "caspar",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/caspar/caspar__portrait__v1.jpg",
+   "label": "卡斯帕",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "raine.portrait",
+   "subject": "raine",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/raine/raine__portrait__v1.jpg",
+   "label": "雷恩",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "bart.portrait",
+   "subject": "bart",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/bart/bart__portrait__v1.jpg",
+   "label": "老巴特",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_4514953a.portrait",
+   "subject": "npc_4514953a",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/npc_4514953a/npc_4514953a__portrait__v1.jpg",
+   "label": "亲信甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "jim.portrait",
+   "subject": "jim",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/jim/jim__portrait__v1.jpg",
+   "label": "断牙吉姆",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_11e1b5db.portrait",
+   "subject": "npc_11e1b5db",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/npc_11e1b5db/npc_11e1b5db__portrait__v1.jpg",
+   "label": "醉醺醺的雇佣兵赌客",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "bolin.portrait",
+   "subject": "bolin",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/bolin/bolin__portrait__v1.jpg",
+   "label": "博林",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_406fe6b4.portrait",
+   "subject": "npc_406fe6b4",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/npc_406fe6b4/npc_406fe6b4__portrait__v1.jpg",
+   "label": "精灵密探",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "lilian.portrait",
+   "subject": "lilian",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/lilian/lilian__portrait__v1.jpg",
+   "label": "莉莉安",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d09513dd.portrait",
+   "subject": "npc_d09513dd",
+   "type": "portrait",
+   "status": "selected",
+   "placeholder_color": "#6a5a7a",
+   "file": "char/npc_d09513dd/npc_d09513dd__portrait__v1.jpg",
+   "label": "监察院副官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
   },
   {
    "id": "ashbirch_road.scene_bg",
    "subject": "ashbirch_road",
    "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#2a1018"
+   "status": "selected",
+   "placeholder_color": "#2a1018",
+   "file": "scene/ashbirch_road__scene_bg__v1.jpg",
+   "label": "灰桦镇北门",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "aurelian.bust",
+   "subject": "aurelian",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/aurelian/aurelian__bust__v1.jpg",
+   "label": "奥瑞利安",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "aurelian.portrait",
+   "subject": "aurelian",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/aurelian/aurelian__portrait__v1.jpg",
+   "label": "奥瑞利安",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "bolin.bust",
+   "subject": "bolin",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/bolin/bolin__bust__v1.jpg",
+   "label": "博林",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "bridge.scene_bg",
+   "subject": "bridge",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/bridge__scene_bg__v1.jpg",
+   "label": "禁术栈桥",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "caspar.bust",
+   "subject": "caspar",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/caspar/caspar__bust__v1.jpg",
+   "label": "卡斯帕",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "chapel.scene_bg",
+   "subject": "chapel",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/chapel__scene_bg__v1.jpg",
+   "label": "月辉圣殿",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "court.scene_bg",
+   "subject": "court",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/court__scene_bg__v1.jpg",
+   "label": "银冠王庭",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "court_fire.scene_bg",
+   "subject": "court_fire",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/court_fire__scene_bg__v1.jpg",
+   "label": "暗红议会",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "eliana.bust",
+   "subject": "eliana",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/eliana/eliana__bust__v1.jpg",
+   "label": "艾莉安娜",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "eliana.bust.angry",
+   "subject": "eliana",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/eliana/eliana__bust__angry__v1.jpg",
+   "label": "艾莉安娜（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "eliana.bust.formal",
+   "subject": "eliana",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/eliana/eliana__bust__formal__v1.jpg",
+   "label": "艾莉安娜（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "eliana.bust.smirk",
+   "subject": "eliana",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/eliana/eliana__bust__smirk__v1.jpg",
+   "label": "艾莉安娜（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "eliana.portrait.angry",
+   "subject": "eliana",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/eliana/eliana__portrait__angry__v1.jpg",
+   "label": "艾莉安娜（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "eliana.portrait.formal",
+   "subject": "eliana",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/eliana/eliana__portrait__formal__v1.jpg",
+   "label": "艾莉安娜（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "eliana.portrait.smirk",
+   "subject": "eliana",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/eliana/eliana__portrait__smirk__v1.jpg",
+   "label": "艾莉安娜（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "extra_elf.portrait",
+   "subject": "extra_elf",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/extra_elf/extra_elf__portrait__v1.jpg",
+   "label": "extra_elf",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "extra_female.portrait",
+   "subject": "extra_female",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/extra_female/extra_female__portrait__v1.jpg",
+   "label": "extra_female",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "extra_male.portrait",
+   "subject": "extra_male",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/extra_male/extra_male__portrait__v1.jpg",
+   "label": "extra_male",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "falken.bust",
+   "subject": "falken",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/falken/falken__bust__v1.jpg",
+   "label": "法尔肯",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "falken.portrait",
+   "subject": "falken",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/falken/falken__portrait__v1.jpg",
+   "label": "法尔肯",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "horn.portrait",
+   "subject": "horn",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/horn/horn__portrait__v1.jpg",
+   "label": "霍恩",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "iron_court.scene_bg",
+   "subject": "iron_court",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/iron_court__scene_bg__v1.jpg",
+   "label": "铁鸦首府",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "karen.bust",
+   "subject": "karen",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/karen/karen__bust__v1.jpg",
+   "label": "凯伦",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "karen.portrait",
+   "subject": "karen",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/karen/karen__portrait__v1.jpg",
+   "label": "凯伦",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "lilian.bust",
+   "subject": "lilian",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/lilian/lilian__bust__v1.jpg",
+   "label": "莉莉安",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "lindsay.bust",
+   "subject": "lindsay",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/lindsay/lindsay__bust__v1.jpg",
+   "label": "林赛",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "lindsay.portrait",
+   "subject": "lindsay",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/lindsay/lindsay__portrait__v1.jpg",
+   "label": "林赛",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "lorin.portrait",
+   "subject": "lorin",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/lorin/lorin__portrait__v1.jpg",
+   "label": "洛林",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "malaco.bust",
+   "subject": "malaco",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/malaco/malaco__bust__v1.jpg",
+   "label": "马拉科",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "malaco.portrait",
+   "subject": "malaco",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/malaco/malaco__portrait__v1.jpg",
+   "label": "马拉科",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "market.scene_bg",
+   "subject": "market",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/market__scene_bg__v1.jpg",
+   "label": "树冠集市",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "npc_00321ff7.portrait",
+   "subject": "npc_00321ff7",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_00321ff7/npc_00321ff7__portrait__v1.jpg",
+   "label": "外围资本暗线",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_02d01fde.portrait",
+   "subject": "npc_02d01fde",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_02d01fde/npc_02d01fde__portrait__v1.jpg",
+   "label": "执棋者投影",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_06a4de9a.portrait",
+   "subject": "npc_06a4de9a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_06a4de9a/npc_06a4de9a__portrait__v1.jpg",
+   "label": "- CG-4《踏碎诸神》",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_08a45500.portrait",
+   "subject": "npc_08a45500",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_08a45500/npc_08a45500__portrait__v1.jpg",
+   "label": "第二席",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_098c98d0.portrait",
+   "subject": "npc_098c98d0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_098c98d0/npc_098c98d0__portrait__v1.jpg",
+   "label": "老汤姆",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_0ae6289a.portrait",
+   "subject": "npc_0ae6289a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_0ae6289a/npc_0ae6289a__portrait__v1.jpg",
+   "label": "精灵暗探",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_0cf1426b.portrait",
+   "subject": "npc_0cf1426b",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_0cf1426b/npc_0cf1426b__portrait__v1.jpg",
+   "label": "镇民甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_11948594.portrait",
+   "subject": "npc_11948594",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_11948594/npc_11948594__portrait__v1.jpg",
+   "label": "精灵护卫队长",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_19152a16.portrait",
+   "subject": "npc_19152a16",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_19152a16/npc_19152a16__portrait__v1.jpg",
+   "label": "无影蛇",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1b116474.portrait",
+   "subject": "npc_1b116474",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1b116474/npc_1b116474__portrait__v1.jpg",
+   "label": "第三席",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1b4b3611.portrait",
+   "subject": "npc_1b4b3611",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1b4b3611/npc_1b4b3611__portrait__v1.jpg",
+   "label": "附二",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1ba03171.portrait",
+   "subject": "npc_1ba03171",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1ba03171/npc_1ba03171__portrait__v1.jpg",
+   "label": "清道夫统领",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1c2a51a6.portrait",
+   "subject": "npc_1c2a51a6",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1c2a51a6/npc_1c2a51a6__portrait__v1.jpg",
+   "label": "帷幕低语乙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1d08b749.portrait",
+   "subject": "npc_1d08b749",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1d08b749/npc_1d08b749__portrait__v1.jpg",
+   "label": "镜头三",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_1e8ee12d.portrait",
+   "subject": "npc_1e8ee12d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_1e8ee12d/npc_1e8ee12d__portrait__v1.jpg",
+   "label": "(注",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_20cee2ef.portrait",
+   "subject": "npc_20cee2ef",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_20cee2ef/npc_20cee2ef__portrait__v1.jpg",
+   "label": "帝国第三团团长",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_22537cef.portrait",
+   "subject": "npc_22537cef",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_22537cef/npc_22537cef__portrait__v1.jpg",
+   "label": "半精灵妇人",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_2ff10766.portrait",
+   "subject": "npc_2ff10766",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_2ff10766/npc_2ff10766__portrait__v1.jpg",
+   "label": "白玉穹顶王座殿堂",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_3310cb10.portrait",
+   "subject": "npc_3310cb10",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_3310cb10/npc_3310cb10__portrait__v1.jpg",
+   "label": "商贩甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_342530e2.portrait",
+   "subject": "npc_342530e2",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_342530e2/npc_342530e2__portrait__v1.jpg",
+   "label": "《暗红王座》第三幕",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_38af4dd0.portrait",
+   "subject": "npc_38af4dd0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_38af4dd0/npc_38af4dd0__portrait__v1.jpg",
+   "label": "文档版本",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_39ef5e12.portrait",
+   "subject": "npc_39ef5e12",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_39ef5e12/npc_39ef5e12__portrait__v1.jpg",
+   "label": "青泉长老伊莎贝尔",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_3a9161e5.portrait",
+   "subject": "npc_3a9161e5",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_3a9161e5/npc_3a9161e5__portrait__v1.jpg",
+   "label": "镇民丙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_43495791.portrait",
+   "subject": "npc_43495791",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_43495791/npc_43495791__portrait__v1.jpg",
+   "label": "衔接提示",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_43d0551a.portrait",
+   "subject": "npc_43d0551a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_43d0551a/npc_43d0551a__portrait__v1.jpg",
+   "label": "年轻卫兵甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_43d3f1a1.portrait",
+   "subject": "npc_43d3f1a1",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_43d3f1a1/npc_43d3f1a1__portrait__v1.jpg",
+   "label": "4. 断鸦古关四方高崖全",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_455df7c0.portrait",
+   "subject": "npc_455df7c0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_455df7c0/npc_455df7c0__portrait__v1.jpg",
+   "label": "烤肉摊主老汤姆",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_482d1a1c.portrait",
+   "subject": "npc_482d1a1c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_482d1a1c/npc_482d1a1c__portrait__v1.jpg",
+   "label": "翡翠露台",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_489aadd8.portrait",
+   "subject": "npc_489aadd8",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_489aadd8/npc_489aadd8__portrait__v1.jpg",
+   "label": "帝国前线重步兵校尉",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_489d54e2.portrait",
+   "subject": "npc_489d54e2",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_489d54e2/npc_489d54e2__portrait__v1.jpg",
+   "label": "断枝血盟副手",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_4ad3cfd3.portrait",
+   "subject": "npc_4ad3cfd3",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_4ad3cfd3/npc_4ad3cfd3__portrait__v1.jpg",
+   "label": "残余清道夫队长",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_4b0cc8cb.portrait",
+   "subject": "npc_4b0cc8cb",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_4b0cc8cb/npc_4b0cc8cb__portrait__v1.jpg",
+   "label": "教廷密探",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_4b1d195b.portrait",
+   "subject": "npc_4b1d195b",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_4b1d195b/npc_4b1d195b__portrait__v1.jpg",
+   "label": "灰金秘术师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_529354a0.portrait",
+   "subject": "npc_529354a0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_529354a0/npc_529354a0__portrait__v1.jpg",
+   "label": "人族北境老侯爵",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_531cd28c.portrait",
+   "subject": "npc_531cd28c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_531cd28c/npc_531cd28c__portrait__v1.jpg",
+   "label": "核心状态锁",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_54f9b0cb.portrait",
+   "subject": "npc_54f9b0cb",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_54f9b0cb/npc_54f9b0cb__portrait__v1.jpg",
+   "label": "撰写日期",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_54fe277d.portrait",
+   "subject": "npc_54fe277d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_54fe277d/npc_54fe277d__portrait__v1.jpg",
+   "label": "公爵心腹副将",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_56a82eec.portrait",
+   "subject": "npc_56a82eec",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_56a82eec/npc_56a82eec__portrait__v1.jpg",
+   "label": "保守派老执事",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_590b25c7.portrait",
+   "subject": "npc_590b25c7",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_590b25c7/npc_590b25c7__portrait__v1.jpg",
+   "label": "第一席",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_59945785.portrait",
+   "subject": "npc_59945785",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_59945785/npc_59945785__portrait__v1.jpg",
+   "label": "莱昂纳斯",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5a06b5ed.portrait",
+   "subject": "npc_5a06b5ed",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5a06b5ed/npc_5a06b5ed__portrait__v1.jpg",
+   "label": "退役老兵",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5a4b9e5a.portrait",
+   "subject": "npc_5a4b9e5a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5a4b9e5a/npc_5a4b9e5a__portrait__v1.jpg",
+   "label": "暗红帅帐",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5b315b24.portrait",
+   "subject": "npc_5b315b24",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5b315b24/npc_5b315b24__portrait__v1.jpg",
+   "label": "黄金禁卫副统领",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5b89032a.portrait",
+   "subject": "npc_5b89032a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5b89032a/npc_5b89032a__portrait__v1.jpg",
+   "label": "守旧派旁支贵族莱昂纳斯",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5d702012.portrait",
+   "subject": "npc_5d702012",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5d702012/npc_5d702012__portrait__v1.jpg",
+   "label": "半精灵小女孩",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5ec34a88.portrait",
+   "subject": "npc_5ec34a88",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5ec34a88/npc_5ec34a88__portrait__v1.jpg",
+   "label": "旧神威压虚影",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_5fef5425.portrait",
+   "subject": "npc_5fef5425",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_5fef5425/npc_5fef5425__portrait__v1.jpg",
+   "label": "执棋者低语·丙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6080b94c.portrait",
+   "subject": "npc_6080b94c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6080b94c/npc_6080b94c__portrait__v1.jpg",
+   "label": "王室侍卫长",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_64bd2de9.portrait",
+   "subject": "npc_64bd2de9",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_64bd2de9/npc_64bd2de9__portrait__v1.jpg",
+   "label": "清道夫·三号",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_659877ba.portrait",
+   "subject": "npc_659877ba",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_659877ba/npc_659877ba__portrait__v1.jpg",
+   "label": "执棋者议会投影",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_65e21b07.portrait",
+   "subject": "npc_65e21b07",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_65e21b07/npc_65e21b07__portrait__v1.jpg",
+   "label": "司库长老马瑞恩",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_676adaa8.portrait",
+   "subject": "npc_676adaa8",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_676adaa8/npc_676adaa8__portrait__v1.jpg",
+   "label": "黑骑副官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_67c45c06.portrait",
+   "subject": "npc_67c45c06",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_67c45c06/npc_67c45c06__portrait__v1.jpg",
+   "label": "数万精灵民众",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_69f80789.portrait",
+   "subject": "npc_69f80789",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_69f80789/npc_69f80789__portrait__v1.jpg",
+   "label": "切片二",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6cf8b95c.portrait",
+   "subject": "npc_6cf8b95c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6cf8b95c/npc_6cf8b95c__portrait__v1.jpg",
+   "label": "老铁锤",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6e7d3ff7.portrait",
+   "subject": "npc_6e7d3ff7",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6e7d3ff7/npc_6e7d3ff7__portrait__v1.jpg",
+   "label": "死士头目",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6ea78798.portrait",
+   "subject": "npc_6ea78798",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6ea78798/npc_6ea78798__portrait__v1.jpg",
+   "label": "阵前孤亭",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6ec1a071.portrait",
+   "subject": "npc_6ec1a071",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6ec1a071/npc_6ec1a071__portrait__v1.jpg",
+   "label": "暗流二",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_6fb867a1.portrait",
+   "subject": "npc_6fb867a1",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_6fb867a1/npc_6fb867a1__portrait__v1.jpg",
+   "label": "车夫·老拐",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_719d2353.portrait",
+   "subject": "npc_719d2353",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_719d2353/npc_719d2353__portrait__v1.jpg",
+   "label": "精灵年轻药师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_74f57d33.portrait",
+   "subject": "npc_74f57d33",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_74f57d33/npc_74f57d33__portrait__v1.jpg",
+   "label": "暗阁执笔官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_75c07be9.portrait",
+   "subject": "npc_75c07be9",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_75c07be9/npc_75c07be9__portrait__v1.jpg",
+   "label": "清道夫·二号",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_777e7a36.portrait",
+   "subject": "npc_777e7a36",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_777e7a36/npc_777e7a36__portrait__v1.jpg",
+   "label": "镇民乙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_78f59b48.portrait",
+   "subject": "npc_78f59b48",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_78f59b48/npc_78f59b48__portrait__v1.jpg",
+   "label": "圣殿低阶祭司乙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7bb3c7c3.portrait",
+   "subject": "npc_7bb3c7c3",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7bb3c7c3/npc_7bb3c7c3__portrait__v1.jpg",
+   "label": "教廷执事",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7c138d13.portrait",
+   "subject": "npc_7c138d13",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7c138d13/npc_7c138d13__portrait__v1.jpg",
+   "label": "银袍执事长老",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7c83da49.portrait",
+   "subject": "npc_7c83da49",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7c83da49/npc_7c83da49__portrait__v1.jpg",
+   "label": "主角状态",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7d17b7d5.portrait",
+   "subject": "npc_7d17b7d5",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7d17b7d5/npc_7d17b7d5__portrait__v1.jpg",
+   "label": "贵族族长凯尔文",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7e9a4074.portrait",
+   "subject": "npc_7e9a4074",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7e9a4074/npc_7e9a4074__portrait__v1.jpg",
+   "label": "执棋者低语·甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_7f3a281d.portrait",
+   "subject": "npc_7f3a281d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_7f3a281d/npc_7f3a281d__portrait__v1.jpg",
+   "label": "公爵暗线头目",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_882e5e3a.portrait",
+   "subject": "npc_882e5e3a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_882e5e3a/npc_882e5e3a__portrait__v1.jpg",
+   "label": "暗流三",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_88ae4362.portrait",
+   "subject": "npc_88ae4362",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_88ae4362/npc_88ae4362__portrait__v1.jpg",
+   "label": "《暗红王座》第二幕",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8aca6d67.portrait",
+   "subject": "npc_8aca6d67",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8aca6d67/npc_8aca6d67__portrait__v1.jpg",
+   "label": "教廷骑士团副统领",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8b03a6fe.portrait",
+   "subject": "npc_8b03a6fe",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8b03a6fe/npc_8b03a6fe__portrait__v1.jpg",
+   "label": "诊所学徒",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8c349f9a.portrait",
+   "subject": "npc_8c349f9a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8c349f9a/npc_8c349f9a__portrait__v1.jpg",
+   "label": "克劳家族暗线",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8c76dd2e.portrait",
+   "subject": "npc_8c76dd2e",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8c76dd2e/npc_8c76dd2e__portrait__v1.jpg",
+   "label": "黑衣密探",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8de73408.portrait",
+   "subject": "npc_8de73408",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8de73408/npc_8de73408__portrait__v1.jpg",
+   "label": "铁鸦商行书吏",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_8e9c9b65.portrait",
+   "subject": "npc_8e9c9b65",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_8e9c9b65/npc_8e9c9b65__portrait__v1.jpg",
+   "label": "霜棘长老卡伦",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9493bb9d.portrait",
+   "subject": "npc_9493bb9d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9493bb9d/npc_9493bb9d__portrait__v1.jpg",
+   "label": "三线汇合",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_955c2a63.portrait",
+   "subject": "npc_955c2a63",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_955c2a63/npc_955c2a63__portrait__v1.jpg",
+   "label": "《暗红王座》第四幕",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_964c088d.portrait",
+   "subject": "npc_964c088d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_964c088d/npc_964c088d__portrait__v1.jpg",
+   "label": "镜头二",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9998af1c.portrait",
+   "subject": "npc_9998af1c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9998af1c/npc_9998af1c__portrait__v1.jpg",
+   "label": "观礼席贵族甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_99ced1b1.portrait",
+   "subject": "npc_99ced1b1",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_99ced1b1/npc_99ced1b1__portrait__v1.jpg",
+   "label": "执棋者低语·乙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9bdc867c.portrait",
+   "subject": "npc_9bdc867c",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9bdc867c/npc_9bdc867c__portrait__v1.jpg",
+   "label": "帷幕低语甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9d9758bc.portrait",
+   "subject": "npc_9d9758bc",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9d9758bc/npc_9d9758bc__portrait__v1.jpg",
+   "label": "三百黄金禁卫",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9e5b9fe5.portrait",
+   "subject": "npc_9e5b9fe5",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9e5b9fe5/npc_9e5b9fe5__portrait__v1.jpg",
+   "label": "切片一",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_9f09734f.portrait",
+   "subject": "npc_9f09734f",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_9f09734f/npc_9f09734f__portrait__v1.jpg",
+   "label": "流亡灰金秘术师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_a2be12f6.portrait",
+   "subject": "npc_a2be12f6",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_a2be12f6/npc_a2be12f6__portrait__v1.jpg",
+   "label": "天穹执棋者投影",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_aa1242c0.portrait",
+   "subject": "npc_aa1242c0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_aa1242c0/npc_aa1242c0__portrait__v1.jpg",
+   "label": "镜头一",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_ab6d41c7.portrait",
+   "subject": "npc_ab6d41c7",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_ab6d41c7/npc_ab6d41c7__portrait__v1.jpg",
+   "label": "- 执棋者议会三席投影",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_aede23da.portrait",
+   "subject": "npc_aede23da",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_aede23da/npc_aede23da__portrait__v1.jpg",
+   "label": "黑甲军先锋主将",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_af0cd033.portrait",
+   "subject": "npc_af0cd033",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_af0cd033/npc_af0cd033__portrait__v1.jpg",
+   "label": "铁鸦卫队长",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b19056d3.portrait",
+   "subject": "npc_b19056d3",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b19056d3/npc_b19056d3__portrait__v1.jpg",
+   "label": "银叶长老菲尔兰",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b31761a9.portrait",
+   "subject": "npc_b31761a9",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b31761a9/npc_b31761a9__portrait__v1.jpg",
+   "label": "围观脚夫甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b4811591.portrait",
+   "subject": "npc_b4811591",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b4811591/npc_b4811591__portrait__v1.jpg",
+   "label": "银冠王庭大魔导师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b4b0661a.portrait",
+   "subject": "npc_b4b0661a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b4b0661a/npc_b4b0661a__portrait__v1.jpg",
+   "label": "苍白暗哨头目",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b791098b.portrait",
+   "subject": "npc_b791098b",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b791098b/npc_b791098b__portrait__v1.jpg",
+   "label": "3. 苍白帷幕撕裂天穹",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_b7a0806d.portrait",
+   "subject": "npc_b7a0806d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_b7a0806d/npc_b7a0806d__portrait__v1.jpg",
+   "label": "精灵银月长老",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_bdc28ee8.portrait",
+   "subject": "npc_bdc28ee8",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_bdc28ee8/npc_bdc28ee8__portrait__v1.jpg",
+   "label": "人族南境公爵",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c27a0a8d.portrait",
+   "subject": "npc_c27a0a8d",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c27a0a8d/npc_c27a0a8d__portrait__v1.jpg",
+   "label": "年轻军官莱恩",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c40bb899.portrait",
+   "subject": "npc_c40bb899",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c40bb899/npc_c40bb899__portrait__v1.jpg",
+   "label": "1. 苍白长老会彻底覆灭",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c4284d61.portrait",
+   "subject": "npc_c4284d61",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c4284d61/npc_c4284d61__portrait__v1.jpg",
+   "label": "暗流一",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c595e1dd.portrait",
+   "subject": "npc_c595e1dd",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c595e1dd/npc_c595e1dd__portrait__v1.jpg",
+   "label": "迎战苍穹》",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c66fc74f.portrait",
+   "subject": "npc_c66fc74f",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c66fc74f/npc_c66fc74f__portrait__v1.jpg",
+   "label": "年轻精灵民众",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_c72a7ae8.portrait",
+   "subject": "npc_c72a7ae8",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_c72a7ae8/npc_c72a7ae8__portrait__v1.jpg",
+   "label": "神殿守卫甲",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_ce1d4a78.portrait",
+   "subject": "npc_ce1d4a78",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_ce1d4a78/npc_ce1d4a78__portrait__v1.jpg",
+   "label": "公爵与教廷局势",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_cfb0bec3.portrait",
+   "subject": "npc_cfb0bec3",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_cfb0bec3/npc_cfb0bec3__portrait__v1.jpg",
+   "label": "王室首席大法师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d203d517.portrait",
+   "subject": "npc_d203d517",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d203d517/npc_d203d517__portrait__v1.jpg",
+   "label": "三万北境黑甲军",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d25633de.portrait",
+   "subject": "npc_d25633de",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d25633de/npc_d25633de__portrait__v1.jpg",
+   "label": "长老会粮官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d382d260.portrait",
+   "subject": "npc_d382d260",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d382d260/npc_d382d260__portrait__v1.jpg",
+   "label": "灰金钱庄管事",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d4971cf8.portrait",
+   "subject": "npc_d4971cf8",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d4971cf8/npc_d4971cf8__portrait__v1.jpg",
+   "label": "执棋者议会",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d7409128.portrait",
+   "subject": "npc_d7409128",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d7409128/npc_d7409128__portrait__v1.jpg",
+   "label": "精灵百官与人族诸侯",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d801738e.portrait",
+   "subject": "npc_d801738e",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d801738e/npc_d801738e__portrait__v1.jpg",
+   "label": "王室精灵护卫",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d882f3e4.portrait",
+   "subject": "npc_d882f3e4",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d882f3e4/npc_d882f3e4__portrait__v1.jpg",
+   "label": "南境探子",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_d8bb1673.portrait",
+   "subject": "npc_d8bb1673",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_d8bb1673/npc_d8bb1673__portrait__v1.jpg",
+   "label": "激进长老丙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_da7edb64.portrait",
+   "subject": "npc_da7edb64",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_da7edb64/npc_da7edb64__portrait__v1.jpg",
+   "label": "核心定位",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_de8ffaad.portrait",
+   "subject": "npc_de8ffaad",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_de8ffaad/npc_de8ffaad__portrait__v1.jpg",
+   "label": "金库精灵书记官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_e224f94a.portrait",
+   "subject": "npc_e224f94a",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_e224f94a/npc_e224f94a__portrait__v1.jpg",
+   "label": "教廷红衣骑士副官",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_e29f4f38.portrait",
+   "subject": "npc_e29f4f38",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_e29f4f38/npc_e29f4f38__portrait__v1.jpg",
+   "label": "罗德",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_e53d4d42.portrait",
+   "subject": "npc_e53d4d42",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_e53d4d42/npc_e53d4d42__portrait__v1.jpg",
+   "label": "神殿守卫乙",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_e749b448.portrait",
+   "subject": "npc_e749b448",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_e749b448/npc_e749b448__portrait__v1.jpg",
+   "label": "灰烬暗影卫副手",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_ea0b4cb3.portrait",
+   "subject": "npc_ea0b4cb3",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_ea0b4cb3/npc_ea0b4cb3__portrait__v1.jpg",
+   "label": "格鲁姆",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_ea2b9fdd.portrait",
+   "subject": "npc_ea2b9fdd",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_ea2b9fdd/npc_ea2b9fdd__portrait__v1.jpg",
+   "label": "圣殿首席执事",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_ef9d8fa0.portrait",
+   "subject": "npc_ef9d8fa0",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_ef9d8fa0/npc_ef9d8fa0__portrait__v1.jpg",
+   "label": "莫德雷",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_f560d295.portrait",
+   "subject": "npc_f560d295",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_f560d295/npc_f560d295__portrait__v1.jpg",
+   "label": "清道夫·一号",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_f5ecd365.portrait",
+   "subject": "npc_f5ecd365",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_f5ecd365/npc_f5ecd365__portrait__v1.jpg",
+   "label": "四女",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_fcbc0179.portrait",
+   "subject": "npc_fcbc0179",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_fcbc0179/npc_fcbc0179__portrait__v1.jpg",
+   "label": "精灵军务大臣法瑞尔",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "npc_fd815c18.portrait",
+   "subject": "npc_fd815c18",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/npc_fd815c18/npc_fd815c18__portrait__v1.jpg",
+   "label": "灰金蒙面秘术师",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "pass.scene_bg",
+   "subject": "pass",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/pass__scene_bg__v1.jpg",
+   "label": "断鸦古关",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "pc_default.bust",
+   "subject": "pc_default",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__bust__v1.jpg",
+   "label": "巴伦·霍格",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "pc_default.bust.angry",
+   "subject": "pc_default",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__bust__angry__v1.jpg",
+   "label": "巴伦·霍格（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "pc_default.bust.formal",
+   "subject": "pc_default",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__bust__formal__v1.jpg",
+   "label": "巴伦·霍格（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "pc_default.bust.smirk",
+   "subject": "pc_default",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__bust__smirk__v1.jpg",
+   "label": "巴伦·霍格（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "pc_default.portrait.angry",
+   "subject": "pc_default",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__portrait__angry__v1.jpg",
+   "label": "巴伦·霍格（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "pc_default.portrait.formal",
+   "subject": "pc_default",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__portrait__formal__v1.jpg",
+   "label": "巴伦·霍格（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "pc_default.portrait.smirk",
+   "subject": "pc_default",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/pc_default/pc_default__portrait__smirk__v1.jpg",
+   "label": "巴伦·霍格（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "roland.portrait",
+   "subject": "roland",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/roland/roland__portrait__v1.jpg",
+   "label": "罗兰",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "selene.bust",
+   "subject": "selene",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/selene/selene__bust__v1.jpg",
+   "label": "塞勒涅",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "selene.bust.angry",
+   "subject": "selene",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/selene/selene__bust__angry__v1.jpg",
+   "label": "塞勒涅（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "selene.bust.formal",
+   "subject": "selene",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/selene/selene__bust__formal__v1.jpg",
+   "label": "塞勒涅（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "selene.bust.smirk",
+   "subject": "selene",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/selene/selene__bust__smirk__v1.jpg",
+   "label": "塞勒涅（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "selene.portrait.angry",
+   "subject": "selene",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/selene/selene__portrait__angry__v1.jpg",
+   "label": "塞勒涅（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "selene.portrait.formal",
+   "subject": "selene",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/selene/selene__portrait__formal__v1.jpg",
+   "label": "塞勒涅（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "selene.portrait.smirk",
+   "subject": "selene",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/selene/selene__portrait__smirk__v1.jpg",
+   "label": "塞勒涅（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "sorren.portrait",
+   "subject": "sorren",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/sorren/sorren__portrait__v1.jpg",
+   "label": "长老会卫队长索伦",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "throne.scene_bg",
+   "subject": "throne",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/throne__scene_bg__v1.jpg",
+   "label": "暗红王座",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "valentine.bust",
+   "subject": "valentine",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/valentine/valentine__bust__v1.jpg",
+   "label": "瓦伦丁",
+   "adult_verified": true,
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "valentine.portrait",
+   "subject": "valentine",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/valentine/valentine__portrait__v1.jpg",
+   "label": "瓦伦丁",
+   "adult_verified": true,
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "vera.bust",
+   "subject": "vera",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/vera/vera__bust__v1.jpg",
+   "label": "薇拉",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "vera.bust.angry",
+   "subject": "vera",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/vera/vera__bust__angry__v1.jpg",
+   "label": "薇拉（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "vera.bust.formal",
+   "subject": "vera",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/vera/vera__bust__formal__v1.jpg",
+   "label": "薇拉（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "vera.bust.smirk",
+   "subject": "vera",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/vera/vera__bust__smirk__v1.jpg",
+   "label": "薇拉（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "vera.portrait.angry",
+   "subject": "vera",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/vera/vera__portrait__angry__v1.jpg",
+   "label": "薇拉（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "vera.portrait.formal",
+   "subject": "vera",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/vera/vera__portrait__formal__v1.jpg",
+   "label": "薇拉（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "vera.portrait.smirk",
+   "subject": "vera",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/vera/vera__portrait__smirk__v1.jpg",
+   "label": "薇拉（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "victoria.bust",
+   "subject": "victoria",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/victoria/victoria__bust__v1.jpg",
+   "label": "维多利亚",
+   "adult_verified": true,
+   "variant": "default",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "victoria.bust.angry",
+   "subject": "victoria",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/victoria/victoria__bust__angry__v1.jpg",
+   "label": "维多利亚（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "victoria.bust.formal",
+   "subject": "victoria",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/victoria/victoria__bust__formal__v1.jpg",
+   "label": "维多利亚（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "victoria.bust.smirk",
+   "subject": "victoria",
+   "type": "bust",
+   "status": "selected",
+   "file": "char/victoria/victoria__bust__smirk__v1.jpg",
+   "label": "维多利亚（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": "victoria.portrait.angry",
+   "subject": "victoria",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/victoria/victoria__portrait__angry__v1.jpg",
+   "label": "维多利亚（angry）",
+   "adult_verified": true,
+   "variant": "angry",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "victoria.portrait.formal",
+   "subject": "victoria",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/victoria/victoria__portrait__formal__v1.jpg",
+   "label": "维多利亚（formal）",
+   "adult_verified": true,
+   "variant": "formal",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "victoria.portrait.smirk",
+   "subject": "victoria",
+   "type": "portrait",
+   "status": "selected",
+   "file": "char/victoria/victoria__portrait__smirk__v1.jpg",
+   "label": "维多利亚（smirk）",
+   "adult_verified": true,
+   "variant": "smirk",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": "warehouse.scene_bg",
+   "subject": "warehouse",
+   "type": "scene_bg",
+   "status": "selected",
+   "file": "scene/warehouse__scene_bg__v1.jpg",
+   "label": "毒粮暗仓",
+   "adult_verified": false,
+   "size": [
+    1920,
+    1080
+   ]
   }
  ]
 }

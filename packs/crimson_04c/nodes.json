@@ -4,6 +4,7 @@
    "type": "dialogue",
    "text": "第四幕下：王座反噬与艾莉安娜折服",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_start",
    "next": "s_0002",
    "effects": [
@@ -20,6 +21,7 @@
    "type": "dialogue",
    "text": "第四幕（下）：王座反噬与艾莉安娜彻底折服",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0002",
    "next": "s_0003"
   },
@@ -27,666 +29,1417 @@
    "type": "dialogue",
    "text": "第一场：王座殿堂的冷刃——过河拆桥",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0003",
    "next": "s_0004"
   },
   {
    "type": "dialogue",
-   "text": "【场景：银冠王庭·白玉穹顶王座殿堂。夜色沉沉，月光透过三十米高的镂空水晶穹顶倾泻而下，照亮宽阔得近乎冷酷的白玉长廊。殿堂尽头是九级白玉高阶，高阶之上矗立着象征精灵最高权柄的银枝黄金王座。】",
+   "text": "【场景：银冠王庭·白玉穹顶王座殿堂。夜色沉沉，月光透过三十米高的镂空水晶穹顶倾泻而下，照亮宽阔得近乎冷酷的白玉长廊。",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0004",
    "next": "s_0005"
   },
   {
    "type": "dialogue",
-   "text": "【画面：艾莉安娜·银冠已身着镂空银枝翡翠精灵女皇战裙，冷白金高盘直发上稳稳戴着银冠王冠，叶形耳饰在冷光下微晃。她居高临下站在王座前，锐利的翡翠绿瞳冷冷俯视着大殿入口。】",
+   "text": "殿堂尽头是九级白玉高阶，高阶之上矗立着象征精灵最高权柄的银枝黄金王座。】",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0005",
    "next": "s_0006"
   },
   {
    "type": "dialogue",
-   "text": "【画面：殿堂两侧，三百名身披鎏金轻甲的王室黄金禁卫列成铁壁般的方阵。随着厚重的银木殿门在身后缓缓合拢落锁，三百杆附魔长矛齐刷刷压低，寒芒汇成一片密不透风的死亡丛林，全部指向独自步入大殿的巴伦·霍格。】",
+   "text": "【画面：艾莉安娜·银冠已身着镂空银枝翡翠精灵女皇战裙，冷白金高盘直发上稳稳戴着银冠王冠，叶形耳饰在冷光下微晃。她居高临下站在王座前，锐利的翡翠绿瞳冷冷俯视着大殿入口。】",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0006",
    "next": "s_0007"
   },
   {
    "type": "dialogue",
-   "text": "（厚重的靴底敲击白玉地面，发出清脆而规律的回响。巴伦双手插在暗红滚边的大衣口袋里，暗红短发在殿堂烛火下泛着冷硬的光泽，走到距离白玉高阶十步之处停下，抬头望向王座上的艾莉安娜，嘴角扬起一抹温和的笑意。）",
+   "text": "【画面：殿堂两侧，三百名身披鎏金轻甲的王室黄金禁卫列成铁壁般的方阵。",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0007",
    "next": "s_0008"
   },
   {
    "type": "dialogue",
-   "text": "殿下这身镂空银枝战裙，比在翡翠露台那晚还要耀眼三分。只是……庆功宴的阵仗是不是稍微隆重了些？三百名黄金禁卫全副武装，矛尖上还抹着专破高阶护盾的月银毒粉。不知道的，还以为苍白长老会那群老骨头又从地底爬出来了。",
+   "text": "随着厚重的银木殿门在身后缓缓合拢落锁，三百杆附魔长矛齐刷刷压低，寒芒汇成一片密不透风的死亡丛林，全部指向独自步入大殿的巴伦·霍格。】",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0008",
    "next": "s_0009"
   },
   {
    "type": "dialogue",
-   "text": "（微微抬起下巴，翡翠绿瞳里没有半分笑意，声音清越却冷得像北境冰湖）\n苍白长老会已经彻底成了银冠王庭的尘埃。这三百杆长矛，不是为死人准备的，霍格先生。它们是为您准备的。",
+   "text": "（厚重的靴底敲击白玉地面，发出清脆而规律的回响。",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0009",
    "next": "s_0010"
   },
   {
    "type": "dialogue",
-   "text": "（仿佛听见了什么有趣的玩笑，微微偏头，宽厚的肩膀轻轻耸动）\n为我？那我可得受宠若惊了。昨天夜里在圣林议事厅，殿下还亲口称我为\"精灵王室最尊贵的盟友\"，怎么太阳刚落山，盟友就成了要劳烦三百黄金禁卫夹道相迎的贵客？",
+   "text": "巴伦双手插在暗红滚边的大衣口袋里，暗红短发在殿堂烛火下泛着冷硬的光泽，走到距离白玉高阶十步之处停下，抬头望向王座上的艾莉安娜，嘴角扬起一抹温和的笑意。）",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0010",
    "next": "s_0011"
   },
   {
    "type": "dialogue",
-   "text": "（缓步走到第一级高阶边缘，翡翠战裙的裙摆拖曳在白玉台阶上，沙沙作响）\n盟友，是在共同的敌人还活着的时候才有的称呼。霍格先生，你是个聪明绝顶的商人，你应该比任何人都懂什么叫\"契约履约完毕\"。\n巴伦：哦？愿闻其详。\n艾莉安娜：你出钱、出粮、出暗线情报，帮我撕碎苍白长老会的封锁，逼退那些蠢蠢欲动的守旧派大公，把我重新送上银冠王座。作为回报，我给了你圣林东境三座秘银矿的十年开采权，给了你穿过精灵商道的免税特许，还替你抹平了北境行省追查到边境的通缉令。账目两清，霍格先生。",
+   "text": "殿下这身镂空银枝战裙，比在翡翠露台那晚还要耀眼三分。只是……庆功宴的阵仗是不是稍微隆重了些？三百名黄金禁卫全副武装，矛尖上还抹着专破高阶护盾的月银毒粉。",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0011",
    "next": "s_0012"
   },
   {
    "type": "dialogue",
-   "text": "（慢条斯理地从口袋里抽出一只手，掸了掸袖口并不存在的灰尘）\n殿下算账确实利索。不过据我所知，商场上的规矩是两清之后各自喝杯庆功酒，握手道别。哪有把刚结完账的大主顾关在殿堂里，拿三百杆淬毒长矛指着鼻子的道理？",
+   "text": "不知道的，还以为苍白长老会那群老骨头又从地底爬出来了。",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0012",
    "next": "s_0013"
   },
   {
    "type": "dialogue",
-   "text": "（眼神骤然一厉，冷白金发丝间的银冠折射出森然寒芒）\n因为你不是普通的商贾！如果我放一个普通商人离开，他顶多带着满车金币回北境买几座庄园，炫耀一辈子自己曾帮精灵女皇登基。可如果我放你走……巴伦·霍格，你带走的不是金币，是整个精灵王庭的命门！",
+   "text": "（微微抬起下巴，翡翠绿瞳里没有半分笑意，声音清越却冷得像北境冰湖）",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0013",
    "next": "s_0014"
   },
   {
    "type": "dialogue",
-   "text": "（笑意更深，不退反进，往前迈了半步，最近的一排黄金禁卫下意识将长矛又往前送了半寸，矛尖几乎贴到他的喉结，他却连眼皮都没眨一下）\n殿下太抬举我了。我一个一百多公斤的胖子，手无寸铁，连精灵最基础的自然亲和力都没有，怎么就捏住千年圣林的命门了？",
+   "text": "苍白长老会已经彻底成了银冠王庭的尘埃。这三百杆长矛，不是为死人准备的，霍格先生。它们是为您准备的。",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0014",
    "next": "s_0015"
   },
   {
    "type": "dialogue",
-   "text": "（发出一声极冷的轻嗤，叶形耳饰随着她微微倾身的动作轻轻晃动）\n手无寸铁？你以为我不知道昨晚月辉圣殿发生了什么吗？苍白长老会九位长老一夜暴毙，连半点求援信号都没能发出去；高傲得连王室都要礼让三分的月辉大祭司塞勒涅，竟然在圣坛前当众摘下银月圣冠，像一只被驯服的猎犬一样向你低头！\n巴伦：塞勒涅大祭司那是审时度势，看清了长老会腐朽透顶，选择与新秩序合作。殿下不该为圣殿不再掣肘王权而高兴吗？",
+   "text": "（仿佛听见了什么有趣的玩笑，微微偏头，宽厚的肩膀轻轻耸动）",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0015",
    "next": "s_0016"
   },
   {
    "type": "dialogue",
-   "text": "（声音陡然拔高，带着倾国女皇特有的凌厉威压，回荡在白玉穹顶之下）\n高兴？如果她是向我低头，我会赐她圣林第一权臣的荣光！可她低头的对象是你——一个来历不明的人类胖商人！霍格先生，你把我的圣殿大祭司变成了你的私产，把我的边境补给线攥进了你和维多利亚的商行手里，甚至连王庭外围的暗哨，有一半都在替你那个叫薇拉的女人递消息！",
+   "text": "为我？那我可得受宠若惊了。昨天夜里在圣林议事厅，殿下还亲口称我为\"精灵王室最尊贵的盟友\"，怎么太阳刚落山，盟友就成了要劳烦三百黄金禁卫夹道相迎的贵客？",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0016",
    "next": "s_0017"
   },
   {
    "type": "dialogue",
-   "text": "（微微叹了口气，眼神里流露出几分戏谑的赞许）\n看来殿下流放这几年，确实没白熬。账算得清楚，眼线也比我想象中机灵。不错，这些事，确实都是我做的。",
+   "text": "（缓步走到第一级高阶边缘，翡翠战裙的裙摆拖曳在白玉台阶上，沙沙作响）",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0017",
    "next": "s_0018"
   },
   {
    "type": "dialogue",
-   "text": "（翡翠绿瞳死死锁住巴伦，杀意如实质般倾泻而下）\n承认了就好。那么你现在应该明白，为什么今天这座殿堂的门合上之后，你就绝不可能活着走出去。\n巴伦：说说看，殿下打算怎么向圣林的贵族们解释，您刚登基第一天，就亲手宰了帮您复辟的头号功臣？",
+   "text": "盟友，是在共同的敌人还活着的时候才有的称呼。霍格先生，你是个聪明绝顶的商人，你应该比任何人都懂什么叫\"契约履约完毕\"。",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0018",
    "next": "s_0019"
   },
   {
    "type": "dialogue",
-   "text": "（冷冷一笑，绝美的面容上满是帝王式的无情与果决）\n很简单。明日清晨，银冠王庭会向全大陆宣告：人类商贾巴伦·霍格勾结苍白长老会余孽，企图在庆功之夜行刺新任精灵女皇，被忠勇的黄金禁卫当场格杀。至于你在圣林留下的商行、秘银矿、粮食仓库——全部作为叛逆资产收归王室。\n巴伦：好一招过河拆桥，顺带还能吃干抹净。殿下这手帝王心术，比您那位软弱的父王高明了不止一筹。只可惜……\n艾莉安娜：可惜什么？\n巴伦：可惜殿下只学会了帝王的狠辣，却还没学会帝王的算计。您真以为，杀了我，维多利亚会乖乖把北境商会的账本交出来？薇拉会束手就擒？塞勒涅会继续帮您安抚圣林的信徒？",
+   "text": "哦？愿闻其详。",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0019",
    "next": "s_0020"
   },
   {
    "type": "dialogue",
-   "text": "（神色丝毫未变，仿佛早已胸有成竹）\n一群被你用利益和诡计绑在一起的乌合之众罢了！维多利亚是帝国贵族，她只认活着能给她带来筹码的盟友，你一死，我只需把原本给你的秘银份额分她三成，她立刻就会把你的尸体当成向帝国邀功的投名状！",
+   "text": "你出钱、出粮、出暗线情报，帮我撕碎苍白长老会的封锁，逼退那些蠢蠢欲动的守旧派大公，把我重新送上银冠王座。",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0020",
    "next": "s_0021"
   },
   {
    "type": "dialogue",
-   "text": "（挑了挑眉）\n有意思。那薇拉呢？\n艾莉安娜：一个亡命暗影刺客，没了雇主发赏金，拿什么养活她手下那帮见不得光的刀客？至于塞勒涅……（艾莉安娜的眼神闪过一丝森冷的妒意与厌恶）她不过是被你用什么见不得人的邪术胁迫了。只要你死了，邪术反噬一解，她自然会乖乖滚回月辉圣殿忏悔！",
+   "text": "作为回报，我给了你圣林东境三座秘银矿的十年开采权，给了你穿过精灵商道的免税特许，还替你抹平了北境行省追查到边境的通缉令。账目两清，霍格先生。",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0021",
    "next": "s_0022"
   },
   {
    "type": "dialogue",
-   "text": "（听完这番滴水不漏的算盘，非但没有半分紧张，反而微微仰起头，发出一阵低沉而浑厚的笑声）\n哈哈哈哈……好，说得太好了！殿下，您这一番剖析，简直把人心里的贪婪、怯懦和利益算计拆解得明明白白。",
+   "text": "（慢条斯理地从口袋里抽出一只手，掸了掸袖口并不存在的灰尘）",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0022",
    "next": "s_0023"
   },
   {
    "type": "dialogue",
-   "text": "（眉头微蹙，一种隐隐的不安顺着脊背爬上来，但很快被她骨子里的傲慢压了下去）\n死到临头，你还在笑什么？",
+   "text": "殿下算账确实利索。不过据我所知，商场上的规矩是两清之后各自喝杯庆功酒，握手道别。哪有把刚结完账的大主顾关在殿堂里，拿三百杆淬毒长矛指着鼻子的道理？",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0023",
    "next": "s_0024"
   },
   {
    "type": "dialogue",
-   "text": "（止住笑声，抬起双手，不紧不慢地鼓起掌来。啪、啪、啪——清脆的掌声在三百禁卫死寂的呼吸声中显得格外刺耳）\n我鼓掌，是因为我终于确定，我当初在翡翠露台挑中您，没有看走眼。",
+   "text": "（眼神骤然一厉，冷白金发丝间的银冠折射出森然寒芒）",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0024",
    "next": "s_0025"
   },
   {
    "type": "dialogue",
-   "text": "（冷声喝道）\n住口！别用那种居高临下的口气跟我说话！你算什么东西，也配说\"挑中\"银冠王室的唯一继承人？",
+   "text": "因为你不是普通的商贾！如果我放一个普通商人离开，他顶多带着满车金币回北境买几座庄园，炫耀一辈子自己曾帮精灵女皇登基。可如果我放你走……",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0025",
    "next": "s_0026"
   },
   {
    "type": "dialogue",
-   "text": "（停下鼓掌，双手背在身后，那股面对千军万马稳如泰山的枭雄气度瞬间舒展开来，竟硬生生压过了九级台阶之上的女皇威仪）\n殿下，别急着动怒。您刚才说，人类商人帮您复辟的使命结束了，我太危险，活着的我对精灵王国是祸害——这句话，其实我很赞同。",
+   "text": "巴伦·霍格，你带走的不是金币，是整个精灵王庭的命门！",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0026",
    "next": "s_0027"
   },
   {
    "type": "dialogue",
-   "text": "（眼神微凝）\n既然赞同，就乖乖跪下受死，我还能给你留一具全尸。",
+   "text": "（笑意更深，不退反进，往前迈了半步，最近的一排黄金禁卫下意识将长矛又往前送了半寸，矛尖几乎贴到他的喉结，他却连眼皮都没眨一下）",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0027",
    "next": "s_0028"
   },
   {
    "type": "dialogue",
-   "text": "（摇了摇头，嘴角勾起一抹冷冽到令人心悸的弧度）\n我赞同的是\"我太危险\"。可您错在了一件事——您以为今天走进这座大殿的，是一头刚卸完磨的蠢驴；却没想过，我既然敢一个人、不带一兵一卒走进您的三百禁卫阵中，凭的究竟是什么？",
+   "text": "殿下太抬举我了。我一个一百多公斤的胖子，手无寸铁，连精灵最基础的自然亲和力都没有，怎么就捏住千年圣林的命门了？",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0028",
    "next": "s_0029"
   },
   {
    "type": "dialogue",
-   "text": "（指尖微微收紧，魔力开始在翡翠战裙的镂空银枝间悄然汇聚）\n虚张声势！这里是银冠王座殿堂，四壁刻满禁魔与封锁法阵，外面的声音传不进来，里面的传送阵也早已全部切断。黄金禁卫统领洛林是我从小一起长大的死士，这三百人只认银冠血脉！你今天插翅难飞！",
+   "text": "（发出一声极冷的轻嗤，叶形耳饰随着她微微倾身的动作轻轻晃动）",
    "background": "court.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0029",
    "next": "s_0030"
   },
   {
    "type": "dialogue",
-   "text": "（目光缓缓扫过一旁握紧长剑、神色冷峻的黄金禁卫统领洛林，又重新落回艾莉安娜倾国倾城的脸庞上，声音放轻，却像一柄重锤狠狠敲在寂静的大殿里）\n殿下，您在下令放箭或者挥矛之前，我只想好心提醒您一件事。\n艾莉安娜：遗言只准说一句。",
+   "text": "手无寸铁？你以为我不知道昨晚月辉圣殿发生了什么吗？",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0030",
    "next": "s_0031"
   },
   {
    "type": "dialogue",
-   "text": "（微微一笑，眼神锐利得仿佛能剥开一切伪装）\n殿下，您是不是忘了，当初在翡翠露台，您亲手签下那份《银冠复辟密约》的时候……我递给您的那瓶暗红墨水里，到底掺了什么？",
+   "text": "苍白长老会九位长老一夜暴毙，连半点求援信号都没能发出去；高傲得连王室都要礼让三分的月辉大祭司塞勒涅，竟然在圣坛前当众摘下银月圣冠，像一只被驯服的猎犬一样向你低头！",
    "background": "court.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0031",
    "next": "s_0032"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "塞勒涅大祭司那是审时度势，看清了长老会腐朽透顶，选择与新秩序合作。殿下不该为圣殿不再掣肘王权而高兴吗？",
    "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0032",
    "next": "s_0033"
   },
   {
    "type": "dialogue",
-   "text": "第二场（核心高潮）：引爆【暗线契约】与四方反杀",
-   "background": "road.scene_bg",
+   "text": "（声音陡然拔高，带着倾国女皇特有的凌厉威压，回荡在白玉穹顶之下）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0033",
    "next": "s_0034"
   },
   {
    "type": "dialogue",
-   "text": "【场景：银冠王座殿堂。空气仿佛在瞬间凝固，三百名黄金禁卫呼吸骤停。】",
-   "background": "road.scene_bg",
+   "text": "高兴？如果她是向我低头，我会赐她圣林第一权臣的荣光！可她低头的对象是你——一个来历不明的人类胖商人！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0034",
    "next": "s_0035"
   },
   {
    "type": "dialogue",
-   "text": "【画面：艾莉安娜脸色微变，随即以极致的骄傲强行压下那一瞬的悸动，右手高高举起，银冠之上骤然迸发出璀璨的翡翠自然灵光。】",
-   "background": "road.scene_bg",
+   "text": "霍格先生，你把我的圣殿大祭司变成了你的私产，把我的边境补给线攥进了你和维多利亚的商行手里，甚至连王庭外围的暗哨，有一半都在替你那个叫薇拉的女人递消息！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0035",
    "next": "s_0036"
   },
   {
    "type": "dialogue",
-   "text": "（厉声冷喝，声音因杀意而略显尖锐）\n装神弄鬼！那份密约不过是普通的羊皮纸商业协议，我早已让宫廷大法师查验过三遍，上面连半丝诅咒波动都没有！洛林，动手！把他的头颅斩下来，挂在王庭东门示众！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "（微微叹了口气，眼神里流露出几分戏谑的赞许）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0036",
    "next": "s_0037"
   },
   {
    "type": "dialogue",
-   "text": "（黄金禁卫统领，拔出鎏金长剑指向巴伦，暴喝出声）\n遵女皇谕旨！全军听令——格杀叛逆巴伦·霍格！\n【画面：三百名黄金禁卫齐声怒吼，长矛寒光如潮水般向前刺出！就在矛尖距离巴伦厚实的胸膛只剩不到三尺的刹那——】",
-   "background": "road.scene_bg",
-   "speaker": "npc_afafbdbc",
+   "text": "看来殿下流放这几年，确实没白熬。账算得清楚，眼线也比我想象中机灵。不错，这些事，确实都是我做的。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0037",
    "next": "s_0038"
   },
   {
    "type": "dialogue",
-   "text": "（脸上的温和笑意彻底收敛，暗红短发无风自动，眼底闪过一丝深不见底的暗红幽光。他缓缓抬起右手，在胸前轻轻打了一个响指）\n啪。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "（翡翠绿瞳死死锁住巴伦，杀意如实质般倾泻而下）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0038",
    "next": "s_0039"
   },
   {
    "type": "dialogue",
-   "text": "（声音不大，却仿佛带着某种凌驾于凡俗王权之上的绝对律令，重重砸在每个人的灵魂深处）\n宫廷大法师当然查不出来。因为那瓶墨水里掺的不是廉价的黑魔法诅咒，而是用【北境灰印】稀释过的上位契约源血。只要您不背叛契约，它就是您复辟路上的护身符；一旦您对我动了杀心——契约反噬，即刻生效。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "承认了就好。那么你现在应该明白，为什么今天这座殿堂的门合上之后，你就绝不可能活着走出去。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0039",
    "next": "s_0040"
   },
   {
    "type": "dialogue",
-   "text": "（话音未落，高阶之上的艾莉安娜浑身猛地一震！她胸口正中央，镂空银枝翡翠战裙之下骤然浮现出一道暗红荆棘般的灼热印记，刚刚汇聚起来的磅礴翡翠魔力像被一只无形巨手狠狠扼住喉咙，瞬间倒灌溃散！）",
-   "background": "road.scene_bg",
+   "text": "说说看，殿下打算怎么向圣林的贵族们解释，您刚登基第一天，就亲手宰了帮您复辟的头号功臣？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0040",
    "next": "s_0041"
   },
   {
    "type": "dialogue",
-   "text": "（一声压抑不住的闷哼，整个人踉跄着后退半步，右手死死按住剧痛灼烧的胸口，冷白金高盘直发剧烈一颤，额角瞬间渗出细密冷汗）\n呃……！你……你对我做了什么？！我的魔力……怎么全被锁死了？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "（冷冷一笑，绝美的面容上满是帝王式的无情与果决）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0041",
    "next": "s_0042"
   },
   {
    "type": "dialogue",
-   "text": "（双手重新背回身后，周身骤然爆发出一股源自【伪印借势】的冰冷上位者威压，如山岳压顶般横扫整个大殿！冲在最前面的十几名黄金禁卫竟被这股无形气场逼得齐齐闷哼，虎口发麻，长矛生生停在巴伦身前半尺处再也无法寸进）\n殿下，站稳了。这只是第一重礼——我还没用力呢。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "很简单。明日清晨，银冠王庭会向全大陆宣告：人类商贾巴伦·霍格勾结苍白长老会余孽，企图在庆功之夜行刺新任精灵女皇，被忠勇的黄金禁卫当场格杀。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0042",
    "next": "s_0043"
   },
   {
    "type": "dialogue",
-   "text": "（强忍着胸口仿佛被烙铁炙烤般的魔力反噬，翡翠绿瞳因极度的屈辱与震怒而血丝隐现，嘶声怒吼）\n洛林！你们都在发什么呆？！我魔力被封了，但你们三百人的长矛没断！杀了他！只要他死了，这鬼东西就会解除！给我杀！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "至于你在圣林留下的商行、秘银矿、粮食仓库——全部作为叛逆资产收归王室。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0043",
    "next": "s_0044"
   },
   {
    "type": "dialogue",
-   "text": "（脸色惨白，强顶着巴伦那股令人窒息的威压，嘶吼着举剑前冲）\n护驾！不计代价，斩杀此獠——！",
-   "background": "road.scene_bg",
-   "speaker": "npc_afafbdbc",
+   "text": "好一招过河拆桥，顺带还能吃干抹净。殿下这手帝王心术，比您那位软弱的父王高明了不止一筹。只可惜……",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0044",
    "next": "s_0045"
   },
   {
    "type": "dialogue",
-   "text": "（轰隆——！！！）",
-   "background": "road.scene_bg",
+   "text": "可惜什么？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0045",
    "next": "s_0046"
   },
   {
    "type": "dialogue",
-   "text": "【画面：就在洛林脚步刚迈出两步的瞬间，那两扇号称由千年银木铸就、反锁了三重禁魔门栓的王座殿堂大门，竟被一股巨力从外侧轰然撞开！夜风卷着冷冽的杀气倒灌而入，吹得殿内暗红烛火疯狂摇曳。】",
-   "background": "road.scene_bg",
+   "text": "可惜殿下只学会了帝王的狠辣，却还没学会帝王的算计。您真以为，杀了我，维多利亚会乖乖把北境商会的账本交出来？薇拉会束手就擒？塞勒涅会继续帮您安抚圣林的信徒？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0046",
    "next": "s_0047"
   },
   {
    "type": "dialogue",
-   "text": "（一道矫健如黑豹般的暗影在漫天碎木屑中一闪而逝！众人甚至没看清来人的动作，只听“呛啷”一声清越的金属交击，洛林手中的鎏金长剑已被震飞数丈，叮当落地。紧接着，两柄泛着幽蓝寒芒的暗影短刃已精准无误地交叉架在了洛林的咽喉两侧！）",
-   "background": "road.scene_bg",
+   "text": "（神色丝毫未变，仿佛早已胸有成竹）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0047",
    "next": "s_0048"
   },
   {
    "type": "dialogue",
-   "text": "（冷艳如霜的脸庞从洛林身后侧出，暗影皮甲在月光下泛着冷硬的哑光，声音平静得没有一丝波澜）\n统领大人，动一下，你的喉管就会比这扇门先裂成两半。",
-   "background": "road.scene_bg",
-   "speaker": "vera",
+   "text": "一群被你用利益和诡计绑在一起的乌合之众罢了！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0048",
    "next": "s_0049"
   },
   {
    "type": "dialogue",
-   "text": "（浑身僵硬，脖颈皮肤已被冰冷的刃口划出一道细微的血痕，震惊得眼珠几乎凸出）\n暗影禁卫？！不可能！外殿有三百名王室弓箭手和两道秘银哨卡，你们怎么可能无声无息摸到这里？！",
-   "background": "road.scene_bg",
-   "speaker": "npc_afafbdbc",
+   "text": "维多利亚是帝国贵族，她只认活着能给她带来筹码的盟友，你一死，我只需把原本给你的秘银份额分她三成，她立刻就会把你的尸体当成向帝国邀功的投名状！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0049",
    "next": "s_0050"
   },
   {
    "type": "dialogue",
-   "text": "（左手微微一抖，一卷沾着些许灰尘却完好无损的羊皮名册“啪”地一声甩在白玉地板上，正好滑到艾莉安娜脚下的台阶边缘）\n外殿的三百名弓箭手，两个时辰前就已经在营房里睡得像婴儿一样安稳了。至于你那两道秘银哨卡的队长——他们收了霍格先生双倍的抚恤金，很识趣地替我们开了门。",
-   "background": "road.scene_bg",
-   "speaker": "vera",
+   "text": "（挑了挑眉）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0050",
    "next": "s_0051"
   },
   {
    "type": "dialogue",
-   "text": "（死死盯着台阶下那卷摊开的暗影策反名册，上面密密麻麻写着王庭外围十二名中层军官的签名与手印，气得指尖发抖）\n叛徒……！全都是一群拿了银冠俸禄却吃里扒外的叛徒！洛林，别管他们！殿内还有三百黄金禁卫，是我父亲留给我的绝对死士！他们绝不会被收买！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "有意思。那薇拉呢？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0051",
    "next": "s_0052"
   },
   {
    "type": "dialogue",
-   "text": "（微微侧目，看向依旧把长矛指向自己、却已开始阵脚微乱的黄金禁卫方阵，淡定地笑了笑）\n殿下说得没错。黄金禁卫确实忠于王室，收买他们太费钱，也不划算。所以我根本没打算收买他们。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "一个亡命暗影刺客，没了雇主发赏金，拿什么养活她手下那帮见不得光的刀客？至于塞勒涅……（艾莉安娜的眼神闪过一丝森冷的妒意与厌恶）她不过是被你用什么见不得人的邪术胁迫了。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0052",
    "next": "s_0053"
   },
   {
    "type": "dialogue",
-   "text": "（冷笑一声，抓住了最后一根救命稻草）\n那你拿什么挡住三百名死士的冲锋？！薇拉只有几十个刺客，挡不住结阵的黄金禁卫！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "只要你死了，邪术反噬一解，她自然会乖乖滚回月辉圣殿忏悔！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0053",
    "next": "s_0054"
   },
   {
    "type": "dialogue",
-   "text": "（抬眼望向洞开的殿门外，神色从容）\n我不需要刺客去和他们拼命。因为对付虔诚的精灵战士，只需要一句话就够了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "（听完这番滴水不漏的算盘，非但没有半分紧张，反而微微仰起头，发出一阵低沉而浑厚的笑声）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0054",
    "next": "s_0055"
   },
   {
    "type": "dialogue",
-   "text": "（笃、笃、笃——）",
-   "background": "road.scene_bg",
+   "text": "哈哈哈哈……好，说得太好了！殿下，您这一番剖析，简直把人心里的贪婪、怯懦和利益算计拆解得明明白白。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0055",
    "next": "s_0056"
   },
   {
    "type": "dialogue",
-   "text": "【画面：沉稳而圣洁的权杖点地声自殿门外缓缓传来。所有黄金禁卫不由自主地循声回头，随即如遭雷击般齐齐倒抽一口冷气！】",
-   "background": "road.scene_bg",
+   "text": "（眉头微蹙，一种隐隐的不安顺着脊背爬上来，但很快被她骨子里的傲慢压了下去）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0056",
    "next": "s_0057"
   },
   {
    "type": "dialogue",
-   "text": "【画面：塞勒涅缓步步入大殿。她昔日象征着至高无上、不染尘埃的银月圣冠已不见踪影，取而代之的是一袭纯白却绣满暗红荆棘纹饰的全新圣殿大祭司长袍。她绝美的面容冷若冰霜，手中月辉权杖顶端的圣石正散发着幽邃的暗红光晕。】",
-   "background": "road.scene_bg",
+   "text": "死到临头，你还在笑什么？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0057",
    "next": "s_0058"
   },
   {
    "type": "dialogue",
-   "text": "（声音颤抖，手中长矛不自觉地垂低了半分）\n塞……塞勒涅大祭司？！您不是在月辉圣殿主持净化仪式吗……您的圣袍……",
-   "background": "road.scene_bg",
-   "speaker": "npc_5b315b24",
+   "text": "（止住笑声，抬起双手，不紧不慢地鼓起掌来。啪、啪、啪——清脆的掌声在三百禁卫死寂的呼吸声中显得格外刺耳）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0058",
    "next": "s_0059"
   },
   {
    "type": "dialogue",
-   "text": "（目光冷冷扫过满殿举着兵刃的黄金禁卫，最后恭敬而自然地停在巴伦身侧半步之后，高举手中缠绕暗红荆棘光晕的月辉权杖，清冷空灵的声音响彻整座白玉穹顶）\n月辉圣殿第一百零七任大祭司塞勒涅，以千年圣林神权与月神契约起誓，当众宣告——",
-   "background": "road.scene_bg",
-   "speaker": "selene",
+   "text": "我鼓掌，是因为我终于确定，我当初在翡翠露台挑中您，没有看走眼。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0059",
    "next": "s_0060"
   },
   {
    "type": "dialogue",
-   "text": "（脸色彻底煞白，尖声打断）\n塞勒涅！你疯了吗？！你身为精灵圣殿大祭司，竟然穿着刻满暗红荆棘的渎神祭袍，替一个人类商人在王座殿堂里发号施令？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "（冷声喝道）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0060",
    "next": "s_0061"
   },
   {
    "type": "dialogue",
-   "text": "（淡淡地瞥了高阶上的艾莉安娜一眼，眼底没有半分往日的敬畏，只有看透虚妄后的绝对冷静与冷漠）\n渎神？殿下，昨晚是谁在长老会屠刀悬顶时袖手旁观，又是谁亲手替圣殿铲除了腐朽百年的苍白毒瘤？神权只认真正的秩序缔造者，不认忘恩负义的傀儡。",
-   "background": "road.scene_bg",
-   "speaker": "selene",
+   "text": "住口！别用那种居高临下的口气跟我说话！你算什么东西，也配说\"挑中\"银冠王室的唯一继承人？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0061",
    "next": "s_0062"
   },
   {
    "type": "dialogue",
-   "text": "（权杖重重一顿白玉地板，暗红与银白交织的神圣光环轰然扩散，覆盖全场三百禁卫）\n本座以月辉圣殿最高神权敕令：霍格先生乃圣林唯一指定护法神使。凡今日在殿内对霍格先生动刃者，皆为圣林叛逆，剥夺月神祝福，逐出精灵血脉谱系，世代永坠无光荒原！\n【画面：这句话如同一道九天惊雷，狠狠劈在三百名极度信仰月神的黄金禁卫头顶！“当啷！”第一杆长矛坠地。紧接着，如同多米诺骨牌倒塌，“当啷、当啷、当啷——”沉重的兵器坠地声此起彼伏！超过半数黄金禁卫脸色惨白，纷纷扔下长矛，对着塞勒涅与她身前的巴伦单膝跪地！】",
-   "background": "road.scene_bg",
-   "speaker": "selene",
+   "text": "（停下鼓掌，双手背在身后，那股面对千军万马稳如泰山的枭雄气度瞬间舒展开来，竟硬生生压过了九级台阶之上的女皇威仪）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0062",
    "next": "s_0063"
   },
   {
    "type": "dialogue",
-   "text": "（难以置信地看着脚下瞬间崩解的铁壁防线，翡翠绿瞳剧烈震颤，声音几乎撕裂）\n不……你们不能跪！我是银冠血脉！我是你们的女皇！给我把武器捡起来！塞勒涅已经被邪术控制了，她说的话不算数！\n（啪、啪、啪。）\n【画面：一阵清脆而极具讥讽意味的高跟鞋敲击声，从殿门外不疾不徐地响起。维多利亚身着裁剪凌厉的帝国北境铁血权贵礼服，披着暗金刺绣黑貂披风，面带一抹冰冷而高傲的笑意走了进来。她手里没有拿任何武器，只优雅地夹着两份盖满赤金火漆印章的厚重卷轴。】",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "殿下，别急着动怒。您刚才说，人类商人帮您复辟的使命结束了，我太危险，活着的我对精灵王国是祸害——这句话，其实我很赞同。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0063",
    "next": "s_0064"
   },
   {
    "type": "dialogue",
-   "text": "（停在塞勒涅另一侧，与薇拉、塞勒涅隐隐呈半弧形护在巴伦左右，抬起冷艳的眉眼望向高台之上摇摇欲坠的艾莉安娜）\n女皇陛下，省省力气吧。就算他们现在全都不信月神，把长矛重新捡起来，您也养不起这三百号人哪怕三天。",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
+   "text": "（眼神微凝）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0064",
    "next": "s_0065"
   },
   {
    "type": "dialogue",
-   "text": "（死死盯着维多利亚，呼吸急促，胸口暗红契约印记的灼痛让她几乎站立不稳）\n维多利亚！我刚才就说过，只要巴伦一死，圣林东境的秘银矿份额我分你三成！你身为帝国北境伯爵继承人，何必替一个毫无根基的胖商人卖命？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "既然赞同，就乖乖跪下受死，我还能给你留一具全尸。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0065",
    "next": "s_0066"
   },
   {
    "type": "dialogue",
-   "text": "（像是听见了今年最好笑的笑话，轻笑一声，随手将左手那份盖着帝国双头鹰红印的卷轴展开在半空）\n三成秘银矿？殿下，您是不是在流放地待太久，连帝国北境现在的行情都不知道了？",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
+   "text": "（摇了摇头，嘴角勾起一抹冷冽到令人心悸的弧度）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0066",
    "next": "s_0067"
   },
   {
    "type": "dialogue",
-   "text": "（语气骤然转冷，字字如刀，精准剖开精灵王庭最致命的软肋）\n第一，您脚下这座银冠王庭，以及外面整个圣林三座主城，过去三个月的军饷、冬粮、箭矢和附魔矿石，全部是从我名下的北境铁鹰商会赊账调拨的。而您猜猜，现在握着这份总计四百二十万金币抵押债权的唯一债主是谁？",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
+   "text": "我赞同的是\"我太危险\"。可您错在了一件事——您以为今天走进这座大殿的，是一头刚卸完磨的蠢驴；却没想过，我既然敢一个人、不带一兵一卒走进您的三百禁卫阵中，凭的究竟是什么？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0067",
    "next": "s_0068"
   },
   {
    "type": "dialogue",
-   "text": "（嘴唇微颤，说不出话来）\n……",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "（指尖微微收紧，魔力开始在翡翠战裙的镂空银枝间悄然汇聚）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0068",
    "next": "s_0069"
   },
   {
    "type": "dialogue",
-   "text": "（又举起右手那份镶嵌着矮人铁炉堡精钢徽记的厚重契约）\n第二，矮人铁炉堡长老会前天刚签署了排他性锻造与粮道协议——从今往后，没有霍格先生亲笔签署的暗红印信，一粒麦子、一根铁箭都不会越过圣林北境关口！不仅如此，我手里这份帝国北境第三军团的边境驻防调令，只要我签个字，两万名帝国重骑兵明天清晨就能把圣林西境的商道封得水泄不通！",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
+   "text": "虚张声势！这里是银冠王座殿堂，四壁刻满禁魔与封锁法阵，外面的声音传不进来，里面的传送阵也早已全部切断。黄金禁卫统领洛林是我从小一起长大的死士，这三百人只认银冠血脉！你今天插翅难飞！",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0069",
    "next": "s_0070"
   },
   {
    "type": "dialogue",
-   "text": "（合上卷轴，冷笑连连，眼神里透出对巴伦毫不掩饰的敬服与骄傲）\n您拿区区三成还没挖出来的秘银矿，就想让我背叛已经把整个北境经济与军事命脉握在手心的巴伦？殿下，您不是高傲，您是天真得可笑。",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
+   "text": "（目光缓缓扫过一旁握紧长剑、神色冷峻的黄金禁卫统领洛林，又重新落回艾莉安娜倾国倾城的脸庞上，声音放轻，却像一柄重锤狠狠敲在寂静的大殿里）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0070",
    "next": "s_0071"
   },
   {
    "type": "dialogue",
-   "text": "（整座宏伟的白玉王座殿堂陷入了死一般的寂静。唯有冰冷的月光从三十米高的穹顶倾泻而下，照在孤零零立于九级白玉高阶之上的艾莉安娜身上。）",
-   "background": "road.scene_bg",
+   "text": "殿下，您在下令放箭或者挥矛之前，我只想好心提醒您一件事。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0071",
    "next": "s_0072"
   },
   {
    "type": "dialogue",
-   "text": "（三息之前，她还是高高在上、手握生杀大权、视巴伦为瓮中之鳖的倾国女皇；三息之后，她魔力被锁、亲卫缴械、神权倒戈、粮饷断绝，从高傲的猎手彻底沦为了被四面锁死的孤王！）",
-   "background": "road.scene_bg",
+   "text": "遗言只准说一句。",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0072",
    "next": "s_0073"
   },
   {
    "type": "dialogue",
-   "text": "（修长的手指死死攥紧黄金王座冰冷的扶手，指节因为过度用力而泛白。她那双一向锐利、不可一世的翡翠绿瞳剧烈震颤着，死死盯着下方那个始终面色平静、连衣角都不曾凌乱的暗红短发胖男人，声音第一次失去了高高在上的底气，带着一丝难以置信的颤抖）\n你……你从什么时候开始算计这一天的……？从月辉圣殿？还是从进入圣林的第一天？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
+   "text": "（微微一笑，眼神锐利得仿佛能剥开一切伪装）",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0073",
    "next": "s_0074"
   },
   {
    "type": "dialogue",
-   "text": "（缓缓抬起头，迎着她震惊而破碎的视线，神色淡然得仿佛只是下完了一盘早已注定胜负的棋）\n不，殿下。从您在翡翠露台，用那种看一只肥硕钱袋的眼神打量我，并接过我递出的暗红鹅毛笔的那一刻起——这盘棋的终局，就已经写好了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "text": "殿下，您是不是忘了，当初在翡翠露台，您亲手签下那份《银冠复辟密约》的时候……我递给您的那瓶暗红墨水里，到底掺了什么？",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0074",
    "next": "s_0075"
   },
   {
    "type": "dialogue",
    "text": "________________",
-   "background": "road.scene_bg",
+   "background": "court.scene_bg",
+   "presentation": "narration",
    "id": "s_0075",
    "next": "s_0076"
   },
   {
    "type": "dialogue",
-   "text": "第三场（核心三线分支）：粉碎傲慢与公主彻底折服",
+   "text": "第二场（核心高潮）：引爆【暗线契约】与四方反杀",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0076",
    "next": "s_0077"
   },
   {
    "type": "dialogue",
-   "text": "【场景：银冠王座殿堂·九级白玉高阶。】",
+   "text": "【场景：银冠王座殿堂。空气仿佛在瞬间凝固，三百名黄金禁卫呼吸骤停。】",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0077",
    "next": "s_0078"
   },
   {
    "type": "dialogue",
-   "text": "【画面：满殿死寂。三百名黄金禁卫单膝跪地垂首，连呼吸都不敢发出半点声响；薇拉收起半寸锋芒却依旧锁死洛林；塞勒涅与维多利亚并肩立于高阶之下，静静仰望。】",
+   "text": "【画面：艾莉安娜脸色微变，随即以极致的骄傲强行压下那一瞬的悸动，右手高高举起，银冠之上骤然迸发出璀璨的翡翠自然灵光。】",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0078",
    "next": "s_0079"
   },
   {
    "type": "dialogue",
-   "text": "（嗒、嗒、嗒——）",
+   "text": "（厉声冷喝，声音因杀意而略显尖锐）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0079",
    "next": "s_0080"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦一步一步，踩着沉稳而厚重的步伐踏上九级白玉台阶。一百多公斤的雄浑身躯每向上一步，都仿佛有一座无形的山岳向王座碾压而来。他没有看跪地的禁卫，暗红短发下那双深邃冷静的眼眸，从头到尾只锁在艾莉安娜一人身上。）",
+   "text": "装神弄鬼！那份密约不过是普通的羊皮纸商业协议，我早已让宫廷大法师查验过三遍，上面连半丝诅咒波动都没有！洛林，动手！把他的头颅斩下来，挂在王庭东门示众！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0080",
    "next": "s_0081"
   },
   {
    "type": "dialogue",
-   "text": "（九级台阶走完。巴伦稳稳停在黄金王座前，与艾莉安娜相距不过两步。高大厚实的阴影瞬间将这位倾国倾城的精灵公主完全笼罩。）",
+   "text": "（黄金禁卫统领，拔出鎏金长剑指向巴伦，暴喝出声）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0081",
    "next": "s_0082"
   },
   {
    "type": "dialogue",
-   "text": "（艾莉安娜下意识想后退，脚跟却撞在了黄金王座冰冷的底座上，胸口契约反噬再一次剧烈抽痛。她身形一晃，冷白金高盘直发微微松散，垂落一缕银辉般的发丝，头顶那顶象征千年王权的银冠王冠随之歪斜，眼看就要从她发顶滑落坠地——）",
+   "text": "遵女皇谕旨！全军听令——格杀叛逆巴伦·霍格！\n【画面：三百名黄金禁卫齐声怒吼，长矛寒光如潮水般向前刺出！就在矛尖距离巴伦厚实的胸膛只剩不到三尺的刹那——】",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0082",
    "next": "s_0083"
   },
   {
    "type": "dialogue",
-   "text": "（一只宽厚、温暖却带着不容抗拒力量的手掌稳稳探出，不偏不倚，轻轻按住了那顶险些坠落的银冠王冠。）",
+   "text": "（脸上的温和笑意彻底收敛，暗红短发无风自动，眼底闪过一丝深不见底的暗红幽光。他缓缓抬起右手，在胸前轻轻打了一个响指）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0083",
    "next": "s_0084"
   },
   {
    "type": "dialogue",
-   "text": "（呼吸骤然一滞，翡翠绿瞳骤然睁大，盯着近在咫尺的巴伦，嘴唇倔强地抿紧）\n别碰我的王冠！要杀就杀，银冠王室的继承人，宁可死在王座上，也绝不接受人类商人的施舍和羞辱！",
+   "text": "啪。",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0084",
    "next": "s_0085"
   },
   {
    "type": "dialogue",
-   "text": "（手掌稳稳按在银冠边缘，没有急着拿开，也没有施加多余的力道，只是平静地俯视着她那张倔强而绝美的脸庞）\n杀你？殿下，如果我想杀你，刚才那个响指就可以直接引爆契约源血，把你的心脉烧成灰烬。我走上这九级台阶，不是来取你性命的，而是来教你怎么做一名真正的女皇。",
+   "text": "（声音不大，却仿佛带着某种凌驾于凡俗王权之上的绝对律令，重重砸在每个人的灵魂深处）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0085",
    "next": "s_0086"
   },
   {
    "type": "dialogue",
-   "text": "- 选项A：【王者压制·人前女皇人后臣服】——以绝对的枭雄格局与掀翻幕后执棋者的吞天野心，从认知维度彻底碾碎她的狭隘傲慢（适用：枭雄霸道线 / 己方掌控全局气势）。",
+   "text": "宫廷大法师当然查不出来。因为那瓶墨水里掺的不是廉价的黑魔法诅咒，而是用【北境灰印】稀释过的上位契约源血。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0086",
    "next": "s_0087"
   },
   {
    "type": "dialogue",
-   "text": "- 选项B：【拆穿软肋·以势锁心】——激活前置核心能力【低语窥心】，剥开她高傲外壳下流放孤立与恐惧失控的真实灵魂，以掌控与庇护并存的铁腕锁心（适用：拥有【低语窥心】能力 / 心理博弈线）。",
+   "text": "只要您不背叛契约，它就是您复辟路上的护身符；一旦您对我动了杀心——契约反噬，即刻生效。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0087",
    "next": "s_0088"
   },
   {
    "type": "dialogue",
-   "text": "- 选项C：【当场赐冠·棋手格局】——反其道而行之，亲手正冠并主动松开契约一重束缚，以“你随时可以再杀我”的恐怖自信，直接击穿她最后的心理防线（适用：顶配棋手自信线 / 高好感潜在慕强倾向）。】",
+   "text": "（话音未落，高阶之上的艾莉安娜浑身猛地一震！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0088",
    "next": "s_0089"
   },
   {
    "type": "dialogue",
+   "text": "她胸口正中央，镂空银枝翡翠战裙之下骤然浮现出一道暗红荆棘般的灼热印记，刚刚汇聚起来的磅礴翡翠魔力像被一只无形巨手狠狠扼住喉咙，瞬间倒灌溃散！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0089",
+   "next": "s_0090"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一声压抑不住的闷哼，整个人踉跄着后退半步，右手死死按住剧痛灼烧的胸口，冷白金高盘直发剧烈一颤，额角瞬间渗出细密冷汗）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0090",
+   "next": "s_0091"
+  },
+  {
+   "type": "dialogue",
+   "text": "呃……！你……你对我做了什么？！我的魔力……怎么全被锁死了？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0091",
+   "next": "s_0092"
+  },
+  {
+   "type": "dialogue",
+   "text": "（双手重新背回身后，周身骤然爆发出一股源自【伪印借势】的冰冷上位者威压，如山岳压顶般横扫整个大殿！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0092",
+   "next": "s_0093"
+  },
+  {
+   "type": "dialogue",
+   "text": "冲在最前面的十几名黄金禁卫竟被这股无形气场逼得齐齐闷哼，虎口发麻，长矛生生停在巴伦身前半尺处再也无法寸进）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0093",
+   "next": "s_0094"
+  },
+  {
+   "type": "dialogue",
+   "text": "殿下，站稳了。这只是第一重礼——我还没用力呢。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0094",
+   "next": "s_0095"
+  },
+  {
+   "type": "dialogue",
+   "text": "（强忍着胸口仿佛被烙铁炙烤般的魔力反噬，翡翠绿瞳因极度的屈辱与震怒而血丝隐现，嘶声怒吼）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0095",
+   "next": "s_0096"
+  },
+  {
+   "type": "dialogue",
+   "text": "洛林！你们都在发什么呆？！我魔力被封了，但你们三百人的长矛没断！杀了他！只要他死了，这鬼东西就会解除！给我杀！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0096",
+   "next": "s_0097"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色惨白，强顶着巴伦那股令人窒息的威压，嘶吼着举剑前冲）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0097",
+   "next": "s_0098"
+  },
+  {
+   "type": "dialogue",
+   "text": "护驾！不计代价，斩杀此獠——！\n（轰隆——！！！）\n【画面：就在洛林脚步刚迈出两步的瞬间，那两扇号称由千年银木铸就、反锁了三重禁魔门栓的王座殿堂大门，竟被一股巨力从外侧轰然撞开！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0098",
+   "next": "s_0099"
+  },
+  {
+   "type": "dialogue",
+   "text": "夜风卷着冷冽的杀气倒灌而入，吹得殿内暗红烛火疯狂摇曳。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0099",
+   "next": "s_0100"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一道矫健如黑豹般的暗影在漫天碎木屑中一闪而逝！众人甚至没看清来人的动作，只听“呛啷”一声清越的金属交击，洛林手中的鎏金长剑已被震飞数丈，叮当落地。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0100",
+   "next": "s_0101"
+  },
+  {
+   "type": "dialogue",
+   "text": "紧接着，两柄泛着幽蓝寒芒的暗影短刃已精准无误地交叉架在了洛林的咽喉两侧！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0101",
+   "next": "s_0102"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷艳如霜的脸庞从洛林身后侧出，暗影皮甲在月光下泛着冷硬的哑光，声音平静得没有一丝波澜）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0102",
+   "next": "s_0103"
+  },
+  {
+   "type": "dialogue",
+   "text": "统领大人，动一下，你的喉管就会比这扇门先裂成两半。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0103",
+   "next": "s_0104"
+  },
+  {
+   "type": "dialogue",
+   "text": "（浑身僵硬，脖颈皮肤已被冰冷的刃口划出一道细微的血痕，震惊得眼珠几乎凸出）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0104",
+   "next": "s_0105"
+  },
+  {
+   "type": "dialogue",
+   "text": "暗影禁卫？！不可能！外殿有三百名王室弓箭手和两道秘银哨卡，你们怎么可能无声无息摸到这里？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0105",
+   "next": "s_0106"
+  },
+  {
+   "type": "dialogue",
+   "text": "（左手微微一抖，一卷沾着些许灰尘却完好无损的羊皮名册“啪”地一声甩在白玉地板上，正好滑到艾莉安娜脚下的台阶边缘）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0106",
+   "next": "s_0107"
+  },
+  {
+   "type": "dialogue",
+   "text": "外殿的三百名弓箭手，两个时辰前就已经在营房里睡得像婴儿一样安稳了。至于你那两道秘银哨卡的队长——他们收了霍格先生双倍的抚恤金，很识趣地替我们开了门。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0107",
+   "next": "s_0108"
+  },
+  {
+   "type": "dialogue",
+   "text": "（死死盯着台阶下那卷摊开的暗影策反名册，上面密密麻麻写着王庭外围十二名中层军官的签名与手印，气得指尖发抖）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0108",
+   "next": "s_0109"
+  },
+  {
+   "type": "dialogue",
+   "text": "叛徒……！全都是一群拿了银冠俸禄却吃里扒外的叛徒！洛林，别管他们！殿内还有三百黄金禁卫，是我父亲留给我的绝对死士！他们绝不会被收买！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0109",
+   "next": "s_0110"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微侧目，看向依旧把长矛指向自己、却已开始阵脚微乱的黄金禁卫方阵，淡定地笑了笑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0110",
+   "next": "s_0111"
+  },
+  {
+   "type": "dialogue",
+   "text": "殿下说得没错。黄金禁卫确实忠于王室，收买他们太费钱，也不划算。所以我根本没打算收买他们。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0111",
+   "next": "s_0112"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷笑一声，抓住了最后一根救命稻草）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0112",
+   "next": "s_0113"
+  },
+  {
+   "type": "dialogue",
+   "text": "那你拿什么挡住三百名死士的冲锋？！薇拉只有几十个刺客，挡不住结阵的黄金禁卫！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0113",
+   "next": "s_0114"
+  },
+  {
+   "type": "dialogue",
+   "text": "（抬眼望向洞开的殿门外，神色从容）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0114",
+   "next": "s_0115"
+  },
+  {
+   "type": "dialogue",
+   "text": "我不需要刺客去和他们拼命。因为对付虔诚的精灵战士，只需要一句话就够了。\n（笃、笃、笃——）\n【画面：沉稳而圣洁的权杖点地声自殿门外缓缓传来。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0115",
+   "next": "s_0116"
+  },
+  {
+   "type": "dialogue",
+   "text": "所有黄金禁卫不由自主地循声回头，随即如遭雷击般齐齐倒抽一口冷气！】\n【画面：塞勒涅缓步步入大殿。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0116",
+   "next": "s_0117"
+  },
+  {
+   "type": "dialogue",
+   "text": "她昔日象征着至高无上、不染尘埃的银月圣冠已不见踪影，取而代之的是一袭纯白却绣满暗红荆棘纹饰的全新圣殿大祭司长袍。她绝美的面容冷若冰霜，手中月辉权杖顶端的圣石正散发着幽邃的暗红光晕。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0117",
+   "next": "s_0118"
+  },
+  {
+   "type": "dialogue",
+   "text": "】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0118",
+   "next": "s_0119"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音颤抖，手中长矛不自觉地垂低了半分）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0119",
+   "next": "s_0120"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞……塞勒涅大祭司？！您不是在月辉圣殿主持净化仪式吗……您的圣袍……",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0120",
+   "next": "s_0121"
+  },
+  {
+   "type": "dialogue",
+   "text": "（目光冷冷扫过满殿举着兵刃的黄金禁卫，最后恭敬而自然地停在巴伦身侧半步之后，高举手中缠绕暗红荆棘光晕的月辉权杖，清冷空灵的声音响彻整座白玉穹顶）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0121",
+   "next": "s_0122"
+  },
+  {
+   "type": "dialogue",
+   "text": "月辉圣殿第一百零七任大祭司塞勒涅，以千年圣林神权与月神契约起誓，当众宣告——",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0122",
+   "next": "s_0123"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色彻底煞白，尖声打断）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0123",
+   "next": "s_0124"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞勒涅！你疯了吗？！你身为精灵圣殿大祭司，竟然穿着刻满暗红荆棘的渎神祭袍，替一个人类商人在王座殿堂里发号施令？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0124",
+   "next": "s_0125"
+  },
+  {
+   "type": "dialogue",
+   "text": "（淡淡地瞥了高阶上的艾莉安娜一眼，眼底没有半分往日的敬畏，只有看透虚妄后的绝对冷静与冷漠）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0125",
+   "next": "s_0126"
+  },
+  {
+   "type": "dialogue",
+   "text": "渎神？殿下，昨晚是谁在长老会屠刀悬顶时袖手旁观，又是谁亲手替圣殿铲除了腐朽百年的苍白毒瘤？神权只认真正的秩序缔造者，不认忘恩负义的傀儡。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0126",
+   "next": "s_0127"
+  },
+  {
+   "type": "dialogue",
+   "text": "（权杖重重一顿白玉地板，暗红与银白交织的神圣光环轰然扩散，覆盖全场三百禁卫）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0127",
+   "next": "s_0128"
+  },
+  {
+   "type": "dialogue",
+   "text": "本座以月辉圣殿最高神权敕令：霍格先生乃圣林唯一指定护法神使。凡今日在殿内对霍格先生动刃者，皆为圣林叛逆，剥夺月神祝福，逐出精灵血脉谱系，世代永坠无光荒原！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0128",
+   "next": "s_0129"
+  },
+  {
+   "type": "dialogue",
+   "text": "\n【画面：这句话如同一道九天惊雷，狠狠劈在三百名极度信仰月神的黄金禁卫头顶！“当啷！”第一杆长矛坠地。紧接着，如同多米诺骨牌倒塌，“当啷、当啷、当啷——”沉重的兵器坠地声此起彼伏！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0129",
+   "next": "s_0130"
+  },
+  {
+   "type": "dialogue",
+   "text": "超过半数黄金禁卫脸色惨白，纷纷扔下长矛，对着塞勒涅与她身前的巴伦单膝跪地！】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0130",
+   "next": "s_0131"
+  },
+  {
+   "type": "dialogue",
+   "text": "（难以置信地看着脚下瞬间崩解的铁壁防线，翡翠绿瞳剧烈震颤，声音几乎撕裂）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0131",
+   "next": "s_0132"
+  },
+  {
+   "type": "dialogue",
+   "text": "不……你们不能跪！我是银冠血脉！我是你们的女皇！给我把武器捡起来！塞勒涅已经被邪术控制了，她说的话不算数！\n（啪、啪、啪。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0132",
+   "next": "s_0133"
+  },
+  {
+   "type": "dialogue",
+   "text": "）\n【画面：一阵清脆而极具讥讽意味的高跟鞋敲击声，从殿门外不疾不徐地响起。维多利亚身着裁剪凌厉的帝国北境铁血权贵礼服，披着暗金刺绣黑貂披风，面带一抹冰冷而高傲的笑意走了进来。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0133",
+   "next": "s_0134"
+  },
+  {
+   "type": "dialogue",
+   "text": "她手里没有拿任何武器，只优雅地夹着两份盖满赤金火漆印章的厚重卷轴。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0134",
+   "next": "s_0135"
+  },
+  {
+   "type": "dialogue",
+   "text": "（停在塞勒涅另一侧，与薇拉、塞勒涅隐隐呈半弧形护在巴伦左右，抬起冷艳的眉眼望向高台之上摇摇欲坠的艾莉安娜）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0135",
+   "next": "s_0136"
+  },
+  {
+   "type": "dialogue",
+   "text": "女皇陛下，省省力气吧。就算他们现在全都不信月神，把长矛重新捡起来，您也养不起这三百号人哪怕三天。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0136",
+   "next": "s_0137"
+  },
+  {
+   "type": "dialogue",
+   "text": "（死死盯着维多利亚，呼吸急促，胸口暗红契约印记的灼痛让她几乎站立不稳）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0137",
+   "next": "s_0138"
+  },
+  {
+   "type": "dialogue",
+   "text": "维多利亚！我刚才就说过，只要巴伦一死，圣林东境的秘银矿份额我分你三成！你身为帝国北境伯爵继承人，何必替一个毫无根基的胖商人卖命？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0138",
+   "next": "s_0139"
+  },
+  {
+   "type": "dialogue",
+   "text": "（像是听见了今年最好笑的笑话，轻笑一声，随手将左手那份盖着帝国双头鹰红印的卷轴展开在半空）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0139",
+   "next": "s_0140"
+  },
+  {
+   "type": "dialogue",
+   "text": "三成秘银矿？殿下，您是不是在流放地待太久，连帝国北境现在的行情都不知道了？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0140",
+   "next": "s_0141"
+  },
+  {
+   "type": "dialogue",
+   "text": "（语气骤然转冷，字字如刀，精准剖开精灵王庭最致命的软肋）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0141",
+   "next": "s_0142"
+  },
+  {
+   "type": "dialogue",
+   "text": "第一，您脚下这座银冠王庭，以及外面整个圣林三座主城，过去三个月的军饷、冬粮、箭矢和附魔矿石，全部是从我名下的北境铁鹰商会赊账调拨的。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0142",
+   "next": "s_0143"
+  },
+  {
+   "type": "dialogue",
+   "text": "而您猜猜，现在握着这份总计四百二十万金币抵押债权的唯一债主是谁？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0143",
+   "next": "s_0144"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴唇微颤，说不出话来）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0144",
+   "next": "s_0145"
+  },
+  {
+   "type": "dialogue",
+   "text": "……",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0145",
+   "next": "s_0146"
+  },
+  {
+   "type": "dialogue",
+   "text": "（又举起右手那份镶嵌着矮人铁炉堡精钢徽记的厚重契约）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0146",
+   "next": "s_0147"
+  },
+  {
+   "type": "dialogue",
+   "text": "第二，矮人铁炉堡长老会前天刚签署了排他性锻造与粮道协议——从今往后，没有霍格先生亲笔签署的暗红印信，一粒麦子、一根铁箭都不会越过圣林北境关口！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0147",
+   "next": "s_0148"
+  },
+  {
+   "type": "dialogue",
+   "text": "不仅如此，我手里这份帝国北境第三军团的边境驻防调令，只要我签个字，两万名帝国重骑兵明天清晨就能把圣林西境的商道封得水泄不通！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0148",
+   "next": "s_0149"
+  },
+  {
+   "type": "dialogue",
+   "text": "（合上卷轴，冷笑连连，眼神里透出对巴伦毫不掩饰的敬服与骄傲）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0149",
+   "next": "s_0150"
+  },
+  {
+   "type": "dialogue",
+   "text": "您拿区区三成还没挖出来的秘银矿，就想让我背叛已经把整个北境经济与军事命脉握在手心的巴伦？殿下，您不是高傲，您是天真得可笑。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0150",
+   "next": "s_0151"
+  },
+  {
+   "type": "dialogue",
+   "text": "（整座宏伟的白玉王座殿堂陷入了死一般的寂静。唯有冰冷的月光从三十米高的穹顶倾泻而下，照在孤零零立于九级白玉高阶之上的艾莉安娜身上。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0151",
+   "next": "s_0152"
+  },
+  {
+   "type": "dialogue",
+   "text": "（三息之前，她还是高高在上、手握生杀大权、视巴伦为瓮中之鳖的倾国女皇；三息之后，她魔力被锁、亲卫缴械、神权倒戈、粮饷断绝，从高傲的猎手彻底沦为了被四面锁死的孤王！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0152",
+   "next": "s_0153"
+  },
+  {
+   "type": "dialogue",
+   "text": "（修长的手指死死攥紧黄金王座冰冷的扶手，指节因为过度用力而泛白。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0153",
+   "next": "s_0154"
+  },
+  {
+   "type": "dialogue",
+   "text": "她那双一向锐利、不可一世的翡翠绿瞳剧烈震颤着，死死盯着下方那个始终面色平静、连衣角都不曾凌乱的暗红短发胖男人，声音第一次失去了高高在上的底气，带着一丝难以置信的颤抖）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0154",
+   "next": "s_0155"
+  },
+  {
+   "type": "dialogue",
+   "text": "你……你从什么时候开始算计这一天的……？从月辉圣殿？还是从进入圣林的第一天？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0155",
+   "next": "s_0156"
+  },
+  {
+   "type": "dialogue",
+   "text": "（缓缓抬起头，迎着她震惊而破碎的视线，神色淡然得仿佛只是下完了一盘早已注定胜负的棋）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0156",
+   "next": "s_0157"
+  },
+  {
+   "type": "dialogue",
+   "text": "不，殿下。从您在翡翠露台，用那种看一只肥硕钱袋的眼神打量我，并接过我递出的暗红鹅毛笔的那一刻起——这盘棋的终局，就已经写好了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0157",
+   "next": "s_0158"
+  },
+  {
+   "type": "dialogue",
    "text": "________________",
    "background": "road.scene_bg",
-   "id": "s_0089",
-   "next": "s_0091"
+   "presentation": "narration",
+   "id": "s_0158",
+   "next": "s_0159"
+  },
+  {
+   "type": "dialogue",
+   "text": "第三场（核心三线分支）：粉碎傲慢与公主彻底折服",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0159",
+   "next": "s_0160"
+  },
+  {
+   "type": "dialogue",
+   "text": "【场景：银冠王座殿堂·九级白玉高阶。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0160",
+   "next": "s_0161"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：满殿死寂。三百名黄金禁卫单膝跪地垂首，连呼吸都不敢发出半点声响；薇拉收起半寸锋芒却依旧锁死洛林；塞勒涅与维多利亚并肩立于高阶之下，静静仰望。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0161",
+   "next": "s_0162"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嗒、嗒、嗒——）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0162",
+   "next": "s_0163"
+  },
+  {
+   "type": "dialogue",
+   "text": "（巴伦一步一步，踩着沉稳而厚重的步伐踏上九级白玉台阶。一百多公斤的雄浑身躯每向上一步，都仿佛有一座无形的山岳向王座碾压而来。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0163",
+   "next": "s_0164"
+  },
+  {
+   "type": "dialogue",
+   "text": "他没有看跪地的禁卫，暗红短发下那双深邃冷静的眼眸，从头到尾只锁在艾莉安娜一人身上。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0164",
+   "next": "s_0165"
+  },
+  {
+   "type": "dialogue",
+   "text": "（九级台阶走完。巴伦稳稳停在黄金王座前，与艾莉安娜相距不过两步。高大厚实的阴影瞬间将这位倾国倾城的精灵公主完全笼罩。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0165",
+   "next": "s_0166"
+  },
+  {
+   "type": "dialogue",
+   "text": "（艾莉安娜下意识想后退，脚跟却撞在了黄金王座冰冷的底座上，胸口契约反噬再一次剧烈抽痛。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0166",
+   "next": "s_0167"
+  },
+  {
+   "type": "dialogue",
+   "text": "她身形一晃，冷白金高盘直发微微松散，垂落一缕银辉般的发丝，头顶那顶象征千年王权的银冠王冠随之歪斜，眼看就要从她发顶滑落坠地——）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0167",
+   "next": "s_0168"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一只宽厚、温暖却带着不容抗拒力量的手掌稳稳探出，不偏不倚，轻轻按住了那顶险些坠落的银冠王冠。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0168",
+   "next": "s_0169"
+  },
+  {
+   "type": "dialogue",
+   "text": "（呼吸骤然一滞，翡翠绿瞳骤然睁大，盯着近在咫尺的巴伦，嘴唇倔强地抿紧）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0169",
+   "next": "s_0170"
+  },
+  {
+   "type": "dialogue",
+   "text": "别碰我的王冠！要杀就杀，银冠王室的继承人，宁可死在王座上，也绝不接受人类商人的施舍和羞辱！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0170",
+   "next": "s_0171"
+  },
+  {
+   "type": "dialogue",
+   "text": "（手掌稳稳按在银冠边缘，没有急着拿开，也没有施加多余的力道，只是平静地俯视着她那张倔强而绝美的脸庞）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0171",
+   "next": "s_0172"
+  },
+  {
+   "type": "dialogue",
+   "text": "杀你？殿下，如果我想杀你，刚才那个响指就可以直接引爆契约源血，把你的心脉烧成灰烬。我走上这九级台阶，不是来取你性命的，而是来教你怎么做一名真正的女皇。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0172",
+   "next": "s_0173"
+  },
+  {
+   "type": "dialogue",
+   "text": "- 选项A：【王者压制·人前女皇人后臣服】——以绝对的枭雄格局与掀翻幕后执棋者的吞天野心，从认知维度彻底碾碎她的狭隘傲慢（适用：枭雄霸道线 / 己方掌控全局气势）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0173",
+   "next": "s_0174"
+  },
+  {
+   "type": "dialogue",
+   "text": "- 选项B：【拆穿软肋·以势锁心】——激活前置核心能力【低语窥心】，剥开她高傲外壳下流放孤立与恐惧失控的真实灵魂，以掌控与庇护并存的铁腕锁心（适用：拥有【低语窥心】能力 / 心理博",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0174",
+   "next": "s_0175"
+  },
+  {
+   "type": "dialogue",
+   "text": "弈线）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0175",
+   "next": "s_0176"
+  },
+  {
+   "type": "dialogue",
+   "text": "- 选项C：【当场赐冠·棋手格局】——反其道而行之，亲手正冠并主动松开契约一重束缚，以“你随时可以再杀我”的恐怖自信，直接击穿她最后的心理防线（适用：顶配棋手自信线 / 高好感潜在",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0176",
+   "next": "s_0177"
+  },
+  {
+   "type": "dialogue",
+   "text": "慕强倾向）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0177",
+   "next": "s_0178"
+  },
+  {
+   "type": "dialogue",
+   "text": "】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0178",
+   "next": "s_0179"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0179",
+   "next": "s_0181"
   },
   {
    "type": "dialogue",
@@ -694,1350 +1447,2679 @@
    "background": "road.scene_bg",
    "choices": [
     {
-     "id": "opt_110_a",
+     "id": "opt_222_a",
      "text": "分支A：王者压制·人前女皇人后臣服",
-     "next": "s_0092"
+     "next": "s_0182"
     },
     {
-     "id": "opt_128_b",
+     "id": "opt_262_b",
      "text": "分支B：拆穿软肋·以势锁心",
-     "next": "s_0111"
+     "next": "s_0223"
     },
     {
-     "id": "opt_170_c",
+     "id": "opt_350_c",
      "text": "分支C：当场赐冠·棋手格局",
-     "next": "s_0129"
+     "next": "s_0263"
     }
    ],
-   "id": "s_0091"
+   "id": "s_0181"
   },
   {
    "type": "dialogue",
-   "text": "（手掌微微向下轻压，冰冷的银冠紧贴艾莉安娜的发顶，声音低沉而冷酷，唯有两人能清晰听见）\n殿下，你知道你今天输在哪里吗？不是输在禁卫不够忠心，也不是输在我留了暗手——你是输在你的眼界，太窄、太小了。",
+   "text": "（手掌微微向下轻压，冰冷的银冠紧贴艾莉安娜的发顶，声音低沉而冷酷，唯有两人能清晰听见）",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0092",
-   "next": "s_0093",
-   "effects": [
-    {
-     "kind": "flag",
-     "flag": "c_91_a",
-     "value": true
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "text": "（咬紧银牙，叶形耳饰微颤，翡翠绿瞳里烧着不甘的烈火）\n眼界窄？我筹谋五年，从流放之地杀回银冠王庭，一举覆灭把持朝政三百年的苍白长老会！整个精灵王国千年的权柄都在我眼前，你凭什么说我眼界窄？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0093",
-   "next": "s_0094"
-  },
-  {
-   "type": "dialogue",
-   "text": "（发出一声极轻的冷笑，目光越过她，仿佛穿透了三十米高的白玉穹顶，直视漆黑如墨的夜空）\n因为在你眼里，这把黄金王座、这片圣林、这几座秘银矿，就是全世界的终点。为了守住这一亩三分地，你迫不及待地想宰掉唯一能帮你在乱世里活下去的盟友，好关起门来做你的土皇帝。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0094",
-   "next": "s_0095"
-  },
-  {
-   "type": "dialogue",
-   "text": "（心头猛地一震，反唇相讥）\n精灵王国向来偏安圣林，只要守住边防、重振王权，帝国也不敢轻易开战！你一个人类，懂什么叫千年王庭的基业！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0095",
-   "next": "s_0096"
-  },
-  {
-   "type": "dialogue",
-   "text": "（收回按在王冠上的手，转而用两根手指轻轻敲了敲她身侧的黄金王座扶手，发出沉闷的金属回响）\n偏安圣林？艾莉安娜，你真以为苍白长老会背后的靠山只是帝国几个贪财的贵族？你真以为，这片大陆上的皇权、教廷、圣林，真的是由坐在王座上的国王和女皇说了算的吗？",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0096",
-   "next": "s_0097"
-  },
-  {
-   "type": "dialogue",
-   "text": "（翡翠绿瞳骤然一缩，呼吸不由自主地放慢）\n你……你这话是什么意思？苍白长老会背后难道不是帝国帝都的铁鸦公爵？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0097",
-   "next": "s_0098"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微俯身，一百多公斤的厚实身躯带来如山洪压境般的压迫感，低沉的声音像惊雷般在她耳畔炸响）\n铁鸦公爵瓦伦丁不过是一条看门狗。就连帝国的皇帝，都只是棋盘上被捏着线的棋子。在这片大陆的帷幕之上，坐着一群把亿万生灵和千年王国当成筹码的【执棋者】。而你的银冠王庭、你的苍白长老会，不过是他们随时可以掀翻重摆的边角棋局。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0098",
-   "next": "s_0099"
-  },
-  {
-   "type": "dialogue",
-   "text": "（脸色煞白，她曾隐约在王室最古老的禁书残卷里见过只言片语的晦涩记载，此刻被巴伦如此赤裸而笃定地道出，浑身瞬间泛起一层战栗的鸡皮疙瘩）\n你……你怎么会知道帷幕之上的存在？！连精灵王室三百年来的历代君主都以为那只是远古神话！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0099",
-   "next": "s_0100"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眼神里燃烧着一种近乎疯狂却又冰冷到极致的枭雄野心，嘴角扬起一抹令人灵魂震颤的弧度）\n因为我手里，就捏着一枚从他们手里硬生生偷出来的【灰印】。殿下，你盯着的是这把精灵王座；而我巴伦·霍格盯着的，是把高天之上那张棋盘彻底掀翻，让所有执棋者从神坛上滚下来！",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0100",
-   "next": "s_0101"
-  },
-  {
-   "type": "dialogue",
-   "text": "（整个人如遭雷击，胸口的灼痛仿佛在这一刻被某种更加庞大的震撼彻底淹没。她仰起头，第一次真正看清眼前这个男人的轮廓——他根本不是什么贪财好利的人类胖商人，他是一头披着商贾外衣、准备吞噬整片天地的绝世凶兽！）\n掀翻……执棋者的棋盘？！你疯了吗……那是凌驾于帝国与圣林之上的存在……你凭什么觉得自己能赢？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0101",
-   "next": "s_0102"
-  },
-  {
-   "type": "dialogue",
-   "text": "（伸出食指，轻轻指了指台阶下方的塞勒涅、维多利亚与薇拉，又指了指自己）\n凭我用三个月，从一无所有的底层商贾，把北境的粮道、帝国的军令、矮人的铁炉、月辉圣殿的神权，以及今天你头顶上的这顶银冠——全部握进了掌心。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0102",
-   "next": "s_0103"
-  },
-  {
-   "type": "dialogue",
-   "text": "（喉咙发紧，那股与生俱来、视天下人如草芥的精灵公主傲慢，在这一刻如冰山遇烈日般轰然崩塌）\n……",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0103",
-   "next": "s_0104"
-  },
-  {
-   "type": "dialogue",
-   "text": "（声音恢复了惯常的沉稳，却带着不容置疑的绝对霸道）\n现在我给你两个选择。第一，你继续守着你那点可怜的骄傲，明天清晨，我扶一个听话的旁系精灵坐上这把椅子，你变成银冠史书里一句勾结长老会的污点；第二——",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0104",
-   "next": "s_0105"
-  },
-  {
-   "type": "dialogue",
-   "text": "（声音微哑，翡翠绿瞳死死锁住巴伦，竟生出一股连她自己都未曾察觉的炽热战栗）\n第二是什么？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0105",
-   "next": "s_0106"
-  },
-  {
-   "type": "dialogue",
-   "text": "（冷酷而清晰地一字一顿）\n人前，你是万民敬仰、独揽圣林的倾国精灵女皇，我给你无尽的财富、军备、神权支持，让你成为精灵三百年来最耀眼的君主；人后，你是我的刀、我的棋子、我最忠诚的盟友。银冠王庭的一切资源与命脉，归我统筹调遣。告诉我，艾莉安娜，你是想在阴沟里当个死去的公主，还是跟着我，去看看掀翻高天棋盘后的风景？",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0106",
-   "next": "s_0107"
-  },
-  {
-   "type": "dialogue",
-   "text": "（长长地、颤抖地吸了一口气。胸口契约的反噬似乎在巴伦的刻意收敛下悄然退去，但她却没有半分想要反抗的念头。她死死盯着这个站在九级高阶之上、比任何帝王都更像帝王的男人，高傲的脊背在无声中第一次为了纯粹的强权与野心而微微弯折）\n……好大的口气。可偏偏……我竟然觉得，你真的做得到。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0107",
-   "next": "s_0108"
-  },
-  {
-   "type": "dialogue",
-   "text": "（嘴角露出一抹笃定的微笑）\n所以我问你——你的选择呢，女皇陛下？",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0108",
-   "next": "s_0109"
-  },
-  {
-   "type": "dialogue",
-   "text": "（缓缓闭上翡翠绿瞳，再睁开时，眼底的怨毒与不甘已尽数褪去，取而代之的是一种高傲灵魂被彻底征服后的炽热敬服与决绝）\n人前女皇，人后臣服……巴伦·霍格，记住你今天说的话。如果你真的敢向高天之上的执棋者挥刀——银冠王庭的十万精灵与我艾莉安娜的性命，奉陪到底！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0109",
-   "next": "s_0110"
-  },
-  {
-   "type": "dialogue",
-   "text": "________________",
-   "background": "road.scene_bg",
-   "id": "s_0110",
-   "next": "s_0090"
-  },
-  {
-   "type": "dialogue",
-   "text": "（手掌稳稳按着她发顶的银冠，暗红眼眸深处悄然泛起一圈极细微的暗影涟漪——【低语窥心】无声发动。空气中仿佛掠过一丝只有灵魂能听见的低语，艾莉安娜心底最隐秘的防线瞬间在他眼前一览无余）\n殿下，你的手在抖。不是因为害怕死亡，而是因为害怕再一次失去掌控。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0111",
-   "next": "s_0112",
-   "effects": [
-    {
-     "kind": "flag",
-     "flag": "c_110_b",
-     "value": true
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "text": "（浑身猛地一僵，仿佛被人剥光了所有伪装暴露在冰天雪地之下，厉声喝道）\n闭嘴！我怎么会发抖！我只是恨自己轻信了你这个卑鄙的人类！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0112",
-   "next": "s_0113"
-  },
-  {
-   "type": "dialogue",
-   "text": "（没有被她的尖锐激怒，反而放轻了声音，稳如磐石的语调带着某种洞穿人心的魔力）\n你恨的不是轻信了我，你恨的是你以为自己终于摆脱了被人摆布的命运，结果一转眼，又发现头顶上悬着一双更大的手。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0113",
-   "next": "s_0114"
-  },
-  {
-   "type": "dialogue",
-   "text": "（翡翠绿瞳剧烈收缩，胸口剧烈起伏，下意识想推开巴伦的手，却浑身无力）\n你胡说……你什么都不懂！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0114",
-   "next": "s_0115"
-  },
-  {
-   "type": "dialogue",
-   "text": "（一字一句，精准如手术刀般剖开她隐藏了整整五年的伤疤）\n五年前，你父王软弱妥协，把你送去北境荒原流放。你在风雪里冻了三个冬天，身边最信任的贴身侍女为了三百枚金币向长老会出卖了你的行踪；你亲手处决了她，从那天起，你就发誓这辈子再也不把后背交给任何人。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0115",
-   "next": "s_0116"
-  },
-  {
-   "type": "dialogue",
-   "text": "（脸色瞬间惨白如纸，叶形耳饰剧烈晃动，连声音都染上了难以掩饰的颤抖）\n你……你怎么会知道这件事？！那天晚上荒原营地里明明没有第四个活口！谁告诉你的？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0116",
-   "next": "s_0117"
-  },
-  {
-   "type": "dialogue",
-   "text": "（静静看着她骤然失控的眼神，没有解释【低语窥心】的玄机，只是淡淡道）\n因为你的每一次呼吸、每一次急着过河拆桥的杀心，都写满了这四个字——“恐惧失控”。你今天调动三百禁卫杀我，不是因为我真的挡了你的路，而是因为我太强、太不受你控制。你不杀我，就觉得自己这顶王冠随时会被我抢走，就像五年前你失去一切一样。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0117",
-   "next": "s_0118"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眼眶猛地泛起一圈倔强的红晕，她死死咬住下唇，几乎咬出血丝，声音低哑而破碎）\n那又怎么样？！弱肉强食本就是这片大陆的铁律！如果我不先下手除掉最危险的隐患，难道要像我那愚蠢的父王一样，眼睁睁看着外人把银冠王庭拆得七零八落吗？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0118",
-   "next": "s_0119"
-  },
-  {
-   "type": "dialogue",
-   "text": "（看着她高傲外表下那颗孤立无援、像刺猬一样竖起全身尖刺的灵魂，眼神里非但没有嘲讽，反而多了一丝深沉而霸道的掌控欲）\n艾莉安娜，你错了。我从没想过抢走你头顶上的这顶银冠。一个人类胖子戴着精灵王冠，像什么话？",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0119",
-   "next": "s_0120"
-  },
-  {
-   "type": "dialogue",
-   "text": "（猛地抬起头，泛红的翡翠绿瞳里闪过一丝茫然与警惕）\n你不想抢走王冠，那你布这么大的局，把我逼到绝境，究竟想要什么？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0120",
-   "next": "s_0121"
-  },
-  {
-   "type": "dialogue",
-   "text": "（宽厚的手掌顺着银冠边缘轻轻一扶，稳稳将其压实，仿佛将千钧重担与无上尊荣一并焊在了她的发顶）\n我要你坐稳这把黄金王座。我要让圣林里每一个曾嘲笑过你、背叛过你、流放过你的老贵族，每天清晨都跪在你脚下瑟瑟发抖。我会替你挡住外面的风雪，替你填满王庭的粮仓与国库，替你把所有敢觊觎你王座的蠢货全部碾碎。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0121",
-   "next": "s_0122"
-  },
-  {
-   "type": "dialogue",
-   "text": "（呼吸骤然一滞，心底那座冰封了五年的孤岛，仿佛被这番霸道而笃定的承诺狠狠撞开了一道炽热的裂口）\n……条件呢？你这种人，从来不做赔本买卖。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0122",
-   "next": "s_0123"
-  },
-  {
-   "type": "dialogue",
-   "text": "（嘴角勾起一抹冷冽而坦荡的笑意，声音低沉得像在宣读不可违逆的宿命）\n条件只有一个——王冠归你，荣耀归你，万民的欢呼归你；但这把王座背后的缰绳，必须死死攥在我巴伦·霍格的手里。从今往后，你不许再对我藏任何暗刃，也不必再一个人提心吊胆地防着背后放冷箭。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0123",
-   "next": "s_0124"
-  },
-  {
-   "type": "dialogue",
-   "text": "（怔怔地望着近在咫尺的巴伦，感受着他身上那股厚重得仿佛天塌下来都能单手扛住的绝对安全感与压迫感。五年来，她第一次不用独自竖起满身尖刺，第一次发现——把后背交给一个比自己强大百倍的男人，竟比孤身一人死守王座要痛快得多）\n……如果我交出缰绳，你有一天像长老会一样抛弃我，或者把我当成弃子怎么办？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0124",
-   "next": "s_0125"
-  },
-  {
-   "type": "dialogue",
-   "text": "（轻笑一声，眼神锐利而深邃）\n看看台阶下站着的塞勒涅、维多利亚和薇拉。我巴伦·霍格对敌人从不留情，但对我名下的人——从来只给江山，不给冷刀。前提是，你别再犯今天这种蠢。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0125",
-   "next": "s_0126"
-  },
-  {
-   "type": "dialogue",
-   "text": "（紧绷了五年的双肩终于在这一刻悄然松弛下来。一滴强忍许久的晶莹泪光在翡翠绿瞳深处一闪而逝，却倔强地没有滑落。她微微仰起绝美的下巴，声音不再尖锐，而是带着一种卸下铠甲后的深沉顺从与灼热）\n好……巴伦·霍格。既然你看穿了我最不愿被人看见的软肋，那这把王座的缰绳，我交给你。可你记住了——你答应过要把这顶王冠稳稳焊在我头上，绝不准失言。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0126",
-   "next": "s_0127"
-  },
-  {
-   "type": "dialogue",
-   "text": "（收回手掌，满意地点了点头）\n一言为定，我的女皇陛下。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0127",
-   "next": "s_0128"
-  },
-  {
-   "type": "dialogue",
-   "text": "________________",
-   "background": "road.scene_bg",
-   "id": "s_0128",
-   "next": "s_0090"
-  },
-  {
-   "type": "dialogue",
-   "text": "（没有顺势压制，也没有冷言讥讽，反而微笑着双手并用，极其稳妥而郑重地托起那顶歪斜的银冠王冠，轻轻替她端正戴回冷白金高盘直发之上，动作从容得像在为自己最得意的棋子拂去浮尘）\n王冠歪了，殿下。精灵女皇在三百禁卫面前，可不能失了仪态。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0129",
-   "next": "s_0130",
-   "effects": [
-    {
-     "kind": "flag",
-     "flag": "c_128_c",
-     "value": true
-    }
-   ]
-  },
-  {
-   "type": "dialogue",
-   "text": "（整个人彻底僵住，难以置信地盯着眼前这个厚实沉稳的男人，翡翠绿瞳剧烈震颤）\n你……你替我正冠？巴伦·霍格，你到底在玩什么把戏？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0130",
-   "next": "s_inn"
-  },
-  {
-   "type": "dialogue",
-   "text": "（退后半步，留出恰到好处的礼仪距离，随即轻松惬意地抬起右手，在半空中轻轻一拂。嗡——一声清越的微鸣响起，艾莉安娜胸口那道滚烫灼痛的暗红荆棘印记骤然暗淡了一半，被死死扼住的磅礴翡翠魔力瞬间涌回经脉！）\n我不玩把戏。刚才我松开了【暗线契约】里关于“禁魔锁心”的那一重束缚。现在，你的魔力回来了，殿下。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_inn",
-   "next": "s_0132",
-   "rest_gate": true
-  },
-  {
-   "type": "dialogue",
-   "text": "（下意识催动指尖，一缕璀璨的翡翠自然灵光立刻在她掌心跃动起来！她猛地抬头，震惊得声音发颤）\n你解开了我的魔力封锁？！你疯了吗？！我离你只有两步远，我随手一道圣林极光就能轰穿你的胸口！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0132",
-   "next": "s_0133"
-  },
-  {
-   "type": "dialogue",
-   "text": "（双手重新插回暗红滚边大衣口袋里，笑得坦荡而从容，那股面对千军万马稳如泰山的枭雄气度竟比刚才威压全开时更令人窒息）\n你可以试试。极光凝聚需要一息半；半息之内，塞勒涅的月辉权杖会把殿内所有自然元素抽空；一息之内，薇拉的短刃会切开你的咏唱声带；至于我——（巴伦微微偏头，暗红眼眸深处闪过一丝令人胆寒的自信）就算他们三个全都不动手，我也赌你连那道极光都放不出来。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0133",
-   "next": "s_0134"
-  },
-  {
-   "type": "dialogue",
-   "text": "（掌心的翡翠灵光剧烈明灭，却真的如他所说，死死悬在半空，无论如何也落不下去）\n你……你连契约锁链都敢主动松开一重，就不怕我日后找机会、集结整个精灵王国的力量再次反噬你吗？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0134",
-   "next": "s_0135"
-  },
-  {
-   "type": "dialogue",
-   "text": "（听完，哈哈大笑起来，笑声浑厚坦荡，在寂静的王座殿堂里回荡）\n怕？艾莉安娜，只有弱小的猎手，才会靠死死勒紧脖子上的铁链来防备猛兽反咬。真正的棋手，从不怕棋盘上的皇后太锋利——我甚至欢迎你变强，欢迎你去磨你的刀。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0135",
-   "next": "s_0136"
-  },
-  {
-   "type": "dialogue",
-   "text": "（呼吸猛地一窒，心脏仿佛被一股滚烫的电流狠狠击中）\n你……你说什么？！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0136",
-   "next": "s_0137"
-  },
-  {
-   "type": "dialogue",
-   "text": "（目光直直刺入她锐利的翡翠绿瞳，一字一句，狂傲得近乎神明俯瞰众生，却又稳重得让人找不到半点虚妄）\n我今天亲手把这顶银冠端正戴回你头上，也把这把精灵王座原封不动地赐给你。从今天起，你随时可以再试着杀我，随时可以再布一次今天的局——只要你觉得，你赢过我。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0137",
-   "next": "s_0138"
-  },
-  {
-   "type": "dialogue",
-   "text": "（掌心跃动的翡翠灵光“噗”地一声彻底熄灭。她呆呆地望着巴伦，脑海里轰然炸开。五年的流放、三百禁卫的背叛、暗线契约的反噬，都没有让她真正屈服；可这一刻，对方这份视她如掌中玩物却又赐她无上尊荣的绝对自信，像一柄无坚不摧的重锤，将她骨子里最后一道名为“高傲”的城墙彻底击得粉碎！）\n……“随时可以再试着杀我，只要你觉得赢过我”……哈哈……哈哈哈……",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0138",
-   "next": "s_0139"
-  },
-  {
-   "type": "dialogue",
-   "text": "（静静看着她突然笑出声来，神色依旧平和）\n殿下笑什么？",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0139",
-   "next": "s_0140"
-  },
-  {
-   "type": "dialogue",
-   "text": "（笑声渐歇，她抬起手轻轻抚过头顶被巴伦亲手扶正的银冠，叶形耳饰微颤，翡翠绿瞳里燃起前所未有的炽热光芒与敬服）\n我笑我自己。我一直以为，银冠血脉天生高贵，这片大陆上没有哪个男人配让我艾莉安娜低头。直到今天我才明白，真正的王者不需要靠血脉证明自己——连放虎归山的胆气都没有的君主，确实不配坐这把椅子。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0140",
-   "next": "s_0141"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微颔首，眼神里流露出真正的欣赏）\n看来，殿下终于想通了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0141",
-   "next": "s_0142"
-  },
-  {
-   "type": "dialogue",
-   "text": "（向前迈出半步，不再背靠冰冷的王座，而是直面巴伦厚实如山的身躯，声音清越而坚定，带着一种棋逢对手却甘拜下风的骄傲与臣服）\n巴伦·霍格，你赢了。不是靠契约，不是靠塞勒涅和维多利亚，是你这个人赢了我。这一局，我艾莉安娜输得心服口服——在我真正有本事赢过你之前，银冠王庭与我这颗人头，都归你驱使！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0142",
-   "next": "s_0143"
-  },
-  {
-   "type": "dialogue",
-   "text": "（嘴角扬起一抹深不可测的笑意）\n那我等着殿下赢过我的那一天。不过……恐怕你得等很久了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0143",
-   "next": "s_0144"
-  },
-  {
-   "type": "dialogue",
-   "text": "________________",
-   "background": "road.scene_bg",
-   "id": "s_0144",
-   "next": "s_0145"
-  },
-  {
-   "type": "dialogue",
-   "text": "银冠俯首·四方归心",
-   "background": "road.scene_bg",
-   "speaker": "npc_9493bb9d",
-   "id": "s_0145",
-   "next": "s_0146"
-  },
-  {
-   "type": "dialogue",
-   "text": "【画面：月光从白玉穹顶倾斜而下，恰巧将九级高阶之上的黄金王座切入一片深邃而庄严的阴影之中。高阶下方，三百名黄金禁卫依旧屏息跪伏，不敢抬头直视王座上的那一幕。】",
-   "background": "road.scene_bg",
-   "id": "s_0146",
-   "next": "s_0147"
-  },
-  {
-   "type": "dialogue",
-   "text": "（艾莉安娜静静立在王座阴影中，镂空银枝翡翠战裙的裙摆在冷风中微拂。这位倾国倾城、向来视天下万物如尘埃的冷白金发精灵公主，生平第一次红了眼眶——那不是软弱的泪，而是高傲灵魂被更强大的王者彻底折服后，交织着震撼、解脱与炽热敬服的滚烫情绪。）",
-   "background": "road.scene_bg",
-   "id": "s_0147",
-   "next": "s_0148"
-  },
-  {
-   "type": "dialogue",
-   "text": "（在无人能看清细节的王座阴影里，艾莉安娜缓缓抬起右手，轻按在自己左胸暗红契约曾灼烧过的位置，对着身前稳如泰山的暗红短发男人，微微低下了戴着千年银冠的头颅。）",
-   "background": "road.scene_bg",
-   "id": "s_0148",
-   "next": "s_0149"
-  },
-  {
-   "type": "dialogue",
-   "text": "（声音压得极低，唯有巴伦一人听得清清楚楚，字字如誓）\n银冠王室唯一继承人艾莉安娜·银冠，从今往后，奉巴伦·霍格为幕后共主。王庭在外归我，我在内归你……绝无二心。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0149",
-   "next": "s_0150"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微颔首，伸手轻轻托起她的肘部，示意她直起身来，声音温和却带着掌控全局的绝对威严）\n起来吧，艾莉安娜。记住，在这座大殿里，你可以向我低头；但面对满殿臣民和整片大陆，你的脊背必须挺得比任何人都直。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0150",
-   "next": "s_0151"
-  },
-  {
-   "type": "dialogue",
-   "text": "（顺着巴伦的力道缓缓直起身，深吸一口气，瞬间收起眼底所有的波动，再度变回那位威严冷艳、倾国倾城的精灵女皇。她抬眸望向殿下跪伏的三百禁卫，声音清冷而充满不容置疑的威仪）\n都起来吧！洛林，归鞘！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0151",
-   "next": "s_0152"
-  },
-  {
-   "type": "dialogue",
-   "text": "（薇拉闻言，看了巴伦一眼。得到巴伦微不可察的点头后，她利落反手收回双短刃，退后两步，如暗影般悄然掠上高阶侧翼，稳稳立于巴伦左后方。）",
-   "background": "road.scene_bg",
-   "id": "s_0152",
-   "next": "s_0153"
-  },
-  {
-   "type": "dialogue",
-   "text": "（大汗淋漓，如蒙大赦，慌忙单膝跪地重重磕头，声音颤抖）\n末将护驾失仪、冲撞护法神使，罪该万死！谢女皇陛下不杀之恩！谢霍格先生宽宏大量！",
-   "background": "road.scene_bg",
-   "speaker": "npc_afafbdbc",
-   "id": "s_0153",
-   "next": "s_0154"
-  },
-  {
-   "type": "dialogue",
-   "text": "（冷冷瞥了他一眼，随即转向全殿三百名起身的黄金禁卫，扬声宣告）\n传我女皇谕旨！今日殿内演武，乃本皇与霍格先生联合试探禁卫忠勇与圣殿威严之局。自今日起，巴伦·霍格先生受封精灵王国唯一【暗红摄政亲王】，与本皇共掌圣林军政大权！凡违抗霍格先生令谕者，视同谋逆，格杀勿论！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0154",
-   "next": "s_0155"
-  },
-  {
-   "type": "dialogue",
-   "text": "（齐声震吼，声浪几乎掀翻白玉穹顶）\n谨遵女皇陛下谕旨！参见暗红摄政亲王！",
-   "background": "road.scene_bg",
-   "speaker": "npc_9d9758bc",
-   "id": "s_0155",
-   "next": "s_0156"
-  },
-  {
-   "type": "dialogue",
-   "text": "（嘴角噙着一抹从容笑意，微微抬手示意）\n各位都退下吧。今晚王庭内外加派双倍巡逻，没有我与女皇陛下的联名手令，任何人不得靠近王座殿堂半步。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0156",
-   "next": "s_0157"
-  },
-  {
-   "type": "dialogue",
-   "text": "（“是！”三百名黄金禁卫与心有余悸的洛林如潮水般迅速退去。厚重的银木殿门再度缓缓合拢，将外界的喧嚣彻底隔绝。宽阔宏伟的白玉穹顶之下，只剩下巴伦与四位风华绝代、各掌一方权柄的绝世女子。）",
-   "background": "road.scene_bg",
-   "id": "s_0157",
-   "next": "s_0158"
-  },
-  {
-   "type": "dialogue",
-   "text": "（塞勒涅手持暗红荆棘月辉权杖，缓步走上九级白玉高阶，纯白暗红滚边的圣殿祭袍曳地无声。她先向巴伦盈盈一礼，随即转眸看向艾莉安娜，清冷的脸上浮现出一抹意味深长的淡淡笑意。）",
-   "background": "road.scene_bg",
-   "id": "s_0158",
-   "next": "s_0159"
-  },
-  {
-   "type": "dialogue",
-   "text": "恭喜女皇陛下，总算看清了眼前的局势。比起昨晚在月辉圣殿里顽抗到底的长老会，陛下聪明多了。",
-   "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0159",
-   "next": "s_0160"
-  },
-  {
-   "type": "dialogue",
-   "text": "（翡翠绿瞳一眯，面对这位昔日与自己平起平坐、如今却先一步归顺巴伦的圣殿大祭司，骨子里的锋芒立刻隐隐竖起）\n塞勒涅，你倒是比我适应得更快。连银月圣冠都摘得那么干脆，看来霍格先生驯服大祭司的手段，确实高明。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0160",
-   "next": "s_0161"
-  },
-  {
-   "type": "dialogue",
-   "text": "（踩着清脆的高跟鞋最后一个走上高阶，手里把玩着帝国军团调令，冷艳红唇勾起一抹促狭的弧度，毫不客气地插话）\n行了，两位圣林的尊贵女士。既然都已经上了同一条船，就没必要在巴伦面前互相亮爪子了。真要论先来后到，北境铁鹰商会可比圣殿和王庭早签了整整两个月。",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
-   "id": "s_0161",
-   "next": "s_0162"
-  },
-  {
-   "type": "dialogue",
-   "text": "（立于巴伦左后方阴影边缘，指尖转着一柄幽蓝暗影短刃，冷冷吐出六个字）\n论贴身护卫，我最早。",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0162",
-   "next": "s_0163"
-  },
-  {
-   "type": "dialogue",
-   "text": "（微微一怔，目光扫过暗红大祭司塞勒涅、帝国北境铁血权贵维多利亚，以及杀气内敛的暗影首领薇拉，心底再度涌起一股难以言喻的震撼——眼前这个一百多公斤的暗红短发男人，竟然硬生生把神权、财权、军权、暗影与王权四位傲视大陆的绝色人物，全部拢在了同一面暗红旗帜之下！她不由得轻哼一声，却带上了几分真正的服气）\n……真是一群难缠的女人。看来以后在霍格先生面前，我这个精灵女皇的日子也不见得清闲。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0163",
-   "next": "s_0164"
-  },
-  {
-   "type": "dialogue",
-   "text": "（站在九级高阶正中央，环视身侧左右——艾莉安娜的冷白金高盘直发与翡翠女皇战裙、塞勒涅的暗红荆棘圣殿祭袍、维多利亚的暗金北境权贵披风、薇拉的冷冽暗影皮甲。四位风格迥异却同样倾国倾城的顶级强者，此刻毫无保留地汇聚在他身侧，结成了这片大陆上最可怕的铁血命运共同体。巴伦畅快地大笑一声，声音沉厚如雷）\n清闲？各位，好戏才刚刚开场，谁都别想清闲。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0164",
-   "next": "s_0165"
-  },
-  {
-   "type": "dialogue",
-   "text": "（敏锐地捕捉到巴伦语气里那一丝暗藏的肃杀，收起玩笑神色，美眸一凝）\n巴伦，圣林已定，北境粮道与矮人铁炉也已握在手里。接下来，你是打算先吞并铁鸦公爵瓦伦丁的残余领地，还是直接向帝国帝都渗透？",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
-   "id": "s_0165",
-   "next": "s_0166"
-  },
-  {
-   "type": "dialogue",
-   "text": "（握紧月辉权杖，沉声补充）\n月辉圣殿在帝国南境也有七座隐秘分殿，只要先生一声令下，圣殿情报网明天就能全面转向帝都。",
-   "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0166",
-   "next": "s_0167"
-  },
-  {
-   "type": "dialogue",
-   "text": "（挺直雪白修长的脖颈，翡翠绿瞳锐光闪烁，迅速进入了共谋天下的女皇角色）\n银冠王庭的十万精灵弓箭手与三支浮空翼骑兵，十日之内就能完成整编。只要粮饷到位，我随时可以陈兵圣林西境，给帝国一个迎头痛击！",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0167",
-   "next": "s_0168"
-  },
-  {
-   "type": "dialogue",
-   "text": "（听着三位女强人雷厉风行的部署，眼神却缓缓望向水晶穹顶之外那片异常沉寂、仿佛压着无尽铅云的夜空，笑意渐渐收敛，声音变得低沉而冷峻）\n不。恐怕不用我们去找帝国的麻烦——帝都的麻烦，很快就要自己找上门来了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0168",
-   "next": "s_0169"
-  },
-  {
-   "type": "dialogue",
-   "text": "（瞬间警觉，手按刃柄）\n先生，是那个一直藏在帝都暗处的真执印者？",
-   "background": "road.scene_bg",
-   "speaker": "vera",
-   "id": "s_0169",
-   "next": "s_0170"
-  },
-  {
-   "type": "dialogue",
-   "text": "（缓缓摩挲着大衣口袋里那枚温热却隐隐透出焦躁震颤的【北境灰印】，眼底暗红幽光骤然亮起）\n苍白长老会一夜覆灭，清道夫全军覆没，再加上我刚才在殿堂里动用了【伪印借势】……暗处那头一直盯着棋盘的猎犬，应该已经闻到血腥味了。",
-   "background": "road.scene_bg",
-   "speaker": "pc_default",
-   "id": "s_0170",
-   "next": "s_0090"
-  },
-  {
-   "id": "s_0090",
-   "type": "dialogue",
-   "text": "棋局继续往前走。",
-   "background": "road.scene_bg",
-   "next": "s_0171"
-  },
-  {
-   "type": "dialogue",
-   "text": "第三场尾声：暗红议事——四方权柄的首次磨合",
-   "background": "road.scene_bg",
-   "id": "s_0171",
-   "next": "s_0172"
-  },
-  {
-   "type": "dialogue",
-   "text": "【场景：银冠王座殿堂·白玉长桌旁。】",
-   "background": "road.scene_bg",
-   "id": "s_0172",
-   "next": "s_0173"
-  },
-  {
-   "type": "dialogue",
-   "text": "【画面：厚重的殿门紧闭，暗红烛火在冷风止息后重新变得沉稳明亮。高阶之下的长桌旁，地图铺展，四大女主首次褪去敌意却仍带着各自领域的锋芒，围聚在居中安坐的巴伦身侧。】",
-   "background": "road.scene_bg",
-   "id": "s_0173",
-   "next": "s_0174"
-  },
-  {
-   "type": "dialogue",
-   "text": "（维多利亚率先把那份厚重的帝国北境债务契约拍在长桌上，指尖轻轻点在“四百二十万金币”那一栏，抬眸冷艳一笑，看向刚落座的精灵女皇。）",
-   "background": "road.scene_bg",
-   "id": "s_0174",
-   "next": "s_0175"
-  },
-  {
-   "type": "dialogue",
-   "text": "既然女皇陛下已经封了巴伦做暗红摄政亲王，那咱们亲兄弟明算账。银冠王庭过去三个月欠我北境铁鹰商会的四百二十万金币军饷与冬粮款，陛下打算怎么结？总不能因为咱们现在成了同僚，就让我这笔账直接打水漂吧？",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
-   "id": "s_0175",
-   "next": "s_0176"
-  },
-  {
-   "type": "dialogue",
-   "text": "（冷白金高盘直发微微一偏，叶形耳饰在烛光下泛起冷光，锐利的翡翠绿瞳毫不退让地迎上维多利亚）\n维多利亚伯爵小姐，你刚才自己也说了，这笔债的最终债主是巴伦。既然现在圣林与北境归于同一面暗红旗帜之下，拿我的秘银矿去填你的商会金库，不过是从巴伦的左手倒进右手——你急什么？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0176",
-   "next": "s_0177"
-  },
-  {
-   "type": "dialogue",
-   "text": "（挑起眉梢，红唇微勾）\n左手倒右手，那也得把账本理清楚。秘银矿开采需要矮人铁炉堡的精钢矿镐和北境的运粮车队。我可不希望明天运进圣林的十万石麦子，最后连个签收的印章都找不到归属。",
-   "background": "road.scene_bg",
-   "speaker": "victoria",
-   "id": "s_0177",
-   "next": "s_0178"
-  },
-  {
-   "type": "dialogue",
-   "text": "（冷哼一声，倾国倾城的脸上恢复了几分女皇独有的精明与锋利）\n印章随时可以盖。但前提是，北境铁鹰商会运进圣林的箭矢和重甲，必须按成本价供应给银冠王庭的十万精灵军团——想在我这里赚三倍战时差价，门都没有。",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0178",
-   "next": "s_0179"
-  },
-  {
-   "type": "dialogue",
-   "text": "（慢条斯理地端起手边一只白瓷茶盏轻抿一口，暗红荆棘饰边的圣殿祭袍垂落椅侧，清冷的声音不轻不重地插了进来）\n两位与其争论秘银矿的归属，不如先问问先生，圣林东境那几座原本属于苍白长老会的月晶矿脉，该划归王室国库，还是月辉圣殿的军费账目。",
-   "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0179",
-   "next": "s_0180"
-  },
-  {
-   "type": "dialogue",
-   "text": "（立刻转眸盯住塞勒涅，语气微冷）\n苍白长老会是叛逆，叛逆抄没的资产理当归于王室国库！塞勒涅，你以前在圣殿里不问俗务，怎么跟了霍格先生两天，连抄家分赃都学得这么快？",
-   "background": "road.scene_bg",
-   "speaker": "eliana",
-   "id": "s_0180",
-   "next": "s_0181"
-  },
-  {
-   "type": "dialogue",
-   "text": "（眼帘微垂，神色依旧淡然圣洁，说出的话却寸步不让）\n圣殿要维持帝国南境七座隐秘分殿的运转，还要替先生收买帝国边关的祭司与哨卡，哪一处不需要月晶和金币？女皇陛下总不能指望圣殿的信徒们靠喝露水去替我们打探帝都的军情吧？",
-   "background": "road.scene_bg",
-   "speaker": "selene",
-   "id": "s_0181",
-   "next": "s_0182"
-  },
-  {
-   "type": "dialogue",
-   "text": "（靠在白玉立柱阴影里，擦拭着幽蓝暗影短刃的锋刃，头也不抬地补了一句）\n暗影禁卫扩编到五百人，还需要三百套矮人特制的静音附魔皮甲，以及足够支撑半年高强度暗杀的月银毒剂。账单我晚点直接交给维多利亚小姐报销。",
-   "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0182",
-   "next": "s_0183"
+   "next": "s_0183",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "c_181_a",
+     "value": true
+    }
+   ]
   },
   {
    "type": "dialogue",
-   "text": "（忍不住气笑出声，看向居中稳坐如山、一直含笑喝茶的巴伦）\n听听，巴伦！你刚把这三位请上桌，一个要成本价买军火，一个要独吞月晶矿，一个直接把暗杀预算甩我脸上——你这摄政亲王再不开口，我这北境铁鹰商会明天就得宣布破产！",
+   "text": "殿下，你知道你今天输在哪里吗？不是输在禁卫不够忠心，也不是输在我留了暗手——你是输在你的眼界，太窄、太小了。",
    "background": "road.scene_bg",
-   "speaker": "victoria",
+   "presentation": "narration",
    "id": "s_0183",
    "next": "s_0184"
   },
   {
    "type": "dialogue",
-   "text": "（嘴角微不可察地扬起一丝促狭，却迅速收敛，也跟着将视线投向巴伦）\n霍格先生，你现在可是名正言顺的幕后共主。这第一笔账怎么分，我们都听你的。",
+   "text": "（咬紧银牙，叶形耳饰微颤，翡翠绿瞳里烧着不甘的烈火）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0184",
    "next": "s_0185"
   },
   {
    "type": "dialogue",
-   "text": "（不紧不慢地放下茶盏，一百多公斤厚实雄浑的身躯微微前倾，双手交叉抵在地图中央，暗红短发下那双深邃冷静的眼眸缓缓扫过四位各怀绝技的绝色女子，声音沉稳得仿佛天生就该执掌天下权柄）\n账很好分，因为你们四个人，从今天起不再分彼此，只分战区。",
+   "text": "眼界窄？我筹谋五年，从流放之地杀回银冠王庭，一举覆灭把持朝政三百年的苍白长老会！整个精灵王国千年的权柄都在我眼前，你凭什么说我眼界窄？！",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0185",
    "next": "s_0186"
   },
   {
    "type": "dialogue",
-   "text": "（美眸微动）\n请先生明示。",
+   "text": "（发出一声极轻的冷笑，目光越过她，仿佛穿透了三十米高的白玉穹顶，直视漆黑如墨的夜空）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0186",
    "next": "s_0187"
   },
   {
    "type": "dialogue",
-   "text": "（伸出一根粗壮有力的手指，重重按在地图上银冠王庭与北境交界的咽喉要道）\n第一，维多利亚继续统管全部后勤、财务与矮人铁炉堡补给线。四百二十万金币旧账一笔勾销，转为【暗红同盟战时总库】的原始股本；圣林东境所有秘银矿与抄没的长老会月晶矿，统一并入总库，按战时优先级统一拨付。",
+   "text": "因为在你眼里，这把黄金王座、这片圣林、这几座秘银矿，就是全世界的终点。为了守住这一亩三分地，你迫不及待地想宰掉唯一能帮你在乱世里活下去的盟友，好关起门来做你的土皇帝。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0187",
    "next": "s_0188"
   },
   {
    "type": "dialogue",
-   "text": "（眼睛一亮，立刻领会其中深意，嘴角勾起一抹心服口服的笑意）\n好一招合并统管！既断了王室和圣殿各自为政的隐患，又把所有人的利益彻底绑死在总库里——我没意见。",
+   "text": "（心头猛地一震，反唇相讥）",
    "background": "road.scene_bg",
-   "speaker": "victoria",
+   "presentation": "narration",
    "id": "s_0188",
    "next": "s_0189"
   },
   {
    "type": "dialogue",
-   "text": "（目光转向艾莉安娜，语气沉稳而带着绝对的信任）\n第二，艾莉安娜统帅银冠王庭正面主力——十万精灵弓箭手、三支浮空翼骑兵以及重编后的黄金禁卫，全权负责圣林防线与正面野战。你要的箭矢、附魔重甲和军饷，总库无条件优先满额供给，不用成本价，全免。",
+   "text": "精灵王国向来偏安圣林，只要守住边防、重振王权，帝国也不敢轻易开战！你一个人类，懂什么叫千年王庭的基业！",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0189",
    "next": "s_0190"
   },
   {
    "type": "dialogue",
-   "text": "（心头一热，翡翠绿瞳里闪过一抹亮色。她原以为巴伦会处处掣肘她的兵权，没想到他竟如此干脆地将全军补给无条件倾注过来，这份用人不疑的格局让她彻底没了脾气，微微颔首）\n好。正面战场交给我，绝不让帝国铁骑踏入圣林半步。",
+   "text": "（收回按在王冠上的手，转而用两根手指轻轻敲了敲她身侧的黄金王座扶手，发出沉闷的金属回响）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0190",
    "next": "s_0191"
   },
   {
    "type": "dialogue",
-   "text": "（又看向塞勒涅与薇拉）\n第三，塞勒涅坐镇月辉圣殿，不仅要稳住圣林民心与神权加持，更要立刻启动帝国南境七座分殿的暗桩，给我死死盯住帝都审判塔和皇室的一举一动；薇拉的暗影禁卫扩编至一千人，所有装备毒剂总库双倍拨付，你的任务只有一个——斩断一切试图潜入圣林的清道夫和探子，顺便替我盯着瓦伦丁和马拉科的动向。",
+   "text": "偏安圣林？艾莉安娜，你真以为苍白长老会背后的靠山只是帝国几个贪财的贵族？你真以为，这片大陆上的皇权、教廷、圣林，真的是由坐在王座上的国王和女皇说了算的吗？",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0191",
    "next": "s_0192"
   },
   {
    "type": "dialogue",
-   "text": "（轻抚胸前暗红荆棘纹饰，恭敬垂眸）\n塞勒涅领命。",
+   "text": "（翡翠绿瞳骤然一缩，呼吸不由自主地放慢）",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0192",
    "next": "s_0193"
   },
   {
    "type": "dialogue",
-   "text": "（短刃利落归鞘，冷冽颔首）\n明白。",
+   "text": "你……你这话是什么意思？苍白长老会背后难道不是帝国帝都的铁鸦公爵？",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0193",
    "next": "s_0194"
   },
   {
    "type": "dialogue",
-   "text": "（看着短短几句话便被巴伦梳理得井井有条、如臂使指的四方庞大机器，不由得轻叹一声，望向巴伦的翡翠绿瞳里满是掩饰不住的折服）\n以前我总觉得，治理一个王国需要耗尽心血去平衡贵族、压制圣殿、防备外敌。可到了你手里，王权、神权、财权和暗影，竟然像四根手指一样听话。",
+   "text": "（微微俯身，一百多公斤的厚实身躯带来如山洪压境般的压迫感，低沉的声音像惊雷般在她耳畔炸响）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0194",
    "next": "s_0195"
   },
   {
    "type": "dialogue",
-   "text": "（站起身，大衣衣摆稳稳垂落，目光再次投向殿堂外那片愈发压抑漆黑的夜空，神色微凝）\n因为我们接下来的对手，容不得这四根手指有任何一根向内弯曲。走吧，各位女士——殿内太闷，陪我去翡翠露台吹吹风，顺便……迎一迎帝都送来的大礼。",
+   "text": "铁鸦公爵瓦伦丁不过是一条看门狗。就连帝国的皇帝，都只是棋盘上被捏着线的棋子。在这片大陆的帷幕之上，坐着一群把亿万生灵和千年王国当成筹码的【执棋者】。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0195",
    "next": "s_0196"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "而你的银冠王庭、你的苍白长老会，不过是他们随时可以掀翻重摆的边角棋局。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0196",
    "next": "s_0197"
   },
   {
    "type": "dialogue",
-   "text": "第四场：第四幕收官【全大陆最高级红色警报】",
+   "text": "（脸色煞白，她曾隐约在王室最古老的禁书残卷里见过只言片语的晦涩记载，此刻被巴伦如此赤裸而笃定地道出，浑身瞬间泛起一层战栗的鸡皮疙瘩）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0197",
    "next": "s_0198"
   },
   {
    "type": "dialogue",
-   "text": "【场景切换：万里之外·帝国帝都·最高审判塔顶层暗阁。】",
+   "text": "你……你怎么会知道帷幕之上的存在？！连精灵王室三百年来的历代君主都以为那只是远古神话！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0198",
    "next": "s_0199"
   },
   {
    "type": "dialogue",
-   "text": "【画面：死寂冰冷的穹顶密室，四壁镶嵌着刻满繁复银纹的秘银隔绝板，将一切魔法窥探与凡俗喧嚣隔绝在外。长桌之上，一张巨大的全大陆立体沙盘正泛着幽冷的微光——代表北境行省与精灵圣林的区域，不知何时已被一片诡异而炽烈的暗红光晕彻底吞没！】",
+   "text": "（眼神里燃烧着一种近乎疯狂却又冰冷到极致的枭雄野心，嘴角扬起一抹令人灵魂震颤的弧度）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0199",
    "next": "s_0200"
   },
   {
    "type": "dialogue",
-   "text": "【画面：沙盘主位前，站着一道修长而冷峻的身影。他身着剪裁极度考究的纯黑银线礼服，面上覆着一张毫无五官起伏、光可鉴人的纯银假面——帝国帝都暗处的真执印者，“白银面具”林赛。】",
+   "text": "因为我手里，就捏着一枚从他们手里硬生生偷出来的【灰印】。殿下，你盯着的是这把精灵王座；而我巴伦·霍格盯着的，是把高天之上那张棋盘彻底掀翻，让所有执棋者从神坛上滚下来！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0200",
    "next": "s_0201"
   },
   {
    "type": "dialogue",
-   "text": "（暗阁石门无声滑开，一名浑身浴血、铠甲碎裂的帝国黑衣密探跌跌撞撞地扑倒在冰冷的黑曜石地板上，颤抖着双手高举起一只沾满干涸黑血的秘银密封匣。）",
+   "text": "（整个人如遭雷击，胸口的灼痛仿佛在这一刻被某种更加庞大的震撼彻底淹没。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0201",
    "next": "s_0202"
   },
   {
    "type": "dialogue",
-   "text": "（声音嘶哑，带着濒死的惊恐）\n林……林赛大人！北境清道夫小队……全军覆没！这是第三清道夫临死前拼尽全力传回来的染血铁证……苍白长老会九位长老……昨夜已在银冠王庭被彻底抹除！",
+   "text": "她仰起头，第一次真正看清眼前这个男人的轮廓——他根本不是什么贪财好利的人类胖商人，他是一头披着商贾外衣、准备吞噬整片天地的绝世凶兽！）",
    "background": "road.scene_bg",
-   "speaker": "npc_8c76dd2e",
+   "presentation": "narration",
    "id": "s_0202",
    "next": "s_0203"
   },
   {
    "type": "dialogue",
-   "text": "（没有立刻回头，甚至连站在沙盘前的姿态都没有晃动半分。透过纯银假面的眼孔，他静静凝视着沙盘上彻底染成暗红色的圣林板块，声音优雅、温和，却冰冷得不带一丝人类温度）\n全军覆没？连持有二阶清算权杖的第三清道夫，都没能活着走出圣林？",
+   "text": "掀翻……执棋者的棋盘？！你疯了吗……那是凌驾于帝国与圣林之上的存在……你凭什么觉得自己能赢？！",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0203",
    "next": "s_0204"
   },
   {
    "type": "dialogue",
-   "text": "（重重磕头，额头渗出血迹）\n是！铁证水晶里录下了最后三息的波动——圣林之内不仅出现了失控的上位威压，而且……而且月辉大祭司塞勒涅与精灵新皇艾莉安娜，疑似已全部倒向同一个人类！",
+   "text": "（伸出食指，轻轻指了指台阶下方的塞勒涅、维多利亚与薇拉，又指了指自己）",
    "background": "road.scene_bg",
-   "speaker": "npc_8c76dd2e",
+   "presentation": "narration",
    "id": "s_0204",
    "next": "s_0205"
   },
   {
    "type": "dialogue",
-   "text": "（这才缓缓转过身，迈着不紧不慢的优雅步伐走到密探身前。他低头看了一眼那只染满暗红血污的秘银匣，戴着雪白蚕丝手套的修长手指轻轻一弹，匣盖弹开，一枚布满裂纹、正微微震颤着发出暗红残响的留影晶石滚落出来）\n哦？让我看看，是哪位不知死活的帝国亲王，还是哪位藏头露尾的旧神余孽，敢在我的棋盘边缘撒野。",
+   "text": "凭我用三个月，从一无所有的底层商贾，把北境的粮道、帝国的军令、矮人的铁炉、月辉圣殿的神权，以及今天你头顶上的这顶银冠——全部握进了掌心。",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0205",
    "next": "s_0206"
   },
   {
    "type": "dialogue",
-   "text": "（嗡——留影晶石在半空投射出一幅残缺而晃动的画面：血色火光中，暗红短发、一百多公斤胖体格的男人站在白玉石阶上淡淡一笑，指尖溢出一缕极其纯粹、却又带着诡异窃取印记的灰色上位权柄波动！）",
+   "text": "（喉咙发紧，那股与生俱来、视天下人如草芥的精灵公主傲慢，在这一刻如冰山遇烈日般轰然崩塌）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0206",
    "next": "s_0207"
   },
   {
    "type": "dialogue",
-   "text": "（原本优雅从容的呼吸，在看清那缕灰色权柄波动的刹那，骤然停顿了一瞬。纯银假面之下，一双冷酷得如同冰原毒蛇般的眸子骤然收缩）\n……北境灰印？！",
+   "text": "……",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0207",
    "next": "s_0208"
   },
   {
    "type": "dialogue",
-   "text": "（颤抖着抬头）\n大人……这……这就是那个名叫巴伦·霍格的人类胖商人！三个月前他还只是北境边境一个连男爵爵位都没有的底层倒爷，可现在，他手里不仅握着北境铁鹰商会、矮人铁炉堡和精灵王庭，连铁鸦公爵瓦伦丁都在他手里折了半数精锐！",
+   "text": "（声音恢复了惯常的沉稳，却带着不容置疑的绝对霸道）",
    "background": "road.scene_bg",
-   "speaker": "npc_8c76dd2e",
+   "presentation": "narration",
    "id": "s_0208",
    "next": "s_0209"
   },
   {
    "type": "dialogue",
-   "text": "（静静盯着半空中定格的画面——画面里那个胖商人面对清道夫的围杀不仅毫无惧色，反而像是在欣赏一场廉价的木偶戏。林赛忽然极轻地笑了一声，笑声在空旷的暗阁里令人毛骨悚然）\n巴伦·霍格……好一只从下水道里爬出来的肥硕老鼠。",
+   "text": "现在我给你两个选择。第一，你继续守着你那点可怜的骄傲，明天清晨，我扶一个听话的旁系精灵坐上这把椅子，你变成银冠史书里一句勾结长老会的污点；第二——",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0209",
    "next": "s_0210"
   },
   {
    "type": "dialogue",
-   "text": "（转身走回立体沙盘前，缓缓抬起左手，用右手修长的手指一点一点、极其缓慢而有仪式感地摘下了那双一尘不染的雪白蚕丝手套）\n我原本以为，北境那点小打小闹，让瓦伦丁那条老狗和绯红审判官马拉科去咬死他就够了。没想到，他不仅吞掉了我留在北境的暗线棋子，甚至还敢动用只有执印者才能触碰的【北境灰印】……",
+   "text": "（声音微哑，翡翠绿瞳死死锁住巴伦，竟生出一股连她自己都未曾察觉的炽热战栗）",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0210",
    "next": "s_0211"
   },
   {
    "type": "dialogue",
-   "text": "（声音发颤）\n大人，铁鸦公爵瓦伦丁刚刚发来急报，他已收拢北境残部，正与绯红审判官马拉科的异端裁决团在圣林西境集结，请求您下令出动帝国清算军，将银冠王庭夷为平地！",
+   "text": "第二是什么？",
    "background": "road.scene_bg",
-   "speaker": "npc_8c76dd2e",
+   "presentation": "narration",
    "id": "s_0211",
    "next": "s_0212"
   },
   {
    "type": "dialogue",
-   "text": "（将摘下的白手套随手丢在染血的秘银匣上，从怀中取出一枚通体晶莹、内部却布满蛛网般细密银色裂纹的菱形符石——那是唯有帝都真执印者方才拥有、非灭世级异变绝不可轻启的【帷幕警讯符石】）\n夷为平地？不够。一只学会偷吃棋手筹码的老鼠，如果只派凡俗军队去抓，只会让他借着战火越吃越肥。",
+   "text": "（冷酷而清晰地一字一顿）",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0212",
    "next": "s_0213"
   },
   {
    "type": "dialogue",
-   "text": "（脸色剧变，难以置信地盯着林赛掌心那枚散发着刺骨寒意的纯银裂纹符石）\n大……大人！那是直通高天之上的最高级【裂纹符石】！一旦捏碎它，惊动了帷幕之上的诸位大人，整个大陆北境和圣林都会被纳入清算范围，连帝国皇室都保不住——",
+   "text": "人前，你是万民敬仰、独揽圣林的倾国精灵女皇，我给你无尽的财富、军备、神权支持，让你成为精灵三百年来最耀眼的君主；人后，你是我的刀、我的棋子、我最忠诚的盟友。",
    "background": "road.scene_bg",
-   "speaker": "npc_8c76dd2e",
+   "presentation": "narration",
    "id": "s_0213",
    "next": "s_0214"
   },
   {
    "type": "dialogue",
-   "text": "（头也不回，声音冰冷而残酷，透着上位者视万物为刍狗的绝对傲慢）\n棋盘脏了，就该连同棋子一起洗干净。至于凡人的死活……重要吗？",
+   "text": "银冠王庭的一切资源与命脉，归我统筹调遣。告诉我，艾莉安娜，你是想在阴沟里当个死去的公主，还是跟着我，去看看掀翻高天棋盘后的风景？",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0214",
    "next": "s_0215"
   },
   {
    "type": "dialogue",
-   "text": "（咔嚓——！！！）",
+   "text": "（长长地、颤抖地吸了一口气。胸口契约的反噬似乎在巴伦的刻意收敛下悄然退去，但她却没有半分想要反抗的念头。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0215",
    "next": "s_0216"
   },
   {
    "type": "dialogue",
-   "text": "【画面：林赛五指骤然收紧！那枚纯银裂纹符石在他苍白修长的掌心中轰然粉碎！刹那间，无数道耀眼到令人窒息的苍白银光冲天而起，直接无视了最高审判塔厚重的秘银穹顶与隔绝法阵，硬生生穿透云层、绕过大陆凡俗帷幕屏障，化作一道贯通天地的惨白光柱，直刺高天之上不可名状的漆黑虚空！】",
+   "text": "她死死盯着这个站在九级高阶之上、比任何帝王都更像帝王的男人，高傲的脊背在无声中第一次为了纯粹的强权与野心而微微弯折）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0216",
    "next": "s_0217"
   },
   {
    "type": "dialogue",
-   "text": "（仰起覆着纯银假面的头颅，张开双臂，以只有执印者才能发出的宏大精神敕令，向高天之上的【执棋者议会】发出全大陆最高等级红色警报）\n“帝都真执印者林赛，以白银之印起誓，绕过帷幕屏障向高天议会呈递最高等级红色警报——”\n“北境灰印已被底层老鼠巴伦·霍格盗窃！棋盘秩序遭受严重污染，常规清理手段彻底失效！”\n“请求高天执棋者议会即刻降下神罚投影，正式启动——【棋盘清算】！！”",
+   "text": "……好大的口气。可偏偏……我竟然觉得，你真的做得到。",
    "background": "road.scene_bg",
-   "speaker": "npc_79a9ca5d",
+   "presentation": "narration",
    "id": "s_0217",
    "next": "s_0218"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "（嘴角露出一抹笃定的微笑）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0218",
    "next": "s_0219"
   },
   {
    "type": "dialogue",
-   "text": "【场景切换：银冠王庭·翡翠露台。】",
+   "text": "所以我问你——你的选择呢，女皇陛下？",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0219",
    "next": "s_0220"
   },
   {
    "type": "dialogue",
-   "text": "【画面：原本静谧而璀璨的精灵月夜，在刹那间发生了足以令整片大陆生灵肝胆俱裂的异变！】",
+   "text": "（缓缓闭上翡翠绿瞳，再睁开时，眼底的怨毒与不甘已尽数褪去，取而代之的是一种高傲灵魂被彻底征服后的炽热敬服与决绝）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0220",
    "next": "s_0221"
   },
   {
    "type": "dialogue",
-   "text": "（轰隆隆——！！！）",
+   "text": "人前女皇，人后臣服……巴伦·霍格，记住你今天说的话。如果你真的敢向高天之上的执棋者挥刀——银冠王庭的十万精灵与我艾莉安娜的性命，奉陪到底！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0221",
    "next": "s_0222"
   },
   {
    "type": "dialogue",
-   "text": "（高悬于圣林上空的银月骤然黯淡熄灭！墨蓝色的天穹正中央，毫无征兆地被一只无形巨手狠狠撕开了一道横贯百里的冰冷苍白【帷幕裂隙】！裂隙边缘翻涌着如同白银熔液般的森冷光焰，漫天星辰在那一瞬间尽数熄灭。）",
+   "text": "________________",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0222",
-   "next": "s_0223"
+   "next": "s_0180"
   },
   {
    "type": "dialogue",
-   "text": "（紧接着，无数股冰冷、宏大、仿佛来自九天之外俯瞰蝼蚁的上位者威压，顺着那道苍白的帷幕裂隙轰然倾泻而下！整座银冠王庭的千年古树齐齐发出不堪重负的悲鸣，城中数十万精灵民众惊恐地仰望夜空，无数魔力弱小者瞬间腿软跪倒！）",
+   "text": "（手掌稳稳按着她发顶的银冠，暗红眼眸深处悄然泛起一圈极细微的暗影涟漪——【低语窥心】无声发动。空气中仿佛掠过一丝只有灵魂能听见的低语，艾莉安娜心底最隐秘的防线瞬间在他眼前一览无余）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0223",
-   "next": "s_0224"
+   "next": "s_0224",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "c_222_b",
+     "value": true
+    }
+   ]
   },
   {
    "type": "dialogue",
-   "text": "（宽阔的翡翠露台之上，狂风呼啸。巴伦与刚刚结成命运共同体的四大女主同时快步走出王座殿堂，并肩立于白玉栏杆之前，仰望那道撕裂天穹的苍白裂隙。）",
+   "text": "殿下，你的手在抖。不是因为害怕死亡，而是因为害怕再一次失去掌控。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0224",
    "next": "s_0225"
   },
   {
    "type": "dialogue",
-   "text": "（冷白金高盘直发在狂风中猎猎飞扬，镂空银枝翡翠战裙紧贴修长身姿。她按住腰间长剑，翡翠绿瞳死死盯着天穹那道令人窒息的惨白裂口，脸色凝重到了极点）\n这就是你刚才说的……帷幕之上的【执棋者】？！好可怕的威压……整座圣林的自然魔力都在发抖！",
+   "text": "（浑身猛地一僵，仿佛被人剥光了所有伪装暴露在冰天雪地之下，厉声喝道）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0225",
    "next": "s_0226"
   },
   {
    "type": "dialogue",
-   "text": "（手中的暗红荆棘月辉权杖骤然亮起一层护体神光，将四周压迫而来的冰冷威压隔绝在外。她抬眸望着裂隙深处隐约浮现的数道模糊而庞大的苍白虚影，清冷的声音带着前所未有的肃杀）\n不是错觉。那是高天之上的法则投影——他们正在强行撕开位面屏障，准备把整片北境与圣林抹平重来！",
+   "text": "闭嘴！我怎么会发抖！我只是恨自己轻信了你这个卑鄙的人类！",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0226",
    "next": "s_0227"
   },
   {
    "type": "dialogue",
-   "text": "（一道急促的暗影信鹰冲破狂风，精准落入她伸出的左臂。薇拉飞速扯下脚环上的血色急报扫了一眼，眼神骤寒，立刻向巴伦沉声禀报）\n先生，边境三道急报同时传至！第一，帝国帝都真执印者“白银面具”林赛已正式接管帝国最高军令，十万帝国清算军正连夜强行军向圣林压境！",
+   "text": "（没有被她的尖锐激怒，反而放轻了声音，稳如磐石的语调带着某种洞穿人心的魔力）",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0227",
    "next": "s_0228"
   },
   {
    "type": "dialogue",
-   "text": "（冷艳的眉眼瞬间覆满铁血战意，从薇拉手中接过另一封盖着铁鹰徽记的密信，冷声接道）\n第二，铁鸦公爵瓦伦丁纠集了所有北境残部，连同教廷最疯癫的绯红审判官马拉科率领的三千血衣裁决骑士，已经在圣林西境三十里外安营扎寨，准备充当林赛的先锋！",
+   "text": "你恨的不是轻信了我，你恨的是你以为自己终于摆脱了被人摆布的命运，结果一转眼，又发现头顶上悬着一双更大的手。",
    "background": "road.scene_bg",
-   "speaker": "victoria",
+   "presentation": "narration",
    "id": "s_0228",
    "next": "s_0229"
   },
   {
    "type": "dialogue",
-   "text": "（猛地转头看向巴伦，虽然面对天崩地裂般的灭顶之灾，她那双锐利的翡翠绿瞳里却没有半分退缩，反而燃起了一种与顶级强者并肩赴死、掀翻苍穹的炽热战意）\n第三，刚才天穹裂隙刚开，苍白长老会残留在外城的几个余孽已经趁乱点燃了求援烽火！巴伦·霍格——帝国清算军、瓦伦丁残部、绯红审判官马拉科，再加上天上那些即将降临的执棋者投影……这片大陆最可怕的所有敌人，今晚全冲着我们来了！",
+   "text": "（翡翠绿瞳剧烈收缩，胸口剧烈起伏，下意识想推开巴伦的手，却浑身无力）",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0229",
    "next": "s_0230"
   },
   {
    "type": "dialogue",
-   "text": "（狂风卷动着巴伦暗红滚边的深黑大衣，吹乱了他利落的暗红短发。一百多公斤厚实雄浑的身躯稳稳伫立在翡翠露台最前沿，迎着高天裂隙倾泻而下的毁灭威压，竟纹丝不动，如同一座插在天地之间的暗红铁塔！）",
+   "text": "你胡说……你什么都不懂！",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0230",
    "next": "s_0231"
   },
   {
    "type": "dialogue",
-   "text": "（面对足可令任何帝王绝望的灭世危局，巴伦非但没有半分惊慌，反而缓缓从一旁侍从早已备好的银盘上，亲手端起五只斟满暗红精灵果酒的水晶高脚杯。）",
+   "text": "（一字一句，精准如手术刀般剖开她隐藏了整整五年的伤疤）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0231",
    "next": "s_0232"
   },
   {
    "type": "dialogue",
-   "text": "（将四只酒杯依次递到艾莉安娜、塞勒涅、维多利亚与薇拉手中，自己握住最后一只，仰头望向天穹那道不断扩大的冰冷苍白帷幕裂隙，嘴角缓缓扬起一抹狂傲、从容、令天地失色的枭雄冷笑）\n“棋盘清算？底层老鼠？”\n“林赛那家伙，还真看得起我。”",
+   "text": "五年前，你父王软弱妥协，把你送去北境荒原流放。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0232",
    "next": "s_0233"
   },
   {
    "type": "dialogue",
-   "text": "（举起手中暗红如血的水晶酒杯，稳如泰山的声音穿透漫天狂风与上位者威压，清晰地回荡在四位绝世女主的耳畔）\n各位女士——银冠王庭的弓箭、月辉圣殿的神权、北境铁鹰的粮饷与火炮、暗影禁卫的利刃，全都已经握在我们手里了。\n高天之上的老东西们既然舍得掀桌子，那我们就陪他们玩一把大的。",
+   "text": "你在风雪里冻了三个冬天，身边最信任的贴身侍女为了三百枚金币向长老会出卖了你的行踪；你亲手处决了她，从那天起，你就发誓这辈子再也不把后背交给任何人。",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0233",
    "next": "s_0234"
   },
   {
    "type": "dialogue",
-   "text": "（轻笑一声，率先举杯与巴伦重重一碰，脆响清越）\n正合我意。北境铁鹰商会，奉陪到底。",
+   "text": "（脸色瞬间惨白如纸，叶形耳饰剧烈晃动，连声音都染上了难以掩饰的颤抖）",
    "background": "road.scene_bg",
-   "speaker": "victoria",
+   "presentation": "narration",
    "id": "s_0234",
    "next": "s_0235"
   },
   {
    "type": "dialogue",
-   "text": "（唇角微扬，暗红眼眸波光流转，优雅举杯轻碰）\n月辉圣殿的暗红荆棘，愿为先生斩断苍穹锁链。",
+   "text": "你……你怎么会知道这件事？！那天晚上荒原营地里明明没有第四个活口！谁告诉你的？！",
    "background": "road.scene_bg",
-   "speaker": "selene",
+   "presentation": "narration",
    "id": "s_0235",
    "next": "s_0236"
   },
   {
    "type": "dialogue",
-   "text": "（利落抬杯一碰，言简意赅）\n先生指哪，暗影杀到哪。",
+   "text": "（静静看着她骤然失控的眼神，没有解释【低语窥心】的玄机，只是淡淡道）",
    "background": "road.scene_bg",
-   "speaker": "vera",
+   "presentation": "narration",
    "id": "s_0236",
    "next": "s_0237"
   },
   {
    "type": "dialogue",
-   "text": "（看着身侧这位敢与高天执棋者正面举杯宣战的男人，倾国倾城的脸上绽放出今夜第一抹、也是最明艳夺目的女皇骄傲之笑。她高高举起酒杯，与巴伦的水晶杯清脆相击，翡翠绿瞳炽热如火）\n银冠王庭十万精灵，随暗红摄政亲王——迎战苍穹！",
+   "text": "因为你的每一次呼吸、每一次急着过河拆桥的杀心，都写满了这四个字——“恐惧失控”。你今天调动三百禁卫杀我，不是因为我真的挡了你的路，而是因为我太强、太不受你控制。",
    "background": "road.scene_bg",
-   "speaker": "eliana",
+   "presentation": "narration",
    "id": "s_0237",
    "next": "s_0238"
   },
   {
    "type": "dialogue",
-   "text": "（叮——！五只暗红酒杯在苍白裂隙与月夜风暴之下轰然相碰！）",
+   "text": "你不杀我，就觉得自己这顶王冠随时会被我抢走，就像五年前你失去一切一样。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0238",
    "next": "s_0239"
   },
   {
    "type": "dialogue",
-   "text": "（巴伦仰头一饮而尽，将空杯稳稳扣在白玉栏杆之上，暗红披风在漫天狂风中猎猎作响。）",
+   "text": "（眼眶猛地泛起一圈倔强的红晕，她死死咬住下唇，几乎咬出血丝，声音低哑而破碎）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0239",
    "next": "s_0240"
   },
   {
    "type": "dialogue",
-   "text": "（声音沉雄如雷，宣告终局大决战正式打响）\n“传令全军，点亮所有暗红烽火——”\n“告诉林赛和天上那群执棋者：第五幕的棋盘，换我巴伦·霍格来坐庄！”\n【画面定格：天穹之上苍白帷幕裂隙电闪雷鸣，执棋者投影轮廓渐显；地平线尽头，帝国清算军、瓦伦丁残部与绯红审判官马拉科的漫天火把如钢铁洪流涌来；翡翠露台之上，巴伦居中负手而立，艾莉安娜、塞勒涅、维多利亚、薇拉四位女主分列左右，暗红旗帜在风暴中熊熊燃烧。】",
+   "text": "那又怎么样？！弱肉强食本就是这片大陆的铁律！如果我不先下手除掉最危险的隐患，难道要像我那愚蠢的父王一样，眼睁睁看着外人把银冠王庭拆得七零八落吗？！",
    "background": "road.scene_bg",
-   "speaker": "pc_default",
+   "presentation": "narration",
    "id": "s_0240",
    "next": "s_0241"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "（看着她高傲外表下那颗孤立无援、像刺猬一样竖起全身尖刺的灵魂，眼神里非但没有嘲讽，反而多了一丝深沉而霸道的掌控欲）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0241",
    "next": "s_0242"
   },
   {
    "type": "dialogue",
-   "text": "1. 四大女主终极阵营状态锁定：",
+   "text": "艾莉安娜，你错了。我从没想过抢走你头顶上的这顶银冠。一个人类胖子戴着精灵王冠，像什么话？",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0242",
    "next": "s_0243"
   },
   {
    "type": "dialogue",
-   "text": "2. 终局敌对势力与灭世危机状态锁定：",
+   "text": "（猛地抬起头，泛红的翡翠绿瞳里闪过一丝茫然与警惕）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0243",
    "next": "s_0244"
   },
   {
    "type": "dialogue",
-   "text": "3. 核心伏笔承接：",
+   "text": "你不想抢走王冠，那你布这么大的局，把我逼到绝境，究竟想要什么？",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0244",
    "next": "s_0245"
   },
   {
    "type": "dialogue",
-   "text": "________________",
+   "text": "（宽厚的手掌顺着银冠边缘轻轻一扶，稳稳将其压实，仿佛将千钧重担与无上尊荣一并焊在了她的发顶）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0245",
    "next": "s_0246"
   },
   {
    "type": "dialogue",
-   "text": "本节新增关键美术 / 角色 / 场景需求清单",
+   "text": "我要你坐稳这把黄金王座。我要让圣林里每一个曾嘲笑过你、背叛过你、流放过你的老贵族，每天清晨都跪在你脚下瑟瑟发抖。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0246",
    "next": "s_0247"
   },
   {
    "type": "dialogue",
-   "text": "一、 新增/升级角色立绘与差分需求",
+   "text": "我会替你挡住外面的风雪，替你填满王庭的粮仓与国库，替你把所有敢觊觎你王座的蠢货全部碾碎。",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0247",
    "next": "s_0248"
   },
   {
    "type": "dialogue",
-   "text": "（女皇战裙全盛版 + 契约反噬战损差分 + 俯首臣服红眶差分）",
+   "text": "（呼吸骤然一滞，心底那座冰封了五年的孤岛，仿佛被这番霸道而笃定的承诺狠狠撞开了一道炽热的裂口）",
    "background": "road.scene_bg",
-   "speaker": "npc_ee0e3fea",
+   "presentation": "narration",
    "id": "s_0248",
    "next": "s_0249"
   },
   {
    "type": "dialogue",
-   "text": "（暗红大祭司正式版）",
+   "text": "……条件呢？你这种人，从来不做赔本买卖。",
    "background": "road.scene_bg",
-   "speaker": "npc_c416f45f",
+   "presentation": "narration",
    "id": "s_0249",
    "next": "s_0250"
   },
   {
    "type": "dialogue",
-   "text": "（帝国帝都真执印者首秀立绘）",
+   "text": "（嘴角勾起一抹冷冽而坦荡的笑意，声音低沉得像在宣读不可违逆的宿命）",
    "background": "road.scene_bg",
-   "speaker": "npc_a94a2678",
+   "presentation": "narration",
    "id": "s_0250",
    "next": "s_0251"
   },
   {
    "type": "dialogue",
-   "text": "（王座压制特写差分）",
+   "text": "条件只有一个——王冠归你，荣耀归你，万民的欢呼归你；但这把王座背后的缰绳，必须死死攥在我巴伦·霍格的手里。从今往后，你不许再对我藏任何暗刃，也不必再一个人提心吊胆地防着背后放冷箭。",
    "background": "road.scene_bg",
-   "speaker": "npc_4a44bff4",
+   "presentation": "narration",
    "id": "s_0251",
    "next": "s_0252"
   },
   {
    "type": "dialogue",
-   "text": "（黄金禁卫统领·配角立绘）",
+   "text": "（怔怔地望着近在咫尺的巴伦，感受着他身上那股厚重得仿佛天塌下来都能单手扛住的绝对安全感与压迫感。",
    "background": "road.scene_bg",
-   "speaker": "npc_b8e55f51",
+   "presentation": "narration",
    "id": "s_0252",
    "next": "s_0253"
   },
   {
    "type": "dialogue",
-   "text": "二、 核心过场 CG 需求（4 张高规格主线 CG）",
+   "text": "五年来，她第一次不用独自竖起满身尖刺，第一次发现——把后背交给一个比自己强大百倍的男人，竟比孤身一人死守王座要痛快得多）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0253",
    "next": "s_0254"
   },
   {
    "type": "dialogue",
-   "text": "1. CG-01《孤身入虎穴·三百冷矛指王座》：低机位仰拍视角，三百名鎏金长矛寒光如林指向殿堂中央稳如泰山的巴伦，九级白玉高阶之上艾莉安娜高踞黄金王座冷冷俯视。",
+   "text": "……如果我交出缰绳，你有一天像长老会一样抛弃我，或者把我当成弃子怎么办？",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0254",
    "next": "s_0255"
   },
   {
    "type": "dialogue",
-   "text": "2. CG-02《王座按冠·银冠俯首》：第三场高光 CG。白玉高阶王座阴影中，巴伦宽厚手掌稳稳按住（或亲手正回）艾莉安娜发顶的银冠王冠，艾莉安娜红着眼眶却带着极致震撼与炽热敬服微微俯首。",
+   "text": "（轻笑一声，眼神锐利而深邃）",
    "background": "road.scene_bg",
+   "presentation": "narration",
    "id": "s_0255",
-   "next": "s_0256"
+   "next": "s_inn"
   },
   {
    "type": "dialogue",
-   "text": "3. CG-03《白银碎符·红警通天》：帝都最高审判塔暗阁内，林赛摘下白手套，苍白指尖捏碎纯银裂纹符石，惨白银光冲破秘银穹顶直刺漆黑高天。",
+   "text": "看看台阶下站着的塞勒涅、维多利亚和薇拉。我巴伦·霍格对敌人从不留情，但对我名下的人——从来只给江山，不给冷刀。前提是，你别再犯今天这种蠢。",
    "background": "road.scene_bg",
-   "id": "s_0256",
-   "next": "s_0257"
+   "presentation": "narration",
+   "id": "s_inn",
+   "next": "s_0257",
+   "rest_gate": true
   },
   {
    "type": "dialogue",
-   "text": "（第四幕终章大合照 CG）\n翡翠露台狂风呼啸，天穹被百里冰冷苍白的帷幕裂隙撕裂。巴伦居中举起暗红酒杯稳如泰山，左侧为艾莉安娜与薇拉，右侧为塞勒涅与维多利亚，四大女主首次全员同框共饮出征血酒。\n三、 新增核心场景背景需求",
+   "text": "（紧绷了五年的双肩终于在这一刻悄然松弛下来。一滴强忍许久的晶莹泪光在翡翠绿瞳深处一闪而逝，却倔强地没有滑落。",
    "background": "road.scene_bg",
-   "speaker": "npc_c595e1dd",
+   "presentation": "narration",
    "id": "s_0257",
    "next": "s_0258"
   },
   {
    "type": "dialogue",
-   "text": "（常规冷月版 / 暗红契约威压版）\n三十米高镂空水晶穹顶、白玉长廊、九级白玉高阶与银枝黄金王座。\n2. 帝国帝都·最高审判塔顶层暗阁：四壁秘银隔绝板、冰冷黑曜石地面、中央泛着幽光的全大陆立体沙盘（北境与圣林区域已染成暗红）。",
+   "text": "她微微仰起绝美的下巴，声音不再尖锐，而是带着一种卸下铠甲后的深沉顺从与灼热）",
    "background": "road.scene_bg",
-   "speaker": "npc_2ff10766",
+   "presentation": "narration",
    "id": "s_0258",
    "next": "s_0259"
   },
   {
    "type": "dialogue",
-   "text": "（苍白帷幕裂隙风暴夜版）\n墨蓝月夜天穹被百里惨白裂隙撕裂、漫天星辉熄灭、地平线远方隐约可见帝国清算军连绵火光。\n四、 新增关键道具图标与特效需求\n1. 暗红荆棘契约印记特效（艾莉安娜胸口浮现的发光暗红荆棘纹路）。\n2. 纯银裂纹符石（【帷幕警讯符石】完整态与粉碎迸发苍白光柱特效）。\n3. 帝国北境军团调令 & 矮人铁炉堡精钢债务契约（维多利亚亮牌专用道具图）。\n4. 暗影禁卫策反羊皮名册（薇拉甩出震慑禁卫专用道具图）。",
+   "text": "好……巴伦·霍格。既然你看穿了我最不愿被人看见的软肋，那这把王座的缰绳，我交给你。可你记住了——你答应过要把这顶王冠稳稳焊在我头上，绝不准失言。",
    "background": "road.scene_bg",
-   "speaker": "npc_482d1a1c",
+   "presentation": "narration",
    "id": "s_0259",
+   "next": "s_0260"
+  },
+  {
+   "type": "dialogue",
+   "text": "（收回手掌，满意地点了点头）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0260",
+   "next": "s_0261"
+  },
+  {
+   "type": "dialogue",
+   "text": "一言为定，我的女皇陛下。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0261",
+   "next": "s_0262"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0262",
+   "next": "s_0180"
+  },
+  {
+   "type": "dialogue",
+   "text": "（没有顺势压制，也没有冷言讥讽，反而微笑着双手并用，极其稳妥而郑重地托起那顶歪斜的银冠王冠，轻轻替她端正戴回冷白金高盘直发之上，动作从容得像在为自己最得意的棋子拂去浮尘）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0263",
+   "next": "s_0264",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "c_262_c",
+     "value": true
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "text": "王冠歪了，殿下。精灵女皇在三百禁卫面前，可不能失了仪态。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0264",
+   "next": "s_0265"
+  },
+  {
+   "type": "dialogue",
+   "text": "（整个人彻底僵住，难以置信地盯着眼前这个厚实沉稳的男人，翡翠绿瞳剧烈震颤）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0265",
+   "next": "s_0266"
+  },
+  {
+   "type": "dialogue",
+   "text": "你……你替我正冠？巴伦·霍格，你到底在玩什么把戏？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0266",
+   "next": "s_0267"
+  },
+  {
+   "type": "dialogue",
+   "text": "（退后半步，留出恰到好处的礼仪距离，随即轻松惬意地抬起右手，在半空中轻轻一拂。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0267",
+   "next": "s_0268"
+  },
+  {
+   "type": "dialogue",
+   "text": "嗡——一声清越的微鸣响起，艾莉安娜胸口那道滚烫灼痛的暗红荆棘印记骤然暗淡了一半，被死死扼住的磅礴翡翠魔力瞬间涌回经脉！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0268",
+   "next": "s_0269"
+  },
+  {
+   "type": "dialogue",
+   "text": "我不玩把戏。刚才我松开了【暗线契约】里关于“禁魔锁心”的那一重束缚。现在，你的魔力回来了，殿下。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0269",
+   "next": "s_0270"
+  },
+  {
+   "type": "dialogue",
+   "text": "（下意识催动指尖，一缕璀璨的翡翠自然灵光立刻在她掌心跃动起来！她猛地抬头，震惊得声音发颤）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0270",
+   "next": "s_0271"
+  },
+  {
+   "type": "dialogue",
+   "text": "你解开了我的魔力封锁？！你疯了吗？！我离你只有两步远，我随手一道圣林极光就能轰穿你的胸口！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0271",
+   "next": "s_0272"
+  },
+  {
+   "type": "dialogue",
+   "text": "（双手重新插回暗红滚边大衣口袋里，笑得坦荡而从容，那股面对千军万马稳如泰山的枭雄气度竟比刚才威压全开时更令人窒息）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0272",
+   "next": "s_0273"
+  },
+  {
+   "type": "dialogue",
+   "text": "你可以试试。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0273",
+   "next": "s_0274"
+  },
+  {
+   "type": "dialogue",
+   "text": "极光凝聚需要一息半；半息之内，塞勒涅的月辉权杖会把殿内所有自然元素抽空；一息之内，薇拉的短刃会切开你的咏唱声带；至于我——（巴伦微微偏头，暗红眼眸深处闪过一丝令人胆寒的自信）就算他",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0274",
+   "next": "s_0275"
+  },
+  {
+   "type": "dialogue",
+   "text": "们三个全都不动手，我也赌你连那道极光都放不出来。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0275",
+   "next": "s_0276"
+  },
+  {
+   "type": "dialogue",
+   "text": "（掌心的翡翠灵光剧烈明灭，却真的如他所说，死死悬在半空，无论如何也落不下去）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0276",
+   "next": "s_0277"
+  },
+  {
+   "type": "dialogue",
+   "text": "你……你连契约锁链都敢主动松开一重，就不怕我日后找机会、集结整个精灵王国的力量再次反噬你吗？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0277",
+   "next": "s_0278"
+  },
+  {
+   "type": "dialogue",
+   "text": "（听完，哈哈大笑起来，笑声浑厚坦荡，在寂静的王座殿堂里回荡）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0278",
+   "next": "s_0279"
+  },
+  {
+   "type": "dialogue",
+   "text": "怕？艾莉安娜，只有弱小的猎手，才会靠死死勒紧脖子上的铁链来防备猛兽反咬。真正的棋手，从不怕棋盘上的皇后太锋利——我甚至欢迎你变强，欢迎你去磨你的刀。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0279",
+   "next": "s_0280"
+  },
+  {
+   "type": "dialogue",
+   "text": "（呼吸猛地一窒，心脏仿佛被一股滚烫的电流狠狠击中）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0280",
+   "next": "s_0281"
+  },
+  {
+   "type": "dialogue",
+   "text": "你……你说什么？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0281",
+   "next": "s_0282"
+  },
+  {
+   "type": "dialogue",
+   "text": "（目光直直刺入她锐利的翡翠绿瞳，一字一句，狂傲得近乎神明俯瞰众生，却又稳重得让人找不到半点虚妄）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0282",
+   "next": "s_0283"
+  },
+  {
+   "type": "dialogue",
+   "text": "我今天亲手把这顶银冠端正戴回你头上，也把这把精灵王座原封不动地赐给你。从今天起，你随时可以再试着杀我，随时可以再布一次今天的局——只要你觉得，你赢过我。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0283",
+   "next": "s_0284"
+  },
+  {
+   "type": "dialogue",
+   "text": "（掌心跃动的翡翠灵光“噗”地一声彻底熄灭。她呆呆地望着巴伦，脑海里轰然炸开。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0284",
+   "next": "s_0285"
+  },
+  {
+   "type": "dialogue",
+   "text": "五年的流放、三百禁卫的背叛、暗线契约的反噬，都没有让她真正屈服；可这一刻，对方这份视她如掌中玩物却又赐她无上尊荣的绝对自信，像一柄无坚不摧的重锤，将她骨子里最后一道名为“高傲”的城",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0285",
+   "next": "s_0286"
+  },
+  {
+   "type": "dialogue",
+   "text": "墙彻底击得粉碎！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0286",
+   "next": "s_0287"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0287",
+   "next": "s_0288"
+  },
+  {
+   "type": "dialogue",
+   "text": "……“随时可以再试着杀我，只要你觉得赢过我”……哈哈……哈哈哈……",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0288",
+   "next": "s_0289"
+  },
+  {
+   "type": "dialogue",
+   "text": "（静静看着她突然笑出声来，神色依旧平和）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0289",
+   "next": "s_0290"
+  },
+  {
+   "type": "dialogue",
+   "text": "殿下笑什么？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0290",
+   "next": "s_0291"
+  },
+  {
+   "type": "dialogue",
+   "text": "（笑声渐歇，她抬起手轻轻抚过头顶被巴伦亲手扶正的银冠，叶形耳饰微颤，翡翠绿瞳里燃起前所未有的炽热光芒与敬服）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0291",
+   "next": "s_0292"
+  },
+  {
+   "type": "dialogue",
+   "text": "我笑我自己。我一直以为，银冠血脉天生高贵，这片大陆上没有哪个男人配让我艾莉安娜低头。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0292",
+   "next": "s_0293"
+  },
+  {
+   "type": "dialogue",
+   "text": "直到今天我才明白，真正的王者不需要靠血脉证明自己——连放虎归山的胆气都没有的君主，确实不配坐这把椅子。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0293",
+   "next": "s_0294"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微颔首，眼神里流露出真正的欣赏）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0294",
+   "next": "s_0295"
+  },
+  {
+   "type": "dialogue",
+   "text": "看来，殿下终于想通了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0295",
+   "next": "s_0296"
+  },
+  {
+   "type": "dialogue",
+   "text": "（向前迈出半步，不再背靠冰冷的王座，而是直面巴伦厚实如山的身躯，声音清越而坚定，带着一种棋逢对手却甘拜下风的骄傲与臣服）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0296",
+   "next": "s_0297"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦·霍格，你赢了。不是靠契约，不是靠塞勒涅和维多利亚，是你这个人赢了我。这一局，我艾莉安娜输得心服口服——在我真正有本事赢过你之前，银冠王庭与我这颗人头，都归你驱使！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0297",
+   "next": "s_0298"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角扬起一抹深不可测的笑意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0298",
+   "next": "s_0299"
+  },
+  {
+   "type": "dialogue",
+   "text": "那我等着殿下赢过我的那一天。不过……恐怕你得等很久了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0299",
+   "next": "s_0300"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0300",
+   "next": "s_0301"
+  },
+  {
+   "type": "dialogue",
+   "text": "银冠俯首·四方归心",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0301",
+   "next": "s_0302"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：月光从白玉穹顶倾斜而下，恰巧将九级高阶之上的黄金王座切入一片深邃而庄严的阴影之中。高阶下方，三百名黄金禁卫依旧屏息跪伏，不敢抬头直视王座上的那一幕。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0302",
+   "next": "s_0303"
+  },
+  {
+   "type": "dialogue",
+   "text": "（艾莉安娜静静立在王座阴影中，镂空银枝翡翠战裙的裙摆在冷风中微拂。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0303",
+   "next": "s_0304"
+  },
+  {
+   "type": "dialogue",
+   "text": "这位倾国倾城、向来视天下万物如尘埃的冷白金发精灵公主，生平第一次红了眼眶——那不是软弱的泪，而是高傲灵魂被更强大的王者彻底折服后，交织着震撼、解脱与炽热敬服的滚烫情绪。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0304",
+   "next": "s_0305"
+  },
+  {
+   "type": "dialogue",
+   "text": "（在无人能看清细节的王座阴影里，艾莉安娜缓缓抬起右手，轻按在自己左胸暗红契约曾灼烧过的位置，对着身前稳如泰山的暗红短发男人，微微低下了戴着千年银冠的头颅。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0305",
+   "next": "s_0306"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音压得极低，唯有巴伦一人听得清清楚楚，字字如誓）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0306",
+   "next": "s_0307"
+  },
+  {
+   "type": "dialogue",
+   "text": "银冠王室唯一继承人艾莉安娜·银冠，从今往后，奉巴伦·霍格为幕后共主。王庭在外归我，我在内归你……绝无二心。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0307",
+   "next": "s_0308"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微颔首，伸手轻轻托起她的肘部，示意她直起身来，声音温和却带着掌控全局的绝对威严）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0308",
+   "next": "s_0309"
+  },
+  {
+   "type": "dialogue",
+   "text": "起来吧，艾莉安娜。记住，在这座大殿里，你可以向我低头；但面对满殿臣民和整片大陆，你的脊背必须挺得比任何人都直。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0309",
+   "next": "s_0310"
+  },
+  {
+   "type": "dialogue",
+   "text": "（顺着巴伦的力道缓缓直起身，深吸一口气，瞬间收起眼底所有的波动，再度变回那位威严冷艳、倾国倾城的精灵女皇。她抬眸望向殿下跪伏的三百禁卫，声音清冷而充满不容置疑的威仪）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0310",
+   "next": "s_0311"
+  },
+  {
+   "type": "dialogue",
+   "text": "都起来吧！洛林，归鞘！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0311",
+   "next": "s_0312"
+  },
+  {
+   "type": "dialogue",
+   "text": "（薇拉闻言，看了巴伦一眼。得到巴伦微不可察的点头后，她利落反手收回双短刃，退后两步，如暗影般悄然掠上高阶侧翼，稳稳立于巴伦左后方。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0312",
+   "next": "s_0313"
+  },
+  {
+   "type": "dialogue",
+   "text": "（大汗淋漓，如蒙大赦，慌忙单膝跪地重重磕头，声音颤抖）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0313",
+   "next": "s_0314"
+  },
+  {
+   "type": "dialogue",
+   "text": "末将护驾失仪、冲撞护法神使，罪该万死！谢女皇陛下不杀之恩！谢霍格先生宽宏大量！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0314",
+   "next": "s_0315"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷冷瞥了他一眼，随即转向全殿三百名起身的黄金禁卫，扬声宣告）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0315",
+   "next": "s_0316"
+  },
+  {
+   "type": "dialogue",
+   "text": "传我女皇谕旨！今日殿内演武，乃本皇与霍格先生联合试探禁卫忠勇与圣殿威严之局。自今日起，巴伦·霍格先生受封精灵王国唯一【暗红摄政亲王】，与本皇共掌圣林军政大权！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0316",
+   "next": "s_0317"
+  },
+  {
+   "type": "dialogue",
+   "text": "凡违抗霍格先生令谕者，视同谋逆，格杀勿论！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0317",
+   "next": "s_0318"
+  },
+  {
+   "type": "dialogue",
+   "text": "（齐声震吼，声浪几乎掀翻白玉穹顶）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0318",
+   "next": "s_0319"
+  },
+  {
+   "type": "dialogue",
+   "text": "谨遵女皇陛下谕旨！参见暗红摄政亲王！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0319",
+   "next": "s_0320"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角噙着一抹从容笑意，微微抬手示意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0320",
+   "next": "s_0321"
+  },
+  {
+   "type": "dialogue",
+   "text": "各位都退下吧。今晚王庭内外加派双倍巡逻，没有我与女皇陛下的联名手令，任何人不得靠近王座殿堂半步。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0321",
+   "next": "s_0322"
+  },
+  {
+   "type": "dialogue",
+   "text": "（“是！”三百名黄金禁卫与心有余悸的洛林如潮水般迅速退去。厚重的银木殿门再度缓缓合拢，将外界的喧嚣彻底隔绝。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0322",
+   "next": "s_0323"
+  },
+  {
+   "type": "dialogue",
+   "text": "宽阔宏伟的白玉穹顶之下，只剩下巴伦与四位风华绝代、各掌一方权柄的绝世女子。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0323",
+   "next": "s_0324"
+  },
+  {
+   "type": "dialogue",
+   "text": "（塞勒涅手持暗红荆棘月辉权杖，缓步走上九级白玉高阶，纯白暗红滚边的圣殿祭袍曳地无声。她先向巴伦盈盈一礼，随即转眸看向艾莉安娜，清冷的脸上浮现出一抹意味深长的淡淡笑意。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0324",
+   "next": "s_0325"
+  },
+  {
+   "type": "dialogue",
+   "text": "恭喜女皇陛下，总算看清了眼前的局势。比起昨晚在月辉圣殿里顽抗到底的长老会，陛下聪明多了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0325",
+   "next": "s_0326"
+  },
+  {
+   "type": "dialogue",
+   "text": "（翡翠绿瞳一眯，面对这位昔日与自己平起平坐、如今却先一步归顺巴伦的圣殿大祭司，骨子里的锋芒立刻隐隐竖起）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0326",
+   "next": "s_0327"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞勒涅，你倒是比我适应得更快。连银月圣冠都摘得那么干脆，看来霍格先生驯服大祭司的手段，确实高明。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0327",
+   "next": "s_0328"
+  },
+  {
+   "type": "dialogue",
+   "text": "（踩着清脆的高跟鞋最后一个走上高阶，手里把玩着帝国军团调令，冷艳红唇勾起一抹促狭的弧度，毫不客气地插话）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0328",
+   "next": "s_0329"
+  },
+  {
+   "type": "dialogue",
+   "text": "行了，两位圣林的尊贵女士。既然都已经上了同一条船，就没必要在巴伦面前互相亮爪子了。真要论先来后到，北境铁鹰商会可比圣殿和王庭早签了整整两个月。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0329",
+   "next": "s_0330"
+  },
+  {
+   "type": "dialogue",
+   "text": "（立于巴伦左后方阴影边缘，指尖转着一柄幽蓝暗影短刃，冷冷吐出六个字）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0330",
+   "next": "s_0331"
+  },
+  {
+   "type": "dialogue",
+   "text": "论贴身护卫，我最早。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0331",
+   "next": "s_0332"
+  },
+  {
+   "type": "dialogue",
+   "text": "（微微一怔，目光扫过暗红大祭司塞勒涅、帝国北境铁血权贵维多利亚，以及杀气内敛的暗影首领薇拉，心底再度涌起一股难以言喻的震撼——眼前这个一百多公斤的暗红短发男人，竟然硬生生把神权、财",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0332",
+   "next": "s_0333"
+  },
+  {
+   "type": "dialogue",
+   "text": "权、军权、暗影与王权四位傲视大陆的绝色人物，全部拢在了同一面暗红旗帜之下！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0333",
+   "next": "s_0334"
+  },
+  {
+   "type": "dialogue",
+   "text": "她不由得轻哼一声，却带上了几分真正的服气）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0334",
+   "next": "s_0335"
+  },
+  {
+   "type": "dialogue",
+   "text": "……真是一群难缠的女人。看来以后在霍格先生面前，我这个精灵女皇的日子也不见得清闲。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0335",
+   "next": "s_0336"
+  },
+  {
+   "type": "dialogue",
+   "text": "（站在九级高阶正中央，环视身侧左右——艾莉安娜的冷白金高盘直发与翡翠女皇战裙、塞勒涅的暗红荆棘圣殿祭袍、维多利亚的暗金北境权贵披风、薇拉的冷冽暗影皮甲。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0336",
+   "next": "s_0337"
+  },
+  {
+   "type": "dialogue",
+   "text": "四位风格迥异却同样倾国倾城的顶级强者，此刻毫无保留地汇聚在他身侧，结成了这片大陆上最可怕的铁血命运共同体。巴伦畅快地大笑一声，声音沉厚如雷）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0337",
+   "next": "s_0338"
+  },
+  {
+   "type": "dialogue",
+   "text": "清闲？各位，好戏才刚刚开场，谁都别想清闲。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0338",
+   "next": "s_0339"
+  },
+  {
+   "type": "dialogue",
+   "text": "（敏锐地捕捉到巴伦语气里那一丝暗藏的肃杀，收起玩笑神色，美眸一凝）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0339",
+   "next": "s_0340"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦，圣林已定，北境粮道与矮人铁炉也已握在手里。接下来，你是打算先吞并铁鸦公爵瓦伦丁的残余领地，还是直接向帝国帝都渗透？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0340",
+   "next": "s_0341"
+  },
+  {
+   "type": "dialogue",
+   "text": "（握紧月辉权杖，沉声补充）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0341",
+   "next": "s_0342"
+  },
+  {
+   "type": "dialogue",
+   "text": "月辉圣殿在帝国南境也有七座隐秘分殿，只要先生一声令下，圣殿情报网明天就能全面转向帝都。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0342",
+   "next": "s_0343"
+  },
+  {
+   "type": "dialogue",
+   "text": "（挺直雪白修长的脖颈，翡翠绿瞳锐光闪烁，迅速进入了共谋天下的女皇角色）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0343",
+   "next": "s_0344"
+  },
+  {
+   "type": "dialogue",
+   "text": "银冠王庭的十万精灵弓箭手与三支浮空翼骑兵，十日之内就能完成整编。只要粮饷到位，我随时可以陈兵圣林西境，给帝国一个迎头痛击！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0344",
+   "next": "s_0345"
+  },
+  {
+   "type": "dialogue",
+   "text": "（听着三位女强人雷厉风行的部署，眼神却缓缓望向水晶穹顶之外那片异常沉寂、仿佛压着无尽铅云的夜空，笑意渐渐收敛，声音变得低沉而冷峻）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0345",
+   "next": "s_0346"
+  },
+  {
+   "type": "dialogue",
+   "text": "不。恐怕不用我们去找帝国的麻烦——帝都的麻烦，很快就要自己找上门来了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0346",
+   "next": "s_0347"
+  },
+  {
+   "type": "dialogue",
+   "text": "（瞬间警觉，手按刃柄）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0347",
+   "next": "s_0348"
+  },
+  {
+   "type": "dialogue",
+   "text": "先生，是那个一直藏在帝都暗处的真执印者？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0348",
+   "next": "s_0349"
+  },
+  {
+   "type": "dialogue",
+   "text": "（缓缓摩挲着大衣口袋里那枚温热却隐隐透出焦躁震颤的【北境灰印】，眼底暗红幽光骤然亮起）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0349",
+   "next": "s_0350"
+  },
+  {
+   "type": "dialogue",
+   "text": "苍白长老会一夜覆灭，清道夫全军覆没，再加上我刚才在殿堂里动用了【伪印借势】……暗处那头一直盯着棋盘的猎犬，应该已经闻到血腥味了。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0350",
+   "next": "s_0180"
+  },
+  {
+   "id": "s_0180",
+   "type": "dialogue",
+   "text": "棋局继续往前走。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "next": "s_0351"
+  },
+  {
+   "type": "dialogue",
+   "text": "第三场尾声：暗红议事——四方权柄的首次磨合",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0351",
+   "next": "s_0352"
+  },
+  {
+   "type": "dialogue",
+   "text": "【场景：银冠王座殿堂·白玉长桌旁。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0352",
+   "next": "s_0353"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：厚重的殿门紧闭，暗红烛火在冷风止息后重新变得沉稳明亮。高阶之下的长桌旁，地图铺展，四大女主首次褪去敌意却仍带着各自领域的锋芒，围聚在居中安坐的巴伦身侧。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0353",
+   "next": "s_0354"
+  },
+  {
+   "type": "dialogue",
+   "text": "（维多利亚率先把那份厚重的帝国北境债务契约拍在长桌上，指尖轻轻点在“四百二十万金币”那一栏，抬眸冷艳一笑，看向刚落座的精灵女皇。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0354",
+   "next": "s_0355"
+  },
+  {
+   "type": "dialogue",
+   "text": "既然女皇陛下已经封了巴伦做暗红摄政亲王，那咱们亲兄弟明算账。银冠王庭过去三个月欠我北境铁鹰商会的四百二十万金币军饷与冬粮款，陛下打算怎么结？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0355",
+   "next": "s_0356"
+  },
+  {
+   "type": "dialogue",
+   "text": "总不能因为咱们现在成了同僚，就让我这笔账直接打水漂吧？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0356",
+   "next": "s_0357"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷白金高盘直发微微一偏，叶形耳饰在烛光下泛起冷光，锐利的翡翠绿瞳毫不退让地迎上维多利亚）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0357",
+   "next": "s_0358"
+  },
+  {
+   "type": "dialogue",
+   "text": "维多利亚伯爵小姐，你刚才自己也说了，这笔债的最终债主是巴伦。既然现在圣林与北境归于同一面暗红旗帜之下，拿我的秘银矿去填你的商会金库，不过是从巴伦的左手倒进右手——你急什么？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0358",
+   "next": "s_0359"
+  },
+  {
+   "type": "dialogue",
+   "text": "（挑起眉梢，红唇微勾）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0359",
+   "next": "s_0360"
+  },
+  {
+   "type": "dialogue",
+   "text": "左手倒右手，那也得把账本理清楚。秘银矿开采需要矮人铁炉堡的精钢矿镐和北境的运粮车队。我可不希望明天运进圣林的十万石麦子，最后连个签收的印章都找不到归属。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0360",
+   "next": "s_0361"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷哼一声，倾国倾城的脸上恢复了几分女皇独有的精明与锋利）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0361",
+   "next": "s_0362"
+  },
+  {
+   "type": "dialogue",
+   "text": "印章随时可以盖。但前提是，北境铁鹰商会运进圣林的箭矢和重甲，必须按成本价供应给银冠王庭的十万精灵军团——想在我这里赚三倍战时差价，门都没有。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0362",
+   "next": "s_0363"
+  },
+  {
+   "type": "dialogue",
+   "text": "（慢条斯理地端起手边一只白瓷茶盏轻抿一口，暗红荆棘饰边的圣殿祭袍垂落椅侧，清冷的声音不轻不重地插了进来）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0363",
+   "next": "s_0364"
+  },
+  {
+   "type": "dialogue",
+   "text": "两位与其争论秘银矿的归属，不如先问问先生，圣林东境那几座原本属于苍白长老会的月晶矿脉，该划归王室国库，还是月辉圣殿的军费账目。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0364",
+   "next": "s_0365"
+  },
+  {
+   "type": "dialogue",
+   "text": "（立刻转眸盯住塞勒涅，语气微冷）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0365",
+   "next": "s_0366"
+  },
+  {
+   "type": "dialogue",
+   "text": "苍白长老会是叛逆，叛逆抄没的资产理当归于王室国库！塞勒涅，你以前在圣殿里不问俗务，怎么跟了霍格先生两天，连抄家分赃都学得这么快？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0366",
+   "next": "s_0367"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼帘微垂，神色依旧淡然圣洁，说出的话却寸步不让）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0367",
+   "next": "s_0368"
+  },
+  {
+   "type": "dialogue",
+   "text": "圣殿要维持帝国南境七座隐秘分殿的运转，还要替先生收买帝国边关的祭司与哨卡，哪一处不需要月晶和金币？女皇陛下总不能指望圣殿的信徒们靠喝露水去替我们打探帝都的军情吧？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0368",
+   "next": "s_0369"
+  },
+  {
+   "type": "dialogue",
+   "text": "（靠在白玉立柱阴影里，擦拭着幽蓝暗影短刃的锋刃，头也不抬地补了一句）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0369",
+   "next": "s_0370"
+  },
+  {
+   "type": "dialogue",
+   "text": "暗影禁卫扩编到五百人，还需要三百套矮人特制的静音附魔皮甲，以及足够支撑半年高强度暗杀的月银毒剂。账单我晚点直接交给维多利亚小姐报销。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0370",
+   "next": "s_0371"
+  },
+  {
+   "type": "dialogue",
+   "text": "（忍不住气笑出声，看向居中稳坐如山、一直含笑喝茶的巴伦）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0371",
+   "next": "s_0372"
+  },
+  {
+   "type": "dialogue",
+   "text": "听听，巴伦！你刚把这三位请上桌，一个要成本价买军火，一个要独吞月晶矿，一个直接把暗杀预算甩我脸上——你这摄政亲王再不开口，我这北境铁鹰商会明天就得宣布破产！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0372",
+   "next": "s_0373"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嘴角微不可察地扬起一丝促狭，却迅速收敛，也跟着将视线投向巴伦）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0373",
+   "next": "s_0374"
+  },
+  {
+   "type": "dialogue",
+   "text": "霍格先生，你现在可是名正言顺的幕后共主。这第一笔账怎么分，我们都听你的。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0374",
+   "next": "s_0375"
+  },
+  {
+   "type": "dialogue",
+   "text": "（不紧不慢地放下茶盏，一百多公斤厚实雄浑的身躯微微前倾，双手交叉抵在地图中央，暗红短发下那双深邃冷静的眼眸缓缓扫过四位各怀绝技的绝色女子，声音沉稳得仿佛天生就该执掌天下权柄）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0375",
+   "next": "s_0376"
+  },
+  {
+   "type": "dialogue",
+   "text": "账很好分，因为你们四个人，从今天起不再分彼此，只分战区。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0376",
+   "next": "s_0377"
+  },
+  {
+   "type": "dialogue",
+   "text": "（美眸微动）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0377",
+   "next": "s_0378"
+  },
+  {
+   "type": "dialogue",
+   "text": "请先生明示。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0378",
+   "next": "s_0379"
+  },
+  {
+   "type": "dialogue",
+   "text": "（伸出一根粗壮有力的手指，重重按在地图上银冠王庭与北境交界的咽喉要道）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0379",
+   "next": "s_0380"
+  },
+  {
+   "type": "dialogue",
+   "text": "第一，维多利亚继续统管全部后勤、财务与矮人铁炉堡补给线。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0380",
+   "next": "s_0381"
+  },
+  {
+   "type": "dialogue",
+   "text": "四百二十万金币旧账一笔勾销，转为【暗红同盟战时总库】的原始股本；圣林东境所有秘银矿与抄没的长老会月晶矿，统一并入总库，按战时优先级统一拨付。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0381",
+   "next": "s_0382"
+  },
+  {
+   "type": "dialogue",
+   "text": "（眼睛一亮，立刻领会其中深意，嘴角勾起一抹心服口服的笑意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0382",
+   "next": "s_0383"
+  },
+  {
+   "type": "dialogue",
+   "text": "好一招合并统管！既断了王室和圣殿各自为政的隐患，又把所有人的利益彻底绑死在总库里——我没意见。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0383",
+   "next": "s_0384"
+  },
+  {
+   "type": "dialogue",
+   "text": "（目光转向艾莉安娜，语气沉稳而带着绝对的信任）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0384",
+   "next": "s_0385"
+  },
+  {
+   "type": "dialogue",
+   "text": "第二，艾莉安娜统帅银冠王庭正面主力——十万精灵弓箭手、三支浮空翼骑兵以及重编后的黄金禁卫，全权负责圣林防线与正面野战。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0385",
+   "next": "s_0386"
+  },
+  {
+   "type": "dialogue",
+   "text": "你要的箭矢、附魔重甲和军饷，总库无条件优先满额供给，不用成本价，全免。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0386",
+   "next": "s_0387"
+  },
+  {
+   "type": "dialogue",
+   "text": "（心头一热，翡翠绿瞳里闪过一抹亮色。她原以为巴伦会处处掣肘她的兵权，没想到他竟如此干脆地将全军补给无条件倾注过来，这份用人不疑的格局让她彻底没了脾气，微微颔首）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0387",
+   "next": "s_0388"
+  },
+  {
+   "type": "dialogue",
+   "text": "好。正面战场交给我，绝不让帝国铁骑踏入圣林半步。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0388",
+   "next": "s_0389"
+  },
+  {
+   "type": "dialogue",
+   "text": "（又看向塞勒涅与薇拉）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0389",
+   "next": "s_0390"
+  },
+  {
+   "type": "dialogue",
+   "text": "第三，塞勒涅坐镇月辉圣殿，不仅要稳住圣林民心与神权加持，更要立刻启动帝国南境七座分殿的暗桩，给我死死盯住帝都审判塔和皇室的一举一动；薇拉的暗影禁卫扩编至一千人，所有装备毒剂总库双倍",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0390",
+   "next": "s_0391"
+  },
+  {
+   "type": "dialogue",
+   "text": "拨付，你的任务只有一个——斩断一切试图潜入圣林的清道夫和探子，顺便替我盯着瓦伦丁和马拉科的动向。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0391",
+   "next": "s_0392"
+  },
+  {
+   "type": "dialogue",
+   "text": "（轻抚胸前暗红荆棘纹饰，恭敬垂眸）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0392",
+   "next": "s_0393"
+  },
+  {
+   "type": "dialogue",
+   "text": "塞勒涅领命。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0393",
+   "next": "s_0394"
+  },
+  {
+   "type": "dialogue",
+   "text": "（短刃利落归鞘，冷冽颔首）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0394",
+   "next": "s_0395"
+  },
+  {
+   "type": "dialogue",
+   "text": "明白。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0395",
+   "next": "s_0396"
+  },
+  {
+   "type": "dialogue",
+   "text": "（看着短短几句话便被巴伦梳理得井井有条、如臂使指的四方庞大机器，不由得轻叹一声，望向巴伦的翡翠绿瞳里满是掩饰不住的折服）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0396",
+   "next": "s_0397"
+  },
+  {
+   "type": "dialogue",
+   "text": "以前我总觉得，治理一个王国需要耗尽心血去平衡贵族、压制圣殿、防备外敌。可到了你手里，王权、神权、财权和暗影，竟然像四根手指一样听话。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0397",
+   "next": "s_0398"
+  },
+  {
+   "type": "dialogue",
+   "text": "（站起身，大衣衣摆稳稳垂落，目光再次投向殿堂外那片愈发压抑漆黑的夜空，神色微凝）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0398",
+   "next": "s_0399"
+  },
+  {
+   "type": "dialogue",
+   "text": "因为我们接下来的对手，容不得这四根手指有任何一根向内弯曲。走吧，各位女士——殿内太闷，陪我去翡翠露台吹吹风，顺便……迎一迎帝都送来的大礼。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0399",
+   "next": "s_0400"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0400",
+   "next": "s_0401"
+  },
+  {
+   "type": "dialogue",
+   "text": "第四场：第四幕收官【全大陆最高级红色警报】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0401",
+   "next": "s_0402"
+  },
+  {
+   "type": "dialogue",
+   "text": "【场景切换：万里之外·帝国帝都·最高审判塔顶层暗阁。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0402",
+   "next": "s_0403"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：死寂冰冷的穹顶密室，四壁镶嵌着刻满繁复银纹的秘银隔绝板，将一切魔法窥探与凡俗喧嚣隔绝在外。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0403",
+   "next": "s_0404"
+  },
+  {
+   "type": "dialogue",
+   "text": "长桌之上，一张巨大的全大陆立体沙盘正泛着幽冷的微光——代表北境行省与精灵圣林的区域，不知何时已被一片诡异而炽烈的暗红光晕彻底吞没！】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0404",
+   "next": "s_0405"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：沙盘主位前，站着一道修长而冷峻的身影。他身着剪裁极度考究的纯黑银线礼服，面上覆着一张毫无五官起伏、光可鉴人的纯银假面——帝国帝都暗处的真执印者，“白银面具”林赛。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0405",
+   "next": "s_0406"
+  },
+  {
+   "type": "dialogue",
+   "text": "（暗阁石门无声滑开，一名浑身浴血、铠甲碎裂的帝国黑衣密探跌跌撞撞地扑倒在冰冷的黑曜石地板上，颤抖着双手高举起一只沾满干涸黑血的秘银密封匣。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0406",
+   "next": "s_0407"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音嘶哑，带着濒死的惊恐）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0407",
+   "next": "s_0408"
+  },
+  {
+   "type": "dialogue",
+   "text": "林……林赛大人！北境清道夫小队……全军覆没！这是第三清道夫临死前拼尽全力传回来的染血铁证……苍白长老会九位长老……昨夜已在银冠王庭被彻底抹除！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0408",
+   "next": "s_0409"
+  },
+  {
+   "type": "dialogue",
+   "text": "（没有立刻回头，甚至连站在沙盘前的姿态都没有晃动半分。透过纯银假面的眼孔，他静静凝视着沙盘上彻底染成暗红色的圣林板块，声音优雅、温和，却冰冷得不带一丝人类温度）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0409",
+   "next": "s_0410"
+  },
+  {
+   "type": "dialogue",
+   "text": "全军覆没？连持有二阶清算权杖的第三清道夫，都没能活着走出圣林？",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0410",
+   "next": "s_0411"
+  },
+  {
+   "type": "dialogue",
+   "text": "（重重磕头，额头渗出血迹）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0411",
+   "next": "s_0412"
+  },
+  {
+   "type": "dialogue",
+   "text": "是！铁证水晶里录下了最后三息的波动——圣林之内不仅出现了失控的上位威压，而且……而且月辉大祭司塞勒涅与精灵新皇艾莉安娜，疑似已全部倒向同一个人类！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0412",
+   "next": "s_0413"
+  },
+  {
+   "type": "dialogue",
+   "text": "（这才缓缓转过身，迈着不紧不慢的优雅步伐走到密探身前。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0413",
+   "next": "s_0414"
+  },
+  {
+   "type": "dialogue",
+   "text": "他低头看了一眼那只染满暗红血污的秘银匣，戴着雪白蚕丝手套的修长手指轻轻一弹，匣盖弹开，一枚布满裂纹、正微微震颤着发出暗红残响的留影晶石滚落出来）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0414",
+   "next": "s_0415"
+  },
+  {
+   "type": "dialogue",
+   "text": "哦？让我看看，是哪位不知死活的帝国亲王，还是哪位藏头露尾的旧神余孽，敢在我的棋盘边缘撒野。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0415",
+   "next": "s_0416"
+  },
+  {
+   "type": "dialogue",
+   "text": "（嗡——留影晶石在半空投射出一幅残缺而晃动的画面：血色火光中，暗红短发、一百多公斤胖体格的男人站在白玉石阶上淡淡一笑，指尖溢出一缕极其纯粹、却又带着诡异窃取印记的灰色上位权柄波动！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0416",
+   "next": "s_0417"
+  },
+  {
+   "type": "dialogue",
+   "text": "）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0417",
+   "next": "s_0418"
+  },
+  {
+   "type": "dialogue",
+   "text": "（原本优雅从容的呼吸，在看清那缕灰色权柄波动的刹那，骤然停顿了一瞬。纯银假面之下，一双冷酷得如同冰原毒蛇般的眸子骤然收缩）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0418",
+   "next": "s_0419"
+  },
+  {
+   "type": "dialogue",
+   "text": "……北境灰印？！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0419",
+   "next": "s_0420"
+  },
+  {
+   "type": "dialogue",
+   "text": "（颤抖着抬头）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0420",
+   "next": "s_0421"
+  },
+  {
+   "type": "dialogue",
+   "text": "大人……这……这就是那个名叫巴伦·霍格的人类胖商人！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0421",
+   "next": "s_0422"
+  },
+  {
+   "type": "dialogue",
+   "text": "三个月前他还只是北境边境一个连男爵爵位都没有的底层倒爷，可现在，他手里不仅握着北境铁鹰商会、矮人铁炉堡和精灵王庭，连铁鸦公爵瓦伦丁都在他手里折了半数精锐！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0422",
+   "next": "s_0423"
+  },
+  {
+   "type": "dialogue",
+   "text": "（静静盯着半空中定格的画面——画面里那个胖商人面对清道夫的围杀不仅毫无惧色，反而像是在欣赏一场廉价的木偶戏。林赛忽然极轻地笑了一声，笑声在空旷的暗阁里令人毛骨悚然）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0423",
+   "next": "s_0424"
+  },
+  {
+   "type": "dialogue",
+   "text": "巴伦·霍格……好一只从下水道里爬出来的肥硕老鼠。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0424",
+   "next": "s_0425"
+  },
+  {
+   "type": "dialogue",
+   "text": "（转身走回立体沙盘前，缓缓抬起左手，用右手修长的手指一点一点、极其缓慢而有仪式感地摘下了那双一尘不染的雪白蚕丝手套）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0425",
+   "next": "s_0426"
+  },
+  {
+   "type": "dialogue",
+   "text": "我原本以为，北境那点小打小闹，让瓦伦丁那条老狗和绯红审判官马拉科去咬死他就够了。没想到，他不仅吞掉了我留在北境的暗线棋子，甚至还敢动用只有执印者才能触碰的【北境灰印】……",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0426",
+   "next": "s_0427"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音发颤）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0427",
+   "next": "s_0428"
+  },
+  {
+   "type": "dialogue",
+   "text": "大人，铁鸦公爵瓦伦丁刚刚发来急报，他已收拢北境残部，正与绯红审判官马拉科的异端裁决团在圣林西境集结，请求您下令出动帝国清算军，将银冠王庭夷为平地！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0428",
+   "next": "s_0429"
+  },
+  {
+   "type": "dialogue",
+   "text": "（将摘下的白手套随手丢在染血的秘银匣上，从怀中取出一枚通体晶莹、内部却布满蛛网般细密银色裂纹的菱形符石——那是唯有帝都真执印者方才拥有、非灭世级异变绝不可轻启的【帷幕警讯符石】）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0429",
+   "next": "s_0430"
+  },
+  {
+   "type": "dialogue",
+   "text": "夷为平地？不够。一只学会偷吃棋手筹码的老鼠，如果只派凡俗军队去抓，只会让他借着战火越吃越肥。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0430",
+   "next": "s_0431"
+  },
+  {
+   "type": "dialogue",
+   "text": "（脸色剧变，难以置信地盯着林赛掌心那枚散发着刺骨寒意的纯银裂纹符石）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0431",
+   "next": "s_0432"
+  },
+  {
+   "type": "dialogue",
+   "text": "大……大人！那是直通高天之上的最高级【裂纹符石】！一旦捏碎它，惊动了帷幕之上的诸位大人，整个大陆北境和圣林都会被纳入清算范围，连帝国皇室都保不住——",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0432",
+   "next": "s_0433"
+  },
+  {
+   "type": "dialogue",
+   "text": "（头也不回，声音冰冷而残酷，透着上位者视万物为刍狗的绝对傲慢）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0433",
+   "next": "s_0434"
+  },
+  {
+   "type": "dialogue",
+   "text": "棋盘脏了，就该连同棋子一起洗干净。至于凡人的死活……重要吗？\n（咔嚓——！！！）\n【画面：林赛五指骤然收紧！那枚纯银裂纹符石在他苍白修长的掌心中轰然粉碎！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0434",
+   "next": "s_0435"
+  },
+  {
+   "type": "dialogue",
+   "text": "刹那间，无数道耀眼到令人窒息的苍白银光冲天而起，直接无视了最高审判塔厚重的秘银穹顶与隔绝法阵，硬生生穿透云层、绕过大陆凡俗帷幕屏障，化作一道贯通天地的惨白光柱，直刺高天之上不可名状",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0435",
+   "next": "s_0436"
+  },
+  {
+   "type": "dialogue",
+   "text": "的漆黑虚空！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0436",
+   "next": "s_0437"
+  },
+  {
+   "type": "dialogue",
+   "text": "】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0437",
+   "next": "s_0438"
+  },
+  {
+   "type": "dialogue",
+   "text": "（仰起覆着纯银假面的头颅，张开双臂，以只有执印者才能发出的宏大精神敕令，向高天之上的【执棋者议会】发出全大陆最高等级红色警报）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0438",
+   "next": "s_0439"
+  },
+  {
+   "type": "dialogue",
+   "text": "“帝都真执印者林赛，以白银之印起誓，绕过帷幕屏障向高天议会呈递最高等级红色警报——”\n“北境灰印已被底层老鼠巴伦·霍格盗窃！",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lindsay",
+   "id": "s_0439",
+   "next": "s_0440"
+  },
+  {
+   "type": "dialogue",
+   "text": "棋盘秩序遭受严重污染，常规清理手段彻底失效！”\n“请求高天执棋者议会即刻降下神罚投影，正式启动——【棋盘清算】！！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "lindsay",
+   "id": "s_0440",
+   "next": "s_0441"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0441",
+   "next": "s_0442"
+  },
+  {
+   "type": "dialogue",
+   "text": "【场景切换：银冠王庭·翡翠露台。】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0442",
+   "next": "s_0443"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面：原本静谧而璀璨的精灵月夜，在刹那间发生了足以令整片大陆生灵肝胆俱裂的异变！】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0443",
+   "next": "s_0444"
+  },
+  {
+   "type": "dialogue",
+   "text": "（轰隆隆——！！！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0444",
+   "next": "s_0445"
+  },
+  {
+   "type": "dialogue",
+   "text": "（高悬于圣林上空的银月骤然黯淡熄灭！墨蓝色的天穹正中央，毫无征兆地被一只无形巨手狠狠撕开了一道横贯百里的冰冷苍白【帷幕裂隙】！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0445",
+   "next": "s_0446"
+  },
+  {
+   "type": "dialogue",
+   "text": "裂隙边缘翻涌着如同白银熔液般的森冷光焰，漫天星辰在那一瞬间尽数熄灭。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0446",
+   "next": "s_0447"
+  },
+  {
+   "type": "dialogue",
+   "text": "（紧接着，无数股冰冷、宏大、仿佛来自九天之外俯瞰蝼蚁的上位者威压，顺着那道苍白的帷幕裂隙轰然倾泻而下！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0447",
+   "next": "s_0448"
+  },
+  {
+   "type": "dialogue",
+   "text": "整座银冠王庭的千年古树齐齐发出不堪重负的悲鸣，城中数十万精灵民众惊恐地仰望夜空，无数魔力弱小者瞬间腿软跪倒！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0448",
+   "next": "s_0449"
+  },
+  {
+   "type": "dialogue",
+   "text": "（宽阔的翡翠露台之上，狂风呼啸。巴伦与刚刚结成命运共同体的四大女主同时快步走出王座殿堂，并肩立于白玉栏杆之前，仰望那道撕裂天穹的苍白裂隙。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0449",
+   "next": "s_0450"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷白金高盘直发在狂风中猎猎飞扬，镂空银枝翡翠战裙紧贴修长身姿。她按住腰间长剑，翡翠绿瞳死死盯着天穹那道令人窒息的惨白裂口，脸色凝重到了极点）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0450",
+   "next": "s_0451"
+  },
+  {
+   "type": "dialogue",
+   "text": "这就是你刚才说的……帷幕之上的【执棋者】？！好可怕的威压……整座圣林的自然魔力都在发抖！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0451",
+   "next": "s_0452"
+  },
+  {
+   "type": "dialogue",
+   "text": "（手中的暗红荆棘月辉权杖骤然亮起一层护体神光，将四周压迫而来的冰冷威压隔绝在外。她抬眸望着裂隙深处隐约浮现的数道模糊而庞大的苍白虚影，清冷的声音带着前所未有的肃杀）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0452",
+   "next": "s_0453"
+  },
+  {
+   "type": "dialogue",
+   "text": "不是错觉。那是高天之上的法则投影——他们正在强行撕开位面屏障，准备把整片北境与圣林抹平重来！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0453",
+   "next": "s_0454"
+  },
+  {
+   "type": "dialogue",
+   "text": "（一道急促的暗影信鹰冲破狂风，精准落入她伸出的左臂。薇拉飞速扯下脚环上的血色急报扫了一眼，眼神骤寒，立刻向巴伦沉声禀报）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0454",
+   "next": "s_0455"
+  },
+  {
+   "type": "dialogue",
+   "text": "先生，边境三道急报同时传至！第一，帝国帝都真执印者“白银面具”林赛已正式接管帝国最高军令，十万帝国清算军正连夜强行军向圣林压境！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0455",
+   "next": "s_0456"
+  },
+  {
+   "type": "dialogue",
+   "text": "（冷艳的眉眼瞬间覆满铁血战意，从薇拉手中接过另一封盖着铁鹰徽记的密信，冷声接道）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0456",
+   "next": "s_0457"
+  },
+  {
+   "type": "dialogue",
+   "text": "第二，铁鸦公爵瓦伦丁纠集了所有北境残部，连同教廷最疯癫的绯红审判官马拉科率领的三千血衣裁决骑士，已经在圣林西境三十里外安营扎寨，准备充当林赛的先锋！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0457",
+   "next": "s_0458"
+  },
+  {
+   "type": "dialogue",
+   "text": "（猛地转头看向巴伦，虽然面对天崩地裂般的灭顶之灾，她那双锐利的翡翠绿瞳里却没有半分退缩，反而燃起了一种与顶级强者并肩赴死、掀翻苍穹的炽热战意）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0458",
+   "next": "s_0459"
+  },
+  {
+   "type": "dialogue",
+   "text": "第三，刚才天穹裂隙刚开，苍白长老会残留在外城的几个余孽已经趁乱点燃了求援烽火！巴伦·霍格——帝国清算军、瓦伦丁残部、绯红审判官马拉科，再加上天上那些即将降临的执棋者投影……",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0459",
+   "next": "s_0460"
+  },
+  {
+   "type": "dialogue",
+   "text": "这片大陆最可怕的所有敌人，今晚全冲着我们来了！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0460",
+   "next": "s_0461"
+  },
+  {
+   "type": "dialogue",
+   "text": "（狂风卷动着巴伦暗红滚边的深黑大衣，吹乱了他利落的暗红短发。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0461",
+   "next": "s_0462"
+  },
+  {
+   "type": "dialogue",
+   "text": "一百多公斤厚实雄浑的身躯稳稳伫立在翡翠露台最前沿，迎着高天裂隙倾泻而下的毁灭威压，竟纹丝不动，如同一座插在天地之间的暗红铁塔！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0462",
+   "next": "s_0463"
+  },
+  {
+   "type": "dialogue",
+   "text": "（面对足可令任何帝王绝望的灭世危局，巴伦非但没有半分惊慌，反而缓缓从一旁侍从早已备好的银盘上，亲手端起五只斟满暗红精灵果酒的水晶高脚杯。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0463",
+   "next": "s_0464"
+  },
+  {
+   "type": "dialogue",
+   "text": "（将四只酒杯依次递到艾莉安娜、塞勒涅、维多利亚与薇拉手中，自己握住最后一只，仰头望向天穹那道不断扩大的冰冷苍白帷幕裂隙，嘴角缓缓扬起一抹狂傲、从容、令天地失色的枭雄冷笑）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0464",
+   "next": "s_0465"
+  },
+  {
+   "type": "dialogue",
+   "text": "“棋盘清算？底层老鼠？”\n“林赛那家伙，还真看得起我。”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0465",
+   "next": "s_0466"
+  },
+  {
+   "type": "dialogue",
+   "text": "（举起手中暗红如血的水晶酒杯，稳如泰山的声音穿透漫天狂风与上位者威压，清晰地回荡在四位绝世女主的耳畔）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0466",
+   "next": "s_0467"
+  },
+  {
+   "type": "dialogue",
+   "text": "各位女士——银冠王庭的弓箭、月辉圣殿的神权、北境铁鹰的粮饷与火炮、暗影禁卫的利刃，全都已经握在我们手里了。\n高天之上的老东西们既然舍得掀桌子，那我们就陪他们玩一把大的。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0467",
+   "next": "s_0468"
+  },
+  {
+   "type": "dialogue",
+   "text": "（轻笑一声，率先举杯与巴伦重重一碰，脆响清越）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0468",
+   "next": "s_0469"
+  },
+  {
+   "type": "dialogue",
+   "text": "正合我意。北境铁鹰商会，奉陪到底。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0469",
+   "next": "s_0470"
+  },
+  {
+   "type": "dialogue",
+   "text": "（唇角微扬，暗红眼眸波光流转，优雅举杯轻碰）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0470",
+   "next": "s_0471"
+  },
+  {
+   "type": "dialogue",
+   "text": "月辉圣殿的暗红荆棘，愿为先生斩断苍穹锁链。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0471",
+   "next": "s_0472"
+  },
+  {
+   "type": "dialogue",
+   "text": "（利落抬杯一碰，言简意赅）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0472",
+   "next": "s_0473"
+  },
+  {
+   "type": "dialogue",
+   "text": "先生指哪，暗影杀到哪。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0473",
+   "next": "s_0474"
+  },
+  {
+   "type": "dialogue",
+   "text": "（看着身侧这位敢与高天执棋者正面举杯宣战的男人，倾国倾城的脸上绽放出今夜第一抹、也是最明艳夺目的女皇骄傲之笑。她高高举起酒杯，与巴伦的水晶杯清脆相击，翡翠绿瞳炽热如火）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0474",
+   "next": "s_0475"
+  },
+  {
+   "type": "dialogue",
+   "text": "银冠王庭十万精灵，随暗红摄政亲王——迎战苍穹！",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0475",
+   "next": "s_0476"
+  },
+  {
+   "type": "dialogue",
+   "text": "（叮——！五只暗红酒杯在苍白裂隙与月夜风暴之下轰然相碰！）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0476",
+   "next": "s_0477"
+  },
+  {
+   "type": "dialogue",
+   "text": "（巴伦仰头一饮而尽，将空杯稳稳扣在白玉栏杆之上，暗红披风在漫天狂风中猎猎作响。）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0477",
+   "next": "s_0478"
+  },
+  {
+   "type": "dialogue",
+   "text": "（声音沉雄如雷，宣告终局大决战正式打响）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0478",
+   "next": "s_0479"
+  },
+  {
+   "type": "dialogue",
+   "text": "“传令全军，点亮所有暗红烽火——”\n“告诉林赛和天上那群执棋者：第五幕的棋盘，换我巴伦·霍格来坐庄！”",
+   "background": "road.scene_bg",
+   "presentation": "spoken",
+   "speaker": "pc_default",
+   "id": "s_0479",
+   "next": "s_0480"
+  },
+  {
+   "type": "dialogue",
+   "text": "【画面定格：天穹之上苍白帷幕裂隙电闪雷鸣，执棋者投影轮廓渐显；地平线尽头，帝国清算军、瓦伦丁残部与绯红审判官马拉科的漫天火把如钢铁洪流涌来；翡翠露台之上，巴伦居中负手而立，艾莉安娜",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0480",
+   "next": "s_0481"
+  },
+  {
+   "type": "dialogue",
+   "text": "、塞勒涅、维多利亚、薇拉四位女主分列左右，暗红旗帜在风暴中熊熊燃烧。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0481",
+   "next": "s_0482"
+  },
+  {
+   "type": "dialogue",
+   "text": "】",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0482",
+   "next": "s_0483"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0483",
+   "next": "s_0484"
+  },
+  {
+   "type": "dialogue",
+   "text": "1. 四大女主终极阵营状态锁定：",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0484",
+   "next": "s_0485"
+  },
+  {
+   "type": "dialogue",
+   "text": "2. 终局敌对势力与灭世危机状态锁定：",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0485",
+   "next": "s_0486"
+  },
+  {
+   "type": "dialogue",
+   "text": "3. 核心伏笔承接：",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0486",
+   "next": "s_0487"
+  },
+  {
+   "type": "dialogue",
+   "text": "________________",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0487",
+   "next": "s_0488"
+  },
+  {
+   "type": "dialogue",
+   "text": "本节新增关键美术 / 角色 / 场景需求清单",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0488",
+   "next": "s_0489"
+  },
+  {
+   "type": "dialogue",
+   "text": "一、 新增/升级角色立绘与差分需求",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0489",
+   "next": "s_0490"
+  },
+  {
+   "type": "dialogue",
+   "text": "（女皇战裙全盛版 + 契约反噬战损差分 + 俯首臣服红眶差分）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0490",
+   "next": "s_0491"
+  },
+  {
+   "type": "dialogue",
+   "text": "（暗红大祭司正式版）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0491",
+   "next": "s_0492"
+  },
+  {
+   "type": "dialogue",
+   "text": "（帝国帝都真执印者首秀立绘）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0492",
+   "next": "s_0493"
+  },
+  {
+   "type": "dialogue",
+   "text": "（王座压制特写差分）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0493",
+   "next": "s_0494"
+  },
+  {
+   "type": "dialogue",
+   "text": "（黄金禁卫统领·配角立绘）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0494",
+   "next": "s_0495"
+  },
+  {
+   "type": "dialogue",
+   "text": "二、 核心过场 CG 需求（4 张高规格主线 CG）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0495",
+   "next": "s_0496"
+  },
+  {
+   "type": "dialogue",
+   "text": "1. CG-01《孤身入虎穴·三百冷矛指王座》：低机位仰拍视角，三百名鎏金长矛寒光如林指向殿堂中央稳如泰山的巴伦，九级白玉高阶之上艾莉安娜高踞黄金王座冷冷俯视。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0496",
+   "next": "s_0497"
+  },
+  {
+   "type": "dialogue",
+   "text": "2. CG-02《王座按冠·银冠俯首》：第三场高光 CG。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0497",
+   "next": "s_0498"
+  },
+  {
+   "type": "dialogue",
+   "text": "白玉高阶王座阴影中，巴伦宽厚手掌稳稳按住（或亲手正回）艾莉安娜发顶的银冠王冠，艾莉安娜红着眼眶却带着极致震撼与炽热敬服微微俯首。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0498",
+   "next": "s_0499"
+  },
+  {
+   "type": "dialogue",
+   "text": "3. CG-03《白银碎符·红警通天》：帝都最高审判塔暗阁内，林赛摘下白手套，苍白指尖捏碎纯银裂纹符石，惨白银光冲破秘银穹顶直刺漆黑高天。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0499",
+   "next": "s_0500"
+  },
+  {
+   "type": "dialogue",
+   "text": "（第四幕终章大合照 CG）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0500",
+   "next": "s_0501"
+  },
+  {
+   "type": "dialogue",
+   "text": "翡翠露台狂风呼啸，天穹被百里冰冷苍白的帷幕裂隙撕裂。巴伦居中举起暗红酒杯稳如泰山，左侧为艾莉安娜与薇拉，右侧为塞勒涅与维多利亚，四大女主首次全员同框共饮出征血酒。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0501",
+   "next": "s_0502"
+  },
+  {
+   "type": "dialogue",
+   "text": "\n三、 新增核心场景背景需求",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0502",
+   "next": "s_0503"
+  },
+  {
+   "type": "dialogue",
+   "text": "（常规冷月版 / 暗红契约威压版）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0503",
+   "next": "s_0504"
+  },
+  {
+   "type": "dialogue",
+   "text": "三十米高镂空水晶穹顶、白玉长廊、九级白玉高阶与银枝黄金王座。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0504",
+   "next": "s_0505"
+  },
+  {
+   "type": "dialogue",
+   "text": "\n2. 帝国帝都·最高审判塔顶层暗阁：四壁秘银隔绝板、冰冷黑曜石地面、中央泛着幽光的全大陆立体沙盘（北境与圣林区域已染成暗红）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0505",
+   "next": "s_0506"
+  },
+  {
+   "type": "dialogue",
+   "text": "（苍白帷幕裂隙风暴夜版）",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0506",
+   "next": "s_0507"
+  },
+  {
+   "type": "dialogue",
+   "text": "墨蓝月夜天穹被百里惨白裂隙撕裂、漫天星辉熄灭、地平线远方隐约可见帝国清算军连绵火光。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0507",
+   "next": "s_0508"
+  },
+  {
+   "type": "dialogue",
+   "text": "\n四、 新增关键道具图标与特效需求\n1. 暗红荆棘契约印记特效（艾莉安娜胸口浮现的发光暗红荆棘纹路）。\n2. 纯银裂纹符石（【帷幕警讯符石】完整态与粉碎迸发苍白光柱特效）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0508",
+   "next": "s_0509"
+  },
+  {
+   "type": "dialogue",
+   "text": "\n3. 帝国北境军团调令 & 矮人铁炉堡精钢债务契约（维多利亚亮牌专用道具图）。\n4. 暗影禁卫策反羊皮名册（薇拉甩出震慑禁卫专用道具图）。",
+   "background": "road.scene_bg",
+   "presentation": "narration",
+   "id": "s_0509",
    "next": "s_end"
   },
   {

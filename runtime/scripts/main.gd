@@ -398,6 +398,9 @@ func _new_game() -> void:
 	if not Game.boot_start_pack():
 		_toast("内容包载入失败：%s" % "; ".join(Game.load_errors))
 		return
+	if Game.pack.locks_pc():
+		_start_new_game({})
+		return
 	creation.open(Game.pack, Game.pack.default_pc_id())
 
 
@@ -844,6 +847,9 @@ func _smoke_walk() -> void:
 
 ## Runs the character-creation screen with a non-default origin; returns "" or the error.
 func _smoke_create() -> String:
+	if Game.pack.locks_pc():
+		print("smoke locked PC: %s" % Game.state.pc().name)  # zh-ok: smoke-test log
+		return ""
 	creation.open(Game.pack, Game.state.pc_id())
 	creation.select_origin("tiefling_bloodline")
 	for i in CreationPanel.STEPS.size() - 1:
