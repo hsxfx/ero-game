@@ -75,6 +75,37 @@
    ],
    "description": "Combat profile. full (default) is SRD theatre-of-the-mind used by 银枝. lite is ADV story fights: d20+mod vs AC, HP, one action per turn (攻击/技能/物品/防御), initiative, round log, companions auto from combat_role, yield/injury, PC death = game over. Lite drops engagement/opportunity/disengage, bonus/reaction economy, legendary/lair/boss phases, terrain tiles, and player companion-order micro-modes."
   },
+  "flow": {
+   "enum": [
+    "adv",
+    "hub"
+   ],
+   "description": "adv = linear ADV runner (暗红王座). hub = destination hub (银枝 demo). Omitted defaults to hub. 幕间 rest gates fire when flow is adv or the chapter declares intermission."
+  },
+  "campaign": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9_\\-]+$"
+    },
+    "title": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "main",
+      "demo"
+     ],
+     "description": "main = title 新游戏 default. demo = selectable template (银枝)."
+    }
+   },
+   "required": [
+    "id",
+    "title"
+   ]
+  },
   "language": {
    "type": "string"
   },
@@ -210,13 +241,6 @@
    "items": {
     "$ref": "#/$defs/shop"
    }
-  },
-  "flow": {
-   "enum": [
-    "hub",
-    "adv"
-   ],
-   "description": "hub = destination list (银枝 demo, default). adv = linear ADV runner. 幕间 rest gates only fire when flow is adv or the chapter declares intermission."
   }
  },
  "additionalProperties": false,

@@ -33,6 +33,7 @@ var _shown := 0.0
 var _total := 0
 var _auto_t := -1.0
 var _fast := false
+var _last_speaker := ""
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -149,6 +150,14 @@ func _render(v: Dictionary) -> void:
 	var speaker := str(v.get("speaker", ""))
 	if speaker != "":
 		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(164, 164), str(v.get("portrait", ""))))
+		if speaker != _last_speaker:
+			_portrait_box.modulate.a = 0.0
+			var tw := create_tween()
+			tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(_portrait_box, "modulate:a", 1.0, 0.32)
+		else:
+			_portrait_box.modulate.a = 1.0
+	_last_speaker = speaker
 	_speaker.text = str(v.get("speaker_name", ""))
 	var intimate: bool = v.type == "intimate"
 	var shown := Zh.tags(v.tags)

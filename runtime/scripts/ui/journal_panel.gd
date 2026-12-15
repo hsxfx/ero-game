@@ -10,7 +10,7 @@ extends PanelContainer
 ## One scrolling column of cards, so it reads the same on a phone held upright.
 
 const TABS := [["story", "故事书"], ["log", "对话"], ["quests", "任务"], ["bonds", "关系"], ["moral", "善恶"], ["endings", "结局"]]
-const STORY_KIND := {"place": "地点", "quest": "任务", "step": "任务", "choice": "未选", "note": "记下", "deed": "抉择", "chapter": "章节"}
+const STORY_KIND := {"place": "地点", "quest": "任务", "step": "任务", "choice": "未选", "note": "记下", "deed": "抉择", "chapter": "章节", "beat": "正剧"}
 const STATUS := {"active": ["进行中", UiKit.ACCENT_2], "done": ["已完成", UiKit.HEROIC], "failed": ["已失败", UiKit.EVIL]}
 const PATH := {"hero": "英雄线", "villain": "恶徒线"}
 const COMPACT_W := 900.0
@@ -159,6 +159,9 @@ func _fill_story() -> void:
 		var tags := str(p.tier) if int(p.get("affinity", 0)) != 0 else ""
 		if p.in_party:
 			tags = "同行中" + (" · " + tags if tags != "" else "")
+		var stage_name := str(p.get("stage_name", ""))
+		if stage_name != "" and stage_name != str(p.get("stage", "")):
+			tags = stage_name + (" · " + tags if tags != "" else "")
 		if tags != "":
 			info.add_child(UiKit.label(tags, 15, UiKit.ACCENT_2))
 		if str(p.get("pov", "")) != "":

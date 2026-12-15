@@ -1,0 +1,140 @@
+{
+ "characters": [
+  {
+   "id": "pc_default",
+   "kind": "pc",
+   "name": "巴伦",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "fighter",
+   "level": 1,
+   "hp_per_level": 6,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 12,
+    "wis": 13,
+    "cha": 15
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "persuasion",
+     "investigation",
+     "perception"
+    ],
+    "saves": [
+     "str",
+     "con"
+    ]
+   },
+   "ac": 15,
+   "hp": 12,
+   "attacks": [
+    {
+     "id": "pc_melee",
+     "name": "长剑",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d8",
+     "damage_type": "slashing",
+     "range": 5
+    }
+   ],
+   "features": [
+    {
+     "id": "second_wind",
+     "name": "回气",
+     "type": "heal",
+     "action": "bonus",
+     "heal": "1d10+level",
+     "uses": 1,
+     "recharge": "short_rest",
+     "target": "self"
+    }
+   ],
+   "resources": {
+    "charm": 10,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "tank",
+   "sex": "male"
+  },
+  {
+   "id": "vera",
+   "kind": "companion",
+   "name": "薇拉",
+   "age": 22,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "rogue",
+   "level": 1,
+   "hp_per_level": 5,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   },
+   "proficiencies": {
+    "skills": [
+     "stealth",
+     "perception",
+     "insight",
+     "investigation"
+    ],
+    "saves": [
+     "dex",
+     "int"
+    ]
+   },
+   "ac": 14,
+   "hp": 9,
+   "attacks": [
+    {
+     "id": "vera_melee",
+     "name": "短剑",
+     "ability": "dex",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "damage",
+   "default_mode": "follow",
+   "sex": "female",
+   "values": {
+    "good_evil": 0
+   },
+   "storybook": [
+    {
+     "stage": "meet",
+     "text": "你记得薇拉站在你身侧。她不抢话，可你一回头总能看见她。"
+    },
+    {
+     "stage": "party",
+     "text": "你从出发起就知道她跟着。她会皱眉，会把你没说完的话补上，却从不走开。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "vera"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -136,6 +136,8 @@ func _finish(reason: String) -> void:
 	state.node_id = ""
 	for c in state.party():
 		c.expire("scene")
+	if reason == "map" and state.pack != null and state.pack.is_adv():
+		reason = "adv_break"
 	ended.emit(reason)
 
 
@@ -653,7 +655,7 @@ func _is_filler_choice(ch: Dictionary) -> bool:
 	var cid := str(ch.get("id", ""))
 	if cid in ["_continue", "_roll", "_moral", "_shop", "_intermission", "enter_intermission"]:
 		return true
-	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束"]
+	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束", "进入幕间"]
 
 
 func _speaker_name() -> String:

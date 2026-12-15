@@ -1,6 +1,7 @@
 extends Node
 ## Boot: load the best available content pack, show the title screen, then run the chapter:
-## scene/hub destinations -> dialogue / checks / moral die / intimate scenes / combat, all from the pack.
+## hub packs: scene/hub destinations -> dialogue / checks / moral die / intimate scenes / combat.
+## ADV packs (`manifest.flow: adv`): linear script, no hub roaming; rest gates may open 幕间.
 ##
 ## `-- --smoke-test` runs a scripted headless playthrough (CI) and prints "SMOKE OK";
 ## `-- --campaign-smoke` plays every chained chapter from the booted pack on and prints "CAMPAIGN OK".
@@ -10,7 +11,7 @@ var world: ChapterWorld
 var ui: CanvasLayer
 var root_ui: Control
 ## The current scene's node `background` art (scene_bg / cg slot), behind the top bar and dialogue.
-var scene_bg: TextureRect
+var scene_bg: SceneBackdrop
 var hud: Hud
 var dialogue: DialoguePanel
 var combat: CombatPanel
@@ -51,11 +52,7 @@ func _ready() -> void:
 	root_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_ui.theme = UiKit.make_theme()
 	ui.add_child(root_ui)
-	scene_bg = TextureRect.new()
-	scene_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scene_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	scene_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	scene_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scene_bg = SceneBackdrop.new()
 	scene_bg.visible = false
 	root_ui.add_child(scene_bg)
 	intermission = IntermissionPanel.new()
@@ -145,6 +142,8 @@ func _ready() -> void:
 		_campaign = CampaignSmoke.new(self)
 		_campaign.run.call_deferred()
 		return
+	if Game.prefer_main_campaign():
+		await ResPacks.ensure(Game.pack.id)
 	_show_title()
 	print("startup: title after %d ms" % Time.get_ticks_msec())
 	if "--demo" in OS.get_cmdline_user_args():
@@ -159,8 +158,10 @@ func _process(delta: float) -> void:
 	if Game.pack != null:
 		Game.pack.art.pump()
 	if scene_bg != null:
-		scene_bg.visible = scene_bg.texture != null and (dialogue.visible or combat.visible) and not intermission.visible and (title == null or not title.visible)
-		world.active = Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and not intermission.visible and (title == null or not title.visible)
+		scene_bg.visible = scene_bg.has_backdrop() and (dialogue.visible or combat.visible) and not intermission.visible and (title == null or not title.visible)
+		var hub := Game.pack == null or not Game.pack.is_adv()
+		world.visible = hub
+		world.active = hub and Game.state != null and not dialogue.visible and not combat.visible and not shop_panel.visible and not inventory_panel.visible and not party_panel.visible and not sheet.visible and not journal.visible and not wiki_panel.visible and not sync_panel.visible and not save_panel.visible and not settings_panel.visible and not creation.visible and not intermission.visible and (title == null or not title.visible)
 		dialogue.suppressed = intermission.visible
 		dialogue.paused = combat.visible or shop_panel.visible or inventory_panel.visible or party_panel.visible or sheet.visible or journal.visible or wiki_panel.visible or sync_panel.visible or save_panel.visible or settings_panel.visible or creation.visible or intermission.visible or (title != null and title.visible)
 
@@ -257,6 +258,8 @@ func _show_title() -> void:
 		title.queue_free()
 	for p in [hud, dialogue, combat, sheet, journal, shop_panel, inventory_panel, party_panel, intermission]:
 		p.visible = false
+	if scene_bg != null:
+		scene_bg.clear(false)
 	var bg := PanelContainer.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0, Color.TRANSPARENT, 0))
@@ -290,6 +293,7 @@ func _show_title() -> void:
 	v.add_child(UiKit.label(Game.pack.title, 24, UiKit.TEXT, true))
 	v.add_child(UiKit.label("内容包版本 %s · 数据格式 %s" % [Game.pack.version, Game.pack.schema_version], 13, UiKit.MUTED, true))
 	v.add_child(UiKit.label("仅限成人。所有角色均已年满 18 岁。", 14, UiKit.MUTED))
+	_add_campaign_switch(v)
 	v.add_child(UiKit.button("新游戏", _new_game))
 	var latest := SaveManager.latest_slot()
 	var cont := UiKit.button("继续（%s）" % Zh.slot(latest) if latest != "" else "继续", func(): if Game.load_game(latest).ok: _enter_loaded())
@@ -310,6 +314,36 @@ func _show_title() -> void:
 	_prefetch_nodes([str(first.get("entry_node", ""))])
 	UiKit.focus_later(v.get_child(4) as Button)
 	AudioBus.on_title()
+
+
+func _add_campaign_switch(v: VBoxContainer) -> void:
+	var camps: Array = PackLoader.list_campaigns(Game.pack_path)
+	if camps.size() < 2:
+		return
+	v.add_child(UiKit.label("战役", 14, UiKit.MUTED))
+	var start_id := str(PackLoader.manifest_at(Game.start_pack_path).get("id", "")) if Game.start_pack_path != "" else ""
+	if start_id == "" and Game.pack != null:
+		start_id = Game.pack.id
+	for c in camps:
+		var path := str(c.path)
+		var selected: bool = start_id == str(c.pack_id)
+		var label := str(c.title)
+		if str(c.role) == "demo" and not label.contains("演示"):
+			label += "（演示）"
+		if selected:
+			label = "当前 · " + label
+		var b := UiKit.button(label, func(): _switch_campaign(path))
+		b.disabled = selected
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		v.add_child(b)
+
+
+func _switch_campaign(path: String) -> void:
+	if not Game.select_campaign(path):
+		_toast("内容包载入失败：%s" % "; ".join(Game.load_errors))
+		return
+	ResPacks.ensure(Game.pack.id)
+	_show_title()
 
 
 func _resume_game() -> void:
@@ -396,19 +430,22 @@ func _enter_chapter() -> void:
 	Game.runner.intermission_requested.connect(_on_intermission_requested)
 	Game.runner.ended.connect(_on_scene_ended)
 	Game.runner.node_changed.connect(AudioBus.on_node)
-	scene_bg.texture = null
-	Game.runner.started.connect(func(_nid): scene_bg.texture = null)
 	Game.runner.node_changed.connect(_show_node_background)
-	Game.runner.ended.connect(func(_r): scene_bg.texture = null)
+	Game.runner.ended.connect(func(reason):
+		if reason != "chapter_end":
+			scene_bg.clear())
+	world.visible = not Game.pack.is_adv()
 	AudioBus.on_map(Game.state.chapter_id)
 	wiki_panel.bind(Game.wiki, Game.state)
 
 
-## A node without its own background keeps the one the scene last showed.
+## A node without its own background keeps the one the scene last showed. ADV crossfades.
 func _show_node_background(v: Dictionary) -> void:
 	var bg := str(v.get("background", ""))
 	if bg != "":
-		scene_bg.texture = Game.pack.art.texture(bg)
+		scene_bg.show_slot(Game.pack, bg)
+
+
 ## After a load: a save taken mid-scene continues on the node it was taken on.
 func _enter_loaded() -> void:
 	_enter_chapter()
@@ -515,6 +552,9 @@ func _on_scene_ended(reason: String) -> void:
 	hud.refresh()
 	if reason == "game_over":
 		_show_game_over()
+		return
+	if reason == "adv_break":
+		_toast("正剧中断：这一句没有下一句。")
 		return
 	AudioBus.on_map(Game.state.chapter_id)
 	Game.save_game(Game.AUTOSAVE_SLOT)
@@ -675,17 +715,23 @@ func _demo_tour() -> void:
 			fought = true
 			continue
 		if not Game.runner.active:
+			if Game.pack.is_adv():
+				break
 			var spot := _demo_next_hotspot()
 			if spot.is_empty():
 				break
 			Game.runner.start(str(spot.node))
 			await _wait(2.5)
 			continue
+		if intermission.visible:
+			_leave_intermission()
+			await _wait(1.0)
+			continue
 		var choices: Array = Game.runner.view().choices
 		var pick := -1
 		var intimate := str(Game.runner.node.get("type", "")) == "intimate"
 		for i in choices.size():
-			if not choices[i].enabled:
+			if not choices[i].enabled or choices[i].kind == "intermission":
 				continue
 			if intimate and str(choices[i].get("role", "")) == "alternate":
 				pick = i
@@ -824,6 +870,8 @@ func _smoke_play_chapter() -> Dictionary:
 		if not Game.runner.active:
 			if last.reason in ["chapter_end", "game_over"]:
 				break
+			if last.reason == "adv_break" or Game.pack.is_adv():
+				return {"error": "ADV chapter left the script at step %d" % steps}  # zh-ok: smoke-test log
 			var spot := _smoke_hotspot()
 			if spot.is_empty() or map_visits > 200:
 				break
@@ -845,6 +893,9 @@ func _smoke_play_chapter() -> Dictionary:
 		if shop_panel.visible:
 			trades += _smoke_trade()
 			shop_panel.close()
+		if intermission.visible:
+			_leave_intermission()
+			continue
 		var choices: Array = Game.runner.view().choices
 		var traded: bool = traded_at.has(str(Game.runner.node.get("id", "")))
 		var pick := -1

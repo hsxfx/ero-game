@@ -8,7 +8,7 @@ Validate structure: `python3 packs/schema/validate_pack.py packs runtime/packs`
 
 ```
 packs/<pack_id>/
-  manifest.json          # schema_version, id, version, title, adult_only, entry, start, content[], factions, moral tables
+  manifest.json          # schema_version, id, version, title, adult_only, entry, start, content[], factions, moral tables; optional flow (adv|hub) and campaign {id, title, role}
   characters.json        # any file listed in manifest.content; each may hold any collection
   chapters.json
   nodes.json
@@ -50,9 +50,11 @@ Packs may omit all of the above: the runtime then derives a memory from party st
 
 `manifest.combat`: `"lite"` | `"full"` (default **full**). 银枝 demo packs omit the field and keep full SRD combat. 暗红王座 packs set `"lite"`. An encounter may override with its own `combat` field.
 
-`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch` | `shop`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter hub of destinations (scene/hub flow; there is no walkable overworld); a node without `next` is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
+`manifest.flow`: `adv` | `hub` (default `hub`). `adv` plays a linear script with portraits and backgrounds and never opens the destination hub. `hub` is the 银枝 demo. `manifest.campaign`: `{id, title, role: main|demo}` lists the pack on the title campaign switch (`main` is 新游戏).
 
-`manifest.flow`: `hub` (default, 银枝 demo destination list) or `adv` (linear ADV). `rest_gate: true` on a dialogue/rest pause injects an extra `进入幕间` choice when the chapter has `intermission` or the pack is `flow: adv`. Leaving 幕间 resumes `next`. Skipping 幕间 never writes plot flags.
+`type`: `dialogue` | `check` | `moral` | `combat` | `intimate` | `rest` | `end` | `switch` | `shop`. A `switch` node shows no UI: the first of its `cases: [{requires, next}]` whose requirements pass picks the next node, otherwise its own `next`. Choices carry `requires`, `effects`, `next`, an optional `check` with `on_success` / `on_failure` (and optional `on_crit_success` / `on_crit_failure`) outcomes, optional `moral` + `moral_branches`, `exclusive` (mutually exclusive group, needs `id`), `stamina_cost`, `price` + `discounts` (see Shops) and `role` (`accept` | `refuse` | `alternate`, required on intimate nodes). `next: ""` returns to the chapter hub of destinations on `flow: hub` packs (scene/hub flow; there is no walkable overworld). ADV packs must chain `next` until a `type: end` wrap; empty next is a dead end. Text may use `{pc}` and `{<character_id>}` placeholders.
+
+`rest_gate: true` on a dialogue/rest pause injects an extra `进入幕间` choice when the chapter has `intermission` or the pack is `flow: adv`. Leaving 幕间 resumes `next`. Skipping 幕间 never writes plot flags.
 
 ## 幕间 (`chapters[].intermission`)
 

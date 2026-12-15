@@ -17,7 +17,7 @@ godot --path runtime -- --touch                        # desktop run with touch-
 godot --path runtime -- --pack=/abs/path/to/pack       # force a specific pack
 ```
 
-Controls: tap a destination (or press 1–9) on the chapter hub to enter a scene. There is no character walking. Companions are set to Follow / Attack / Defend from the HUD or the combat panel.
+Controls: on `flow: hub` packs, tap a destination (or press 1–9) on the chapter hub to enter a scene. There is no character walking. `flow: adv` packs skip the hub and play a linear script with crossfading backgrounds. Companions are set to Follow / Attack / Defend from the HUD or the combat panel. The title screen lists campaigns (`manifest.campaign`); 新游戏 boots the `role: main` pack. Unlabeled `--campaign-smoke` still starts the first chained hub pack (银枝) so the six-chapter carry check stays intact.
 
 Touch and screen size: touch mode (touchscreen, mobile or mobile-web builds, or `--touch`) makes every tappable control at least 48 px tall and lets a finger drag scroll lists and long text; a drag that scrolls does not also press the button it started on. Held upright, the base resolution switches from 1280×720 to 720×1280. Below 900 px of width, panels drop their side margins and stack their columns (combat ranks above the log, wiki list above the entry), the top bar collapses its actions into 更多, and the hub of destinations scales to fit the screen. Dialogue portraits sit in a rounded gold frame with a soft edge; combat is two facing ranks (party left, foes right) so distance is visible without a grid.
 
@@ -94,6 +94,8 @@ You need Godot 4.3 export templates. Android also needs the Android SDK path and
 **Releases.** After each green `runtime` run on main, `.github/workflows/release.yml` republishes the rolling **`main-latest`** pre-release (Releases page) with `ero-game-web.zip`, `ero-game-linux-x86_64.zip`, `ero-game-windows-x86_64.zip`, `ero-game-android-debug.apk` and `SHA256SUMS.txt`, and keeps the same files as the 90-day artifact `ero-game-release-<commit>`. Run it by hand from the Actions tab (`workflow_dispatch`) to republish the latest green main build.
 
 ## Campaign (chained chapters)
+
+`manifest.flow` is `adv` (linear ADV runner) or `hub` (destination list; default). ADV packs must chain `next` until a wrap node; empty next is a dead end, not a return to the hub. `rest_gate: true` injects optional 进入幕间; leave uses `SceneRunner.leave_intermission()` into the 幕间 catalog UI.
 
 A pack continues another through `start.carry` in its manifest: `from_pack`, the `flags` to keep and the `characters` whose progress moves on. When a chapter ends and a continuing pack is installed (next to the current pack, in `user://packs` or bundled), 本章完成 offers 进入：<next chapter> (several if side stories also continue it; the main line sorts first). The new chapter starts from the previous end state (`GameState.carry_from`): listed flags, party, levels, HP, classes and learned class skills of carried characters, gold, XP, inventory, relationships, alignment, reputation, journal, dialogue log, deeds and playtime, and it sets `<previous chapter>_imported` so the recap is skipped. A continued pack inherits the item definitions of the packs it continues, so carried items keep their names and effects. Loading a save from another installed chapter switches to that pack.
 

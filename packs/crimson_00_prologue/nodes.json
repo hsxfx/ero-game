@@ -1,0 +1,114 @@
+{
+ "nodes": [
+  {
+   "id": "s_start",
+   "type": "dialogue",
+   "background": "ashbirch_road.scene_bg",
+   "text": "夜色压在路上。这是暗红王座的正剧通道：一句接一句往前走，不会再回到去处名单。完整分幕台词尚未填入。",
+   "next": "s_vera",
+   "choices": [
+    {
+     "id": "start_on",
+     "text": "继续往前。",
+     "next": "s_vera"
+    }
+   ]
+  },
+  {
+   "id": "s_vera",
+   "type": "dialogue",
+   "speaker": "vera",
+   "background": "ashbirch_road.scene_bg",
+   "text": "“我在。”薇拉把斗篷裹紧一点，步子仍跟你齐。“你先走，我跟在后面。”",
+   "next": "s_inn"
+  },
+  {
+   "id": "s_inn",
+   "type": "dialogue",
+   "background": "ashbirch_inn.scene_bg",
+   "rest_gate": true,
+   "text": "客栈的灯灭了一半。今夜是歇脚的空隙：可以进入幕间，也可以立刻走向下一句。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "inn_rested",
+     "value": true
+    }
+   ],
+   "next": "s_ledger"
+  },
+  {
+   "id": "s_ledger",
+   "type": "check",
+   "background": "ashbirch_inn.scene_bg",
+   "text": "柜台上摊着一本被墨水浸开的账。数字挤在一起，像有人故意不想让人看清。",
+   "check": {
+    "skill": "investigation",
+    "dc": 10
+   },
+   "on_success": {
+    "text": "你把被墨水浸湿的一行对上了。账本尽头有一笔不该出现的金。",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "read_ledger",
+      "value": true
+     },
+     {
+      "kind": "reward",
+      "tier": "major",
+      "label": "看清账本",
+      "gold": 80,
+      "xp": 120
+     }
+    ],
+    "next": "s_end"
+   },
+   "on_failure": {
+    "text": "墨迹还是糊的。你只记下：有人在这里改过数字。",
+    "effects": [
+     {
+      "kind": "flag",
+      "flag": "read_ledger",
+      "value": true
+     },
+     {
+      "kind": "gold",
+      "delta": 10
+     }
+    ],
+    "next": "s_end"
+   }
+  },
+  {
+   "id": "s_end",
+   "type": "end",
+   "background": "ashbirch_road.scene_bg",
+   "text": "路在客栈门外重新亮起来。这一章的框架已经走完。",
+   "effects": [
+    {
+     "kind": "flag",
+     "flag": "crimson_00_ending",
+     "value": "framework"
+    }
+   ],
+   "wrap": {
+    "recap": "正剧通道已接通：线性ADV、休憩门与收束都能走完。完整序章台词尚未填入。",
+    "closed": [
+     {
+      "id": "adv_path",
+      "status": "resolved",
+      "summary": "暗红王座可以沿正剧往下走，不必回到去处名单。"
+     }
+    ],
+    "continuing": [
+     {
+      "id": "drive_fill",
+      "summary": "各分幕的正式台词仍待填入。"
+     }
+    ],
+    "handoff": "下一程仍是暗红王座的正剧。"
+   }
+  }
+ ]
+}

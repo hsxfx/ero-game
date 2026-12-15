@@ -58,6 +58,28 @@ func boot_start_pack() -> bool:
 	return boot_pack(start_pack_path)
 
 
+## Title campaign switch: boots this pack and records it as the campaign start.
+func select_campaign(path: String) -> bool:
+	if path == pack_path and pack != null:
+		start_pack_path = pack_path
+		return true
+	if not boot_pack(path):
+		return false
+	start_pack_path = pack_path
+	state = null
+	runner = null
+	return true
+
+
+## Title default: the installed `role: main` campaign (暗红王座). Headless smoke still
+## uses load_first_available so `--campaign-smoke` can chain 银枝.
+func prefer_main_campaign() -> bool:
+	var camps := PackLoader.list_campaigns(pack_path)
+	if camps.is_empty() or str(camps[0].get("role", "")) != "main":
+		return pack != null
+	return select_campaign(str(camps[0].path))
+
+
 func new_game(seed_value: int = -1) -> void:
 	state = GameState.new(pack)
 	state.new_game()

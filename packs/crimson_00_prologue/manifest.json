@@ -1,0 +1,74 @@
+{
+ "schema_version": "0.1.0",
+ "id": "crimson_00_prologue",
+ "version": "0.1.0",
+ "title": "暗红王座",
+ "description": "暗红王座正剧通道的框架占位。完整分幕台词稍后填入，此处只验证线性 ADV、休憩门与收束。",
+ "adult_only": true,
+ "flow": "adv",
+ "campaign": {
+  "id": "crimson_throne",
+  "title": "暗红王座",
+  "role": "main"
+ },
+ "language": "zh-CN",
+ "authors": [
+  "ero-game crimson P0"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "crimson_00"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "vera"
+  ],
+  "inventory": {},
+  "gold": 20,
+  "flags": {
+   "path": "undecided",
+   "inn_rested": false
+  },
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "ashbirch",
+   "name": "灰桦镇",
+   "initial": 0,
+   "description": "正剧尚未展开时的起点。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json"
+ ]
+}

@@ -14,6 +14,7 @@ const DEVOTED_TIER := "深爱"
 const BOND_KIND := {"romance": "情缘", "bond": "羁绊", "oath": "誓约", "rift": "裂痕"}
 const RECENT_DEEDS := 8
 const STORYBOOK_STAGE_RANK := {"meet": 0, "party": 1, "climax": 2, "wrap": 3}
+const STORY_STAGE_NAME := {"meet": "初见", "party": "同行", "climax": "高潮", "wrap": "收束"}
 
 
 static func chapter(state: GameState) -> Dictionary:
@@ -219,6 +220,7 @@ static func people(state: GameState) -> Array:
 			pov = _derived_pov(state, str(cid), p)
 		p.pov = pov
 		p.stage = str(st.get("stage", st.get("id", st.get("flag", ""))))
+		p.stage_name = str(STORY_STAGE_NAME.get(p.stage, p.stage))
 		p.kind = str(st.get("kind", p.stage))
 		out.append(p)
 	out.sort_custom(func(a, b):
@@ -245,12 +247,26 @@ static func _story_done(state: GameState) -> Array:
 				if st.done:
 					_story_add(out, seen, "step", str(st.text), str(q.title))
 	var ch := chapter(state)
-	for h in ch.get("map", {}).get("hotspots", []):
-		var nid := str(h.get("node", ""))
-		if nid == "" or not state.seen_nodes.has(nid):
-			continue
-		var label := str(h.get("label", h.get("id", "")))
-		_story_add(out, seen, "place", label, _node_memory(state, nid))
+	if state.pack.is_adv():
+		for e in state.dialogue_log:
+			if str(e.get("kind", "")) != "line":
+				continue
+			var nid := str(e.get("node", ""))
+			var n: Dictionary = state.pack.node(nid) if nid != "" else {}
+			if n.is_empty() or str(n.get("type", "")) in ["end", "switch"]:
+				continue
+			var who := str(e.get("name", "")).strip_edges()
+			var snippet := _snippet(str(e.get("text", "")), 36)
+			if snippet == "":
+				continue
+			_story_add(out, seen, "beat", snippet, who)
+	else:
+		for h in ch.get("map", {}).get("hotspots", []):
+			var nid := str(h.get("node", ""))
+			if nid == "" or not state.seen_nodes.has(nid):
+				continue
+			var label := str(h.get("label", h.get("id", "")))
+			_story_add(out, seen, "place", label, _node_memory(state, nid))
 	for e in state.dialogue_log:
 		if str(e.get("kind", "")) == "note" and str(e.get("text", "")).strip_edges() != "":
 			_story_add(out, seen, "note", str(e.text), "")
@@ -274,15 +290,22 @@ static func _story_clues(state: GameState) -> Array:
 			_story_add(out, seen, "quest", str(q.title), str(q.get("summary", "")))
 	var ch := chapter(state)
 	var visitable := {}
-	for h in ch.get("map", {}).get("hotspots", []):
-		if not Effects.check_all(state, h.get("requires", [])):
-			continue
-		var nid := str(h.get("node", ""))
-		var label := str(h.get("label", h.get("id", "")))
-		visitable[nid] = label
-		if nid == "" or state.seen_nodes.has(nid):
-			continue
-		_story_add(out, seen, "place", label, "还没走近")
+	if state.pack.is_adv():
+		for nid in state.seen_nodes:
+			var n: Dictionary = state.pack.node(str(nid))
+			if n.is_empty() or str(n.get("type", "")) in ["end", "switch"]:
+				continue
+			visitable[str(nid)] = _node_memory(state, str(nid))
+	else:
+		for h in ch.get("map", {}).get("hotspots", []):
+			if not Effects.check_all(state, h.get("requires", [])):
+				continue
+			var nid := str(h.get("node", ""))
+			var label := str(h.get("label", h.get("id", "")))
+			visitable[nid] = label
+			if nid == "" or state.seen_nodes.has(nid):
+				continue
+			_story_add(out, seen, "place", label, "还没走近")
 	for miss in _open_missed_choices(state, visitable):
 		_story_add(out, seen, "choice", miss.title, miss.detail)
 	return out

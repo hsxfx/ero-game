@@ -131,6 +131,10 @@ func characters_of_kind(kind: String) -> Array:
 	return characters.values().filter(func(c): return c.get("kind", "") == kind)
 
 
+func is_adv() -> bool:
+	return flow() == "adv"
+
+
 ## Resolves a pack-relative asset path to something load()/FileAccess can open, or "" if missing.
 func resolve_asset(rel: String) -> String:
 	if rel == "" or source_path == "":

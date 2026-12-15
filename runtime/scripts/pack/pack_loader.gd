@@ -282,6 +282,8 @@ static func next_packs(pack_id: String, near: String = "") -> Array[String]:
 	return out
 
 
+## First pack that loads. Does not prefer `campaign.role: main` — unlabeled
+## `--campaign-smoke` still boots the 银枝 chain. Title 新游戏 uses list_campaigns().
 static func load_first_available() -> Dictionary:
 	var tried: Array[String] = []
 	var last := {}
@@ -300,3 +302,42 @@ static func load_first_available() -> Dictionary:
 		last = _fail("No content pack found")
 	last.tried = tried
 	return last
+
+
+## Start packs that declare `manifest.campaign` (no `start.carry.from_pack`): title campaign switch.
+## Main-role campaigns sort first. Each entry: {id, title, role, flow, path, pack_id}.
+static func list_campaigns(near: String = "") -> Array:
+	var by_id := {}
+	var seen_path := {}
+	var dirs: Array[String] = []
+	dirs.append_array(_campaign_dirs(near))
+	for p in candidate_paths():
+		if DirAccess.dir_exists_absolute(p):
+			dirs.append(p)
+	for d in dirs:
+		if seen_path.has(d):
+			continue
+		seen_path[d] = true
+		var m := manifest_at(d)
+		if m.is_empty() or str(m.get("start", {}).get("carry", {}).get("from_pack", "")) != "":
+			continue
+		var camp = m.get("campaign", {})
+		if typeof(camp) != TYPE_DICTIONARY or str(camp.get("id", "")) == "":
+			continue
+		var cid := str(camp.id)
+		if by_id.has(cid):
+			continue
+		by_id[cid] = {
+			"id": cid,
+			"title": str(camp.get("title", m.get("title", cid))),
+			"role": str(camp.get("role", "demo")),
+			"flow": str(m.get("flow", "hub")),
+			"path": d,
+			"pack_id": str(m.get("id", "")),
+		}
+	var out: Array = by_id.values()
+	out.sort_custom(func(a, b):
+		if str(a.role) != str(b.role):
+			return str(a.role) == "main"
+		return str(a.title) < str(b.title))
+	return out
