@@ -377,21 +377,21 @@
   {
    "id": "bolin",
    "kind": "npc",
-   "name": "博林",
-   "age": 28,
-   "ancestry": "human",
-   "appearance": "human",
+   "name": "博林·铁账",
+   "age": 86,
+   "ancestry": "dwarf",
+   "appearance": "dwarf",
+   "sex": "male",
    "abilities": {
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10
+    "str": 14,
+    "dex": 8,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 12
    },
-   "hp": 8,
-   "ac": 11,
-   "sex": "male"
+   "hp": 14,
+   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   },
   {
    "id": "npc_6080b94c",
@@ -601,26 +601,6 @@
    "hp": 8,
    "ac": 11,
    "sex": "female"
-  },
-  {
-   "id": "bolin",
-   "kind": "npc",
-   "name": "博林·铁账",
-   "age": 86,
-   "ancestry": "dwarf",
-   "appearance": "dwarf",
-   "sex": "male",
-   "abilities": {
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 12
-   },
-   "hp": 14,
-   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
- 
  ]
 }
