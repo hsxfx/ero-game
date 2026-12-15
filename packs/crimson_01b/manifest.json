@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1.0",
+  "id": "crimson_01b",
+  "version": "0.1.0",
+  "title": "暗红王座 · 第一幕下A幕间",
+  "description": "暗红王座幕间目录包。正剧台词另填；情事与小剧场只活在幕间。",
+  "adult_only": true,
+  "language": "zh-CN",
+  "flow": "adv",
+  "authors": [
+    "ero-game 幕间目录"
+  ],
+  "license": {
+    "content": "pack",
+    "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+  },
+  "entry": {
+    "chapter": "c01b"
+  },
+  "start": {
+    "pc": "pc",
+    "party": [
+      "vera"
+    ],
+    "inventory": {
+      "potion_healing": 1
+    },
+    "gold": 80,
+    "flags": {
+      "path": "undecided"
+    },
+    "alignment": {
+      "good_evil": 0,
+      "law_chaos": 0
+    }
+  },
+  "moral_die": "1d6",
+  "moral_tables": {
+    "default": [
+      {
+        "max": -3,
+        "branch": "evil"
+      },
+      {
+        "min": -2,
+        "max": 2,
+        "branch": "grey"
+      },
+      {
+        "min": 3,
+        "branch": "heroic"
+      }
+    ]
+  },
+  "factions": [
+    {
+      "id": "ashgold",
+      "name": "灰金同盟",
+      "initial": 5,
+      "description": "矮人黑市与放贷。博林管账。"
+    },
+    {
+      "id": "ironcrow",
+      "name": "铁鸦商会",
+      "initial": -10,
+      "description": "卡斯帕的封杀网。"
+    }
+  ],
+  "content": [
+    "characters.json",
+    "chapters.json",
+    "nodes.json",
+    "encounters.json",
+    "items.json",
+    "shops.json"
+  ]
+}

@@ -51,6 +51,9 @@ jobs:
           python3 packs/schema/validate_pack.py packs/ch06_silverbough
           python3 packs/schema/validate_pack.py packs/ch_studio_live_30m
           python3 packs/schema/validate_pack.py packs/ch_studio_live_60m
+          python3 packs/schema/validate_pack.py packs/crimson_01a
+          python3 packs/schema/validate_pack.py packs/crimson_01b
+          python3 packs/schema/validate_pack.py packs/crimson_01c
 
       # Locked rule: player-visible text is Simplified Chinese; dice notation is the only Latin allowed
       # (same rule as the pack exporter's zh-CN guard).

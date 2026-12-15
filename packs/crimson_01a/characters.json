@@ -1,0 +1,158 @@
+{
+  "characters": [
+    {
+      "id": "pc",
+      "kind": "pc",
+      "name": "巴伦·霍格",
+      "age": 34,
+      "ancestry": "human",
+      "appearance": "human",
+      "class": "fighter",
+      "level": 1,
+      "sex": "male",
+      "abilities": {
+        "str": 14,
+        "dex": 8,
+        "con": 16,
+        "int": 14,
+        "wis": 12,
+        "cha": 14
+      },
+      "hp": 14,
+      "ac": 14,
+      "combat_role": "tank",
+      "resources": {
+        "charm": 10,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "bio": "三十四岁成年人类男性。暗红短发，一百多公斤的魁梧身躯，圆脸，眼睛冷。粗布外套，市井口气。"
+    },
+    {
+      "id": "vera",
+      "kind": "companion",
+      "name": "薇拉·灰烬",
+      "age": 22,
+      "ancestry": "half_elf",
+      "appearance": "half_elf",
+      "class": "rogue",
+      "level": 1,
+      "sex": "female",
+      "abilities": {
+        "str": 12,
+        "dex": 16,
+        "con": 12,
+        "int": 10,
+        "wis": 13,
+        "cha": 11
+      },
+      "hp": 10,
+      "ac": 14,
+      "combat_role": "damage",
+      "default_mode": "follow",
+      "devotion_floor": 20,
+      "resources": {
+        "charm": 0,
+        "stamina": 10,
+        "stamina_max": 10
+      },
+      "proficiencies": {
+        "skills": [
+          "stealth",
+          "perception",
+          "sleight_of_hand",
+          "intimidation",
+          "insight"
+        ],
+        "saves": [
+          "dex",
+          "int"
+        ]
+      },
+      "attacks": [
+        {
+          "id": "vera_dagger",
+          "name": "精钢短匕",
+          "to_hit": 5,
+          "damage": "1d4+3",
+          "damage_type": "piercing",
+          "range": 5
+        }
+      ],
+      "bio": "二十二岁成年半精灵女人。暗哑灰金短碎发，微尖耳廓有旧伤缺口，琥珀色眼睛。黑皮甲，精钢短匕。巴伦从死斗场赎出的影刃，开口叫老板。",
+      "storybook": [
+        {
+          "stage": "meet",
+          "text": "你第一次看见她——薇拉。灰金短碎发、琥珀眼睛，铁笼里的成年半精灵影刃。碎铁片停在你喉前半寸。"
+        },
+        {
+          "stage": "party",
+          "text": "从她跟你走的那晚起，你后背就交给这把短匕。她在阴影里，这事不必再问。",
+          "requires": [
+            {
+              "kind": "in_party",
+              "companion": "vera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selene",
+      "kind": "npc",
+      "name": "塞勒涅·月语",
+      "age": 24,
+      "ancestry": "high_elf",
+      "appearance": "high_elf",
+      "sex": "female",
+      "abilities": {
+        "str": 8,
+        "dex": 12,
+        "con": 12,
+        "int": 14,
+        "wis": 16,
+        "cha": 15
+      },
+      "hp": 10,
+      "bio": "二十四岁成年精灵女人。暖蜜金波浪长发，浅紫眼睛，月辉圣殿女祝祭。开局厌恶巴伦。侍奉也只当交易。"
+    },
+    {
+      "id": "eliana",
+      "kind": "npc",
+      "name": "艾莉安娜·银冠",
+      "age": 26,
+      "ancestry": "high_elf",
+      "appearance": "high_elf",
+      "sex": "female",
+      "abilities": {
+        "str": 10,
+        "dex": 14,
+        "con": 12,
+        "int": 15,
+        "wis": 13,
+        "cha": 16
+      },
+      "hp": 11,
+      "bio": "二十六岁成年精灵女人。淡金长发，翡翠绿眼睛，银冠王庭公主。开局厌恶这个市井胖子。身体可以交易，脸不许碰。"
+    },
+    {
+      "id": "bolin",
+      "kind": "npc",
+      "name": "博林·铁账",
+      "age": 86,
+      "ancestry": "dwarf",
+      "appearance": "dwarf",
+      "sex": "male",
+      "abilities": {
+        "str": 14,
+        "dex": 8,
+        "con": 16,
+        "int": 14,
+        "wis": 12,
+        "cha": 12
+      },
+      "hp": 14,
+      "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
+    }
+  ]
+}

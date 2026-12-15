@@ -1,0 +1,402 @@
+{
+  "nodes": [
+    {
+      "id": "c01b_start",
+      "type": "dialogue",
+      "text": "老橡树酒馆。正剧停在这一句。你可以进幕间，也可以继续。",
+      "next": "c01b_night"
+    },
+    {
+      "id": "c01b_night",
+      "type": "dialogue",
+      "rest_gate": true,
+      "text": "楼上的靴跟停了。地窖的酒桶还在滴水。",
+      "choices": [
+        {
+          "id": "go_on",
+          "text": "继续",
+          "next": "c01b_dawn"
+        }
+      ]
+    },
+    {
+      "id": "c01b_dawn",
+      "type": "dialogue",
+      "text": "霜雾未散。跳过幕间的人也看见同一面黑骑旗。",
+      "next": "c01b_end"
+    },
+    {
+      "id": "c01b_end",
+      "type": "end",
+      "text": "霜还没化。教堂的钟响了。",
+      "wrap": {
+        "recap": "老橡树酒馆这一夜过去了。幕间没改黑骑的封条，也没改审讯室的正剧。",
+        "closed": [
+          {
+            "id": "oak_night",
+            "status": "resolved",
+            "summary": "酒馆的一夜已经过去。"
+          }
+        ],
+        "continuing": [
+          {
+            "id": "black_riders",
+            "summary": "维多利亚把你写进可疑名单。"
+          }
+        ],
+        "handoff": "霜还没化。教堂的钟响了。"
+      }
+    },
+    {
+      "id": "im_vera_cellar",
+      "type": "intimate",
+      "consent": true,
+      "speaker": "vera",
+      "participants": [
+        "pc",
+        "vera"
+      ],
+      "tags": [
+        "mod_oral",
+        "discreet",
+        "consensual"
+      ],
+      "text": "老橡树酒馆地窖里，酒桶滴着冷凝水。薇拉把你按到梯脚，蹲下去解开裤子。酒味很冲。「上面在查人。我用嘴侍奉，快。要不要，现在说。不要就推开。」她含住阴茎，吞到喉口，又退到舌尖舔龟头。楼上靴跟响过。她没停。抽送几下，你射在她嘴里。她咽下去，把腰带重新扣好。短匕已经回到手里。",
+      "choices": [
+        {
+          "id": "ok",
+          "role": "accept",
+          "text": "按着她的后脑，让她含到射",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 2
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            },
+            {
+              "kind": "flag",
+              "flag": "_im_vera_cellar",
+              "value": true
+            }
+          ],
+          "next": "",
+          "check": {
+            "skill": "stealth",
+            "dc": 13
+          },
+          "on_success": {
+            "text": "靴跟在地窖门前停了一息，又走了。她把唇角擦净，短匕已经回到手里。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 1
+              }
+            ]
+          },
+          "on_failure": {
+            "text": "门缝亮了一下。她立刻把裤子拉上，自己蹲去搬酒桶。门外的人只看见两个搬货的，骂了一句走了。她没再跪下。",
+            "effects": [
+              {
+                "kind": "stat",
+                "stat": "charm",
+                "delta": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "no",
+          "role": "refuse",
+          "text": "推开她，把腰带自己扣上",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": -1
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "alt",
+          "role": "alternate",
+          "text": "只让她靠着酒桶听楼上的靴子，不解开裤子",
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            }
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "im_vera_tavern_window",
+      "type": "intimate",
+      "consent": true,
+      "speaker": "vera",
+      "participants": [
+        "pc",
+        "vera"
+      ],
+      "tags": [
+        "mod_exhibition",
+        "consensual"
+      ],
+      "text": "楼上客房的窗对着北坡。黑骑的旗还在。薇拉把灯留着，窗开一条缝。呵气立刻在玻璃上结白。「他们只看得见两团影子。要不要，现在说。不要就拉严。」她褪下裤子，背对窗跨到你腿上，握住阴茎坐下去，让你进入她。每一次挺进，窗上的呵气就多一圈。她高潮时把你的手按在乳房上；你顶到最深射进去。她把窗关死。旗在风里拍了一下。",
+      "choices": [
+        {
+          "id": "ok",
+          "role": "accept",
+          "text": "就着开着的窗让她坐下来",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 2
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            },
+            {
+              "kind": "flag",
+              "flag": "_im_vera_tavern_window",
+              "value": true
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "no",
+          "role": "refuse",
+          "text": "把窗关死，今晚不要",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": -1
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "alt",
+          "role": "alternate",
+          "text": "只并肩看黑骑的旗，不解开衣服",
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            }
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "im_vera_inn_service",
+      "type": "intimate",
+      "consent": true,
+      "speaker": "vera",
+      "participants": [
+        "pc",
+        "vera"
+      ],
+      "tags": [
+        "mod_service",
+        "clothes",
+        "consensual"
+      ],
+      "text": "客栈床窄。薇拉黑皮甲只解开胸前两扣，裤子褪到膝弯。铁扣还挂着。「今晚我骑上来侍奉。膜早破了，你进到最深。要不要，现在说。」她握住阴茎坐下去，让你进入她。铁扣随着她起坐磕床沿。她把你的手按上乳房，乳尖硬着。她高潮时腰沉到最深，阴道夹紧；你抽送几下，射在她体内。她把扣子重新扣上，去门口听走廊。楼板还在响。",
+      "choices": [
+        {
+          "id": "ok",
+          "role": "accept",
+          "text": "让她骑上来，做到射在她体内",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 2
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            },
+            {
+              "kind": "flag",
+              "flag": "_im_vera_inn_service",
+              "value": true
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "no",
+          "role": "refuse",
+          "text": "让她把扣子扣回去，今晚歇着",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": -1
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "alt",
+          "role": "alternate",
+          "text": "只让她靠着你睡，皮甲不解开",
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "vera",
+              "delta": 1
+            }
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "im_victoria_desk",
+      "type": "intimate",
+      "consent": true,
+      "speaker": "victoria",
+      "participants": [
+        "pc",
+        "victoria"
+      ],
+      "tags": [
+        "mod_service",
+        "service",
+        "oral",
+        "consensual"
+      ],
+      "text": "她屏退亲卫，金针还插在盘发里。深灰眼睛冷着。灯把铅封的影子投在墙上。「十分钟。超时我叫人。我厌恶你。用嘴，不许进我身体。要不要，你先说。不要就出去。」她没解制服，只在书桌后蹲下，解开裤子，含住阴茎。靴跟敲着地板。吞吐赶工，牙齿磕到一次，她没道歉。你射在她嘴里。她把精液咽下去，像在咽一份脏账，再用袖口擦嘴。「完事。你滚。」墨味盖过腥。",
+      "choices": [
+        {
+          "id": "ok",
+          "role": "accept",
+          "text": "按十分钟的约定让她含到射",
+          "stamina_cost": 2,
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "charm",
+              "delta": 2
+            },
+            {
+              "kind": "relationship",
+              "npc": "victoria",
+              "delta": -1
+            },
+            {
+              "kind": "flag",
+              "flag": "_im_victoria_desk",
+              "value": true
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "no",
+          "role": "refuse",
+          "text": "转身出门，当这十分钟没有",
+          "effects": [
+            {
+              "kind": "relationship",
+              "npc": "victoria",
+              "delta": 1
+            }
+          ],
+          "next": ""
+        },
+        {
+          "id": "alt",
+          "role": "alternate",
+          "text": "只坐下对饮，制服一颗扣都不解",
+          "effects": [
+            {
+              "kind": "stat",
+              "stat": "stamina",
+              "delta": 1
+            },
+            {
+              "kind": "relationship",
+              "npc": "victoria",
+              "delta": 0
+            }
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "im_talk_vera_b",
+      "type": "dialogue",
+      "speaker": "vera",
+      "text": "薇拉靠着酒窖门。「黑骑封了北坡。卡斯帕给人递匣子。你说留他，我就不割舌头。监察官厌恶你。正好。多人的座位，以后我来排。」",
+      "next": ""
+    },
+    {
+      "id": "im_talk_victoria_b",
+      "type": "dialogue",
+      "speaker": "victoria",
+      "text": "维多利亚把金针重新插稳。「我厌恶你。账对不上的人很多。你若只会把脏东西射进人嘴里，明早黑骑照样能把你从被窝里拖走。」",
+      "next": ""
+    },
+    {
+      "id": "im_skit_hold",
+      "type": "dialogue",
+      "speaker": "vera",
+      "text": "她把短匕已经抽出半寸。你按住刀背。\n「他骂你死胖子。十枚银币悬赏把你扒光。」\n你没松手。她牙关咬紧，还是把刀送回鞘。\n「……听老板的。今晚不流血。明天他若再伸手指你，我先问你一句。」",
+      "next": ""
+    },
+    {
+      "id": "im_skit_seal",
+      "type": "dialogue",
+      "speaker": "vera",
+      "text": "北坡两家商行钉着黑漆铅封。她站在屋檐下看。\n「旗是帝国的。封条是她的字。」\n她没有拔刀。\n「这种女人跟死斗场的打手不一样。以后要是多人，她会最后一个跪。不是恩典，是我把顺序写上。」",
+      "next": ""
+    },
+    {
+      "id": "im_skit_pie",
+      "type": "dialogue",
+      "speaker": "vera",
+      "text": "你在人群里啃黑麦饼。她蹲在你靴边假寐。\n「饼渣掉到领口了。」\n她伸手弹掉，动作快得像在抹刀血。\n「别在黑骑眼前吃得这么响。他们查的是货，不是胃。」",
+      "next": ""
+    }
+  ]
+}

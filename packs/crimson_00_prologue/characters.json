@@ -116,6 +116,7 @@
    "combat_role": "damage",
    "default_mode": "follow",
    "sex": "female",
+   "devotion_floor": 20,
    "values": {
     "good_evil": 0
    },
@@ -135,6 +136,25 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bolin",
+   "kind": "npc",
+   "name": "博林·铁账",
+   "age": 86,
+   "ancestry": "dwarf",
+   "appearance": "dwarf",
+   "sex": "male",
+   "abilities": {
+    "str": 14,
+    "dex": 8,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 12
+   },
+   "hp": 14,
+   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
   }
  ]
 }
