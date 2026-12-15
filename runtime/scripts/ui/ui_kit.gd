@@ -20,6 +20,7 @@ const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina
 
 static var _token_cache := {}
 static var _portrait_cache := {}
+static var _avatar_cache := {}
 
 ## Touch screens get finger-sized controls (Apple HIG 44 pt / Material 48 dp) and drag-to-scroll.
 const TAP := 48
@@ -331,6 +332,141 @@ static func _soften_portrait(img: Image) -> void:
 			var c := img.get_pixel(x, y)
 			c.a *= aa * fade
 			img.set_pixel(x, y, c)
+
+
+## HUD / chip face: circular crop of the head, thin gold ring, no square chrome.
+static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Control:
+	var side := maxi(size, 16)
+	var frame := PanelContainer.new()
+	frame.name = "avatar"
+	frame.set_meta("avatar", true)
+	frame.custom_minimum_size = Vector2(side, side)
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var chrome := style(Color("#1a1220"), side / 2, PORTRAIT_RING, 0)
+	chrome.set_corner_radius_all(side / 2)
+	chrome.set_border_width_all(2)
+	chrome.border_color = PORTRAIT_RING
+	chrome.content_margin_left = 1
+	chrome.content_margin_right = 1
+	chrome.content_margin_top = 1
+	chrome.content_margin_bottom = 1
+	frame.add_theme_stylebox_override("panel", chrome)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex := avatar_texture(pack, char_id, maxi(side - 2, 16))
+	var who := pack.character(char_id) if pack != null else {}
+	frame.tooltip_text = str(who.get("name", char_id))
+	if tex != null:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_child(tr)
+		return frame
+	chrome.bg_color = Color("#5a3a68")
+	frame.add_theme_stylebox_override("panel", chrome)
+	var l := label(str(who.get("name", char_id)).substr(0, 1), clampi(int(side * 0.42), 11, 22), Color("#ffffffd0"))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(l)
+	return frame
+
+
+## Circular headshot: trim padded portrait sheets, then circle-mask.
+static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
+	if pack == null or char_id == "":
+		return null
+	var key := "%s|%s|%d" % [pack.id, char_id, size]
+	if _avatar_cache.has(key):
+		return _avatar_cache[key]
+	var src: Texture2D = null
+	var token_id := pack.character_art_id(char_id, "token")
+	var token_slot := pack.art_slot(token_id)
+	if str(token_slot.get("fallback", "")) in ["exact", "default"]:
+		src = pack.art.texture(token_id)
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(char_id, "portrait"))
+	if src == null:
+		src = pack.art.texture(pack.character_art_id(char_id, "bust"))
+	var out: Texture2D = null
+	if src != null:
+		var img := src.get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			img = _face_square(img)
+			img.resize(size, size, Image.INTERPOLATE_LANCZOS)
+			_circle_mask(img)
+			out = ImageTexture.create_from_image(img)
+	_avatar_cache[key] = out
+	return out
+
+
+## Square around the painted figure so beige letterbox sheets do not shrink to a blank chip.
+static func _face_square(img: Image) -> Image:
+	var w := img.get_width()
+	var h := img.get_height()
+	if w < 4 or h < 4:
+		return img
+	var bg := img.get_pixel(0, 0)
+	if img.get_pixel(0, 0).a < 0.15:
+		bg = img.get_pixel(w - 1, 0)
+	var minx := w
+	var miny := h
+	var maxx := -1
+	var maxy := -1
+	var step := maxi(1, mini(w, h) / 160)
+	for y in range(0, h, step):
+		for x in range(0, w, step):
+			var c := img.get_pixel(x, y)
+			if not _is_backdrop(c, bg):
+				minx = mini(minx, x)
+				miny = mini(miny, y)
+				maxx = maxi(maxx, x)
+				maxy = maxi(maxy, y)
+	if maxx < minx:
+		var side0 := mini(w, h)
+		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
+	var pad := int(maxi(maxx - minx, maxy - miny) * 0.14)
+	minx = maxi(minx - pad, 0)
+	miny = maxi(miny - pad, 0)
+	maxx = mini(maxx + pad, w - 1)
+	maxy = mini(maxy + pad, h - 1)
+	var cw := maxx - minx + 1
+	var ch := maxy - miny + 1
+	var side := maxi(cw, ch)
+	side = mini(side, mini(w, h))
+	var cx := (minx + maxx) / 2
+	var cy := miny + (ch * 2) / 5
+	var x0 := clampi(cx - side / 2, 0, w - side)
+	var y0 := clampi(cy - side / 2, 0, h - side)
+	return img.get_region(Rect2i(x0, y0, side, side))
+
+
+static func _is_backdrop(c: Color, bg: Color) -> bool:
+	if c.a < 0.12:
+		return true
+	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
+	return d < 0.22 and absf(c.v - bg.v) < 0.12
+
+
+static func _circle_mask(img: Image) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var r := minf(w, h) * 0.5
+	var cx := w * 0.5
+	var cy := h * 0.5
+	for y in h:
+		for x in w:
+			var d := Vector2(x + 0.5 - cx, y + 0.5 - cy).length()
+			if d > r:
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+			elif d > r - 1.2:
+				var c := img.get_pixel(x, y)
+				c.a *= clampf(r - d, 0.0, 1.0)
+				img.set_pixel(x, y, c)
 
 
 # --- pack UI kit (art slots of type "ui") ------------------------------------------

@@ -49,6 +49,8 @@ func _run() -> void:
 			return
 		_shot(vp, out_dir, "%dx%d_start" % [sz.x, sz.y])
 		shots += 1
+		_shot_hud(vp, out_dir, "%dx%d_hud" % [sz.x, sz.y])
+		shots += 1
 		var spoken := false
 		var narr := false
 		var steps := 0
@@ -90,6 +92,17 @@ func _shot(vp: SubViewport, out_dir: String, name: String) -> void:
 		return
 	img.save_png(out_dir.path_join(name + ".png"))
 	print("wrote %s %dx%d" % [name, img.get_width(), img.get_height()])
+
+
+func _shot_hud(vp: SubViewport, out_dir: String, name: String) -> void:
+	var img: Image = vp.get_texture().get_image()
+	if img == null:
+		print("CAPTURE FAIL empty %s" % name)
+		return
+	var h := mini(maxi(img.get_height() / 6, 140), img.get_height())
+	var crop := img.get_region(Rect2i(0, 0, img.get_width(), h))
+	crop.save_png(out_dir.path_join(name + ".png"))
+	print("wrote %s %dx%d" % [name, crop.get_width(), crop.get_height()])
 
 
 func _settle(main: Node) -> void:

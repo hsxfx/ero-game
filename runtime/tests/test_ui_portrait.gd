@@ -37,3 +37,43 @@ func test_placeholder_portrait_still_framed() -> void:
 	ok(w is PanelContainer, "placeholder is a framed panel")
 	ok(bool(w.get_meta("framed")), "framed")
 	w.free()
+
+
+func test_hud_avatar_is_circle() -> void:
+	var p := load_placeholder()
+	var w := UiKit.avatar(p, "lyra", 32)
+	eq(w.name, "avatar", "widget name")
+	ok(bool(w.get_meta("avatar")), "avatar meta")
+	eq(w.custom_minimum_size, Vector2(32, 32), "chip size")
+	var sb = w.get_theme_stylebox("panel")
+	ok(sb is StyleBoxFlat, "stylebox")
+	ok(sb.corner_radius_top_left >= 15, "circular chrome")
+	ok(sb.border_color.is_equal_approx(UiKit.PORTRAIT_RING), "gold ring")
+	ok(sb.content_margin_left <= 2, "no heavy square pad")
+	w.free()
+
+
+func test_hud_avatar_crops_face_not_letterbox() -> void:
+	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
+	ok(r.pack != null, "crimson prologue loads")
+	if r.pack == null:
+		return
+	var tex := UiKit.avatar_texture(r.pack, "pc_default", 64)
+	ok(tex != null, "baron avatar")
+	var img := tex.get_image()
+	ok(img != null, "image")
+	eq(img.get_width(), 64, "size")
+	ok(img.get_pixel(0, 0).a < 0.08, "corner is transparent, not a square clip")
+	ok(img.get_pixel(63, 0).a < 0.08, "top-right transparent")
+	ok(img.get_pixel(0, 63).a < 0.08, "bottom-left transparent")
+	var mid := img.get_pixel(32, 32)
+	ok(mid.a > 0.7, "face stays opaque")
+	ok(mid.r + mid.g + mid.b < 2.55, "crop is the head, not beige padding")
+	var vera := UiKit.avatar_texture(r.pack, "vera", 64)
+	ok(vera != null, "vera avatar")
+	if vera != null:
+		var vimg := vera.get_image()
+		ok(vimg.get_pixel(0, 0).a < 0.08, "vera corner transparent")
+		var vmid := vimg.get_pixel(32, 32)
+		ok(vmid.a > 0.7, "vera face opaque")
+		ok(vmid.r + vmid.g + vmid.b < 2.55, "vera crop is the head")
