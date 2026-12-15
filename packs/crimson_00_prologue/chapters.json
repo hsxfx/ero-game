@@ -2,63 +2,10 @@
  "chapters": [
   {
    "id": "crimson_00",
-   "title": "序章（框架）",
+   "title": "序章：灰桦镇与窃契之夜",
    "entry_node": "s_start",
    "wrap_node": "s_end",
    "ending_flag": "crimson_00_ending",
-   "journal": {
-    "quests": [
-     {
-      "id": "q_adv",
-      "title": "把正剧走完",
-      "summary": "沿线性台词走到本章收束。",
-      "steps": [
-       {
-        "text": "在客栈的夜里决定是否进入幕间。",
-        "done_if": [
-         {
-          "kind": "seen",
-          "node": "s_inn"
-         }
-        ]
-       },
-       {
-        "text": "看清账本上的数字。",
-        "done_if": [
-         {
-          "kind": "flag",
-          "flag": "read_ledger"
-         }
-        ]
-       }
-      ],
-      "done_if": [
-       {
-        "kind": "flag",
-        "flag": "crimson_00_ending",
-        "value": "framework"
-       }
-      ]
-     }
-    ],
-    "bonds": {
-     "vera": [
-      {
-       "kind": "bond",
-       "title": "身侧",
-       "line": "你不叫我，我也在。"
-      }
-     ]
-    },
-    "endings": [
-     {
-      "value": "framework",
-      "path": "any",
-      "title": "通道已通",
-      "line": "正剧的路已经接上。完整台词稍后填入。"
-     }
-    ]
-   },
    "intermission": {
     "background": "ashbirch_inn.scene_bg",
     "home": "inn",
@@ -149,6 +96,113 @@
       "node": "im_skit_name",
       "title": "名字",
       "label": "她把薇拉两个字咬死"
+     }
+    ]
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "场次 0-1：暴雨北门与“肥男爵”",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 0-2：静音铅封与窃契之夜",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 0-3：卡斯帕的惊恐试探与死局形成",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 0-4：地下死斗场与忠犬影刃·薇拉",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 0-5：幕间大陆同步暗流",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "【剪影一：翡翠回廊·月影密阁】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "【剪影二：圣林边界·白马车厢】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "【剪影三：铁鸦官道·黑骑车队】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_00_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
      }
     ]
    }

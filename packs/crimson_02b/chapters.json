@@ -1,0 +1,107 @@
+{
+ "chapters": [
+  {
+   "id": "crimson_02b",
+   "title": "第二幕中：圣辉静室与圣女初次破戒",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_02b_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：月辉静室的孤灯与不速之客",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场：祭坛上的伪证与【低语窥心】剥皮",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场：子时钟声下的三线破戒与初次玷污（核心分支完整展开）",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：暗影兑现、共犯泥潭与忠犬醋意",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场·续：南翼偏殿重逢与破晓第一谎",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第五场：【幕间大陆同步暗流】（无缝衔接 Loop 5-C）",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_02b_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
+}

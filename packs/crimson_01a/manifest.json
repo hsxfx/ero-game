@@ -1,77 +1,156 @@
 {
-  "schema_version": "0.1.0",
-  "id": "crimson_01a",
-  "version": "0.1.0",
-  "title": "暗红王座 · 第一幕上幕间",
-  "description": "暗红王座幕间目录包。正剧台词另填；情事与小剧场只活在幕间。",
-  "adult_only": true,
-  "language": "zh-CN",
-  "flow": "adv",
-  "authors": [
-    "ero-game 幕间目录"
+ "schema_version": "0.1.0",
+ "id": "crimson_01a",
+ "version": "0.1.0",
+ "title": "第一幕上：灰桦镇暗网与圣女初遇",
+ "description": "第一幕上：灰桦镇暗网与圣女初遇。正剧通道，台词按分幕填入。",
+ "adult_only": true,
+ "combat": "lite",
+ "flow": "adv",
+ "language": "zh-CN",
+ "authors": [
+  "ero-game crimson import"
+ ],
+ "license": {
+  "content": "pack",
+  "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+ },
+ "entry": {
+  "chapter": "crimson_01a"
+ },
+ "start": {
+  "pc": "pc_default",
+  "party": [
+   "vera"
   ],
-  "license": {
-    "content": "pack",
-    "srd": "CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md"
+  "inventory": {},
+  "gold": 20,
+  "flags": {
+   "FLAG_COUNCIL_PURGE": false,
+   "FLAG_PACT_COVER": false,
+   "FLAG_PRINCESS_DEAL": false,
+   "FLAG_REP_FATE": false,
+   "FLAG_SAINTESS_VOW": false,
+   "FLAG_SMUGGLE_LEDGER": false,
+   "FLAG_SPY_COMPROMISE": false,
+   "FLAG_TRUE_EXPLOSION": false,
+   "c_118_a": false,
+   "c_146_b": false,
+   "c_17_a": false,
+   "c_181_a": false,
+   "c_201_b": false,
+   "c_28_b": false,
+   "c_59_a": false,
+   "c_68_b": false,
+   "crimson_00_ending": "",
+   "crimson_01a_ending": "",
+   "crimson_01b_ending": "",
+   "crimson_01c_ending": "",
+   "crimson_02a_ending": "",
+   "crimson_02b_ending": "",
+   "crimson_02c_ending": "",
+   "crimson_03a_ending": "",
+   "crimson_03b_ending": "",
+   "crimson_03c_ending": "",
+   "crimson_03d_ending": "",
+   "crimson_04a_ending": "",
+   "crimson_04b_ending": "",
+   "crimson_04c_ending": "",
+   "crimson_05a_ending": "",
+   "crimson_05b_ending": "",
+   "crimson_06a_ending": "",
+   "crimson_06b_ending": "",
+   "path": "undecided"
   },
-  "entry": {
-    "chapter": "c01a"
+  "alignment": {
+   "good_evil": 0,
+   "law_chaos": 0
   },
-  "start": {
-    "pc": "pc",
-    "party": [
-      "vera"
-    ],
-    "inventory": {
-      "potion_healing": 1
-    },
-    "gold": 80,
-    "flags": {
-      "path": "undecided"
-    },
-    "alignment": {
-      "good_evil": 0,
-      "law_chaos": 0
-    }
-  },
-  "moral_die": "1d6",
-  "moral_tables": {
-    "default": [
-      {
-        "max": -3,
-        "branch": "evil"
-      },
-      {
-        "min": -2,
-        "max": 2,
-        "branch": "grey"
-      },
-      {
-        "min": 3,
-        "branch": "heroic"
-      }
-    ]
-  },
-  "factions": [
-    {
-      "id": "ashgold",
-      "name": "灰金同盟",
-      "initial": 5,
-      "description": "矮人黑市与放贷。博林管账。"
-    },
-    {
-      "id": "ironcrow",
-      "name": "铁鸦商会",
-      "initial": -10,
-      "description": "卡斯帕的封杀网。"
-    }
-  ],
-  "content": [
-    "characters.json",
-    "chapters.json",
-    "nodes.json",
-    "encounters.json",
-    "items.json",
-    "shops.json"
+  "carry": {
+   "from_pack": "crimson_00_prologue",
+   "flags": [
+    "FLAG_COUNCIL_PURGE",
+    "FLAG_PACT_COVER",
+    "FLAG_PRINCESS_DEAL",
+    "FLAG_REP_FATE",
+    "FLAG_SAINTESS_VOW",
+    "FLAG_SMUGGLE_LEDGER",
+    "FLAG_SPY_COMPROMISE",
+    "FLAG_TRUE_EXPLOSION",
+    "c_118_a",
+    "c_146_b",
+    "c_17_a",
+    "c_181_a",
+    "c_201_b",
+    "c_28_b",
+    "c_59_a",
+    "c_68_b",
+    "crimson_00_ending",
+    "crimson_01a_ending",
+    "crimson_01b_ending",
+    "crimson_01c_ending",
+    "crimson_02a_ending",
+    "crimson_02b_ending",
+    "crimson_02c_ending",
+    "crimson_03a_ending",
+    "crimson_03b_ending",
+    "crimson_03c_ending",
+    "crimson_03d_ending",
+    "crimson_04a_ending",
+    "crimson_04b_ending",
+    "crimson_04c_ending",
+    "crimson_05a_ending",
+    "crimson_05b_ending",
+    "crimson_06a_ending",
+    "crimson_06b_ending"
+   ],
+   "characters": [
+    "pc_default",
+    "vera",
+    "selene",
+    "eliana",
+    "victoria"
+   ]
+  }
+ },
+ "moral_die": "1d6",
+ "moral_tables": {
+  "default": [
+   {
+    "max": -3,
+    "branch": "evil"
+   },
+   {
+    "min": -2,
+    "max": 2,
+    "branch": "grey"
+   },
+   {
+    "min": 3,
+    "branch": "heroic"
+   }
   ]
+ },
+ "factions": [
+  {
+   "id": "ashbirch",
+   "name": "灰桦镇",
+   "initial": 0,
+   "description": "北境起点。"
+  },
+  {
+   "id": "ashgold",
+   "name": "灰金同盟",
+   "initial": 5,
+   "description": "矮人黑市与放贷。博林管账。"
+  }
+ ],
+ "content": [
+  "characters.json",
+  "chapters.json",
+  "nodes.json",
+  "encounters.json",
+  "items.json",
+  "shops.json"
+ ]
 }

@@ -41,6 +41,7 @@ jobs:
           python3 packs/schema/validate_pack.py runtime/packs
           if [ -d packs/chapter-1 ]; then python3 packs/schema/validate_pack.py packs/chapter-1; fi
           python3 packs/schema/validate_pack.py packs/crimson_00_prologue
+          for d in packs/crimson_*; do [ -f "$d/manifest.json" ] && python3 packs/schema/validate_pack.py "$d"; done
           python3 packs/schema/validate_pack.py packs/ch01_elven_border_tavern
           python3 packs/schema/validate_pack.py packs/ch02_ashen_ford
           python3 packs/schema/validate_pack.py packs/ch03_saltmist_harbor

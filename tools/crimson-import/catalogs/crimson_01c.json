@@ -1,0 +1,484 @@
+{
+ "intermission": {
+  "background": "road.scene_bg",
+  "home": "carriage",
+  "shop": "bolin_anvil",
+  "talks": [
+   {
+    "id": "talk_vera",
+    "companion": "vera",
+    "node": "im_talk_vera_c",
+    "label": "让她先看路",
+    "requires": [
+     {
+      "kind": "in_party",
+      "companion": "vera"
+     }
+    ]
+   },
+   {
+    "id": "talk_selene",
+    "companion": "selene",
+    "node": "im_talk_selene_c",
+    "label": "听她把誓言扛在自己身上"
+   }
+  ],
+  "erotic": [
+   {
+    "id": "svc_vera_car",
+    "partner": "vera",
+    "node": "im_vera_carriage",
+    "kinds": [
+     "service",
+     "clothes"
+    ],
+    "setting": "carriage",
+    "setting_label": "马车帘内"
+   },
+   {
+    "id": "oral_vera_trees",
+    "partner": "vera",
+    "node": "im_vera_trees",
+    "kinds": [
+     "oral",
+     "mark"
+    ],
+    "setting": "treeline",
+    "setting_label": "林缘车辙"
+   },
+   {
+    "id": "tease_vera_pack",
+    "partner": "vera",
+    "node": "im_vera_pack",
+    "kinds": [
+     "mid_task",
+     "quest_tease",
+     "fondle"
+    ],
+    "setting": "packing",
+    "setting_label": "点行李"
+   },
+   {
+    "id": "selene_chapel",
+    "partner": "selene",
+    "node": "im_selene_chapel",
+    "kinds": [
+     "service",
+     "oral"
+    ],
+    "setting": "chapel_side",
+    "setting_label": "后厢房厌恶侍奉"
+   }
+  ],
+  "skits": [
+   {
+    "id": "skit_first_up",
+    "node": "im_skit_first_up",
+    "title": "先上车",
+    "label": "她不肯先进车厢"
+   },
+   {
+    "id": "skit_look",
+    "node": "im_skit_look",
+    "title": "报数",
+    "label": "她问你看了圣女几眼"
+   },
+   {
+    "id": "skit_mud",
+    "node": "im_skit_mud",
+    "title": "靴泥",
+    "label": "她不让教堂的泥进车厢"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "im_vera_carriage",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "clothes",
+    "consensual"
+   ],
+   "text": "马车帘放下。薇拉把皮甲胸前解开，裤子褪到靴筒。车板跟着石子颠。「路上我侍奉。要不要，现在说。不要就拍车厢壁。」她跨到你腿上，握住阴茎坐下去，让你进入她。车轮每颠一次，她就吞得更深。她把你的手按上乳房。她高潮时咬住领口不出声，阴道夹紧；你抽送几下，射在她体内。她把帘子掀开一条缝，先看路。马汗味从帘缝里进来。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她在颠簸的车厢里坐下来",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_carriage",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "拍车厢壁，让她把衣服穿回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只让她靠着你听车轮，不解开皮甲",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_trees",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_oral",
+    "mark",
+    "consensual"
+   ],
+   "text": "林缘的车辙边，她把你按到树干上，蹲下去。树皮刮着后背，针叶味很冲。「含住。咬你大腿一圈当印。要不要，现在说。不要就拉我头发。」她褪下裤子，低头含住阴茎，舌头绕着龟头舔，再吞到底。齿印留在大腿内侧。抽送几下，你射在她嘴里。她咽下去，把印子用裤管盖住，自己也在腿根咬了一下对称。林子里没有鸟。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的头让她含到射，并留下齿印",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_trees",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "拉她头发起来，不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只在树后换防，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_pack",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_mid_task",
+    "quest_tease",
+    "fondle",
+    "consensual"
+   ],
+   "text": "她在点行李：短匕、油布、黑麦饼。车板上有泥。「数你的。手我自己停。要不要，你先说。不要就肘击。」你从背后伸进腰封，握住乳房，拇指擦过乳尖，另一只手探进腿间按阴蒂。她已经湿了。她报着「匕、饼、火折」把单子数完，才夹紧手指高潮。油布掉在车板上。她把清单咬着牙补了一笔。马在外面刨蹄。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她把行李数完，手不拿开",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_pack",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "收回手，让她把单子点完",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只帮她把油布叠好，不伸进腰封",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_selene_chapel",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "selene",
+   "participants": [
+    "pc",
+    "selene"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "教堂后厢房。塞勒涅关上木门，圣袍下摆还沾泥。外面广场在吵，蜡味和霉麦味混在一起。「我还是厌恶你。用嘴，不许进我身体。要不要，你先说。喊停我就停。」她跪在祈祷凳边含住阴茎，鼻尖几乎碰到绶带。快速吞吐，眼睛盯着地板。你射在她嘴里。她咽完，把嘴擦在袖口反面。「下次别找我。正剧里的誓言我自己扛。」门缝里漏进广场的喊声。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按约定让她用嘴做到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": -1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_selene_chapel",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "说停，坐到她对面",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握着她的手听外面的吵闹，不解开裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "selene",
+       "delta": 0
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera_c",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉把马车帘掀开一条缝。「断枝的人在林子里。马拉科的嘴比刀脏。你上车，我先看路。圣女还厌恶你。百合、百破，都还早。我记着。」",
+   "next": ""
+  },
+  {
+   "id": "im_talk_selene_c",
+   "type": "dialogue",
+   "speaker": "selene",
+   "text": "塞勒涅站在车厢外，泥点还在裙摆上。「我厌恶你。正剧里的誓言我自己扛。幕间里含过你，洗不掉广场上的霉麦。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_first_up",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "车夫已经坐好。她拦住车门。\n「老板先上。我看完林缘再上来。」\n你说一起。她摇头。\n「影子在车外才像回事。车里留给你。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_look",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "马蹄还没响。她忽然问：\n「广场上那个白袍，老板看了几眼？」\n不等你答，她自己接下去。\n「看筹码可以。以后多人，我第一个骑上去盯着。百合让她们互相把舌头伸进去。百破的血，也由我数。现在她们连含你都嫌脏。记着。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_mud",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她蹲下去，用布擦你靴面上的教堂泥。\n「马拉科抖霉麦的时候，泥溅到你脚踝了。」\n擦完她把布扔掉。\n「这种泥不进车厢。翡翠回廊的人闻得出灰桦镇的脏。」",
+   "next": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": "bolin",
+   "kind": "npc",
+   "name": "博林·铁账",
+   "age": 86,
+   "ancestry": "dwarf",
+   "appearance": "dwarf",
+   "sex": "male",
+   "abilities": {
+    "str": 14,
+    "dex": 8,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 12
+   },
+   "hp": 14,
+   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
+  }
+ ],
+ "shops": [
+  {
+   "id": "bolin_anvil",
+   "name": "铁砧窖账桌",
+   "keeper": "bolin",
+   "faction": "ashgold",
+   "stock": [
+    {
+     "item": "potion_healing",
+     "count": 4
+    },
+    {
+     "item": "black_cloak",
+     "count": 1,
+     "price": 18
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "black_cloak",
+   "name": "暗灰斗篷",
+   "description": "黑市剪裁的厚斗篷，能挡灰桦镇的冷雨。",
+   "value": 12
+  }
+ ],
+ "art_slots": []
+}

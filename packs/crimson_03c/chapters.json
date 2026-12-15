@@ -1,0 +1,89 @@
+{
+ "chapters": [
+  {
+   "id": "crimson_03c",
+   "title": "第三幕叁：审讯室反杀与策反维多利亚",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_03c_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：冷铁审讯室的猎手步步紧逼",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场（核心高潮）：反客为主——【低语窥心】与克劳家族死穴引爆",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场（核心三线分支完整展开）：策反维多利亚（FLAG_SPY_COMPROMI",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：走出审讯室与暗夜之约",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_03c_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
+}

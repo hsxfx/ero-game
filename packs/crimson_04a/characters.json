@@ -1,0 +1,739 @@
+{
+ "characters": [
+  {
+   "id": "pc_default",
+   "kind": "pc",
+   "name": "巴伦",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "fighter",
+   "level": 1,
+   "hp_per_level": 6,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 12,
+    "wis": 13,
+    "cha": 15
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "persuasion",
+     "investigation",
+     "deception",
+     "perception",
+     "intimidation"
+    ],
+    "saves": [
+     "str",
+     "con"
+    ]
+   },
+   "ac": 15,
+   "hp": 12,
+   "attacks": [
+    {
+     "id": "pc_melee",
+     "name": "长剑",
+     "ability": "str",
+     "proficient": true,
+     "damage": "1d8",
+     "damage_type": "slashing",
+     "range": 5
+    }
+   ],
+   "features": [
+    {
+     "id": "second_wind",
+     "name": "回气",
+     "type": "heal",
+     "action": "bonus",
+     "heal": "1d10+level",
+     "uses": 1,
+     "recharge": "short_rest",
+     "target": "self"
+    }
+   ],
+   "resources": {
+    "charm": 10,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "tank",
+   "sex": "male"
+  },
+  {
+   "id": "vera",
+   "kind": "companion",
+   "name": "薇拉",
+   "age": 22,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "rogue",
+   "level": 1,
+   "hp_per_level": 5,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   },
+   "proficiencies": {
+    "skills": [
+     "stealth",
+     "perception",
+     "insight",
+     "investigation"
+    ],
+    "saves": [
+     "dex",
+     "int"
+    ]
+   },
+   "ac": 14,
+   "hp": 9,
+   "attacks": [
+    {
+     "id": "vera_melee",
+     "name": "短剑",
+     "ability": "dex",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "damage",
+   "default_mode": "follow",
+   "sex": "female",
+   "values": {
+    "good_evil": 0
+   },
+   "storybook": [
+    {
+     "stage": "meet",
+     "text": "你记得薇拉站在你身侧。她不抢话，可你一回头总能看见她。"
+    },
+    {
+     "stage": "party",
+     "text": "你从出发起就知道她跟着。她会皱眉，却从不走开。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "vera"
+      }
+     ]
+    }
+   ],
+   "devotion_floor": 20
+  },
+  {
+   "id": "selene",
+   "kind": "companion",
+   "name": "塞勒涅",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "cleric",
+   "level": 1,
+   "hp_per_level": 5,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "religion",
+     "persuasion",
+     "medicine"
+    ],
+    "saves": [
+     "dex",
+     "int"
+    ]
+   },
+   "ac": 14,
+   "hp": 9,
+   "attacks": [
+    {
+     "id": "selene_melee",
+     "name": "短剑",
+     "ability": "dex",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "support",
+   "default_mode": "follow",
+   "sex": "female",
+   "values": {
+    "good_evil": 0
+   },
+   "storybook": [
+    {
+     "stage": "meet",
+     "text": "你记得塞勒涅。她站在棋盘上，还不是你的人。"
+    },
+    {
+     "stage": "party",
+     "text": "你回头就能看见塞勒涅。她未必服你，却已经走进你这一边。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "selene"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eliana",
+   "kind": "companion",
+   "name": "艾莉安娜",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "fighter",
+   "level": 1,
+   "hp_per_level": 5,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "persuasion",
+     "deception",
+     "history"
+    ],
+    "saves": [
+     "dex",
+     "int"
+    ]
+   },
+   "ac": 14,
+   "hp": 9,
+   "attacks": [
+    {
+     "id": "eliana_melee",
+     "name": "短剑",
+     "ability": "dex",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "control",
+   "default_mode": "follow",
+   "sex": "female",
+   "values": {
+    "good_evil": 0
+   },
+   "storybook": [
+    {
+     "stage": "meet",
+     "text": "你记得艾莉安娜。她站在棋盘上，还不是你的人。"
+    },
+    {
+     "stage": "party",
+     "text": "你回头就能看见艾莉安娜。她未必服你，却已经走进你这一边。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "eliana"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "victoria",
+   "kind": "companion",
+   "name": "维多利亚",
+   "age": 24,
+   "ancestry": "human",
+   "appearance": "human",
+   "class": "fighter",
+   "level": 1,
+   "hp_per_level": 5,
+   "proficiency_bonus": 2,
+   "abilities": {
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 14,
+    "cha": 13
+   },
+   "proficiencies": {
+    "skills": [
+     "insight",
+     "investigation",
+     "intimidation",
+     "perception"
+    ],
+    "saves": [
+     "dex",
+     "int"
+    ]
+   },
+   "ac": 14,
+   "hp": 9,
+   "attacks": [
+    {
+     "id": "victoria_melee",
+     "name": "短剑",
+     "ability": "dex",
+     "proficient": true,
+     "damage": "1d6",
+     "damage_type": "piercing",
+     "range": 5
+    }
+   ],
+   "resources": {
+    "charm": 0,
+    "stamina": 10,
+    "stamina_max": 10
+   },
+   "combat_role": "tank",
+   "default_mode": "follow",
+   "sex": "female",
+   "values": {
+    "good_evil": 0
+   },
+   "storybook": [
+    {
+     "stage": "meet",
+     "text": "你记得维多利亚。她站在棋盘上，还不是你的人。"
+    },
+    {
+     "stage": "party",
+     "text": "你回头就能看见维多利亚。她未必服你，却已经走进你这一边。",
+     "requires": [
+      {
+       "kind": "in_party",
+       "companion": "victoria"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_15a4d5c3",
+   "kind": "npc",
+   "name": "博林·铁账",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "npc_65e21b07",
+   "kind": "npc",
+   "name": "司库长老马瑞恩",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_de8ffaad",
+   "kind": "npc",
+   "name": "金库精灵书记官",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_7d17b7d5",
+   "kind": "npc",
+   "name": "贵族族长凯尔文",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_b19056d3",
+   "kind": "npc",
+   "name": "银叶长老菲尔兰",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_b4b0661a",
+   "kind": "npc",
+   "name": "苍白暗哨头目",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_e749b448",
+   "kind": "npc",
+   "name": "灰烬暗影卫副手",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_04d3e428",
+   "kind": "npc",
+   "name": "长老会卫队长索伦",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "npc_a995ae92",
+   "kind": "npc",
+   "name": "罗兰",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_43d0551a",
+   "kind": "npc",
+   "name": "年轻卫兵甲",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "npc_e53d4d42",
+   "kind": "npc",
+   "name": "神殿守卫乙",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_c72a7ae8",
+   "kind": "npc",
+   "name": "神殿守卫甲",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_8e9c9b65",
+   "kind": "npc",
+   "name": "霜棘长老卡伦",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_6135db25",
+   "kind": "npc",
+   "name": "大长老奥瑞利安",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "male"
+  },
+  {
+   "id": "npc_d8bb1673",
+   "kind": "npc",
+   "name": "激进长老丙",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_39ef5e12",
+   "kind": "npc",
+   "name": "青泉长老伊莎贝尔",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_c27a0a8d",
+   "kind": "npc",
+   "name": "年轻军官莱恩",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_c66fc74f",
+   "kind": "npc",
+   "name": "年轻精灵民众",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_67c45c06",
+   "kind": "npc",
+   "name": "数万精灵民众",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  },
+  {
+   "id": "npc_1b4b3611",
+   "kind": "npc",
+   "name": "附二",
+   "age": 28,
+   "ancestry": "human",
+   "appearance": "human",
+   "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "hp": 8,
+   "ac": 11,
+   "sex": "female"
+  }
+ ]
+}

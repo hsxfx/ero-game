@@ -1,0 +1,98 @@
+{
+ "chapters": [
+  {
+   "id": "crimson_04c",
+   "title": "第四幕下：王座反噬与艾莉安娜折服",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_04c_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：王座殿堂的冷刃——过河拆桥",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场（核心高潮）：引爆【暗线契约】与四方反杀",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场（核心三线分支）：粉碎傲慢与公主彻底折服",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场尾声：暗红议事——四方权柄的首次磨合",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：第四幕收官【全大陆最高级红色警报】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_04c_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
+}

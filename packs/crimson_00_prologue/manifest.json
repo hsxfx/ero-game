@@ -3,18 +3,13 @@
  "id": "crimson_00_prologue",
  "version": "0.1.0",
  "title": "暗红王座",
- "description": "暗红王座正剧通道的框架占位。完整分幕台词稍后填入，此处只验证线性 ADV、休憩门与收束。幕间情事另写，不改正剧。",
+ "description": "序章：灰桦镇与窃契之夜。正剧通道，台词按分幕填入。",
  "adult_only": true,
  "combat": "lite",
  "flow": "adv",
- "campaign": {
-  "id": "crimson_throne",
-  "title": "暗红王座",
-  "role": "main"
- },
  "language": "zh-CN",
  "authors": [
-  "ero-game crimson P0"
+  "ero-game crimson import"
  ],
  "license": {
   "content": "pack",
@@ -31,8 +26,57 @@
   "inventory": {},
   "gold": 20,
   "flags": {
-   "path": "undecided",
-   "inn_rested": false
+   "FLAG_COUNCIL_PURGE": false,
+   "FLAG_PACT_COVER": false,
+   "FLAG_PRINCESS_DEAL": false,
+   "FLAG_REP_FATE": false,
+   "FLAG_SAINTESS_VOW": false,
+   "FLAG_SMUGGLE_LEDGER": false,
+   "FLAG_SPY_COMPROMISE": false,
+   "FLAG_TRUE_EXPLOSION": false,
+   "c_117_a": false,
+   "c_117_a_fail": false,
+   "c_117_a_ok": false,
+   "c_130_b": false,
+   "c_168_a": false,
+   "c_168_a_fail": false,
+   "c_168_a_ok": false,
+   "c_181_b": false,
+   "c_181_b_fail": false,
+   "c_181_b_ok": false,
+   "c_228_a": false,
+   "c_228_a_fail": false,
+   "c_228_a_ok": false,
+   "c_242_b": false,
+   "c_30_a": false,
+   "c_30_a_fail": false,
+   "c_30_a_ok": false,
+   "c_46_b": false,
+   "c_46_b_fail": false,
+   "c_46_b_ok": false,
+   "c_77_a": false,
+   "c_77_a_fail": false,
+   "c_77_a_ok": false,
+   "c_90_b": false,
+   "crimson_00_ending": "",
+   "crimson_01a_ending": "",
+   "crimson_01b_ending": "",
+   "crimson_01c_ending": "",
+   "crimson_02a_ending": "",
+   "crimson_02b_ending": "",
+   "crimson_02c_ending": "",
+   "crimson_03a_ending": "",
+   "crimson_03b_ending": "",
+   "crimson_03c_ending": "",
+   "crimson_03d_ending": "",
+   "crimson_04a_ending": "",
+   "crimson_04b_ending": "",
+   "crimson_04c_ending": "",
+   "crimson_05a_ending": "",
+   "crimson_05b_ending": "",
+   "crimson_06a_ending": "",
+   "crimson_06b_ending": "",
+   "path": "undecided"
   },
   "alignment": {
    "good_evil": 0,
@@ -62,7 +106,7 @@
    "id": "ashbirch",
    "name": "灰桦镇",
    "initial": 0,
-   "description": "正剧尚未展开时的起点。"
+   "description": "北境起点。"
   },
   {
    "id": "ashgold",
@@ -78,5 +122,10 @@
   "encounters.json",
   "items.json",
   "shops.json"
- ]
+ ],
+ "campaign": {
+  "id": "crimson_throne",
+  "title": "暗红王座",
+  "role": "main"
+ }
 }

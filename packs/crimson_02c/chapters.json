@@ -1,0 +1,107 @@
+{
+ "chapters": [
+  {
+   "id": "crimson_02c",
+   "title": "第二幕下：公主密约暗门与二阶权柄",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_02c_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：灰金木屋暗算——伪印初试与撤离资本局",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场：翡翠露台别院鸿门密谈——伪印反压与底牌交锋",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场·续：FLAG_PRINCESS_DEAL——复辟密约三线博弈",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场：深夜林缘密会——坠落共犯与伪装登车",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场汇合：阴影现身与粗麻伪装",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：第二幕收官【幕间大陆同步暗流】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_02c_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
+}

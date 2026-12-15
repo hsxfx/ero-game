@@ -1,0 +1,89 @@
+{
+ "chapters": [
+  {
+   "id": "crimson_04a",
+   "title": "第四幕上：重返银冠王庭与四方合围",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_04a_ending",
+   "intermission": {
+    "background": "inn.scene_bg",
+    "home": "inn",
+    "talks": [],
+    "erotic": [],
+    "skits": []
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "第一场：旧月辉引水道密会与四女首次全员合流",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第二场：四方合围破城",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第三场（核心高潮）：苍白议会大厅正面对决大长老奥瑞利安",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "第四场：大长老落网与月升公审预告",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_04a_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
+      }
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
+}

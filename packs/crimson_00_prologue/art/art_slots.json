@@ -3,18 +3,46 @@
  "pack_id": "crimson_00_prologue",
  "slots": [
   {
-   "id": "ashbirch_road.scene_bg",
-   "subject": "ashbirch_road",
-   "type": "scene_bg",
-   "status": "needed",
-   "placeholder_color": "#2a1018"
-  },
-  {
    "id": "ashbirch_inn.scene_bg",
    "subject": "ashbirch_inn",
    "type": "scene_bg",
    "status": "needed",
    "placeholder_color": "#3a2418"
+  },
+  {
+   "id": "carriage.scene_bg",
+   "subject": "carriage",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#241818"
+  },
+  {
+   "id": "inn.scene_bg",
+   "subject": "inn",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#3a2418"
+  },
+  {
+   "id": "pit.scene_bg",
+   "subject": "pit",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#1a1010"
+  },
+  {
+   "id": "road.scene_bg",
+   "subject": "road",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#2a1018"
+  },
+  {
+   "id": "pc_default.portrait",
+   "subject": "pc_default",
+   "type": "portrait",
+   "status": "needed",
+   "placeholder_color": "#d8a070"
   },
   {
    "id": "vera.portrait",
@@ -24,11 +52,32 @@
    "placeholder_color": "#c07090"
   },
   {
-   "id": "pc_default.portrait",
-   "subject": "pc_default",
+   "id": "selene.portrait",
+   "subject": "selene",
    "type": "portrait",
    "status": "needed",
-   "placeholder_color": "#d8a070"
+   "placeholder_color": "#e8d080"
+  },
+  {
+   "id": "eliana.portrait",
+   "subject": "eliana",
+   "type": "portrait",
+   "status": "needed",
+   "placeholder_color": "#c0e0c0"
+  },
+  {
+   "id": "victoria.portrait",
+   "subject": "victoria",
+   "type": "portrait",
+   "status": "needed",
+   "placeholder_color": "#6090c0"
+  },
+  {
+   "id": "ashbirch_road.scene_bg",
+   "subject": "ashbirch_road",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#2a1018"
   }
  ]
 }

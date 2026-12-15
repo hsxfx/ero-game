@@ -1,0 +1,580 @@
+{
+ "intermission": {
+  "background": "ashbirch_inn.scene_bg",
+  "home": "inn",
+  "shop": "bolin_anvil",
+  "talks": [
+   {
+    "id": "talk_vera",
+    "companion": "vera",
+    "node": "im_talk_vera",
+    "label": "问问她肋骨还疼不疼",
+    "requires": [
+     {
+      "kind": "in_party",
+      "companion": "vera"
+     }
+    ]
+   }
+  ],
+  "erotic": [
+   {
+    "id": "svc_vera",
+    "partner": "vera",
+    "node": "im_vera_service",
+    "kinds": [
+     "service",
+     "oral"
+    ],
+    "setting": "inn",
+    "setting_label": "客栈客房"
+   },
+   {
+    "id": "fondle_vera",
+    "partner": "vera",
+    "node": "im_vera_fondle",
+    "kinds": [
+     "fondle"
+    ],
+    "setting": "inn",
+    "setting_label": "客栈客房"
+   },
+   {
+    "id": "clothes_vera",
+    "partner": "vera",
+    "node": "im_vera_clothes",
+    "kinds": [
+     "clothes"
+    ],
+    "setting": "inn",
+    "setting_label": "客栈半褪"
+   },
+   {
+    "id": "mark_vera",
+    "partner": "vera",
+    "node": "im_vera_mark",
+    "kinds": [
+     "mark",
+     "oral"
+    ],
+    "setting": "inn_thigh",
+    "setting_label": "客栈床沿"
+   },
+   {
+    "id": "deflower_vera",
+    "partner": "vera",
+    "node": "im_vera_deflower",
+    "kinds": [
+     "clothes"
+    ],
+    "setting": "first_night",
+    "setting_label": "客栈破处"
+   }
+  ],
+  "skits": [
+   {
+    "id": "skit_door",
+    "node": "im_skit_door",
+    "title": "门口的影子",
+    "label": "她不肯先进屋"
+   },
+   {
+    "id": "skit_cloak",
+    "node": "im_skit_cloak",
+    "title": "黑衣尺码",
+    "label": "她把袖口裁短"
+   },
+   {
+    "id": "skit_name",
+    "node": "im_skit_name",
+    "title": "名字",
+    "label": "她把薇拉两个字咬死"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "im_vera_service",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_service",
+    "service",
+    "oral",
+    "consensual"
+   ],
+   "text": "薇拉关上门，跪到你两膝之间。油灯只剩一指高，把她耳尖缺口照得很清楚。她解开腰带，把已经硬起来的阴茎掏出来，手指握住柱身，低头含住龟头，舌头绕着舔，再往喉头吞。「今晚我用嘴侍奉。要不要，现在说。不要就拍肩膀。」她吞到鼻尖抵着小腹，喉头一紧。抽送十几下，你射在她舌头上。她咽下去，喉结滚动，拇指擦掉唇角的白浊，坐回你腿边。灯芯还在响。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "按着她的后脑，让她含到底",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_service",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "拍拍她的肩，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只要她按着你的肩，让你躺平睡",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_fondle",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_fondle",
+    "fondle",
+    "consensual"
+   ],
+   "text": "她坐到你腿上，把你的手按进领口。客房木头床响了一下。你摸到乳房，拇指擦过乳尖，乳尖已经硬了。她把黑裙掀到大腿根，拉着你的手指探进腿间。阴蒂湿滑，阴唇分开。「摸到高潮。要不要，你先说。不要就把手拿开。」你按着阴蒂转了两圈。她把脸埋进你脖子里高潮，大腿夹紧你的手，再软下来。灯把她碎发的影子投在墙上。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "手伸进她腿间，按到她高潮",
+     "stamina_cost": 1,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_fondle",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "把她的手从领口拿开",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只握着她的手，不解开衣服",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_clothes",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_clothes",
+    "clothes",
+    "consensual"
+   ],
+   "text": "新买的黑皮甲只解开一半。皮带还挂着。她把裤子褪到膝弯，背靠床柱，抬起一条腿勾住你的腰，用阴唇夹着已经硬起来的阴茎磨，龟头几次顶到入口，却不让你进去。「今晚只磨。破处另说。要不要，现在说。」铁扣随着她前后蹭磕一下床柱。她把你的手按上乳房。阴蒂擦过柱身，她高潮时指甲扣进你后背，湿从腿根淌下来。你射在她小腹上。她用掌心抹开，把扣子扣回去。油灯的油味盖过汗味。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "就着半褪的皮甲让她夹着磨到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_clothes",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "替她把扣子扣回去",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只帮她把皮带系紧，不褪裤子",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_mark",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_mark",
+    "mark",
+    "oral",
+    "consensual"
+   ],
+   "text": "她把你的手按在大腿内侧。皮肤烫，灯下能看见细汗。「留印。要不要，现在说。不许就把手拿开。」你咬下去，留下一圈齿痕。她喘着，低头含住阴茎，舌头绕过龟头舔过，再吞到喉口。齿印被她自己的手指按着。你抽送几下，射在她嘴里。她咽下去，把裤管放下来，印子盖住。客房里只有她的呼吸和灯芯爆裂的一声。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "在她大腿内侧留下齿印，再让她含到射",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_mark",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "不许留印，把她的手拿开",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只吻她锁骨一下，不咬破皮",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_vera_deflower",
+   "type": "intimate",
+   "consent": true,
+   "speaker": "vera",
+   "participants": [
+    "pc",
+    "vera"
+   ],
+   "tags": [
+    "mod_clothes",
+    "service",
+    "consensual"
+   ],
+   "text": "薇拉把黑皮甲解开到腰，裤子褪到膝弯，自己跨上来。灯芯爆了一下。她握住已经硬起来的阴茎，龟头抵上阴唇。「第一次。膜还在。要不要，现在说。不要就推开我。」她往下坐。处女膜被撑开，发出细响，血丝顺着大腿内侧往下。她咬住你肩膀，痛得哼出声，仍把你吃到最深。抽送十几下，血和她的湿混在一起，床板跟着响。她按着阴蒂高潮，阴道夹紧；你顶到最深射进去。她趴在你胸口喘气。血印在床单上，铁锈味盖过灯油。",
+   "choices": [
+    {
+     "id": "ok",
+     "role": "accept",
+     "text": "让她坐下来，破处做到射在她体内",
+     "stamina_cost": 2,
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "charm",
+       "delta": 2
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      },
+      {
+       "kind": "flag",
+       "flag": "_im_vera_deflower",
+       "value": true
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "no",
+     "role": "refuse",
+     "text": "推开她，今晚不要",
+     "effects": [
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": -1
+      }
+     ],
+     "next": ""
+    },
+    {
+     "id": "alt",
+     "role": "alternate",
+     "text": "只抱着她到天亮，不进入",
+     "effects": [
+      {
+       "kind": "stat",
+       "stat": "stamina",
+       "delta": 1
+      },
+      {
+       "kind": "relationship",
+       "npc": "vera",
+       "delta": 1
+      }
+     ],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "id": "im_talk_vera",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "薇拉靠在门框上，短匕还在擦。「肋骨还疼。你要歇，我就守着。正剧的事，天亮再说。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_door",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "你先一步进屋。她没跟来。回头看，她站在门槛外，手按着刀柄，看走廊那头。\n「里面你歇。门口我来。」\n油灯把她的影子拉得很长。你说进来，她摇头。\n「影子在门外才像回事。」她说完，还是没有跨那一步。",
+   "next": ""
+  },
+  {
+   "id": "im_skit_cloak",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "黑市伙计把黑皮甲往她身上比。袖口长一截，她自己拿匕首裁掉。\n「太大。老板的钱别浪费在空皮子上。」\n她把裁下来的皮条缠上刀柄，试了试握感，才把兜帽拉低。\n「明天谁再叫你死胖子，我先让他看这件衣裳，再让他看刀。」",
+   "next": ""
+  },
+  {
+   "id": "im_skit_name",
+   "type": "dialogue",
+   "speaker": "vera",
+   "text": "她坐在床沿啃熏肉，忽然停住。\n「你叫我薇拉。笼子里的人只叫灰烬、杂种、货。」\n她把骨头放下，琥珀眼睛看着你，不像在讨好。\n「名字我收下了。老板两个字，我也收下了。别的称呼，谁叫谁死。」",
+   "next": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": "bolin",
+   "kind": "npc",
+   "name": "博林·铁账",
+   "age": 86,
+   "ancestry": "dwarf",
+   "appearance": "dwarf",
+   "sex": "male",
+   "abilities": {
+    "str": 14,
+    "dex": 8,
+    "con": 16,
+    "int": 14,
+    "wis": 12,
+    "cha": 12
+   },
+   "hp": 14,
+   "bio": "灰金同盟北境总管。赤铜三股胡，金牙，镶银烟斗。只认货色和利润。"
+  }
+ ],
+ "shops": [
+  {
+   "id": "bolin_anvil",
+   "name": "铁砧窖账桌",
+   "keeper": "bolin",
+   "faction": "ashgold",
+   "stock": [
+    {
+     "item": "potion_healing",
+     "count": 4
+    },
+    {
+     "item": "black_cloak",
+     "count": 1,
+     "price": 18
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "black_cloak",
+   "name": "暗灰斗篷",
+   "description": "黑市剪裁的厚斗篷，能挡灰桦镇的冷雨。",
+   "value": 12
+  }
+ ],
+ "art_slots": [
+  {
+   "id": "ashbirch_road.scene_bg",
+   "subject": "ashbirch_road",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#2a1018"
+  },
+  {
+   "id": "ashbirch_inn.scene_bg",
+   "subject": "ashbirch_inn",
+   "type": "scene_bg",
+   "status": "needed",
+   "placeholder_color": "#3a2418"
+  },
+  {
+   "id": "vera.portrait",
+   "subject": "vera",
+   "type": "portrait",
+   "status": "needed",
+   "placeholder_color": "#c07090"
+  },
+  {
+   "id": "pc_default.portrait",
+   "subject": "pc_default",
+   "type": "portrait",
+   "status": "needed",
+   "placeholder_color": "#d8a070"
+  }
+ ]
+}

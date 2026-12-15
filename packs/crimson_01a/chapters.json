@@ -1,111 +1,201 @@
 {
-  "chapters": [
-    {
-      "id": "c01a",
-      "title": "第一幕上：灰桦镇暗网与圣女初遇",
-      "entry_node": "c01a_start",
-      "wrap_node": "c01a_end",
-      "intermission": {
-        "background": "warehouse.scene_bg",
-        "home": "shadow",
-        "shop": "bolin_anvil",
-        "talks": [
-          {
-            "id": "talk_vera",
-            "companion": "vera",
-            "node": "im_talk_vera_a",
-            "label": "问问她盯到了什么",
-            "requires": [
-              {
-                "kind": "in_party",
-                "companion": "vera"
-              }
-            ]
-          },
-          {
-            "id": "talk_selene",
-            "companion": "selene",
-            "node": "im_talk_selene_a",
-            "label": "听听她怎么说赈济"
-          }
-        ],
-        "erotic": [
-          {
-            "id": "svc_vera_salt",
-            "partner": "vera",
-            "node": "im_vera_salt_oral",
-            "kinds": [
-              "service",
-              "oral"
-            ],
-            "setting": "salt_barrel",
-            "setting_label": "盐桶沿"
-          },
-          {
-            "id": "fondle_vera_beam",
-            "partner": "vera",
-            "node": "im_vera_beam_fondle",
-            "kinds": [
-              "fondle",
-              "mid_task"
-            ],
-            "setting": "salt_beam",
-            "setting_label": "盐仓梁下"
-          },
-          {
-            "id": "mark_vera_hood",
-            "partner": "vera",
-            "node": "im_vera_hood_mark",
-            "kinds": [
-              "mark"
-            ],
-            "setting": "salt_hood",
-            "setting_label": "兜帽下"
-          },
-          {
-            "id": "selene_relay",
-            "partner": "selene",
-            "node": "im_selene_relay",
-            "kinds": [
-              "service",
-              "oral"
-            ],
-            "setting": "relay_inn",
-            "setting_label": "驿馆厌恶侍奉"
-          },
-          {
-            "id": "eliana_vault",
-            "partner": "eliana",
-            "node": "im_eliana_vault",
-            "kinds": [
-              "service",
-              "oral"
-            ],
-            "setting": "moon_vault",
-            "setting_label": "密室厌恶侍奉"
-          }
-        ],
-        "skits": [
-          {
-            "id": "skit_jealous",
-            "node": "im_skit_jealous",
-            "title": "醋坛",
-            "label": "她先把金发的人记上"
-          },
-          {
-            "id": "skit_beam",
-            "node": "im_skit_beam",
-            "title": "梁上",
-            "label": "她替你守夜"
-          },
-          {
-            "id": "skit_oil",
-            "node": "im_skit_oil",
-            "title": "刀油",
-            "label": "松节油盖过盐味"
-          }
+ "chapters": [
+  {
+   "id": "crimson_01a",
+   "title": "第一幕上：灰桦镇暗网与圣女初遇",
+   "entry_node": "s_start",
+   "wrap_node": "s_end",
+   "ending_flag": "crimson_01a_ending",
+   "intermission": {
+    "background": "warehouse.scene_bg",
+    "home": "shadow",
+    "shop": "bolin_anvil",
+    "talks": [
+     {
+      "id": "talk_vera",
+      "companion": "vera",
+      "node": "im_talk_vera_a",
+      "label": "问问她盯到了什么",
+      "requires": [
+       {
+        "kind": "in_party",
+        "companion": "vera"
+       }
+      ]
+     },
+     {
+      "id": "talk_selene",
+      "companion": "selene",
+      "node": "im_talk_selene_a",
+      "label": "听听她怎么说赈济"
+     }
+    ],
+    "erotic": [
+     {
+      "id": "svc_vera_salt",
+      "partner": "vera",
+      "node": "im_vera_salt_oral",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "salt_barrel",
+      "setting_label": "盐桶沿"
+     },
+     {
+      "id": "fondle_vera_beam",
+      "partner": "vera",
+      "node": "im_vera_beam_fondle",
+      "kinds": [
+       "fondle",
+       "mid_task"
+      ],
+      "setting": "salt_beam",
+      "setting_label": "盐仓梁下"
+     },
+     {
+      "id": "mark_vera_hood",
+      "partner": "vera",
+      "node": "im_vera_hood_mark",
+      "kinds": [
+       "mark"
+      ],
+      "setting": "salt_hood",
+      "setting_label": "兜帽下"
+     },
+     {
+      "id": "selene_relay",
+      "partner": "selene",
+      "node": "im_selene_relay",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "relay_inn",
+      "setting_label": "驿馆厌恶侍奉"
+     },
+     {
+      "id": "eliana_vault",
+      "partner": "eliana",
+      "node": "im_eliana_vault",
+      "kinds": [
+       "service",
+       "oral"
+      ],
+      "setting": "moon_vault",
+      "setting_label": "密室厌恶侍奉"
+     }
+    ],
+    "skits": [
+     {
+      "id": "skit_jealous",
+      "node": "im_skit_jealous",
+      "title": "醋坛",
+      "label": "她先把金发的人记上"
+     },
+     {
+      "id": "skit_beam",
+      "node": "im_skit_beam",
+      "title": "梁上",
+      "label": "她替你守夜"
+     },
+     {
+      "id": "skit_oil",
+      "node": "im_skit_oil",
+      "title": "刀油",
+      "label": "松节油盖过盐味"
+     }
+    ]
+   },
+   "journal": {
+    "quests": [
+     {
+      "id": "q_adv",
+      "title": "把正剧走完",
+      "summary": "沿分幕台词走到本章收束。",
+      "steps": [
+       {
+        "text": "场次 1-1：封杀下的反击与走私暗道",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
         ]
+       },
+       {
+        "text": "场次 1-2：圣辉粮仓·倾国金发圣女初遇与“信仰裂痕”胁迫",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 1-3：月影密室·倾国金发精灵公主的冷艳试探",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "场次 1-4：黑骑压境与幕间大陆同步暗流",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "【剪影一：灰桦镇地下黑市·铁砧窖密室（当晚深夜）】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       },
+       {
+        "text": "【剪影二：灰桦镇东郊废弃礼拜堂·深夜】",
+        "done_if": [
+         {
+          "kind": "seen",
+          "node": "s_start"
+         }
+        ]
+       }
+      ],
+      "done_if": [
+       {
+        "kind": "flag",
+        "flag": "crimson_01a_ending",
+        "value": "done"
+       }
+      ]
+     }
+    ],
+    "bonds": {
+     "vera": [
+      {
+       "kind": "bond",
+       "title": "身侧",
+       "line": "你不叫我，我也在。"
       }
-    }
-  ]
+     ]
+    },
+    "endings": [
+     {
+      "value": "done",
+      "path": "any",
+      "title": "本章收束",
+      "line": "正剧还在往下接。"
+     }
+    ]
+   }
+  }
+ ]
 }
