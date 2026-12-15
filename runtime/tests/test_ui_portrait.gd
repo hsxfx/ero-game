@@ -66,14 +66,24 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 	ok(img.get_pixel(0, 0).a < 0.08, "corner is transparent, not a square clip")
 	ok(img.get_pixel(63, 0).a < 0.08, "top-right transparent")
 	ok(img.get_pixel(0, 63).a < 0.08, "bottom-left transparent")
-	var mid := img.get_pixel(32, 32)
-	ok(mid.a > 0.7, "face stays opaque")
-	ok(mid.r + mid.g + mid.b < 2.55, "crop is the head, not beige padding")
+	ok(_avatar_has_features(img), "baron close-up has hair/eyes, not empty fill")
 	var vera := UiKit.avatar_texture(r.pack, "vera", 64)
 	ok(vera != null, "vera avatar")
 	if vera != null:
 		var vimg := vera.get_image()
 		ok(vimg.get_pixel(0, 0).a < 0.08, "vera corner transparent")
-		var vmid := vimg.get_pixel(32, 32)
-		ok(vmid.a > 0.7, "vera face opaque")
-		ok(vmid.r + vmid.g + vmid.b < 2.55, "vera crop is the head")
+		ok(_avatar_has_features(vimg), "vera close-up has hair/eyes, not empty fill")
+
+
+func _avatar_has_features(img: Image) -> bool:
+	var dark := 0
+	var opaque := 0
+	for y in range(12, 52):
+		for x in range(12, 52):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5:
+				continue
+			opaque += 1
+			if c.v < 0.72:
+				dark += 1
+	return opaque > 200 and dark > opaque / 10

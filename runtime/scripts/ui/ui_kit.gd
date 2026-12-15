@@ -404,52 +404,50 @@ static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Tex
 	return out
 
 
-## Square around the painted figure so beige letterbox sheets do not shrink to a blank chip.
+## Close-up square on the head. Cuts letterbox, shoulders, and blank; not a full portrait.
 static func _face_square(img: Image) -> Image:
 	var w := img.get_width()
 	var h := img.get_height()
 	if w < 4 or h < 4:
 		return img
 	var bg := img.get_pixel(0, 0)
-	if img.get_pixel(0, 0).a < 0.15:
+	if bg.a < 0.15:
 		bg = img.get_pixel(w - 1, 0)
 	var minx := w
 	var miny := h
 	var maxx := -1
 	var maxy := -1
-	var step := maxi(1, mini(w, h) / 160)
+	var step := maxi(1, mini(w, h) / 220)
 	for y in range(0, h, step):
 		for x in range(0, w, step):
-			var c := img.get_pixel(x, y)
-			if not _is_backdrop(c, bg):
+			if not _is_backdrop(img.get_pixel(x, y), bg):
 				minx = mini(minx, x)
 				miny = mini(miny, y)
 				maxx = maxi(maxx, x)
 				maxy = maxi(maxy, y)
 	if maxx < minx:
-		var side0 := mini(w, h)
+		var side0 := mini(w, int(h * 0.55))
 		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
-	var pad := int(maxi(maxx - minx, maxy - miny) * 0.14)
-	minx = maxi(minx - pad, 0)
-	miny = maxi(miny - pad, 0)
-	maxx = mini(maxx + pad, w - 1)
-	maxy = mini(maxy + pad, h - 1)
 	var cw := maxx - minx + 1
 	var ch := maxy - miny + 1
-	var side := maxi(cw, ch)
+	# Square from the top of the hair down to the chin. Wider hair is cropped
+	# at the sides; a tall bust is cropped at the chest. Blank below is dropped.
+	var side := mini(cw, int(ch * 0.84))
 	side = mini(side, mini(w, h))
 	var cx := (minx + maxx) / 2
-	var cy := miny + (ch * 2) / 5
 	var x0 := clampi(cx - side / 2, 0, w - side)
-	var y0 := clampi(cy - side / 2, 0, h - side)
+	var y0 := clampi(miny, 0, h - side)
 	return img.get_region(Rect2i(x0, y0, side, side))
 
 
 static func _is_backdrop(c: Color, bg: Color) -> bool:
 	if c.a < 0.12:
 		return true
+	# Drive sheets put the figure on white/beige; that fill is empty, not the face.
+	if c.s < 0.22 and c.v > 0.84:
+		return true
 	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
-	return d < 0.22 and absf(c.v - bg.v) < 0.12
+	return d < 0.28 and absf(c.v - bg.v) < 0.14
 
 
 static func _circle_mask(img: Image) -> void:
