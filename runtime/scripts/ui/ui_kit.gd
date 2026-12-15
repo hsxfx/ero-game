@@ -375,59 +375,76 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	return frame
 
 
-## Scene 立绘: bust (or full) with paper/letterbox matted out so it sits in the room, not a white card.
-static func bust_texture(pack: ContentPack, char_id: String) -> Texture2D:
-	if pack == null or char_id == "":
+## Standing 立绘: wrap the full portrait in an oval vignette. No 抠图 — paint
+## stays as drawn; the ellipse is the outer frame and cuts the bottom.
+## `id` is a character id or an art slot id (`vera.bust`).
+static func bust_texture(pack: ContentPack, id: String) -> Texture2D:
+	if pack == null or id == "":
 		return null
-	var key := "%s|%s" % [pack.id, char_id]
+	var slot_id := id
+	var src := pack.art.texture(id)
+	if src == null:
+		slot_id = pack.character_art_id(id, "bust")
+		src = pack.art.texture(slot_id)
+	if src == null:
+		slot_id = pack.character_art_id(id, "full")
+		src = pack.art.texture(slot_id)
+	var key := "%s|%s" % [pack.id, slot_id]
 	if _bust_cache.has(key):
 		return _bust_cache[key]
-	var src: Texture2D = pack.art.texture(pack.character_art_id(char_id, "bust"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "full"))
-	var out: Texture2D = src
+	var out: Texture2D = null
 	if src != null:
 		var img := src.get_image()
 		if img != null:
 			if img.is_compressed():
 				img.decompress()
 			img.convert(Image.FORMAT_RGBA8)
-			img = _matte_sheet(img)
+			img = oval_frame(img)
 			out = ImageTexture.create_from_image(img)
+	if _bust_cache.size() > 32:
+		_bust_cache.clear()
 	_bust_cache[key] = out
 	return out
 
 
-static func _matte_sheet(img: Image) -> Image:
-	var w := img.get_width()
-	var h := img.get_height()
+## Ellipse outer frame for a 立绘. Interior paint is untouched. Soft translucent
+## vignette on the rim, wider on the lower edge so the oval cuts the bottom.
+static func oval_frame(src: Image) -> Image:
+	var img: Image = src.duplicate()
+	var w: int = img.get_width()
+	var h: int = img.get_height()
 	if w < 4 or h < 4:
 		return img
-	var bg := img.get_pixel(0, 0)
-	if bg.a < 0.15:
-		bg = img.get_pixel(w - 1, 0)
-	var minx := w
-	var miny := h
-	var maxx := -1
-	var maxy := -1
+	var long: int = maxi(w, h)
+	if long > 720:
+		var k := 720.0 / float(long)
+		img.resize(maxi(4, int(w * k)), maxi(4, int(h * k)), Image.INTERPOLATE_LANCZOS)
+		w = img.get_width()
+		h = img.get_height()
+	var cx := float(w) * 0.5
+	var cy := float(h) * 0.5
+	var rx := maxf(float(w) * 0.5 - 0.5, 4.0)
+	var ry := maxf(float(h) * 0.5 - 0.5, 4.0)
 	for y in h:
 		for x in w:
-			var c := img.get_pixel(x, y)
-			if _is_backdrop(c, bg) or _is_backdrop(c, Color.WHITE):
-				img.set_pixel(x, y, Color(0, 0, 0, 0))
+			var nx := (float(x) + 0.5 - cx) / rx
+			var ny := (float(y) + 0.5 - cy) / ry
+			var d2 := nx * nx + ny * ny
+			var c: Color = img.get_pixel(x, y)
+			if d2 >= 1.0:
+				c.a = 0.0
+				img.set_pixel(x, y, c)
 				continue
-			minx = mini(minx, x)
-			miny = mini(miny, y)
-			maxx = maxi(maxx, x)
-			maxy = maxi(maxy, y)
-	if maxx < minx:
-		return img
-	var pad := 2
-	minx = maxi(minx - pad, 0)
-	miny = maxi(miny - pad, 0)
-	maxx = mini(maxx + pad, w - 1)
-	maxy = mini(maxy + pad, h - 1)
-	return img.get_region(Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1))
+			var d := sqrt(d2)
+			var lower := clampf(ny, 0.0, 1.0)
+			var rim0 := lerpf(0.84, 0.55, lower * lower)
+			var a := 1.0
+			if d > rim0:
+				var t := clampf((d - rim0) / maxf(1.0 - rim0, 0.001), 0.0, 1.0)
+				a = 1.0 - t * t * (3.0 - 2.0 * t)
+			c.a *= a
+			img.set_pixel(x, y, c)
+	return img
 
 
 ## Circular headshot: trim padded portrait sheets, then circle-mask.

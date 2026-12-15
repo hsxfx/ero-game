@@ -75,23 +75,30 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
 
 
-func test_scene_bust_mattes_paper() -> void:
+func test_bust_is_oval_vignette() -> void:
 	var r := PackLoader.load_pack(ProjectSettings.globalize_path("res://").path_join("../packs/crimson_00_prologue"))
 	ok(r.pack != null, "crimson prologue loads")
 	if r.pack == null:
 		return
-	var tex := UiKit.bust_texture(r.pack, "vera")
-	ok(tex != null, "vera bust")
-	var img := tex.get_image()
-	ok(img != null, "image")
-	ok(img.get_pixel(0, 0).a < 0.08, "sheet corner is transparent")
-	ok(img.get_pixel(img.get_width() - 1, 0).a < 0.08, "top-right transparent")
-	var opaque := 0
-	for y in range(0, img.get_height(), 8):
-		for x in range(0, img.get_width(), 8):
-			if img.get_pixel(x, y).a > 0.5:
-				opaque += 1
-	ok(opaque > 8, "paint remains after matte")
+	for cid in ["pc_default", "vera"]:
+		var tex := UiKit.bust_texture(r.pack, cid)
+		ok(tex != null, "%s 立绘" % cid)
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		ok(img != null, "%s image" % cid)
+		var w: int = img.get_width()
+		var h: int = img.get_height()
+		ok(img.get_pixel(0, 0).a < 0.08, "%s top-left outside the oval" % cid)
+		ok(img.get_pixel(w - 1, 0).a < 0.08, "%s top-right outside the oval" % cid)
+		ok(img.get_pixel(0, h - 1).a < 0.08, "%s bottom-left outside the oval" % cid)
+		ok(img.get_pixel(w - 1, h - 1).a < 0.08, "%s bottom-right outside the oval" % cid)
+		var hx: int = w / 2
+		ok(img.get_pixel(hx, h / 2).a > 0.92, "%s oval interior stays opaque" % cid)
+		ok(img.get_pixel(hx, int(h * 0.28)).a > 0.92, "%s face stays opaque" % cid)
+		var rim := img.get_pixel(hx, int(h * 0.88)).a
+		ok(rim > 0.04 and rim < 0.92, "%s lower rim is a soft vignette" % cid)
+		ok(rim < img.get_pixel(hx, h / 2).a, "%s lower rim is more translucent than the interior" % cid)
 
 
 func _avatar_has_features(img: Image) -> bool:
