@@ -91,7 +91,7 @@ func test_rest_gate_opens_intermission_hook() -> void:
 	var v := r.view()
 	var texts: Array = v.choices.map(func(c): return str(c.text))
 	ok("继续" in texts, "continue remains")
-	ok(texts.any(func(t): return str(t).contains("进入幕间")), "rest gate injects 进入幕间")
+	ok(texts.any(func(t): return str(t).contains(Intermission.ENTER_LABEL)), "rest gate injects 歇一歇")
 	var gate := -1
 	for i in v.choices.size():
 		if v.choices[i].kind == "intermission":

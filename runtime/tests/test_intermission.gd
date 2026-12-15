@@ -130,10 +130,10 @@ func test_rest_gate_offers_enter_and_continue() -> void:
 	var r: SceneRunner = ctx[2]
 	r.start("night")
 	var v := r.view()
-	eq(v.choices.size(), 2, "继续 + 进入幕间")
+	eq(v.choices.size(), 2, "继续 + 歇一歇")
 	eq(str(v.choices[0].text), "继续", "continue first so smoke skips 幕间")
 	eq(str(v.choices[1].kind), "intermission", "injected gate")
-	eq(str(v.choices[1].text), "进入幕间", "label")
+	eq(str(v.choices[1].text), Intermission.ENTER_LABEL, "label")
 
 
 func test_skip_gate_reaches_dawn_without_im_flags() -> void:
@@ -199,6 +199,79 @@ func test_panel_builds_seven_slots() -> void:
 	eq(p.slot, "affair", "情事")
 	p.close()
 	p.free()
+
+
+func test_panel_content_starts_below_hud() -> void:
+	var p := IntermissionPanel.new()
+	eq(p.content_top(), IntermissionPanel.FALLBACK_TOP, "no HUD uses fallback")
+	eq(p._margin.get_theme_constant("margin_top"), IntermissionPanel.FALLBACK_TOP, "default margin")
+	var hud := Control.new()
+	hud.visible = true
+	hud.position = Vector2(8, 8)
+	hud.size = Vector2(1280, 110)
+	p.top_bar = hud
+	var want := 8 + 110 + IntermissionPanel.PAD_BELOW_HUD
+	eq(p.content_top(), want, "two-row HUD inset")
+	eq(p._margin.get_theme_constant("margin_top"), want, "margin follows HUD")
+	hud.size.y = 48
+	p.clear_hud()
+	eq(p.content_top(), 8 + 48 + IntermissionPanel.PAD_BELOW_HUD, "single-row HUD")
+	hud.visible = false
+	p.clear_hud()
+	eq(p.content_top(), IntermissionPanel.FALLBACK_TOP, "hidden HUD falls back")
+	p.free()
+	hud.free()
+
+
+func test_nested_dialogue_stays_inside_play_box() -> void:
+	var p := IntermissionPanel.new()
+	ok(p._mini.embedded, "幕间 mini dialogue is embedded")
+	ok(p._play_box.clip_contents, "play box clips overflow")
+	var host := Control.new()
+	host.size = Vector2(1280, 420)
+	var d := DialoguePanel.new()
+	d.embedded = true
+	host.add_child(d)
+	d._reflow()
+	eq(d.anchor_top, 1.0, "bottom-anchored in host")
+	eq(d.anchor_bottom, 1.0, "bottom-anchored bottom")
+	ok(d.offset_top < 0.0, "has height: %s" % d.offset_top)
+	ok(absf(d.offset_top) <= host.size.y + 0.5, "does not overflow host: offset_top=%s host=%s" % [d.offset_top, host.size.y])
+	d.free()
+	host.free()
+	p.free()
+
+
+func test_panel_copy_is_baron_pov_not_meta() -> void:
+	var ctx := _load_adv()
+	if ctx[0] == null:
+		return
+	var p := IntermissionPanel.new()
+	p.open(ctx[0], ctx[1])
+	eq(p._leave_btn.text, Intermission.LEAVE_LABEL, "leave")
+	var blob := ""
+	for id in Intermission.SLOTS:
+		p._select(id)
+		blob += _ui_text(p) + " "
+	ok(not blob.contains("正剧"), "no 正剧: %s" % blob)
+	ok(not blob.contains("下一句"), "no 下一句")
+	ok(not blob.contains("旗标"), "no 旗标")
+	ok(not blob.contains("按钮"), "no button tutorial")
+	ok(blob.contains("我"), "first person")
+	ok(p._stage != null, "立绘 stage")
+	p.close()
+	p.free()
+
+
+func _ui_text(n: Node) -> String:
+	var s := ""
+	if n is Label:
+		s += (n as Label).text + " "
+	elif n is Button:
+		s += (n as Button).text + " "
+	for c in n.get_children():
+		s += _ui_text(c)
+	return s
 
 
 func test_validator_rejects_male_partner_and_plot_flags() -> void:

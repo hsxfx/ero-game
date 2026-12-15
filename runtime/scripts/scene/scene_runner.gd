@@ -14,7 +14,7 @@ signal lines_emitted(lines: Array)
 signal started(node_id: String)
 ## A shop node's 交易 choice: the UI opens the shop and the runner stays on the node.
 signal shop_requested(shop_id: String)
-## Rest-gate 进入幕间: the UI opens 幕间; the runner stays on this node until leave_intermission().
+## Rest-gate 歇一歇: the UI opens 幕间; the runner stays on this node until leave_intermission().
 signal intermission_requested(resume_node: String)
 
 ## House rule: affinity at or above this gives advantage on checks inside intimate scenes.
@@ -173,7 +173,7 @@ func _choices_raw() -> Array:
 	if list.is_empty() and t != "combat":
 		list = [{"id": "_continue", "text": "结束" if t == "end" else "继续", "next": node.get("next", "")}]
 	if t != "combat" and _should_offer_intermission(list):
-		list.append({"id": "_intermission", "text": "进入幕间", "kind": "intermission"})
+		list.append({"id": "_intermission", "text": Intermission.ENTER_LABEL, "kind": "intermission"})
 	return list
 
 
@@ -662,7 +662,7 @@ func _is_filler_choice(ch: Dictionary) -> bool:
 	var cid := str(ch.get("id", ""))
 	if cid in ["_continue", "_roll", "_moral", "_shop", "_intermission", "enter_intermission"]:
 		return true
-	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束", "进入幕间"]
+	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束", "进入幕间", Intermission.ENTER_LABEL]
 
 
 func _speaker_name() -> String:
