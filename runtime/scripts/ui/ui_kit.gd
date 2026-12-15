@@ -404,7 +404,8 @@ static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Tex
 	return out
 
 
-## Tight square the face fills. Hair tips, shoulders, and sheet white are cut.
+## Head-and-shoulders square: drop sheet letterbox, hang from the hair, cut empty below.
+## Clothes/body at the bottom of the circle are correct; do not zoom into the face.
 static func _face_square(img: Image) -> Image:
 	var w := img.get_width()
 	var h := img.get_height()
@@ -426,175 +427,19 @@ static func _face_square(img: Image) -> Image:
 				maxx = maxi(maxx, x)
 				maxy = maxi(maxy, y)
 	if maxx < minx:
-		var side0 := mini(w, int(h * 0.4))
-		return img.get_region(Rect2i((w - side0) / 2, int(h * 0.12), side0, side0))
+		var side0 := mini(w, h)
+		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
 	var cw := maxx - minx + 1
 	var ch := maxy - miny + 1
+	# Shorter axis of the painted figure. Wide hair is trimmed on the sides;
+	# a tall bust is trimmed below the shoulders. Never taller than the paint,
+	# so the bottom of the circle is collar/clothes, not blank sheet.
+	var side := mini(cw, ch)
+	side = mini(side, mini(w, h))
 	var cx := (minx + maxx) / 2
-	var cy := miny + int(ch * 0.55)
-	var sx := 0.0
-	var sy := 0.0
-	var n := 0
-	var st := maxi(1, mini(cw, ch) / 100)
-	for y in range(miny + int(ch * 0.30), miny + int(ch * 0.80), st):
-		for x in range(minx + int(cw * 0.20), maxx - int(cw * 0.20), st):
-			if _is_backdrop(img.get_pixel(x, y), bg):
-				continue
-			sx += x
-			sy += y
-			n += 1
-	if n > 8:
-		cx = int(sx / n)
-		cy = int(sy / n)
-	cy = maxi(cy, miny + int(ch * 0.48))
-	var guess := int(mini(cw, ch) * 0.40)
-	for i in 6:
-		var nudged := _nudge_off_paper(img, cx, cy, guess * 0.5, bg)
-		cx = nudged.x
-		cy = nudged.y
-	var lo := maxi(8, int(mini(cw, ch) * 0.32))
-	var hi := maxi(lo, int(mini(cw, ch) * 0.48))
-	var best := lo
-	while lo <= hi:
-		var mid := (lo + hi) / 2
-		if _circle_mostly_paint(img, cx, cy, mid * 0.5, bg):
-			best = mid
-			lo = mid + 1
-		else:
-			hi = mid - 1
-	var side := mini(int(best * 0.90), mini(w, h))
-	side = maxi(side, lo)
-	for i in 4:
-		var n2 := _nudge_off_paper(img, cx, cy, side * 0.5, bg)
-		cx = n2.x
-		cy = n2.y
 	var x0 := clampi(cx - side / 2, 0, w - side)
-	var y0 := clampi(cy - side / 2, 0, h - side)
-	var crop := img.get_region(Rect2i(x0, y0, side, side))
-	_fill_paper_holes(crop, bg)
-	return crop
-
-
-static func _nudge_off_paper(img: Image, cx: int, cy: int, radius: float, bg: Color) -> Vector2i:
-	var paint := [0, 0, 0, 0]
-	var tot := [0, 0, 0, 0]
-	var st := maxi(1, int(radius / 12.0))
-	var r2 := radius * radius
-	var w := img.get_width()
-	var h := img.get_height()
-	var y := cy - int(radius)
-	while y <= cy + int(radius):
-		var x := cx - int(radius)
-		while x <= cx + int(radius):
-			var dx := x - cx
-			var dy := y - cy
-			if dx * dx + dy * dy <= r2:
-				var q := (0 if dx < 0 else 1) + (0 if dy < 0 else 2)
-				tot[q] += 1
-				if x >= 0 and y >= 0 and x < w and y < h and not _is_backdrop(img.get_pixel(x, y), bg):
-					paint[q] += 1
-			x += st
-		y += st
-	var worst := 0
-	var worst_f := 2.0
-	for q in 4:
-		if tot[q] == 0:
-			continue
-		var f := float(paint[q]) / float(tot[q])
-		if f < worst_f:
-			worst_f = f
-			worst = q
-	if worst_f >= 0.90:
-		return Vector2i(cx, cy)
-	var shift := int(radius * 0.10)
-	if worst & 1:
-		cx -= shift
-	else:
-		cx += shift
-	if worst & 2:
-		cy -= shift
-	else:
-		cy += shift
-	return Vector2i(clampi(cx, 0, w - 1), clampi(cy, 0, h - 1))
-
-
-static func _circle_mostly_paint(img: Image, cx: int, cy: int, radius: float, bg: Color) -> bool:
-	if radius < 4.0:
-		return true
-	var paint := 0
-	var tot := 0
-	var st := maxi(1, int(radius / 18.0))
-	var r2 := radius * radius
-	var w := img.get_width()
-	var h := img.get_height()
-	var y0 := cy - int(radius)
-	var y1 := cy + int(radius)
-	var x0 := cx - int(radius)
-	var x1 := cx + int(radius)
-	var y := y0
-	while y <= y1:
-		var x := x0
-		while x <= x1:
-			var dx := x - cx
-			var dy := y - cy
-			if dx * dx + dy * dy <= r2:
-				tot += 1
-				if x >= 0 and y >= 0 and x < w and y < h and not _is_backdrop(img.get_pixel(x, y), bg):
-					paint += 1
-			x += st
-		y += st
-	return tot > 0 and float(paint) / float(tot) >= 0.94
-
-
-## Extend nearby face/hair over leftover sheet so the ring is not a white crescent.
-static func _fill_paper_holes(img: Image, bg: Color) -> void:
-	var w := img.get_width()
-	var h := img.get_height()
-	var cx := w * 0.5
-	var cy := h * 0.5
-	var r := minf(w, h) * 0.5
-	var holes: Array[Vector2i] = []
-	for y in h:
-		for x in w:
-			var c := img.get_pixel(x, y)
-			if _is_backdrop(c, bg):
-				holes.append(Vector2i(x, y))
-				continue
-			var dist := Vector2(x + 0.5 - cx, y + 0.5 - cy).length()
-			var chroma := absf(c.r - c.g) + absf(c.g - c.b)
-			# Pale plate slivers on the rim (3/4 views) still read as sheet white.
-			if dist > r * 0.68 and c.v > 0.90 and chroma < 0.22:
-				holes.append(Vector2i(x, y))
-	if holes.is_empty():
-		return
-	for p in holes:
-		var col := Color.TRANSPARENT
-		var found := false
-		for rad in range(1, 32):
-			for oy in range(-rad, rad + 1):
-				for ox in range(-rad, rad + 1):
-					if maxi(absi(ox), absi(oy)) != rad:
-						continue
-					var xx := p.x + ox
-					var yy := p.y + oy
-					if xx < 0 or yy < 0 or xx >= w or yy >= h:
-						continue
-					var c := img.get_pixel(xx, yy)
-					if _is_backdrop(c, bg):
-						continue
-					var chroma := absf(c.r - c.g) + absf(c.g - c.b)
-					if c.v > 0.90 and chroma < 0.22:
-						continue
-					col = c
-					found = true
-					break
-				if found:
-					break
-			if found:
-				break
-		if not found:
-			col = img.get_pixel(clampi(w / 2, 0, w - 1), clampi(h / 2, 0, h - 1))
-		img.set_pixel(p.x, p.y, col)
+	var y0 := clampi(miny, 0, h - side)
+	return img.get_region(Rect2i(x0, y0, side, side))
 
 
 static func _is_backdrop(c: Color, bg: Color) -> bool:
