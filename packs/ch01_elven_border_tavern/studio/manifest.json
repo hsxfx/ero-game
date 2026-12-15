@@ -8,6 +8,12 @@
   "locale": "zh-CN",
   "rules": "srd-5.1-cc-by-4.0",
   "adultOnly": true,
+  "flow": "hub",
+  "campaign": {
+    "id": "silverbough",
+    "title": "银枝",
+    "role": "demo"
+  },
   "entry": {
     "scene": "s01_border_gate",
     "node": "start"

@@ -584,6 +584,8 @@ const manifest = {
   title: studio.title,
   description: studio.description,
   adult_only: true,
+  ...(studio.flow ? { flow: studio.flow } : {}),
+  ...(studio.campaign ? { campaign: studio.campaign } : {}),
   language: studio.locale,
   authors: studio.authors ?? ['ero-game (Studio export)'],
   license: { content: 'pack', srd: 'CC-BY-4.0 (SRD 5.1) - see ATTRIBUTION.md' },

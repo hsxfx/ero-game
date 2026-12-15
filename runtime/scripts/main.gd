@@ -260,30 +260,41 @@ func _show_title() -> void:
 		p.visible = false
 	if scene_bg != null:
 		scene_bg.clear(false)
-	var bg := PanelContainer.new()
+	var bg := Control.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.add_theme_stylebox_override("panel", UiKit.style(UiKit.BG, 0, Color.TRANSPARENT, 0))
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	title = bg
 	var art := UiKit.ui_texture(Game.pack, "title_screen")
 	if art != null:
 		var tr := TextureRect.new()
+		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		tr.texture = art
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bg.add_child(tr)
 		var shade := ColorRect.new()
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		shade.color = Color(0.07, 0.04, 0.1, 0.35)
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bg.add_child(shade)
 	var compact := is_compact()
 	bg.set_meta("compact", compact)
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UiKit.drag_scroll(scroll)
+	bg.add_child(scroll)
 	var center := MarginContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_theme_constant_override("margin_left", 16 if compact else 80)
 	center.add_theme_constant_override("margin_right", 16 if compact else 0)
 	center.add_theme_constant_override("margin_top", 16 if compact else 60)
-	bg.add_child(center)
+	center.add_theme_constant_override("margin_bottom", 16)
+	scroll.add_child(center)
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_FILL if compact else Control.SIZE_SHRINK_BEGIN
-	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	card.add_theme_stylebox_override("panel", UiKit.style(Color(0.11, 0.07, 0.15, 0.82), 16, Color("#4a3560"), 24))
 	center.add_child(card)
 	var v := UiKit.vbox(14)
