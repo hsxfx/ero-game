@@ -24,7 +24,7 @@ export function proficiencyBonus(level: number): number {
   return 2 + Math.floor((Math.max(1, level) - 1) / 4);
 }
 
-/** Typical DCs (SRD "Typical Difficulty Classes"). */
+/** Typical DCs (SRD "Typical Difficulty Classes"). Scene checks add a +10 story floor at runtime. */
 export const DC = { very_easy: 5, easy: 10, medium: 15, hard: 20, very_hard: 25, nearly_impossible: 30 } as const;
 
 /** XP thresholds per character, by level (SRD encounter building). */

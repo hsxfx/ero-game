@@ -172,7 +172,7 @@ func test_wiki_has_attribution_and_refs() -> void:
 	for ref in ["ability_checks", "skills", "advantage_disadvantage", "saving_throws", "initiative", "attack_rolls",
 			"critical_hits", "death_saving_throws", "dodge", "reactions", "spellcasting", "passive_checks", "group_checks",
 			"resting", "house_intimacy", "conditions", "contests", "combat_turns", "actions_in_combat", "armor_class",
-			"damage_rolls", "dropping_to_0_hp", "proficiency_bonus"]:
+			"damage_rolls", "dropping_to_0_hp", "proficiency_bonus", "house_story_checks"]:
 		ok(w.entries.has(ref), "engine emits rule ref %s which must exist" % ref)
 
 

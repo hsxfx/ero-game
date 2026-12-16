@@ -379,10 +379,11 @@ func _check_actor(c: Dictionary) -> Creature:
 
 
 ## Roll options for a check on the current node: situational advantage, social bonuses on CHA
-## checks, stat bonuses. `mutate` = false builds the same options without spending effect uses
-## or recording rules, so the dialogue can show what roll_check() will add.
+## checks, stat bonuses, and the story-check floor. `mutate` = false builds the same options
+## without spending effect uses or recording rules, so the dialogue can show what roll_check()
+## will add.
 func _check_opts(c: Dictionary, ability: String, mutate: bool) -> Dictionary:
-	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false)}
+	var opts := {"advantage": c.get("advantage", false), "disadvantage": c.get("disadvantage", false), "story": true}
 	if not c.get("advantage_if", []).is_empty() and Effects.check_all(state, c.advantage_if):
 		opts.advantage = true
 		opts.advantage_source = str(c.get("advantage_label", "情境"))
@@ -407,6 +408,10 @@ func _check_opts(c: Dictionary, ability: String, mutate: bool) -> Dictionary:
 			if not opts.has("bonus_parts"):
 				opts.bonus_parts = []
 			opts.bonus_parts.append({"label": str(st).replace("_", " ").capitalize(), "value": sb})
+	if not opts.has("bonus_parts"):
+		opts.bonus_parts = []
+	if RulesChecks.ensure_story_floor(opts.bonus_parts) != 0 and mutate:
+		state.mark_rules(["house_story_checks"])
 	return opts
 
 
@@ -491,7 +496,9 @@ func check_breakdown(c: Dictionary) -> Dictionary:
 		for m in state.party():
 			if m.is_conscious():
 				var mv := RulesChecks.check_bonus(m, ability, skill)
-				ms.append({"name": m.name, "bonus": mv.total, "parts": mv.parts})
+				var mp: Array = mv.parts.duplicate()
+				RulesChecks.ensure_story_floor(mp)
+				ms.append({"name": m.name, "bonus": mv.total + RulesChecks.STORY_FLOOR, "parts": mp})
 		out.members = ms
 	return out
 
@@ -519,13 +526,13 @@ func roll_check(c: Dictionary) -> Dictionary:
 	elif c.has("save"):
 		r = RulesChecks.saving_throw(actor, str(c.save), dc, dice, opts)
 	elif c.get("group", false):
-		r = RulesChecks.group_check(state.party().filter(func(m): return m.is_conscious()), ability, skill, dc, dice)
+		r = RulesChecks.group_check(state.party().filter(func(m): return m.is_conscious()), ability, skill, dc, dice, opts)
 		r.total = r.successes
 		r.dc = dc
 	elif c.get("passive", false):
-		var ps := RulesChecks.passive_score(actor, ability, skill)
+		var ps := RulesChecks.passive_score(actor, ability, skill, true)
 		r = {"type": "passive", "actor": actor.id, "ability": ability, "skill": skill, "total": ps, "dc": dc,
-			"success": ps >= dc, "rule_refs": ["passive_checks"]}
+			"success": ps >= dc, "story": true, "rule_refs": ["passive_checks", "house_story_checks"]}
 	else:
 		r = RulesChecks.ability_check(actor, ability, skill, dc, dice, opts)
 	if str(r.get("type", "")) in ["check", "save", "contest"]:

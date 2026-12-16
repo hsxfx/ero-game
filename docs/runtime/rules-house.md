@@ -51,7 +51,7 @@ moral total = signed die + alignment/25 + lean + "moral" modifiers + companion p
 | Modifiers | Modifier keys `moral` / `moral.<axis>` (e.g. a corruption afterglow −1) |
 | Companion pull | Each party companion with affinity 5+ whose `values` has the axis adds ±1 by its sign (cap ±2) |
 
-The total is looked up in a band table: inline `moral.table`, a named table in manifest `moral_tables`, or the default (≤-3 evil, -2..+2 grey, ≥+3 heroic). The d20 still decides success or failure; the branch decides **how** it plays out. Branch outcomes live in `moral_branches: {heroic, grey, evil}` inside the success/failure outcome (or on the choice), and apply after the base outcome. A branch's `next` overrides the base `next`; a missing branch falls back to `grey`, then to the base outcome alone.
+The total is looked up in a band table: inline `moral.table`, a named table in manifest `moral_tables`, or the default (≤-3 evil, -2..+2 grey, ≥+3 heroic). The d20 (with the story floor below) still decides success or failure; the branch decides **how** it plays out. Branch outcomes live in `moral_branches: {heroic, grey, evil}` inside the success/failure outcome (or on the choice), and apply after the base outcome. A branch's `next` overrides the base `next`; a missing branch falls back to `grey`, then to the base outcome alone.
 
 ## Affinity and the starting retainer
 
@@ -138,7 +138,7 @@ Chapter sources (`packs/chXX/studio`) use the same blocks in camelCase, checked 
 
 Pack or encounter `combat: "lite"` (default `"full"`, which 银枝 keeps). Fights are short ADV beats (about 3–5 rounds, 1–3 enemies), not roaming encounters.
 
-**Kept:** d20 + ability/proficiency vs AC; HP and damage dice; one action per turn — 攻击 / 技能 / 物品 / 防御 (`act_dodge`); initiative and the round log; companions auto-act from `combat_role` (tank → defend AI, damage/control → attack AI, support/healer → follow AI); yield and injury; only PC death is game over.
+**Kept:** d20 + ability/proficiency vs AC (no scene story floor); HP and damage dice; one action per turn — 攻击 / 技能 / 物品 / 防御 (`act_dodge`); initiative and the round log; companions auto-act from `combat_role` (tank → defend AI, damage/control → attack AI, support/healer → follow AI); yield and injury; only PC death is game over.
 
 **Dropped:** opportunity attacks, engagement, Disengage / Withdraw; bonus-action and reaction economy (a bonus skill spends the one action; Protection is unused); legendary / lair / boss phases and terrain tiles; player companion follow/attack/defend orders in combat; invented roaming fights. Reinforcement waves stay only if the script already names them.
 
@@ -148,9 +148,22 @@ Prep belongs in 幕间 战备, not in the fight: `GameState.set_fight_party`, `a
 
 A lost story fight is never a game over: the party comes to with 1 HP and the pack's `on_defeat` branch plays. After a won fight, downed allies are stabilized at 1 HP.
 
+## Story checks
+
+Scene / ADV skill checks, saves, group checks, passive checks and contests use a house **story check**, not a raw 1d20+mod vs a high-teen DC.
+
+- Add **剧情加值 +10** (`RulesChecks.STORY_FLOOR`) to the actor's total, then compare to the authored DC (difficulty presets still shift that DC).
+- Natural 1 always fails (critical failure). Natural 20 always succeeds (critical success).
+- Typical trained bonuses vs DC 10–16 therefore fail only on a 1; harder DCs still fail rarely. Failures stay rare so the ADV line keeps moving.
+- The moral-modifier die is unchanged: it still rolls beside the d20 and picks heroic / grey / evil.
+- Contests give the floor only to the actor (the player's choice). The opponent rolls a plain SRD check; a story nat 20 wins and a story nat 1 loses.
+- Combat attacks, initiative, and in-fight saves do **not** take the floor. Lite combat still rolls d20+mod vs AC.
+
+`opts.story` is set by `SceneRunner._check_opts`. Direct `RulesChecks.ability_check` from combat stays SRD.
+
 ## Check crits
 
-SRD 5.1 gives natural 20s and 1s no special effect on ability checks. Packs may opt in per check with `on_crit_success` / `on_crit_failure`. A natural 20 that also meets the DC uses the crit success outcome, and a natural 1 that also misses uses the crit failure outcome. The roll itself is never changed: a natural 20 that misses the DC is still a failure. Saving throws and contests use the same rule; group and passive checks have no crits.
+Story checks treat a natural 20 as a critical success (always succeeds) and a natural 1 as a critical failure (always fails). Packs may opt in per check with `on_crit_success` / `on_crit_failure`; otherwise the normal success or failure outcome applies. Group and passive checks have no crit branches. Combat attack rolls keep SRD crits (20 hits critically, 1 misses).
 
 ## Defeat, yielding and death
 

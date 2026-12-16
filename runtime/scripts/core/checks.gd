@@ -3,6 +3,38 @@ extends RefCounted
 ## SRD 5.1 "Using Ability Scores": ability checks, skill checks, saving throws,
 ## contests, group checks and passive checks. Every result carries a breakdown
 ## and `rule_refs` so the UI can explain the roll and the wiki can highlight it.
+##
+## Scene / ADV rolls pass `opts.story`: they add STORY_FLOOR, treat a natural 1 as
+## a critical failure and a natural 20 as a critical success. Combat still calls
+## these without `story` (and attacks use Combat.resolve_attack), so d20 vs AC is
+## unchanged. See house_story_checks.
+
+const STORY_FLOOR := 10
+const STORY_FLOOR_LABEL := "剧情加值"
+
+
+## Story checks: nat 1 always fails, nat 20 always succeeds, else total vs DC.
+static func story_succeeds(natural: int, total: int, dc: int) -> bool:
+	if natural <= 1:
+		return false
+	if natural >= 20:
+		return true
+	return total >= dc
+
+
+static func _has_story_floor(parts: Array) -> bool:
+	for p in parts:
+		if str(p.get("label", "")) == STORY_FLOOR_LABEL:
+			return true
+	return false
+
+
+## Appends the story floor once. Returns the amount added (0 or STORY_FLOOR).
+static func ensure_story_floor(parts: Array) -> int:
+	if _has_story_floor(parts):
+		return 0
+	parts.append({"label": STORY_FLOOR_LABEL, "value": STORY_FLOOR})
+	return STORY_FLOOR
 
 
 static func check_keys(ability: String, skill: String) -> Array:
@@ -57,7 +89,8 @@ static func _check_adv(c: Creature, ability: String, keys: Array, opts: Dictiona
 	}
 
 
-## Ability (or skill) check. Natural 20/1 have no special effect on checks (SRD).
+## Ability (or skill) check. Natural 20/1 have no special effect on SRD checks.
+## Story checks (`opts.story`) add STORY_FLOOR and use story_succeeds().
 static func ability_check(c: Creature, ability: String, skill: String, dc, dice: Dice, opts: Dictionary = {}) -> Dictionary:
 	if skill != "" and ability == "":
 		ability = Srd.skill_ability(skill)
@@ -69,6 +102,9 @@ static func ability_check(c: Creature, ability: String, skill: String, dc, dice:
 	for p in opts.get("bonus_parts", []):
 		bonus.parts.append(p)
 		extra += int(p.value)
+	var story := bool(opts.get("story", false))
+	if story:
+		extra += ensure_story_floor(bonus.parts)
 	var total: int = r.natural + bonus.total + extra
 	c.modifier_total(keys, true)
 	var dc_i := Srd.resolve_dc(dc)
@@ -76,12 +112,15 @@ static func ability_check(c: Creature, ability: String, skill: String, dc, dice:
 	if skill != "":
 		refs.append("skills")
 		refs.append("proficiency_bonus")
+	if story:
+		refs.append("house_story_checks")
+	var ok := story_succeeds(r.natural, total, dc_i) if story else total >= dc_i
 	return {
 		"type": "check", "actor": c.id, "ability": ability, "skill": skill,
 		"natural": r.natural, "rolls": r.rolls, "adv": advinfo.mode,
 		"advantage_sources": advinfo.advantage_sources, "disadvantage_sources": advinfo.disadvantage_sources,
 		"bonus": bonus.total + extra, "parts": bonus.parts, "total": total,
-		"dc": dc_i, "success": total >= dc_i, "margin": total - dc_i, "rule_refs": refs,
+		"dc": dc_i, "success": ok, "margin": total - dc_i, "story": story, "rule_refs": refs,
 	}
 
 
@@ -130,6 +169,11 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 		parts.append(p)
 		bonus_extra += int(p.value)
 	total += bonus_extra
+	var story := bool(opts.get("story", false))
+	if story:
+		var floor_add := ensure_story_floor(parts)
+		bonus_extra += floor_add
+		total += floor_add
 	var dc_i := Srd.resolve_dc(dc)
 	# Paralyzed/stunned/unconscious/petrified creatures automatically fail STR and DEX saves.
 	var auto_fail := false
@@ -137,36 +181,56 @@ static func saving_throw(c: Creature, ability: String, dc, dice: Dice, opts: Dic
 		for cond in ["unconscious", "paralyzed", "stunned", "petrified"]:
 			if c.has_condition(cond):
 				auto_fail = true
+	var ok := (story_succeeds(r.natural, total, dc_i) if story else total >= dc_i) and not auto_fail
+	var refs: Array = ["saving_throws"]
+	if story:
+		refs.append("house_story_checks")
 	return {
 		"type": "save", "actor": c.id, "ability": ability, "natural": r.natural, "rolls": r.rolls,
 		"adv": mode, "bonus": b.total + bonus_extra, "parts": parts, "advantage_sources": adv_src, "disadvantage_sources": dis_src, "total": total, "dc": dc_i,
-		"success": total >= dc_i and not auto_fail, "auto_fail": auto_fail,
-		"rule_refs": ["saving_throws"],
+		"success": ok, "auto_fail": auto_fail, "story": story,
+		"rule_refs": refs,
 	}
 
 
 ## Contest: higher total wins; ties keep the status quo (defender wins).
+## Story contests (`a_opts.story`) give the actor the story floor; the defender rolls SRD.
+## A story natural 20 always wins; a story natural 1 always loses.
 static func contest(a: Creature, a_ability: String, a_skill: String, b: Creature, b_ability: String, b_skill: String, dice: Dice, a_opts: Dictionary = {}) -> Dictionary:
 	var ra := ability_check(a, a_ability, a_skill, 0, dice, a_opts)
 	var rb := ability_check(b, b_ability, b_skill, 0, dice)
-	return {"type": "contest", "attacker": ra, "defender": rb, "attacker_wins": ra.total > rb.total, "rule_refs": ["contests"]}
+	var wins: bool = ra.total > rb.total
+	if bool(a_opts.get("story", false)):
+		if int(ra.natural) <= 1:
+			wins = false
+		elif int(ra.natural) >= 20:
+			wins = true
+	var refs: Array = ["contests"]
+	if bool(a_opts.get("story", false)):
+		refs.append("house_story_checks")
+	return {"type": "contest", "attacker": ra, "defender": rb, "attacker_wins": wins, "rule_refs": refs}
 
 
 ## Group check: succeeds if at least half the group succeeds.
-static func group_check(members: Array, ability: String, skill: String, dc, dice: Dice) -> Dictionary:
+static func group_check(members: Array, ability: String, skill: String, dc, dice: Dice, opts: Dictionary = {}) -> Dictionary:
 	var results: Array = []
 	var ok := 0
 	for m in members:
-		var r := ability_check(m, ability, skill, dc, dice)
+		var r := ability_check(m, ability, skill, dc, dice, opts)
 		results.append(r)
 		if r.success:
 			ok += 1
-	return {"type": "group", "results": results, "successes": ok, "success": ok * 2 >= members.size(), "rule_refs": ["group_checks"]}
+	var refs: Array = ["group_checks"]
+	if bool(opts.get("story", false)):
+		refs.append("house_story_checks")
+	return {"type": "group", "results": results, "successes": ok, "success": ok * 2 >= members.size(), "rule_refs": refs}
 
 
-static func passive_score(c: Creature, ability: String, skill: String = "") -> int:
+static func passive_score(c: Creature, ability: String, skill: String = "", story: bool = false) -> int:
 	var keys := check_keys(ability, skill)
 	var v: int = 10 + check_bonus(c, ability, skill).total
+	if story:
+		v += STORY_FLOOR
 	var has_adv := c.has_mode(keys, "adv")
 	var has_dis := c.has_mode(keys, "dis") or c.has_condition("poisoned")
 	var mode := Dice.combine_adv(has_adv, has_dis)

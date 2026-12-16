@@ -15,6 +15,7 @@ extends RefCounted
 ## one action per turn (攻击 / 技能 / 物品 / 防御). Companions auto-act from `combat_role`.
 ## Lite drops opportunity/engagement/disengage, bonus/reaction economy, legendary/lair/
 ## boss phases, terrain tiles, and player-issued companion orders.
+## Attacks and in-fight saves do not use the scene story floor (house_story_checks).
 
 signal changed
 signal finished(outcome: String)

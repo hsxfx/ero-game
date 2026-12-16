@@ -98,7 +98,10 @@ func test_contest_check_against_npc() -> void:
 	var pc := r.state.pc()
 	var mine: int = RulesChecks.check_bonus(pc, "cha", "deception").total
 	var theirs: int = RulesChecks.check_bonus(Creature.from_dict(r.state.pack.character("vessa")), "wis", "insight").total
-	d.forced_d20 = [10, 10 + mine - theirs]
+	var a_nat := 4
+	var d_nat := a_nat + mine + RulesChecks.STORY_FLOOR - theirs
+	ok(d_nat >= 1 and d_nat <= 20, "tie dice in 1..20 (actor %d defender %d, mine %d theirs %d)" % [a_nat, d_nat, mine, theirs])
+	d.forced_d20 = [a_nat, d_nat]
 	res = r.choose(0)
 	ok(not res.check.success, "tie goes to the defender (%s)" % res.check.opponent)
 	ok(r.state.used_rules.has("contests"), "contests rule marked")
@@ -141,7 +144,7 @@ func test_check_crits_use_crit_outcomes() -> void:
 	_check_node(r, {"skill": "persuasion", "dc": 30}, crits)
 	d.forced_d20 = [20]
 	r.choose(0)
-	eq(r.node.id, "t_fail", "a natural 20 that still misses the DC is a plain failure")
+	eq(r.node.id, "t_crit_ok", "a story natural 20 always crit-succeeds")
 	_check_node(r, {"skill": "persuasion", "dc": 10})
 	d.forced_d20 = [20]
 	r.choose(0)

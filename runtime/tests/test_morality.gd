@@ -82,8 +82,9 @@ func test_reputation_and_values_affect_social_checks() -> void:
 	var labels: Array = res.check.parts.map(func(p): return p.label)
 	ok(labels.has("声望（%s）" % s.pack.faction("lantern_leaf").get("name", "")), "rep part present: %s" % str(labels))
 	ok(labels.has("%s对你的看法" % s.pack.character("faelwen").get("name", "")), "values part present")
-	# CHA 14 (+2) + charm 0 + rep -1 + values -1 ; deception not proficient
-	eq(res.check.bonus, 0, "net social bonus")
+	# CHA 14 (+2) + charm 0 + rep -1 + values -1 ; deception not proficient; story floor +10
+	eq(res.check.bonus, RulesChecks.STORY_FLOOR, "net social bonus plus story floor")
+	ok(labels.has(RulesChecks.STORY_FLOOR_LABEL), "story floor in parts")
 
 
 func test_evil_intimate_scene_social_and_numeric() -> void:

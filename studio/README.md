@@ -69,7 +69,7 @@ A Markdown file with front matter lines (`pack_id`, `version`, `chapter`, `level
 | `@loc(Name:id, interior, in=parent)` | location |
 | `@npc(Name:id, ancestry, role, age=N)` / `@companion(Name:id, class=…, leaning=heroic, age=N)` | characters; every character must be 18 or older. Add `existing` (`@companion(布洛姆:brom, existing)`) for someone met in an earlier chapter: no recruit scene or recruit choice |
 | `@faction(Name:id, favours=heroic\|evil)` | reputation faction |
-| `@check(skill DC12 \| easy/medium/hard, label=…, good=…, evil=…)` | 5e skill check, optionally with moral-die weights |
+| `@check(skill DC12 \| easy/medium/hard, label=…, good=…, evil=…)` | Story skill check (runtime adds +10 so teen DCs rarely fail), optionally with moral-die weights |
 | `@fight(…)` / `@encounter(…)` | combat |
 | `@branch(title=…; heroic: …; evil/chaotic: …)` | exclusive heroic/evil choice (alignment tags after `/`) |
 | `@path(heroic\|evil)` | beat that only opens on that path |
