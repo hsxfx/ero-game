@@ -166,6 +166,23 @@ func test_bad_art_refs_warn() -> void:
 	eq(w.size(), 2, "two warnings: %s" % str(w))
 
 
+func test_cpu_image_is_isolated_rgba8() -> void:
+	var a := _ch01()
+	var bust := a.cpu_image("lyria.bust")
+	ok(bust != null, "cpu bust from file")
+	eq(bust.get_format(), Image.FORMAT_RGBA8, "rgba8 copy")
+	var full := a.cpu_image("lyria.full")
+	ok(full != null, "cpu full")
+	var only_full := ArtResolver.new()
+	only_full.art_dir = a.art_dir
+	only_full.load_manifest({"schema": ArtResolver.SCHEMA, "slots": [a.slots["lyria.full"]]})
+	var cropped := only_full.cpu_image("lyria.bust")
+	ok(cropped != null, "crop fallback is a CPU image, not an AtlasTexture")
+	if cropped != null and full != null:
+		ok(cropped.get_width() < full.get_width(), "cpu crop is smaller than full")
+	eq(a.cpu_image("nobody.bust"), null, "missing slot")
+
+
 func test_crop_is_an_atlas_region() -> void:
 	var a := _ch01()
 	var only_full := ArtResolver.new()

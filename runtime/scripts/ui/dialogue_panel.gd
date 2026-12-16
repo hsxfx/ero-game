@@ -89,7 +89,8 @@ func _init() -> void:
 	var v := UiKit.vbox(4)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	# Speaker sits in the text column so the name is always next to the avatar.
+	# Speaker name stays in the text column. Bottom-left avatar is omitted
+	# when the right-side 立绘 is on; HUD party circles are separate.
 	v.add_child(_plate)
 	_tags = UiKit.label("", 14, UiKit.ACCENT, true)
 	v.add_child(_tags)
@@ -119,6 +120,14 @@ func _init() -> void:
 func _headless_fast() -> bool:
 	if DisplayServer.get_name() == "headless":
 		return true
+	for a in OS.get_cmdline_user_args():
+		if a == "--smoke-test" or a == "--campaign-smoke":
+			return true
+	return false
+
+
+## Campaign/boot smoke skips CPU 立绘 work. Headless capture still binds busts.
+func _skip_portraits() -> bool:
 	for a in OS.get_cmdline_user_args():
 		if a == "--smoke-test" or a == "--campaign-smoke":
 			return true
@@ -167,7 +176,7 @@ func _measure_text() -> void:
 		_text.custom_minimum_size.y = th
 
 
-## Size the plate to avatar + text + choices. Narration has no avatar and a lighter panel.
+## Size the plate to text + choices. Spoken no longer reserves a bottom-left avatar.
 func _reflow() -> void:
 	var extra: float = 0.0
 	if _tags.visible:
@@ -181,7 +190,8 @@ func _reflow() -> void:
 	var text_h: float = _text.custom_minimum_size.y + extra
 	var choice_h: float = _choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0
 	var name_h: float = 26.0 if _plate.visible else 0.0
-	var body: float = text_h if _mode == "narration" else maxf(_avatar_px(), text_h)
+	var use_avatar: bool = _portrait_box.visible
+	var body: float = maxf(_avatar_px(), text_h) if use_avatar else text_h
 	var want: float = BOX_PAD + name_h + body + choice_h + 10.0
 	var view_h: float = get_viewport_rect().size.y if is_inside_tree() else 720.0
 	var cap_h: float = minf(210.0 * UiKit.text_scale(self), view_h * 0.28)
@@ -189,7 +199,7 @@ func _reflow() -> void:
 		cap_h = minf(cap_h, 150.0 * UiKit.text_scale(self))
 	elif _has_stage(_view):
 		cap_h = minf(260.0 * UiKit.text_scale(self), view_h * 0.34)
-	if _mode != "narration":
+	if use_avatar:
 		cap_h = maxf(cap_h, _avatar_px() + name_h + BOX_PAD + 36.0)
 	if embedded:
 		var host := get_parent() as Control
@@ -208,7 +218,7 @@ func _reflow() -> void:
 	offset_top = -want
 	custom_minimum_size.y = 0
 	size.y = 0
-	if not _headless_fast():
+	if not _skip_portraits():
 		_place_bust()
 
 
@@ -229,7 +239,7 @@ func _reflow_embedded(want: float) -> void:
 	offset_top = -want
 	custom_minimum_size.y = 0
 	size.y = 0
-	if not _headless_fast():
+	if not _skip_portraits():
 		_place_bust()
 
 
@@ -278,13 +288,20 @@ func _render(v: Dictionary) -> void:
 	UiKit.clear(_portrait_box)
 	_mode = "narration" if _is_narration(v) else "spoken"
 	var speaker := str(v.get("speaker", "")) if _mode == "spoken" else ""
-	_portrait_box.visible = speaker != ""
-	if speaker != "":
+	var show_bust := false
+	if _skip_portraits():
+		_bust.visible = false
+		_bust.texture = null
+		_bust_sid = ""
+		_bust_fill_key = ""
+	else:
+		show_bust = _bind_bust(v, speaker)
+	# Right-side 立绘 replaces the bottom-left dialogue avatar. HUD circles stay.
+	_portrait_box.visible = speaker != "" and not show_bust
+	if _portrait_box.visible:
 		var av := _avatar_px()
 		_portrait_box.custom_minimum_size = Vector2(av, av)
 		_portrait_box.add_child(UiKit.portrait(pack, speaker, Vector2(av, av), str(v.get("portrait", ""))))
-	else:
-		_portrait_box.custom_minimum_size = Vector2.ZERO
 		if speaker != _last_speaker and not _headless_fast():
 			_portrait_box.modulate.a = 0.0
 			var tw := create_tween()
@@ -292,6 +309,9 @@ func _render(v: Dictionary) -> void:
 			tw.tween_property(_portrait_box, "modulate:a", 1.0, 0.32)
 		else:
 			_portrait_box.modulate.a = 1.0
+	else:
+		_portrait_box.custom_minimum_size = Vector2.ZERO
+		_portrait_box.modulate.a = 1.0
 	_last_speaker = speaker
 	var sname := str(v.get("speaker_name", ""))
 	if sname == "" and speaker != "" and pack != null:
@@ -306,11 +326,6 @@ func _render(v: Dictionary) -> void:
 		sb = UiKit.style(Color(0.10, 0.07, 0.14, 0.78), 12, Color("#3a3048"))
 	add_theme_stylebox_override("panel", sb)
 	_place_speaker(sb)
-	if _headless_fast():
-		_bust.visible = false
-		_bust.texture = null
-	else:
-		_bind_bust(v, speaker)
 	_results.clear()
 	var d20 := UiKit.icon_texture(pack, "d20")
 	var mdie := UiKit.icon_texture(pack, "moral_die")
@@ -415,13 +430,13 @@ func _place_speaker(sb: StyleBox) -> void:
 	_speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if on_plate else HORIZONTAL_ALIGNMENT_LEFT
 
 
-func _bind_bust(v: Dictionary, speaker: String) -> void:
+func _bind_bust(v: Dictionary, speaker: String) -> bool:
 	if pack == null or speaker == "" or _mode != "spoken":
 		_bust.visible = false
 		_bust.texture = null
 		_bust_sid = ""
 		_bust_fill_key = ""
-		return
+		return false
 	_bust_sid = str(v.get("bust", pack.character_art_id(speaker, "bust")))
 	var fill: Color = _stage_fill()
 	_bust_fill_key = fill.to_html(false)
@@ -429,11 +444,12 @@ func _bind_bust(v: Dictionary, speaker: String) -> void:
 	if tex == null:
 		_bust.visible = false
 		_bust.texture = null
-		return
+		return false
 	_bust.texture = tex
 	_bust.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if embedded else TextureRect.STRETCH_SCALE
 	_bust.visible = visible
 	_place_bust()
+	return _bust.visible and _bust.texture != null
 
 
 func _stage_fill() -> Color:
