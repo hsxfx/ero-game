@@ -76,6 +76,16 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
 		ok(_avatar_has_shoulders(vimg), "vera circle reaches the cloak collar")
 		ok(_faces_aligned(img, vimg), "baron and vera faces sit at a similar height in the circle")
+	var eliana := UiKit.avatar_texture(r.pack, "eliana", 64)
+	var falken := UiKit.avatar_texture(r.pack, "falken", 64)
+	ok(eliana != null and falken != null, "eliana and falken avatars")
+	if eliana != null and falken != null:
+		var eimg := eliana.get_image()
+		var fimg := falken.get_image()
+		ok(_avatar_has_shoulders(eimg), "eliana circle reaches the collar")
+		ok(_avatar_has_shoulders(fimg), "falken circle is hair-to-collar, not a full standing sheet")
+		ok(_faces_aligned(eimg, fimg), "eliana and falken faces sit at a similar height")
+		ok(_plates_match(eimg, fimg), "eliana and falken leftover paper is the same cream, not white vs grey")
 
 
 func test_face_square_drops_nested_letterbox() -> void:
@@ -134,6 +144,28 @@ func test_face_square_centers_offset_face() -> void:
 				right += 1
 	ok(left + right > 20, "has figure pixels")
 	ok(absi(left - right) < (left + right) / 2, "face mass is near the circle centre")
+
+
+func test_face_square_unifies_grey_and_white_plates() -> void:
+	var white := Image.create(120, 160, false, Image.FORMAT_RGBA8)
+	white.fill(Color(0.96, 0.93, 0.91))
+	for y in range(20, 100):
+		for x in range(30, 90):
+			white.set_pixel(x, y, Color(0.35, 0.18, 0.16))
+	var grey := Image.create(120, 160, false, Image.FORMAT_RGBA8)
+	grey.fill(Color(0.85, 0.86, 0.87))
+	for y in range(20, 100):
+		for x in range(30, 90):
+			grey.set_pixel(x, y, Color(0.35, 0.18, 0.16))
+	var cw := UiKit._face_square(white)
+	var cg := UiKit._face_square(grey)
+	var pw := _plate_sample(cw)
+	var pg := _plate_sample(cg)
+	ok(pw.a > 0.5 and pg.a > 0.5, "both crops keep leftover paper")
+	ok(absf(pw.r - pg.r) < 0.08 and absf(pw.g - pg.g) < 0.08, "white sheet and grey plate become the same paper")
+	ok(absf(pw.r - UiKit.AVATAR_PAPER.r) < 0.10, "unified paper is the HUD cream, not the grey plate")
+	var paint: Color = cw.get_pixel(cw.get_width() / 2, cw.get_height() / 2)
+	ok(absf(paint.r - 0.35) < 0.08, "figure paint is not recoloured")
 
 
 func test_face_square_ignores_source_letterbox_size() -> void:
@@ -296,22 +328,58 @@ func _faces_aligned(a: Image, b: Image) -> bool:
 	return absi(_face_row(a) - _face_row(b)) <= 10
 
 
+func _plates_match(a: Image, b: Image) -> bool:
+	var pa := _plate_sample(a)
+	var pb := _plate_sample(b)
+	if pa.a < 0.4 or pb.a < 0.4:
+		return true
+	return absf(pa.r - pb.r) < 0.10 and absf(pa.g - pb.g) < 0.10 and absf(pa.v - pb.v) < 0.10
+
+
+func _plate_sample(img: Image) -> Color:
+	var acc := Color(0, 0, 0, 0)
+	var n := 0
+	var w := img.get_width()
+	var h := img.get_height()
+	for y in range(4, h - 4, 2):
+		for x in range(4, w - 4, 2):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5:
+				continue
+			var chroma := absf(c.r - c.g) + absf(c.g - c.b)
+			if c.v > 0.82 and chroma < 0.16 and c.s < 0.14:
+				acc += c
+				n += 1
+	if n < 4:
+		return Color(0, 0, 0, 0)
+	acc /= float(n)
+	acc.a = 1.0
+	return acc
+
+
 func _face_row(img: Image) -> int:
 	var best_y := img.get_height() / 3
-	var best := -1.0
+	var best := -1
+	var best_chroma := -1.0
 	for y in range(8, int(img.get_height() * 0.62)):
+		var skin := 0
 		var chroma := 0.0
 		var n := 0
 		for x in range(16, img.get_width() - 16):
 			var c := img.get_pixel(x, y)
 			if c.a < 0.5:
 				continue
-			chroma += absf(c.r - c.g) + absf(c.g - c.b)
 			n += 1
-		if n > 6:
+			chroma += absf(c.r - c.g) + absf(c.g - c.b)
+			if c.s > 0.08 and c.v < 0.92 and c.r > c.b + 0.02 and c.r > 0.28:
+				skin += 1
+		if skin > best:
+			best = skin
+			best_y = y
+		elif best < 4 and n > 6:
 			var score := chroma / float(n)
-			if score > best:
-				best = score
+			if score > best_chroma:
+				best_chroma = score
 				best_y = y
 	return best_y
 
