@@ -21,11 +21,19 @@ func _run() -> void:
 		print("HUD CAPTURE FAIL pack")
 		quit(1)
 		return
-	for pair in [["pc_default", "baron"], ["vera", "vera"]]:
-		var tex := UiKit.avatar_texture(r.pack, pair[0], 128)
+	var faces: Array = [
+		"pc_default", "vera", "selene", "eliana", "victoria",
+		"tom", "bolin", "lindsay", "valentine", "malaco", "aurelian",
+		"falken", "lorin", "sorren", "roland", "karen", "lilian", "caspar",
+		"grey", "hall", "robin", "marcus", "elf_attendant", "elf_driver",
+		"hawk", "raine", "bart", "jim", "horn", "extra_elf",
+	]
+	for cid in faces:
+		var tex := UiKit.avatar_texture(r.pack, cid, 160)
 		if tex != null:
-			tex.get_image().save_png(out_dir.path_join("avatar_%s.png" % pair[1]))
-			print("wrote avatar_%s" % pair[1])
+			var slug: String = "baron" if cid == "pc_default" else cid
+			tex.get_image().save_png(out_dir.path_join("avatar_%s.png" % slug))
+			print("wrote avatar_%s" % slug)
 	for sz in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1080, 1920), Vector2i(720, 1280)]:
 		var vp := SubViewport.new()
 		vp.size = sz

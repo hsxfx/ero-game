@@ -67,12 +67,85 @@ func test_hud_avatar_crops_face_not_letterbox() -> void:
 	ok(img.get_pixel(63, 0).a < 0.08, "top-right transparent")
 	ok(img.get_pixel(0, 63).a < 0.08, "bottom-left transparent")
 	ok(_avatar_has_features(img), "baron head crop has hair/eyes, not empty fill")
+	ok(_avatar_has_shoulders(img), "baron circle reaches collar, not an eye close-up")
 	var vera := UiKit.avatar_texture(r.pack, "vera", 64)
 	ok(vera != null, "vera avatar")
 	if vera != null:
 		var vimg := vera.get_image()
 		ok(vimg.get_pixel(0, 0).a < 0.08, "vera corner transparent")
 		ok(_avatar_has_features(vimg), "vera head crop has hair/eyes, not empty fill")
+		ok(_avatar_has_shoulders(vimg), "vera circle reaches the cloak collar")
+		ok(_faces_aligned(img, vimg), "baron and vera faces sit at a similar height in the circle")
+
+
+func test_face_square_drops_nested_letterbox() -> void:
+	var img := Image.create(200, 200, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.95, 0.91, 0.86))
+	for y in range(50, 150):
+		for x in range(40, 160):
+			img.set_pixel(x, y, Color(0.82, 0.84, 0.87))
+	for y in range(70, 148):
+		for x in range(70, 130):
+			img.set_pixel(x, y, Color(0.35, 0.18, 0.16))
+	var crop := UiKit._face_square(img)
+	ok(crop.get_width() == crop.get_height(), "square")
+	ok(crop.get_width() <= 90, "inner plate is not the crop")
+	ok(crop.get_width() >= 40, "does not zoom into a few pixels")
+	var mid: Color = crop.get_pixel(crop.get_width() / 2, crop.get_height() / 2)
+	ok(absf(mid.r - 0.35) < 0.08, "crop is the painted figure, not grey plate")
+	ok(mid.v < 0.55, "figure fill, not paper")
+
+
+func test_face_square_crops_tall_body_to_head() -> void:
+	var img := Image.create(120, 300, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(20, 280):
+		for x in range(40, 80):
+			img.set_pixel(x, y, Color(0.20, 0.22, 0.45))
+	for y in range(20, 55):
+		for x in range(44, 76):
+			img.set_pixel(x, y, Color(0.72, 0.42, 0.28))
+	var crop := UiKit._face_square(img)
+	ok(crop.get_width() == crop.get_height(), "square")
+	ok(crop.get_height() <= 140, "full-body sheet is not stuffed into the circle")
+	ok(crop.get_height() >= 40, "head-and-shoulders, not an eye crop")
+	var top: Color = crop.get_pixel(crop.get_width() / 2, 8)
+	ok(absf(top.r - 0.72) < 0.12 or top.v < 0.5, "hair/head is at the top of the square")
+
+
+func test_face_square_centers_offset_face() -> void:
+	var img := Image.create(200, 120, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.97, 0.97, 0.95))
+	for y in range(10, 110):
+		for x in range(110, 190):
+			img.set_pixel(x, y, Color(0.28, 0.16, 0.14))
+	var crop := UiKit._face_square(img)
+	var left := 0
+	var right := 0
+	var mid := crop.get_width() / 2
+	for y in range(10, crop.get_height() - 10, 2):
+		for x in range(4, crop.get_width() - 4, 2):
+			var c: Color = crop.get_pixel(x, y)
+			if c.a < 0.5 or c.v > 0.8:
+				continue
+			if x < mid:
+				left += 1
+			else:
+				right += 1
+	ok(left + right > 20, "has figure pixels")
+	ok(absi(left - right) < (left + right) / 2, "face mass is near the circle centre")
+
+
+func test_face_square_ignores_source_letterbox_size() -> void:
+	var a := _letterboxed_head(80, 80, 16)
+	var b := _letterboxed_head(160, 200, 50)
+	var ca := UiKit._face_square(a)
+	var cb := UiKit._face_square(b)
+	ok(absi(ca.get_width() - 48) <= 16, "tight sheet crops to the head")
+	ok(absi(cb.get_width() - 60) <= 24, "padded sheet still crops to the head, not the paper")
+	var pa := ca.get_pixel(ca.get_width() / 2, ca.get_height() / 2)
+	var pb := cb.get_pixel(cb.get_width() / 2, cb.get_height() / 2)
+	ok(absf(pa.r - pb.r) < 0.08 and absf(pa.g - pb.g) < 0.08, "same head fill regardless of letterbox")
 
 
 func test_bust_is_oval_vignette() -> void:
@@ -202,3 +275,51 @@ func _avatar_has_features(img: Image) -> bool:
 			if c.v < 0.72:
 				dark += 1
 	return opaque > 200 and dark > opaque / 10
+
+
+func _avatar_has_shoulders(img: Image) -> bool:
+	var n := 0
+	var dark := 0
+	var y0 := int(img.get_height() * 0.72)
+	for y in range(y0, img.get_height() - 4):
+		for x in range(16, img.get_width() - 16):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.45:
+				continue
+			n += 1
+			if c.v < 0.62:
+				dark += 1
+	return n > 40 and dark > 8
+
+
+func _faces_aligned(a: Image, b: Image) -> bool:
+	return absi(_face_row(a) - _face_row(b)) <= 10
+
+
+func _face_row(img: Image) -> int:
+	var best_y := img.get_height() / 3
+	var best := -1.0
+	for y in range(8, int(img.get_height() * 0.62)):
+		var chroma := 0.0
+		var n := 0
+		for x in range(16, img.get_width() - 16):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5:
+				continue
+			chroma += absf(c.r - c.g) + absf(c.g - c.b)
+			n += 1
+		if n > 6:
+			var score := chroma / float(n)
+			if score > best:
+				best = score
+				best_y = y
+	return best_y
+
+
+func _letterboxed_head(w: int, h: int, pad: int) -> Image:
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(pad, h - pad):
+		for x in range(pad, w - pad):
+			img.set_pixel(x, y, Color(0.40, 0.22, 0.18))
+	return img

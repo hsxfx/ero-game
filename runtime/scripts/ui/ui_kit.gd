@@ -403,84 +403,214 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	return frame
 
 
-## Circular headshot: trim padded portrait sheets, then circle-mask.
+## Circular headshot: bust (hair-to-collar) when present, else portrait/token.
+## Crop/scale only — no 抠图. Nested letterbox does not change oval 立绘.
 static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
 	if pack == null or char_id == "":
 		return null
 	var key := "%s|%s|%d" % [pack.id, char_id, size]
 	if _avatar_cache.has(key):
 		return _avatar_cache[key]
-	var src: Texture2D = null
+	var img: Image = null
 	var token_id := pack.character_art_id(char_id, "token")
 	var token_slot := pack.art_slot(token_id)
 	if str(token_slot.get("fallback", "")) in ["exact", "default"]:
-		src = pack.art.texture(token_id)
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "portrait"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "bust"))
+		img = pack.art.cpu_image(token_id)
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(char_id, "bust"))
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(char_id, "portrait"))
 	var out: Texture2D = null
-	if src != null:
-		var img := src.get_image()
-		if img != null:
-			if img.is_compressed():
-				img.decompress()
-			img.convert(Image.FORMAT_RGBA8)
-			img = _face_square(img)
-			img.resize(size, size, Image.INTERPOLATE_LANCZOS)
-			_circle_mask(img)
-			out = ImageTexture.create_from_image(img)
+	if img != null:
+		img = _face_square(img)
+		img.resize(size, size, Image.INTERPOLATE_LANCZOS)
+		_circle_mask(img)
+		out = ImageTexture.create_from_image(img)
 	_avatar_cache[key] = out
 	return out
 
 
-## Head-and-shoulders square: drop sheet letterbox, hang from the hair, cut empty below.
-## Clothes/body at the bottom of the circle are correct; do not zoom into the face.
+## Head-and-shoulders square. Same camera on every sheet: hair at the top,
+## collar/shoulders at the bottom, face centred. Nested beige + inner-plate
+## letterbox is dropped first. Tall full-body sheets crop the upper ~40%.
+## Never an eye close-up. Paint RGB is untouched (crop/scale only).
 static func _face_square(img: Image) -> Image:
 	var w := img.get_width()
 	var h := img.get_height()
 	if w < 4 or h < 4:
 		return img
-	var bg := img.get_pixel(0, 0)
-	if bg.a < 0.15:
-		bg = img.get_pixel(w - 1, 0)
-	var minx := w
-	var miny := h
-	var maxx := -1
-	var maxy := -1
 	var step := maxi(1, mini(w, h) / 220)
-	for y in range(0, h, step):
-		for x in range(0, w, step):
-			if not _is_backdrop(img.get_pixel(x, y), bg):
-				minx = mini(minx, x)
-				miny = mini(miny, y)
-				maxx = maxi(maxx, x)
-				maxy = maxi(maxy, y)
-	if maxx < minx:
+	var bgs: Array = _sheet_bgs(img)
+	var box := _paint_bbox(img, bgs, step, Rect2i(0, 0, w, h))
+	if box.size.x < 2 or box.size.y < 2:
 		var side0 := mini(w, h)
 		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
-	var cw := maxx - minx + 1
-	var ch := maxy - miny + 1
-	# Shorter axis of the painted figure. Wide hair is trimmed on the sides;
-	# a tall bust is trimmed below the shoulders. Never taller than the paint,
-	# so the bottom of the circle is collar/clothes, not blank sheet.
-	var side := mini(cw, ch)
-	side = mini(side, mini(w, h))
-	var cx := (minx + maxx) / 2
+	box = _trim_inner_plate(img, box, bgs, step)
+	box = _primary_cluster(img, box, bgs, step)
+	var cw: int = box.size.x
+	var ch: int = box.size.y
+	var miny: int = box.position.y
+	var cx := _face_cx(img, box, bgs, step)
+	var side: int
+	if ch > int(float(cw) * 1.72):
+		# Standing sheet (~6 heads): take hair-to-collar from the top, not the cloak span.
+		# Busts/head plates stay under ~1.3 and use the branch below.
+		side = mini(int(float(ch) * 0.40), int(float(cw) * 1.06))
+	else:
+		# Already a bust/head plate: shorter axis so paper stays out of the circle.
+		side = mini(cw, ch)
+	side = clampi(side, 8, mini(w, h))
 	var x0 := clampi(cx - side / 2, 0, w - side)
 	var y0 := clampi(miny, 0, h - side)
 	return img.get_region(Rect2i(x0, y0, side, side))
 
 
-static func _is_backdrop(c: Color, bg: Color) -> bool:
+static func _sheet_bgs(img: Image) -> Array:
+	var w := img.get_width()
+	var h := img.get_height()
+	var samples: Array = [
+		img.get_pixel(0, 0), img.get_pixel(w - 1, 0),
+		img.get_pixel(0, h - 1), img.get_pixel(w - 1, h - 1),
+		img.get_pixel(w / 2, 0), img.get_pixel(w / 2, h - 1),
+		img.get_pixel(0, h / 2), img.get_pixel(w - 1, h / 2),
+	]
+	var acc := Color(0, 0, 0, 0)
+	var n := 0
+	for c in samples:
+		if c.a > 0.5:
+			acc += c
+			n += 1
+	if n == 0:
+		return [Color(0.96, 0.93, 0.86)]
+	return [acc / float(n)]
+
+
+static func _paint_bbox(img: Image, bgs: Array, step: int, region: Rect2i) -> Rect2i:
+	var w := img.get_width()
+	var h := img.get_height()
+	var x0 := clampi(region.position.x, 0, w)
+	var y0 := clampi(region.position.y, 0, h)
+	var x1 := clampi(region.position.x + region.size.x, 0, w)
+	var y1 := clampi(region.position.y + region.size.y, 0, h)
+	var minx := w
+	var miny := h
+	var maxx := -1
+	var maxy := -1
+	for y in range(y0, y1, step):
+		for x in range(x0, x1, step):
+			if not _is_backdrop(img.get_pixel(x, y), bgs):
+				minx = mini(minx, x)
+				miny = mini(miny, y)
+				maxx = maxi(maxx, x)
+				maxy = maxi(maxy, y)
+	if maxx < minx:
+		return Rect2i()
+	minx = maxi(0, minx - step)
+	miny = maxi(0, miny - step)
+	maxx = mini(w - 1, maxx + step)
+	maxy = mini(h - 1, maxy + step)
+	return Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1)
+
+
+## Second pass: character sheets often have beige around a grey/white plate.
+static func _trim_inner_plate(img: Image, box: Rect2i, bgs: Array, step: int) -> Rect2i:
+	for _i in 2:
+		if box.size.x < 8 or box.size.y < 8:
+			break
+		var ix := maxi(1, box.size.x / 40)
+		var iy := maxi(1, box.size.y / 40)
+		var corners: Array = [
+			img.get_pixel(box.position.x + ix, box.position.y + iy),
+			img.get_pixel(box.end.x - 1 - ix, box.position.y + iy),
+			img.get_pixel(box.position.x + ix, box.end.y - 1 - iy),
+			img.get_pixel(box.end.x - 1 - ix, box.end.y - 1 - iy),
+		]
+		var med := Color(0, 0, 0, 0)
+		for c in corners:
+			med += c
+		med /= 4.0
+		var spread := 0.0
+		for c in corners:
+			spread = maxf(spread, absf(c.r - med.r) + absf(c.g - med.g) + absf(c.b - med.b))
+		if spread > 0.09 or med.s > 0.12 or med.v < 0.55:
+			break
+		bgs.append(med)
+		var nxt := _paint_bbox(img, bgs, step, Rect2i(0, 0, img.get_width(), img.get_height()))
+		if nxt.size.x < 2 or nxt.size.y < 2:
+			break
+		var a1 := box.size.x * box.size.y
+		var a2 := nxt.size.x * nxt.size.y
+		if a2 < int(float(a1) * 0.10) or a2 > int(float(a1) * 0.95):
+			break
+		box = nxt
+	return box
+
+
+## Keep the main figure when a sheet also has inset thumbs on the side.
+static func _primary_cluster(img: Image, box: Rect2i, bgs: Array, step: int) -> Rect2i:
+	var counts: Array = []
+	var peak := 0
+	for x in range(box.position.x, box.end.x, step):
+		var n := 0
+		for y in range(box.position.y, box.end.y, step):
+			if not _is_backdrop(img.get_pixel(x, y), bgs):
+				n += 1
+		counts.append(Vector2i(x, n))
+		peak = maxi(peak, n)
+	if peak < 1 or counts.is_empty():
+		return box
+	var thresh := maxi(1, int(float(peak) * 0.18))
+	var best_paint := -1
+	var best_x0 := box.position.x
+	var best_x1 := box.end.x - 1
+	var i := 0
+	while i < counts.size():
+		if counts[i].y < thresh:
+			i += 1
+			continue
+		var j := i
+		var paint := 0
+		while j < counts.size() and counts[j].y >= thresh:
+			paint += counts[j].y
+			j += 1
+		if paint > best_paint:
+			best_paint = paint
+			best_x0 = counts[i].x
+			best_x1 = counts[j - 1].x
+		i = j
+	var inner := _paint_bbox(
+		img, bgs, step,
+		Rect2i(best_x0, box.position.y, best_x1 - best_x0 + step, box.size.y)
+	)
+	return inner if inner.size.x >= 2 else box
+
+
+static func _face_cx(img: Image, box: Rect2i, bgs: Array, step: int) -> int:
+	var y1 := box.position.y + int(float(box.size.y) * 0.60)
+	var sx := 0
+	var n := 0
+	for y in range(box.position.y, y1, maxi(1, step)):
+		for x in range(box.position.x, box.end.x, maxi(1, step)):
+			if not _is_backdrop(img.get_pixel(x, y), bgs):
+				sx += x
+				n += 1
+	if n < 8:
+		return box.position.x + box.size.x / 2
+	return sx / n
+
+
+static func _is_backdrop(c: Color, bgs: Array) -> bool:
 	if c.a < 0.12:
 		return true
-	# Paper is light and flat. Warm skin is close to beige in RGB but has more chroma.
 	var chroma := absf(c.r - c.g) + absf(c.g - c.b)
-	if c.v < 0.86 or chroma >= 0.12:
-		return false
-	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
-	return d < 0.35 or c.s < 0.08
+	# Flat white/beige paper, independent of the sampled corner.
+	if c.v > 0.90 and chroma < 0.10 and c.s < 0.08:
+		return true
+	for bg in bgs:
+		var d: float = absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
+		if d < 0.20 and (c.s < 0.18 or d < 0.11):
+			return true
+	return false
 
 
 ## Average of the right-center of a scene BG (where 立绘 sit). Never returns white.
