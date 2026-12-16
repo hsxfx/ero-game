@@ -168,6 +168,48 @@ func test_face_square_unifies_grey_and_white_plates() -> void:
 	ok(absf(paint.r - 0.35) < 0.08, "figure paint is not recoloured")
 
 
+func test_face_square_pins_shared_eye_line() -> void:
+	var a := _head_with_eyes(200, 200, 60, 20, 80, 100, 28, 14)
+	var b := _head_with_eyes(200, 220, 30, 70, 80, 100, 28, 14)
+	var ca := UiKit._face_square(a)
+	var cb := UiKit._face_square(b)
+	ok(ca.get_width() == ca.get_height(), "offset-A crop is square")
+	ok(cb.get_width() == cb.get_height(), "offset-B crop is square")
+	var ya := _darkest_row(ca)
+	var yb := _darkest_row(cb)
+	ok(absi(ya - yb) <= 6, "eyes from two source placements land on the same row in the crop")
+	var fa := float(ya) / float(maxi(ca.get_height(), 1))
+	ok(fa > 0.28 and fa < 0.55, "pinned eye row sits in the upper-mid of the circle, not the hair or collar")
+	var xa := _figure_cx(ca)
+	ok(absi(xa - ca.get_width() / 2) <= ca.get_width() / 6, "face is horizontally centred")
+
+
+func test_face_square_centers_mask_face() -> void:
+	var img := Image.create(180, 240, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(30, 140):
+		for x in range(50, 130):
+			img.set_pixel(x, y, Color(0.16, 0.15, 0.17))
+	for y in range(58, 66):
+		for x in range(68, 78):
+			img.set_pixel(x, y, Color(0.55, 0.52, 0.50))
+		for x in range(102, 112):
+			img.set_pixel(x, y, Color(0.55, 0.52, 0.50))
+	var crop := UiKit._face_square(img)
+	ok(crop.get_width() == crop.get_height(), "mask crop is square")
+	ok(crop.get_width() >= 40 and crop.get_width() <= 140, "mask is hair-to-collar, not an eye zoom")
+	var cx := _figure_cx(crop)
+	ok(absi(cx - crop.get_width() / 2) <= crop.get_width() / 5, "mask face is centred even without skin")
+	var y_eye := int(float(crop.get_height()) * UiKit._EYE_Y)
+	var holes := 0
+	for y in range(maxi(0, y_eye - 8), mini(crop.get_height(), y_eye + 9)):
+		for x in range(8, crop.get_width() - 8):
+			var c := crop.get_pixel(x, y)
+			if c.a > 0.5 and c.v > 0.40 and c.v < 0.72:
+				holes += 1
+	ok(holes > 8, "mask eye holes sit on the shared eye line")
+
+
 func test_face_square_ignores_source_letterbox_size() -> void:
 	var a := _letterboxed_head(80, 80, 16)
 	var b := _letterboxed_head(160, 200, 50)
@@ -325,7 +367,7 @@ func _avatar_has_shoulders(img: Image) -> bool:
 
 
 func _faces_aligned(a: Image, b: Image) -> bool:
-	return absi(_face_row(a) - _face_row(b)) <= 10
+	return absi(_face_row(a) - _face_row(b)) <= 8
 
 
 func _plates_match(a: Image, b: Image) -> bool:
@@ -358,30 +400,97 @@ func _plate_sample(img: Image) -> Color:
 
 
 func _face_row(img: Image) -> int:
-	var best_y := img.get_height() / 3
-	var best := -1
-	var best_chroma := -1.0
-	for y in range(8, int(img.get_height() * 0.62)):
-		var skin := 0
-		var chroma := 0.0
+	## High-contrast row nearest the shared eye line (not hair, not collar).
+	var h := img.get_height()
+	var target := int(float(h) * UiKit._EYE_Y)
+	var y0 := int(h * 0.22)
+	var y1 := int(h * 0.58)
+	var scores: Array = []
+	var best_s := 0.0
+	for y in range(y0, y1):
+		var acc := 0.0
 		var n := 0
-		for x in range(16, img.get_width() - 16):
+		var prev := 0.0
+		var have := false
+		for x in range(10, img.get_width() - 10):
 			var c := img.get_pixel(x, y)
-			if c.a < 0.5:
+			if c.a < 0.5 or c.v > 0.86:
 				continue
-			n += 1
-			chroma += absf(c.r - c.g) + absf(c.g - c.b)
-			if c.s > 0.08 and c.v < 0.92 and c.r > c.b + 0.02 and c.r > 0.28:
-				skin += 1
-		if skin > best:
-			best = skin
-			best_y = y
-		elif best < 4 and n > 6:
-			var score := chroma / float(n)
-			if score > best_chroma:
-				best_chroma = score
-				best_y = y
+			var lum: float = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+			if have:
+				acc += absf(lum - prev)
+				n += 1
+			prev = lum
+			have = true
+		var s: float = acc / float(n) if n >= 6 else 0.0
+		scores.append(Vector2(y, s))
+		if s > best_s:
+			best_s = s
+	var best_y := target
+	var best_d := 100000
+	var floor_s: float = best_s * 0.72
+	for e in scores:
+		if e.y < floor_s:
+			continue
+		var d: int = absi(int(e.x) - target)
+		if d < best_d:
+			best_d = d
+			best_y = int(e.x)
 	return best_y
+
+
+func _head_with_eyes(w: int, h: int, hx: int, hy: int, hw: int, hh: int, eye_dy: int, eye_gap: int) -> Image:
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.96, 0.93, 0.88))
+	for y in range(hy, hy + hh):
+		for x in range(hx, hx + hw):
+			img.set_pixel(x, y, Color(0.72, 0.48, 0.36))
+	var ey: int = hy + eye_dy
+	var ecx: int = hx + hw / 2
+	for y in range(ey, ey + 5):
+		for x in range(ecx - eye_gap - 4, ecx - eye_gap + 4):
+			if x >= 0 and x < w and y >= 0 and y < h:
+				img.set_pixel(x, y, Color(0.12, 0.08, 0.08))
+		for x in range(ecx + eye_gap - 4, ecx + eye_gap + 4):
+			if x >= 0 and x < w and y >= 0 and y < h:
+				img.set_pixel(x, y, Color(0.12, 0.08, 0.08))
+	return img
+
+
+func _darkest_row(img: Image) -> int:
+	var best_y := int(float(img.get_height()) * UiKit._EYE_Y)
+	var best := 999.0
+	var y0 := int(img.get_height() * 0.20)
+	var y1 := int(img.get_height() * 0.62)
+	for y in range(y0, y1):
+		var acc := 0.0
+		var n := 0
+		for x in range(8, img.get_width() - 8):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5 or c.v > 0.82:
+				continue
+			acc += 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+			n += 1
+		if n < 6:
+			continue
+		var m := acc / float(n)
+		if m < best:
+			best = m
+			best_y = y
+	return best_y
+
+
+func _figure_cx(img: Image) -> int:
+	var sx := 0
+	var n := 0
+	for y in range(8, img.get_height() - 8, 2):
+		for x in range(4, img.get_width() - 4, 2):
+			var c := img.get_pixel(x, y)
+			if c.a < 0.5 or c.v > 0.82:
+				continue
+			sx += x
+			n += 1
+	return sx / n if n > 0 else img.get_width() / 2
 
 
 func _letterboxed_head(w: int, h: int, pad: int) -> Image:
