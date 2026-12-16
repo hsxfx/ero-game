@@ -1,3 +1,114 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "cr_mask_rapier",
+   "name": "假面刺剑",
+   "description": "白银面具底下藏的细剑。出手很快，护手是半张银面。",
+   "value": 110,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 3
+    },
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_usurper_scale",
+   "name": "夺权鳞甲",
+   "description": "鳞片甲。夺权那夜从禁卫身上剥下来，贴身仍温着。",
+   "value": 115,
+   "tier": 4,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "cr_true_mask",
+   "name": "真相假面",
+   "description": "半张银面具。戴着它看人会多一层，话也更听得进。",
+   "value": 130,
+   "tier": 5,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 1
+    },
+    {
+     "key": "check.all",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_veil_brooch",
+   "name": "银纱胸针",
+   "description": "银纱收成的胸针。圣坛的冷光打上来会滑开。",
+   "value": 80,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_silver_blade",
+   "name": "银冠礼剑",
+   "description": "王庭仪仗剑。刃薄，夜里也泛着冷光，挥起来极匀。",
+   "value": 88,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_dark_door_dagger",
+   "name": "暗门短匕",
+   "description": "暗门货栈的私货。短刃，专戳肋下，抽出来没有声。",
+   "value": 38,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    }
+   ]
+  }
+ ]
 }

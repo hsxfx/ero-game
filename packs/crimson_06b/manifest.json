@@ -24,6 +24,16 @@
    "vera"
   ],
   "inventory": {},
+  "equipment": {
+   "pc_default": {
+    "weapon": "cr_crimson_blade",
+    "armor": "cr_new_god_plate",
+    "accessory_1": "cr_unthroned_signet"
+   },
+   "vera": {
+    "weapon": "cr_mask_rapier"
+   }
+  },
   "gold": 20,
   "flags": {
    "FLAG_COUNCIL_PURGE": false,
@@ -134,6 +144,7 @@
   "chapters.json",
   "nodes.json",
   "encounters.json",
-  "items.json"
+  "items.json",
+  "shops.json"
  ]
 }

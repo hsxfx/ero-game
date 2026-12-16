@@ -24,6 +24,16 @@
    "vera"
   ],
   "inventory": {},
+  "equipment": {
+   "pc_default": {
+    "weapon": "cr_mask_rapier",
+    "armor": "cr_usurper_scale",
+    "accessory_1": "cr_true_mask"
+   },
+   "vera": {
+    "weapon": "cr_dark_door_dagger"
+   }
+  },
   "gold": 20,
   "flags": {
    "FLAG_COUNCIL_PURGE": false,
@@ -136,6 +146,7 @@
   "chapters.json",
   "nodes.json",
   "encounters.json",
-  "items.json"
+  "items.json",
+  "shops.json"
  ]
 }

@@ -14,7 +14,190 @@
    "id": "black_cloak",
    "name": "暗灰斗篷",
    "description": "黑市剪裁的厚斗篷，能挡灰桦镇的冷雨。",
-   "value": 12
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.stealth",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ashgold_saber",
+   "name": "灰金军刀",
+   "description": "同盟私铸的军刀，握把缠着黑布。挥起来像手臂长了一截。",
+   "value": 36,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_studded_ash",
+   "name": "灰钉皮甲",
+   "description": "皮甲上密密钉着铁钉。刀不好进，走路会响。",
+   "value": 38,
+   "tier": 2,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "cr_night_eye",
+   "name": "夜眼坠",
+   "description": "一枚熏黑的玻璃坠。夜里看人更清楚，出手也更准。",
+   "value": 28,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ash_buckler",
+   "name": "灰木圆盾",
+   "description": "灰桦木钉成的小圆盾，边缘包了一圈废铁。举起来能挡一刀。",
+   "value": 14,
+   "tier": 1,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_saint_beads",
+   "name": "圣辉念珠",
+   "description": "教廷边上摸来的木珠，每一颗都被祈祷焐热过。只有心向善途的人握得住。",
+   "value": 32,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.wis",
+     "value": 2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_blood_thorn",
+   "name": "血刺戒",
+   "description": "内侧带刺的铜戒，戴上就出血。疼让人下手更狠。",
+   "value": 32,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -1
+    }
+   ],
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "locked_text": "只有走恶途的人握得稳。"
+  },
+  {
+   "id": "cr_ash_longsword",
+   "name": "灰桦长剑",
+   "description": "北境铁匠随手锻的长剑，刃口还留着打磨的纹。巴伦出门时就挎着它。",
+   "value": 18,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_travel_jack",
+   "name": "行路絮甲",
+   "description": "三层麻布夹着旧棉，挡得住官道上的钝击，也挡得住灰桦的冷雨。",
+   "value": 16,
+   "tier": 1,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ashgold_token",
+   "name": "灰金铜徽",
+   "description": "博林账桌上摸来的旧铜徽。挂在腰间走夜路，脚步会先别人半拍。",
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_shadow_dirk",
+   "name": "影刃短剑",
+   "description": "薇拉贴身那把。刃薄，抽出来没有声，专戳肋下。",
+   "value": 16,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
   }
  ]
 }
