@@ -16,6 +16,10 @@ const FOE_RING := Color("#e05a6a")
 const PORTRAIT_RING := Color("#d4b56a")
 ## Oval paper fill when no scene BG is sampled — never white.
 const OVAL_FILL := Color("#1a1220")
+## HUD circle leftover sheet (beige or grey plate) is this one paper. Paint RGB stays.
+const AVATAR_PAPER := Color("#f5eee8")
+## Eye line as a fraction of the HUD square, measured from the top.
+const _EYE_Y := 0.42
 
 ## Text stand-ins for UI icons when a pack ships no `icon_<name>.ui` art.
 const ICON_GLYPHS := {"d20": "d20", "moral_die": "☯", "charm": "♥", "stamina": "⚡", "gold": "◎", "reputation": "★", "hp": "✚", "xp": "▲"}
@@ -403,84 +407,473 @@ static func avatar(pack: ContentPack, char_id: String, size: int = 32) -> Contro
 	return frame
 
 
-## Circular headshot: trim padded portrait sheets, then circle-mask.
+## Circular headshot: bust (hair-to-collar) when present, else portrait/token.
+## Crop/scale only — no 抠图. Nested letterbox does not change oval 立绘.
 static func avatar_texture(pack: ContentPack, char_id: String, size: int) -> Texture2D:
 	if pack == null or char_id == "":
 		return null
 	var key := "%s|%s|%d" % [pack.id, char_id, size]
 	if _avatar_cache.has(key):
 		return _avatar_cache[key]
-	var src: Texture2D = null
+	var img: Image = null
 	var token_id := pack.character_art_id(char_id, "token")
 	var token_slot := pack.art_slot(token_id)
 	if str(token_slot.get("fallback", "")) in ["exact", "default"]:
-		src = pack.art.texture(token_id)
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "portrait"))
-	if src == null:
-		src = pack.art.texture(pack.character_art_id(char_id, "bust"))
+		img = pack.art.cpu_image(token_id)
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(char_id, "bust"))
+	if img == null:
+		img = pack.art.cpu_image(pack.character_art_id(char_id, "portrait"))
 	var out: Texture2D = null
-	if src != null:
-		var img := src.get_image()
-		if img != null:
-			if img.is_compressed():
-				img.decompress()
-			img.convert(Image.FORMAT_RGBA8)
-			img = _face_square(img)
-			img.resize(size, size, Image.INTERPOLATE_LANCZOS)
-			_circle_mask(img)
-			out = ImageTexture.create_from_image(img)
+	if img != null:
+		img = _face_square(img)
+		img.resize(size, size, Image.INTERPOLATE_LANCZOS)
+		_circle_mask(img)
+		out = ImageTexture.create_from_image(img)
 	_avatar_cache[key] = out
 	return out
 
 
-## Head-and-shoulders square: drop sheet letterbox, hang from the hair, cut empty below.
-## Clothes/body at the bottom of the circle are correct; do not zoom into the face.
+## Head-and-shoulders square. Same camera on every sheet: hair-to-collar,
+## eyes on `_EYE_Y`, face centred. Nested beige + inner-plate letterbox is
+## dropped first. Size comes from the dense head core, not the cloak or a
+## slice of a standing sheet. Eye row is interior contrast in a face band
+## (skin rows win over hats). Horizontal centre is skin in that band, or
+## occupancy for masks. Paint RGB is untouched (crop/scale only). Out-of-
+## bounds is paper-padded, not clamped, so the pin holds. Leftover sheet
+## pixels become `AVATAR_PAPER`.
 static func _face_square(img: Image) -> Image:
 	var w := img.get_width()
 	var h := img.get_height()
 	if w < 4 or h < 4:
 		return img
-	var bg := img.get_pixel(0, 0)
-	if bg.a < 0.15:
-		bg = img.get_pixel(w - 1, 0)
+	var step := maxi(1, mini(w, h) / 220)
+	var bgs: Array = _sheet_bgs(img)
+	var box := _paint_bbox(img, bgs, step, Rect2i(0, 0, w, h))
+	if box.size.x < 2 or box.size.y < 2:
+		var side0 := mini(w, h)
+		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
+	box = _trim_inner_plate(img, box, bgs, step)
+	box = _primary_cluster(img, box, bgs, step)
+	var head: Dictionary = _head_anchor(img, box, bgs, step)
+	var pin: Vector2i = _face_pin(img, box, bgs, head)
+	var cw: int = box.size.x
+	var ch: int = box.size.y
+	var fw: int = maxi(int(head["fw"]), 8)
+	var fh: int = maxi(int(head["fh"]), 8)
+	var pad: int = maxi(2, int(float(maxi(fw, fh)) * 0.06))
+	var side: int = maxi(int(float(fw) * 2.12), int(float(fh) * 2.16))
+	if ch > int(float(cw) * 1.72):
+		side = mini(side, int(float(ch) * 0.34))
+		side = mini(side, int(float(fw) * 2.45 + float(fh) * 0.4))
+	side = mini(side, cw + pad * 2)
+	side = mini(side, ch + pad * 2)
+	side = clampi(side, 8, maxi(w, h))
+	var x0: int = pin.x - side / 2
+	var y0: int = pin.y - int(float(side) * _EYE_Y)
+	return _paper_square(img, x0, y0, side, bgs)
+
+
+## Dense head core inside the hair-to-brow band. Drops a staff/mace sitting
+## beside the skull. `fw` is the tight span that holds ~76% of the paint.
+## On standing sheets, a thicker occupancy plateau recentres a flying
+## ponytail without shrinking a long-hair elf to a sliver.
+static func _head_anchor(img: Image, box: Rect2i, bgs: Array, step: int) -> Dictionary:
+	var cw: int = box.size.x
+	var ch: int = box.size.y
+	var tall := ch > int(float(cw) * 1.72)
+	var band_h: int = maxi(
+		int(float(ch) * (0.16 if tall else 0.36)),
+		maxi(int(float(mini(cw, ch)) * 0.18), 16)
+	)
+	var band := Rect2i(box.position.x, box.position.y, cw, mini(band_h, ch))
+	var inner := _paint_bbox(img, bgs, step, band)
+	if inner.size.x < 2 or inner.size.y < 2:
+		inner = band
+	inner = _primary_cluster(img, inner, bgs, step)
+	var occ := PackedInt32Array()
+	occ.resize(maxi(inner.size.x, 1))
+	for y in range(inner.position.y, inner.end.y, maxi(1, step)):
+		for x in range(inner.position.x, inner.end.x, maxi(1, step)):
+			var c: Color = img.get_pixel(x, y)
+			if _is_backdrop(c, bgs):
+				continue
+			var i: int = x - inner.position.x
+			if i >= 0 and i < occ.size():
+				occ[i] = occ[i] + 1
+	var span := _dense_span(occ, 0.76)
+	var cx := inner.position.x + span.x
+	var fw: int = maxi(span.y, 8)
+	if tall:
+		var peak := 0
+		for i in occ.size():
+			peak = maxi(peak, occ[i])
+		var thresh := maxi(1, int(float(peak) * 0.65))
+		var best_len := -1
+		var best_l := 0
+		var best_r: int = occ.size() - 1
+		var i := 0
+		while i < occ.size():
+			if occ[i] < thresh:
+				i += 1
+				continue
+			var j := i
+			while j < occ.size() and occ[j] >= thresh:
+				j += 1
+			if j - i > best_len:
+				best_len = j - i
+				best_l = i
+				best_r = j - 1
+			i = j
+		var pw: int = best_r - best_l + 1
+		if pw >= int(float(fw) * 0.55) and pw <= int(float(fw) * 1.10):
+			cx = inner.position.x + (best_l + best_r) / 2
+	return {
+		"cx": cx,
+		"fw": fw,
+		"fh": maxi(inner.size.y, 8),
+		"miny": inner.position.y,
+	}
+
+
+## Eye row + face centre inside the head. Hats/hair lose to skin rows;
+## Lindsay's mask (no skin) falls back to occupancy. Contrast is interior
+## paint vs paint, never the paper silhouette.
+static func _face_pin(img: Image, box: Rect2i, bgs: Array, head: Dictionary) -> Vector2i:
+	var w := img.get_width()
+	var h := img.get_height()
+	var fw: int = maxi(int(head["fw"]), 8)
+	var fh: int = maxi(int(head["fh"]), 8)
+	var hy0: int = int(head["miny"])
+	var hint_cx: int = int(head["cx"])
+	var tall := box.size.y > int(float(box.size.x) * 1.72)
+	var fy0: int
+	var fy1: int
+	if tall:
+		fy0 = hy0 + int(float(fh) * 0.48)
+		fy1 = mini(h, hy0 + int(float(fh) * 1.42))
+	else:
+		fy0 = hy0 + int(float(fh) * 0.42)
+		fy1 = mini(h, hy0 + fh)
+	fy1 = maxi(fy1, fy0 + 8)
+	var half: int = maxi(maxi(int(float(fw) * 0.95), int(float(fh) * 0.45)), 24)
+	var fx0: int = maxi(maxi(0, box.position.x), hint_cx - half)
+	var fx1: int = mini(mini(w, box.end.x), hint_cx + half)
+	fx1 = maxi(fx1, fx0 + 8)
+	var band_h: int = fy1 - fy0
+	var scores := PackedFloat32Array()
+	scores.resize(band_h)
+	var skin_n := PackedInt32Array()
+	skin_n.resize(band_h)
+	var skin_sx := PackedInt32Array()
+	skin_sx.resize(band_h)
+	var occ := PackedInt32Array()
+	occ.resize(maxi(fx1 - fx0, 1))
+	for y in range(fy0, fy1):
+		var i: int = y - fy0
+		var n_int := 0
+		var acc := 0.0
+		var n_skin_c := 0
+		var acc_skin := 0.0
+		var nsk := 0
+		var ssx := 0
+		var prev2 := 0.0
+		var prev1 := 0.0
+		var prev_paint := false
+		var prev2_paint := false
+		var prev_skin := false
+		var prev2_skin := false
+		for x in range(fx0, fx1):
+			var c: Color = img.get_pixel(x, y)
+			var paint := not _is_backdrop(c, bgs)
+			var skin: bool = paint and _is_skin(c)
+			var lum: float = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+			if paint and prev_paint and prev2_paint and x > fx0 + 1:
+				acc += absf(lum - prev2)
+				n_int += 1
+			if skin and prev_skin and prev2_skin and x > fx0 + 1:
+				acc_skin += absf(lum - prev2)
+				n_skin_c += 1
+			if paint:
+				var oi: int = x - fx0
+				if oi >= 0 and oi < occ.size():
+					occ[oi] = occ[oi] + 1
+			if skin:
+				nsk += 1
+				ssx += x
+			prev2 = prev1
+			prev2_paint = prev_paint
+			prev2_skin = prev_skin
+			prev1 = lum
+			prev_paint = paint
+			prev_skin = skin
+		var paint_s: float = acc / float(n_int) if n_int >= 6 else 0.0
+		var skin_s: float = acc_skin / float(n_skin_c) if n_skin_c >= 4 else 0.0
+		scores[i] = skin_s if skin_s > 0.0 else paint_s
+		skin_n[i] = nsk
+		skin_sx[i] = ssx
+	var skin_total := 0
+	for i in band_h:
+		skin_total += skin_n[i]
+	var use_skin_rows := skin_total >= 8
+	var best_s := 0.0
+	for i in band_h:
+		var s: float = scores[i]
+		if use_skin_rows and skin_n[i] < 2:
+			s = 0.0
+		if s > best_s:
+			best_s = s
+	var target := int(0.55 * float(maxi(band_h - 1, 1)))
+	var ey: int = fy0 + target
+	if best_s >= 0.015:
+		var floor_s: float = best_s * 0.45
+		var best_i := target
+		var best_d := 100000
+		for i in band_h:
+			var s: float = scores[i]
+			if use_skin_rows and skin_n[i] < 2:
+				s = 0.0
+			if s < floor_s:
+				continue
+			var d: int = absi(i - target)
+			if d < best_d:
+				best_d = d
+				best_i = i
+		ey = fy0 + best_i
+	var ecx: int
+	if skin_total >= 8:
+		var sx := 0
+		var sn := 0
+		for i in band_h:
+			sx += skin_sx[i]
+			sn += skin_n[i]
+		ecx = sx / sn
+	else:
+		var span := _dense_span(occ, 0.80)
+		ecx = fx0 + span.x
+	return Vector2i(ecx, ey)
+
+
+## Blit the source into a cream square. Negative x0/y0 (or a crop past the
+## sheet edge) is padded with `AVATAR_PAPER` so the eye pin is not clamped.
+static func _paper_square(img: Image, x0: int, y0: int, side: int, bgs: Array) -> Image:
+	var crop := Image.create(side, side, false, Image.FORMAT_RGBA8)
+	crop.fill(AVATAR_PAPER)
+	var w := img.get_width()
+	var h := img.get_height()
+	var sx := maxi(x0, 0)
+	var sy := maxi(y0, 0)
+	var dx := sx - x0
+	var dy := sy - y0
+	var bw := mini(side - dx, w - sx)
+	var bh := mini(side - dy, h - sy)
+	if bw > 0 and bh > 0:
+		crop.blit_rect(img, Rect2i(sx, sy, bw, bh), Vector2i(dx, dy))
+	_unify_plate(crop, bgs)
+	return crop
+
+
+## Shortest column span that still holds `frac` of occupancy. Returns
+## (centre offset, width) in the occupancy array's index space.
+static func _dense_span(occ: PackedInt32Array, frac: float) -> Vector2i:
+	var total := 0
+	for i in occ.size():
+		total += occ[i]
+	if total < 1 or occ.is_empty():
+		return Vector2i(maxi(occ.size(), 1) / 2, maxi(occ.size(), 8))
+	var need := maxi(1, int(float(total) * frac))
+	var best_w: int = occ.size()
+	var best_l := 0
+	var best_r: int = occ.size() - 1
+	var acc := 0
+	var l := 0
+	for r in occ.size():
+		acc += occ[r]
+		while l < r and acc - occ[l] >= need:
+			acc -= occ[l]
+			l += 1
+		if acc >= need:
+			var ww: int = r - l
+			if ww < best_w:
+				best_w = ww
+				best_l = l
+				best_r = r
+	var sx := 0
+	var sn := 0
+	for i in range(best_l, best_r + 1):
+		sx += i * occ[i]
+		sn += occ[i]
+	var cx := sx / sn if sn > 0 else (best_l + best_r) / 2
+	return Vector2i(cx, maxi(best_r - best_l + 1, 8))
+
+
+## Recolour leftover beige/grey sheet to `AVATAR_PAPER`. Not 抠图: paint RGB
+## is unchanged; only pixels already classified as backdrop are filled.
+static func _unify_plate(img: Image, bgs: Array) -> void:
+	var fill := AVATAR_PAPER
+	for y in img.get_height():
+		for x in img.get_width():
+			var c: Color = img.get_pixel(x, y)
+			if not _is_backdrop(c, bgs):
+				continue
+			fill.a = c.a
+			img.set_pixel(x, y, fill)
+
+
+static func _sheet_bgs(img: Image) -> Array:
+	var w := img.get_width()
+	var h := img.get_height()
+	var samples: Array = [
+		img.get_pixel(0, 0), img.get_pixel(w - 1, 0),
+		img.get_pixel(0, h - 1), img.get_pixel(w - 1, h - 1),
+		img.get_pixel(w / 2, 0), img.get_pixel(w / 2, h - 1),
+		img.get_pixel(0, h / 2), img.get_pixel(w - 1, h / 2),
+	]
+	var acc := Color(0, 0, 0, 0)
+	var n := 0
+	for c in samples:
+		if c.a > 0.5:
+			acc += c
+			n += 1
+	if n == 0:
+		return [Color(0.96, 0.93, 0.86)]
+	return [acc / float(n)]
+
+
+static func _paint_bbox(img: Image, bgs: Array, step: int, region: Rect2i) -> Rect2i:
+	var w := img.get_width()
+	var h := img.get_height()
+	var x0 := clampi(region.position.x, 0, w)
+	var y0 := clampi(region.position.y, 0, h)
+	var x1 := clampi(region.position.x + region.size.x, 0, w)
+	var y1 := clampi(region.position.y + region.size.y, 0, h)
 	var minx := w
 	var miny := h
 	var maxx := -1
 	var maxy := -1
-	var step := maxi(1, mini(w, h) / 220)
-	for y in range(0, h, step):
-		for x in range(0, w, step):
-			if not _is_backdrop(img.get_pixel(x, y), bg):
+	for y in range(y0, y1, step):
+		for x in range(x0, x1, step):
+			if not _is_backdrop(img.get_pixel(x, y), bgs):
 				minx = mini(minx, x)
 				miny = mini(miny, y)
 				maxx = maxi(maxx, x)
 				maxy = maxi(maxy, y)
 	if maxx < minx:
-		var side0 := mini(w, h)
-		return img.get_region(Rect2i((w - side0) / 2, 0, side0, side0))
-	var cw := maxx - minx + 1
-	var ch := maxy - miny + 1
-	# Shorter axis of the painted figure. Wide hair is trimmed on the sides;
-	# a tall bust is trimmed below the shoulders. Never taller than the paint,
-	# so the bottom of the circle is collar/clothes, not blank sheet.
-	var side := mini(cw, ch)
-	side = mini(side, mini(w, h))
-	var cx := (minx + maxx) / 2
-	var x0 := clampi(cx - side / 2, 0, w - side)
-	var y0 := clampi(miny, 0, h - side)
-	return img.get_region(Rect2i(x0, y0, side, side))
+		return Rect2i()
+	minx = maxi(0, minx - step)
+	miny = maxi(0, miny - step)
+	maxx = mini(w - 1, maxx + step)
+	maxy = mini(h - 1, maxy + step)
+	return Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1)
 
 
-static func _is_backdrop(c: Color, bg: Color) -> bool:
+## Second pass: character sheets often have beige around a grey/white plate.
+static func _trim_inner_plate(img: Image, box: Rect2i, bgs: Array, step: int) -> Rect2i:
+	for _i in 2:
+		if box.size.x < 8 or box.size.y < 8:
+			break
+		var ix := maxi(1, box.size.x / 40)
+		var iy := maxi(1, box.size.y / 40)
+		var corners: Array = [
+			img.get_pixel(box.position.x + ix, box.position.y + iy),
+			img.get_pixel(box.end.x - 1 - ix, box.position.y + iy),
+			img.get_pixel(box.position.x + ix, box.end.y - 1 - iy),
+			img.get_pixel(box.end.x - 1 - ix, box.end.y - 1 - iy),
+		]
+		var med := Color(0, 0, 0, 0)
+		for c in corners:
+			med += c
+		med /= 4.0
+		var spread := 0.0
+		for c in corners:
+			spread = maxf(spread, absf(c.r - med.r) + absf(c.g - med.g) + absf(c.b - med.b))
+		if spread > 0.09 or med.s > 0.12 or med.v < 0.55:
+			break
+		bgs.append(med)
+		var nxt := _paint_bbox(img, bgs, step, Rect2i(0, 0, img.get_width(), img.get_height()))
+		if nxt.size.x < 2 or nxt.size.y < 2:
+			break
+		var a1 := box.size.x * box.size.y
+		var a2 := nxt.size.x * nxt.size.y
+		if a2 < int(float(a1) * 0.10) or a2 > int(float(a1) * 0.95):
+			break
+		box = nxt
+	return box
+
+
+## Keep the main figure when a sheet also has inset thumbs on the side.
+static func _primary_cluster(img: Image, box: Rect2i, bgs: Array, step: int) -> Rect2i:
+	var counts: Array = []
+	var peak := 0
+	for x in range(box.position.x, box.end.x, step):
+		var n := 0
+		for y in range(box.position.y, box.end.y, step):
+			if not _is_backdrop(img.get_pixel(x, y), bgs):
+				n += 1
+		counts.append(Vector2i(x, n))
+		peak = maxi(peak, n)
+	if peak < 1 or counts.is_empty():
+		return box
+	var thresh := maxi(1, int(float(peak) * 0.18))
+	var best_paint := -1
+	var best_x0 := box.position.x
+	var best_x1 := box.end.x - 1
+	var i := 0
+	while i < counts.size():
+		if counts[i].y < thresh:
+			i += 1
+			continue
+		var j := i
+		var paint := 0
+		while j < counts.size() and counts[j].y >= thresh:
+			paint += counts[j].y
+			j += 1
+		if paint > best_paint:
+			best_paint = paint
+			best_x0 = counts[i].x
+			best_x1 = counts[j - 1].x
+		i = j
+	var inner := _paint_bbox(
+		img, bgs, step,
+		Rect2i(best_x0, box.position.y, best_x1 - best_x0 + step, box.size.y)
+	)
+	return inner if inner.size.x >= 2 else box
+
+
+static func _is_skin(c: Color) -> bool:
+	if c.a < 0.5:
+		return false
+	var chroma := absf(c.r - c.g) + absf(c.g - c.b)
+	if c.v < 0.36 or c.v > 0.94:
+		return false
+	if c.s < 0.07 or c.s > 0.68:
+		return false
+	if chroma < 0.07:
+		return false
+	if c.r < c.b + 0.015:
+		return false
+	if c.r < 0.24:
+		return false
+	if c.g > c.r + 0.08:
+		return false
+	# Blonde / platinum hair is yellow-white, not skin.
+	if absf(c.r - c.g) < 0.08 and c.v > 0.62 and c.b < c.g - 0.10:
+		return false
+	return true
+
+
+static func _is_backdrop(c: Color, bgs: Array) -> bool:
 	if c.a < 0.12:
 		return true
-	# Paper is light and flat. Warm skin is close to beige in RGB but has more chroma.
 	var chroma := absf(c.r - c.g) + absf(c.g - c.b)
-	if c.v < 0.86 or chroma >= 0.12:
-		return false
-	var d := absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
-	return d < 0.35 or c.s < 0.08
+	# Flat white/beige paper, independent of the sampled corner.
+	if c.v > 0.90 and chroma < 0.10 and c.s < 0.08:
+		return true
+	for bg in bgs:
+		var d: float = absf(c.r - bg.r) + absf(c.g - bg.g) + absf(c.b - bg.b)
+		if d < 0.20 and (c.s < 0.18 or d < 0.11):
+			return true
+	return false
 
 
 ## Average of the right-center of a scene BG (where 立绘 sit). Never returns white.
