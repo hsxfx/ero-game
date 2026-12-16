@@ -14,6 +14,7 @@ import { andCond } from "../../analyzer/outline";
 
 const textOfName = (t: import("../../ir/types").Text) => textOf(t);
 
+/** Authored DCs stay 5e-ish; the runtime adds a +10 story floor so teen DCs rarely fail. */
 const DC_BY_DIFFICULTY = { easy: 10, medium: 13, hard: 15, very_hard: 18 } as const;
 const SOCIAL: Skill[] = ["persuasion", "deception", "performance", "intimidation"];
 const PHYSICAL: Skill[] = ["athletics", "acrobatics", "stealth", "sleight_of_hand"];

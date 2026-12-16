@@ -5,7 +5,7 @@ extends RefCounted
 ## Rolled alongside the d20 of a check (or alone for pure temptation choices):
 ##   moral total = signed die + alignment axis mod + choice lean + "moral" modifiers + companion pull
 ## The total is looked up in a band table to pick a branch: "heroic", "grey" or "evil".
-## The d20 still decides success/failure; the moral die decides *how* it plays out.
+## The d20 (with the scene story floor) still decides success/failure; the moral die decides *how* it plays out.
 ##
 ## Signed die: a dN mapped symmetrically around 0, e.g. d6 -> -2,-1,0,0,+1,+2.
 ## Alignment mod: axis value / 25, truncated (range -4..+4).

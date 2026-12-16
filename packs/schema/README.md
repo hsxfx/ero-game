@@ -66,10 +66,11 @@ Combat nodes take `on_victory`, `on_defeat` (add `injury: false` to skip the def
 
 Checks: `{skill | ability | save, dc, actor: pc|party_best|<id>, target: <npc for social bonuses>, advantage, group, passive, moral}`. A DC can be a number or an SRD name (`easy`, `medium`, `hard`...). Optional extras:
 
-- `contest: {opponent, skill | ability}`: an SRD contest against a pack character; the actor must beat the opponent's total, a tie goes to the opponent, and `dc` is ignored. Can't be combined with `save`, `group` or `passive`.
+- `contest: {opponent, skill | ability}`: a story contest against a pack character. The actor gets the +10 story floor; the opponent does not. The actor must beat the opponent's total, a tie goes to the opponent, and `dc` is ignored. A story natural 20 always wins; a story natural 1 always loses. Can't be combined with `save`, `group` or `passive`.
 - `advantage_if` / `disadvantage_if`: requirement lists; when all pass, the roll gets (dis)advantage, shown with `advantage_label` / `disadvantage_label`.
 - `stat_bonus: [stat, ...]`: ability ids add their modifier, `charm` adds the charm bonus (it is already part of every CHA check, so it isn't added twice there), other stats add stat/20 capped at ±3.
-- Crits (house rule): a natural 20 that succeeds uses `on_crit_success` and a natural 1 that fails uses `on_crit_failure`, when present; otherwise the normal outcome applies. A natural 20 never turns a miss into a success.
+- Story checks (house rule): scene skill checks, saves, group and passive checks add 剧情加值 +10, then compare to `dc`. Natural 1 always fails; natural 20 always succeeds. Combat attacks and in-fight saves stay SRD (no floor).
+- Crits (house rule): a natural 20 uses `on_crit_success` and a natural 1 uses `on_crit_failure`, when present; otherwise the normal outcome applies.
 
 Moral die config also takes `alignment_bias: false` (skip alignment/25) and `shifts: [{requires, shift, label}]` (added to the moral total when requires pass).
 

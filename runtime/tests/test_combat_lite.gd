@@ -85,6 +85,23 @@ func test_lite_pack_warns_on_fat_roster_and_boss() -> void:
 	ok(w.contains("ignores"), "boss/terrain ignored warning")
 
 
+func test_lite_attack_has_no_story_floor() -> void:
+	var d := Dice.new(1)
+	var cb := Combat.new(d)
+	cb.profile = Combat.PROFILE_LITE
+	var a := creature({"hp": 20, "attacks": [{"id": "sw", "name": "剑", "ability": "str", "damage": "1d8"}]})
+	var t := creature({"id": "m", "kind": "monster", "ac": 15, "hp": 40,
+		"attacks": [{"id": "claw", "damage": "1d4", "range": 5}]})
+	cb.setup([a], [t])
+	d.forced_d20 = [8]
+	var res := cb.resolve_attack(a, t, a.attacks[0])
+	# STR 14 (+2) + prof +2 = +4; 8+4=12 vs AC 15 misses. A story floor would hit.
+	ok(not res.hit, "lite attack is d20+mod vs AC, not a story check")
+	d.forced_d20 = [11]
+	res = cb.resolve_attack(a, t, a.attacks[0])
+	ok(res.hit, "11+4 meets AC 15")
+
+
 func test_lite_keeps_d20_hp_damage_initiative_log() -> void:
 	var ctx := new_state(2)
 	var s: GameState = ctx[0]
