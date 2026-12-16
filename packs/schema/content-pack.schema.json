@@ -1788,6 +1788,10 @@
     "text": {
      "type": "string"
     },
+    "hint": {
+     "type": "string",
+     "description": "Short outcome intro shown under the option (what taking it leads to). Runtime derives one if omitted."
+    },
     "requires": {
      "type": "array",
      "items": {

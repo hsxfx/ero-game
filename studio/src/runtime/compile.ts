@@ -542,9 +542,11 @@ class Compiler {
       effects = [{ kind: "flag", flag, value: true }, ...effects];
     }
     const tags = [...(c.path && c.path !== "neutral" ? [c.path] : []), ...(c.alignment ?? [])];
+    const hint = this.text(c.hint);
     const out: RtChoice = {
       id,
       text: this.text(c.text),
+      ...(hint ? { hint } : {}),
       ...(requires.length ? { requires } : {}),
       ...(requires.length && !c.show_locked ? { hidden_if_locked: true } : {}),
       ...(exclusive ? { exclusive } : {}),

@@ -166,6 +166,32 @@ static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
 	return b
 
 
+## Wrapping body copy that never ellipsizes. Parent must be a width-bounded column.
+static func wrap_label(text: String, size: int = 18, color: Color = TEXT) -> Label:
+	var l := label(text, size, color, true)
+	l.clip_text = false
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+
+## Button autowrap does not grow height on its own; measure the wrapped string.
+static func fit_wrap_button(b: Button, width: float) -> void:
+	b.clip_text = false
+	b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var font := b.get_theme_font("font")
+	var fs := b.get_theme_font_size("font_size")
+	if font == null:
+		b.custom_minimum_size.y = tap_h()
+		return
+	var inner := maxf(width - 32.0, 64.0)
+	var sz := font.get_multiline_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, inner, fs)
+	b.custom_minimum_size.y = maxf(tap_h(), sz.y + 18.0)
+
+
 ## Text and touch-target scale for phones and portrait windows. The project stretches with
 ## aspect "expand", so a portrait screen keeps a 1280-wide viewport and shrinks everything to
 ## roughly half size; panels that should stay readable multiply their sizes by this.

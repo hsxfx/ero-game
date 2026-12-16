@@ -90,6 +90,8 @@ export interface RtChoice {
   /** Required on intimate nodes: at least one accept, one refuse (with effects) and one alternate. */
   role?: ChoiceRole;
   text: string;
+  /** Short outcome intro shown under the option. */
+  hint?: string;
   requires?: RtReq[];
   hidden_if_locked?: boolean;
   locked_text?: string;
