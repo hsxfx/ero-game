@@ -287,7 +287,8 @@ func view() -> Dictionary:
 		if kind == "check" and (ch.check.has("moral") or ch.get("on_success", {}).has("moral_branches") or ch.get("on_failure", {}).has("moral_branches")):
 			kind = "check_moral"
 		choices.append({"index": i, "text": label, "enabled": enabled, "reason": reason, "kind": kind,
-			"check": ch.get("check", {}), "check_info": check_info, "role": str(ch.get("role", ""))})
+			"check": ch.get("check", {}), "check_info": check_info, "role": str(ch.get("role", "")),
+			"blurb": _choice_blurb(ch, kind)})
 		i += 1
 	var speaker := str(node.get("speaker", ""))
 	var presentation := str(node.get("presentation", "spoken" if speaker != "" else "narration"))
@@ -311,6 +312,7 @@ func view() -> Dictionary:
 		"last_check": last_check,
 		"alignment": state.alignment_name(),
 		"read": _read,
+		"needs_confirm": choices.size() > 1,
 	}
 
 
@@ -694,6 +696,129 @@ func _is_filler_choice(ch: Dictionary) -> bool:
 	if cid in ["_continue", "_roll", "_moral", "_shop", "_intermission", "enter_intermission"]:
 		return true
 	return deed_text(fmt(str(ch.get("text", "")))) in ["继续", "结束", "进入幕间", Intermission.ENTER_LABEL]
+
+
+## Short outcome intro: authored `hint`/`blurb`/`preview`/`outcome`, else derived.
+func _choice_blurb(ch: Dictionary, kind: String) -> String:
+	for k in ["hint", "blurb", "preview", "outcome"]:
+		var s := fmt(str(ch.get(k, ""))).strip_edges()
+		if s != "":
+			return _clip_blurb(s, 48)
+	if kind == "intermission" or str(ch.get("id", "")) in ["_intermission", "enter_intermission"]:
+		return "先歇一歇。整理行装、跟人说话，再上路。"
+	if kind == "shop" or str(ch.get("id", "")) == "_shop":
+		return "打开柜台，看看有什么能用的。"
+	if _is_filler_choice(ch):
+		var t := deed_text(fmt(str(ch.get("text", ""))))
+		if t == "继续":
+			return "沿眼前这条路接着走。"
+		if t == "结束":
+			return "这一章到此为止。"
+		return ""
+	var bits: PackedStringArray = []
+	var tag := _paren_tag(str(ch.get("text", "")))
+	if tag != "":
+		bits.append(tag)
+	match str(ch.get("role", "")):
+		"accept":
+			bits.append("答应她。")
+		"refuse":
+			bits.append("这一回先推开。")
+		"alternate":
+			bits.append("换个不碰人的走法。")
+	if ch.has("check"):
+		bits.append("先做一次%s。" % check_label(ch.check))
+	elif ch.has("moral") or ch.has("moral_branches"):
+		bits.append("掷道德骰，善恶灰三路。")
+	var cost := int(ch.get("stamina_cost", 0))
+	if cost > 0:
+		bits.append("要花 %d 点体力。" % cost)
+	var fx := _effect_blurb(ch.get("effects", []))
+	if fx != "":
+		bits.append(fx)
+	var dest := _dest_blurb(str(ch.get("next", "")))
+	if dest != "":
+		bits.append(dest)
+	return _clip_blurb(" ".join(bits), 48)
+
+
+func _paren_tag(text: String) -> String:
+	var colon := text.find("：")
+	var head := text if colon < 0 else text.substr(0, colon)
+	if not head.contains("选项"):
+		return ""
+	var a := head.find("（")
+	var b := head.find("）")
+	if a >= 0 and b > a:
+		return head.substr(a + 1, b - a - 1).strip_edges()
+	return ""
+
+
+func _dest_blurb(nid: String) -> String:
+	if nid == "" or state == null or state.pack == null:
+		return ""
+	var n := state.pack.node(nid)
+	if n.is_empty():
+		return ""
+	match str(n.get("type", "dialogue")):
+		"check":
+			var c: Dictionary = n.get("check", {})
+			var skill := str(c.get("skill", ""))
+			if skill != "":
+				return "接着要过一次%s检定。" % Zh.skill(skill)
+			if c.has("save"):
+				return "接着要过一次%s豁免。" % Zh.ability(str(c.save))
+			var ab := str(c.get("ability", ""))
+			if ab != "":
+				return "接着要过一次%s检定。" % Zh.ability(ab)
+			return "接着要过一次检定。"
+		"combat":
+			return "这一步会打起来。"
+		"intimate":
+			return "这一步会贴上去。"
+		"end":
+			return "这一章收束。"
+		"moral":
+			return "接着要掷道德骰。"
+	return ""
+
+
+func _effect_blurb(effects: Array) -> String:
+	var bits: PackedStringArray = []
+	for e in effects:
+		if typeof(e) != TYPE_DICTIONARY:
+			continue
+		match str(e.get("kind", "")):
+			"relationship":
+				var nm := str(state.pack.character(str(e.get("npc", ""))).get("name", ""))
+				var d := int(e.get("delta", 0))
+				if nm != "" and d != 0:
+					bits.append("%s好感%s" % [nm, "会升温" if d > 0 else "会冷下来"])
+			"stat":
+				var st := str(e.get("stat", ""))
+				var d2 := int(e.get("delta", 0))
+				if st == "stamina" and d2 != 0:
+					bits.append("体力%s" % ("会回一点" if d2 > 0 else "会耗一些"))
+				elif st == "charm" and d2 != 0:
+					bits.append("魅惑%s" % ("会升" if d2 > 0 else "会降"))
+			"gold":
+				bits.append("会花金币" if int(e.get("delta", 0)) < 0 else "会进账")
+			"recruit":
+				var who := str(state.pack.character(str(e.get("companion", ""))).get("name", ""))
+				if who != "":
+					bits.append("%s会入队" % who)
+			"alignment":
+				bits.append("善恶会偏一偏")
+			"reputation":
+				bits.append("名声会动")
+	return "，".join(bits)
+
+
+func _clip_blurb(s: String, n: int) -> String:
+	s = s.strip_edges()
+	if s.length() <= n:
+		return s
+	return s.substr(0, n).rstrip("，。；、 ") + "……"
 
 
 func _speaker_name() -> String:

@@ -240,6 +240,8 @@ func _clear_hud() -> void:
 	for p in _panels() + [journal]:
 		p.offset_top = maxf(float(p.get_meta("min_top")), bottom)
 	intermission.clear_hud()
+	if dialogue != null:
+		dialogue.hud_floor = bottom
 	_fit_world()
 
 

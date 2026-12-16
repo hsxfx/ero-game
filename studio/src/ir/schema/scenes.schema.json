@@ -83,6 +83,10 @@
         "text": {
           "$ref": "common.schema.json#/$defs/text"
         },
+        "hint": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Short outcome intro shown under the option."
+        },
         "requires": {
           "$ref": "common.schema.json#/$defs/condition"
         },

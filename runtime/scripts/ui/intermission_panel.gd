@@ -122,6 +122,8 @@ func clear_hud() -> void:
 	_margin.add_theme_constant_override("margin_top", top)
 	if _stage != null:
 		_stage.offset_top = top
+	if _mini != null:
+		_mini.hud_floor = float(top)
 	_apply_gutter()
 	_refresh_busts()
 

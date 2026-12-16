@@ -49,6 +49,9 @@ var _want := 0.0
 var _stage_before: Label
 var _stage_after: Label
 var _stage_mat: ShaderMaterial
+var _sheet: ChoiceSheet
+## Bottom of the top bar; branching choice overlay stays below it.
+var hud_floor := 80.0
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -111,7 +114,11 @@ func _init() -> void:
 	v.add_child(_stage_after)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
+	_sheet = ChoiceSheet.new()
+	_sheet.confirmed.connect(_choose)
+	_sheet.cancelled.connect(func(): pass)
 	gui_input.connect(_on_gui_input)
+	set_process_unhandled_input(true)
 	var st := _settings()
 	if st != null:
 		st.changed.connect(_on_settings_changed)
@@ -141,7 +148,11 @@ func _process(delta: float) -> void:
 	if not visible:
 		if _bust != null:
 			_bust.visible = false
+		if _sheet != null:
+			_sheet.visible = false
 		return
+	if _sheet != null:
+		_sheet.visible = (not paused) and (not suppressed) and _sheet.has_options()
 	if not paused:
 		_tick(delta)
 	if _settle <= 0:
@@ -149,6 +160,7 @@ func _process(delta: float) -> void:
 	_settle -= 1
 	_measure_text()
 	_reflow()
+	_place_sheet()
 
 
 func _is_narration(v: Dictionary) -> bool:
@@ -188,7 +200,10 @@ func _reflow() -> void:
 	if _stage_after.visible:
 		extra += _stage_after.get_combined_minimum_size().y + 2.0
 	var text_h: float = _text.custom_minimum_size.y + extra
-	var choice_h: float = _choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0
+	var sheet_open: bool = _sheet != null and _sheet.visible
+	var choice_h: float = 0.0 if sheet_open else (_choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0)
+	if not sheet_open:
+		_fit_in_box_choices()
 	var name_h: float = 26.0 if _plate.visible else 0.0
 	var use_avatar: bool = _portrait_box.visible
 	var body: float = maxf(_avatar_px(), text_h) if use_avatar else text_h
@@ -201,10 +216,15 @@ func _reflow() -> void:
 		cap_h = minf(260.0 * UiKit.text_scale(self), view_h * 0.34)
 	if use_avatar:
 		cap_h = maxf(cap_h, _avatar_px() + name_h + BOX_PAD + 36.0)
+	if sheet_open:
+		cap_h = minf(cap_h, 160.0 * UiKit.text_scale(self))
 	if embedded:
 		var host := get_parent() as Control
 		var room := host.size.y if host != null and host.size.y > 1.0 else view_h * 0.5
-		cap_h = maxf(cap_h, minf(maxf(room - 8.0, 92.0), view_h * 0.62))
+		if sheet_open:
+			cap_h = minf(cap_h, maxf(room * 0.36, 92.0))
+		else:
+			cap_h = maxf(cap_h, minf(maxf(room - 8.0, 92.0), view_h * 0.62))
 	want = clampf(want, 92.0, cap_h)
 	if embedded:
 		_reflow_embedded(want)
@@ -256,10 +276,16 @@ func bind(p_runner: SceneRunner, p_pack: ContentPack) -> void:
 			_bust.get_parent().remove_child(_bust)
 		get_parent().add_child(_bust)
 		get_parent().move_child(_bust, maxi(get_index(), 0))
+	if get_parent() != null and _sheet.get_parent() != get_parent():
+		if _sheet.get_parent() != null:
+			_sheet.get_parent().remove_child(_sheet)
+		get_parent().add_child(_sheet)
 
 
 func _on_node(v: Dictionary) -> void:
 	if suppressed:
+		if _sheet != null:
+			_sheet.hide_sheet()
 		return
 	visible = true
 	_render(v)
@@ -352,31 +378,37 @@ func _render(v: Dictionary) -> void:
 	_apply_font()
 	_start_reveal(v)
 	UiKit.clear(_choices)
-	for c in v.choices:
-		var idx: int = c.index
-		var label: String = str(c.text)
-		if not c.enabled:
-			label += "  — " + str(c.reason)
-		var b := UiKit.button(label, func(): _choose(v.choices.find(c)))
-		var kind := str(c.get("kind", ""))
-		var ic: Texture2D = UiKit.icon_texture(pack, "moral_die" if kind == "moral" else "d20") if kind != "" else null
-		if kind != "":
-			b.pressed.connect(func(): UiKit.ui_sfx("dice"))
-		if ic != null:
-			b.icon = ic
-			b.expand_icon = true
-			b.add_theme_constant_override("icon_max_width", 26)
-		b.disabled = not c.enabled
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.clip_text = false
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", _px(18))
-		_choices.add_child(b)
-	if _choices.get_child_count() > 0:
-		UiKit.focus_later(_choices.get_child(0) as Button)
+	if needs_confirm(v):
+		_sheet.present(v.choices, _px(18))
+	else:
+		_sheet.hide_sheet()
+		for c in v.choices:
+			var label: String = str(c.text)
+			if not c.enabled:
+				label += "  — " + str(c.reason)
+			var b := UiKit.button(label, func(): _choose(v.choices.find(c)))
+			var kind := str(c.get("kind", ""))
+			var ic: Texture2D = UiKit.icon_texture(pack, "moral_die" if kind == "moral" else "d20") if kind != "" else null
+			if kind != "":
+				b.pressed.connect(func(): UiKit.ui_sfx("dice"))
+			if ic != null:
+				b.icon = ic
+				b.expand_icon = true
+				b.add_theme_constant_override("icon_max_width", 26)
+			b.disabled = not c.enabled
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.clip_text = false
+			b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+			b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+			b.add_theme_font_size_override("font_size", _px(18))
+			_choices.add_child(b)
+		if _choices.get_child_count() > 0:
+			UiKit.focus_later(_choices.get_child(0) as Button)
 	_measure_text()
 	_reflow()
-	_settle = 0 if _headless_fast() else 4
+	_place_sheet()
+	var sheet_open: bool = _sheet != null and _sheet.visible
+	_settle = 4 if sheet_open or not _headless_fast() else 0
 
 
 func _has_stage(v: Dictionary) -> bool:
@@ -511,7 +543,76 @@ func _place_bust() -> void:
 
 func _choose(view_index: int) -> void:
 	_auto_t = -1.0
-	runner.choose(view_index)
+	if _sheet != null:
+		_sheet.hide_sheet()
+	if runner != null:
+		runner.choose(view_index)
+
+
+## More than one option: select, then 确定. 取消 clears the pick without committing.
+static func needs_confirm(v: Dictionary) -> bool:
+	return v.get("choices", []).size() > 1
+
+
+func select_option(i: int) -> void:
+	if _sheet != null:
+		_sheet.select_option(i)
+
+
+func cancel_selection() -> void:
+	if _sheet != null:
+		_sheet.cancel_selection()
+
+
+func confirm_selection() -> void:
+	if _sheet != null:
+		_sheet.confirm_selection()
+
+
+func awaiting_choice() -> bool:
+	return visible and _sheet != null and _sheet.visible
+
+
+func _fit_in_box_choices() -> void:
+	var w := _choices.size.x
+	if w < 16.0:
+		w = size.x - 48.0
+	for b in _choices.get_children():
+		if b is Button:
+			UiKit.fit_wrap_button(b as Button, w)
+
+
+func _place_sheet() -> void:
+	if _sheet == null or not _sheet.visible or not is_inside_tree():
+		return
+	var box := get_global_rect()
+	var top := hud_floor
+	if embedded:
+		var host := get_parent() as Control
+		if host != null:
+			top = maxf(top, host.global_position.y + 4.0)
+	_sheet.layout_in(box, top)
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not visible or paused or suppressed:
+		return
+	if not (e.is_action_pressed("interact") or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE)):
+		return
+	if revealing():
+		UiKit.ui_sfx("advance")
+		_finish_reveal()
+		get_viewport().set_input_as_handled()
+		return
+	if awaiting_choice():
+		if _sheet != null and _sheet.selected >= 0:
+			_sheet.confirm_selection()
+		get_viewport().set_input_as_handled()
+		return
+	if auto_eligible(_view) and runner != null and runner.active:
+		UiKit.ui_sfx("advance")
+		_choose(0)
+		get_viewport().set_input_as_handled()
 
 
 # --- reading settings --------------------------------------------------------------------------
@@ -618,6 +719,8 @@ func show_summary_then_hide() -> void:
 		return
 	var v := {"type": "dialogue", "speaker": "", "speaker_name": "", "text": "", "tags": [], "choices": []}
 	_render(v)
+	if _sheet != null:
+		_sheet.hide_sheet()
 	var b := UiKit.button("继续", func(): visible = false)
 	_choices.add_child(b)
 	UiKit.focus_later(b)

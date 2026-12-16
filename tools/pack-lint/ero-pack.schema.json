@@ -735,6 +735,10 @@
           "type": "string",
           "minLength": 1
         },
+        "hint": {
+          "type": "string",
+          "description": "Short outcome intro for the choice UI."
+        },
         "requires": {
           "type": "array",
           "items": {

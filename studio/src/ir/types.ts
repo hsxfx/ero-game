@@ -517,6 +517,8 @@ export interface ArtManifest {
 export interface Choice {
   id: Id;
   text: Text;
+  /** Short outcome intro for the choice UI; runtime derives one if omitted. */
+  hint?: Text;
   requires?: Condition;
   show_locked?: boolean;
   once?: boolean;
