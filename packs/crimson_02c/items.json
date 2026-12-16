@@ -14,7 +14,108 @@
    "id": "black_cloak",
    "name": "暗灰斗篷",
    "description": "黑市剪裁的厚斗篷，能挡雨夜和林雾。",
-   "value": 12
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.stealth",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_dark_door_dagger",
+   "name": "暗门短匕",
+   "description": "暗门货栈的私货。短刃，专戳肋下，抽出来没有声。",
+   "value": 38,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_pact_knife",
+   "name": "契血刃",
+   "description": "刃脊开槽。第一次握住，它会舔走你一滴血。恶途之人用起来最顺手。",
+   "value": 40,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -1
+    }
+   ],
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -3
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "locked_text": "只有走恶途的人握得稳。"
+  },
+  {
+   "id": "cr_vine_mail",
+   "name": "枯藤链甲",
+   "description": "细环缠着枯藤，贴身穿在外衣里也不显。",
+   "value": 42,
+   "tier": 2,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_emerald_pin",
+   "name": "翠廊胸针",
+   "description": "翡翠回廊裁下的叶形胸针。别在领口，说话时别人会多看你一眼。",
+   "value": 34,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.persuasion",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_shadow_dirk",
+   "name": "影刃短剑",
+   "description": "薇拉贴身那把。刃薄，抽出来没有声，专戳肋下。",
+   "value": 16,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
   }
  ]
 }

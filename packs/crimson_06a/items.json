@@ -11,22 +11,96 @@
    }
   },
   {
-   "id": "black_cloak",
-   "name": "暗灰斗篷",
-   "description": "黑市剪裁的厚斗篷，能挡雨夜和林雾。",
-   "value": 12
-  },
-  {
    "id": "silver_veil",
    "name": "银纱披巾",
    "description": "王庭暗柜里裁短的银纱，能挡圣坛的冷光。",
-   "value": 30
+   "value": 30,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ]
   },
   {
    "id": "red_ink_stick",
    "name": "暗红墨锭",
    "description": "新朝账房用的墨。盖印不糊，雨天也不化。",
    "value": 16
+  },
+  {
+   "id": "cr_crimson_blade",
+   "name": "暗红王刃",
+   "description": "新朝铸的王刃。刃脊是暗红的，出鞘时屋里的灯都会暗一寸。",
+   "value": 150,
+   "tier": 5,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "cr_new_god_plate",
+   "name": "新神板甲",
+   "description": "沉，但刀枪难入。胸口没有徽，只有一块空位，等着新神自己去填。",
+   "value": 165,
+   "tier": 5,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 4
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "cr_unthroned_signet",
+   "name": "无冕印戒",
+   "description": "没有王名的印戒。戴着仍有人让路，挨打前戒面会发烫。",
+   "value": 140,
+   "tier": 5,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_mask_rapier",
+   "name": "假面刺剑",
+   "description": "白银面具底下藏的细剑。出手很快，护手是半张银面。",
+   "value": 110,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 3
+    },
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
   }
  ]
 }

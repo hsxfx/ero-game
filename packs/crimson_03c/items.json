@@ -1,3 +1,145 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "cr_inquest_knife",
+   "name": "审讯刀",
+   "description": "审讯室墙上取下的薄刀。恶途之人握着，话还没问，手已经快了。",
+   "value": 64,
+   "tier": 3,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": -1
+    }
+   ],
+   "on_equip": [
+    {
+     "kind": "alignment",
+     "axis": "good_evil",
+     "delta": -3
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "evil"
+    }
+   ],
+   "aligned": "evil",
+   "locked_text": "只有走恶途的人握得稳。"
+  },
+  {
+   "id": "cr_vow_mace",
+   "name": "誓约钉锤",
+   "description": "锤头浸过圣水，敲在不洁之物身上会嘶嘶冒烟。只有心向善途的人握得住。",
+   "value": 64,
+   "tier": 3,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 2
+    },
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_iron_mail",
+   "name": "铁鸦链甲",
+   "description": "黑环链甲，雨夜也不锈。贴身穿，刀枪要费点劲。",
+   "value": 62,
+   "tier": 3,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_seal_shield",
+   "name": "火漆盾",
+   "description": "钱庄私用的小盾，盾面盖着黑火漆。举起来很安心，转身稍慢。",
+   "value": 54,
+   "tier": 3,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "initiative",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "cr_bank_signet",
+   "name": "钱庄印戒",
+   "description": "铁鸦钱庄的印戒。戴上过门岗少被拦，挨打前戒面会微微发凉。",
+   "value": 55,
+   "tier": 3,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_iron_raven_blade",
+   "name": "铁鸦战刃",
+   "description": "首府禁卫的制式刀。护手铸成铁鸦，砍下去有分量。",
+   "value": 58,
+   "tier": 3,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 2
+    }
+   ]
+  }
+ ]
 }

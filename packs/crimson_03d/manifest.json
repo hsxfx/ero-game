@@ -24,6 +24,16 @@
    "vera"
   ],
   "inventory": {},
+  "equipment": {
+   "pc_default": {
+    "weapon": "cr_iron_raven_blade",
+    "armor": "cr_iron_mail",
+    "accessory_1": "cr_bank_signet"
+   },
+   "vera": {
+    "weapon": "cr_inquest_knife"
+   }
+  },
   "gold": 20,
   "flags": {
    "FLAG_COUNCIL_PURGE": false,
@@ -144,6 +154,7 @@
   "chapters.json",
   "nodes.json",
   "encounters.json",
-  "items.json"
+  "items.json",
+  "shops.json"
  ]
 }

@@ -24,6 +24,16 @@
    "vera"
   ],
   "inventory": {},
+  "equipment": {
+   "pc_default": {
+    "weapon": "cr_ash_longsword",
+    "armor": "cr_travel_jack",
+    "accessory_1": "cr_ashgold_token"
+   },
+   "vera": {
+    "weapon": "cr_shadow_dirk"
+   }
+  },
   "gold": 20,
   "flags": {
    "FLAG_COUNCIL_PURGE": false,

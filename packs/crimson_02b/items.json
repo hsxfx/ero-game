@@ -1,3 +1,122 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "cr_vine_mail",
+   "name": "枯藤链甲",
+   "description": "细环缠着枯藤，贴身穿在外衣里也不显。",
+   "value": 42,
+   "tier": 2,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_moss_charm",
+   "name": "圣苔护符",
+   "description": "静室石缝里抠出的一撮圣苔，贴着心口。善途之人戴着，刀锋会偏开一寸。",
+   "value": 36,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    },
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_saint_beads",
+   "name": "圣辉念珠",
+   "description": "教廷边上摸来的木珠，每一颗都被祈祷焐热过。只有心向善途的人握得住。",
+   "value": 32,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.wis",
+     "value": 2
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_emerald_pin",
+   "name": "翠廊胸针",
+   "description": "翡翠回廊裁下的叶形胸针。别在领口，说话时别人会多看你一眼。",
+   "value": 34,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.persuasion",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_ashgold_saber",
+   "name": "灰金军刀",
+   "description": "同盟私铸的军刀，握把缠着黑布。挥起来像手臂长了一截。",
+   "value": 36,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    },
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_shadow_dirk",
+   "name": "影刃短剑",
+   "description": "薇拉贴身那把。刃薄，抽出来没有声，专戳肋下。",
+   "value": 16,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
+  }
+ ]
 }

@@ -14,13 +14,111 @@
    "id": "black_cloak",
    "name": "暗灰斗篷",
    "description": "黑市剪裁的厚斗篷，能挡雨夜和林雾。",
-   "value": 12
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.stealth",
+     "value": 1
+    }
+   ]
   },
   {
    "id": "silver_veil",
    "name": "银纱披巾",
    "description": "王庭暗柜里裁短的银纱，能挡圣坛的冷光。",
-   "value": 30
+   "value": 30,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_silver_blade",
+   "name": "银冠礼剑",
+   "description": "王庭仪仗剑。刃薄，夜里也泛着冷光，挥起来极匀。",
+   "value": 88,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_court_mail",
+   "name": "王庭半甲",
+   "description": "银冠半身甲，胸口刻着银冠。沉，但刀枪难入。",
+   "value": 96,
+   "tier": 4,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 3
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "cr_veil_brooch",
+   "name": "银纱胸针",
+   "description": "银纱收成的胸针。圣坛的冷光打上来会滑开。",
+   "value": 80,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_seal_shield",
+   "name": "火漆盾",
+   "description": "钱庄私用的小盾，盾面盖着黑火漆。举起来很安心，转身稍慢。",
+   "value": 54,
+   "tier": 3,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 2
+    },
+    {
+     "key": "initiative",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "cr_dark_door_dagger",
+   "name": "暗门短匕",
+   "description": "暗门货栈的私货。短刃，专戳肋下，抽出来没有声。",
+   "value": 38,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    }
+   ]
   }
  ]
 }

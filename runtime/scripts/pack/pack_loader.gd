@@ -8,6 +8,8 @@ extends RefCounted
 
 const PLACEHOLDER_PATH := "res://packs/placeholder"
 const COLLECTIONS := ["characters", "chapters", "nodes", "encounters", "items", "rules_entries", "factions", "classes", "shops"]
+## 暗红王座 is 18 packs. Item/journal parent walks must cover the whole campaign (audio already uses 24).
+const CHAIN_WALK_DEPTH := 24
 
 
 static func load_pack(path: String) -> Dictionary:
@@ -72,7 +74,7 @@ static func _load_audio(pack_dir: String, manifest: Dictionary, depth: int = 0) 
 static func _chain_chapters(pack_dir: String, manifest: Dictionary, depth: int = 0) -> Array:
 	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
 	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
-	if from_pack == "" or depth >= 8 or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+	if from_pack == "" or depth >= CHAIN_WALK_DEPTH or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
 		return []
 	var pm = JSON.parse_string(FileAccess.get_file_as_string(parent_dir.path_join("manifest.json")))
 	if not pm is Dictionary:
@@ -96,7 +98,7 @@ static func _chain_chapters(pack_dir: String, manifest: Dictionary, depth: int =
 static func _parent_items(pack_dir: String, manifest: Dictionary, depth: int = 0) -> Array:
 	var from_pack := str(manifest.get("start", {}).get("carry", {}).get("from_pack", ""))
 	var parent_dir := pack_dir.get_base_dir().path_join(from_pack)
-	if from_pack == "" or depth >= 8 or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
+	if from_pack == "" or depth >= CHAIN_WALK_DEPTH or not FileAccess.file_exists(parent_dir.path_join("manifest.json")):
 		return []
 	var pm := manifest_at(parent_dir)
 	var out: Array = pm.get("items", []).duplicate()

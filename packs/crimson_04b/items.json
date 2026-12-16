@@ -1,3 +1,134 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "potion_healing",
+   "name": "治疗药水",
+   "description": "一口饮尽，恢复 2d4+2 点生命值。",
+   "value": 50,
+   "use": {
+    "heal": "2d4+2",
+    "action": "action"
+   }
+  },
+  {
+   "id": "cr_altar_brand",
+   "name": "圣坛烙剑",
+   "description": "剑身里封着一缕圣坛的光。出鞘时连影子都退开半步。",
+   "value": 105,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 3
+    },
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_silver_blade",
+   "name": "银冠礼剑",
+   "description": "王庭仪仗剑。刃薄，夜里也泛着冷光，挥起来极匀。",
+   "value": 88,
+   "tier": 4,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    },
+    {
+     "key": "damage",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "cr_court_mail",
+   "name": "王庭半甲",
+   "description": "银冠半身甲，胸口刻着银冠。沉，但刀枪难入。",
+   "value": 96,
+   "tier": 4,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 3
+    },
+    {
+     "key": "skill.stealth",
+     "mode": "dis"
+    }
+   ]
+  },
+  {
+   "id": "cr_veil_brooch",
+   "name": "银纱胸针",
+   "description": "银纱收成的胸针。圣坛的冷光打上来会滑开。",
+   "value": 80,
+   "tier": 4,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "save.all",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_moss_charm",
+   "name": "圣苔护符",
+   "description": "静室石缝里抠出的一撮圣苔，贴着心口。善途之人戴着，刀锋会偏开一寸。",
+   "value": 36,
+   "tier": 2,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    },
+    {
+     "key": "save.wis",
+     "value": 1
+    }
+   ],
+   "equip_requires": [
+    {
+     "kind": "track",
+     "track": "good"
+    }
+   ],
+   "aligned": "good",
+   "locked_text": "只有心向善途的人拿得住。"
+  },
+  {
+   "id": "cr_dark_door_dagger",
+   "name": "暗门短匕",
+   "description": "暗门货栈的私货。短刃，专戳肋下，抽出来没有声。",
+   "value": 38,
+   "tier": 2,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 2
+    }
+   ]
+  }
+ ]
 }

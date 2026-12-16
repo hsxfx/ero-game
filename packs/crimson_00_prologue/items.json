@@ -14,7 +14,85 @@
    "id": "black_cloak",
    "name": "暗灰斗篷",
    "description": "黑市剪裁的厚斗篷，能挡灰桦镇的冷雨。",
-   "value": 12
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "skill.stealth",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ash_longsword",
+   "name": "灰桦长剑",
+   "description": "北境铁匠随手锻的长剑，刃口还留着打磨的纹。巴伦出门时就挎着它。",
+   "value": 18,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "damage",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_travel_jack",
+   "name": "行路絮甲",
+   "description": "三层麻布夹着旧棉，挡得住官道上的钝击，也挡得住灰桦的冷雨。",
+   "value": 16,
+   "tier": 1,
+   "slot": "armor",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_shadow_dirk",
+   "name": "影刃短剑",
+   "description": "薇拉贴身那把。刃薄，抽出来没有声，专戳肋下。",
+   "value": 16,
+   "tier": 1,
+   "slot": "weapon",
+   "mods": [
+    {
+     "key": "attack",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ash_buckler",
+   "name": "灰木圆盾",
+   "description": "灰桦木钉成的小圆盾，边缘包了一圈废铁。举起来能挡一刀。",
+   "value": 14,
+   "tier": 1,
+   "slot": "shield",
+   "mods": [
+    {
+     "key": "ac",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "cr_ashgold_token",
+   "name": "灰金铜徽",
+   "description": "博林账桌上摸来的旧铜徽。挂在腰间走夜路，脚步会先别人半拍。",
+   "value": 12,
+   "tier": 1,
+   "slot": "accessory",
+   "mods": [
+    {
+     "key": "initiative",
+     "value": 1
+    }
+   ]
   }
  ]
 }
