@@ -45,6 +45,8 @@ func _init(p_state: GameState, p_dice: Dice) -> void:
 const MAX_SWITCH_CHAIN := 32
 const MAX_STAGE_SKIP := 16
 var _switch_depth := 0
+## Speech glued from importer hard-cuts / leftover paren pages sitting after this node.
+var _reading := {"text": "", "last_id": "", "skip": []}
 
 
 func start(node_id: String) -> void:
@@ -56,7 +58,7 @@ func start(node_id: String) -> void:
 ## Re-shows the node a save was taken on. Its effects are already in the saved state, so they are
 ## not applied again. Returns false (scene not resumed) for unknown or switch nodes.
 func resume(node_id: String) -> bool:
-	node_id = _absorb_stage(node_id)
+	node_id = _absorb_reading(node_id)
 	var n := state.pack.node(node_id)
 	if n.is_empty() or str(n.get("type", "dialogue")) == "switch":
 		state.node_id = ""
@@ -65,6 +67,8 @@ func resume(node_id: String) -> bool:
 	node = n
 	state.node_id = node_id
 	_read = true
+	_reading = AdvReading.bundle(state.pack, node_id, Callable(self, "fmt"))
+	_mark_reading_seen()
 	node_changed.emit(view())
 	if str(n.get("type", "")) == "combat":
 		combat_requested.emit(str(n.encounter), n)
@@ -88,7 +92,7 @@ func _enter(node_id: String) -> void:
 	if node_id == "":
 		_finish("map")
 		return
-	node_id = _absorb_stage(node_id)
+	node_id = _absorb_reading(node_id)
 	node = state.pack.node(node_id)
 	if node.is_empty():
 		push_warning("Missing node %s" % node_id)
@@ -97,6 +101,8 @@ func _enter(node_id: String) -> void:
 	state.node_id = node_id
 	_read = state.seen_nodes.has(node_id) or read_log.has(node_id)
 	state.seen_nodes[node_id] = true
+	_reading = AdvReading.bundle(state.pack, node_id, Callable(self, "fmt"))
+	_mark_reading_seen()
 	state.mark_rules(node.get("rules_refs", []))
 	var lines := Effects.apply_all(state, node.get("effects", []), dice)
 	if not lines.is_empty():
@@ -306,7 +312,7 @@ func view() -> Dictionary:
 		"portrait": node.get("portrait", (state.pack.character_art_id(speaker, "portrait", "blush" if str(node.get("type", "")) == "intimate" else "")) if speaker != "" else ""),
 		"bust": state.pack.character_art_id(speaker, "bust") if speaker != "" else "",
 		"background": node.get("background", ""),
-		"text": fmt(str(node.get("text", ""))) + wrap_suffix(node.get("wrap", {})), "choices": choices,
+		"text": _reading_text() + wrap_suffix(node.get("wrap", {})), "choices": choices,
 		"stage_before": stages.before, "stage_after": stages.after,
 		"tags": node.get("tags", []), "participants": node.get("participants", []),
 		"last_check": last_check,
@@ -316,14 +322,18 @@ func view() -> Dictionary:
 	}
 
 
-## Jump past short 动作/旁白 that will render inside an adjacent spoken box.
-func _absorb_stage(node_id: String) -> String:
+## Jump past short 动作/旁白 that will render inside an adjacent spoken box,
+## and leftover pages that are only a parenthesis or a dangling punct after a hard cut.
+func _absorb_reading(node_id: String) -> String:
 	if state.pack == null:
 		return node_id
 	var id := node_id
 	for _i in MAX_STAGE_SKIP:
 		var n := state.pack.node(id)
-		if n.is_empty() or not StageDirections.should_skip(state.pack, n):
+		if n.is_empty():
+			return id
+		var skip := StageDirections.should_skip(state.pack, n) or AdvReading.is_orphan_node(n)
+		if not skip:
 			return id
 		var nxt := str(n.get("next", ""))
 		if nxt == "" or nxt == id:
@@ -331,6 +341,28 @@ func _absorb_stage(node_id: String) -> String:
 		state.seen_nodes[id] = true
 		id = nxt
 	return id
+
+
+func _mark_reading_seen() -> void:
+	for sid in _reading.get("skip", []):
+		state.seen_nodes[str(sid)] = true
+
+
+func _reading_text() -> String:
+	if str(_reading.get("last_id", "")) != "":
+		return str(_reading.get("text", ""))
+	return AdvReading.clean(fmt(str(node.get("text", ""))))
+
+
+## Continue choices point at node.next, which may be a glued tail. Jump to after the bundle.
+func _after_reading(nxt: String) -> String:
+	var last := str(_reading.get("last_id", ""))
+	var here := str(node.get("id", ""))
+	if last == "" or last == here:
+		return nxt
+	if nxt != str(node.get("next", "")):
+		return nxt
+	return str(state.pack.node(last).get("next", nxt))
 
 
 ## Formats the chapter-end wrap contract for the dialogue box: recap, closed/continuing beats, handoff.
@@ -652,7 +684,7 @@ func choose(view_index: int) -> Dictionary:
 	if str(node.get("type", "")) == "end" and nxt == "":
 		_finish("chapter_end")
 	else:
-		_enter(nxt)
+		_enter(_after_reading(nxt))
 	return {"lines": lines, "check": result}
 
 
@@ -827,7 +859,7 @@ func _speaker_name() -> String:
 
 
 func _log_enter() -> void:
-	var text := fmt(str(node.get("text", ""))).strip_edges()
+	var text := _reading_text().strip_edges()
 	if state.pack != null and str(node.get("presentation", "spoken" if str(node.get("speaker", "")) != "" else "narration")) == "spoken":
 		var stages: Dictionary = StageDirections.collect(state.pack.nodes, str(node.get("id", "")))
 		var bits: PackedStringArray = []

@@ -14,6 +14,8 @@ import re
 
 SPOKEN_MAX = 72
 NARRATION_MAX = 90
+STAGE_KEEP = 96
+PUNCT_ONLY = re.compile(r"^[\s。！？…’”」\"')）】\]]+$")
 
 SPEAKER = re.compile(r"^(.{1,36}?)（([^）]{0,240})）[：:]\s*(.*)$")
 SPEAKER2 = re.compile(r"^([^\s：:]{1,24})[：:]\s*(.*)$")
@@ -126,9 +128,28 @@ def split_len(text: str, limit: int) -> list[str]:
         if len(p) <= limit:
             out.append(p)
         else:
-            for i in range(0, len(p), limit):
-                out.append(p[i : i + limit])
-    return out
+            i = 0
+            while i < len(p):
+                rest = p[i:]
+                if len(rest) <= limit:
+                    out.append(rest)
+                    break
+                window = rest[:limit]
+                cut = -1
+                for ch in "，、；： ":
+                    cut = max(cut, window.rfind(ch))
+                if cut < limit // 3:
+                    cut = limit - 1
+                out.append(rest[: cut + 1])
+                i += cut + 1
+    merged: list[str] = []
+    for p in out:
+        if PUNCT_ONLY.match(p) or p.strip() in ("（", "）", "(", ")"):
+            if merged:
+                merged[-1] += p
+            continue
+        merged.append(p)
+    return [m for m in merged if m.strip()]
 
 
 def is_title_card(s: str) -> bool:
@@ -164,8 +185,12 @@ def beats_from_speaker(name: str, stage: str, rest: str, follow: list[str]) -> l
     sid = speaker_id(name)
     out: list[dict] = []
     if stage.strip():
-        for chunk in split_len(f"（{stage.strip()}）", NARRATION_MAX):
-            out.append({"presentation": "narration", "speaker": None, "text": chunk})
+        inner = stage.strip()
+        if len(inner) <= STAGE_KEEP:
+            out.append({"presentation": "narration", "speaker": None, "text": f"（{inner}）"})
+        else:
+            for chunk in split_len(inner, NARRATION_MAX):
+                out.append({"presentation": "narration", "speaker": None, "text": chunk})
     bits = [rest] + follow
     spoken_buf = ""
     narr_buf = ""

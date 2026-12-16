@@ -4,6 +4,7 @@ from beats import (
     beats_from_speaker,
     parse_speaker_line,
     speaker_id,
+    split_len,
 )
 
 
@@ -50,6 +51,33 @@ def test_long_quote_splits_on_sentence():
     assert all(b["presentation"] == "spoken" for b in beats)
     assert len(beats) >= 2
     assert all(len(b["text"]) <= 72 for b in beats)
+    assert all(b["text"].strip() not in ("？", "”", "）") for b in beats)
+
+
+def test_split_does_not_orphan_parens_or_punct():
+    long = "（" + "啊" * 40 + "。" + "吧" * 40 + "。）"
+    parts = split_len(long, 90)
+    assert parts
+    assert all(p.strip() not in ("）", "（", "？", "”") for p in parts)
+    hard = "再说了，这批货是副执事大人点名要亲自过眼的‘紧俏货’，老霍克那张大嘴巴喝高了什么都往外秃噜，哪有你这种全镇没一个熟人、死了都没人问津的死胖子安全？"
+    quoted = "“" + hard + "”"
+    bits = split_len(quoted, 72)
+    assert bits
+    assert all(b.strip() not in ("？", "”", "“") for b in bits)
+    assert not any(AdvReading_orphan(b) for b in bits)
+
+
+def AdvReading_orphan(p: str) -> bool:
+    t = p.strip()
+    return t in ("）", "（", "？", "”", "！")
+
+
+def test_long_stage_is_not_wrapped_then_split():
+    stage = "城门洞外铁靴踩碎水洼的声音由远及近。" * 4
+    beats = beats_from_speaker("马库斯", stage, "", [])
+    assert all(b["presentation"] == "narration" for b in beats)
+    assert not any(b["text"].strip() in ("）", "（") for b in beats)
+    assert not any(b["text"].startswith("（") and not b["text"].endswith("）") for b in beats)
 
 
 if __name__ == "__main__":
@@ -58,4 +86,6 @@ if __name__ == "__main__":
     test_orphan_quote_keeps_last_speaker()
     test_scene_paren_is_narration()
     test_long_quote_splits_on_sentence()
+    test_split_does_not_orphan_parens_or_punct()
+    test_long_stage_is_not_wrapped_then_split()
     print("beats_test OK")

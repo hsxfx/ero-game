@@ -55,6 +55,7 @@ func _run() -> void:
 		var narr := false
 		var staged := false
 		var busted := false
+		var named := false
 		var steps := 0
 		while game.runner != null and game.runner.active and steps < 40:
 			steps += 1
@@ -66,6 +67,19 @@ func _run() -> void:
 				_shot(vp, out_dir, "%dx%d_spoken" % [sz.x, sz.y])
 				spoken = true
 				shots += 1
+			if pres == "spoken" and not named:
+				await _settle(main)
+				var d: DialoguePanel = main.dialogue
+				if d != null and str(d._text.text).contains("[url="):
+					_shot(vp, out_dir, "%dx%d_names" % [sz.x, sz.y])
+					named = true
+					shots += 1
+					d.show_intro("place:灰桦镇")
+					await _frames(6)
+					_shot(vp, out_dir, "%dx%d_lexicon" % [sz.x, sz.y])
+					shots += 1
+					d.hide_intro()
+					await _frames(2)
 			if pres == "spoken" and has_stage and not staged:
 				await _settle(main)
 				_shot(vp, out_dir, "%dx%d_stage-direction" % [sz.x, sz.y])
@@ -83,7 +97,7 @@ func _run() -> void:
 				_shot(vp, out_dir, "%dx%d_narration" % [sz.x, sz.y])
 				narr = true
 				shots += 1
-			if spoken and narr and staged and busted:
+			if spoken and narr and staged and busted and named:
 				break
 			var pick := 0
 			for i in v.choices.size():
@@ -92,8 +106,8 @@ func _run() -> void:
 					break
 			game.runner.choose(pick)
 			await _frames(2)
-		if not spoken or not narr or not staged or not busted:
-			print("CAPTURE WARN %dx%d spoken=%s narr=%s staged=%s bust=%s" % [sz.x, sz.y, spoken, narr, staged, busted])
+		if not spoken or not narr or not staged or not busted or not named:
+			print("CAPTURE WARN %dx%d spoken=%s narr=%s staged=%s bust=%s named=%s" % [sz.x, sz.y, spoken, narr, staged, busted, named])
 		game.runner.start("s_0456")
 		await _settle(main)
 		_shot(vp, out_dir, "%dx%d_stage-bust-vera" % [sz.x, sz.y])

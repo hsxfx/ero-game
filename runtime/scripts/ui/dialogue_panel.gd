@@ -46,12 +46,19 @@ var _bust_fill_key := ""
 var _mode := "spoken"
 var _settle := 0
 var _want := 0.0
-var _stage_before: Label
-var _stage_after: Label
+var _stage_before: RichTextLabel
+var _stage_after: RichTextLabel
 var _stage_mat: ShaderMaterial
 var _sheet: ChoiceSheet
 ## Bottom of the top bar; branching choice overlay stays below it.
 var hud_floor := 80.0
+var _gap_before: Control
+var _gap_after: Control
+var _lex: PanelContainer
+var _lex_title: Label
+var _lex_body: Label
+var _clicked_meta := false
+var _side := 0.28
 
 ## Node types whose lone 继续 may be taken automatically (never intimate, combat, checks or endings).
 const AUTO_TYPES := ["dialogue", "rest"]
@@ -109,14 +116,22 @@ func _init() -> void:
 	_stage_mat = _make_stage_mat()
 	_stage_before = _make_stage_label()
 	_stage_after = _make_stage_label()
+	_gap_before = _make_gap()
+	_gap_after = _make_gap()
 	v.add_child(_stage_before)
+	v.add_child(_gap_before)
 	v.add_child(_text)
+	v.add_child(_gap_after)
 	v.add_child(_stage_after)
 	_choices = UiKit.vbox(4)
 	v.add_child(_choices)
 	_sheet = ChoiceSheet.new()
 	_sheet.confirmed.connect(_choose)
 	_sheet.cancelled.connect(func(): pass)
+	_text.meta_underlined = false
+	_text.meta_clicked.connect(_on_meta)
+	_text.gui_input.connect(_on_text_gui_input)
+	_make_lex()
 	gui_input.connect(_on_gui_input)
 	set_process_unhandled_input(true)
 	var st := _settings()
@@ -150,9 +165,13 @@ func _process(delta: float) -> void:
 			_bust.visible = false
 		if _sheet != null:
 			_sheet.visible = false
+		if _lex != null:
+			_lex.visible = false
 		return
 	if _sheet != null:
 		_sheet.visible = (not paused) and (not suppressed) and _sheet.has_options()
+	if paused and _lex != null and _lex.visible:
+		hide_intro()
 	if not paused:
 		_tick(delta)
 	if _settle <= 0:
@@ -196,9 +215,13 @@ func _reflow() -> void:
 	if _results.visible:
 		extra += float(_results.get_content_height()) + 4.0
 	if _stage_before.visible:
-		extra += _stage_before.get_combined_minimum_size().y + 2.0
+		extra += float(_stage_before.get_content_height()) + 2.0
+	if _gap_before.visible:
+		extra += _gap_before.custom_minimum_size.y
+	if _gap_after.visible:
+		extra += _gap_after.custom_minimum_size.y
 	if _stage_after.visible:
-		extra += _stage_after.get_combined_minimum_size().y + 2.0
+		extra += float(_stage_after.get_content_height()) + 2.0
 	var text_h: float = _text.custom_minimum_size.y + extra
 	var sheet_open: bool = _sheet != null and _sheet.visible
 	var choice_h: float = 0.0 if sheet_open else (_choices.get_combined_minimum_size().y if _choices.get_child_count() > 0 else 0.0)
@@ -311,6 +334,7 @@ func _fmt_line(l: String) -> String:
 
 
 func _render(v: Dictionary) -> void:
+	hide_intro()
 	UiKit.clear(_portrait_box)
 	_mode = "narration" if _is_narration(v) else "spoken"
 	var speaker := str(v.get("speaker", "")) if _mode == "spoken" else ""
@@ -364,7 +388,7 @@ func _render(v: Dictionary) -> void:
 		_results.append_text(_fmt_line(l) + ("\n" if i < _pending_lines.size() - 1 else ""))
 	_results.visible = not _pending_lines.is_empty()
 	_pending_lines.clear()
-	var speech := str(v.get("text", ""))
+	var speech := AdvReading.colorize(str(v.get("text", "")), pack)
 	_bind_stage(v)
 	# Unframed ADV: keep the speaker name in the text column (label) and in-flow so it cannot clip away.
 	# When 动作 sits in this box, the name stays on the plate so the slanted lines stay aligned.
@@ -383,6 +407,8 @@ func _render(v: Dictionary) -> void:
 	else:
 		_sheet.hide_sheet()
 		for c in v.choices:
+			if _hides_continue(v) and _is_continue_choice(c):
+				continue
 			var label: String = str(c.text)
 			if not c.enabled:
 				label += "  — " + str(c.reason)
@@ -422,14 +448,17 @@ func _make_stage_mat() -> ShaderMaterial:
 	return mat
 
 
-func _make_stage_label() -> Label:
-	var l := UiKit.label("", 16, STAGE_COLOR, true)
+func _make_stage_label() -> RichTextLabel:
+	var l := UiKit.rich()
 	l.visible = false
-	l.clip_text = false
+	l.fit_content = true
+	l.scroll_active = false
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.material = _stage_mat
-	l.add_theme_constant_override("line_spacing", 2)
+	l.meta_underlined = false
+	l.meta_clicked.connect(_on_meta)
+	l.gui_input.connect(_on_text_gui_input)
 	return l
 
 
@@ -437,13 +466,20 @@ func _make_stage_label() -> Label:
 func _bind_stage(v: Dictionary) -> void:
 	var before: Array = v.get("stage_before", []) if _mode == "spoken" else []
 	var after: Array = v.get("stage_after", []) if _mode == "spoken" else []
-	_stage_before.text = "\n".join(PackedStringArray(before))
-	_stage_after.text = "\n".join(PackedStringArray(after))
-	_stage_before.visible = _stage_before.text != ""
-	_stage_after.visible = _stage_after.text != ""
+	var before_txt := AdvReading.colorize("\n".join(PackedStringArray(before)), pack)
+	var after_txt := AdvReading.colorize("\n".join(PackedStringArray(after)), pack)
+	_stage_before.add_theme_color_override("default_color", STAGE_COLOR)
+	_stage_after.add_theme_color_override("default_color", STAGE_COLOR)
+	_stage_before.text = before_txt
+	_stage_after.text = after_txt
+	_stage_before.visible = before_txt != ""
+	_stage_after.visible = after_txt != ""
+	var speech_on := str(v.get("text", "")).strip_edges() != ""
+	_gap_before.visible = _stage_before.visible and speech_on
+	_gap_after.visible = _stage_after.visible and speech_on
 	var px := _px(16)
-	_stage_before.add_theme_font_size_override("font_size", px)
-	_stage_after.add_theme_font_size_override("font_size", px)
+	UiKit.rich_font_size(_stage_before, px)
+	UiKit.rich_font_size(_stage_after, px)
 
 
 ## With a framed kit the speaker row is pulled out of the content area onto the frame's name
@@ -594,27 +630,6 @@ func _place_sheet() -> void:
 	_sheet.layout_in(box, top)
 
 
-func _unhandled_input(e: InputEvent) -> void:
-	if not visible or paused or suppressed:
-		return
-	if not (e.is_action_pressed("interact") or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE)):
-		return
-	if revealing():
-		UiKit.ui_sfx("advance")
-		_finish_reveal()
-		get_viewport().set_input_as_handled()
-		return
-	if awaiting_choice():
-		if _sheet != null and _sheet.selected >= 0:
-			_sheet.confirm_selection()
-		get_viewport().set_input_as_handled()
-		return
-	if auto_eligible(_view) and runner != null and runner.active:
-		UiKit.ui_sfx("advance")
-		_choose(0)
-		get_viewport().set_input_as_handled()
-
-
 # --- reading settings --------------------------------------------------------------------------
 
 func _settings() -> Node:
@@ -635,8 +650,8 @@ func _apply_font() -> void:
 	UiKit.rich_font_size(_results, _px(16))
 	_speaker.add_theme_font_size_override("font_size", _px(20))
 	var stage_px := _px(16)
-	_stage_before.add_theme_font_size_override("font_size", stage_px)
-	_stage_after.add_theme_font_size_override("font_size", stage_px)
+	UiKit.rich_font_size(_stage_before, stage_px)
+	UiKit.rich_font_size(_stage_after, stage_px)
 	for b in _choices.get_children():
 		if b is Button:
 			b.add_theme_font_size_override("font_size", _px(18))
@@ -705,11 +720,197 @@ func _tick(delta: float) -> void:
 
 
 func _on_gui_input(e: InputEvent) -> void:
-	var tap: bool = (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed)
-	if tap and revealing():
+	if not _is_tap(e):
+		return
+	if revealing():
 		UiKit.ui_sfx("advance")
 		_finish_reveal()
 		accept_event()
+		return
+	if _lex != null and _lex.visible:
+		hide_intro()
+		accept_event()
+		return
+	if awaiting_choice():
+		return
+	if page_turnable(_view):
+		_page_turn()
+		accept_event()
+
+
+func _on_text_gui_input(e: InputEvent) -> void:
+	if not _is_tap(e):
+		return
+	if revealing():
+		UiKit.ui_sfx("advance")
+		_finish_reveal()
+		accept_event()
+		return
+	_clicked_meta = false
+	_advance_unless_meta.call_deferred()
+	accept_event()
+
+
+func _advance_unless_meta() -> void:
+	if _clicked_meta or paused or not visible:
+		_clicked_meta = false
+		return
+	if _lex != null and _lex.visible:
+		return
+	if awaiting_choice():
+		return
+	if page_turnable(_view):
+		_page_turn()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not visible or paused or suppressed:
+		return
+	var space: bool = e.is_action_pressed("interact") or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_SPACE)
+	if space:
+		if _lex != null and _lex.visible:
+			hide_intro()
+			get_viewport().set_input_as_handled()
+			return
+		if revealing():
+			UiKit.ui_sfx("advance")
+			_finish_reveal()
+			get_viewport().set_input_as_handled()
+			return
+		if awaiting_choice():
+			if _sheet != null and _sheet.selected >= 0:
+				_sheet.confirm_selection()
+			get_viewport().set_input_as_handled()
+			return
+		if page_turnable(_view):
+			_page_turn()
+			get_viewport().set_input_as_handled()
+		return
+	if not _is_tap(e):
+		return
+	var pos := Vector2.ZERO
+	if e is InputEventMouseButton:
+		pos = e.position
+	elif e is InputEventScreenTouch:
+		pos = e.position
+	if _lex != null and _lex.visible:
+		hide_intro()
+		get_viewport().set_input_as_handled()
+		return
+	if awaiting_choice():
+		return
+	if _is_side(pos):
+		if revealing():
+			UiKit.ui_sfx("advance")
+			_finish_reveal()
+		elif page_turnable(_view):
+			_page_turn()
+		get_viewport().set_input_as_handled()
+
+
+func _is_tap(e: InputEvent) -> bool:
+	return (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) \
+		or (e is InputEventScreenTouch and e.pressed)
+
+
+func _is_side(pos: Vector2) -> bool:
+	var view := get_viewport_rect().size if is_inside_tree() else Vector2(1280, 720)
+	if pos.y < view.y * 0.12:
+		return false
+	return pos.x <= view.x * _side or pos.x >= view.x * (1.0 - _side)
+
+
+func page_turnable(v: Dictionary) -> bool:
+	var ch: Array = v.get("choices", [])
+	if ch.size() != 1 or not ch[0].enabled or str(ch[0].get("kind", "")) != "":
+		return false
+	var t := str(ch[0].get("text", "")).strip_edges()
+	if t in ["继续", "结束"]:
+		return true
+	return auto_eligible(v)
+
+
+func _hides_continue(v: Dictionary) -> bool:
+	return pack != null and pack.is_adv() and page_turnable(v)
+
+
+func _is_continue_choice(c: Dictionary) -> bool:
+	return str(c.get("kind", "")) == "" and str(c.get("text", "")).strip_edges() in ["继续", "结束"]
+
+
+func _page_turn() -> void:
+	if runner == null or not runner.active or not page_turnable(_view):
+		return
+	UiKit.ui_sfx("advance")
+	_choose(0)
+
+
+func _on_meta(meta: Variant) -> void:
+	_clicked_meta = true
+	show_intro(str(meta))
+
+
+func show_intro(meta: String) -> void:
+	if runner == null or runner.state == null:
+		return
+	var info := AdvReading.intro(runner.state, meta)
+	_lex_title.text = str(info.get("title", ""))
+	_lex_body.text = str(info.get("body", ""))
+	_lex.visible = true
+	_place_lex()
+
+
+func hide_intro() -> void:
+	if _lex != null:
+		_lex.visible = false
+
+
+func _make_gap() -> Control:
+	var g := Control.new()
+	g.custom_minimum_size = Vector2(0, 22)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.visible = false
+	return g
+
+
+func _make_lex() -> void:
+	_lex = PanelContainer.new()
+	_lex.visible = false
+	_lex.z_index = 30
+	_lex.mouse_filter = Control.MOUSE_FILTER_STOP
+	_lex.add_theme_stylebox_override("panel", UiKit.style(Color(0.12, 0.08, 0.16, 0.96), 12, Color("#8fd3c7"), 14))
+	_lex.custom_minimum_size = Vector2(280, 0)
+	_lex.set_as_top_level(true)
+	add_child(_lex)
+	var v := UiKit.vbox(6)
+	_lex.add_child(v)
+	var top := UiKit.hbox()
+	_lex_title = UiKit.label("", 20, UiKit.ACCENT_2)
+	_lex_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_lex_title)
+	top.add_child(UiKit.button("关闭", hide_intro, 72))
+	v.add_child(top)
+	_lex_body = UiKit.label("", 16, UiKit.TEXT, true)
+	_lex_body.custom_minimum_size.x = 320
+	v.add_child(_lex_body)
+	_lex.gui_input.connect(func(e):
+		if _is_tap(e):
+			hide_intro()
+			_lex.accept_event())
+
+
+func _place_lex() -> void:
+	if not is_inside_tree():
+		return
+	var view := get_viewport_rect().size
+	var want := _lex.get_combined_minimum_size()
+	var w := clampf(want.x, 280.0, minf(420.0, view.x - 32.0))
+	var h := clampf(want.y, 80.0, minf(240.0, view.y * 0.4))
+	_lex.size = Vector2(w, h)
+	var box := get_global_rect()
+	var x := clampf(box.position.x + 24.0, 16.0, view.x - w - 16.0)
+	var y := clampf(box.position.y - h - 12.0, 48.0, view.y - h - 16.0)
+	_lex.global_position = Vector2(x, y)
 
 
 ## Shows leftover result lines after the runner ended (returning to map).

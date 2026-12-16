@@ -86,7 +86,7 @@ static func collect(nodes: Dictionary, spoken_id: String) -> Dictionary:
 		guard += 1
 		if attach_to(nodes, pid) != "next":
 			break
-		before.push_front(strip_wrap(str(nodes[pid].get("text", ""))))
+		before.push_front(AdvReading.clean(strip_wrap(str(nodes[pid].get("text", "")))))
 		pid = _previous_id(nodes, pid)
 	var nid := str(nodes[spoken_id].get("next", ""))
 	guard = 0
@@ -94,7 +94,7 @@ static func collect(nodes: Dictionary, spoken_id: String) -> Dictionary:
 		guard += 1
 		if attach_to(nodes, nid) != "prev":
 			break
-		after.append(strip_wrap(str(nodes[nid].get("text", ""))))
+		after.append(AdvReading.clean(strip_wrap(str(nodes[nid].get("text", "")))))
 		nid = str(nodes[nid].get("next", ""))
 	return {"before": before, "after": after}
 
